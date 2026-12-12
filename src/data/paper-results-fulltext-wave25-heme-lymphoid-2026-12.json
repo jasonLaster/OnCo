@@ -1,0 +1,1928 @@
+{
+  "41052510": [
+    {
+      "id": "iml-enrich-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-enrich",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, progression-free survival, Figure 2A",
+        "text": "The primary analysis of progression-free survival showed superiority of ibrutinib–rituximab over immunochemotherapy (HR 0·69 [95% CI 0·52–0·90]; p=0·0034; figure 2; Kaplan–Meier curves for all participants and proportionality of hazards are shown in the appendix [pp 4–6])."
+      },
+      "context": {
+        "location": "Results, primary analysis cutoff",
+        "text": "At the data cutoff point for the primary analysis on June 30, 2024, the median follow-up was 47·9 months (IQR 27·1–63·3)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with rituximab",
+      "referenceGroup": "Investigator choice of R-CHOP or bendamustine with rituximab",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.9
+      },
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "value": 47.9,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0034,
+        "testType": "superiority",
+        "sidedness": "one-sided"
+      },
+      "endpointDefinition": "The primary endpoint was investigator-assessed progression-free survival, defined as the time from random allocation to disease progression or death from any cause, as determined by investigator assessment."
+    },
+    {
+      "id": "iml-enrich-choice-interaction",
+      "kind": "interaction-test",
+      "cohort": "iml-enrich",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, progression-free survival, Figure 2, interaction",
+        "text": "The rituximab–bendamustine choice control group was substantially different from the R-CHOP choice control group, and prespecified testing showed a significant interaction between the choice of immunochemotherapy and treatment allocation (p=0·0038; appendix p 7)."
+      },
+      "context": {
+        "location": "Statistical analysis, prespecified interaction",
+        "text": "Due to the possibility of a difference between the two immunochemotherapy regimens, the primary analysis included a prespecified assessment of the treatment effect stratified by the choice of immunochemotherapy. Consistency of the treatment effect was measured by a test of interaction between allocation and pre-randomisation choice of immunochemotherapy."
+      },
+      "contrast": "Ibrutinib with rituximab versus immunochemotherapy",
+      "modifier": "Pre-randomisation choice of immunochemotherapy",
+      "strata": [
+        "R-CHOP",
+        "Rituximab with bendamustine"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0038,
+        "test": "Treatment allocation by pre-randomisation regimen choice interaction"
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "iml-enrich-rchop-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-enrich-rchop",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, progression-free survival, Figure 2B",
+        "text": "For the R-CHOP subgroup, the HR for ibrutinib–rituximab compared to R-CHOP was 0·37 (95% CI 0·22–0·62)."
+      },
+      "context": {
+        "location": "Results, allocation by chemotherapy choice",
+        "text": "Of the 397, 107 (27%) were pre-allocated to the immunochemotherapy choice of R-CHOP and 290 (73%) were pre-allocated to rituximab–bendamustine."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with rituximab",
+      "referenceGroup": "R-CHOP",
+      "estimate": 0.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.62
+      },
+      "subgroup": {
+        "definition": "Pre-randomisation choice of R-CHOP",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+        "prespecified": true
+      },
+      "nAnalysed": 107
+    },
+    {
+      "id": "iml-enrich-br-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-enrich-br",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, progression-free survival, Figure 2C",
+        "text": "For the rituximab–bendamustine subgroup, the HR for ibrutinib–rituximab compared to rituximab–bendamustine was 0·91 (95% CI 0·66–1·25), with a 5-year progression-free survival probability of 51% (95% CI 43–60) for the ibrutinib–rituximab group and 47% (39–57) for the rituximab–bendamustine group."
+      },
+      "context": {
+        "location": "Results, allocation by chemotherapy choice",
+        "text": "Of the 397, 107 (27%) were pre-allocated to the immunochemotherapy choice of R-CHOP and 290 (73%) were pre-allocated to rituximab–bendamustine."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with rituximab",
+      "referenceGroup": "Rituximab with bendamustine",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.25
+      },
+      "subgroup": {
+        "definition": "Pre-randomisation choice of Rituximab with bendamustine",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+        "prespecified": true
+      },
+      "nAnalysed": 290
+    },
+    {
+      "id": "iml-enrich-os",
+      "kind": "relative-effect",
+      "cohort": "iml-enrich",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, deaths at primary cutoff, Figure 4",
+        "text": "At the cutoff date for the primary analysis, 80 deaths (40%) were observed in the intervention group and 87 deaths (44%) in the control group (including 28 [53%] of the 53 participants in the R-CHOP group and 59 [41%] of the 145 participants in the rituximab–bendamustine group). The HR for death comparing the intervention and the immunochemotherapy group was 0·87 (95% CI 0·64–1·18; figure 4, appendix p 18)."
+      },
+      "context": {
+        "location": "Results, primary analysis cutoff",
+        "text": "At the data cutoff point for the primary analysis on June 30, 2024, the median follow-up was 47·9 months (IQR 27·1–63·3)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Ibrutinib with rituximab",
+      "referenceGroup": "Investigator choice of R-CHOP or bendamustine with rituximab",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.64,
+        "upper": 1.18
+      },
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 47.9,
+        "unit": "months"
+      },
+      "maturity": {
+        "note": "Primary cutoff on 30 June 2024 with 80 deaths on ibrutinib and rituximab and 87 on immunochemotherapy."
+      }
+    },
+    {
+      "id": "iml-enrich-os-5y",
+      "kind": "landmark-rate",
+      "cohort": "iml-enrich",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, five-year survival, Figure 4A",
+        "text": "The 5-year overall survival probability was 58% (95% CI 51–66) for the intervention group versus 55% (47–63) for the control group (HR 0·87 [95% CI 0·64–1·18]; figure 4)."
+      },
+      "context": {
+        "location": "Outcomes, overall survival",
+        "text": "Secondary endpoints were overall survival, defined as the time from random allocation to death;"
+      },
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib with rituximab",
+          "percent": 58,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 51,
+            "upper": 66
+          }
+        },
+        {
+          "group": "Investigator choice of R-CHOP or bendamustine with rituximab",
+          "percent": 55,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47,
+            "upper": 63
+          }
+        }
+      ],
+      "analysis": "secondary"
+    },
+    {
+      "id": "iml-enrich-rchop-grade3",
+      "kind": "reported-percentage",
+      "cohort": "iml-enrich-safety-rchop",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation. All treated intervention patients compared descriptively with those receiving R-CHOP.",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, grade 3 or worse adverse events before Table 2",
+        "text": "During induction and maintenance, in patients who received at least one round of treatment, 99 (69%) of 143 receiving bendamustine–rituximab, 37 (71%) of 52 receiving R-CHOP, and 132 (67%) of 198 receiving ibrutinib–rituximab reported at least one adverse event of grade 3 or above (appendix pp 38–39)."
+      },
+      "context": {
+        "location": "Statistical analysis, safety eligibility",
+        "text": "All efficacy endpoints were analysed in the intention-to-treat population, while safety was assessed in the population that completed at least one cycle of treatment."
+      },
+      "assessment": "Induction and maintenance among patients completing at least one cycle",
+      "groups": [
+        {
+          "group": "Ibrutinib with rituximab",
+          "percent": 67,
+          "numerator": 132,
+          "denominator": 198
+        },
+        {
+          "group": "R-CHOP",
+          "percent": 71,
+          "numerator": 37,
+          "denominator": 52
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "iml-enrich-br-grade3",
+      "kind": "reported-percentage",
+      "cohort": "iml-enrich-safety-br",
+      "population": "Untreated stage II to IV mantle cell lymphoma at age 60 or older, without planned autologous transplantation. All treated intervention patients compared descriptively with those receiving Bendamustine with rituximab.",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12549478/",
+        "location": "Results, grade 3 or worse adverse events before Table 2",
+        "text": "During induction and maintenance, in patients who received at least one round of treatment, 99 (69%) of 143 receiving bendamustine–rituximab, 37 (71%) of 52 receiving R-CHOP, and 132 (67%) of 198 receiving ibrutinib–rituximab reported at least one adverse event of grade 3 or above (appendix pp 38–39)."
+      },
+      "context": {
+        "location": "Statistical analysis, safety eligibility",
+        "text": "All efficacy endpoints were analysed in the intention-to-treat population, while safety was assessed in the population that completed at least one cycle of treatment."
+      },
+      "assessment": "Induction and maintenance among patients completing at least one cycle",
+      "groups": [
+        {
+          "group": "Ibrutinib with rituximab",
+          "percent": 67,
+          "numerator": 132,
+          "denominator": 198
+        },
+        {
+          "group": "Bendamustine with rituximab",
+          "percent": 69,
+          "numerator": 99,
+          "denominator": 143
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ],
+  "39772655": [
+    {
+      "id": "dlbcl-echelon3-os",
+      "kind": "relative-effect",
+      "cohort": "dlbcl-echelon3",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Efficacy, Figure 2A",
+        "text": "By data cutoff, 134 patients (58%) had died (58 [52%] in the BV + Len + R arm and 76 [64%] in the placebo + Len + R arm). The median duration of follow-up for OS was 15.5 months (95% CI, 12.2 to 18.1) in the BV + Len + R arm and 18.9 months (95% CI, 12.2 to 23.2) in the placebo + Len + R arm. Risk of death was reduced by 37% with BV + Len + R compared with placebo + Len + R (stratified hazard ratio, 0.63 [95% CI, 0.45 to 0.89]; two-sided P = .009); the median OS was 13.8 months (95% CI, 10.3 to 18.8) and 8.5 months (95% CI, 5.4 to 11.7), respectively (Fig 2A). The prespecified boundary for efficacy was crossed."
+      },
+      "context": {
+        "location": "Statistical Analysis, interim efficacy boundary",
+        "text": "The primary end point of OS was defined as time from random assignment to death due to any cause. A target sample size of approximately 170 events from 225 patients was chosen to provide power to reject the null hypothesis of no difference in OS between the treatment arms. Prespecified interim analysis of OS for both efficacy and futility was performed by an independent data monitoring committee after 134 OS events. At the interim analysis, a hazard ratio of >1.1 was used as the nonbinding futility boundary; two-sided P = .0232 was used as the O'Brien-Fleming efficacy boundary to maintain overall type I error at a two-sided .05."
+      },
+      "measure": "hazard-ratio",
+      "group": "Brentuximab vedotin with lenalidomide and rituximab",
+      "referenceGroup": "Placebo with lenalidomide and rituximab",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.89
+      },
+      "analysis": "primary",
+      "maturity": {
+        "eventsObserved": 134,
+        "eventsPlanned": 170,
+        "final": false,
+        "note": "The interim analysis crossed the efficacy boundary and became the primary analysis. Approximately 170 deaths were planned for descriptive final analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank",
+        "prespecifiedAlpha": 0.0232
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "dlbcl-echelon3-os-median",
+      "kind": "median-time-to-event",
+      "cohort": "dlbcl-echelon3",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Efficacy, Figure 2A",
+        "text": "By data cutoff, 134 patients (58%) had died (58 [52%] in the BV + Len + R arm and 76 [64%] in the placebo + Len + R arm). The median duration of follow-up for OS was 15.5 months (95% CI, 12.2 to 18.1) in the BV + Len + R arm and 18.9 months (95% CI, 12.2 to 23.2) in the placebo + Len + R arm. Risk of death was reduced by 37% with BV + Len + R compared with placebo + Len + R (stratified hazard ratio, 0.63 [95% CI, 0.45 to 0.89]; two-sided P = .009); the median OS was 13.8 months (95% CI, 10.3 to 18.8) and 8.5 months (95% CI, 5.4 to 11.7), respectively (Fig 2A). The prespecified boundary for efficacy was crossed."
+      },
+      "context": {
+        "location": "Statistical Analysis, interim efficacy boundary",
+        "text": "The primary end point of OS was defined as time from random assignment to death due to any cause. A target sample size of approximately 170 events from 225 patients was chosen to provide power to reject the null hypothesis of no difference in OS between the treatment arms. Prespecified interim analysis of OS for both efficacy and futility was performed by an independent data monitoring committee after 134 OS events. At the interim analysis, a hazard ratio of >1.1 was used as the nonbinding futility boundary; two-sided P = .0232 was used as the O'Brien-Fleming efficacy boundary to maintain overall type I error at a two-sided .05."
+      },
+      "analysis": "primary",
+      "maturity": {
+        "eventsObserved": 134,
+        "eventsPlanned": 170,
+        "final": false,
+        "note": "The interim analysis crossed the efficacy boundary and became the primary analysis. Approximately 170 deaths were planned for descriptive final analysis."
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin with lenalidomide and rituximab",
+          "median": 13.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.3,
+            "upper": 18.8
+          }
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "median": 8.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 11.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "dlbcl-echelon3-pfs",
+      "kind": "relative-effect",
+      "cohort": "dlbcl-echelon3",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Efficacy, Figure 3A",
+        "text": "BV + Len + R significantly reduced the risk of disease progression or death by 47% compared with placebo + Len + R (hazard ratio, 0.53 [95% CI, 0.38 to 0.73]; two-sided P < .001), leading to a median PFS of 4.2 months (95% CI, 2.9 to 7.1) and 2.6 months (95% CI, 1.4 to 3.1), respectively (Fig 3A)."
+      },
+      "context": {
+        "location": "Statistical Analysis, secondary testing",
+        "text": "On rejection of the null hypothesis for the primary end point during interim analysis, secondary end points of PFS and ORR were tested using a fixed-sequence approach. The Kaplan-Meier method was used to estimate OS and PFS in each treatment arm. Reverse Kaplan-Meier was used to estimate median duration of follow-up for OS. The stratified log-rank test was used to test the null hypothesis of no difference between the treatment arms."
+      },
+      "measure": "hazard-ratio",
+      "group": "Brentuximab vedotin with lenalidomide and rituximab",
+      "referenceGroup": "Placebo with lenalidomide and rituximab",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.73
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank"
+      },
+      "multiplicity": {
+        "adjusted": true,
+        "method": "Fixed sequence after overall survival crossed the interim efficacy boundary"
+      }
+    },
+    {
+      "id": "dlbcl-echelon3-grade3",
+      "kind": "reported-percentage",
+      "cohort": "dlbcl-echelon3-safety",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Safety, opening sentence",
+        "text": "All-causality treatment-emergent AEs of any grade and grade ≥3 occurred in 109 (97%) and 99 patients (88%) receiving BV + Len + R and 113 (97%) and 89 patients (77%) receiving placebo + Len + R (Table 2; Data Supplement, Table S5)."
+      },
+      "context": {
+        "location": "Table 2, safety population column headings",
+        "text": "AE BV + Len + R (n = 112), No. (%) Placebo + Len + R (n = 116), No. (%)"
+      },
+      "assessment": "New or worsening after first dose through 30 days after last brentuximab or lenalidomide or 110 days after last rituximab, whichever was later (Table 2 note)",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin with lenalidomide and rituximab",
+          "percent": 88,
+          "numerator": 99,
+          "denominator": 112
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 77,
+          "numerator": 89,
+          "denominator": 116
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "dlbcl-echelon3-serious",
+      "kind": "reported-percentage",
+      "cohort": "dlbcl-echelon3-safety",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Serious treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Safety, serious events",
+        "text": "Serious treatment-emergent AEs occurred in 67 patients (60%) receiving BV + Len + R versus 58 patients (50%) receiving placebo + Len + R, with pneumonia (11% v 5%), COVID-19 (7% v 5%), COVID-19 pneumonia (7% v 3%), and febrile neutropenia (6% v 5%) being the most common (Data Supplement, Table S8)."
+      },
+      "context": {
+        "location": "Table 2, safety population column headings",
+        "text": "AE BV + Len + R (n = 112), No. (%) Placebo + Len + R (n = 116), No. (%)"
+      },
+      "assessment": "New or worsening after first dose through 30 days after last brentuximab or lenalidomide or 110 days after last rituximab, whichever was later (Table 2 note)",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin with lenalidomide and rituximab",
+          "percent": 60,
+          "numerator": 67,
+          "denominator": 112
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 50,
+          "numerator": 58,
+          "denominator": 116
+        }
+      ]
+    },
+    {
+      "id": "dlbcl-echelon3-fatal",
+      "kind": "reported-percentage",
+      "cohort": "dlbcl-echelon3-safety",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Treatment-emergent adverse events leading to death",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Safety, deaths in treated patients",
+        "text": "Overall, 58 total deaths were reported in the BV + Len + R arm and 74 in the placebo + Len + R arm; treatment-emergent AEs led to 13 (12%) and nine deaths (8%) in the respective arms, mostly due to COVID-19–related events (4% v 3%; Data Supplement, Table S9)."
+      },
+      "context": {
+        "location": "Table 2, safety population column headings",
+        "text": "AE BV + Len + R (n = 112), No. (%) Placebo + Len + R (n = 116), No. (%)"
+      },
+      "assessment": "New or worsening after first dose through 30 days after last brentuximab or lenalidomide or 110 days after last rituximab, whichever was later (Table 2 note)",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin with lenalidomide and rituximab",
+          "percent": 12,
+          "numerator": 13,
+          "denominator": 112
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 8,
+          "numerator": 9,
+          "denominator": 116
+        }
+      ]
+    },
+    {
+      "id": "dlbcl-echelon3-stop",
+      "kind": "reported-percentage",
+      "cohort": "dlbcl-echelon3-safety",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Treatment-emergent adverse events leading to overall treatment discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Safety, treatment exposure and discontinuations",
+        "text": "The median duration of treatment was 3.6 months (range, 0.5-26.4) with BV + Len + R and 2 months (range, 0.1-26.6) with placebo + Len + R (Data Supplement, Table S10). Treatment-emergent AEs led to dose modifications of any study treatment and overall treatment discontinuation in 85 (76%) and 17 patients (15%) receiving BV + Len + R, respectively, and 56 (48%) and 10 patients (9%) receiving placebo + Len + R (Data Supplement, Table S11)."
+      },
+      "context": {
+        "location": "Table 2, safety population column headings",
+        "text": "AE BV + Len + R (n = 112), No. (%) Placebo + Len + R (n = 116), No. (%)"
+      },
+      "assessment": "New or worsening after first dose through 30 days after last brentuximab or lenalidomide or 110 days after last rituximab, whichever was later (Table 2 note)",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin with lenalidomide and rituximab",
+          "percent": 15,
+          "numerator": 17,
+          "denominator": 112
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 9,
+          "numerator": 10,
+          "denominator": 116
+        }
+      ]
+    },
+    {
+      "id": "dlbcl-echelon3-stop-bv",
+      "kind": "reported-percentage",
+      "cohort": "dlbcl-echelon3-safety",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Treatment-emergent adverse events leading to brentuximab or placebo discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Safety, component discontinuations",
+        "text": "Treatment-emergent AEs led to BV or placebo discontinuations in 22 patients (20%) receiving BV + Len + R and 11 patients (9%) receiving placebo + Len + R (Data Supplement, Table S12)."
+      },
+      "context": {
+        "location": "Table 2, safety population column headings",
+        "text": "AE BV + Len + R (n = 112), No. (%) Placebo + Len + R (n = 116), No. (%)"
+      },
+      "assessment": "New or worsening after first dose through 30 days after last brentuximab or lenalidomide or 110 days after last rituximab, whichever was later (Table 2 note)",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin with lenalidomide and rituximab",
+          "percent": 20,
+          "numerator": 22,
+          "denominator": 112
+        },
+        {
+          "group": "Placebo with lenalidomide and rituximab",
+          "percent": 9,
+          "numerator": 11,
+          "denominator": 116
+        }
+      ]
+    },
+    {
+      "id": "dlbcl-echelon3-cd30-pfs",
+      "kind": "effect-modification-claim",
+      "cohort": "dlbcl-echelon3",
+      "population": "Relapsed or refractory diffuse large B-cell lymphoma after at least two lines, ineligible for stem cell transplant or CAR T-cell therapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11936473/",
+        "location": "Efficacy, Figure 3B",
+        "text": "PFS improvement with BV + Len + R was consistent across most prespecified subgroups, including CD30 expression and the nonprespecified subgroup of primary refractory disease (Fig 3B; Data Supplement, Table S1)."
+      },
+      "context": {
+        "location": "Random Assignment and Treatment, stratification",
+        "text": "Patients were randomly assigned 1:1 to receive BV + Len + R or placebo + Len + R. Patients were stratified by CD30 expression (positive [≥1%] v negative [<1%]), cell of origin (germinal center B cell or non–germinal center B cell), previous treatment with CAR T-cell therapy (received or not), and previous hematopoietic SCT therapy (received or not)."
+      },
+      "contrast": "Addition of brentuximab vedotin to lenalidomide and rituximab",
+      "modifier": "CD30 expression",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Positive (≥1%)",
+        "Negative (<1%)"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3B and Data Supplement Table S1",
+      "analysis": "secondary"
+    }
+  ],
+  "31339826": [
+    {
+      "id": "iml-prima-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-prima",
+      "population": "High tumour burden follicular lymphoma responding to first-line rituximab plus chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823890/",
+        "location": "Efficacy, Figure 2A",
+        "text": "At the final data cutoff, median PFS was 10.5 years in patients randomly assigned to rituximab maintenance versus 4.1 years in patients randomly assigned to observation (HR, 0.61; 95% CI, 0.52 to 0.73; P < .001)."
+      },
+      "context": {
+        "location": "Patients, follow-up from random assignment",
+        "text": "Median duration of follow-up was 9.0 years (range, 0.0 to 11.5 years) from random assignment and was well balanced between arms (rituximab maintenance, 9.1 years; observation, 9.0 years)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Rituximab maintenance",
+      "referenceGroup": "Observation",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.73
+      },
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final extended analysis, cutoff 31 December 2016. Only participants who consented continued extended follow-up."
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank"
+      },
+      "endpointDefinition": "PFS was defined as the time from random assignment to progression, relapse, or death from any cause"
+    },
+    {
+      "id": "iml-prima-os",
+      "kind": "relative-effect",
+      "cohort": "iml-prima",
+      "population": "High tumour burden follicular lymphoma responding to first-line rituximab plus chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823890/",
+        "location": "Efficacy, Figure 2D",
+        "text": "The above-mentioned beneficial effects of rituximab maintenance did not translate into an OS benefit (Table 2; Fig 2D), with 10-year OS rate estimates of approximately 80% (observation, 79.9%; rituximab maintenance, 80.1%) in both study arms; median OS was not reached in either arm (HR, 1.04; 95% CI, 0.77 to 1.40; P = .7948)."
+      },
+      "context": {
+        "location": "Patients, follow-up from random assignment",
+        "text": "Median duration of follow-up was 9.0 years (range, 0.0 to 11.5 years) from random assignment and was well balanced between arms (rituximab maintenance, 9.1 years; observation, 9.0 years)."
+      },
+      "measure": "hazard-ratio",
+      "group": "Rituximab maintenance",
+      "referenceGroup": "Observation",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 1.4
+      },
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 9,
+        "unit": "years"
+      },
+      "maturity": {
+        "final": true,
+        "note": "Final extended analysis. Neither arm reached median survival."
+      },
+      "hypothesisTest": {
+        "pValue": 0.7948,
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank"
+      }
+    },
+    {
+      "id": "iml-prima-os-10y",
+      "kind": "landmark-rate",
+      "cohort": "iml-prima",
+      "population": "High tumour burden follicular lymphoma responding to first-line rituximab plus chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823890/",
+        "location": "Efficacy, Figure 2D",
+        "text": "The above-mentioned beneficial effects of rituximab maintenance did not translate into an OS benefit (Table 2; Fig 2D), with 10-year OS rate estimates of approximately 80% (observation, 79.9%; rituximab maintenance, 80.1%) in both study arms; median OS was not reached in either arm (HR, 1.04; 95% CI, 0.77 to 1.40; P = .7948)."
+      },
+      "context": {
+        "location": "Safety, deaths since randomisation",
+        "text": "A total of 88 patients (17.4%) have died in the rituximab maintenance arm since random assignment versus 84 (16.4%) in the observation arm (Table 3)."
+      },
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Rituximab maintenance",
+          "percent": 80.1
+        },
+        {
+          "group": "Observation",
+          "percent": 79.9
+        }
+      ],
+      "analysis": "secondary",
+      "maturity": {
+        "final": true,
+        "note": "88 deaths with maintenance and 84 with observation."
+      }
+    },
+    {
+      "id": "iml-prima-grade34",
+      "kind": "reported-percentage",
+      "cohort": "iml-prima-safety",
+      "population": "High tumour burden follicular lymphoma responding to first-line rituximab plus chemotherapy",
+      "endpoint": "Grade 3 to 4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823890/",
+        "location": "Safety, severe and serious events",
+        "text": "Rituximab maintenance was associated with a higher rate of grade 3 to 4 AEs (24.4% v 16.9%) and serious AEs (21.2% v 13.4%) compared with observation; the higher rate of grade 3 to 4 AEs was driven largely by higher rates of cytopenias (5.2% v 1.6%) and infections (4.4% v 1.0%)."
+      },
+      "context": {
+        "location": "Safety, safety denominators",
+        "text": "Since random assignment, 285 patients (56.9%) of 501 in the rituximab maintenance arm and 194 patients (38.2%) of 508 in the observation arm have experienced at least one AE (Data Supplement)."
+      },
+      "assessment": "Since random assignment after response to induction",
+      "groups": [
+        {
+          "group": "Rituximab maintenance",
+          "percent": 24.4,
+          "denominator": 501
+        },
+        {
+          "group": "Observation",
+          "percent": 16.9,
+          "denominator": 508
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "iml-prima-serious",
+      "kind": "reported-percentage",
+      "cohort": "iml-prima-safety",
+      "population": "High tumour burden follicular lymphoma responding to first-line rituximab plus chemotherapy",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823890/",
+        "location": "Safety, severe and serious events",
+        "text": "Rituximab maintenance was associated with a higher rate of grade 3 to 4 AEs (24.4% v 16.9%) and serious AEs (21.2% v 13.4%) compared with observation; the higher rate of grade 3 to 4 AEs was driven largely by higher rates of cytopenias (5.2% v 1.6%) and infections (4.4% v 1.0%)."
+      },
+      "context": {
+        "location": "Safety, safety denominators",
+        "text": "Since random assignment, 285 patients (56.9%) of 501 in the rituximab maintenance arm and 194 patients (38.2%) of 508 in the observation arm have experienced at least one AE (Data Supplement)."
+      },
+      "assessment": "Since random assignment after response to induction",
+      "groups": [
+        {
+          "group": "Rituximab maintenance",
+          "percent": 21.2,
+          "denominator": 501
+        },
+        {
+          "group": "Observation",
+          "percent": 13.4,
+          "denominator": 508
+        }
+      ]
+    },
+    {
+      "id": "iml-prima-fatal",
+      "kind": "reported-percentage",
+      "cohort": "iml-prima-safety",
+      "population": "High tumour burden follicular lymphoma responding to first-line rituximab plus chemotherapy",
+      "endpoint": "Grade 5 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823890/",
+        "location": "Safety, fatal events",
+        "text": "Grade 5 (fatal) AEs occurred in eight patients (1.6%) of 501 and three patients (0.6%) of 508 randomly assigned to rituximab maintenance and observation, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "Patients, safety exclusions",
+        "text": "Nine patients (rituximab maintenance, n = 4; observation, n = 5) withdrew before the first maintenance treatment cycle or observation visit and were excluded from the safety analyses."
+      },
+      "assessment": "Since random assignment after response to induction",
+      "groups": [
+        {
+          "group": "Rituximab maintenance",
+          "percent": 1.6,
+          "numerator": 8,
+          "denominator": 501
+        },
+        {
+          "group": "Observation",
+          "percent": 0.6,
+          "numerator": 3,
+          "denominator": 508
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "iml-prima-response-pfs",
+      "kind": "effect-modification-claim",
+      "cohort": "iml-prima",
+      "population": "High tumour burden follicular lymphoma responding to first-line rituximab plus chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6823890/",
+        "location": "Efficacy, Figure 3",
+        "text": "Evaluation of PFS in prespecified patient subgroups, categorized by age, sex, FLIPI score, induction chemotherapy, and response to induction, showed a consistent benefit of rituximab maintenance over observation (Fig 3). Patients in CR, CRu, or PR at end of induction consistently benefited from rituximab maintenance (Data Supplement)."
+      },
+      "context": {
+        "location": "Study Design, Patients, and Treatments, response before randomisation",
+        "text": "Response was assessed 2 to 4 weeks after last induction treatment. Patients achieving a complete response (CR), an unconfirmed complete response (CRu), or a partial response (PR) were eligible for the next study phase."
+      },
+      "contrast": "Rituximab maintenance versus observation",
+      "modifier": "Response to induction before randomisation",
+      "modifierBasis": "observed-outcome",
+      "strata": [
+        "Complete response",
+        "Unconfirmed complete response",
+        "Partial response"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3 and Data Supplement"
+    }
+  ],
+  "38598710": [
+    {
+      "id": "pcnsl-alliance-pfs-6m",
+      "kind": "landmark-rate",
+      "cohort": "pcnsl-alliance",
+      "population": "Newly diagnosed primary CNS lymphoma, eligible patients starting induction",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Results, early separation in Figure 3A",
+        "text": "As shown in Figure 3A, there is early separation in the PFS curves before consolidation, highlighting the differences introduced between arms during the common induction treatment phase. Specifically, 6-month PFS estimates were 89% (95% CI, 77-95) vs 71% (95% CI, 56-81) in the myeloablative and nonmyeloablative arms, respectively."
+      },
+      "context": {
+        "location": "Results, modified intention-to-treat population",
+        "text": "Five patients were ineligible or did not start protocol treatment. A total of 108 patients who were eligible and started treatment comprise the modified intent-to-treat population and are included in the primary end point analysis (54 in each arm; Figure 1B)."
+      },
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Myeloablative consolidation with autologous transplant",
+          "percent": 89,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 77,
+            "upper": 95
+          }
+        },
+        {
+          "group": "Nonmyeloablative etoposide and cytarabine",
+          "percent": 71,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56,
+            "upper": 81
+          }
+        }
+      ]
+    },
+    {
+      "id": "pcnsl-alliance-os-2y",
+      "kind": "landmark-rate",
+      "cohort": "pcnsl-alliance",
+      "population": "Newly diagnosed primary CNS lymphoma, eligible patients starting induction",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Results, Figure 3C",
+        "text": "With a median follow-up of 4.1 years, there have been 26 deaths in the 108 evaluable patients. Median OS was not reached in either arm, and there was no difference in OS in the myeloablative vs nonmyeloablative arms (HR, 0.60; 95% CI, 0.27-1.31; P = .19; Figure 3C). OS estimates at 2 years were 87% (95% CI, 74-93) and 78% (95% CI, 64-87) in those randomized to the myeloablative and nonmyeloablative arms, respectively."
+      },
+      "context": {
+        "location": "Results, modified intention-to-treat population",
+        "text": "Five patients were ineligible or did not start protocol treatment. A total of 108 patients who were eligible and started treatment comprise the modified intent-to-treat population and are included in the primary end point analysis (54 in each arm; Figure 1B)."
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Myeloablative consolidation with autologous transplant",
+          "percent": 87,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 74,
+            "upper": 93
+          }
+        },
+        {
+          "group": "Nonmyeloablative etoposide and cytarabine",
+          "percent": 78,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 64,
+            "upper": 87
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 4.1,
+        "unit": "years"
+      },
+      "maturity": {
+        "eventsObserved": 26,
+        "note": "Median overall survival had not been reached in either arm."
+      }
+    },
+    {
+      "id": "pcnsl-alliance-induction-fatal",
+      "kind": "reported-percentage",
+      "cohort": "pcnsl-alliance",
+      "population": "Newly diagnosed primary CNS lymphoma, eligible patients starting induction",
+      "endpoint": "Grade 5 adverse events during induction by planned consolidation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Results, grade 5 events before Figure 2",
+        "text": "There were 6 grade 5 AEs during induction, including 4 in the nonmyeloablative arm (7.4%; sepsis, acute kidney injury, death not otherwise specified, and neoplasms benign/malignancy/other) and 2 in the myeloablative arm (3.7%; sudden death not otherwise specified and other malignancy)."
+      },
+      "context": {
+        "location": "Results, modified intention-to-treat population",
+        "text": "Five patients were ineligible or did not start protocol treatment. A total of 108 patients who were eligible and started treatment comprise the modified intent-to-treat population and are included in the primary end point analysis (54 in each arm; Figure 1B)."
+      },
+      "assessment": "During common induction before consolidation",
+      "groups": [
+        {
+          "group": "Myeloablative consolidation with autologous transplant",
+          "percent": 3.7,
+          "numerator": 2,
+          "denominator": 54
+        },
+        {
+          "group": "Nonmyeloablative etoposide and cytarabine",
+          "percent": 7.4,
+          "numerator": 4,
+          "denominator": 54
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "pcnsl-alliance-febrile",
+      "kind": "reported-percentage",
+      "cohort": "pcnsl-alliance-consolidation",
+      "population": "Primary CNS lymphoma, participants starting consolidation",
+      "endpoint": "Febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Figure 2 caption, individual grade 3 or higher events",
+        "text": "Incidence of grade ≥3 AEs during consolidation. Comparison of myeloablative vs nonmyeloablative therapies is as follows: thrombocytopenia, 81% vs 85%; neutropenia, 79% vs 82%; febrile neutropenia, 53% vs 53%; anemia, 53% vs 76%; lymphopenia, 54% vs 38%; oral mucositis, 37% vs 12%; hyperglycemia, 3% vs 18%; hypophosphatemia, 11% vs 12%; generalized muscle weakness, 16% vs 0%; fatigue, 11% vs 0%; anorexia, 11% vs 0%; hypertension, 11% vs 9%; cognitive disturbance, 8% vs 0%; delirium, 8% vs 0%, respectively."
+      },
+      "context": {
+        "location": "Results, consolidation starters and completers",
+        "text": "Among 72 patients who went on to consolidation therapy in this study, 70 were able to complete that therapy."
+      },
+      "assessment": "During consolidation, Figure 2",
+      "groups": [
+        {
+          "group": "Myeloablative consolidation with autologous transplant",
+          "percent": 53
+        },
+        {
+          "group": "Nonmyeloablative etoposide and cytarabine",
+          "percent": 53
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "pcnsl-alliance-mucositis",
+      "kind": "reported-percentage",
+      "cohort": "pcnsl-alliance-consolidation",
+      "population": "Primary CNS lymphoma, participants starting consolidation",
+      "endpoint": "Oral mucositis",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Figure 2 caption, individual grade 3 or higher events",
+        "text": "Incidence of grade ≥3 AEs during consolidation. Comparison of myeloablative vs nonmyeloablative therapies is as follows: thrombocytopenia, 81% vs 85%; neutropenia, 79% vs 82%; febrile neutropenia, 53% vs 53%; anemia, 53% vs 76%; lymphopenia, 54% vs 38%; oral mucositis, 37% vs 12%; hyperglycemia, 3% vs 18%; hypophosphatemia, 11% vs 12%; generalized muscle weakness, 16% vs 0%; fatigue, 11% vs 0%; anorexia, 11% vs 0%; hypertension, 11% vs 9%; cognitive disturbance, 8% vs 0%; delirium, 8% vs 0%, respectively."
+      },
+      "context": {
+        "location": "Results, consolidation starters and completers",
+        "text": "Among 72 patients who went on to consolidation therapy in this study, 70 were able to complete that therapy."
+      },
+      "assessment": "During consolidation, Figure 2",
+      "groups": [
+        {
+          "group": "Myeloablative consolidation with autologous transplant",
+          "percent": 37
+        },
+        {
+          "group": "Nonmyeloablative etoposide and cytarabine",
+          "percent": 12
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "pcnsl-alliance-anaemia",
+      "kind": "reported-percentage",
+      "cohort": "pcnsl-alliance-consolidation",
+      "population": "Primary CNS lymphoma, participants starting consolidation",
+      "endpoint": "Anaemia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Figure 2 caption, individual grade 3 or higher events",
+        "text": "Incidence of grade ≥3 AEs during consolidation. Comparison of myeloablative vs nonmyeloablative therapies is as follows: thrombocytopenia, 81% vs 85%; neutropenia, 79% vs 82%; febrile neutropenia, 53% vs 53%; anemia, 53% vs 76%; lymphopenia, 54% vs 38%; oral mucositis, 37% vs 12%; hyperglycemia, 3% vs 18%; hypophosphatemia, 11% vs 12%; generalized muscle weakness, 16% vs 0%; fatigue, 11% vs 0%; anorexia, 11% vs 0%; hypertension, 11% vs 9%; cognitive disturbance, 8% vs 0%; delirium, 8% vs 0%, respectively."
+      },
+      "context": {
+        "location": "Results, consolidation starters and completers",
+        "text": "Among 72 patients who went on to consolidation therapy in this study, 70 were able to complete that therapy."
+      },
+      "assessment": "During consolidation, Figure 2",
+      "groups": [
+        {
+          "group": "Myeloablative consolidation with autologous transplant",
+          "percent": 53
+        },
+        {
+          "group": "Nonmyeloablative etoposide and cytarabine",
+          "percent": 76
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    }
+  ],
+  "30897038": [
+    {
+      "id": "iml-augment-mzl-pfs",
+      "kind": "relative-effect",
+      "cohort": "iml-augment-mzl",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Results, Figure 3, marginal zone subgroup",
+        "text": "PFS improvements were consistent with those of the overall population in all prespecified subgroups except the MZL subgroup (Fig 3). In this subset (n = 63), PFS was not significantly different between the two groups, with an unstratified HR of 1.00 (95% CI, 0.47 to 2.13), and the wide confidence intervals imply the data are uninformative. PFS results in the MZL subgroup are difficult to interpret because of the small sample size and imbalance in baseline prognostic factors (Appendix Table A5, online only)."
+      },
+      "context": {
+        "location": "Statistical Analyses, prespecified subgroups",
+        "text": "Prespecified subgroup analysis of PFS was also performed and HR estimated from Cox proportional hazard regression model; P value was generated using Fisher’s exact t test for binary end points and log-rank test for time to event end points."
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Placebo with rituximab",
+      "estimate": 1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 2.13
+      },
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+        "prespecified": true
+      },
+      "nAnalysed": 63,
+      "adjustment": "unadjusted"
+    },
+    {
+      "id": "iml-augment-fl-os-early",
+      "kind": "relative-effect",
+      "cohort": "iml-augment-fl",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Secondary and exploratory end points, Appendix Tables A3 and A4",
+        "text": "In patients with FL, OS results favored lenalidomide plus rituximab (HR, 0.45; 95% CI, 0.22 to 0.92; P = .02; Appendix Table A3, online only), with 11 deaths with lenalidomide plus rituximab versus 24 with placebo plus rituximab. No difference was seen between groups in patients with MZL (HR, 2.89; 95% CI, 0.56 to 14.92), but with few events—five with lenalidomide plus rituximab versus two with placebo plus rituximab (Appendix Table A4, online only)."
+      },
+      "context": {
+        "location": "Secondary and exploratory end points, maturity",
+        "text": "Overall survival results are maturing, with an HR of 0.61 (95% CI, 0.33 to 1.13; Fig 2B; Table 2). Numerically fewer deaths in treated patients have been observed with lenalidomide plus rituximab versus placebo plus rituximab (15 v 26), although the trial was not powered to detect OS differences."
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Placebo with rituximab",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.92
+      },
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance"
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Survival data still maturing. The trial was not powered for overall survival."
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Secondary analyses were descriptive."
+      },
+      "hypothesisTest": {
+        "pValue": 0.02
+      }
+    },
+    {
+      "id": "iml-augment-mzl-os-early",
+      "kind": "relative-effect",
+      "cohort": "iml-augment-mzl",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Secondary and exploratory end points, Appendix Tables A3 and A4",
+        "text": "In patients with FL, OS results favored lenalidomide plus rituximab (HR, 0.45; 95% CI, 0.22 to 0.92; P = .02; Appendix Table A3, online only), with 11 deaths with lenalidomide plus rituximab versus 24 with placebo plus rituximab. No difference was seen between groups in patients with MZL (HR, 2.89; 95% CI, 0.56 to 14.92), but with few events—five with lenalidomide plus rituximab versus two with placebo plus rituximab (Appendix Table A4, online only)."
+      },
+      "context": {
+        "location": "Secondary and exploratory end points, maturity",
+        "text": "Overall survival results are maturing, with an HR of 0.61 (95% CI, 0.33 to 1.13; Fig 2B; Table 2). Numerically fewer deaths in treated patients have been observed with lenalidomide plus rituximab versus placebo plus rituximab (15 v 26), although the trial was not powered to detect OS differences."
+      },
+      "measure": "hazard-ratio",
+      "group": "Lenalidomide with rituximab",
+      "referenceGroup": "Placebo with rituximab",
+      "estimate": 2.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 14.92
+      },
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance"
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Survival data still maturing. The trial was not powered for overall survival."
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Secondary analyses were descriptive."
+      }
+    },
+    {
+      "id": "iml-augment-grade34",
+      "kind": "reported-percentage",
+      "cohort": "iml-augment-safety",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Grade 3 to 4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Safety, grade 3 or 4 events",
+        "text": "More patients who received lenalidomide plus rituximab (69%) had at least one grade 3 or 4 adverse event compared with placebo plus rituximab (32%)."
+      },
+      "context": {
+        "location": "Safety, numbers treated and event window",
+        "text": "The safety population included 176 patients who received lenalidomide plus rituximab and 180 patients who received placebo plus rituximab. Of these, 174 patients who received lenalidomide plus rituximab (99%) and 173 who received placebo plus rituximab (96%) had any-grade adverse events within 28 days after last dose."
+      },
+      "assessment": "Treated safety population, adverse events through 28 days after last dose",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 69,
+          "denominator": 176
+        },
+        {
+          "group": "Placebo with rituximab",
+          "percent": 32,
+          "denominator": 180
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "iml-augment-fatal",
+      "kind": "observed-proportion",
+      "cohort": "iml-augment-safety",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Grade 5 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Safety, fatal events",
+        "text": "Fatal adverse events (grade 5) occurred in four patients (1%), two in each group (lenalidomide plus rituximab: arrhythmia and cardiopulmonary failure; placebo plus rituximab: general physical health deterioration and pneumonia)."
+      },
+      "context": {
+        "location": "Safety, numbers treated and event window",
+        "text": "The safety population included 176 patients who received lenalidomide plus rituximab and 180 patients who received placebo plus rituximab. Of these, 174 patients who received lenalidomide plus rituximab (99%) and 173 who received placebo plus rituximab (96%) had any-grade adverse events within 28 days after last dose."
+      },
+      "assessment": "Treated safety population, adverse events through 28 days after last dose",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "numerator": 2,
+          "denominator": 176
+        },
+        {
+          "group": "Placebo with rituximab",
+          "numerator": 2,
+          "denominator": 180
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      }
+    },
+    {
+      "id": "iml-augment-serious",
+      "kind": "reported-percentage",
+      "cohort": "iml-augment-safety",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Safety, serious events",
+        "text": "With lenalidomide plus rituximab, 45 patients (26%) had at least one serious adverse event versus 25 (14%) with placebo plus rituximab (Appendix Table A7, online only)."
+      },
+      "context": {
+        "location": "Safety, numbers treated and event window",
+        "text": "The safety population included 176 patients who received lenalidomide plus rituximab and 180 patients who received placebo plus rituximab. Of these, 174 patients who received lenalidomide plus rituximab (99%) and 173 who received placebo plus rituximab (96%) had any-grade adverse events within 28 days after last dose."
+      },
+      "assessment": "Treated safety population, adverse events through 28 days after last dose",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 26,
+          "numerator": 45,
+          "denominator": 176
+        },
+        {
+          "group": "Placebo with rituximab",
+          "percent": 14,
+          "numerator": 25,
+          "denominator": 180
+        }
+      ]
+    },
+    {
+      "id": "iml-augment-stop",
+      "kind": "reported-percentage",
+      "cohort": "iml-augment-safety",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Patients and Trial Treatment, dose changes and discontinuations",
+        "text": "In the safety population, the full treatment course was completed in 71% of patients with lenalidomide plus rituximab and 61% with placebo plus rituximab. Adverse events leading to dose interruptions were more common with lenalidomide plus rituximab than lenalidomide plus placebo (64% v 26%), reductions (26% v 3%), and discontinuations (9% v 5%)."
+      },
+      "context": {
+        "location": "Safety, numbers treated and event window",
+        "text": "The safety population included 176 patients who received lenalidomide plus rituximab and 180 patients who received placebo plus rituximab. Of these, 174 patients who received lenalidomide plus rituximab (99%) and 173 who received placebo plus rituximab (96%) had any-grade adverse events within 28 days after last dose."
+      },
+      "assessment": "During treatment, treated safety population",
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 9,
+          "denominator": 176
+        },
+        {
+          "group": "Placebo with rituximab",
+          "percent": 5,
+          "denominator": 180
+        }
+      ]
+    },
+    {
+      "id": "iml-augment-fl-os-2y",
+      "kind": "landmark-rate",
+      "cohort": "iml-augment-fl",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Secondary and exploratory end points, Appendix Tables A3 and A4",
+        "text": "Estimated 2-year survival probability in FL was 95% (95% CI, 90% to 98%) with lenalidomide plus rituximab and 86% (95% CI, 79% to 91%) with placebo plus rituximab (Appendix Table A3). Estimated 2-year survival in MZL was 82% (95% CI, 61% to 92%) with lenalidomide plus rituximab and 94% (95% CI, 77% to 98%) with placebo plus rituximab (Appendix Table A4)."
+      },
+      "context": {
+        "location": "Secondary and exploratory end points, maturity",
+        "text": "Overall survival results are maturing, with an HR of 0.61 (95% CI, 0.33 to 1.13; Fig 2B; Table 2). Numerically fewer deaths in treated patients have been observed with lenalidomide plus rituximab versus placebo plus rituximab (15 v 26), although the trial was not powered to detect OS differences."
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 95,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 90,
+            "upper": 98
+          }
+        },
+        {
+          "group": "Placebo with rituximab",
+          "percent": 86,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 79,
+            "upper": 91
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Follicular lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance"
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Early survival analysis without power for overall survival."
+      }
+    },
+    {
+      "id": "iml-augment-mzl-os-2y",
+      "kind": "landmark-rate",
+      "cohort": "iml-augment-mzl",
+      "population": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7035866/",
+        "location": "Secondary and exploratory end points, Appendix Tables A3 and A4",
+        "text": "Estimated 2-year survival probability in FL was 95% (95% CI, 90% to 98%) with lenalidomide plus rituximab and 86% (95% CI, 79% to 91%) with placebo plus rituximab (Appendix Table A3). Estimated 2-year survival in MZL was 82% (95% CI, 61% to 92%) with lenalidomide plus rituximab and 94% (95% CI, 77% to 98%) with placebo plus rituximab (Appendix Table A4)."
+      },
+      "context": {
+        "location": "Secondary and exploratory end points, maturity",
+        "text": "Overall survival results are maturing, with an HR of 0.61 (95% CI, 0.33 to 1.13; Fig 2B; Table 2). Numerically fewer deaths in treated patients have been observed with lenalidomide plus rituximab versus placebo plus rituximab (15 v 26), although the trial was not powered to detect OS differences."
+      },
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Lenalidomide with rituximab",
+          "percent": 82,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 61,
+            "upper": 92
+          }
+        },
+        {
+          "group": "Placebo with rituximab",
+          "percent": 94,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 77,
+            "upper": 98
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Marginal zone lymphoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "Relapsed or refractory follicular or marginal zone lymphoma without rituximab resistance"
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": false,
+        "note": "Early survival analysis without power for overall survival."
+      }
+    }
+  ],
+  "42438219": [
+    {
+      "id": "iml-sympatico-os-median",
+      "kind": "median-time-to-event",
+      "cohort": "iml-sympatico",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Final analysis, overall survival, Figure 1D",
+        "text": "At final analysis, death had occurred in 70 patients (52%) in the ibrutinib + venetoclax arm (1 additional death since the primary analysis, due to worsening of general conditions) and in 78 patients (59%) in the ibrutinib + placebo arm (3 additional deaths, 2 due to progression, 1 due to circulatory arrest). The hazard ratio for OS at final analysis was 0.83 (95% CI, 0.60–1.15; p = 0.2669), reinforcing the primary analysis outcome (Figure 1D). Median OS remained unchanged (44.9 months [95% CI, 31.9–NE] with ibrutinib + venetoclax vs. 38.6 months [95% CI, 25.2–52.6] with ibrutinib + placebo)."
+      },
+      "context": {
+        "location": "Opening study summary, final analysis cutoff",
+        "text": "Here, we report final analysis results from the SYMPATICO randomised phase with one additional year of follow‐up since primary analysis. At data cut‐off (31 July 2024), median (range) follow‐up was 61.3 months (0.1–71.4)."
+      },
+      "analysis": "secondary",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 61.3,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": true,
+        "note": "31 July 2024 cutoff. The trial reported 70 deaths with venetoclax and 78 with placebo."
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "median": 44.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 31.9,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "median": 38.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.2,
+            "upper": 52.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "iml-sympatico-grade3",
+      "kind": "reported-percentage",
+      "cohort": "iml-sympatico-safety",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Table 1, Grade ≥3 AEs, venetoclax then placebo with ibrutinib",
+        "text": "Grade ≥3 AEs 113 (84) 100 (76)"
+      },
+      "context": {
+        "location": "Table 1, safety population column headings",
+        "text": "AE, n (%) Ibrutinib + venetoclax, n = 134 Ibrutinib + placebo, n = 132"
+      },
+      "assessment": "During treatment and up to 30 days after the last dose, CTCAE version 4.03",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "percent": 84,
+          "numerator": 113,
+          "denominator": 134
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "percent": 76,
+          "numerator": 100,
+          "denominator": 132
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "iml-sympatico-serious",
+      "kind": "reported-percentage",
+      "cohort": "iml-sympatico-safety",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Table 1, Serious AEs, venetoclax then placebo with ibrutinib",
+        "text": "Serious AEs 88 (66) 80 (61)"
+      },
+      "context": {
+        "location": "Table 1, safety population column headings",
+        "text": "AE, n (%) Ibrutinib + venetoclax, n = 134 Ibrutinib + placebo, n = 132"
+      },
+      "assessment": "During treatment and up to 30 days after the last dose, CTCAE version 4.03",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "percent": 66,
+          "numerator": 88,
+          "denominator": 134
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "percent": 61,
+          "numerator": 80,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "iml-sympatico-stop",
+      "kind": "reported-percentage",
+      "cohort": "iml-sympatico-safety",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Adverse events leading to discontinuation of either or both study drugs",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Table 1, AEs leading to discontinuation, venetoclax then placebo with ibrutinib",
+        "text": "AEs leading to discontinuation 43 (32) 48 (36)"
+      },
+      "context": {
+        "location": "Table 1, safety population column headings",
+        "text": "AE, n (%) Ibrutinib + venetoclax, n = 134 Ibrutinib + placebo, n = 132"
+      },
+      "assessment": "During treatment and up to 30 days after the last dose, CTCAE version 4.03",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "percent": 32,
+          "numerator": 43,
+          "denominator": 134
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "percent": 36,
+          "numerator": 48,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "iml-sympatico-reduction",
+      "kind": "reported-percentage",
+      "cohort": "iml-sympatico-safety",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Adverse events leading to dose reduction",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Table 1, AEs leading to dose reduction, venetoclax then placebo with ibrutinib",
+        "text": "AEs leading to dose reduction 50 (37) 29 (22)"
+      },
+      "context": {
+        "location": "Table 1, safety population column headings",
+        "text": "AE, n (%) Ibrutinib + venetoclax, n = 134 Ibrutinib + placebo, n = 132"
+      },
+      "assessment": "During treatment and up to 30 days after the last dose, CTCAE version 4.03",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "percent": 37,
+          "numerator": 50,
+          "denominator": 134
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "percent": 22,
+          "numerator": 29,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "iml-sympatico-fatal",
+      "kind": "reported-percentage",
+      "cohort": "iml-sympatico-safety",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Adverse events leading to death",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Table 1, AEs leading to death, venetoclax then placebo with ibrutinib",
+        "text": "AEs leading to death 22 (16) 18 (14)"
+      },
+      "context": {
+        "location": "Table 1, safety population column headings",
+        "text": "AE, n (%) Ibrutinib + venetoclax, n = 134 Ibrutinib + placebo, n = 132"
+      },
+      "assessment": "During treatment and up to 30 days after the last dose, CTCAE version 4.03",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "percent": 16,
+          "numerator": 22,
+          "denominator": 134
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "percent": 14,
+          "numerator": 18,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "iml-sympatico-orr",
+      "kind": "reported-percentage",
+      "cohort": "iml-sympatico",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Overall response rate",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Final analysis, overall response rate",
+        "text": "The ORR (95% CI) remained unchanged and showed no statistically significant difference with ibrutinib + venetoclax versus ibrutinib + placebo (82% [75–88] vs. 74% [66–82]; rate ratio 1.10 [95% CI, 0.97–1.25]; p = 0.1279)."
+      },
+      "context": {
+        "location": "Opening study summary, final analysis cutoff",
+        "text": "Here, we report final analysis results from the SYMPATICO randomised phase with one additional year of follow‐up since primary analysis. At data cut‐off (31 July 2024), median (range) follow‐up was 61.3 months (0.1–71.4)."
+      },
+      "assessment": "Final analysis",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "percent": 82,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 75,
+            "upper": 88
+          }
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "percent": 74,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66,
+            "upper": 82
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1279,
+        "test": "Stratified Cochran–Mantel–Haenszel"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 61.3,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "iml-sympatico-pod24-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "iml-sympatico-pod24",
+      "population": "Relapsed or refractory mantle cell lymphoma in the randomised phase",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+        "location": "Results for prior early progression, median progression-free survival before Figure 1E citation",
+        "text": "In SYMPATICO, POD24 after first‐line therapy was identified (based on date of progression or start of next‐line therapy) in 52 vs. 55 patients in the ibrutinib + venetoclax versus ibrutinib + placebo arms. Among these patients, median (95% CI) PFS was 15.9 (7.3–29.5) vs. 11.0 (5.5–22.1) months"
+      },
+      "context": {
+        "location": "Opening study summary, follow-up of the full randomised cohort",
+        "text": "Here, we report final analysis results from the SYMPATICO randomised phase with one additional year of follow‐up since primary analysis. At data cut‐off (31 July 2024), median (range) follow‐up was 61.3 months (0.1–71.4)."
+      },
+      "subgroup": {
+        "definition": "Progression within 24 months after prior first-line treatment",
+        "basis": "observed-outcome",
+        "formedAt": "before-randomization",
+        "containedIn": "Relapsed or refractory mantle cell lymphoma in the randomised phase"
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Ibrutinib with venetoclax",
+          "n": 52,
+          "median": 15.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.3,
+            "upper": 29.5
+          }
+        },
+        {
+          "group": "Ibrutinib with placebo",
+          "n": 55,
+          "median": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": 22.1
+          }
+        }
+      ]
+    }
+  ]
+}

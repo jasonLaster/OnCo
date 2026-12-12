@@ -74,6 +74,7 @@ const NG101_CLAIMS = [
   "bsurg-arm-info", "bsurg-clear", "bsurg-delay", "bsurg-discuss", "bsurg-further", "bsurg-implant", "bsurg-margin",
   "bsurg-margin-change", "bsurg-omit", "bsurg-omit-rates", "bsurg-pmrt", "bsurg-pmrt-low", "bsurg-reconstruct",
   "bsurg-scan", "bsurg-schedule", "bsurg-share", "bsurg-stage", "bsurg-timing", "bsurg-trade", "bsurg-whole",
+  "tnbc-ng101-brca-testing", "tnbc-ng101-follow-up",
 ];
 const NG101_CARDS = [
   "breast-radiotherapy-decision#implant-15f", "breast-radiotherapy-decision#omit-rt", "breast-surgery-choice#ask-your-team", "breast-surgery-choice#axilla-clearance",
@@ -88,9 +89,12 @@ const NG101_CARDS = [
 
 const NG122_CLAIMS = [
   "nsclc-ng122-adjuvant-alectinib", "nsclc-ng122-adjuvant-atezolizumab", "nsclc-ng122-adjuvant-chemotherapy",
-  "nsclc-ng122-adjuvant-osimertinib", "nsclc-ng122-cardiac-thresholds",
-  "nsclc-ng122-durvalumab-after-chemoradiotherapy", "nsclc-ng122-lung-function-thresholds",
-  "nsclc-ng122-neoadjuvant-immunotherapy", "nsclc-ng122-radiotherapy-schedules", "nsclc-ng122-trimodality-timing",
+  "nsclc-ng122-adjuvant-osimertinib", "nsclc-ng122-cardiac-thresholds", "nsclc-ng122-chemoradiotherapy",
+  "nsclc-ng122-durvalumab-after-chemoradiotherapy", "nsclc-ng122-lobectomy", "nsclc-ng122-lung-assessment",
+  "nsclc-ng122-lung-function-thresholds", "nsclc-ng122-neoadjuvant-immunotherapy", "nsclc-ng122-nurse",
+  "nsclc-ng122-operative-risk", "nsclc-ng122-pet-ct", "nsclc-ng122-radical-rt", "nsclc-ng122-radiotherapy-schedules",
+  "nsclc-ng122-sabr", "nsclc-ng122-smoking", "nsclc-ng122-sublobar-or-sabr", "nsclc-ng122-thoracic-team",
+  "nsclc-ng122-trimodality-timing",
 ];
 const NG122_CARDS = [
   "lung-early-stage#assessed-by-both", "lung-early-stage#chemoradiotherapy-if-declining-surgery",
@@ -164,20 +168,20 @@ const NO_DATE = "No effective date appears in the quotes, labels or tool data we
 
 const RECORDS: RegulatoryRecordInput[] = [
   // ---- NICE guidelines: first publication, then the version the quotes were read from -----------------------------
-  { id: "nice-ng101-2018", authority: "NICE", identifier: "NG101", status: "superseded", inForceStatus: "guidance", effectiveDate: "2018", checkedOn: "2026-12-11",
+  { id: "nice-ng101-2018", authority: "NICE", identifier: "NG101", status: "superseded", inForceStatus: "guidance", effectiveDate: "2018", checkedOn: "2026-12-12",
     url: "https://www.nice.org.uk/guidance/ng101/chapter/Recommendations",
     summary: "NG101, early and locally advanced breast cancer, as first published: the label reads \"(2018, updated 2025)\".",
     affectedClaims: [], affectedToolCards: [] },
-  { id: "nice-ng101-2025-04", authority: "NICE", identifier: "NG101", status: "guidance", effectiveDate: "2025-04", checkedOn: "2026-12-11", supersedes: "nice-ng101-2018",
+  { id: "nice-ng101-2025-04", authority: "NICE", identifier: "NG101", status: "guidance", effectiveDate: "2025-04", checkedOn: "2026-12-12", supersedes: "nice-ng101-2018",
     url: "https://www.nice.org.uk/guidance/ng101/chapter/Recommendations",
     summary: "NG101 as checked: the tool label reads \"(updated April 2025)\" and the claim label \"(2018, updated 2025)\".",
     note: "The NICE overview page says the guideline was last reviewed on 11 September 2026 and that the recommendation on annual mammography will be updated.",
     affectedClaims: NG101_CLAIMS, affectedToolCards: NG101_CARDS },
-  { id: "nice-ng122-2019-03", authority: "NICE", identifier: "NG122", status: "superseded", inForceStatus: "guidance", effectiveDate: "2019-03", checkedOn: "2026-12-11",
+  { id: "nice-ng122-2019-03", authority: "NICE", identifier: "NG122", status: "superseded", inForceStatus: "guidance", effectiveDate: "2019-03", checkedOn: "2026-12-12",
     url: "https://www.nice.org.uk/guidance/ng122/chapter/Management",
     summary: "NG122, lung cancer, as first published: the label reads \"(March 2019, last updated March 2024)\".",
     affectedClaims: [], affectedToolCards: [] },
-  { id: "nice-ng122-2024-03", authority: "NICE", identifier: "NG122", status: "guidance", effectiveDate: "2024-03", checkedOn: "2026-12-11", supersedes: "nice-ng122-2019-03",
+  { id: "nice-ng122-2024-03", authority: "NICE", identifier: "NG122", status: "guidance", effectiveDate: "2024-03", checkedOn: "2026-12-12", supersedes: "nice-ng122-2019-03",
     url: "https://www.nice.org.uk/guidance/ng122/chapter/Management",
     summary: "NG122 as checked: \"last updated March 2024\" on the management and the diagnosis-and-staging chapters.",
     affectedClaims: NG122_CLAIMS, affectedToolCards: NG122_CARDS },
@@ -214,14 +218,14 @@ const RECORDS: RegulatoryRecordInput[] = [
     url: "https://www.nice.org.uk/guidance/ta476/chapter/1-Recommendations",
     summary: "TA476: nab-paclitaxel with gemcitabine is recommended for untreated metastatic pancreatic adenocarcinoma only if other combination chemotherapies are unsuitable and the company provides the discount agreed in the patient access scheme (label: September 2017).",
     affectedClaims: ["panc-nice-less-fit"], affectedToolCards: ["pancreatic-first-treatment#metastatic-less-fit"] },
-  { id: "nice-ta851-2022-12", authority: "NICE", identifier: "TA851", status: "recommended", effectiveDate: "2022-12", checkedOn: "2026-09-24",
+  { id: "nice-ta851-2022-12", authority: "NICE", identifier: "TA851", status: "recommended", effectiveDate: "2022-12", checkedOn: "2026-12-12",
     url: "https://www.nice.org.uk/guidance/ta851/chapter/1-Recommendations",
     summary: "TA851: pembrolizumab with chemotherapy, then alone after surgery, for high-risk early or locally advanced triple-negative breast cancer (label: December 2022).",
-    affectedClaims: [], affectedToolCards: ["tnbc-after-chemotherapy#no-pembro", "tnbc-after-chemotherapy#pembro-continues"] },
-  { id: "nice-ta886-2023-05", authority: "NICE", identifier: "TA886", status: "recommended", effectiveDate: "2023-05", checkedOn: "2026-09-24",
+    affectedClaims: ["tnbc-ta851-pembrolizumab"], affectedToolCards: ["tnbc-after-chemotherapy#no-pembro", "tnbc-after-chemotherapy#pembro-continues"] },
+  { id: "nice-ta886-2023-05", authority: "NICE", identifier: "TA886", status: "recommended", effectiveDate: "2023-05", checkedOn: "2026-12-12",
     url: "https://www.nice.org.uk/guidance/ta886/chapter/1-Recommendations",
     summary: "TA886: olaparib, alone or with endocrine therapy, for HER2-negative high-risk early breast cancer with germline BRCA1 or 2 mutations after chemotherapy (label: May 2023).",
-    affectedClaims: [], affectedToolCards: ["tnbc-after-chemotherapy#get-tested", "tnbc-after-chemotherapy#olaparib", "tnbc-after-chemotherapy#pcr-brca"] },
+    affectedClaims: ["tnbc-ta886-olaparib"], affectedToolCards: ["tnbc-after-chemotherapy#get-tested", "tnbc-after-chemotherapy#olaparib", "tnbc-after-chemotherapy#pcr-brca"] },
   { id: "nice-ta1052-2025-04-02", authority: "NICE", identifier: "TA1052", status: "terminated", effectiveDate: "2025-04-02", checkedOn: "2026-12-11",
     url: "https://www.nice.org.uk/guidance/ta1052",
     summary: "TA1052: NICE is unable to make a recommendation on NALIRIFOX for untreated metastatic pancreatic cancer because the company did not provide an evidence submission. The page reads \"Terminated: 2 April 2025\".",

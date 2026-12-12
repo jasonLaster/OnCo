@@ -1027,7 +1027,7 @@ describe("Wave 16A: hidden chemotherapy backbones (coAdministered)", () => {
       "bsurv-goserelin", "fl-obinutuzumab-chemo", "fl-rituximab-chemo", "gyn-cervical-pembrolizumab", "hcc-tace-durva", "hcc-tace-durva-bev",
       "mcl-triangle-ibrutinib-no-transplant", "mcl-triangle-ibrutinib-transplant", "mcl-triangle-transplant-control",
       "mcrc-doublet-bev", "mcrc-post-raf-chemo", "meso-durvalumab", "meso-no-surgery", "meso-pembro-epi", "meso-pembro-non", "meso-surgery",
-      "mtnbc-pembro-chemo", "oes-tisle", "opt-colon-dynamic", "opt-nsclc-durvalumab", "opt-nsclc-nivolumab", "opt-nsclc-pembrolizumab",
+      "mtnbc-pembro-chemo", "nsclc-early-radical-crt", "oes-tisle", "opt-colon-dynamic", "opt-nsclc-durvalumab", "opt-nsclc-nivolumab", "opt-nsclc-pembrolizumab",
       "ovrec-bevacizumab-with-chemotherapy", "ovrec-bevacizumab-with-platinum", "ovrec-secondary-cytoreductive-surgery", "panc-local-combination",
       "rectal-after-crt", "rectal-standard", "sclc-durvalumab-induction", "sclc-investigator-choice-chemotherapy", "siii-early", "um-investigators-choice",
     ]);

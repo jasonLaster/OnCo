@@ -8,7 +8,7 @@ import {
 } from "@/lib/reasoning/patient-safety";
 import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 import {
-  FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_STATEMENT, PREGNANCY_CONTRAINDICATED, pregnancyLabelStatus, ROUTE_LABELS,
+  COMBINATION_IDS, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_STATEMENT, PREGNANCY_CONTRAINDICATED, pregnancyLabelStatus, ROUTE_LABELS,
 } from "@/lib/reasoning/reproductive-safety";
 import { DIMENSIONS, type Situation } from "@/lib/reasoning/situation";
 import {
@@ -102,8 +102,8 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
     expect(shown).toBeGreaterThan(10);
   });
 
-  it("offers the ejection fraction where trametinib or ripretinib is given, and warns on a reduced one as the engine does (Wave 17B1)", () => {
-    const withDrug = decisionModels.filter((m) => m.options.some((o) => optionDrugs(o).some((d) => LVEF_LABELLED.includes(d))));
+  it("offers the ejection fraction where trametinib, ripretinib or ponatinib is given, and warns on a reduced one as the engine does (Wave 17B1/19B)", () => {
+    const withDrug = decisionModels.filter((m) => m.options.some((o) => optionDrugs(o).some((d) => CARDIAC_LVEF_LABELLED_DRUGS.includes(d))));
     expect(withDrug.length).toBeGreaterThan(1);
     for (const m of withDrug) {
       expect(safetyTogglesFor(liteOptions(m), m.situation as never, parents).map((t) => t.dimension), m.id).toContain("cardiacFunction");
@@ -139,7 +139,7 @@ describe("workbench safety across all declared backbones", () => {
     for (const m of decisionModels) {
       const options = liteOptions(m);
       for (const o of m.options) {
-        const drugs = [...new Set(safetyRegimens(o).flat())];
+        const drugs = [...new Set(safetyRegimens(o).flat())].filter(d => !COMBINATION_IDS.includes(d));
         if (!drugs.length) continue;
         const patient = { ...optionSituations(o)[0], pregnancyStatus: ["pregnant"], cyp2d6Comedication: ["strong-inhibitor"] };
         const expected = drugs.map(d => {
@@ -163,7 +163,7 @@ describe("workbench safety across all declared backbones", () => {
       { dimension, gate: "pregnancy-contraindicated", severity: "contraindicated", drugs: ["letrozole"] },
       { dimension, gate: "pregnancy-fetal-harm", severity: "hold", drugs: ["capecitabine", "oxaliplatin"] },
       { dimension, gate: "pregnancy-label-no-statement", severity: "warning", drugs: ["pacritinib"] },
-      { dimension, gate: "pregnancy-label-unchecked", severity: "hold", drugs: ["capox", "unread-drug"] },
+      { dimension, gate: "pregnancy-label-unchecked", severity: "hold", drugs: ["unread-drug"] },
     ]);
     const systemic = option(["fluorouracil"]);
     expect(alerts({ ...systemic, id: "bcc-fluorouracil" }, { pregnancyStatus: ["pregnant"] })).toEqual([

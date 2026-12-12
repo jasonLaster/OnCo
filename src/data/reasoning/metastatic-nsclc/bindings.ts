@@ -16,6 +16,8 @@ export const arms = {
   kn024: { assay: "PD-L1 IHC 22C3 pharmDx (TPS)", intervention: ["pembrolizumab"], comparator: ["carboplatin", "cisplatin", "gemcitabine", "pemetrexed", "paclitaxel"], regimen: "pembrolizumab-vs-platinum-doublet" },
   kn189: { intervention: ["pembrolizumab", "pemetrexed", "carboplatin", "cisplatin"], comparator: ["pemetrexed", "carboplatin", "cisplatin"], regimen: "add-pembrolizumab-to-pemetrexed-and-either-platinum" },
   kn407: { intervention: ["pembrolizumab", "carboplatin", "paclitaxel", "nab-paclitaxel"], comparator: ["carboplatin", "paclitaxel", "nab-paclitaxel"], regimen: "add-pembrolizumab-to-carboplatin-and-either-taxane" },
+  // PERSEE enrolled on local PD-L1 results. Retrospective central review was not required for
+  // eligibility and Table 1 gives no local clone: https://www.g-f-p-c.org/wp-content/uploads/2021/02/Pers%C3%A9eArticle.pdf
   persee: { intervention: ["pembrolizumab", "carboplatin", "cisplatin", "pemetrexed", "paclitaxel"], comparator: ["pembrolizumab"], regimen: "add-histology-specific-platinum-doublet" },
   // SITC lung guideline, https://pmc.ncbi.nlm.nih.gov/articles/PMC9157337/
   cm227: { assay: "PD-L1 IHC 28-8 pharmDx (tumour cells)", intervention: ["nivolumab", "ipilimumab"], comparator: doublets227, regimen: "dual-immunotherapy-vs-platinum-doublet" },

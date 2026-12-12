@@ -96,10 +96,12 @@ export const bindings: B[] = [
   ...atezolizumab(imp, "adverse-event")(["impower010-grade-3-4-trae-2021"]),
 
   ...bind(pearls, "disease-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-091-dfs-hr-itt-2022", "keynote-091-dfs-median-itt-2022"]),
-  ...bind(pearls50, "disease-free-survival", ["pembrolizumab"], [], "placebo")(["keynote-091-dfs-hr-tps-50-2022"]),
+  // PEARLS central testing, study design: https://asset.researchtopractice.com/2023/Webinar/YIR2022_Non-TargetedLung_Apr13.pdf#page=88
+  ...bind(pearls50, "disease-free-survival", ["pembrolizumab"], [], "placebo", "PD-L1 IHC 22C3 pharmDx (TPS)")(["keynote-091-dfs-hr-tps-50-2022"]),
   ...bind(pearls, "adverse-event", ["pembrolizumab"], [], "placebo")(["keynote-091-grade-3-ae-2022"]),
   ...bind(anvil, "disease-free-survival", ["nivolumab"], [], "observation")(["anvil-dfs-hr-itt-2026"]),
-  ...bind(anvil50, "disease-free-survival", ["nivolumab"], [], "observation")(["anvil-dfs-hr-pdl1-50-2026"]),
+  // EA5142 (ANVIL) central testing: https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/
+  ...bind(anvil50, "disease-free-survival", ["nivolumab"], [], "observation", "Dako PD-L1 IHC 28-8 (tumour cells)")(["anvil-dfs-hr-pdl1-50-2026"]),
 
   ...bind(cm816, "adverse-event", ["nivolumab"], [], "active")(["checkmate-816-grade-3-4-trae-2022"]),
   ...bind(cm816, "event-free-survival", ["nivolumab"], [], "active")(["checkmate-816-efs-hr-2022", "checkmate-816-efs-median-2022"]),

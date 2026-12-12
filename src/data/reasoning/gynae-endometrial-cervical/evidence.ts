@@ -137,6 +137,8 @@ for (const { arm, situation, endpoint, id, statement, subgroup, notes, earlier }
   });
   for (const line of evidence) bindings.push({
     result: line.result!, population: situation, endpoint, ...arms[arm], comparatorKind: "active",
+    // KEYNOTE-826 including the bevacizumab subgroups: https://pmc.ncbi.nlm.nih.gov/articles/PMC10722390/
+    assay: id.startsWith("k826-") && situation.cervicalCps ? "PD-L1 IHC 22C3 pharmDx (CPS)" : undefined,
   });
   const effect = current.estimate !== undefined;
   inputs.push({

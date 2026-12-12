@@ -300,7 +300,9 @@ function pdl1Checks(g: ArgumentGraph) {
     const branches = b ? situationBranches(b.population) : [];
     const typed = branches.some(s => Object.keys(s).some(d => /pdl1|Cps$|Tap$/i.test(d)));
     const population = "population" in result ? String(result.population) : "";
-    const gated = /\b(?:PD[- ]?L1|CPS|TPS|TAP)\b.{0,45}(?:[<>≥≤]|\d+\s*%|positive|negative|high|low)/i.test(population);
+    // PENELOPE-B (PMID 40139460) uses CPS-EG for stage, ER status and grade. The
+    // "positive nodes" that follow it do not turn it into a PD-L1 combined positive score.
+    const gated = /\b(?:PD[- ]?L1|CPS(?!\s*[-+–]\s*EG\b)|TPS|TAP)\b.{0,45}(?:[<>≥≤]|\d+\s*%|positive|negative|high|low)/i.test(population);
     if (!typed && !gated) continue;
     const method = "biomarker" in result && result.biomarker
       ? papers.get(pmid)?.biomarkerDefinitions?.find(d => d.name === result.biomarker)?.method : undefined;

@@ -21,7 +21,13 @@ export const arms = {
 
 function bind(arm: keyof typeof arms, population: Situation, endpoint: Endpoint, ...ids: string[]): ResultBindingInput[] {
   const comparatorKind = arm === "treated" ? "none" : ["key", "rat", "adj"].includes(arm) ? "placebo" : "active";
-  return ids.map(id => ({ result: "oes-" + id, population, endpoint, comparatorKind, ...arms[arm] }));
+  // KEYNOTE-590: https://www.merck.com/product/usa/pi_circulars/k/keytruda/keytruda_pi.pdf
+  // CheckMate 648 used tumour cells for these analyses: https://pmc.ncbi.nlm.nih.gov/articles/PMC11077338/
+  // RATIONALE-306 (BGB-A317-306), retrospective TAP: https://pmc.ncbi.nlm.nih.gov/articles/PMC13546845/
+  const assay = arm === "key" && population.oesophagealCps ? "PD-L1 IHC 22C3 pharmDx (CPS)"
+    : (arm === "nc" || arm === "ni") && population.pdl1TumourCells ? "PD-L1 IHC 28-8 pharmDx (tumour cells)"
+    : arm === "rat" && population.oesophagealTap ? "VENTANA PD-L1 SP263 (TAP)" : undefined;
+  return ids.map(id => ({ result: "oes-" + id, population, endpoint, comparatorKind, assay, ...arms[arm] }));
 }
 const os = "overall-survival";
 const pfs = "progression-free-survival";

@@ -1,3 +1,4 @@
+import { wave25ThoracicGynaeBackfill } from "./ingestion-backfill-wave25-thoracic-gynae-2026-12";
 import { REGULATORY_CLAIMS } from "./regulatory";
 import { incidentalGallbladder } from "./incidental-gallbladder";
 import { rccTreatment } from "./rcc-treatment";
@@ -169,6 +170,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
   const adds = [
     ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name], wave10hBreastBackfill[name], wave11iBreastBackfill[name],
     breastGynaeBackfill[name], giBackfill[name], ingestionBackfillThoracic[name], guMelHnsccBackfill[name], myeloidCnsSarcomaBackfill[name], hemeLymphoidBackfill[name],
+    wave25ThoracicGynaeBackfill[name],
     wave24TbgBackfill[name], wave24GiBackfill[name], wave24GmhBackfill[name], wave24HemeBackfill[name], wave24CsrBackfill[name],
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));
   const claims = [...slice.claims, ...adds.flatMap(a => a.claims)];

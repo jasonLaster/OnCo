@@ -181,9 +181,9 @@ const trials: TrialInput[] = [
     setting: "Lenalidomide-refractory myeloma after 1-3 prior lines: cilta-cel vs Pom-Vd or Dara-Pd",
     tldr: "The first randomised trial to show a CAR-T improves survival in myeloma, as early as second line.",
     summary: "CARTITUDE-4, trial NCT04181827 sponsored by Janssen and Legend and published in the New England Journal of Medicine in 2023, was the first randomised trial to show that a CAR-T improves survival in myeloma, as early as the second line. It randomised 419 lenalidomide-refractory patients after one to three prior lines to ciltacabtagene autoleucel or standard combinations, met its primary progression-free survival endpoint with a very large effect, showed an overall survival benefit at its second interim analysis (Lancet Oncology 2026) and far higher MRD negativity, and led to approval for patients with at least one prior line in April 2024. Whether CAR-T should replace transplant in the frontline, which CARTITUDE-5 and CARTITUDE-6 test, is the open question.",
-    result: "PFS HR 0.26; OS HR 0.55.",
+    result: "At 33.6 months of median follow-up, the hazard ratio was 0.29 for progression or death and 0.55 for death.",
     outcomes: [
-      { endpoint: "Progression-free survival", primary: true, arms: [{ name: "Cilta-cel", n: 208 }, { name: "Standard care", n: 211 }], hr: 0.26, ci: [0.18, 0.38], p: "<0.001", source: "https://www.nejm.org/doi/full/10.1056/NEJMoa2303379" },
+      { endpoint: "Progression-free survival", primary: true, unit: "months", arms: [{ name: "Cilta-cel", n: 208, note: "Median not reached" }, { name: "Standard care", n: 211, value: 11.8 }], hr: 0.29, ci: [0.22, 0.39], source: "https://doi.org/10.1016/S1470-2045(25)00653-9" },
       { endpoint: "Overall survival", arms: [{ name: "Cilta-cel" }, { name: "Standard care" }], hr: 0.55, ci: [0.39, 0.79], p: "0.0009", source: "https://doi.org/10.1016/S1470-2045(25)00653-9" },
     ],
     replication: "KarMMa-3 (ide-cel) showed a PFS benefit of similar direction but smaller size (HR 0.49) without a clear OS benefit.",

@@ -132,7 +132,7 @@ export const lymphomaGeneticSubtypePapers: PaperInput[] = [
     pathways: ["bcr-signalling"], technologies: ["wes-wgs", "ngs"], terms: ["cell-of-origin"],
     sections: ["diagnostics", "targeted-therapy", "drug-discovery"],
     bottlenecks: ["b-tumor-heterogeneity", "b-biomarker-validation", "b-trial-design"],
-    journals: ["nejm"], people: ["louis-staudt"], institutions: ["nci"], trials: ["phoenix", "arched"],
+    journals: ["nejm"], people: ["louis-staudt"], institutions: ["nci"], trials: ["phoenix-dlbcl", "arched"],
     related: ["paper-chapuy-molecular-subtypes-dlbcl-nat-med-2018", "paper-wright-lymphgen-genetic-subtypes-dlbcl-cancer-cell-2020", "paper-phoenix-ibrutinib-r-chop-non-gcb-dlbcl-jco-2019", "lymphoma-roadmap"] }),
 
   p({ id: "paper-wright-lymphgen-genetic-subtypes-dlbcl-cancer-cell-2020",
@@ -187,7 +187,7 @@ export const lymphomaGeneticSubtypePapers: PaperInput[] = [
     cancers: [CX.dlbcl, CX.nhl], drugs: ["ibrutinib", "rituximab", "cyclophosphamide", "doxorubicin", "vincristine", "prednisone"],
     targets: ["btk", "cd20"], pathways: ["bcr-signalling"], terms: ["r-chop", "cell-of-origin"],
     sections: ["targeted-therapy", "chemotherapy"], bottlenecks: ["b-negative-results", "b-aging-comorbidity", "b-biomarker-validation"],
-    journals: ["jco"], people: ["laurie-sehn", "peter-johnson"], trials: ["phoenix", "arched"],
+    journals: ["jco"], people: ["laurie-sehn", "peter-johnson"], trials: ["phoenix-dlbcl", "arched"],
     related: ["paper-schmitz-genetics-pathogenesis-dlbcl-nejm-2018", "paper-hans-immunohistochemistry-cell-of-origin-dlbcl-blood-2004", "lymphoma-roadmap"] }),
 ];
 

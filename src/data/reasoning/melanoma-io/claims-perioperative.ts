@@ -24,9 +24,9 @@ export const perioperativeClaims: ClaimInput[] = [
     regimen: NADINA_REGIMEN,
     evidence: [
       { result: "nadina-efs-hr-2024", direction: "supports", inference: "randomized-comparison",
-        applicability: { immature: "A median follow-up of 9.9 months; no later NADINA report was found in Europe PMC on 2026-12-11, and the abstract gives no overall survival." } },
+        applicability: {} },
       { result: "nadina-efs-12m-2024", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL,
-        applicability: { immature: "A 12-month landmark read at a median follow-up of 9.9 months." } },
+        applicability: {} },
     ],
   },
   {
@@ -39,7 +39,7 @@ export const perioperativeClaims: ClaimInput[] = [
       { result: "nadina-mpr-2024", direction: "supports", inference: "rate-description" },
       { result: "nadina-rfs-12m-by-response-2024", direction: "supports", inference: "prognostic-association",
         overlapNote: "The same neoadjuvant arm, grouped by the response the first line counts: it adds what each response class went on to, not a second cohort.",
-        applicability: { "post-randomization": "Groups formed at surgery by response to the neoadjuvant drugs; only those without a major response had adjuvant treatment, so the classes differ in treatment as well as in prognosis." } },
+        applicability: {} },
     ],
   },
   {
@@ -63,7 +63,7 @@ export const perioperativeClaims: ClaimInput[] = [
     regimen: S1801_REGIMEN,
     evidence: [
       { result: "s1801-efs-2y-2023", direction: "supports", inference: "randomized-comparison",
-        applicability: { clinicalStage: S1801_STAGE, melanomaPrimary: S1801_PRIMARY, immature: "A phase 2 trial read at a median follow-up of 14.7 months; no later report was found in Europe PMC on 2026-12-11." } },
+        applicability: { clinicalStage: S1801_STAGE, melanomaPrimary: S1801_PRIMARY } },
       { result: "s1801-efs-logrank-2023", direction: "supports", inference: "randomized-comparison", overlapNote: "The test over the whole curve for the same patients; the abstract gives no hazard ratio.",
         applicability: { clinicalStage: S1801_STAGE, melanomaPrimary: S1801_PRIMARY } },
     ],

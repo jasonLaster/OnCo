@@ -520,7 +520,7 @@ const trials: TrialInput[] = [
     replication: "Sheba study (Science 2021) concordant; randomised phase 2 trials (LND101 NCT06623461; Oslo NCT05286294) in progress.",
     cancers: ["melanoma"], drugs: ["pembrolizumab"], technologies: ["fmt-checkpoint-nonresponders", "microbiome-modulation-io", "checkpoint-inhibitor"], terms: ["gut-microbiome-diversity", "orr"], pathways: ["microbiome-tumour"], sections: [SEC, "immunotherapy"],
     bottlenecks: ["b-immunotherapy-response"], related: ["idea-microbiome-io-fmt", "idea-bio2-fmt-plus-checkpoint-phase3"],
-    links: [ct("NCT03341143"), doi("Davar et al. (Science 2021)", "10.1126/science.abf3363"), doi("Baruch et al., Sheba (Science 2021)", "10.1126/science.abb5920")], people: ["jennifer-wargo"] }),
+    links: [ct("NCT03341143"), doi("Davar et al. (Science 2021)", "10.1126/science.abf3363"), { label: "Separate Sheba study (Baruch et al., Science 2021)", url: "https://pubmed.ncbi.nlm.nih.gov/33303685/" }], people: ["jennifer-wargo"] }),
 
   trial({ id: "mimic-01", name: "MIMic-01: healthy-donor FMT plus anti-PD-1, first-line melanoma", nct: "NCT03772899", phase: "1", status: "active", yearReported: 2023, enrolled: 20, sponsor: "Centre hospitalier de l'Universite de Montreal / Lawson Health Research Institute",
     setting: "Untreated advanced melanoma: oral capsule FMT from healthy donors one week before, then with, nivolumab or pembrolizumab",

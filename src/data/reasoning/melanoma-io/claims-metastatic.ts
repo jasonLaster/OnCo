@@ -40,7 +40,7 @@ export const metastaticClaims: ClaimInput[] = [
     comparator: ["nivolumab"],
     evidence: [
       { result: "checkmate-067-os-hr-nivo-ipi-vs-nivo-10y", direction: "supports", inference: "randomized-comparison",
-        applicability: { imprecise: "The interval includes no difference; the claim states that a survival gain was not shown.", analysis: "Descriptive: the trial was not designed or powered to compare the two nivolumab arms.", melanomaPrimary: CM067_PRIMARY } },
+        applicability: { imprecise: "The interval includes no difference; the claim states that a survival gain was not shown.", melanomaPrimary: CM067_PRIMARY } },
       { result: "checkmate-067-os-10y", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL,
         applicability: { comparator: "The three-arm rates, bound to the comparison with ipilimumab; the claim reads the nivolumab arm's 37% from the same sentence.", melanomaPrimary: CM067_PRIMARY } },
     ],
@@ -55,7 +55,7 @@ export const metastaticClaims: ClaimInput[] = [
     comparator: ["nivolumab"],
     evidence: [
       { result: "checkmate-067-os-6-5y-braf-mutant", direction: "supports", inference: "randomized-subgroup",
-        applicability: { subgroup: "BRAF status was a stratification factor, so the arms are randomized within it; the 6.5-year abstract does not call the rates prespecified, and the 10-year report says its subgroup forest plots were.", analysis: "No interval or test is given for the two nivolumab arms; the rates are descriptive.", melanomaPrimary: CM067_PRIMARY } },
+        applicability: { subgroup: "BRAF status was a stratification factor, so the arms are randomized within it; the 6.5-year abstract does not call the rates prespecified, and the 10-year report says its subgroup forest plots were.", melanomaPrimary: CM067_PRIMARY } },
     ],
   },
   {
@@ -67,7 +67,7 @@ export const metastaticClaims: ClaimInput[] = [
     comparator: ["nivolumab"],
     evidence: [
       { result: "checkmate-067-grade3-4-trae-2015", direction: "supports", inference: "randomized-comparison",
-        applicability: { immature: "The first analysis; the 10-year report says no new safety signals were observed since the 5-year analysis, and OnCo has not read a later grade 3 or 4 rate.", melanomaPrimary: CM067_PRIMARY } },
+        applicability: { melanomaPrimary: CM067_PRIMARY } },
     ],
   },
   {
@@ -98,7 +98,7 @@ export const metastaticClaims: ClaimInput[] = [
     comparator: ["nivolumab"],
     evidence: [
       { result: "relativity-047-os-hr-5y", direction: "supports", inference: "randomized-comparison",
-        applicability: { analysis: "A prespecified 5-year analysis after the hierarchical test had been spent; the interval is not a test.", melanomaPrimary: REL_PRIMARY } },
+        applicability: { melanomaPrimary: REL_PRIMARY } },
       { result: "relativity-047-os-hr-3y", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL,
         applicability: { superseded: "The 3-year descriptive cut.", melanomaPrimary: REL_PRIMARY } },
       { result: "relativity-047-os-3y", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL, applicability: { melanomaPrimary: REL_PRIMARY } },

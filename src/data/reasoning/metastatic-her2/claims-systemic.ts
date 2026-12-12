@@ -22,7 +22,12 @@ export const systemicClaims: ClaimInput[] = [
   {
     id: "mher2-thp-pfs", kind: "effect", situation: firstClear, ...cleo, outcome: pfs,
     statement: "In first-line CLEOPATRA, adding pertuzumab to trastuzumab and docetaxel extended median progression-free survival from 12.4 to 18.5 months (hazard ratio 0.62).",
-    evidence: [{ ...randomized, result: "mher2-cleo-pfs" }],
+    evidence: [
+      { ...randomized, result: "mher2-cleo-pfs" },
+      { result: "cleopatra-pfs-hr-prior-trastuzumab-2012", direction: "disputes", inference: "randomized-subgroup",
+        applicability: { subgroup: "These patients had already received trastuzumab with chemotherapy before or after surgery." },
+        overlapNote: "This group contributed to the overall estimate. Its own interval includes no difference in progression-free survival." },
+    ],
   },
   {
     id: "mher2-thp-os", kind: "effect", situation: firstClear, ...cleo, outcome: os,
@@ -78,7 +83,15 @@ export const systemicClaims: ClaimInput[] = [
   {
     id: "mher2-climb-os", kind: "effect", situation: later, ...climb, outcome: os,
     statement: "After trastuzumab, pertuzumab and T-DM1, median survival in the final HER2CLIMB analysis was 24.7 months with tucatinib and 19.2 months with placebo, both with trastuzumab and capecitabine (hazard ratio 0.73).",
-    evidence: [{ ...randomized, result: "mher2-climb-os-final", applicability: climbStage }],
+    evidence: [
+      { ...randomized, result: "mher2-climb-os-final", applicability: climbStage },
+      { result: "mher2-climb-stable-os", direction: "disputes", inference: "randomized-subgroup",
+        applicability: {
+          subgroup: "The investigators classified brain metastases by their status at entry.",
+          analysis: "The analysis by stability of brain metastases was exploratory.",
+        },
+        overlapNote: "Patients with stable brain metastases also contributed to the overall estimate. Their interval allows both longer and shorter survival." },
+    ],
   },
   {
     id: "mher2-post-tdxd", kind: "rate", situation: later, intervention: triplet,

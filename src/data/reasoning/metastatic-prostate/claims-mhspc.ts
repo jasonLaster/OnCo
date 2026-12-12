@@ -16,8 +16,16 @@ const peace = { intervention: ["abiraterone", "docetaxel"], comparator: ["doceta
 export const mhspcClaims: ClaimInput[] = [
   {
     id: "mprost-chaarted-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
-    statement: "In CHAARTED, adding docetaxel to ADT lengthened overall survival across all volumes: the hazard ratio was 0.61 at the first report, 0.72 at a median 53.7 months and 0.78 (95% CI 0.66 to 0.93) at ten years.",
-    evidence: [assigned("chaarted-os-10y"), earlier("chaarted-os-2018"), earlier("chaarted-os-2015")],
+    statement: "In CHAARTED, adding docetaxel to ADT lengthened overall survival in the trial population as a whole: the hazard ratio was 0.61 at the first report, 0.72 at a median 53.7 months and 0.78 (95% CI 0.66 to 0.93) at ten years.",
+    evidence: [
+      assigned("chaarted-os-10y"), earlier("chaarted-os-2018"), earlier("chaarted-os-2015"),
+      { result: "chaarted-os-low-volume-2018", direction: "disputes", inference: "randomized-subgroup",
+        overlapNote: "The low-volume group is part of the original randomised population. In low-volume disease the interval includes both a survival gain and harm." },
+      { result: "chaarted-os-synchronous-low-volume-10y", direction: "disputes", inference: "randomized-subgroup",
+        overlapNote: "The ten-year analysis divides the same low-volume group by when metastases appeared. The interval includes no benefit when low-volume metastases were present at diagnosis." },
+      { result: "chaarted-os-metachronous-low-volume-10y", direction: "disputes", inference: "randomized-subgroup",
+        overlapNote: "The other part of the same low-volume group at ten years. For low-volume metastases after earlier treatment the estimate favours the control arm, but the interval includes no difference." },
+    ],
   },
   {
     id: "mprost-chaarted-high-volume", kind: "effect", situation: HIGH_VOLUME, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
@@ -83,7 +91,14 @@ export const mhspcClaims: ClaimInput[] = [
   {
     id: "mprost-arasens-os", kind: "effect", situation: MHSPC, outcome: outcome("overall-survival"), ...triplet,
     statement: "ARASENS found longer survival when darolutamide rather than placebo was added to ADT and docetaxel (hazard ratio 0.68, 95% CI 0.57 to 0.80).",
-    evidence: [assigned("arasens-os")],
+    evidence: [
+      assigned("arasens-os"),
+      { result: "arasens-os-low-volume", direction: "disputes", inference: "randomized-subgroup",
+        applicability: {
+          subgroup: "The report does not establish whether the volume analysis was prespecified.",
+        },
+        overlapNote: "These men are included in the full trial estimate. The low-volume estimate favours darolutamide, but its interval also allows no benefit or harm." },
+    ],
   },
   {
     id: "mprost-arasens-high-volume", kind: "effect", situation: HIGH_VOLUME, outcome: outcome("overall-survival"), ...triplet,

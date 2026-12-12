@@ -1212,6 +1212,75 @@ comparisons.push(
         open: [["acc-edp-mitotane", "acc-firmact-pfs-not-survival"]] })],
 );
 
+// Kaposi sarcoma. Four different diseases in one name: AIDS-related, after a transplant, classic and endemic. Each
+// keeps its own evidence, and single-group results stay labelled as such.
+const ksModel = "kaposi-sarcoma-decision";
+const ks = (...keys: string[]) => keys.map(k => `ks-${k}`);
+const ksOption = (key: string) => `ks-${key}`;
+const kaposi: Situation = { cancer: "kaposi-sarcoma" };
+const ksHiv: Situation = { ...kaposi, ksType: ["hiv-associated"] };
+const ksT1: Situation = { ...ksHiv, ksStage: ["t1"] };
+const ksTransplant: Situation = { ...kaposi, ksType: ["transplant-related"] };
+const ksClassic: Situation = { ...kaposi, ksType: ["classic"] };
+const ksArtLimited = ks("art-alone", "art-immediate-etoposide");
+const ksArtChemo = ks("art-pld", "art-paclitaxel", "art-liposomal-daunorubicin");
+const ksArtAdvancedOnly = ks("art-bleomycin-vincristine", "art-oral-etoposide");
+const ksGraftOptions = ks("immunosuppression-reduction", "sirolimus-switch");
+const ksCheckpoints = ks("pembrolizumab", "nivolumab-ipilimumab");
+const ksNonHiv = [...ks("local-therapy", "classic-pld", "classic-paclitaxel"), ...ksCheckpoints];
+
+boundaries.push(
+  ["ks-hiv-stage", "AIDS-related Kaposi sarcoma: when is HIV treatment alone the question, and when is chemotherapy?",
+    single(ksModel, { ...ksHiv, ksStage: ["t0"], ksArt: ["starting"] },
+      { applies: ksArtLimited, excludes: [...ksArtChemo, ...ksArtAdvancedOnly, ...ksGraftOptions, ...ksNonHiv, ksOption("pomalidomide")],
+        pair: ["ks-art-alone", "ks-art-immediate-etoposide", "ks-a5264-response"],
+        open: [["ks-art-alone", "ks-a5264-response-surrogate"]] }),
+    single(ksModel, ksT1,
+      { applies: [...ksArtChemo, ...ksArtAdvancedOnly], excludes: [...ksArtLimited, ...ksGraftOptions, ...ksNonHiv],
+        unknown: { "ks-pomalidomide": ["ksArt"] }, pair: ["ks-art-pld", "ks-art-paclitaxel", "ks-cianfrocca-orr"] }),
+    single(ksModel, { ...ksHiv, ksStage: ["t0"], ksArt: ["persisting-or-progressing"] },
+      { applies: [...ksArtChemo, ksOption("pomalidomide")], excludes: [...ksArtLimited, ...ksArtAdvancedOnly, ...ksNonHiv] })],
+  ["ks-transplant", "Kaposi sarcoma after an organ transplant: what changes, and what must not be offered?",
+    single(ksModel, { ...ksTransplant, ksGraft: ["kidney"] },
+      { applies: ksGraftOptions, excludes: [...ksArtLimited, ...ksArtChemo, ...ksArtAdvancedOnly, ...ksNonHiv, ksOption("pomalidomide")],
+        uncertainty: ["ks-sirolimus-switch", "ks-no-transplant-rct"],
+        open: [["ks-sirolimus-switch", "ks-stallone-remission-no-control"]] }),
+    single(ksModel, { ...ksTransplant, ksGraft: ["liver"] },
+      { applies: ks("immunosuppression-reduction"), excludes: [...ks("sirolimus-switch"), ...ksCheckpoints] })],
+);
+comparisons.push(
+  ["ks-a5263", "Advanced AIDS-related Kaposi sarcoma where resources are limited: what was compared with paclitaxel?",
+    single(ksModel, ksT1, { pair: ["ks-art-paclitaxel", "ks-art-bleomycin-vincristine", "ks-a5263-bv-pfs"],
+      open: [["ks-art-paclitaxel", "ks-a5263-bv-pfs-surrogate"]] }),
+    single(ksModel, ksT1, { pair: ["ks-art-paclitaxel", "ks-art-oral-etoposide", "ks-a5263-etop-pfs"],
+      open: [["ks-art-paclitaxel", "ks-a5263-etop-pfs-surrogate"]] }),
+    single(ksModel, ksT1, { pair: ["ks-art-pld", "ks-art-bleomycin-vincristine", "ks-stewart-orr"] })],
+  ["ks-immune-drugs", "Classic or endemic Kaposi sarcoma: what has only single-group evidence?",
+    single(ksModel, { ...ksClassic, ksExtent: ["extensive"], ksPriorSystemic: ["given"] },
+      { applies: [...ks("pomalidomide", "classic-pld", "classic-paclitaxel"), ...ksCheckpoints],
+        excludes: [...ksArtLimited, ...ksArtChemo, ...ksArtAdvancedOnly, ...ksGraftOptions, ...ks("local-therapy")],
+        uncertainty: ["ks-pembrolizumab", "ks-no-immune-drug-rct"],
+        open: [["ks-pomalidomide", "ks-pom-orr-no-control"], ["ks-pembrolizumab", "ks-delyon-orr-no-control"], ["ks-nivolumab-ipilimumab", "ks-zer-orr-no-control"]] }),
+    single(ksModel, { ...kaposi, ksType: ["endemic"], ksExtent: ["extensive"] },
+      { applies: ks("pomalidomide", "pembrolizumab"), excludes: ks("nivolumab-ipilimumab", "sirolimus-switch") }),
+    single(ksModel, { ...ksClassic, ksExtent: ["localised"] },
+      { applies: ks("local-therapy"), excludes: ks("classic-pld", "classic-paclitaxel", "pembrolizumab"),
+        unknown: { "ks-nivolumab-ipilimumab": ["ksPriorSystemic"] } })],
+);
+missing.push(
+  ["ks-type-unknown", "Kaposi sarcoma with the type, stage or organ not recorded: which choices can be judged?",
+    single(ksModel, kaposi,
+      { unknown: {
+        "ks-art-alone": ["ksType", "ksStage", "ksArt"], "ks-art-pld": ["ksType", "ksStage", "ksArt"],
+        "ks-art-bleomycin-vincristine": ["ksType", "ksStage"], "ks-immunosuppression-reduction": ["ksType"],
+        "ks-sirolimus-switch": ["ksType", "ksGraft"], "ks-pembrolizumab": ["ksType", "ksExtent"],
+        "ks-nivolumab-ipilimumab": ["ksType", "ksPriorSystemic"],
+      } }),
+    single(ksModel, ksHiv,
+      { unknown: { "ks-art-alone": ["ksStage", "ksArt"], "ks-art-paclitaxel": ["ksStage", "ksArt"] },
+        excludes: [...ksCheckpoints, ...ksGraftOptions] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

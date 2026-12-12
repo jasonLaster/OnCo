@@ -677,6 +677,20 @@ export const DIMENSIONS = {
   accStage: ["i-ii", "iii"],
   /** Whether platinum-based chemotherapy has been given, which the avelumab cohort required. */
   accPriorPlatinum: ["given", "not-given"],
+
+  // Kaposi sarcoma. The type of disease comes first: each has its own evidence, and a transplant patient must not be
+  // offered what was studied in people with intact immunity or with HIV.
+  ksType: ["hiv-associated", "transplant-related", "classic", "endemic", "other-iatrogenic"],
+  /** AIDS Clinical Trials Group tumour stage, used in HIV-associated disease. */
+  ksStage: ["t0", "t1"],
+  /** Whether antiretroviral therapy is only now starting, or the sarcoma has persisted or grown despite it. */
+  ksArt: ["starting", "persisting-or-progressing"],
+  /** How widespread classic or endemic disease is. */
+  ksExtent: ["localised", "extensive"],
+  /** Whether a systemic treatment has been given for the sarcoma before. */
+  ksPriorSystemic: ["none", "given"],
+  /** Which organ was transplanted; the sirolimus evidence is in kidney recipients. */
+  ksGraft: ["kidney", "liver", "lung", "other-organ"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1096,6 +1110,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   accKi67: { cancers: ["adrenocortical"] },
   accStage: { cancers: ["adrenocortical"] },
   accPriorPlatinum: { cancers: ["adrenocortical"] },
+  ksType: { cancers: ["kaposi-sarcoma"] },
+  ksStage: { cancers: ["kaposi-sarcoma"] },
+  ksArt: { cancers: ["kaposi-sarcoma"] },
+  ksExtent: { cancers: ["kaposi-sarcoma"] },
+  ksPriorSystemic: { cancers: ["kaposi-sarcoma"] },
+  ksGraft: { cancers: ["kaposi-sarcoma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

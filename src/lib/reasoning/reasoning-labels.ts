@@ -162,6 +162,12 @@ const DIMENSION_NAME: Record<string, string> = {
   accKi67: "Ki-67 index (adrenocortical carcinoma)",
   accStage: "ENSAT stage",
   accPriorPlatinum: "Prior platinum chemotherapy",
+  ksType: "Type of Kaposi sarcoma",
+  ksStage: "Tumour stage (AIDS-related Kaposi sarcoma)",
+  ksArt: "HIV treatment so far",
+  ksExtent: "How widespread the sarcoma is",
+  ksPriorSystemic: "Earlier systemic treatment for the sarcoma",
+  ksGraft: "Transplanted organ",
 };
 
 /**
@@ -192,6 +198,9 @@ const DIMENSION_VALUE_NAME: Record<string, Record<string, string>> = {
   accResectionMargin: { r0: "R0 (complete)", r1: "R1", rx: "RX (unknown)" },
   accKi67: { "10-or-less": "10% or less", "over-10": "Over 10%" },
   accStage: { "i-ii": "Stage I or II", iii: "Stage III" },
+  ksType: { "hiv-associated": "AIDS-related (HIV-associated)", "transplant-related": "After an organ transplant", "other-iatrogenic": "Caused by other immune-suppressing medicines" },
+  ksStage: { t0: "T0 (limited)", t1: "T1 (advanced)" },
+  ksArt: { starting: "Only now starting antiretroviral therapy", "persisting-or-progressing": "Persisting or growing despite antiretroviral therapy" },
 };
 
 /** A situation value as a reader reads it: `ros1-rearranged` → "ROS1 rearrangement", `not-pregnant` → "Not pregnant". */

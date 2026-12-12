@@ -663,6 +663,9 @@ export const DRUG_COMPONENTS: { readonly [drug: string]: readonly string[] } = {
   "bevacizumab-glioma": ["bevacizumab"],
   // The 7+3 induction regimen is cytarabine with an anthracycline, which may be daunorubicin or idarubicin.
   "cytarabine-7-3": ["cytarabine"],
+  // Liposomal formulations of an anthracycline: the same drug in a different carrier, so it counts as exposure to it.
+  "pegylated-liposomal-doxorubicin": ["doxorubicin"],
+  "liposomal-daunorubicin": ["daunorubicin"],
 };
 
 /** Every drug a drug id is made of, nearest first, not the drug itself. Empty for an id the registry does not list. */

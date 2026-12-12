@@ -1,0 +1,813 @@
+{
+ "9667262": [
+  {
+   "id": "ks-northfelt-orr",
+   "cohort": "ks-northfelt-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Overall response rate",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced AIDS-related Kaposi sarcoma",
+   "assessment": "during six cycles of treatment",
+   "groups": [
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 45.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37,
+      "upper": 54
+     }
+    },
+    {
+     "group": "Doxorubicin, bleomycin and vincristine",
+     "percent": 24.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 32
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Among 133 patients randomized to receive pegylated-liposomal doxorubicin, one achieved a complete clinical response and 60 achieved a partial response for an overall response rate of 45.9% (95% confidence interval [CI], 37% to 54%). Among 125 patients randomized to receive ABV, 31 achieved a partial response (24.8%; 95% confidence interval [CI], 17% to 32%). This difference was statistically significant (P < .001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9667262/"
+   }
+  }
+ ],
+ "9469358": [
+  {
+   "id": "ks-stewart-orr",
+   "cohort": "ks-stewart-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Response rate",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "HIV-related Kaposi sarcoma needing chemotherapy",
+   "assessment": "during six cycles of treatment",
+   "groups": [
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 58.7
+    },
+    {
+     "group": "Bleomycin and vincristine",
+     "percent": 23.3
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "A total of 121 patients received PLD and 120 patients the BV combination. The response to PLD was superior to BV: 58.7% versus 23.3% (P < .001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9469358/"
+   }
+  },
+  {
+   "id": "ks-stewart-discontinuation",
+   "cohort": "ks-stewart-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment ended early because of an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "HIV-related Kaposi sarcoma needing chemotherapy",
+   "assessment": "during six cycles of treatment",
+   "groups": [
+    {
+     "group": "Bleomycin and vincristine",
+     "percent": 26.7
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 10.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Patients who were randomized to receive BV, however, were more likely to terminate treatment early because of an adverse event (26.7% v 10.7%), and fewer completed the full six cycles of treatment (30.8% v 55.4%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9469358/"
+   }
+  }
+ ],
+ "8708728": [
+  {
+   "id": "ks-gill-orr",
+   "cohort": "ks-gill-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Overall response rate",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced AIDS-related Kaposi sarcoma",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Liposomal daunorubicin",
+     "percent": 25
+    },
+    {
+     "group": "Doxorubicin, bleomycin and vincristine",
+     "percent": 28
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "abstract",
+    "text": "The overall response rate (CR or partial response [PR]) was 25% (three CRs and 26 PRs) for DaunoXome and 28% (one CR and 30 PRs) for ABV. The difference in response rates was not statistically significant.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8708728/"
+   }
+  },
+  {
+   "id": "ks-gill-os",
+   "cohort": "ks-gill-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced AIDS-related Kaposi sarcoma",
+   "unit": "days",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Liposomal daunorubicin",
+     "median": 369
+    },
+    {
+     "group": "Doxorubicin, bleomycin and vincristine",
+     "median": 342
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.19
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The median survival time was 369 days for DaunoXome patients and 342 days for ABV patients (P = .19).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8708728/"
+   }
+  }
+ ],
+ "20564162": [
+  {
+   "id": "ks-cianfrocca-orr",
+   "cohort": "ks-cianfrocca-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Response rate",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced, symptomatic HIV-associated Kaposi sarcoma",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 56
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 46
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.49
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Comparing the paclitaxel and PLD arms revealed comparable response rates (56% vs 46%; P=.49), median progression-free survival (17.5 months vs 12.2 months; P=.66), and 2-year survival rates (79% vs 78%; P=.75), but somewhat more grade 3 to 5 toxicity for paclitaxel (84% vs 66%; P=.077).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20564162/"
+   }
+  },
+  {
+   "id": "ks-cianfrocca-pfs",
+   "cohort": "ks-cianfrocca-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced, symptomatic HIV-associated Kaposi sarcoma",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "median": 17.5
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "median": 12.2
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.66
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Comparing the paclitaxel and PLD arms revealed comparable response rates (56% vs 46%; P=.49), median progression-free survival (17.5 months vs 12.2 months; P=.66), and 2-year survival rates (79% vs 78%; P=.75), but somewhat more grade 3 to 5 toxicity for paclitaxel (84% vs 66%; P=.077).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20564162/"
+   }
+  },
+  {
+   "id": "ks-cianfrocca-os",
+   "cohort": "ks-cianfrocca-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Survival at 2 years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced, symptomatic HIV-associated Kaposi sarcoma",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 79
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 78
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.75
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Comparing the paclitaxel and PLD arms revealed comparable response rates (56% vs 46%; P=.49), median progression-free survival (17.5 months vs 12.2 months; P=.66), and 2-year survival rates (79% vs 78%; P=.75), but somewhat more grade 3 to 5 toxicity for paclitaxel (84% vs 66%; P=.077).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20564162/"
+   }
+  },
+  {
+   "id": "ks-cianfrocca-toxicity",
+   "cohort": "ks-cianfrocca-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 to 5 toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced, symptomatic HIV-associated Kaposi sarcoma",
+   "assessment": "during treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 84
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 66
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.077
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Comparing the paclitaxel and PLD arms revealed comparable response rates (56% vs 46%; P=.49), median progression-free survival (17.5 months vs 12.2 months; P=.66), and 2-year survival rates (79% vs 78%; P=.75), but somewhat more grade 3 to 5 toxicity for paclitaxel (84% vs 66%; P=.077).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20564162/"
+   }
+  }
+ ],
+ "32145827": [
+  {
+   "id": "ks-a5263-etop-pfs",
+   "cohort": "ks-a5263-etoposide",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival at week 48",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced AIDS-associated Kaposi sarcoma in resource-limited settings, starting antiretroviral therapy",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 48,
+    "unit": "weeks"
+   },
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Paclitaxel with antiretroviral therapy",
+     "percent": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32,
+      "upper": 67
+     },
+     "n": 59
+    },
+    {
+     "group": "Oral etoposide with antiretroviral therapy",
+     "percent": 20,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6,
+      "upper": 33
+     },
+     "n": 59
+    }
+   ],
+   "difference": {
+    "percentagePoints": -30,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -52,
+     "upper": -8
+    }
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The absolute differences in PFS were -30% (95% CI -52 to -8) for the comparison of paclitaxel plus ART (week 48 PFS 50%, 32 to 67; n=59) and etoposide plus ART (20%, 6 to 33; n=59), and -20% (-33% to -7%) for the comparison of paclitaxel plus ART (64%, 55 to 73; n=138) and bleomycin and vincristine plus ART (44%, 35 to 53; n=132).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32145827/"
+   }
+  },
+  {
+   "id": "ks-a5263-bv-pfs",
+   "cohort": "ks-a5263-bv",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival at week 48",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced AIDS-associated Kaposi sarcoma in resource-limited settings, starting antiretroviral therapy",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 48,
+    "unit": "weeks"
+   },
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Paclitaxel with antiretroviral therapy",
+     "percent": 64,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55,
+      "upper": 73
+     },
+     "n": 138
+    },
+    {
+     "group": "Bleomycin and vincristine with antiretroviral therapy",
+     "percent": 44,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35,
+      "upper": 53
+     },
+     "n": 132
+    }
+   ],
+   "difference": {
+    "percentagePoints": -20,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -33,
+     "upper": -7
+    }
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The absolute differences in PFS were -30% (95% CI -52 to -8) for the comparison of paclitaxel plus ART (week 48 PFS 50%, 32 to 67; n=59) and etoposide plus ART (20%, 6 to 33; n=59), and -20% (-33% to -7%) for the comparison of paclitaxel plus ART (64%, 55 to 73; n=138) and bleomycin and vincristine plus ART (44%, 35 to 53; n=132).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32145827/"
+   }
+  }
+ ],
+ "29365083": [
+  {
+   "id": "ks-a5264-response",
+   "cohort": "ks-a5264-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Response at 48 weeks",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Mild-to-moderate AIDS-associated Kaposi sarcoma, starting antiretroviral therapy",
+   "assessment": "at 48 weeks",
+   "analysis": "primary",
+   "nAnalysed": 163,
+   "groups": [
+    {
+     "group": "Antiretroviral therapy alone, etoposide if needed",
+     "percent": 30
+    },
+    {
+     "group": "Immediate oral etoposide with antiretroviral therapy",
+     "percent": 32.5
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.91
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Failure (53.8% vs 56.6%), stable (16.3% vs 10.8%), and response (30% vs 32.5%) did not differ between arms (as-needed vs immediate) among those with week 48 data potential (N = 163, P = .91).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29365083/"
+   }
+  },
+  {
+   "id": "ks-a5264-progression",
+   "cohort": "ks-a5264-itt",
+   "kind": "comparison-test",
+   "endpoint": "Time to Kaposi sarcoma progression",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Mild-to-moderate AIDS-associated Kaposi sarcoma, starting antiretroviral therapy",
+   "groups": [
+    "Immediate oral etoposide with antiretroviral therapy",
+    "Antiretroviral therapy alone, etoposide if needed"
+   ],
+   "referenceGroup": "Antiretroviral therapy alone, etoposide if needed",
+   "direction": "favoured immediate etoposide",
+   "hypothesisTest": {
+    "pValue": 0.021
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Time to KS progression (P = .021), KS-IRIS (P = .003), and KS response (P = .003) favored the immediate arm.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29365083/"
+   }
+  }
+ ],
+ "22395672": [
+  {
+   "id": "ks-kaart-response",
+   "cohort": "ks-kaart-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Overall Kaposi sarcoma response at 12 months",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "HIV-associated Kaposi sarcoma without symptomatic visceral disease or fungating lesions, untreated for HIV, South Africa",
+   "assessment": "12 months after starting antiretroviral therapy",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy alone",
+     "percent": 39
+    },
+    {
+     "group": "Antiretroviral therapy with chemotherapy",
+     "percent": 66
+    }
+   ],
+   "difference": {
+    "percentagePoints": 27,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 9,
+     "upper": 43
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.005
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Fifty-nine subjects were randomized to HAART and 53 to CXT; 12-month overall KS response was 39% in the HAART arm and 66% in the CXT arm (difference, 27%; 95% confidence interval, 9%-43%; P = 0.005).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22395672/"
+   }
+  },
+  {
+   "id": "ks-kaart-os",
+   "cohort": "ks-kaart-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Alive at 12 months",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "HIV-associated Kaposi sarcoma without symptomatic visceral disease or fungating lesions, untreated for HIV, South Africa",
+   "assessment": "at 12 months",
+   "groups": [
+    {
+     "group": "Both arms together",
+     "percent": 77
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.49
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At 12 months, 77% were alive (no survival difference between arms; P = 0.49)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22395672/"
+   }
+  }
+ ],
+ "15280789": [
+  {
+   "id": "ks-martin-response",
+   "cohort": "ks-martin-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Response at 48 weeks",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Moderate-advanced HIV-related Kaposi sarcoma, starting or changing antiretroviral therapy",
+   "assessment": "after 48 weeks",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy with pegylated liposomal doxorubicin",
+     "percent": 76
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "percent": 20
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Twenty-eight HIV patients either naive or failing highly active antiretroviral therapy (HAART)with moderate-advanced Kaposi's sarcoma (KS)were randomly chosen to initiate a new HAART regimen plus pegylated liposomal doxorubicin(PLD) or the new HAART regimen alone. After 48 weeks, better response rates were observed in the HAART plus PLD group (76% versus 20%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15280789/"
+   }
+  }
+ ],
+ "34862247": [
+  {
+   "id": "ks-pom-orr",
+   "cohort": "ks-pom-full",
+   "kind": "reported-percentage",
+   "endpoint": "Overall response rate",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Symptomatic Kaposi sarcoma with or without HIV",
+   "assessment": "on treatment",
+   "groups": [
+    {
+     "group": "Pomalidomide",
+     "percent": 71,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 51,
+      "upper": 87
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The overall response rate was 71%: 95% confidence interval (CI) 51%-87%. Twelve of 18 HIV-positive (67%; 95% CI, 41-87%) and 8 of 10 HIV-negative participants (80%; 95% CI, 44%-97%) had a response.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34862247/"
+   }
+  },
+  {
+   "id": "ks-pom-orr-hiv",
+   "cohort": "ks-pom-full-hiv",
+   "kind": "observed-proportion",
+   "endpoint": "Response with HIV",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Symptomatic Kaposi sarcoma with HIV, on antiretroviral therapy",
+   "assessment": "on treatment",
+   "groups": [
+    {
+     "group": "Pomalidomide, HIV positive",
+     "numerator": 12,
+     "denominator": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 41,
+      "upper": 87
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The overall response rate was 71%: 95% confidence interval (CI) 51%-87%. Twelve of 18 HIV-positive (67%; 95% CI, 41-87%) and 8 of 10 HIV-negative participants (80%; 95% CI, 44%-97%) had a response.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34862247/"
+   }
+  },
+  {
+   "id": "ks-pom-orr-hivneg",
+   "cohort": "ks-pom-full-hivneg",
+   "kind": "observed-proportion",
+   "endpoint": "Response without HIV",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Symptomatic Kaposi sarcoma without HIV",
+   "assessment": "on treatment",
+   "groups": [
+    {
+     "group": "Pomalidomide, HIV negative",
+     "numerator": 8,
+     "denominator": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44,
+      "upper": 97
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The overall response rate was 71%: 95% confidence interval (CI) 51%-87%. Twelve of 18 HIV-positive (67%; 95% CI, 41-87%) and 8 of 10 HIV-negative participants (80%; 95% CI, 44%-97%) had a response.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34862247/"
+   }
+  },
+  {
+   "id": "ks-pom-pfs",
+   "cohort": "ks-pom-full",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Symptomatic Kaposi sarcoma with or without HIV",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Pomalidomide",
+     "median": 10.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.6,
+      "upper": 15.7
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The median PFS was 10.2 months (95% CI: 7.6-15.7 months).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34862247/"
+   }
+  },
+  {
+   "id": "ks-pom-neutropenia",
+   "cohort": "ks-pom-full",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Symptomatic Kaposi sarcoma with or without HIV",
+   "assessment": "on treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Pomalidomide",
+     "percent": 50
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 neutropenia was noted among 50% of participants.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34862247/"
+   }
+  }
+ ],
+ "35279271": [
+  {
+   "id": "ks-delyon-orr",
+   "cohort": "ks-delyon-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Best overall response rate",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Classic or endemic Kaposi sarcoma with progressive skin disease needing systemic treatment, ECOG 0 to 1",
+   "assessment": "within 6 months",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 71,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44,
+      "upper": 90
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Two (12%) patients had a complete response, ten (59%) had a partial response, and five (29%) had stable disease as the best response within the 6-month treatment timeframe, with a best overall response rate of 71% (95% CI 44-90)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35279271/"
+   }
+  },
+  {
+   "id": "ks-delyon-ae",
+   "cohort": "ks-delyon-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Classic or endemic Kaposi sarcoma with progressive skin disease needing systemic treatment, ECOG 0 to 1",
+   "assessment": "on treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 13,
+     "denominator": 17
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Treatment-related adverse events occurred in 13 (76%) of 17 patients, including two grade 3 adverse events (one [6%] acute cardiac decompensation and one [6%] granulomatous reaction).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35279271/"
+   }
+  }
+ ],
+ "35339649": [
+  {
+   "id": "ks-zer-orr",
+   "cohort": "ks-zer-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Overall response rate",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Previously treated progressive classic Kaposi sarcoma",
+   "assessment": "by RECIST 1.1",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Nivolumab with ipilimumab",
+     "percent": 87
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow up of 24.4 months, overall response rate by RECIST v1.1 was 87%.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35339649/"
+   }
+  },
+  {
+   "id": "ks-zer-pfs6",
+   "cohort": "ks-zer-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival at 6 months",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Previously treated progressive classic Kaposi sarcoma",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nivolumab with ipilimumab",
+     "percent": 76.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 6- month and 12-month PFS rate was 76.5% and 58.8%, respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35339649/"
+   }
+  },
+  {
+   "id": "ks-zer-ae",
+   "cohort": "ks-zer-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 to 4 adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Previously treated progressive classic Kaposi sarcoma",
+   "assessment": "on treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Nivolumab with ipilimumab",
+     "percent": 22,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Only four patients (22%) experienced grade 3-4 adverse events.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35339649/"
+   }
+  }
+ ],
+ "15800227": [
+  {
+   "id": "ks-stallone-remission",
+   "cohort": "ks-stallone",
+   "kind": "observed-proportion",
+   "endpoint": "All skin lesions gone at 3 months",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Kidney-transplant recipients with biopsy-proven Kaposi sarcoma",
+   "assessment": "3 months after starting sirolimus",
+   "groups": [
+    {
+     "group": "Switch from cyclosporine to sirolimus",
+     "numerator": 15,
+     "denominator": 15
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Three months after sirolimus therapy was begun, all cutaneous Kaposi's sarcoma lesions had disappeared in all patients.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15800227/"
+   },
+   "context": {
+    "text": "We stopped cyclosporine therapy in 15 kidney-transplant recipients who had biopsy-proven Kaposi's sarcoma and began sirolimus therapy."
+   }
+  }
+ ]
+}

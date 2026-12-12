@@ -99,24 +99,22 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("registers twenty-seven compiled aids beside the nine hand-written ones, each at its own route", () => {
+  it("registers thirty-one compiled aids beside the nine hand-written ones, each at its own route", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
-      "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
-      "cll-treatment-decision", "dlbcl-treatment-decision", "gastric-gej-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "aml-mds-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
+      "cll-treatment-decision", "dlbcl-treatment-decision", "gastric-gej-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hr-positive-cdk46-adjuvant-decision",
-      "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-her2-decision",
+      "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision",
-      "myeloma-treatment-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision", "urothelial-treatment-decision",
+      "myeloma-treatment-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
-    expect(DECISION_TOOLS).toHaveLength(36);
+    expect(DECISION_TOOLS).toHaveLength(40);
     // Every decision model is on /tools/, compiled or as one of the nine hand-written aids, except the models named here
-    // with what stops them. The glioblastoma model's tumour-treating-fields option prints "Karnofsky score is at least
-    // 70", which no claim under it carries, so its card would fail "never prints a number" below until the slice cites it.
+    // with what stops them. In sclc-treatment-decision, sclc-limited-pci-with-mri and sclc-limited-mri cite only the
+    // absence claim sclc-limited-pci-survival-gap under uncertainties and carry no argumentsFor or argumentsAgainst, so
+    // their compiled cards carry no verbatim quotes until the slice cites a result or guideline statement on them.
     const notYet = [
-      "glioblastoma-1l-decision",
-      "tnbc-neoadjuvant-backbone-decision",
-      "metastatic-colorectal-decision",
-      "aml-mds-treatment-decision",
       "sclc-treatment-decision",
     ];
     expect(decisionModels.length - COMPILED_MODEL_IDS.length - notYet.length).toBe(CLASSIC_DECISION_TOOLS.length);

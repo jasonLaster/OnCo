@@ -16,6 +16,7 @@ export const decisions: DecisionModelInput[] = [{
         arg("local-choice", "Discuss this combination when both drugs can be given with radiation."),
         arg("act-local", "Adding chemotherapy reduced local treatment failure."),
         arg("act-relapse", "The difference in local and regional control persisted in longer follow-up."),
+        arg("act-cancer-death-claim", "ACT I found fewer deaths from anal cancer with combined treatment."),
         arg("rtog-colostomy", "The original US trial report found fewer colostomies than with the cisplatin induction strategy."),
         arg("rtog-dfs", "More people remained free of disease than with cisplatin before and during radiation."),
         arg("rtog-os", "Longer follow-up also favoured mitomycin over the strategy that delayed radiation."),
@@ -24,6 +25,8 @@ export const decisions: DecisionModelInput[] = [{
       ],
       argumentsAgainst: [
         arg("act-early", "Early side effects were more common than with radiotherapy alone."),
+        arg("act-fatal-5y-claim", "ACT I recorded treatment-related deaths in both groups."),
+        arg("act-os-hr-claim", "ACT I did not establish that adding chemotherapy prolonged overall survival."),
         arg("act-ii-blood", "Severe blood side effects were more common than with concurrent cisplatin."),
       ],
     },
@@ -37,7 +40,12 @@ export const decisions: DecisionModelInput[] = [{
       id: id("rt-alone"), label: "Radiotherapy alone as the ACT I comparison",
       appliesTo: s.local, intervention: arms.act.comparator,
       argumentsFor: [arg("act-early", "There were fewer early side effects without chemotherapy.")],
-      argumentsAgainst: [arg("act-local", "Local failure was more frequent."), arg("act-relapse", "More people had a local or regional relapse.")],
+      argumentsAgainst: [
+        arg("act-local", "Local failure was more frequent."),
+        arg("act-relapse", "More people had a local or regional relapse."),
+        arg("act-cancer-death-claim", "More participants died from anal cancer with radiotherapy alone."),
+        arg("act-os-hr-claim", "The overall survival comparison could not establish that the treatments were equivalent."),
+      ],
     },
     {
       id: id("retifanlimab-cp"), label: "First-line retifanlimab with carboplatin and paclitaxel",

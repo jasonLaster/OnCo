@@ -435,18 +435,35 @@
    "referenceGroup": "Gemcitabine",
    "estimate": 0.83,
    "confidenceInterval": {
+    "levelPercent": 95,
     "lower": 0.71,
     "upper": 0.98
    },
    "source": {
-    "section": "abstract",
-    "text": "The median OS was 29.5 months (27.5-32.1) for all patients, 28.4 months (25.2-32.0) in the gemcitabine group and 31.6 months (26.5-38.0) in the GemCap group (hazard ratio [HR], 0.83 [0.71 to 0.98]; P = .031)."
+    "section": "full-text",
+    "location": "Results, overall survival (Figure 2A)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11949205/",
+    "text": "A total of 732 patients were recruited into ESPAC4, of whom 367 were randomly assigned to the gemcitabine arm and 365 to the GemCap arm (Table 1). The median OS was 28.4 months (25.2-32.0) in the gemcitabine group and 31.6 months (26.5-38.0) in the GemCap group (HR, 0.83 [95% CI, 0.71 to 0.98]; χ2log-rank-1df = 4.66; P = .031; Fig 2A)."
    },
    "context": {
     "text": "Analysis was now carried out after a median follow-up of 104 months (101-108) and 566 deaths."
    },
    "timeOrigin": "randomization",
-   "supersedes": "panc-espac4-os-primary-hr"
+   "supersedes": "panc-espac4-os-primary-hr",
+   "hypothesisTest": {
+    "test": "Log-rank",
+    "pValue": 0.031,
+    "relation": "equal"
+   },
+   "maturity": {
+    "eventsObserved": 566
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 104,
+    "unit": "months"
+   },
+   "analysis": "primary"
   },
   {
    "kind": "median-time-to-event",

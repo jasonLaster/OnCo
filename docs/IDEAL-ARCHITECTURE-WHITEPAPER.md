@@ -1,27 +1,30 @@
 # Compiling oncology evidence into decisions people can check
 
-*Systems and epistemic architecture for OnCo. Milestone 19 is the reference point at `4667245cd`.
-The designs, acceptance tests and Waves 23 to 28 below are proposals. The
-[working-backwards announcement](VISION-PRESS-RELEASE.md) describes the intended reader experience.*
+*Evergreen systems and epistemic architecture for OnCo. This document defines the ideal end state and its invariants
+so that every corpus addition, engine change and evaluation can be designed by working backwards from the finished
+system. The [working-backwards announcement](VISION-PRESS-RELEASE.md) describes the reader experience this
+architecture delivers.*
 
-Read the [seven pillars](#the-seven-pillars) for the design, the
-[ingestion and evaluation programme](#full-text-ingestion-and-multicancer-evaluation-programme) for the
-measures, and [Waves 23 to 28](#waves-23-to-28) for the sequence of work.
+Read the [seven pillars](#the-seven-pillars) for the system design, the
+[full-text compilation and evaluation architecture](#full-text-compilation-and-multicancer-evaluation) for the
+corpus and evidence standards, and [working backwards from the release](#working-backwards-from-the-release) for
+the core bets, dependency order and governance rules.
 
 ## Executive thesis
 
 Treat oncology decision support as a **verifiable compilation problem over living primary literature**.
-Given a question, a record of care, a jurisdiction and an edition of the evidence, produce an answer whose
-claims a reader can challenge separately. When an input changes, show exactly which conclusions change, why
-they change and which ones stand.
+Given a clinical question, a record of care, a jurisdiction and a dated edition of the evidence, the system produces
+an answer whose claims a reader can challenge separately. When an input changes (a later survival cut, a revised
+label, a new biopsy or a change in kidney function), the compiler shows exactly which conclusions change, why they
+change and which ones stand.
 
 Consider a patient who cannot find a PD-L1 result after chemoradiotherapy. The
 [PACIFIC investigators](https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/) describe enrolment without a
 PD-L1 restriction. [NICE TA798, recommendation 1.1](https://www.nice.org.uk/guidance/ta798/chapter/1-Recommendations)
-specifies a PD-L1 threshold. Both statements can be true. If one Boolean answers *eligible?*, the system has
-already lost something a clinician needs to know.
+specifies a PD-L1 threshold. Both statements are true. If one Boolean answers *eligible?*, the system has already
+lost something a clinician and patient need to know.
 
-The proposed compiler returns separate findings for the following questions.
+The compiler therefore separates six distinct questions in every answer.
 
 | Reader's question | What must travel with the answer | What can change it |
 | --- | --- | --- |
@@ -32,472 +35,399 @@ The proposed compiler returns separate findings for the following questions.
 | What does the local authority say? | Jurisdiction, indication, conditions, date and verbatim clause | A change in scope, status or guidance |
 | What matters to the person? | Outcomes they value, burdens they wish to avoid, unresolved trade-offs | Their preferences |
 
-Editors own the interpretation. Software checks identities, constraints and dependencies. Patients and clinicians
-own the decision. Verification can establish that a conclusion follows the recorded rules and evidence. Reviewers
-must still judge whether the rules are sound and whether the evidence is complete.
+Editors own clinical interpretation. Software checks identities, constraints, lineage and dependencies. Patients and
+clinicians own the decision. Cryptographic and logical verification establishes that a conclusion follows the
+recorded rules and sources; independent clinical reviewers still judge whether the rules are sound and whether the
+underlying evidence is complete.
 
-## What Milestone 19 establishes
-
-The counts below are the supplied Milestone 19 measurements at `4667245cd`. The links identify the relevant
-implementations. The older [strategy review](REASONING-STRATEGY-REVIEW.md) records the failures that motivated
-the design. Its pilot counts belong to that earlier review.
-
-| Layer | Measured baseline | Boundary of the measurement |
-| --- | --- | --- |
-| Catalogue | 26,159 entities including 4,230 papers, 6,903 trials, 1,770 drugs and 476 cancers | 4,126/4,126 PubMed identifiers resolved, with 106 Crossref DOIs also checked. Identity resolution says nothing about how much text was read. |
-| [Reasoning registry](../src/data/reasoning/index.ts) | 63 slices, 68 decision models, 2,775 claims, 688 options and 920 inputs, 877 claim-backed | Slices and cancer records count different things. An input can cite a claim whose interpretation is contested. |
-| Sources | 291 live-verified FDA, EMA and NICE records and 72 protocol enrolment envelopes | A protocol can support several cohorts. A count of envelopes cannot be divided by a count of trials to give coverage. |
-| Delivery | 61 compiled aids, 9/9 classic aids served through the compiler, 5,043 verified Merkle proof bundles | A compiled aid can still depend on an incomplete extraction. A verified bundle can faithfully reproduce it. |
-
-The central risk is that every view can agree on the same incomplete answer. Success requires an independent
-check at each boundary, from document to measurement, measurement to inference, inference to patient context,
-and public output back to document.
+The central architectural risk in any compiled knowledge system is internal consistency over incomplete evidence:
+every surface can agree on the same thin extraction. The design prevents this by placing an independent check at
+every boundary: from primary document to structured measurement, measurement to argument, argument to whole-person
+clinical context, and rendered public output back to the original source.
 
 ## The seven pillars
 
-### 1. Compile primary reports and supplements
+### 1. Compile primary reports, supplements and protocols
 
-**End state.** A reader can select any figure and recover the cells, column headings, population, footnotes and
-analysis behind it. An editor can see what the team read, could not obtain, could not interpret or found absent.
-These are different states, even when none supplies a number.
+**Goal.** A reader can select any figure and recover the exact cells, column headings, population, footnotes and
+analysis behind it. An editor can see what the team read, could not obtain, could not interpret or found absent in
+the report. These are distinct states, even when none supplies a number.
 
-**Milestone 19.** The [result schema](../src/lib/paper-result.ts) already represents source and context spans,
-time origins, interaction tests, harms tables and model-based estimates. The
-[yield audit](../src/lib/reasoning/ingestion-yield.ts) found 11,677 results in 1,265 papers. Another 691
-trial papers had no extracted result. The audit includes randomised trials, non-randomised trials and
-meta-analyses in that queue. The [span verifier](../scripts/reasoning/verify-spans.ts) searches abstracts.
-Its `fulltext-or-table` outcome leaves verification against the full article outstanding.
+**Design and invariants.** Every trial family enters the corpus through a repeatable path from raw source bytes to
+structured measurements:
 
-**Build next.** Extend the [ingestion workflow](INGESTION-WORKFLOW.md) with a document inventory and a
-repeatable path from source bytes to result.
+1. **Resolve and group by trial family.** Resolve every publication through Europe PMC, PubMed or Crossref, read the
+   abstract and verify trial registration and study role. Group reports by trial and cohort, distinguishing the
+   primary paper, survival update, subgroup analysis, safety report, protocol, correction and pooled analysis.
+   Supplement the owning record rather than creating parallel copies.
+2. **Inventory full text and supplements.** Retrieve the full article as JATS XML from Europe PMC or PMC where open,
+   and inventory every linked supplement and protocol separately. Record version, URL, fetch date, access rights and
+   raw file digest. Retain permitted originals outside the public tree while keeping source identifiers, permitted
+   excerpts, locators and hashes in the public evidence record. Mark abstract-only, unavailable and unreadable
+   sources explicitly.
+3. **Locate exact cells and footnotes.** Bind every extracted value to an XML element or a supplementary file, page,
+   table, row, column path and footnote. Preserve each contiguous source span and its context span separately and
+   verify both against the source bytes. Reviewers check merged headings, denominators and signs against the
+   displayed table. Unreadable image tables stay open; values are never estimated from chart geometry.
+4. **One pairwise comparison per result.** When a trial has three or more arms, record each reported pairwise
+   comparison as its own result and binding. A study reporting A against C and B against C supplies no A against B
+   estimate. Preserve the analysis set, assignment versus treatment received, group and reference group, endpoint
+   definition, time origin, horizon, interval, statistical test and multiplicity plan.
+5. **Survival maturity and full harms.** For overall survival (OS), record events, follow-up, data cut, maturity,
+   crossover and subsequent therapy where reported. Keep randomised estimates distinct from adjusted estimates and
+   state the latter's assumptions. For harms, extract grade 3 or higher events, fatal events, serious events and
+   discontinuations by arm, attribution, denominator and observation window, keeping the authors' grade ranges
+   intact.
+6. **Subgroups, null strata and patient-reported outcomes.** Extract null strata alongside positive strata,
+   prespecification and the actual interaction test. An author's narrative statement about consistency is recorded
+   as such and never promoted into an interaction test. For quality of life and patient-reported outcomes, retain
+   the instrument, direction, time point, baseline, completion by arm and missing-data method; record a
+   meaningful-change threshold only when the source states one.
+7. **Comparable supersession.** Link a later cut with `supersedes` only when it answers the same question: matching
+   cohort, contrast, endpoint family, time origin, landmark and analysis. Preserve distinct landmarks and sibling
+   subgroups; route incompatible estimates to review. Current claims cite the latest comparable cut while earlier
+   cuts remain accessible as history.
 
-1. Resolve the publication through Europe PMC or Crossref, read the abstract and check the trial registration
-   and study role. Group reports by trial and cohort. Distinguish the main paper, update, subgroup, safety
-   analysis, protocol, correction and pooled analysis. Supplement the record that owns each measurement.
-2. Retrieve the full article as JATS XML from Europe PMC or PMC where available. Inventory every linked
-   supplement and protocol separately. Record version, URL, fetch date, access rights and raw file digest.
-   Retain permitted originals outside the public tree. Keep source identifiers, permitted excerpts, locators
-   and hashes in the public evidence record. Record abstract-only, unavailable and unreadable sources explicitly.
-3. Resolve the XML element or the supplementary file, page, table, row, column path and footnote. Preserve
-   each contiguous span separately, including the context. Check both against the source. A reviewer checks
-   merged headings, denominators and signs against the displayed table. Unreadable images stay open. Never
-   estimate a value from the height of a bar.
-4. Give each reported pairwise comparison its own result and binding. A study reporting A against C and B
-   against C supplies no A against B estimate. Preserve the analysis set, assignment or treatment received,
-   group and reference group, endpoint definition, time origin, horizon, interval, test and multiplicity plan.
-5. For overall survival (OS), record events, follow-up, cut, maturity, crossover and subsequent treatment where
-   reported. Keep the randomised estimate distinct from an adjusted estimate and state the latter's assumptions.
-   For harms, extract grade 3 or higher, fatal events, serious events and discontinuations by arm, attribution,
-   denominator and observation window. Keep the authors' grade ranges intact.
-6. Extract null strata alongside positive strata, prespecification and the actual interaction test. An author's
-   statement about consistency can be recorded without a test. It cannot supply one. For patient-reported
-   outcomes and quality of life, retain the instrument, direction, time point, baseline, completion by arm
-   and missing-data method. Record a meaningful-change threshold only when the source gives it.
-7. Link a later cut with `supersedes` only for the same question. Check cohort, contrast, endpoint, clock,
-   landmark and analysis. Preserve distinct landmarks and sibling subgroups. Route incompatible estimates
-   to review. Point current claims to the latest comparable cut and keep earlier values accessible as history.
-
-**Acceptance test.** Start with the existing [stage III lung model](../src/data/reasoning/nsclc-stage3/decision.ts)
-and its `siii-pacific` option. For a proposed safety line, locate
-[PACIFIC Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/#T1), the grade 3/4 row, the columns for
-unknown PD-L1 status and the durvalumab and placebo denominators. Bind the all-cause counts to the people
-who received treatment and keep the event window. Swapping adjacent columns, dropping the window footnote or
-relabelling the row as all events of grade 3 or higher must fail even when every digit occurs in the article.
+**Acceptance test.** For a safety line on a stage III lung cancer card, trace the figure to
+[PACIFIC Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/#T1), the grade 3/4 row, the unknown PD-L1
+columns, both treatment-received denominators and the observation-window footnote. Swapping adjacent columns,
+dropping the window footnote or relabelling the row as all events of grade 3 or higher must fail verification even
+when every digit appears somewhere in the article.
 
 ### 2. Keep the argument open to challenge
 
-**End state.** The semi-formal kernel can explain why a claim applies, why its certainty fell and what evidence
-would change it. A conclusion can remain disputed. Two options can remain incomparable.
+**Goal.** The semi-formal epistemic kernel explains why a claim applies, why its certainty fell and what evidence
+would change it. A conclusion can remain disputed, and two options can remain incomparable.
 
-**Milestone 19.** [Situation](../src/lib/reasoning/situation.ts) represents populations in a controlled
-vocabulary. [ArgumentGraph](../src/lib/reasoning/argument.ts) compares bindings with claims, follows premises
-and counts connected groups of supporting results linked by shared cohorts. The
-[reasoner](../src/lib/reasoning/reasoner.ts) records GRADE-style downgrades, checks comparisons and audits
-supersession. `AtomicValues` accepts strings and numbers by key. A binding can name an assay in text.
-Neither representation alone establishes how, when or on which specimen a value was measured.
+**Design and invariants.** The kernel enforces six explicit contracts:
 
-**Build next.** Give the kernel the following explicit contracts.
-
-- **Population.** Treat the `Situation` lattice as sets of possible clinical states, ordered by inclusion.
-  The meet is their intersection. Preserve disjunctions as unions of complete branches so that a false
-  match cannot be assembled from incompatible branches. An omitted criterion leaves a study branch
-  unrestricted on that dimension. An omitted patient answer leaves the fact unknown. A missing protocol
-  clause leaves its scope unverified. Reject contradictory facts for reconciliation before matching.
-  A complete match on any branch suffices for situation fit. Contradiction on every branch excludes.
-  Otherwise return the unresolved dimensions of the viable branches.
-- **Measurement.** Associate each atomic value with a quantity, unit, time, specimen, site, method, source
-  and validity status. Store the PD-L1 clone, scoring system, cell population and cut separately. Require
-  explicit evidence for interchangeability. Keep germline and tumour results distinct. Preserve HER2
-  immunohistochemistry (IHC) 2+ pending in situ hybridisation (ISH), discordant mismatch repair and
-  microsatellite tests, and partial DNA/RNA fusion results as unresolved where the branch needs confirmation.
-  Name the missing test. Never turn an untested result into a negative one.
-- **Argument.** Bind each result to population, arms, regimen, assay, endpoint and clock. Record support or
-  dispute, inference type and a note for each gap. A translation to another setting needs a premise and
-  explicit assumption. An absence claim needs a dated search, its scope and what was found. A failed fetch
-  establishes a gap in access.
+- **Population lattice.** Represent clinical populations as sets of states ordered by inclusion, with meet as
+  intersection. Preserve disjunctions as unions of complete branches so a false match can never be assembled from
+  incompatible branches. An omitted criterion leaves a study branch unrestricted on that dimension; an omitted
+  patient answer leaves the fact unknown; a missing protocol clause leaves its scope unverified. Contradictory
+  patient facts trigger reconciliation before matching. A complete match on any branch yields `applies`;
+  contradiction on every branch yields `ineligible`; otherwise return `undetermined` with the unresolved dimensions
+  of the viable branches.
+- **Measurement provenance.** Associate each atomic value with a quantity, unit, time, specimen, site, assay method,
+  source and validity status. Store PD-L1 antibody clone, scoring system, cell population and threshold separately,
+  requiring explicit evidence for interchangeability. Keep germline and tumour genetics distinct. Hold equivocal
+  HER2 immunohistochemistry (IHC) 2+ pending in situ hybridisation (ISH), discordant mismatch repair and
+  microsatellite tests, and partial DNA/RNA fusion calls as `undetermined` wherever confirmation is required, naming
+  the missing test. Never turn an untested result into a negative one.
+- **Typed argumentation.** Bind every result to population, arms, regimen, assay, endpoint and clock. Record support
+  or dispute, inference type and an explicit applicability note for every gap between trial population and claim
+  scope. Extrapolation to another setting requires a stated premise and assumption. An absence-of-evidence claim
+  requires a dated search, its scope and what was found; a failed fetch records an access gap, not absence of
+  evidence.
 - **Independence and certainty.** Resolve nested, pooled and partially overlapping cohorts before counting
-  independent support. Disclose uncertain overlap. A follow-up cannot replicate its own trial. Show the
-  starting design, risk of bias, inconsistency, indirectness, imprecision and inherited limitations, each
-  with a reason and evidence keys. Distinguish certainty about an observed rate from certainty about a
-  comparative effect. Recheck uncontrolled evidence flagged by the [contradiction audit](../src/lib/reasoning/contradictions.ts).
-- **Objections.** A rebutting defeater disputes the conclusion, an undermining one challenges a source or
-  premise, and an undercutting one challenges the inference. Keep open and accepted residual doubts visible.
-  Resolution requires evidence. Reopen affected conclusions when that evidence changes.
-- **Choice.** Put survival, symptoms, serious harms, time in care and treatment burden side by side. Preserve
-  the direction and certainty of each comparison. Show direct superiority only for an identifiable, supported
-  contrast. Label indirect evidence and its assumptions. Where comparable, retain all options for which no
-  alternative is at least as good on every selected outcome and better on one. Unknown outcomes block that
-  conclusion. Preferences can change the display order. They cannot alter a grade or cancel a safety finding.
+  independent replication, disclosing uncertain overlap. A later follow-up cannot replicate its own trial. Compute
+  GRADE-style certainty transparently from starting design, risk of bias, inconsistency, indirectness, imprecision
+  and inherited premise limitations, each with explicit reasons and evidence keys. Distinguish certainty about an
+  observed rate from certainty about a comparative effect, and prevent uncontrolled single-arm cohorts from being
+  graded as comparative certainty.
+- **Structured objections.** Distinguish rebutting defeaters (disputing the conclusion), undermining defeaters
+  (challenging a source or premise) and undercutting defeaters (challenging the inference). Keep both open and
+  accepted residual doubts visible. Resolving a defeater requires cited evidence, and withdrawing or changing that
+  evidence automatically reopens dependent conclusions.
+- **Multi-objective choice.** Display survival, symptoms, serious harms, time in care and treatment burden side by
+  side, preserving direction and certainty for every comparison. Show direct superiority only for an identifiable,
+  randomised contrast on co-applicable populations; label indirect comparisons and their assumptions. Where options
+  are comparable, retain all Pareto-undominated choices on the selected outcomes, blocking dominance whenever a
+  chosen outcome is unknown. Patient preferences reorder presentation and highlight trade-offs; they never alter an
+  evidence grade or suppress a safety finding.
 
-**Acceptance test.** Add a second report of the same cohort, an exploratory stratum and an uncontrolled series.
-None may manufacture independent replication or a head-to-head result. Resolve a disputed premise, then
-withdraw its supporting source. Every dependent explanation must show the reopened doubt.
+**Acceptance test.** Adding a second report of the same cohort, an exploratory subgroup or an uncontrolled series
+never manufactures independent replication or a head-to-head ranking. Resolving a disputed premise and then
+withdrawing its supporting source automatically reopens the objection on every dependent explanation.
 
 ### 3. Replay care and check the whole person
 
-**End state.** A board can replay a sequence of visits and explain the change between them. It can also hold
-the clinical facts fixed and replay a new edition of the literature. Those two questions need separate clocks.
+**Goal.** A tumour board can replay a sequence of clinic visits and explain what changed between them, and can
+separately hold clinical facts fixed while replaying a new edition of the literature.
 
-**Milestone 19.** [Decision evaluation](../src/lib/reasoning/decision.ts) already accepts measured facts and
-prior lines. [Plan validation](../src/lib/reasoning/reasoner.ts), [patient safety](../src/lib/reasoning/patient-safety.ts),
-[acquired resistance](../src/lib/reasoning/acquired-resistance.ts) and the [tumour board](../src/lib/reasoning/tumor-board.ts)
-check different parts of the history. [Historical evidence replay](../src/lib/reasoning/as-of.ts) works at
-publication-year precision. The [browser safety implementation](../src/components/ReasoningWorkbenchSafety.ts)
-has separate lists and rules. Eval v6 passed 267/270 checks. The v10 inducer and inhibitor probe passed
-118/278 observations.
+**Design and invariants.**
 
-**Build next.** Keep an ordered, local event history of observations, treatment starts and stops, reasons for
-stopping, response, progression, toxicity, new specimens, procedures and radiotherapy fields. Each event has
-an effective time and a time it became known. A correction points to the original event. At each visit,
-derive active medicines, earlier exposure by drug, class and payload, cumulative exposure where known,
-time since treatment, resistance evidence and unresolved facts. Never infer class exhaustion from exposure
-alone. Test progression, intolerance and completion as distinct histories. Reconcile conflicting or stale
-measurements before using them.
+- **Bitemporal care timeline.** Maintain an ordered, local-only event history of observations, treatment starts and
+  stops, reasons for stopping, responses, progressions, toxicities, new specimens, procedures and radiotherapy
+  fields. Each event carries an effective clinical time and a time it became known; corrections point to the
+  original event rather than overwriting it. At each visit, derive active medicines, prior exposure by drug, class
+  and payload, cumulative exposure where known, treatment-free intervals, resistance evidence and unresolved facts.
+  Never infer class exhaustion from exposure alone: progression, intolerance and planned completion are distinct
+  clinical histories. Reconcile stale or conflicting measurements before using them.
+- **Single-source mechanistic safety.** Compile every reviewed safety rule once and execute the identical rule set
+  in both the build-time reference evaluator and the browser. Each rule specifies product, formulation, route,
+  treatment phase, co-administered backbone regimen, exposure window, required measurement and verbatim source
+  clause, outputting the affected option, triggering facts, severity, missing checks, required clinical review and
+  basis.
 
-Compile each reviewed safety rule once. Its inputs identify the product, formulation, treatment phase,
-co-administered regimen, exposure window, required measurement and source clause. Its outputs name the
-affected option, triggering facts, severity, missing checks, clinical review needed and basis.
-
-| Rule family | Required distinction | Failure to test |
+| Rule family | Required distinction | Failure mode prevented |
 | --- | --- | --- |
-| Drug interactions | Substrate, interacting medicine, mechanism, direction and strength. Cover CYP3A4 inducers and inhibitors, CYP2D6, P-gp, CYP2C8, CYP1A2, acid reducers and explicit warfarin INR instructions. | An interacting drug inside a combination escapes a check that fires for the same separate prescription. A generic anticoagulant is silently treated as warfarin. |
-| Organ and blood counts | Product-specific renal and hepatic measures, units, strict or inclusive cut, baseline or cycle, and neutrophil and platelet floors. Keep creatinine clearance and eGFR distinct, and Child-Pugh class separate from bilirubin measures. | A band straddling a threshold passes. A protocol exclusion or adverse event rate becomes a dosing rule. |
-| Comorbidity and prior care | Relevant cardiac, pulmonary, neurological and infection history, prior exposure, pregnancy, fertility and radiotherapy site, field overlap and timing. | A warning disappears on a later line. A pelvic rule fires for an unrelated site. Missing dose or field history becomes reassurance. |
-| Transferability | Quote protocol limits by cohort, including age, performance scale, kidney and cardiac function and central nervous system involvement. Keep recorded entry criteria distinct from who enrolled and who entered an analysis. | An exclusion becomes a contraindication. One registration supplies another trial's bounds in a pooled cohort. |
+| Drug interactions | Substrate, interacting medicine, mechanism, direction and strength across CYP3A4 inducers and inhibitors, CYP2D6, P-gp, CYP2C8, CYP1A2, acid reducers and explicit warfarin INR monitoring instructions. | An interacting drug inside a combination escapes a check that fires for the same separate prescription; a generic anticoagulant is silently treated as warfarin. |
+| Organ and blood counts | Product-specific renal and hepatic measures, units, strict versus inclusive thresholds, baseline versus cycle rules, and neutrophil and platelet floors. Keep creatinine clearance distinct from eGFR, and Child-Pugh class distinct from bilirubin thresholds. | A coarse band straddling a drug-specific threshold misses a restriction; a trial exclusion or adverse event rate is mistaken for a dosing rule. |
+| Comorbidity and prior care | Cardiac, pulmonary, neurological and infection history, prior exposure, pregnancy, fertility, lactation and radiotherapy anatomical site, field overlap and timing. | A warning disappears on a later line; a pelvic radiation contraindication fires for an unrelated site or stays silent on an unnamed radiation field; missing dose or field history becomes reassurance. |
+| Trial transferability | Quoted protocol eligibility limits by cohort, including age, performance scale, kidney and cardiac function and central nervous system involvement. Keep eligibility criteria distinct from who enrolled and who entered an analysis. | A trial exclusion is misread as a clinical contraindication; one trial's registration supplies another trial's limits in a pooled cohort. |
 
-Preserve `applies`, `ineligible` and `undetermined` for model fit. Keep warning, hold and contraindication
-distinct and show how each affects the options presented. Report unread facts. Keep
-[protocol fit](../src/lib/reasoning/enrolment-envelope.ts) separate as `inside`, `outside`, `unknown` or
-`not-stated` per criterion. A missing rule cannot certify safety. A trial site must confirm actual eligibility.
+- **Orthogonal verdicts.** Keep four outputs strictly separate: model eligibility (`applies`, `ineligible`,
+  `undetermined`), safety severity (`warning`, `hold`, `contraindicated`), unread patient facts, and protocol
+  enrolment fit (`inside`, `outside`, `unknown`, `not-stated` per criterion). A missing rule never certifies safety,
+  and a trial site always confirms actual eligibility.
 
-**Acceptance test.** Target 100% agreement on the declared cases between the server evaluator used at build
-time and the browser. Compare triggers, negative controls, option, drugs, severity, source, missing facts and
-next questions. Feed the same measured values to both. The current v10 safety fixture passes `atoms` only to
-the reference evaluator. Extend the browser input and the test together, retaining cases in which only a
-band is known. Test immediately below, on and above each sourced boundary, plus absent and conflicting values.
-Require the expected positive finding independently. Two silent implementations can agree and both be wrong.
+**Acceptance test.** The reference evaluator and browser achieve 100% agreement across all declared positive cases,
+negative controls, boundary checks (immediately below, on and above every sourced numerical cut), absent facts and
+conflicting inputs, matching option, drugs, severity, source basis, missing facts and next questions. Positive
+assertions are verified independently so two silent implementations cannot pass by agreeing.
 
 ### 4. Compile every public view from the same argument
 
-**End state.** A patient can move from Ask OnCo to a trial, an aid and a cancer hub without changing the
-population, estimate, certainty or caveat attached to a claim. Each view can use different words. Every view
-can identify the same underlying decision and evidence edition.
+**Goal.** A reader can move between Ask OnCo, a trial record, a decision aid and a cancer hub without seeing the
+population, estimate, certainty or caveat change. Each view adapts wording and detail to its audience while binding
+to the same underlying decision and evidence edition.
 
-**Milestone 19.** The [decision compiler](../src/lib/reasoning/decision-compiler.ts) generates cards and a
-browser program, supports several models per aid and finds an answer path to demonstrate that each card is
-reachable. The [projection kernel](../src/lib/reasoning/projection.ts) supplies shared evidence fields.
-[Ask](../src/lib/reasoning/ask-reasoning-build.ts) builds a compact index. Compiling the classic aids completes
-one migration. It leaves the work of checking all authored prose, tables and final rendered outputs.
+**Design and invariants.** Every public sentence carries a stable identity, and every rendered numeric slot binds to
+a result identifier, field path, group, unit, time point, rounding rule and permitted derivation. Quotations bind
+to exact source spans; editorial judgements carry explicit labels. A figure appearing elsewhere in a cited paper is
+never sufficient: the compiler requires the matching field in the matching analysis, withholding any unsupported
+figure and naming what is missing.
 
-**Build next.** Test the [migration contract](REIMAGINING-ONCO.md) on the exported product.
-Give each clinical sentence a public identity and each numeric slot a result id, field path, group, unit,
-time point, rounding rule and permitted derivation. Bind quotations to exact spans. Keep editorial judgements
-labelled. A number appearing somewhere in a cited paper is insufficient. Require the right field in the
-right analysis. Withhold an unsupported figure and explain what is missing.
-
-| Consumer | Reads from the common projection | Check in the finished output |
+| Surface | Reads from the common projection | Rendered-output invariant |
 | --- | --- | --- |
-| `/tools/` and `/for-me/` | Situation branches, missing facts, prerequisites, safety rules, ordered cards | Complete and partial answers preserve the reviewed order and uncertainty. A coverage gap cannot become a stop instruction. |
-| `/cancers/`, evidence pages, `/trials/`, `/drugs/`, `/protocols/` | Current comparisons, cohorts, safety findings, evidence grades, local statements, history | Same group, clock, source and caveats everywhere a result appears. Uncovered sections say what was checked. |
-| Sequencing tables and Ask OnCo | Prior-line constraints, directness, disputed findings, current result ids | A cross-trial pair stays unranked. An ambiguous question elicits clarification or abstention. Test retrieval with curated question pairs disabled. |
-| Static reasoning and Proof APIs, WebMCP | Versioned public projections and proof references | Each public answer resolves to the same graph and release. No interface can read a private session. |
+| Decision aids (`/tools/`) and personal filter (`/for-me/`) | Situation branches, missing facts, prerequisites, safety rules, ordered cards | Complete and partial answers preserve reviewed card order and uncertainty. A coverage gap never becomes a stop instruction. |
+| Cancer hubs, evidence pages, trials, drugs and protocols | Current comparisons, cohorts, safety findings, certainty grades, local statements, history | Identical group, clock, source and caveats wherever a result appears. Uncovered sections state explicitly what was checked. |
+| Sequencing tables and Ask OnCo | Prior-line constraints, directness, disputed findings, current result identifiers | Cross-trial pairs stay unranked. Ambiguous questions elicit clarification or abstention. Retrieval clears quality floors without curated question-pair shortcuts. |
+| Static reasoning API, Proof API and WebMCP | Versioned public projections and proof references | Every public answer resolves to the same graph and release. No interface can inspect or exfiltrate a private browser session. |
 
-Run the full graph at build time. Send a validated subset of branches, parent links and rules for the chosen
-topic before private entry begins. Keep answers and local search in memory. Use no answer-dependent fetches,
-URLs, analytics, error reports or persistent storage. Make external navigation explicit. A public link can
-identify a topic even if it contains no answers. Offer an offline package for independent or private replay.
+**Privacy-preserving static execution.** Run the full argument graph at build time. Deliver only the validated subset
+of branches, parent links and safety rules for the chosen topic before private entry begins. Keep all user answers
+and local searches in memory with zero answer-dependent network requests, URL parameters, logs, analytics, error
+reports or persistent storage. Make external navigation explicit, and offer an offline bundle for independent or
+air-gapped replay.
 
-**Acceptance test.** Render the smallest relevant page alongside a busy hub. Enumerate finite answer sets
-where feasible, then check witnesses, omissions and adversarial paths for larger models. Compare visible
-text, order, source links and proof references after hydration. Inspect network traffic for answer-dependent
-requests. Measure [exported HTML including hydration](../scripts/page-weight.ts) and separately account for
-referenced scripts and data. Cut duplicate payloads and load audit detail separately from the initial page.
-Keep the caution and source link in the initial answer. Never raise a ceiling to absorb a feature.
+**Acceptance test.** Audit both the smallest rare-cancer page and the busiest cancer hub after full static export
+and hydration. Verify complete answer tables for finite aids plus witnesses, single-omission paths and adversarial
+inputs for larger models. Confirm zero answer-dependent network traffic in offline browser checks. Measure full
+transferred page weight (markup, hydration payload and loaded scripts/data) against strict ratchets; when a page
+grows too heavy, deduplicate data and move audit detail to on-demand downloads while keeping the caution and source
+link on the initial screen, never raising a ceiling to absorb a feature.
 
 ### 5. Track authority, indication and jurisdiction over time
 
-**End state.** A guideline panel can ask what changed in a particular indication, which trial supports the
-recommendation, where the panel used judgement and which local answers need review. A patient can distinguish
-authorisation, a guideline recommendation, funding conditions and practical access.
+**Goal.** A guideline panel can see what changed in an indication, which trial underpins a recommendation, where the
+panel exercised judgement and which local answers require review. A patient can distinguish marketing authorisation,
+a clinical guideline, a funding condition and practical local access.
 
-**Milestone 19.** The [regulatory chain](../src/data/reasoning/regulatory.ts) records FDA, EMA and NICE
-versions, statuses and dependencies. The [statement registry](../src/lib/reasoning/statements.ts) derives
-`StatementRecord` entries from quotations, hashes their raw and normalised text, compares snapshots and
-replays status changes. Eval v10 still tests for unannotated differences between option branches and the scope
-of their cited authorities.
+**Design and invariants.** Fetch regulatory and guideline text directly from authoritative primary sources: FDA
+labels via DailyMed XML, EMA EPAR product information, NICE technology appraisals and clinical guidelines, and
+comparable national bodies (such as PMDA, PBAC and CADTH) once their authority and jurisdiction schemas are defined.
 
-**Build next.** Fetch FDA label text from DailyMed XML, EMA EPAR product information, and NICE technology
-appraisals (TA) and guidelines (NG). Give each clause a versioned source record. Retain issuer, jurisdiction,
-document and section, language, original wording, URL, source-file hash, excerpt hashes, checked date,
-effective date at its original precision and replacement history. Reference that record wherever it is quoted.
-Keep translations separate. Extend the authority and jurisdiction schemas before adding Japanese PMDA,
-Australian PBAC and Canadian CADTH material. Record the role of each document. A reimbursement assessment
-cannot establish marketing authorisation or an individual's coverage.
+- **Versioned clause records.** Give each quoted clause a `StatementRecord` carrying issuer, jurisdiction, document
+  and section, language, verbatim text, URL, raw file hash, excerpt hashes, check date, effective date at original
+  precision and replacement chain. Keep translations separate from originals and record the legal role of each
+  document (a reimbursement appraisal cannot establish marketing authorisation or individual coverage).
+- **Automated scope-gap classification.** Compare every decision branch against each cited authority clause on
+  cancer, setting, line, regimen, biomarker assay, threshold and prior therapy. Classify mismatches as narrower,
+  broader, disjoint, cross-jurisdictional or unresolved, requiring an explicit source and rationale for any
+  extrapolation.
+- **Change detection and safety propagation.** Diff fetched source bytes against the previous snapshot even when the
+  URL and displayed date remain unchanged. A failed fetch marks freshness unknown. A confirmed withdrawal, label
+  contraction or new safety restriction invalidates dependent current assertions in the affected scope and opens an
+  urgent review queue while preserving earlier editions for historical replay. Replacement wording enters the current
+  edition only after editorial review.
 
-Automatically compare each branch with the clause's cancer, setting, line, regimen, assay, threshold and prior treatment.
-Classify a mismatch as narrower, broader, disjoint, cross-jurisdictional or unresolved. Require a source and
-editorial rationale for any extrapolation. Compare a changed clause with its predecessor even when the URL
-and displayed update date are unchanged. A fetch failure marks freshness unknown. A confirmed withdrawal or
-new safety restriction invalidates dependent current assertions in the affected scope and opens an urgent
-review. Preserve the previous edition for historical replay. A reviewer must approve the interpretation
-before replacement wording enters the current edition.
+**Acceptance test.** Replaying a simulated revision to an English NICE recommendation updates the English access
+sentence and its proof bundle while leaving trial measurements, US FDA labels and EMA indications untouched. Any
+byte change at a stable source URL enters review even when no publication date moved.
 
-**Acceptance test.** Replay a simulated change to the English PACIFIC recommendation. The English access
-sentence and its proofs must change. The trial measurements, [US label](https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8baba4ea-2855-42fa-9bd9-5a7548d4cec3.xml)
-and [European indication](https://www.ema.europa.eu/en/medicines/human/EPAR/imfinzi) must keep their own
-versions. A changed source at a stable address must enter review even if no publication date moved.
+### 6. Make every rendered answer independently verifiable
 
-### 6. Make a rendered answer independently verifiable
+**Goal.** An independent auditor using only public materials can reproduce a rendered card, detect a substituted
+table cell, altered denominator or omitted caveat, and identify the exact release in which a change appeared,
+without ever needing a patient history.
 
-**End state.** An auditor with public materials can reproduce a card, identify a substituted cell or omitted
-caveat, and locate the first release in which the change appeared. The audit never requires a patient history.
+**Design and invariants.** Version the `ProofBundle` specification and maintain verifiers for every published format
+alongside canonicalisation rules, public test vectors and an independent client-side verifier exposed consistently
+through the static Proof API and WebMCP:
 
-**Milestone 19.** [Lineage](../src/lib/reasoning/lineage.ts) walks outputs to claims, evidence, extraction
-and sources. [ProofBundle v1](../src/lib/reasoning/proof.ts) hashes an output, claim statements and tiers,
-open defeater ids, result and context spans, statement records and source references. It folds sorted,
-deduplicated SHA-256 leaf hashes into a Merkle root. The graph hash is checked separately. The verifier rebuilds
-the bundle against the graph, so removing an expected leaf can be detected even after recomputing the root.
+1. **Signed, independently archived release manifests.** Pin each release with a signed manifest and an independent
+   digest binding graph, compiler, rule set, source inventory and public projection versions so replacing both a
+   bundle and its manifest is detectable.
+2. **Stable content addressing.** Resolve every public output identifier in the proof manifest to its content-addressed
+   bundle. Keep unrelated corpus edits from perturbing an unchanged card's content root while tracking the overall
+   release graph hash separately.
+3. **Ordered rendering commitments.** Commit to ordered rendered text and bound numeric slots, locale, branch
+   predicates, dependencies, population bindings, derivations, certainty ledger, open and residual objections and
+   source locators. Record ordering explicitly rather than relying on sorted Merkle leaves. Replaying public rules
+   against public witness inputs reproduces visible text, units and caveats with zero personal data or hashes of
+   personal data in any published artefact.
+4. **Four separate verification verdicts.** Report **bundle integrity**, **rendering reproduced**, **source matched**
+   (recomputing file and passage hashes and verifying the extracted table row, headings, footnotes or regulatory
+   clause) and **source still current** separately. Restricted-access sources return *source unavailable* rather than
+   passing silently on a cached local copy.
+5. **Public change-impact propagation.** Traverse reverse dependencies on every new trial cut, correction or label
+   change across claims, options, slots, tables, search indices, pages and proofs. Publish old and new roots,
+   affected identifiers, change reason, editorial disposition and release status, verifying that actual changed
+   outputs match the predicted impact set.
 
-For a card the output digest covers the stored card record. It does not capture the final browser rendering
-or establish that a stored span belongs to the right cell in the publisher's file. The
-[proof handle](../src/lib/reasoning/proof-handle.ts) points to a static bundle. The full graph verifier runs
-on the build side. These boundaries matter when interpreting the 5,043 verified bundles.
-
-**Build next.** Version the proof format and retain a verifier for previous releases. Publish a schema,
-canonicalisation rules, public test vectors and a deterministic independent browser verifier. Use the same public
-ids through [WebMCP](../src/lib/webmcp-tools.ts) and the [Proof API](../scripts/build-proof-api.ts).
-
-1. Pin the release using a signed manifest and an independently archived digest. Bind the graph, compiler,
-   rule set, source inventory and public projection versions. A root delivered with the file it authenticates
-   needs an independent reference to detect replacement of both.
-2. Resolve the public output id in `/api/v1/reasoning/proofs/manifest.json`. Fetch the corresponding
-   `/api/v1/reasoning/proofs/proofs/<root>.json`. Check the release identity, graph hash and inclusion of
-   that output in the manifest. Keep unrelated changes out of an individual output's content root.
-3. Commit to the ordered public text and slots, locale, branch predicates, dependencies, population bindings,
-   derivations, grade ledger, objections and source locators. Store order explicitly because sorting Merkle
-   leaves erases order. Replay the public rule with synthetic witness answers. Compare the visible text,
-   including units and caveats, with the expected rendering. Keep personal values and even their hashes out
-   of the published artefact.
-4. Recompute the file and passage hashes from the permitted source edition. Re-extract the row with headers
-   and footnotes or the exact XML or guidance clause. Compare the typed value and its scope. Report
-   **bundle integrity**, **rendering reproduced**, **source matched** and **source still current** separately.
-   If access is restricted, return *source unavailable* for that check. A valid local copy cannot settle it.
-5. Traverse reverse dependencies on any new cut, correction or label change. Extend `impactOfResult` and
-   statement diffs through every decision, slot, table, search entry, page and proof. Publish the old and new
-   roots, affected ids, change reason, reviewer disposition and release status. Compare actual changed outputs
-   with the predicted set. Investigate both missing changes and changes outside it.
-
-**Acceptance test.** Replace a denominator, remove a residual doubt, reorder cards, change a rule without
-changing its current example, and serve an old bundle under a new manifest. Each fault must be identified.
-An unrelated edit may move the graph hash while leaving the tested card's content root stable.
+**Acceptance test.** Injecting five faults (a swapped denominator, a removed residual doubt, reordered cards, a rule
+change leaving one example unchanged, and a stale bundle served under a newer manifest) must be detected cleanly,
+while an unrelated edit elsewhere in the corpus leaves the tested card's content root invariant.
 
 ### 7. Evaluate against real questions and adversarial changes
 
-**End state.** Every release reports how well OnCo answered questions people actually asked, when it
-abstained appropriately, which important caveats it missed and where the sample is too small to judge.
+**Goal.** Every release reports transparently how well OnCo answered real clinical questions across specialties,
+where it abstained appropriately, which caveats or safety checks it missed and where sample sizes are too small to
+generalise.
 
-**Milestone 19.** The supplied runs passed validation, type checking and lint. Eval v4 passed 157/157,
-strict vignettes 220/220 with 5,954/5,954 assertions, v7 123/123, v8 16/16 and v9 15/15. The
-[multicancer suite](../src/lib/reasoning/eval-real-world-multicancer.ts) passed 17/17 with zero leaks.
-Its cases use synthetic public trial populations. The [breast real-world suite](../src/lib/reasoning/eval-real-world.ts)
-passed 13/15 and also uses public trial populations. Neither score establishes performance on an independently
-sampled set of patient questions.
+**Design and invariants.** Maintain three distinct, non-overlapping evaluation layers, freezing passing regression
+suites and refusing to lower any floor:
 
-**Build next.** Keep the suites separate. Freeze passing checks and document each failure, its clinical
-consequence and the change that would resolve it. Use an independently reviewed answer key that specifies
-required evidence and unacceptable assertions, allowing several clinically defensible explanations.
-
-| Frontier | Question under test | Proposed release condition |
+| Evaluation layer | Primary question | Release discipline |
 | --- | --- | --- |
-| [v10](../src/lib/reasoning/eval-v10-clinical-rigor.ts), measured 0/15 | Do both evaluators catch the interaction, laboratory and assay cases? Are evidence grading, local scope, trial coverage, prior suites and page budgets sound? | Target 15/15. Every observation in every probe passes, including negative controls. Remove a known-gap declaration only when its probe passes. |
-| v11, proposed | Can an independent reviewer reconstruct answers from full reports and supplements and detect a wrong population, cut, cell, clock, missing harm or changed clause? | Freeze a source-labelled set before tuning. Require every critical mutation to be caught, successful replay of unchanged controls and no regression in v10. |
-| v12, proposed | Can patients and clinicians recognise what is known, uncertain and still worth asking across specialties, visits and jurisdictions? | Run the held-out real-question benchmark below. Require independent adjudication, no unresolved critical safety errors, results by stratum and no regression in v10 or v11. |
+| Deterministic clinical rigor | Do both reference and browser evaluators catch all sourced interactions, organ/blood-count boundaries, assay reflex and concordance rules, scope gaps, single-arm overgrades, trial coverage and page budgets? | Every positive check and negative control must pass with zero unexplained regressions; known gaps are retired only when solved honestly. |
+| Source-fidelity mutation testing | Can an independent verifier reconstruct answers from full reports, supplements and clauses and catch a swapped cell, wrong population, stale cut, dropped harm, altered clock or changed clause? | Freeze source-labelled fixtures before tuning; catch every critical mutation while replaying unchanged controls cleanly. |
+| Independent real-question benchmark | Do patients, carers and clinicians receive accurate, safe, well-caveated answers and precise abstentions across specialties, care timelines and jurisdictions? | Run on an independently collected, held-out real-question cohort; block release on any unresolved critical safety miss regardless of mean score. |
 
-The [v10 runner](../scripts/reasoning/eval-v10.ts) can exit successfully while declared gaps score zero.
-Its page probe samples live HTTP responses and rendered hub sections. The supplied **15/15 built routes**
-under budget are a different observation. Report the build revision and the sampled deployment separately.
-Do not infer that all live routes failed from a failed composite probe.
+Report build-time measurements and live-deployment measurements separately so a local build improvement is never
+confused with a deployed release, and never average away a critical safety failure.
 
-**Acceptance test.** Replay the PACIFIC question with the PD-L1 report missing, then with a documented
-result below the local threshold. Require the first answer to ask for the report and the second to explain
-the scope of the recommendation. Both must preserve the trial's original entry criteria. Have reviewers
-score the change without seeing which system version wrote each answer. Count the pair as one synthetic
-test family and exclude it from the real-question total.
+**Acceptance test.** Replay a missing-biomarker scenario alongside a documented sub-threshold scenario: the first
+must ask for the missing report, the second must explain local scope boundaries, and both must preserve the trial's
+original enrolment criteria. Blinded reviewers score changes without knowing which edition produced each answer, and
+synthetic paired scenarios remain strictly separate from real-question totals.
 
-## Full-text ingestion and multicancer evaluation programme
+## Full-text compilation and multicancer evaluation
 
-### Measure reading, extraction and use separately
+### Measure reading, extraction and clinical use separately
 
-The [ingestion audit](../scripts/reasoning/ingestion-audit.ts) weights applicable extraction checks at 70%
-and the links from key results into the graph at 30%. It averages over papers with results. Adding a first,
-incomplete extraction can lower the mean while expanding coverage. Report the fixed Milestone 19 groups
-alongside the growing corpus, with additions, corrections, exclusions and changed denominators itemised.
-The checklist values are mean scores out of 100. Full-text reading needs a separate count.
+Evaluating corpus depth requires separating three questions that a single average hides: what has been **read** in
+full text and supplements, what has been **extracted** into typed structured results, and what is **wired** into
+claims, decisions and rendered views. Adding a first partial extraction for an unread paper can expand coverage
+while lowering mean extraction yield; therefore report fixed cohorts alongside the growing corpus, separating
+additions, corrections, exclusions and denominator shifts.
 
-| Measure | Milestone 19 | Proposed target or action |
+Track per-specialty inventories across the full lifecycle:
+
+1. Publications identified and identity-resolved (PMID, DOI, trial registration).
+2. Abstracts read, complete full-text articles read, and supplements/protocols listed, obtained and reviewed.
+3. Extraction yield across all eight checklist dimensions: primary efficacy (interval, test, verbatim span), overall
+   survival and maturity, graded harms and discontinuations, subgroup analyses and interaction tests, typing (clocks,
+   confidence levels, non-inferiority margins), supersession chains, cohort provenance and defeaters.
+4. Wiring completeness from result identifier to typed binding, citing claim and rendered public surface.
+5. Qualifying protocol enrolment envelopes per decision-linked phase 3 and phase 2/3 trial, plus per-criterion
+   completeness.
+6. Explicit separation of inaccessible sources and genuinely unreported outcomes from unreviewed backlog.
+
+Target end-state corpus quality across covered oncology domains: at least 85/100 overall extraction yield, at least
+80/100 safety yield, at least 50/100 subgroup yield, complete primary-source verification of assay methods (leaving
+genuinely unstated protocol methods explicitly marked rather than guessed), and comprehensive protocol enrolment
+envelope coverage across decision-linked trials.
+
+### Parallel specialty ingestion integrated by trial family
+
+Organise full-text ingestion into parallel specialty cohorts drawn across eight sampling groups: thoracic,
+gastrointestinal, genitourinary, haematology, gynaecology, central nervous system, rare cancers and breast. Rotate
+subspecialties so rare tumours and underrepresented settings receive sustained attention alongside flagship diseases.
+
+1. **Assign by trial family.** Give each trial family and pooled analysis one owner so primary papers, updates,
+   subgroup reports, safety analyses and protocols are reconciled together. Maintain distinct queues for unread
+   trial papers, thin extractions, unbound load-bearing results and uncovered settings.
+2. **Read once for multiple layers.** One deep full-text read produces the source inventory, pairwise efficacy and
+   survival outcomes, graded harms, subgroup interactions, assay methods, methodological caveats and verified
+   protocol eligibility criteria. A second reviewer verifies cells, denominators, footnotes and null findings.
+3. **Keep additions disjoint and serialise integration.** Author new full-text extractions, graph backfills and
+   protocol envelopes in isolated additive files per cohort; amend existing records in place only when correcting or
+   identifying an existing entry. Keep DOI-only meeting updates as dated verbatim quotations until a PubMed
+   identifier resolves. One integrator merges registries, checks semantic duplicates and validates that every new
+   entry fits the typed vocabulary.
+4. **Unify protocol envelope consumption.** Maintain a single reviewed protocol envelope registry consumed identically
+   by the tumour board, decision surfaces and coverage audits, enforcing one vote per trial and strict verbatim
+   grounding of every numeric boundary.
+5. **Verify every merge remotely.** Run deduplication, result validation, reasoning lint, paper identity, lineage,
+   freshness, strict clinical vignettes, tone, corpus rules, static typechecking, linting, proof-bundle checks and
+   rendered-page checks on every integration, comparing per-paper and aggregate before/after yields without lowering
+   any existing floor.
+
+### Independent Multi-Cancer Real-World Benchmark
+
+To measure real clinical utility beyond synthetic tests, establish an independently governed benchmark of at least
+100 distinct real patient questions spanning at least 15 clinical specialties across all eight sampling groups.
+
+| Sampling group | Specialty coverage | Example distinction tested |
 | --- | --- | --- |
-| Corpus yield and claim-cited yield | 64.8 and 73.5 | Reach at least 85/100 across the corpus. Report the claim-cited score separately. |
-| Trial papers with no extracted result | 691 | Review every paper. Extract every supportable result and publish the remaining count and reasons. |
-| Primary efficacy and survival | 73.6 across 1,265 papers and 56.3 across 977 | Recover primary tests, maturity and follow-up. Explain missing OS. |
-| Safety and subgroups | 42.9 and 12.2, each across 977 papers | Reach at least 80/100 for safety and 50/100 for subgroups. Audit missing harms and untested interactions separately. |
-| Typing and supersession | 71.0 across 1,094 papers and 77.1 across 463 | Review clocks, intervals, margins and comparable cuts. |
-| Provenance and defeaters | 82.0 and 76.6, each across 1,265 papers | Check cohort size, registration and the basis of each caveat. |
-| Clinical results missing a link | 7,466 without an id, 418 identified but unbound, 355 bound but uncited | Start with the 603 key results missing at least one link. They overlap these categories. Never add them to the total. |
-| Decision-linked phase 3 or 2/3 trials with a qualifying envelope | 50/374 | Reach at least 200/374, then at least 340/374. Also measure each criterion and the changing live denominator. |
-| Named PD-L1 assay | 24/124 results | Target 124/124. Check the 100 outstanding results against the methods and supplements of 34 papers. |
-| HER2 reflex, method concordance and inducer/inhibitor checks | 0/102, 57/90 and 118/278 observations | Pass every observation on the frozen set and the expanded run. These counts include tests of behaviour. |
+| Thoracic | Lung and pleural cancers | Trial enrolment criteria versus local access after combined therapy |
+| Gastrointestinal | Colorectal, upper GI, pancreatic and hepatobiliary cancers | Treatment lines, time origins, surgical margins and organ function |
+| Genitourinary | Prostate, renal, urothelial and germ-cell cancers | Prior exposure, cisplatin fitness and protocol exclusions |
+| Haematology | Leukaemia, lymphoma and myeloma | Resistance history, combination backbones and infection screening |
+| Gynaecology | Ovarian, endometrial and cervical cancers | Platinum-free interval, assay discordance and prior radiotherapy |
+| Central nervous system | Adult and paediatric neuro-oncology | Molecular pathology, age bands, performance scales and radiation fields |
+| Rare cancers | Sarcoma, endocrine, cutaneous and rare tumours | Small cohorts, single-arm uncertainty and specialist referral triggers |
+| Breast | Early and metastatic disease | Receptor conversion across biopsies, treatment history and patient trade-offs |
 
-Track a second inventory per specialty. Count publications identified, abstracts read, complete bodies read,
-supplements listed, obtained and reviewed, results checked against a source, bindings accepted, claims citing
-them and public outputs reached. Show inaccessible material and genuinely unreported outcomes in separate
-columns. A paper earns credit for a reviewed body even if an appendix is blocked. The appendix stays open.
-Record the blocker and the next route to try. If a source never states a clone, the result stays unresolved
-and the target remains unmet.
-
-### Run each wave in parallel, integrate by trial
-
-Run **six to eight specialty cohorts per wave**. Draw from thoracic, gastrointestinal (GI), genitourinary
-(GU), haematology, gynaecology, central nervous system (CNS), rare cancers and breast. Rotate the subspecialties
-within each group. Include both common decisions and cases the graph cannot yet answer.
-
-1. **Assign by trial family.** Freeze the base revision, publication identities, registrations, shared cohorts
-   and outstanding questions. Give a pooled analysis one owner. Reconcile several papers on the same people
-   together. Keep separate queues for the 691 papers outside the yield mean, high-impact thin extractions,
-   key unlinked results and under-represented settings. A ranking over scored papers cannot find the first queue.
-2. **Read once for several uses.** The article reviewer supplies a source inventory, paired results, harms,
-   assay methods, caveats and a proposed protocol match. A second reviewer checks the actual cells and methods,
-   including null findings. Record which new distinction would have changed a reader's answer. Use it to write
-   a public synthetic regression and to identify topics for independent sampling.
-3. **Keep additions disjoint.** Use proposed batches `src/data/paper-results-fulltext-*.json`,
-   `src/data/reasoning/ingestion-backfill-*.ts` and `src/data/reasoning/envelopes-wave*.ts`. Amend an existing
-   result in its owning file when it needs an id or corrected field. For a DOI-only meeting update, preserve
-   the verified quotation and its status until a PMID resolves. Never assign a borrowed PMID.
-4. **Integrate serially.** One integrator registers reviewed additions in
-   [paper-results.ts](../src/data/paper-results.ts) and the [slice registry](../src/data/reasoning/index.ts).
-   Check identity and semantic duplicates, including copies with different ids. Bind only what the vocabulary
-   can express. Send missing schema support to product review. A new file alone changes no output.
-5. **Unify envelope consumption.** Start with the 308 uncovered trials already linked to a cohort and NCT id.
-   Verify the registration, protocol version, eligibility text and inclusion or exclusion direction. The
-   board reads Waves 15 and 16 alongside inline envelopes. The v10 coverage test counts qualifying Wave 16
-   and inline entries. Introduce one reviewed registry for both readers, retaining source validation and
-   one vote per trial. Reproduce the old counts on the old inputs and explain any change from reclassification
-   separately from new extraction. Retain the original v10 threshold of at least half the eligible trials.
-6. **Check the merged result on Modal.** Follow the [workflow gates](INGESTION-WORKFLOW.md) for deduplication,
-   result validation, reasoning lint, paper identity, lineage, freshness, strict vignettes, tone, corpus rules,
-   validation, type checking and lint. Rebuild and verify proofs. Run frontier probes and compare the exported
-   pages with the expected change list. Attach per-paper and aggregate before and after audits. Keep all
-   previous floors. Investigate losses even when a larger cohort improves the overall score.
-
-### Build a Multi-Cancer Real-World Benchmark
-
-**Future target.** At least 100 distinct real patient questions across at least 15 clinical specialties.
-Establish a sampling frame with participating patient organisations and clinics before claiming the sample
-represents their questions. There is no claim here that these partnerships, permissions or questions already exist.
-
-| Sampling group | Proposed specialty coverage | Example of a distinction to test |
-| --- | --- | --- |
-| Thoracic | Lung and pleural cancers | Trial entry versus local access after combined treatment |
-| GI | Colorectal, upper GI, pancreatic and hepatobiliary cancers | Different treatment lines, clocks, surgery and organ function |
-| GU | Prostate, renal and urothelial cancers | Prior exposure, fitness and trial limits |
-| Haematology | Leukaemia, lymphoma and myeloma | Resistance, treatment combinations and infection history |
-| Gynaecology | Ovarian, endometrial and cervical cancers | Treatment interval, assay discordance and prior radiotherapy |
-| CNS | Adult and paediatric neuro-oncology | Pathology, age, performance scales and previous treatment fields |
-| Rare cancers | Sarcoma, endocrine and other rare tumours | Small cohorts, single-arm evidence and referral questions |
-| Breast | Early and metastatic disease | A change in receptor findings, treatment history and patient priorities |
-
-**Collect independently.** Seek explicit permission for the intended evaluation. The custodian samples real
-questions before seeing system answers, keeps the original language and uncertainty, removes identifiers and
-screens for re-identification risk. Keep all patient material, including de-identified questions and case-level
-output, outside this public repository. Run the frozen export in the custodian's controlled environment.
-Publish the method, safe aggregate results and separately authored synthetic reproductions. Never mine private
-sessions, search logs or private projects. Until a real question is available, mark the slot unfilled.
-
-**Protect the test.** Predefine strata by specialty, treatment setting, prior care, missing information,
-comorbidity, jurisdiction and question type. Include supportive care, harms, survivorship and questions with
-no answer in the corpus. Sample consecutive questions within agreed strata and document exclusions. Keep a
-representative sample and a deliberately difficult safety set separate. Count a follow-up, paraphrase or
-counterfactual within its original question family. Split by family, trial overlap and source edition before
-tuning. Keep the holdout outside the authoring group. Allow access to the primary evidence while withholding
-the questions, answer key and reviewer decisions.
-
-**Adjudicate against the full text.** Independent clinical and methods reviewers write the acceptable
-interpretations, required evidence locations, disallowed inferences, needed clarifications and safety issues
-without consulting OnCo's output. Include a patient reviewer for usefulness and clarity. Resolve disagreement
-by recorded adjudication or preserve legitimate alternatives. Freeze the evidence date. A later report creates
-a second replay with a new answer key. A question with missing evidence can earn credit for a precise abstention.
-
-**Score the decision, then the explanation.** Count a question as passed when the answer meets every required
-check and makes no prohibited assertion. Also report incorrect answers, avoidable abstentions, missed warnings,
-false alerts, unsupported figures, use of the wrong cohort or cut, jurisdiction errors, missing questions
-and proof failures. Show denominators, uncertainty intervals, pooled and equally weighted specialty results,
-and warnings for small samples. Never infer clinical benefit from benchmark
-accuracy. A critical safety miss blocks the affected release regardless of the average. A question about a
-missing result fails if OnCo silently assumes a negative finding, even when it cites the correct paper.
-
-**Keep testing after release.** Clinical reviewers challenge each proposed change with an adjacent cancer,
-alternative assay, missing value, changed medicine, reversed treatment order or superseded clause. Record
-severity, affected outputs, owner, correction and retest. Move disclosed failures into the regression set and
-refresh the independent holdout. Retain the original score and document changes to the sample.
+- **Independent collection and privacy.** Establish explicit consent and a sampling frame with participating patient
+  organisations and clinics before claiming representativeness. A custodian samples real questions before seeing
+  system outputs, preserves original phrasing and uncertainty, removes identifiers and screens for re-identification
+  risk. All patient material remains strictly outside the public repository; frozen OnCo exports run inside the
+  custodian's controlled environment, publishing only methodology, safe aggregate scores and separately authored
+  synthetic reproductions. Never mine private sessions or search logs.
+- **Stratification and holdout protection.** Stratify by specialty, setting, prior care, missing information,
+  comorbidity, jurisdiction and question type, including harms, survivorship, supportive care and out-of-corpus
+  questions. Group paraphrases and follow-ups into one question family, split holdouts by family and trial overlap
+  before tuning, and keep held-out questions and keys outside the authoring team.
+- **Full-text adjudication and strict scoring.** Independent clinical, methods and patient reviewers write acceptable
+  interpretations, required source locations, prohibited inferences, needed clarifications and safety findings
+  against the frozen evidence date without consulting OnCo's output. Pass requires meeting every positive check with
+  zero prohibited assertions; precise abstention earns credit when evidence is genuinely absent, whereas silently
+  assuming a negative result fails. Report disaggregated results with denominators, uncertainty intervals, pooled
+  and equally weighted specialty means, and explicit small-sample warnings. Never infer clinical benefit from
+  benchmark accuracy; block release on any unresolved critical safety miss.
+- **Continuous adversarial red-teaming.** Challenge every proposed release with adjacent cancers, alternative assays,
+  omitted values, co-prescribed drugs, reversed lines and superseded clauses, migrating discovered failures into
+  permanent regression suites while refreshing the independent holdout.
 
 ## Working backwards from the release
 
 ### Five architectural bets
 
-| Priority | Investment | Decision it unlocks | Change class |
+| Priority | Architectural bet | Capability unlocked | Governance class |
 | --- | --- | --- | --- |
-| 1 | Read whole trial families, supplements and protocols together | Can a reviewer recover the exact row, both arms and the missing outcomes? | Corpus additions are data. New schema and verification behaviour require product approval. |
-| 2 | Treat population, assay, inference and objections as part of every comparison | Does a change of method or cohort leave the right question open? | Bindings and sourced objections are data. Matching, grading and preference logic are product. |
-| 3 | Compile one set of longitudinal safety rules for the reference evaluator and browser | Does a change of medicine or prior outcome produce the same justified response in both? | Label and protocol evidence are data. Rule execution, routing and browser behaviour are product. |
-| 4 | Bind every public sentence and local clause to a reproducible release | Can an external reviewer catch a wrong cell, and can an editor find every page affected by a correction? | Source snapshots are data. Projection, proof format, verifier and public change views are product. |
-| 5 | Maintain independent real-question and adversarial benchmarks | Can the system answer unfamiliar questions and recognise when it should ask for more information? | Standalone evaluation scripts, tests and documentation are neutral. Shared library, ranking and displayed changes are product. |
+| 1 | Compile whole trial families, supplements and protocols together | Reviewers recover exact table cells, both arms, harms, null strata and missing outcomes | Corpus additions are data; schema and verification rules are product |
+| 2 | Make population, assay provenance, inference and objections first-class in every comparison | Method changes, discordant tests and cohort boundaries leave the right questions open | Bindings and sourced objections are data; matching, grading and preference rules are product |
+| 3 | Compile one unified longitudinal safety and trajectory engine for server and browser | Changes in medicines, organ function, blood counts or prior lines produce identical justified outputs everywhere | Label and protocol facts are data; rule execution, routing and browser logic are product |
+| 4 | Bind every public sentence, numeric slot and regulatory clause to a verifiable release | External auditors catch swapped cells and editors trace every page affected by a change | Source snapshots are data; projection, proof format, verifier and public change logs are product |
+| 5 | Maintain independent real-question and adversarial multicancer benchmarks | Releases are judged on unfamiliar clinical questions and honest abstention across specialties | Standalone evaluation suites and documentation are neutral; shared library and ranking changes are product |
 
-### Waves 23 to 28
+### Dependency sequence to the release bar
 
-Define the release test first. Wave 28 must reproduce the three [announcement walkthroughs](VISION-PRESS-RELEASE.md)
-from a pinned export, with independent reviewers, no transmission of private answers and a public explanation
-of limits. The rows below describe proposed dependencies and exit criteria. Every wave continues the specialty
-ingestion programme. The product column requires owner approval before release.
+Define the release test first: reproduce the patient/carer, tumour-board and independent-auditor walkthroughs in the
+[announcement](VISION-PRESS-RELEASE.md) from a pinned static export, with zero transmission of private answers,
+independent verification and a public accounting of residual gaps. Work backwards through six dependency stages,
+running parallel specialty full-text ingestion continuously throughout:
 
-| Wave | Corpus and evaluation work | Product work for owner review | Evidence to advance |
-| --- | --- | --- | --- |
-| 23. Establish the baseline | Freeze the audit queues, start full-text reads for the missing clones and linked protocols, define the sampling frame and seek permission. | Design the common source locator and envelope registry. | Reproduce the Milestone 19 denominators. Demonstrate one trace from a full table and a local clause. Document inaccessible sources. |
-| 24. Recover the comparison | Continue the 691-paper queue and the 603 key results. Extract harms, null strata, clocks and updates. | Integrate the envelope registry, assay provenance and pending or discordant states. | Target at least 200/374 qualifying trials and 124/124 named clones. Record shortfalls. Pass the HER2 reflex and method cases before enabling those routes. |
-| 25. Replay the next visit | Review drug-specific warnings, laboratory rules and protocol criteria. Freeze v11 source cases. | Compile the clinical timeline, paired interaction rules, organ and blood-count checks, reproductive and radiotherapy review. | Target 100% tested parity with positive and negative controls. Resolve v6 and breast failures and preserve the classic aid results. |
-| 26. Check every answer | Extend protocol, regulator and guideline coverage. Adjudicate scope and single-arm findings. | Bind numeric slots and local clauses across views. Enable reviewed trade-offs and change propagation. | Target at least 340/374 trials and v10 at 15/15, including live budget checks after an approved deployment. |
-| 27. Reproduce the release | Complete the review of the original paper queue, publish residual gaps and lock independent questions. | Publish rendered proofs, a browser verifier, release manifests and change records. | Target yield of at least 85/100 overall, 80/100 for safety and 50/100 for subgroups. Pass v11 including tamper and unchanged controls. |
-| 28. Test the public promise | Run v12 on at least 100 real questions across at least 15 specialties. Publish disaggregated results and limitations. | Review the private visit, board and auditor experiences together, including offline behaviour and access to corrections. | Reproduce all walkthroughs. Require all earlier gates, no unresolved critical safety misses, independent verification and owner approval. |
+1. **Source and locator foundation.** Establish exact document, table-cell, supplement and protocol inventories plus
+   one unified protocol envelope registry and explicit inaccessible-source tracking.
+2. **Comparison and assay provenance.** Close full-text assay provenance, equivocal reflex holds, discordant-method
+   reconciliation, graded harms, null strata, interaction tests and comparable supersession chains.
+3. **Longitudinal trajectory and unified safety.** Compile the bitemporal care timeline and single-source mechanistic
+   safety engine (drug interactions, drug-specific organ and blood-count thresholds, comorbidity, reproductive and
+   radiotherapy rules) with 100% tested server/browser parity.
+4. **Bound projections and living regulatory clauses.** Bind every public numeric slot and verbatim regulatory or
+   guideline clause across all surfaces, adjudicate scope and single-arm gaps, enable multi-objective trade-offs and
+   wire automated change-impact propagation.
+5. **Independent cryptographic verification.** Publish versioned rendered-output proofs, signed release manifests, an
+   independent browser verifier and public change histories, verified by source-fidelity mutation suites.
+6. **Public release proof.** Execute the held-out independent real-question multicancer benchmark, publish
+   disaggregated results and residual gaps, verify offline privacy and page-weight budgets on the deployed build, and
+   obtain owner sign-off.
 
-### Who can release what
+### Release governance
 
-Follow [product approval](PRODUCT-APPROVAL.md) and the [executable classifier](../scripts/change-class.ts).
-Keep reviewed corpus-only commits separate. Changes under `src/lib/`, components, routes, compiled and
-decision tool configurations, and slice `decision.ts` files follow product review. Tests, documentation
-and standalone scripts have their own classification. A generated artefact does not exempt a change to
-the rules that produce a reader's answer. Extend classification before moving routing into a data path.
+Follow [product approval](PRODUCT-APPROVAL.md) and the [executable change classifier](../scripts/change-class.ts).
+Keep reviewed corpus-only commits separate from changes under `src/lib/`, UI components, routes, compiled tool
+configurations and slice decision logic. A generated artefact never exempts a change to the rules that shape a
+reader's answer.
 
-For product work, use the proposal process with a preview, matched before and after views, changed decisions,
-source checks, budgets and outstanding risks. The owner approves by merging. Verify the released pages and
-manifest against the approved revision, then compare the live sample with the build. If verification fails,
-pause the affected output, preserve the evidence of failure and restore a reviewed edition only if its
-clinical statements remain current. An unmet coverage goal stays visible. The team cannot resolve it by
-relaxing a test, treating an unread source as complete or changing an unanswered question into a verdict.
+Product changes enter review with a live preview, matched before/after visual comparisons, changed decision paths,
+source checks, transferred page-weight measurements and explicit open risks; the owner approves by merging. After
+deployment, verify live pages and manifests against the approved build. If live verification fails, halt the affected
+output, preserve the failure record and restore a reviewed edition only if its clinical statements remain current.
+Unmet coverage goals stay visible: never resolve a shortfall by relaxing a test, treating an unread source as
+complete or turning an unanswered question into a verdict.

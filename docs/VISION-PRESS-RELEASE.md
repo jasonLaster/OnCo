@@ -1,8 +1,9 @@
 # OnCo lets you check who was in a cancer trial, what it found and which parts apply to you
 
-*Working backwards from a future release. The announcement and external FAQ describe the intended product. The people
-and visits are illustrative. The linked sources are real. The [white paper](IDEAL-ARCHITECTURE-WHITEPAPER.md)
-separates what works at Milestone 19 from what we still have to build.*
+*Working backwards from the finished system. The announcement, walkthroughs and FAQ describe the intended end state
+for readers, clinicians, editors and auditors. The people and visits are illustrative. The linked sources are real.
+The [architecture white paper](IDEAL-ARCHITECTURE-WHITEPAPER.md) specifies the system design and invariants required
+to deliver this release.*
 
 **Patients and carers can take unanswered questions to clinic. A tumour board can check a plan against the course
 of treatment. A guideline panel can see which conclusions a new report changes. An independent auditor can check
@@ -152,10 +153,10 @@ complete a missing cell.
 
 ### How do we choose between adding cancers and reading more deeply?
 
-Milestone 19 has 63 reasoning slices. A slice can cover part of a cancer or span several settings. The goal
-is to cover at least 63 distinct cancers in depth. Count each cancer once and report the questions covered
-within it. Reserve work in each wave for rare cancers and missing outcomes. Claim full-text coverage only
-when a reviewer can trace the evidence to the report and see which supplements were read or remain unavailable.
+Coverage means answering the real clinical questions inside each cancer in depth, not collecting shallow abstracts.
+Count each cancer once and report which clinical decisions, settings and outcomes are covered within it. Balance
+common malignancies with rare cancers and missing outcomes. Claim full-text coverage only when a reviewer can trace
+the evidence to the primary report and see which supplements and protocols were read or remain unavailable.
 
 ### What happens when the evidence changes before the product is ready?
 

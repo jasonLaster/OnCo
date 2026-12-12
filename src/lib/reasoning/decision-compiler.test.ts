@@ -121,7 +121,7 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 60 compiled and one classic aid covering 61 of 66 decision models", () => {
+  it("serves 59 compiled and two classic aids covering 61 of 66 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
@@ -129,14 +129,14 @@ describe("decision compiler: compiled aids", () => {
       "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
       "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
-      "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "testicular-gct-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision",
+      "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "testicular-gct-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
-    // Eight of the nine classic aids (all except lung-early-stage) are compiled and served under the hand-written aids'
-    // ids, in their slots. The colorectal aid reads the colon and the rectal models (G4), keyed by the colon one.
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(60);
+    // Seven of the nine classic aids (all except lung-early-stage and tnbc-after-chemotherapy) are compiled and served
+    // under the hand-written aids' ids, in their slots. The colorectal aid reads the colon and the rectal models (G4).
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(59);
     expect(DECISION_TOOLS).toHaveLength(61);
-    expect(CLASSIC_DECISION_TOOLS).toHaveLength(1);
-    expect(CLASSIC_DECISION_TOOLS.map((t) => t.id).sort()).toEqual(["lung-early-stage"]);
+    expect(CLASSIC_DECISION_TOOLS).toHaveLength(2);
+    expect(CLASSIC_DECISION_TOOLS.map((t) => t.id).sort()).toEqual(["lung-early-stage", "tnbc-after-chemotherapy"]);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(DECISION_TOOLS.slice(0, 9).map((t) => t.id)).toEqual(HAND_WRITTEN_DECISION_TOOLS.map((t) => t.id));
     // A count alone could hide a missing model. The colorectal aid maps to different models by answer.
@@ -589,13 +589,6 @@ describe("decision compiler: compiled aids", () => {
           const c = g.claims.get(id)!;
           allowedNumbers(g, c).forEach((f) => allowed.add(f));
           statementNumbers(c.statement).forEach(put);
-          for (const l of c.evidence) {
-            const coh = l.result ? g.results.get(l.result)?.result.cohort : undefined;
-            if (coh) for (const cid of g.cohortChain(coh)) {
-              const n = g.cohorts.get(cid)?.n;
-              if (n !== undefined) put(n);
-            }
-          }
         };
         for (const id of binding?.claims ?? []) allow(id);
         for (const o of os) {

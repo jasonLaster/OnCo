@@ -110,7 +110,7 @@ export const TNBC_AFTER_CHEMOTHERAPY_CARDS: CardSpec[] = [
 
 export const tnbcAfterChemotherapyCompiledConfig: CompileConfig = {
   toolId: reference.id,
-  status: "served",
+  status: "shadow",
   cancerId: reference.cancerId,
   entityIds: reference.entityIds,
   title: reference.title,

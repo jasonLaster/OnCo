@@ -33,8 +33,8 @@ const g = argumentGraph();
 const ctx = corpusLineageContext(g);
 const gapTool = DECISION_TOOLS.find(t => t.compiled?.gapCard)!;
 const compiledTool = DECISION_TOOLS.find(t => t.compiled && t.id !== gapTool.id)!;
-// The one classic aid still served (TNBC after chemotherapy is compiled since Milestone 18), then two compiled ones.
-const TOOLS = [CLASSIC_DECISION_TOOLS.find(t => t.id === "lung-early-stage")!, gapTool, compiledTool];
+// The two classic aids still served (colorectal adjuvant chemotherapy is compiled since Wave 21A), then two compiled ones.
+const TOOLS = [CLASSIC_DECISION_TOOLS.find(t => t.id === "tnbc-after-chemotherapy")!, CLASSIC_DECISION_TOOLS.find(t => t.id === "lung-early-stage")!, gapTool, compiledTool];
 
 type Rendered = { toolId: string; doc: Document; html: string };
 let manifest: ProofManifest;
@@ -67,7 +67,7 @@ const cardItem = (p: Rendered, cardId: string) => p.doc.getElementById(`card-${c
 
 describe("proof-carrying decision-aid cards", () => {
   it("covers classic and compiled aids, and one with a coverage card", () => {
-    expect(TOOLS.map(t => !!t.compiled)).toEqual([false, true, true]);
+    expect(TOOLS.map(t => !!t.compiled)).toEqual([false, false, true, true]);
     expect(gapTool.cards.some(c => c.id === gapTool.compiled!.gapCard)).toBe(true);
   });
 

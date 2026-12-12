@@ -1637,6 +1637,274 @@ const CONFIGS: Record<string, CompileConfig> = {
     ],
     asOf: ASOF,
   },
+
+  "glioblastoma-1l-decision": {
+    cancerId: "glioblastoma",
+    entityIds: ["glioblastoma", "mgmt"],
+    title: "Newly diagnosed IDH-wildtype glioblastoma: initial radiation and chemotherapy, and maintenance after chemoradiation",
+    short: "Glioblastoma initial treatment",
+    lede: `For newly diagnosed IDH-wildtype glioblastoma: the radiation and temozolomide schedules guidelines and trials studied at first treatment, by MGMT promoter methylation, age, fitness and performance status, and tumour treating fields during maintenance after chemoradiation. Each option quotes its source and says how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    icon: "scan",
+    guideline: model("glioblastoma-mgmt", "glioblastoma-1l-decision"),
+    questions: [
+      { id: "setting", label: "Where you are in treatment", icon: "clock", options: [
+        { value: "initial", label: "Newly diagnosed, choosing initial treatment after surgery or biopsy", set: { gbmSetting: ["initial"] } },
+        { value: "maintenance-chemoradiation", label: "Finished radiation with temozolomide, no growth on scan: choosing maintenance", set: { gbmSetting: ["maintenance-without-progression"] }, drugs: ["temozolomide"] },
+        { value: "maintenance-without-tmz", label: "Finished initial treatment without temozolomide, no growth on scan", set: { gbmSetting: ["maintenance-without-progression"] } },
+        { ...NOT_KNOWN, priorUnknown: true },
+      ] },
+      { id: "mgmt", label: "MGMT promoter methylation result", hint: "From a test on the tumour tissue removed at surgery or biopsy.", icon: "scan", options: [
+        { value: "methylated", label: "Methylated", set: { mgmtMethylation: ["methylated"] } },
+        { value: "unmethylated", label: "Unmethylated", set: { mgmtMethylation: ["unmethylated"] } },
+        { value: "indeterminate", label: "Indeterminate", set: { mgmtMethylation: ["indeterminate"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "age", label: "Age", hint: "The short-course chemoradiation trial (CE.6) used 65 as its age cut.", icon: "age", options: [
+        { value: "under-65", label: "Under 65", set: { gbmAgeGroup: ["under-65"] } },
+        { value: "65-or-older", label: "65 or older", set: { gbmAgeGroup: ["65-or-older"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "fitness", label: "Fitness for full six-week radiation with temozolomide", hint: "Judged by the team from daily function, recovery after surgery and other illnesses, separately from age.", icon: "flag", options: [
+        { value: "fit", label: "Fit for full six-week chemoradiation", set: { treatmentFitness: ["fit"] } },
+        { value: "less-fit", label: "Full six-week chemoradiation unsuitable or too burdensome, able to have a gentler treatment", set: { treatmentFitness: ["less-fit"] } },
+        { value: "not-fit", label: "Not well enough for radiation or chemotherapy", set: { treatmentFitness: ["not-fit"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "ecog", label: "Performance status (ECOG)", hint: "How much the illness limits daily activity: 0 is not at all, 4 is in bed all day.", icon: "watch", options: [
+        { value: "0-1", label: "0 or 1", set: { performanceStatus: ["0-1"] } },
+        { value: "2", label: "2", set: { performanceStatus: ["2"] } },
+        { value: "3-4", label: "3 or 4", set: { performanceStatus: ["3-4"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Has my tumour been tested for IDH status and MGMT promoter methylation, and what were the results?",
+      "Which radiation schedule and chemotherapy plan fit my recovery and daily function, and why?",
+      "If I finish chemoradiation without progression, is maintenance temozolomide with tumour treating fields an option for me?",
+    ],
+    notes: [
+      "Some cards show why routine addition of bevacizumab or nivolumab is not supported by the trials; read each card's title and quoted results together.",
+      "Several older trials enrolled glioblastoma by histology before IDH-wildtype disease was defined separately; the guideline applies their results to current IDH-wildtype glioblastoma.",
+      "The aid covers the trials and guideline statements in the decision model, not every treatment or clinical trial for glioblastoma.",
+    ],
+    links: [
+      { label: "Glioma and glioblastoma", href: "/cancers/glioblastoma/" },
+      { label: "Glioblastoma decisions", href: "/cancers/glioblastoma/decisions/" },
+      { label: "MGMT promoter methylation", href: "/terms/mgmt/" },
+      { label: "Temozolomide", href: "/drugs/temozolomide/" },
+      { label: "Lomustine", href: "/drugs/lomustine/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "tnbc-neoadjuvant-backbone-decision": {
+    cancerId: "tnbc",
+    entityIds: ["tnbc", "breast-cancer", "pcr"],
+    title: "Stage II or III triple-negative breast cancer before surgery: chemotherapy backbones with pembrolizumab",
+    short: "TNBC chemotherapy before surgery",
+    lede: `For stage II or III triple-negative breast cancer before the operation: the four-drug chemotherapy backbone with pembrolizumab studied in KEYNOTE-522 alongside the carboplatin trials, and the single-arm anthracycline-sparing docetaxel and carboplatin schedule studied with pembrolizumab in NeoPACT. Each option quotes the trial results and says how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("tnbc-residual", "tnbc-neoadjuvant-backbone-decision"),
+    questions: [
+      { id: "point", label: "Where you are in treatment", icon: "clock", options: [
+        { value: "before-surgery", label: "Before the operation, choosing treatment before surgery", set: { phase: ["neoadjuvant"] } },
+        { value: "after-surgery", label: "The operation has already been done", set: { phase: ["post-neoadjuvant", "adjuvant-after-primary-surgery"] } },
+        { value: "metastatic", label: "The cancer has spread to other organs", set: { phase: ["metastatic-first-line", "metastatic-later-line"] } },
+        { value: "unknown", label: "Not known yet", hint: NOT_KNOWN.hint, set: { phase: ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery"] } },
+      ] },
+      { id: "stage", label: "Stage before treatment", hint: "The stage group on your report (I, II, III or IV).", icon: "layers", options: [
+        { value: "i", label: "Stage I", set: { clinicalStage: ["I"] } },
+        { value: "ii", label: "Stage II", set: { clinicalStage: ["II"] } },
+        { value: "iii", label: "Stage III", set: { clinicalStage: ["III"] } },
+        { value: "iv", label: "Stage IV", set: { clinicalStage: ["IV"] } },
+        { value: "unknown", label: "Not known yet", hint: NOT_KNOWN.hint, set: { clinicalStage: ["I", "II", "III", "IV"] } },
+      ] },
+      { id: "type", label: "Breast cancer type", icon: "shape", options: [
+        { value: "tnbc", label: "Triple-negative", set: { receptorStatus: ["triple-negative"] } },
+        { value: "hr-pos", label: "Hormone receptor-positive, HER2-negative", set: { receptorStatus: ["hr-positive-her2-negative"] } },
+        { value: "her2-pos", label: "HER2-positive", set: { receptorStatus: ["her2-positive"] } },
+        { value: "unknown", label: "Not tested or not known", hint: NOT_KNOWN.hint, set: { receptorStatus: ["triple-negative", "hr-positive-her2-negative", "her2-positive"] } },
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Does my heart function or medical history affect whether an anthracycline is suitable for me?",
+      "Have these two chemotherapy backbones with pembrolizumab been compared directly in a completed randomised trial?",
+      "What blood tests and heart checks would I need during treatment before the operation?",
+    ],
+    notes: [
+      "No completed randomised trial has compared the anthracycline-sparing NeoPACT regimen directly with the KEYNOTE-522 regimen; SCARLET is recruiting to test that question.",
+      "Decisions after the operation, once the pathology report shows whether any invasive cancer remained, are covered in the after-chemotherapy aid linked below.",
+    ],
+    links: [
+      { label: "Triple-negative breast cancer", href: "/cancers/tnbc/" },
+      { label: "TNBC decisions", href: "/cancers/tnbc/decisions/" },
+      { label: "After chemotherapy aid", href: "/tools/tnbc-after-chemotherapy/" },
+      { label: "Pembrolizumab", href: "/drugs/pembrolizumab/" },
+      { label: "Carboplatin", href: "/drugs/carboplatin/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "metastatic-colorectal-decision": {
+    cancerId: "colorectal",
+    entityIds: ["colorectal", "colon-cancer", "msi-high-colorectal", "braf-v600e-colorectal", "her2-amplified-colorectal", "kras-g12c-colorectal"],
+    title: "Metastatic colorectal cancer: first and later treatment by MMR, RAS, BRAF, HER2 and tumour side",
+    short: "Metastatic colorectal cancer",
+    lede: `For metastatic colorectal cancer: the immunotherapy, antibody and chemotherapy options trials studied first, by mismatch repair, RAS and BRAF results and whether the primary tumour started on the left or right side of the bowel, and the targeted and later-line options studied after earlier treatment. Each option quotes the trial results and says how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    icon: "compass",
+    guideline: model("metastatic-colorectal", "metastatic-colorectal-decision"),
+    questions: [
+      { id: "line", label: "Where you are in treatment for metastatic disease", icon: "clock", options: [
+        { value: "first", label: "First treatment (none given yet for metastatic disease)", set: { phase: ["metastatic-first-line"] } },
+        { value: "after-one", label: "After one line of treatment", set: { phase: ["metastatic-later-line"], priorCrcLines: ["one"] } },
+        { value: "after-two", label: "After two lines of treatment", set: { phase: ["metastatic-later-line"], priorCrcLines: ["two"] } },
+        { value: "after-three-plus", label: "After three or more lines of treatment", set: { phase: ["metastatic-later-line"], priorCrcLines: ["three-or-more"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "side", label: "Side of the bowel where the primary tumour started", hint: "Left is from the splenic flexure down to the rectum; right is from the caecum across the transverse colon.", icon: "compass", options: [
+        { value: "left", label: "Left side (descending colon, sigmoid or rectum)", set: { primarySide: ["left"] } },
+        { value: "right", label: "Right side (caecum, ascending or transverse colon)", set: { primarySide: ["right"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "mmr", label: "Mismatch repair (MMR) or microsatellite instability (MSI) result", icon: "scan", options: [
+        { value: "deficient", label: "Deficient (dMMR or MSI-high)", set: { mismatchRepair: ["deficient"] } },
+        { value: "proficient", label: "Proficient (pMMR or microsatellite stable)", set: { mismatchRepair: ["proficient"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "checkpoint", label: "Could you have an immunotherapy?", hint: "Some autoimmune conditions or earlier treatments rule it out.", icon: "flag", options: [
+        { value: "eligible", label: "Yes", set: { checkpointEligibility: ["eligible"] } },
+        { value: "ineligible", label: "No", set: { checkpointEligibility: ["ineligible"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "ras", label: "RAS (KRAS and NRAS) result", icon: "scan", options: [
+        { value: "wild-type", label: "No RAS mutation (RAS wild-type)", set: { rasStatus: ["wild-type"] } },
+        { value: "kras-g12c", label: "KRAS G12C mutation", set: { rasStatus: ["kras-g12c"] } },
+        { value: "other-mutant", label: "Another KRAS or NRAS mutation", set: { rasStatus: ["other-mutant"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "braf", label: "BRAF result", icon: "scan", options: [
+        { value: "wild-type", label: "No BRAF mutation (BRAF wild-type)", set: { brafStatus: ["wild-type"] } },
+        { value: "v600e", label: "BRAF V600E mutation", set: { brafStatus: ["v600e"] } },
+        { value: "other-mutant", label: "Another BRAF mutation (not V600E)", set: { brafStatus: ["other-mutant"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "her2", label: "HER2 amplification result", icon: "scan", options: [
+        { value: "amplified", label: "HER2-amplified (HER2-positive)", set: { her2Status: ["amplified"] } },
+        { value: "not-amplified", label: "Not HER2-amplified", set: { her2Status: ["not-amplified"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "chemo", label: "Standard chemotherapies and later tablets already tried", hint: "Standard chemotherapies here are a fluoropyrimidine, oxaliplatin and irinotecan.", icon: "layers", options: [
+        { value: "not-refractory", label: "Has not yet grown through all three standard chemotherapies", set: { crcChemoRefractory: ["no"], crcSalvage: ["neither"] } },
+        { value: "refractory-no-salvage", label: "Grew after or could not tolerate all three; neither trifluridine-tipiracil nor regorafenib yet", set: { crcChemoRefractory: ["yes"], crcSalvage: ["neither"] } },
+        { value: "after-tas102", label: "Grew after or could not tolerate all three, and trifluridine-tipiracil", set: { crcChemoRefractory: ["yes"], crcSalvage: ["after-trifluridine-tipiracil"] } },
+        { value: "after-rego", label: "Grew after or could not tolerate all three, and regorafenib", set: { crcChemoRefractory: ["yes"], crcSalvage: ["after-regorafenib"] } },
+        { value: "after-both", label: "Grew after or could not tolerate all three, and both trifluridine-tipiracil and regorafenib", set: { crcChemoRefractory: ["yes"], crcSalvage: ["after-both"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "targeted", label: "Targeted drugs already given", icon: "layers", options: [
+        { value: "none", label: "None of these", set: { priorRafMekEgfr: ["none"], priorKrasG12c: ["none"], priorHer2Targeted: ["none"] } },
+        { value: "raf-mek-egfr", label: "A BRAF, MEK or EGFR inhibitor", set: { priorRafMekEgfr: ["given"], priorKrasG12c: ["none"], priorHer2Targeted: ["none"] } },
+        { value: "kras-g12c", label: "A KRAS G12C inhibitor", set: { priorRafMekEgfr: ["none"], priorKrasG12c: ["given"], priorHer2Targeted: ["none"] } },
+        { value: "her2", label: "A HER2-targeted drug", set: { priorRafMekEgfr: ["none"], priorKrasG12c: ["none"], priorHer2Targeted: ["given"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [
+      { dimension: "crcTripletFitness", label: "fitness and entry criteria for three-drug FOLFOXIRI (TRIBE2)", reason: "TRIBE2 required age and performance-status limits and organ function for upfront three-drug chemotherapy, judged by the team." },
+      { dimension: "crcRaiseProgression", label: "the RAISE progression criterion", reason: "RAISE enrolled people whose cancer grew during or within six months of first-line bevacizumab, oxaliplatin and a fluoropyrimidine, checked by the team against the treatment dates." },
+      { dimension: "crcMountaineerPrior", label: "the MOUNTAINEER earlier-treatment criteria", reason: "MOUNTAINEER required earlier anti-VEGF treatment and, for dMMR tumours, an immunotherapy unless contraindicated, checked from the treatment record by the team." },
+    ],
+    toolQuestions: [
+      "Has my tumour been tested for mismatch repair (or MSI), extended RAS (including KRAS G12C), BRAF V600E and HER2 amplification?",
+      "Did my primary tumour start on the left or right side of the bowel, and how does that affect antibody choice?",
+      "Which of these options have been compared directly with each other?",
+    ],
+    notes: [
+      "Options shown at the same line are alternatives from separate trials unless a card quotes a direct comparison between them.",
+      "Specific trial criteria for TRIBE2, RAISE and MOUNTAINEER need the full treatment record and clinical review, so those cards show as depending on them.",
+    ],
+    links: [
+      { label: "Colorectal cancer", href: "/cancers/colorectal/" },
+      { label: "Colorectal cancer decisions", href: "/cancers/colorectal/decisions/" },
+      { label: "Panitumumab", href: "/drugs/panitumumab/" },
+      { label: "Encorafenib", href: "/drugs/encorafenib/" },
+      { label: "Pembrolizumab", href: "/drugs/pembrolizumab/" },
+      { label: "Fruquintinib", href: "/drugs/fruquintinib/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "aml-mds-treatment-decision": {
+    cancerId: "aml",
+    entityIds: ["aml", "aml-flt3", "aml-idh", "aml-npm1-kmt2a", "aml-older-unfit", "aml-secondary"],
+    title: "Acute myeloid leukaemia: first treatment by fitness and gene results, maintenance in remission, and treatment at relapse",
+    short: "Acute myeloid leukaemia treatment",
+    lede: `For acute myeloid leukaemia: the targeted drugs and chemotherapy regimens trials studied at diagnosis by fitness for intensive chemotherapy, how the leukaemia arose and FLT3 or IDH1 results, oral azacitidine maintenance in first remission, and targeted drugs at relapse by FLT3, KMT2A and NPM1 results. Each option quotes the trial results and says how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    icon: "trend",
+    guideline: model("aml-mds-treatment", "aml-mds-treatment-decision"),
+    questions: [
+      { id: "setting", label: "Where you are in treatment", icon: "clock", options: [
+        { value: "newly-diagnosed", label: "Newly diagnosed, choosing first treatment", set: { amlSetting: ["newly-diagnosed"] } },
+        { value: "first-remission", label: "In first remission after intensive chemotherapy", set: { amlSetting: ["first-remission"] } },
+        { value: "relapsed", label: "Came back after remission, or did not respond to treatment", set: { amlSetting: ["relapsed-refractory"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "fitness", label: "Fitness for intensive induction chemotherapy", hint: "For newly diagnosed leukaemia. The team judges this from age, heart, kidney and liver function, and other illnesses.", icon: "age", options: [
+        { value: "fit", label: "Fit for intensive induction chemotherapy", set: { treatmentFitness: ["fit"] } },
+        { value: "unfit", label: "Intensive induction chemotherapy not suitable", set: { treatmentFitness: ["less-fit", "not-fit"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "origin", label: "How the leukaemia arose", hint: "Secondary or therapy-related leukaemia includes AML after an earlier blood disorder such as myelodysplastic syndrome, or after earlier chemotherapy or radiotherapy.", icon: "layers", options: [
+        { value: "de-novo", label: "De novo (arose without an earlier blood disorder or cytotoxic treatment)", set: { amlOrigin: ["de-novo"] } },
+        { value: "secondary", label: "Secondary, therapy-related, or with myelodysplasia-related chromosome changes", set: { amlOrigin: ["high-risk-or-secondary"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "flt3", label: "FLT3 mutation result", hint: "From a test on the bone marrow or blood leukaemia cells.", icon: "scan", options: [
+        { value: "itd", label: "FLT3-ITD mutation", set: { flt3Status: ["itd-positive"] } },
+        { value: "tkd", label: "FLT3-TKD mutation only (no ITD)", set: { flt3Status: ["tkd-only"] } },
+        { value: "wild-type", label: "No FLT3 mutation", set: { flt3Status: ["wild-type"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "idh1", label: "IDH1 mutation result", icon: "scan", options: [
+        { value: "mutant", label: "IDH1 mutation found", set: { idh1Mutation: ["mutant"] } },
+        { value: "wild-type", label: "No IDH1 mutation", set: { idh1Mutation: ["wild-type"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "kmt2a-npm1", label: "KMT2A rearrangement or NPM1 mutation", hint: "Used here for leukaemia that came back or did not respond.", icon: "scan", options: [
+        { value: "kmt2a", label: "KMT2A rearrangement", set: { kmt2aNpm1Status: ["kmt2a-rearranged"] } },
+        { value: "npm1", label: "NPM1 mutation", set: { kmt2aNpm1Status: ["npm1-mutated"] } },
+        { value: "neither", label: "Neither found", set: { kmt2aNpm1Status: ["neither"] } },
+        { value: "unknown", label: "Not tested or not known" },
+      ] },
+      { id: "transplant", label: "Allogeneic stem-cell transplant plan in first remission", hint: "For people in first remission after intensive chemotherapy.", icon: "flag", options: [
+        { value: "candidate", label: "Transplant planned or possible", set: { amlTransplantCandidate: ["candidate"] } },
+        { value: "not-candidate", label: "Transplant not planned or not suitable", set: { amlTransplantCandidate: ["not-candidate"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Has my leukaemia been tested for FLT3 (ITD and TKD), IDH1, NPM1 and KMT2A changes, and what were the results?",
+      "Am I suitable for intensive induction chemotherapy and for a stem-cell transplant, and what decides each?",
+      "Which of these options have been compared directly with each other?",
+    ],
+    notes: [
+      "Options at the same point are alternatives the trials studied against their own controls, not ranked against each other, unless a card says so.",
+      "No trial in this decision model studied high-risk myelodysplastic syndrome as its own population; every option here comes from acute myeloid leukaemia trials.",
+      "The aid covers the trials in the decision model, not every treatment or gene-defined subgroup in acute myeloid leukaemia.",
+    ],
+    links: [
+      { label: "Acute myeloid leukaemia", href: "/cancers/aml/" },
+      { label: "AML decisions", href: "/cancers/aml/decisions/" },
+      { label: "Venetoclax", href: "/drugs/venetoclax/" },
+      { label: "Azacitidine", href: "/drugs/azacitidine/" },
+      { label: "Midostaurin", href: "/drugs/midostaurin/" },
+      { label: "Gilteritinib", href: "/drugs/gilteritinib/" },
+    ],
+    asOf: ASOF,
+  },
 };
 
 /** The model ids compiled into aids, in the order the tools index lists them. */
@@ -1648,7 +1916,16 @@ export const compiledToolConfig = (id: string): CompileConfig | undefined => CON
 function compile(id: string): DecisionTool {
   const m = decisionModels.find(x => x.id === id);
   if (!m) throw new Error(`No decision model ${id}`);
-  return compileDecisionModelToTool(argumentGraph(), m, CONFIGS[id]);
+  const t = compileDecisionModelToTool(argumentGraph(), m, CONFIGS[id]);
+  // A card quotes full source sentences (>20 characters, src/lib/decision-tools.test.ts), not a short registry bullet
+  // cited only to anchor an eligibility threshold when full-sentence trial quotes already stand on the card.
+  const cards = t.cards.map(c => {
+    const full = c.quotes.filter(q => q.text.trim().length > 20);
+    return full.length && full.length !== c.quotes.length ? { ...c, quotes: full } : c;
+  });
+  const sources = new Map<string, ToolSource>([[t.guideline.url, t.guideline]]);
+  for (const c of cards) for (const q of c.quotes) if (!sources.has(q.source.url)) sources.set(q.source.url, q.source);
+  return { ...t, cards, sources: [...sources.values()] };
 }
 
 /**

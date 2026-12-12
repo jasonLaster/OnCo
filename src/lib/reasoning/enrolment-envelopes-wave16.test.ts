@@ -222,12 +222,28 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(qt(optic)).toMatchObject({ section: "inclusion", text: expect.stringContaining("<=450 milliseconds (ms) in males or <=470 ms in females") });
   });
 
+  it("distinguishes the GI clearance cutoffs, alternative routes and age-specific performance scales", () => {
+    const g = envelopeGraph(argumentGraph());
+    const renal = (id: string, creatinineClearanceMlMin: number) =>
+      evaluateEnrolmentEnvelope(g, id, {}, { creatinineClearanceMlMin }).findings.find(f => f.criterion === "renal")?.fit;
+    expect([40, 41].map(n => renal("hcc-reflect", n))).toEqual(["outside", "inside"]);
+    expect([59, 60].map(n => renal("mcrc-fresco", n))).toEqual(["outside", "inside"]);
+    expect([29, 30].map(n => renal("panc-napoli", n))).toEqual(["outside", "inside"]);
+    expect([44, 45].map(n => renal("atomic-itt", n))).toEqual(["unknown", "inside"]);
+    expect(rowFor("atomic-itt").ecogMax).toBeUndefined();
+    expect(rowFor("atomic-itt").ageMin).toBe(12);
+    expect(rowFor("mcrc-breakwater").ageMin).toBe(16);
+    expect(rowFor("mcrc-paradigm")).toMatchObject({ ageMin: 20, ageMax: 79 });
+    expect(rowFor("mcrc-fresco")).toMatchObject({ lvefMin: 50, qtcFMaxMs: { male: 480, female: 480, exclusive: false } });
+  });
+
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
       "npc-jup-itt", "npc-cap-itt", "cml-optic", "anal-scc-podium", "tgct-getug13-randomised",
       "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt", "wm-aspen-mutated", "wm-stil",
       "tcl-alcanza-enrolled", "acc-firmact-itt",
+      "prospect-itt", "mcrc-kn", "mcrc-cm", "hcc-himalaya", "hcc-cm9dw", "gge-cm", "gge-k859", "oes-key",
     ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);

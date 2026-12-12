@@ -139,6 +139,7 @@ import orphanLinksWave10 from "../src/data/spikes/orphan-links-wave10";
 import wave10hBreastPapers from "../src/data/spikes/ingestion-backfill-wave10-breast-papers";
 import oesophagealPapers from "../src/data/spikes/oesophageal-papers";
 import cllPapers from "../src/data/spikes/cll-papers";
+import nsclcStage3Papers from "../src/data/spikes/nsclc-stage3-papers";
 import amlMdsPapers from "../src/data/spikes/aml-mds-papers";
 
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
@@ -169,6 +170,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "orphan-links-wave10": orphanLinksWave10,
   "oesophageal-papers": oesophagealPapers,
   "cll-papers": cllPapers,
+  "nsclc-stage3-papers": nsclcStage3Papers,
   "aml-mds-papers": amlMdsPapers,
 };
 

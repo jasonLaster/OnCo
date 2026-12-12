@@ -127,7 +127,13 @@ const secondTargeted = "opt-mel-second-braf-mek-after-io", secondIo = "opt-mel-s
 const adjuvantTargeted = "opt-mel-adjuvant-dabrafenib-trametinib";
 const daro = "mprost-triplet-darolutamide", abi = "mprost-triplet-abiraterone", card = "mprost-cabazitaxel";
 
+const stageThree = "nsclc-stage3-decision";
+const postConcurrent: Situation = { cancer: "nsclc", clinicalStage: ["III"], lungStage: ["IIIB"], resectability: ["locally-advanced"],
+  nsclcCrt: ["after-concurrent-stable"] };
+
 const missing: Case[] = [
+  ["stage-three-markers", "After concurrent chemoradiotherapy without progression, driver testing and tumour staining pending",
+    single(stageThree, postConcurrent, { unknown: { "siii-pacific": ["driverAlteration", "pdl1TumourCells"], "siii-laura": ["driverAlteration"] } })],
   ["mcrc-pending", "Which first-line decisions wait for mismatch repair and RAS results?",
     single(mcrc, { ...crcFirst, checkpointEligibility: ["eligible"], primarySide: ["left"], brafStatus: ["wild-type"] },
       { unknown: { "mcrc-pembrolizumab": ["mismatchRepair"], "mcrc-panitumumab": ["mismatchRepair", "rasStatus"] } })],
@@ -181,6 +187,12 @@ const missing: Case[] = [
 ];
 
 const boundaries: Case[] = [
+  ["stage-three-pacific", "Unresectable disease without progression, no EGFR or ALK alteration and positive tumour staining",
+    single(stageThree, { ...postConcurrent, driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["1-to-49"] },
+      { applies: ["siii-pacific"], excludes: ["siii-laura", "siii-early", "siii-sequential"] })],
+  ["stage-three-laura", "Sensitising EGFR mutation after concurrent chemoradiotherapy without progression",
+    single(stageThree, { ...postConcurrent, driverAlteration: ["egfr-sensitizing"] },
+      { applies: ["siii-laura"], excludes: ["siii-pacific", "siii-gem"], scope: [["wave9h-laura-os-hr-claim", "wave9h-laura-os-hr-limitation", "residual", true]] })],
   ["mcrc-side", "How does the side of a RAS and BRAF wild-type primary change the antibody comparison?",
     single(mcrc, { ...wildCrc, primarySide: ["left"] }, { applies: ["mcrc-panitumumab"], excludes: ["mcrc-bevacizumab"] }),
     single(mcrc, { ...wildCrc, primarySide: ["right"] }, { applies: ["mcrc-bevacizumab"], excludes: ["mcrc-panitumumab"] })],
@@ -290,6 +302,10 @@ const boundaries: Case[] = [
 ];
 
 const comparisons: Case[] = [
+  ["stage-three-planning", "Planning concurrent treatment, early durvalumab lacks a consolidation-only control and dose escalation shortened survival",
+    single(stageThree, { cancer: "nsclc", clinicalStage: ["III"], resectability: ["locally-advanced"], nsclcCrt: ["planning-concurrent"] },
+      { applies: ["siii-early"], excludes: ["siii-pacific", "siii-laura"], pair: ["siii-high", "siii-standard", "siii-dose-os"],
+        scope: [["siii-early-pfs", "siii-early-control", "residual", true]] })],
   ["mcrc-deficient", "Does the nivolumab comparison rank dual therapy against pembrolizumab?",
     single(mcrc, { ...crcFirst, mismatchRepair: ["deficient"], checkpointEligibility: ["eligible"] },
       { pair: ["mcrc-pembrolizumab", "mcrc-nivo-ipi"], uncertainty: ["mcrc-nivo-ipi", "mcrc-no-direct-io"], excludes: ["mcrc-panitumumab"] })],

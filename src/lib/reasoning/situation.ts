@@ -76,6 +76,8 @@ export const DIMENSIONS = {
    * 22C3 tumour proportion score); a claim that names a band says whose.
    */
   pdl1TumourCells: ["below-1", "1-to-49", "50-or-more"],
+  /** Definitive platinum chemoradiotherapy. Consolidation requires no progression during or after treatment. */
+  nsclcCrt: ["planning-concurrent", "after-concurrent-stable", "after-sequential-stable", "progressed"],
   /** Lung cancer stage group at resection, in the edition `stagingEdition` names. IIIB here is T3-4 N2 (eighth edition). */
   lungStage: ["IA", "IB", "II", "IIIA", "IIIB"],
   /** The AJCC/UICC edition a stage was assigned in: the same label holds different people in the seventh and eighth. */
@@ -534,6 +536,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   adjuvantHer2Therapy: { cancers: BREAST },
   driverAlteration: { cancers: LUNG },
   pdl1TumourCells: { cancers: [...LUNG, ...UROTHELIAL, ...HEAD_NECK, "esophageal"] },
+  nsclcCrt: { cancers: ["nsclc"] },
   lungStage: { cancers: LUNG },
   stagingEdition: { cancers: "all" },
   adjuvantChemotherapy: { cancers: "all" },
@@ -590,7 +593,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   bccExcision: { cancers: BCC },
   prostateCpg: { cancers: PROSTATE },
   radicalTreatment: { cancers: PROSTATE },
-  resectability: { cancers: ["pancreatic", "biliary-tract-cancer", "gastric", "esophageal"] },
+  resectability: { cancers: ["nsclc", "pancreatic", "biliary-tract-cancer", "gastric", "esophageal"] },
   performanceStatus: { cancers: "all" },
   treatmentFitness: { cancers: "all" },
   obstructiveJaundice: { cancers: ["pancreatic", "biliary-tract-cancer"] },

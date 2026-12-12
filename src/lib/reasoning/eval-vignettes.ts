@@ -1070,6 +1070,49 @@ missing.push(
       { unknown: { "um-tebentafusp": ["umHlaA0201"], "um-investigators-choice": ["umHlaA0201"] }, excludes: umEye })],
 );
 
+const earlyLungModel = "nsclc-early-local-decision";
+const lungReview = "nsclc-early-lung-function-tests";
+const lobectomy = "nsclc-early-lobectomy";
+const smaller = "nsclc-early-sublobar-or-sabr";
+const sabr = "nsclc-early-sabr-declining-surgery";
+const radicalCrt = "nsclc-early-radical-crt";
+const radicalRt = "nsclc-early-radical-rt";
+const operableLung: Situation = { cancer: "nsclc", lungStage: ["IB"], resectability: ["resectable"], lungFunctionAssessment: ["normal"] };
+const inoperableLung: Situation = { cancer: "nsclc", lungStage: ["IIIB"], resectability: ["locally-advanced"] };
+
+boundaries.push(
+  ["nsclc-early-surgery-choice", "With good lung function, what changes if a person with stage I disease declines all surgery?",
+    single(earlyLungModel, { ...operableLung, lungSurgeryStance: ["considering"] },
+      { applies: [lungReview, lobectomy], excludes: [smaller, sabr, radicalCrt, radicalRt] }),
+    single(earlyLungModel, { ...operableLung, lungSurgeryStance: ["decline"] },
+      { applies: [lungReview, sabr], excludes: [lobectomy, smaller, radicalCrt, radicalRt] })],
+  ["nsclc-early-limited-reserve", "With reduced reserve at stage IIA, which alternatives can be discussed if a full lobectomy is unsuitable?",
+    single(earlyLungModel, { ...operableLung, lungStage: ["IIA"], lungSurgeryStance: ["considering"], lungFunctionAssessment: ["reduced"] },
+      { applies: [lungReview, smaller], excludes: [lobectomy, sabr, radicalCrt, radicalRt] })],
+  ["nsclc-early-definitive-treatment", "When surgery is unsuitable or declined, what changes if only radiotherapy can be tolerated?",
+    single(earlyLungModel, { ...operableLung, lungStage: ["IIB"], lungSurgeryStance: ["decline"], nsclcCrt: ["suitable"] },
+      { applies: [lungReview, radicalCrt], excludes: [lobectomy, smaller, sabr, radicalRt] }),
+    single(earlyLungModel, { ...inoperableLung, lungStage: ["IIB"], nsclcCrt: ["radiotherapy-only"] },
+      { applies: [lungReview], excludes: [radicalCrt, radicalRt] }),
+    single(earlyLungModel, { ...inoperableLung, nsclcCrt: ["planning-concurrent"] },
+      { applies: [lungReview, radicalCrt], excludes: [lobectomy, smaller, sabr, radicalRt] }),
+    single(earlyLungModel, { ...inoperableLung, nsclcCrt: ["radiotherapy-only"] },
+      { applies: [lungReview, radicalRt], excludes: [lobectomy, smaller, sabr, radicalCrt] }),
+    single(earlyLungModel, { ...inoperableLung, nsclcCrt: ["neither"] },
+      { applies: [lungReview], excludes: [radicalCrt, radicalRt] })],
+);
+missing.push(
+  ["nsclc-early-assessment-pending", "What remains open without a surgery preference, breathing results or assessment for combined treatment?",
+    single(earlyLungModel, { cancer: "nsclc", lungStage: ["IA"], resectability: ["resectable"] },
+      { applies: [lungReview], excludes: [radicalCrt, radicalRt], unknown: {
+        [lobectomy]: ["lungSurgeryStance", "lungFunctionAssessment"],
+        [smaller]: ["lungSurgeryStance", "lungFunctionAssessment"],
+        [sabr]: ["lungSurgeryStance"],
+      } }),
+    single(earlyLungModel, inoperableLung,
+      { applies: [lungReview], excludes: [lobectomy, smaller, sabr], unknown: { [radicalCrt]: ["nsclcCrt"], [radicalRt]: ["nsclcCrt"] } })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

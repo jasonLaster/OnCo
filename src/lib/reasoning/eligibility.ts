@@ -138,6 +138,7 @@ const dimensions = [
   "idhgGrade", "idhgPriorTherapy", "idhgTumourRemaining", "idhgTreatmentNeed", "idhgRisk",
   "wmSetting", "wmMyd88",
   "umSetting", "umTumourSize", "umHlaA0201", "umLiverSpread", "umLiverInvolvement", "umPriorTherapy",
+  "lungSurgeryStance", "lungFunctionAssessment",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

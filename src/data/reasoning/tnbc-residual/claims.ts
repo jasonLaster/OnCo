@@ -4,6 +4,7 @@ import { capecitabineClaims } from "./claims-capecitabine";
 import { perioperativeClaims } from "./claims-perioperative";
 import { olaparibClaims } from "./claims-olaparib";
 import { pembrolizumabClaims } from "./claims-pembrolizumab";
+import { practiceClaims } from "./claims-practice";
 import { prognosisClaims } from "./claims-prognosis";
 import { timingClaims } from "./claims-timing";
 import { NEOADJUVANT_TNBC, STAGE_II_III_TNBC } from "./situations";
@@ -43,4 +44,4 @@ const germlineTesting: ClaimInput[] = [
   },
 ];
 
-export const claims: ClaimInput[] = [...absenceClaims, ...capecitabineClaims, ...olaparibClaims, ...pembrolizumabClaims, ...prognosisClaims, ...timingClaims, ...perioperativeClaims, ...cardiacSafety, ...germlineTesting];
+export const claims: ClaimInput[] = [...absenceClaims, ...capecitabineClaims, ...olaparibClaims, ...pembrolizumabClaims, ...prognosisClaims, ...timingClaims, ...perioperativeClaims, ...cardiacSafety, ...germlineTesting, ...practiceClaims];

@@ -13,12 +13,9 @@ import type { Dimension } from "@/lib/reasoning/situation";
  * is tested against (src/lib/reasoning/decision-compiler-batch3.test.ts). It shows the same 11 cards in the same order
  * on all 24 combinations of answers, each applying, with the reference's words, claims, certainty and papers.
  *
- * What it cannot yet show is every quote. The reference quotes NICE TA851, TA886 and NG101 eight times, and the graph
- * holds none of those sentences: a NICE line on a claim must be listed in its regulatory record
- * (src/data/reasoning/regulatory.ts), which this change does not edit. It quotes OnCo's own NCCN-derived
- * standard-of-care row twice, which the graph deliberately holds as no claim's evidence. And the Breast Cancer Now page
- * it quotes on genetic testing no longer says what the reference quotes. Those slots are pinned in the test by card and
- * position; until the NICE lines land, the aid must stay in shadow.
+ * All eight NICE passages come from five graph quotes. The two OnCo standard-of-care rows are not independent
+ * evidence. Breast Cancer Now's current testing criteria differ from the classic quote. The parity test pins
+ * those three remaining differences.
  *
  * What the graph decides here: every card but the last is a companion, shown on the answers the classic aid shows it
  * on. The closing follow-up card stands for the model's options together, so it shows wherever any of them is open.
@@ -68,6 +65,9 @@ const SYMMANS_TNBC = at("her2-rcb-separates-outcome-on-trastuzumab", 0, {
 });
 const OLAPARIB_IDFS = "olaparib-idfs-gbrca-residual-without-io";
 const PEMBRO_OS = "pembrolizumab-os-5y-whole-trial";
+const TA886 = at("tnbc-ta886-olaparib");
+const TA851 = at("tnbc-ta851-pembrolizumab");
+const FOLLOW_UP = "tnbc-ng101-follow-up";
 const GERMLINE = "tnbc-germline-testing-and-relatives";
 
 // Reading order is the classic aid's: the response, the drug the BRCA result points to, what the result means, then
@@ -80,29 +80,26 @@ export const TNBC_AFTER_CHEMOTHERAPY_CARDS: CardSpec[] = [
     })]),
     companion: { response: ["unknown"] },
   },
-  // Not yet quoted: TA886 1.1 (first) and the OnCo standard-of-care row (fourth).
+  // Not yet quoted: the OnCo standard-of-care row (fourth).
   {
-    ...card("olaparib", [at(OLAPARIB_IDFS, 3), at("olaparib-os-gbrca-residual-without-io", 3, { excerpt: "Four-year OS was 89.8% in the olaparib group and 86.4% in the placebo group" })]),
+    ...card("olaparib", [TA886, at(OLAPARIB_IDFS, 3), at("olaparib-os-gbrca-residual-without-io", 3, { excerpt: "Four-year OS was 89.8% in the olaparib group and 86.4% in the placebo group" })]),
     companion: { response: RESIDUAL, brca: ["variant"] },
   },
   // Not yet quoted: the OnCo standard-of-care row (third).
   { ...card("capecitabine", [at("capecitabine-dfs-residual-tnbc-without-io"), at("capecitabine-hand-foot-syndrome-create-x")]), companion: { response: RESIDUAL, brca: ["none"] } },
-  // Not yet quoted: NG101 1.3.6 (first) and TA886 1.1 (third). Breast Cancer Now's page as it reads now (second).
-  { ...card("get-tested", [at(GERMLINE, 2, { join: [at(GERMLINE, 3)], joinWith: " … " })]), companion: { brca: ["not-tested"] } },
+  // The middle passage uses the current Breast Cancer Now page.
+  { ...card("get-tested", [at("tnbc-ng101-brca-testing"), at(GERMLINE, 2, { join: [at(GERMLINE, 3)], joinWith: " … " }), TA886]), companion: { brca: ["not-tested"] } },
   { ...card("rcb-class", [SYMMANS_TNBC, at("rcb-separates-outcome-without-io", 2)]), companion: { response: ["rcb1", "rcb23"] } },
-  // Not yet quoted: TA886 1.1 (second).
-  { ...card("pcr-brca", [at(OLAPARIB_IDFS, 4)]), companion: { response: ["pcr"], brca: ["variant"] } },
+  { ...card("pcr-brca", [at(OLAPARIB_IDFS, 4), TA886]), companion: { response: ["pcr"], brca: ["variant"] } },
   { ...card("brca-family", [at(GERMLINE), at(GERMLINE, 1)]), companion: { brca: ["variant"] } },
-  // Not yet quoted: TA851 1.1 (first).
   {
-    ...card("pembro-continues", [at(PEMBRO_OS, 1), at(PEMBRO_OS, 0, { excerpt: "The estimated overall survival at 60 months was 86.6% (95% confidence interval [CI], 84.0 to 88.8) in the pembrolizumab-chemotherapy group, as compared with 81.7% (95% CI, 77.5 to 85.2) in the placebo-chemotherapy group" })]),
+    ...card("pembro-continues", [TA851, at(PEMBRO_OS, 1), at(PEMBRO_OS, 0, { excerpt: "The estimated overall survival at 60 months was 86.6% (95% confidence interval [CI], 84.0 to 88.8) in the pembrolizumab-chemotherapy group, as compared with 81.7% (95% CI, 77.5 to 85.2) in the placebo-chemotherapy group" })]),
     companion: { pembro: ["yes"] },
   },
-  // Stands in for TA851 1.1 until it is quoted: KEYNOTE-522 gave pembrolizumab from before surgery.
-  { ...card("no-pembro", [at(PEMBRO_OS, 2)]), companion: { pembro: ["no"] } },
-  // Not yet quoted: NG101 1.15.1 and 1.15.4. The card stands for the model's options together.
+  { ...card("no-pembro", [TA851]), companion: { pembro: ["no"] } },
+  // The card stands for the model's options together.
   {
-    ...card("follow-up", []),
+    ...card("follow-up", [at(FOLLOW_UP), at(FOLLOW_UP, 1)]),
     options: tnbcResidual.decisions.find((d) => d.id === "tnbc-residual-adjuvant-decision")!.options.map((o) => o.id),
     appliesWhileOpen: {
       derived: ["io"],
@@ -113,7 +110,6 @@ export const TNBC_AFTER_CHEMOTHERAPY_CARDS: CardSpec[] = [
 
 export const tnbcAfterChemotherapyCompiledConfig: CompileConfig = {
   toolId: reference.id,
-  // Built in shadow: nothing serves it. It is not ready to serve until the NICE lines are on the graph (see above).
   status: "shadow",
   cancerId: reference.cancerId,
   entityIds: reference.entityIds,

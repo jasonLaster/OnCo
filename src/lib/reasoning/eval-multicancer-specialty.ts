@@ -427,7 +427,9 @@ export const specialtyCases: Scenario[] = [
   gyn("G10", "Cervical", "Do prior definitive pelvic radiation and the FIGO label boundary limit A18 evidence independently of CPS at recurrence?",
     // A18 protocol section 5.1, p. 66. A prior definitive course for cervical cancer excludes enrolment.
     // https://cdn.clinicaltrials.gov/large-docs/45/NCT04221945/Prot_SAP_000.pdf#page=66
-    // This synthetic history atom is a coverage probe. The current engine has no typed radiation history.
+    // The registry inclusion criterion says the same ("Has not previously received any definitive surgical,
+    // radiation, or systemic therapy for cervical cancer"). The engine reads this history atom against that bar
+    // (envelopes-wave23-breast-gynae.ts `priorTherapyExclusionsWave23`); the situation has no typed radiation history.
     yes("gyn-a18", patient("locally-advanced-cervical-cancer", { cervicalFigo2014: "iii-iva", cnsMetastasisStatus: "none" }),
       "cervicalFigo2014", { atoms: { priorDefinitivePelvicRadiotherapy: "given", ageYears: 48, ecogScore: 1 },
         envelope: ["gyn-a18", "overall", "outside"] }),
@@ -623,59 +625,13 @@ type CaseResult = Pick<Scenario, "id" | "group" | "specialty" | "question"> & {
 };
 
 // No blanket exemptions by scenario or axis. A changed failure or an extra failure
-// must be investigated. A repaired one makes the old declaration stale.
-// The server maps measured QT findings to the public qt-prolongation gate.
-// SafetyAlertsLite reads clearance atoms but does not evaluate measured QTc.
-const qtGap = (option: string, drug: string) => ({
-  explanation: "safetyAlertsLite omits the measured QTc gate. At 485 ms the server and board hold " + drug + " but the browser is silent.",
-  failures: [
-    option + " challenge server vs browser | qt-prolongation/hold/baselineQtc/" + drug + "/direct | none",
-    option + " challenge qt-prolongation server/browser/board | hold/hold/hold | hold/none/hold",
-  ],
-});
-const knownGaps: Record<string, { explanation: string; failures: string[] }> = {
-  I11: {
-    explanation: "The browser gate list lacks DPYD and UGT1A1 checks for the fluorouracil and irinotecan in FOLFIRINOX.",
-    failures: [
-      "panc-met-ff challenge server vs browser | dpyd-deficiency/contraindicated/dpydStatus/fluorouracil/direct, ugt1a1-homozygous/warning/ugt1a1Genotype/irinotecan/direct | none",
-      "panc-met-ff challenge dpyd-deficiency server/browser/board | contraindicated/contraindicated/contraindicated | contraindicated/none/contraindicated",
-      "panc-met-ff challenge ugt1a1-homozygous server/browser/board | warning/warning/warning | warning/none/warning",
-    ],
-  },
-  H10: qtGap("cml-nilotinib", "nilotinib"),
-  H11: qtGap("mpn-pacritinib", "pacritinib"),
-  G8: {
-    explanation: "The platinum-free interval check lives in contextSafetyFindings, outside the board and browser alerts. Carboplatin here is in the co-administered backbones, which the context check also misses.",
-    failures: ["ovrec-bevacizumab-with-platinum challenge platinum-free-interval server/browser/board | warning/warning/warning | none/none/none"],
-  },
-  G10: {
-    explanation: "The A18 envelope tests age, ECOG and CNS status. It has no criterion for prior definitive pelvic radiation for cervical cancer, so that history goes unread.",
-    failures: ["gyn-a18 baseline enrolment gyn-a18 overall | outside | inside"],
-  },
-  C10: {
-    explanation: "optionEnvelopeCohorts reads direct results only and misses Perry behind the gbm-short-course premise. The browser treats indeterminate MGMT as a mismatch instead of an unresolved assay and skips the pending option’s fitness warning.",
-    failures: [
-      "short baseline enrolment gbm-perry age | inside | missing",
-      "tmz-alone unresolved mgmtMethylation server vs browser | performance-status-2/warning/performanceStatus/temozolomide/deferred | none",
-    ],
-  },
-  R11: {
-    explanation: "The browser mirrors HEPZATO KIT cardiac, anticoagulation and bleeding gates but omits the liver and varices gates.",
-    failures: [
-      "um-perfusion-alone challenge server vs browser | hepatic-function/warning/hepaticFunction/melphalan/direct, hepatic-perfusion-liver/hold/hepaticFunction/melphalan/direct, hepatic-perfusion-varices/contraindicated/varicesBleedingRisk/melphalan/direct | hepatic-function/warning/hepaticFunction/melphalan/direct",
-      "um-perfusion-alone challenge hepatic-perfusion-liver server/browser/board | hold/hold/hold | hold/none/hold",
-      "um-perfusion-alone challenge hepatic-perfusion-varices server/browser/board | contraindicated/contraindicated/contraindicated | contraindicated/none/contraindicated",
-    ],
-  },
-  R12: {
-    explanation: "safetyAlertsLite has neither the topical nor the systemic fluorouracil DPYD gate. Both formulations lose the poor-metaboliser contraindication.",
-    failures: ["bcc-fluorouracil", "anal-scc-mitomycin-crt"].flatMap(option => [
-      option + " challenge server vs browser | dpyd-deficiency/contraindicated/dpydStatus/fluorouracil/direct | none",
-      option + " challenge dpyd-deficiency server/browser/board | contraindicated/contraindicated/contraindicated | contraindicated/none/contraindicated",
-    ]),
-  },
-  B12: qtGap("mhrpos-first-ribociclib", "ribociclib"),
-};
+// must be investigated. A repaired one makes the old declaration stale. Wave 26A
+// closed the nine Wave 25D gaps: the browser now mirrors the DPYD, UGT1A1, stated and
+// measured QTc and HEPZATO KIT liver and varices gates; the platinum-free interval
+// reaches the board and browser through co-administered backbones; the A18 envelope
+// reads the protocol's bar on prior definitive therapy; option envelopes walk claim
+// premises; and the browser withdraws an indeterminate MGMT assay as the server does.
+const knownGaps: Record<string, { explanation: string; failures: string[] }> = {};
 export const failureKey = (c: Check) => [c.label, c.expected, c.observed].join(" | ");
 const sorted = (a: string[]) => a.sort().join("\n");
 

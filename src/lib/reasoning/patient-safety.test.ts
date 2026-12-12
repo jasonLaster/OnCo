@@ -454,6 +454,22 @@ describe("safety in the engine", () => {
     }
   });
 
+  it("puts a platinum-free interval under six months on the board and in the plan, through the backbones too (Wave 26A)", () => {
+    const sensitive = P({ cancer: "platinum-sensitive-ovarian-cancer", priorParpInhibitor: ["exposed"] });
+    const ovarian = model("ovarian-recurrent-decision");
+    const board = (months: number, m = ovarian, p = sensitive) => contraindicationAlertsFor(g, m, p, undefined, { atoms: { platinumFreeMonths: months } })
+      .filter(a => a.gate === "platinum-free-interval").map(a => [a.option, a.severity, a.dimension, a.drugs.join("+"), a.deferredToModel]);
+    // Bevacizumab names no platinum; carboplatin is in both backbones its trials allowed.
+    expect(board(5)).toContainEqual(["ovrec-bevacizumab-with-platinum", "warning", "platinumFreeMonths", "carboplatin", false]);
+    expect(board(6)).toEqual([]);
+    expect(specific("ovarian-recurrent-decision", sensitive, "ovrec-bevacizumab-with-platinum", { atoms: { platinumFreeMonths: 5 } }).join())
+      .toMatch(/platinum-free interval of 5 months, under 6, and the backbones this option's trials allowed give carboplatin again/);
+    // The option's own platinum is read first, with the words the plan always used.
+    expect(board(3, model("urothelial-treatment-decision"), uro)).toContainEqual(["uro-nivolumab-gc", "warning", "platinumFreeMonths", "cisplatin", false]);
+    expect(specific("urothelial-treatment-decision", uro, "uro-nivolumab-gc", { atoms: { platinumFreeMonths: 3 } }).join())
+      .toMatch(/this option gives cisplatin again/);
+  });
+
   it("cautions on frailty with an intensive myeloma regimen without excluding it", () => {
     const base = P({ cancer: "multiple-myeloma", myelomaSetting: ["newly-diagnosed"], myelomaTransplant: ["ineligible"], myelomaAge: ["71-79"] });
     const frail = P({ ...base, myelomaFrailty: ["frail"] });

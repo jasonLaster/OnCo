@@ -1,3 +1,4 @@
+import type { PriorTherapyExclusion } from "@/lib/reasoning/enrolment-envelope";
 import { registry, type Wave16Envelope } from "./enrolment-envelopes-schema";
 
 /** ClinicalTrials.gov v2 eligibility modules. M0 or an explicit ban on distant disease
@@ -373,6 +374,23 @@ export const envelopesWave23BreastGynae: Wave16Envelope[] = [
       registry("NCT03635567", "inclusion", ["ageMin"], "18 Years", "minimum age field"),
       registry("NCT03635567", "inclusion", ["ecogMax"], "Has an Eastern Cooperative Oncology Group (ECOG) performance status of 0 to 1 within 14 days prior to randomization"),
       registry("NCT03635567", "exclusion", ["cns"], "Has known active central nervous system (CNS) metastases and/or carcinomatous meningitis. Participants with known brain metastases may participate provided that the brain metastases have been previously treated (except with chemotherapy) and are radiographically stable."),
+    ],
+  },
+];
+
+/**
+ * Prior treatment a protocol barred, which the envelope schema has no field for (Wave 26A). KEYNOTE-A18 enrolled only
+ * people with no definitive treatment yet for their cervical cancer. Read from the live ClinicalTrials.gov v2 record,
+ * eligibility module, on 2026-12-12. A prior definitive course of pelvic radiotherapy for the cancer meets the bar;
+ * saying none was given decides nothing, since the bar also covers surgery and systemic therapy.
+ */
+export const priorTherapyExclusionsWave23: PriorTherapyExclusion[] = [
+  {
+    cohortId: "gyn-a18", nctId: "NCT04221945",
+    atom: "priorDefinitivePelvicRadiotherapy", outside: ["given"],
+    bound: "no definitive surgery, radiation or systemic therapy already given for the cervical cancer",
+    sources: [
+      registry("NCT04221945", "inclusion", ["priorDefinitivePelvicRadiotherapy"], "Has not previously received any definitive surgical, radiation, or systemic therapy for cervical cancer, including investigational agents, and is immunotherapy-naïve"),
     ],
   },
 ];

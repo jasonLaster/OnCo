@@ -206,6 +206,35 @@ function normalizeLite(s: SituationLite, parents?: ReadonlyMap<string, string>):
 }
 
 /**
+ * Assay results that are not results (patient-safety.ts imports this as `INDETERMINATE_ASSAY_VALUES`): the test ran and
+ * could not classify the tumour. Kept here, dependency-free, so the browser and the engine read one list.
+ */
+export const INDETERMINATE_ASSAY_VALUES_LITE = { mgmtMethylation: ["indeterminate"] } as const satisfies { readonly [dimension: string]: readonly string[] };
+
+/**
+ * patient-safety.ts `assayResolvedPatient`, for the assays alone: a stated result every value of which is indeterminate
+ * is withdrawn, so an option written on a definite result is undetermined on it rather than ruled out, unless one of
+ * this option's own branches is written on the indeterminate value (CheckMate 548 enrolled indeterminate MGMT).
+ * `evaluateDecision` applies it per option before eligibility, and so does the browser's safety screen; this module's
+ * `evaluateEligibilityLite` stays the mirror of the situation-level `eligibilityOf`, which does not.
+ */
+export function withoutIndeterminateLite<P extends SituationLite>(patient: P, optionBranches: readonly SituationLite[]): P {
+  let out = patient;
+  for (const [d, values] of Object.entries(INDETERMINATE_ASSAY_VALUES_LITE) as [string, readonly string[]][]) {
+    const stated = patient[d];
+    if (!Array.isArray(stated) || !stated.length || !stated.every(v => values.includes(v))) continue;
+    if (optionBranches.some(b => {
+      const written = b[d];
+      return Array.isArray(written) ? written.some(v => values.includes(v)) : typeof written === "string" && values.includes(written);
+    })) continue;
+    const copy: Record<string, unknown> = { ...out };
+    delete copy[d];
+    out = copy as P;
+  }
+  return out;
+}
+
+/**
  * Mirror eligibilityOf. Each branch is a conjunction. One complete branch settles the union. A patient stated at a
  * parent cancer is undetermined, turning on `cancer`, for a branch written on one of its subtypes that nothing else the
  * patient states rules out.

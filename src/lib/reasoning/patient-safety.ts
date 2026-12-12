@@ -13,6 +13,7 @@ import {
 import { evaluateInteractionGates, deriveInteractionClasses } from "./interaction-gates";
 import { DRUG_CLASSES, interventionDrugs, interventionKey, strategyAlternatives, strategyDrugs, type PriorLine } from "./intervention";
 import { DIMENSION_NAMES, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
+import { INDETERMINATE_ASSAY_VALUES_LITE } from "./eligibility";
 import { dimensionLabel, dimensionValueLabel } from "./reasoning-labels";
 import {
   PREGNANCY_FETAL_HARM_BASIS, PREGNANCY_NO_STATEMENT_BASIS, PREGNANCY_UNCHECKED_BASIS,
@@ -299,7 +300,9 @@ export type SafetyGateId =
   // inhibitor (Wave 22D).
   | "ibrutinib-hepatic" | "bleeding-anticoagulation-prophylactic"
   | "hepatic-perfusion-liver" | "hepatic-perfusion-varices" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding"
-  | "hepatic-perfusion-cardiac" | "hepatic-perfusion-cns";
+  | "hepatic-perfusion-cardiac" | "hepatic-perfusion-cns"
+  // A platinum-free interval under six months, on the board as in the plan, the option's own platinum or a backbone's (Wave 26A).
+  | "platinum-free-interval";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -317,7 +320,7 @@ export type SafetyAlert = {
   kind: "contraindication" | "unverified-fitness" | "assay-sensitivity";
   severity: SafetySeverity;
   /** A stated dimension or the measured cumulative exposure that set the gate off. */
-  dimension: Dimension | "priorCisplatinMgM2" | "egfr" | "bilirubin";
+  dimension: Dimension | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin";
   values: readonly string[];
   /** The option's drugs that trip the gate; empty for an assay gate. */
   drugs: string[];
@@ -981,6 +984,13 @@ export function contraindicationAlertsFor(
           deferredToModel: false, detail: f.detail, basis: f.basis,
         });
       }
+      const pfi = platinumFreeIntervalFinding(optionDrugs(o), o.coAdministered?.length ? safetyRegimens(o) : [], context.atoms);
+      if (pfi) {
+        alerts.push({
+          option: o.id, gate: pfi.gate, kind: "contraindication", severity: pfi.severity, dimension: "platinumFreeMonths",
+          values: [String(pfi.value)], drugs: pfi.drugs, deferredToModel: false, detail: pfi.detail, basis: pfi.basis,
+        });
+      }
     }
     return alerts;
   });
@@ -1217,9 +1227,7 @@ const UNTESTED = ["untested", "not-tested", "failed", "insufficient"];
  * value of the dimension cannot be decided by one; an option whose own trial enrolled the indeterminate group (CheckMate
  * 548 took methylated or indeterminate MGMT) still can.
  */
-export const INDETERMINATE_ASSAY_VALUES: { readonly [D in Dimension]?: readonly string[] } = {
-  mgmtMethylation: ["indeterminate"],
-};
+export const INDETERMINATE_ASSAY_VALUES: { readonly [D in Dimension]?: readonly string[] } = INDETERMINATE_ASSAY_VALUES_LITE;
 
 /**
  * A patient with every stated biomarker result its own measurements cannot carry withdrawn, and why. MMR
@@ -1313,6 +1321,28 @@ export function implausibleQtcMs(atoms: AtomicValues | undefined): number | unde
 
 type MeasuredDrugFinding = ContextFinding & { gate: "qtc-measured" | "qtc-implausible" | "cisplatin-cumulative"; value: number };
 
+const PLATINUM_FREE_BASIS = "Recurrence within six months of the last platinum dose is the conventional threshold of platinum resistance; evidence for a platinum regimen gathered in platinum-naive or platinum-sensitive people may not transfer.";
+
+/**
+ * A platinum-free interval under six months (`platinumFreeMonths`), against the option's own platinum or, where it names
+ * none, the platinum of a backbone its trials allowed (`safetyRegimens`): carboplatin in the backbones of bevacizumab
+ * for platinum-sensitive ovarian relapse. Shared by the board and the plan (Wave 26A); always a warning.
+ */
+function platinumFreeIntervalFinding(
+  drugs: readonly string[], backbones: readonly (readonly string[])[], atoms: AtomicValues | undefined,
+): (ContextFinding & { gate: "platinum-free-interval"; value: number }) | undefined {
+  const pfi = num(atoms, "platinumFreeMonths");
+  if (pfi === undefined || pfi >= 6) return undefined;
+  const own = drugs.filter(d => PLATINUMS.includes(d));
+  const found = own.length ? own : [...new Set(backbones.flat())].filter(d => PLATINUMS.includes(d));
+  if (!found.length) return undefined;
+  const gives = own.length ? `this option gives ${found.join(", ")} again` : `the backbones this option's trials allowed give ${found.join(", ")} again`;
+  return {
+    gate: "platinum-free-interval", value: pfi, severity: "warning", drugs: found, basis: PLATINUM_FREE_BASIS,
+    detail: `platinum-free interval of ${pfi} months, under 6, and ${gives}: recurrence this soon after platinum is read as platinum resistance, and the option's platinum evidence was gathered in people without it`,
+  };
+}
+
 /** Shared by the board and the plan. These measurements affect safety, independently of trial eligibility. */
 function measuredDrugFindings(
   drugs: readonly string[], patient: Situation, atoms: AtomicValues | undefined, alternatives: readonly (readonly string[])[],
@@ -1373,6 +1403,7 @@ function measuredDrugFindings(
  */
 export function contextSafetyFindings(
   drugs: readonly string[], patient: Situation, context: EvaluationContext = {}, alternatives: readonly (readonly string[])[] = [],
+  backbones: readonly (readonly string[])[] = [],
 ): ContextFinding[] {
   const out: ContextFinding[] = measuredDrugFindings(drugs, patient, context.atoms, alternatives);
   const atoms = context.atoms;
@@ -1422,13 +1453,8 @@ export function contextSafetyFindings(
       basis: "Platinum drugs, taxanes, vinca alkaloids, bortezomib and vedotin conjugates cause or worsen peripheral neuropathy; with grade 2 or worse neuropathy before treatment, the drug, dose or schedule needs review." });
   }
 
-  const pfi = num(atoms, "platinumFreeMonths");
-  const platinums = of(PLATINUMS);
-  if (pfi !== undefined && pfi < 6 && platinums.length) {
-    out.push({ gate: "platinum-free-interval", severity: "warning", drugs: platinums,
-      detail: `platinum-free interval of ${pfi} months, under 6, and this option gives ${platinums.join(", ")} again: recurrence this soon after platinum is read as platinum resistance, and the option's platinum evidence was gathered in people without it`,
-      basis: "Recurrence within six months of the last platinum dose is the conventional threshold of platinum resistance; evidence for a platinum regimen gathered in platinum-naive or platinum-sensitive people may not transfer." });
-  }
+  const pfi = platinumFreeIntervalFinding(drugs, backbones, atoms);
+  if (pfi) out.push({ gate: pfi.gate, severity: pfi.severity, drugs: pfi.drugs, detail: pfi.detail, basis: pfi.basis });
 
   const luDoses = num(atoms, "priorLuPsmaCycles");
   const lu = of(LU_PSMA);
@@ -1483,7 +1509,8 @@ export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patien
   if (drugs.includes("ifosfamide")) {
     issues.push(issue("warning", "Before ifosfamide, check kidney function and confirm the plan for mesna and hydration to reduce the risk of haemorrhagic cystitis. Check urine before each dose and monitor for signs of encephalopathy during and after treatment (US IFEX label, sections 2.1, 5.2 and 5.3)."));
   }
-  return issues.concat(contextSafetyFindings(drugs, patient, context, strategyAlternatives(o.intervention)).map(f => issue(f.severity, f.detail)));
+  const backbones = o.coAdministered?.length ? safetyRegimens(o) : [];
+  return issues.concat(contextSafetyFindings(drugs, patient, context, strategyAlternatives(o.intervention), backbones).map(f => issue(f.severity, f.detail)));
 }
 
 /**

@@ -1,7 +1,7 @@
 import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, topicalDrugs } from "@/lib/reasoning/safety-fitness";
 import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
 import { ddiWarnings, STATED_CYP3A4_LITE, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
-import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/eligibility";
+import { evaluateEligibilityLite, unreadDimensionsLite, withoutIndeterminateLite } from "@/lib/reasoning/eligibility";
 
 /**
  * PATIENT-SAFETY FACTS ON THE /reasoning/ PROFILE FILTER, FOR THE BROWSER.
@@ -17,8 +17,10 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * option's radiotherapy rather than its drugs. Facts can also be supplied without a profile toggle. The shared
  * fitness and stated CYP3A4 gates screen those inputs, and the organ screen covers vorasidenib. Wave 22D: the HEPZATO KIT gates read an option's procedure
  * (`procedure:percutaneous-hepatic-perfusion`) beside its melphalan, so the gates here receive the intervention keys
- * too; its gates on heart function, anticoagulation and bleeding risk are mirrored, and those on liver function,
- * varices and brain metastases are engine-only.
+ * too. Wave 26A mirrors the rest of the screens a fact can set without a toggle (`SCREEN_GATES_LITE`): the HEPZATO KIT's
+ * liver, varices and brain-metastasis gates, the anti-VEGF varices hold, DPYD (systemic and, on the Efudex label, topical
+ * fluorouracil), UGT1A1 for SN-38, and the stated QTc band; and the measured QTc and platinum-free interval atoms
+ * (`measuredAlertsLite`). The engine has nothing on these screens that the browser lacks.
  *
  * In-plan CYP3A4, stated interaction and organ/blood-count warnings use ReasoningWorkbenchSafetyDdi and
  * ReasoningWorkbenchSafetyOrgan. None of these mirrors imports the corpus (src/lib/client-bundle.test.ts).
@@ -35,7 +37,10 @@ export type SafetyGateLiteId =
   | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked"
   | "cyp2d6-tamoxifen" | "bleeding-anticoagulation" | "bleeding-high-risk" | "pregnancy-radiotherapy"
   // Wave 22D.
-  | "hepatic-perfusion-cardiac" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding" | "bleeding-anticoagulation-prophylactic";
+  | "hepatic-perfusion-cardiac" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding" | "bleeding-anticoagulation-prophylactic"
+  // Wave 26A.
+  | "hepatic-perfusion-liver" | "hepatic-perfusion-varices" | "hepatic-perfusion-cns" | "varices-bleeding"
+  | "dpyd-deficiency" | "ugt1a1-homozygous" | "qt-prolongation" | "platinum-free-interval";
 
 export { REGIMEN_COMPONENTS_LITE };
 
@@ -140,8 +145,11 @@ type GateLite = {
   kind?: "unverified-fitness" | "contraindication";
   dimension: string;
   when: readonly string[];
-  /** `values`: the person's stated values on the dimension, each among `when`. `keys`: the option's intervention keys. */
-  match: (drugs: readonly string[], values?: readonly string[], keys?: readonly string[], clearance?: number) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
+  /**
+   * `values`: the person's stated values on the dimension, each among `when`. `keys`: the option's intervention keys.
+   * `topical`: the option's drugs applied to the skin (safety-fitness.ts `topicalDrugs`).
+   */
+  match: (drugs: readonly string[], values?: readonly string[], keys?: readonly string[], clearance?: number, topical?: readonly string[]) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
   /** patient-safety.ts `SAFETY_GATES[].basis`, word for word. */
   basis: string;
 };
@@ -231,6 +239,195 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
     basis: HEPZATO_BASIS_LITE,
   },
 ];
+
+/**
+ * patient-safety.ts `FLUOROPYRIMIDINES`, `SN38_DRUGS`, `ANTI_VEGF`, `PLATINUMS`, `QT_START_LIMIT_MS` and `QT_PROLONGING`
+ * (the interaction table's QT flags with the start-limit drugs and those outside the table), and intervention.ts
+ * `EITHER_OR_STRATEGIES`. ReasoningWorkbenchSafety.test.ts holds each to the original (Wave 26A).
+ */
+export const SCREEN_LISTS_LITE = {
+  fluoropyrimidines: ["fluorouracil", "capecitabine", "tegafur", "tegafur-uracil", "s-1"],
+  sn38: ["irinotecan", "liposomal-irinotecan", "sacituzumab-govitecan"],
+  antiVegf: ["bevacizumab", "bevacizumab-glioma", "ramucirumab", "aflibercept"],
+  platinums: ["cisplatin", "carboplatin", "oxaliplatin"],
+  /** The baseline QTc above which a label does not start the drug; ribociclib is not started at the limit itself. */
+  qtStartLimitMs: { ribociclib: 450, vandetanib: 450, quizartinib: 450, pacritinib: 480 } as { readonly [drug: string]: number },
+  qtBarredAtLimit: ["ribociclib"],
+  qtProlonging: [
+    "adagrasib", "amiodarone", "arsenic-trioxide", "ciprofloxacin", "clarithromycin", "crizotinib", "dasatinib", "domperidone",
+    "encorafenib", "entrectinib", "eribulin", "escitalopram", "fluconazole", "gilteritinib", "haloperidol", "ibrutinib",
+    "ivosidenib", "ketoconazole", "lapatinib", "lenvatinib", "methadone", "midostaurin", "mobocertinib", "nilotinib",
+    "ondansetron", "osimertinib", "oxaliplatin", "pacritinib", "pazopanib", "posaconazole", "quizartinib", "revumenib",
+    "ribociclib", "romidepsin", "selpercatinib", "sorafenib", "sunitinib", "tamoxifen", "vandetanib", "vemurafenib",
+    "voriconazole",
+  ],
+  eitherOrStrategies: ["physician-choice-cabozantinib-or-vandetanib"],
+} as const;
+const QT_START_LITE: readonly string[] = Object.keys(SCREEN_LISTS_LITE.qtStartLimitMs);
+const QT_MONITORED_LITE: readonly string[] = SCREEN_LISTS_LITE.qtProlonging.filter((d) => !QT_START_LITE.includes(d));
+const among = (list: readonly string[], drugs: readonly string[]) => drugs.filter((d) => list.includes(d));
+
+/** patient-safety.ts `qtcBarsStart`: whether a baseline QTc in ms bars starting the drug on its label. */
+export const qtcBarsStartLite = (drug: string, qtcMs: number): boolean => {
+  const limit = SCREEN_LISTS_LITE.qtStartLimitMs[drug];
+  if (limit === undefined) return false;
+  return (SCREEN_LISTS_LITE.qtBarredAtLimit as readonly string[]).includes(drug) ? qtcMs >= limit : qtcMs > limit;
+};
+
+/** intervention.ts `strategyAlternatives`: the groups of drugs of which the option gives one, by its intervention keys. */
+export function strategyAlternativesLite(keys: readonly string[]): string[][] {
+  return keys.filter((k) => k.startsWith("strategy:")).map((k) => k.slice("strategy:".length).replace(/\(.*\)$/, ""))
+    .filter((id) => (SCREEN_LISTS_LITE.eitherOrStrategies as readonly string[]).includes(id))
+    .map((id) => [...(STRATEGY_COMPONENTS_LITE[id] ?? [])]);
+}
+/** patient-safety.ts `replaceable`: of `found`, the drugs the option may replace with an alternative outside `barred`. */
+function replaceableLite(found: readonly string[], barred: readonly string[], alternatives: readonly (readonly string[])[]): { drug: string; by: string[] }[] {
+  return found.flatMap((drug) => {
+    const by = alternatives.find((g) => g.includes(drug))?.filter((d) => !barred.includes(d)) ?? [];
+    return by.length ? [{ drug, by }] : [];
+  });
+}
+
+/**
+ * patient-safety.ts `SAFETY_GATES` on facts no profile toggle sets (Wave 26A), in the engine's order, each `basis` word
+ * for word. Several share an id, as in the engine, and only the first that matches an option speaks.
+ */
+export const SCREEN_GATES_LITE: readonly GateLite[] = [
+  {
+    id: "hepatic-perfusion-liver", kind: "contraindication", dimension: "hepaticFunction", when: ["severely-impaired"],
+    match: (drugs, _values, keys) => (hepaticDeliveryLite(drugs, keys) ? { drugs: ["melphalan"], severity: "hold" } : undefined),
+    basis: HEPZATO_BASIS_LITE,
+  },
+  {
+    id: "hepatic-perfusion-varices", kind: "contraindication", dimension: "varicesBleedingRisk", when: ["unscreened", "untreated-high-risk-or-recent-bleed"],
+    match: (drugs, values, keys) => {
+      if (!hepaticDeliveryLite(drugs, keys)) return undefined;
+      return values?.every((v) => v === "untreated-high-risk-or-recent-bleed") ?? true
+        ? { drugs: ["melphalan"], severity: "contraindicated" } : { drugs: ["melphalan"], severity: "hold" };
+    },
+    basis: HEPZATO_BASIS_LITE,
+  },
+  {
+    id: "hepatic-perfusion-cns", kind: "contraindication", dimension: "cnsMetastasisStatus", when: ["active-untreated", "active-progressing", "leptomeningeal"],
+    match: (drugs, values, keys) => {
+      if (!hepaticDeliveryLite(drugs, keys)) return undefined;
+      return values?.every((v) => v === "active-untreated" || v === "active-progressing") ?? true
+        ? { drugs: ["melphalan"], severity: "contraindicated" } : { drugs: ["melphalan"], severity: "hold" };
+    },
+    basis: HEPZATO_BASIS_LITE,
+  },
+  {
+    id: "varices-bleeding", kind: "contraindication", dimension: "varicesBleedingRisk", when: ["unscreened", "untreated-high-risk-or-recent-bleed"],
+    match: hit(SCREEN_LISTS_LITE.antiVegf, "hold"),
+    basis: "Bleeding, including variceal bleeding, is a labelled risk of drugs that block VEGF. IMbrave150, the trial behind atezolizumab with bevacizumab in liver cancer, required an upper endoscopy and treatment of varices at bleeding risk before enrolment. Varices not yet assessed, or at high risk and untreated, are assessed and managed before such a drug is started.",
+  },
+  {
+    id: "dpyd-deficiency", kind: "contraindication", dimension: "dpydStatus", when: ["poor-metaboliser"],
+    match: (drugs, _values, _keys, _clearance, topical = []) => {
+      const found = among(SCREEN_LISTS_LITE.fluoropyrimidines, drugs).filter((d) => !topical.includes(d));
+      return found.length ? { drugs: found, severity: "contraindicated" } : undefined;
+    },
+    basis: "Dihydropyrimidine dehydrogenase (DPD) inactivates fluorouracil and capecitabine. With complete DPD deficiency the drugs accumulate and can cause severe or fatal toxicity, and the European Medicines Agency contraindicates them.",
+  },
+  {
+    id: "dpyd-deficiency", kind: "contraindication", dimension: "dpydStatus", when: ["intermediate-metaboliser"],
+    match: (drugs, _values, _keys, _clearance, topical = []) => {
+      const found = among(SCREEN_LISTS_LITE.fluoropyrimidines, drugs).filter((d) => !topical.includes(d));
+      return found.length ? { drugs: found, severity: "warning" } : undefined;
+    },
+    basis: "Dihydropyrimidine dehydrogenase (DPD) inactivates fluorouracil and capecitabine. With partial DPD deficiency, pharmacogenetic guidelines (CPIC) and the European Medicines Agency advise a reduced starting dose, increased if tolerated; the trials' doses assume normal DPD activity.",
+  },
+  {
+    // Fluorouracil cream, read on its own label (Efudex) rather than the injection's.
+    id: "dpyd-deficiency", kind: "contraindication", dimension: "dpydStatus", when: ["poor-metaboliser", "intermediate-metaboliser"],
+    match: (drugs, values, _keys, _clearance, topical = []) => {
+      const found = among(SCREEN_LISTS_LITE.fluoropyrimidines, drugs).filter((d) => topical.includes(d));
+      if (!found.length) return undefined;
+      return values?.every((v) => v === "poor-metaboliser") ? { drugs: found, severity: "contraindicated" } : { drugs: found, severity: "warning" };
+    },
+    basis: "Fluorouracil cream is applied to the skin, and its US label (Efudex, cream and solution; DailyMed, setid 35de1c1c-bef5-46c5-b6f8-ea032147411c, read 2026-12-12) is the one that applies, not the injection's. It says: \"EFUDEX should not be used in patients with dihydropyrimidine dehydrogenase (DPD) enzyme deficiency\", and reports one case of life-threatening systemic toxicity with the topical use of the 5% cream in a patient with DPD enzyme deficiency. It asks for no DPYD test before the cream is used and does not grade the deficiency: with a stated poor metaboliser status the cream is not offered, and with an intermediate one the board warns.",
+  },
+  {
+    id: "ugt1a1-homozygous", kind: "contraindication", dimension: "ugt1a1Genotype", when: ["homozygous-28"],
+    match: hit(SCREEN_LISTS_LITE.sn38, "warning"),
+    basis: "UGT1A1 clears SN-38, the active metabolite of irinotecan and the payload of sacituzumab govitecan. People homozygous for UGT1A1*28 have more severe neutropenia and diarrhoea; the irinotecan label advises a reduced starting dose and the sacituzumab govitecan label close monitoring.",
+  },
+  {
+    id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
+    match: (drugs, _values, keys = []) => {
+      const found = among(QT_START_LITE, drugs);
+      if (!found.length) return undefined;
+      // An option that lets the physician give another drug in its place (cabozantinib or vandetanib) is not held.
+      const swap = replaceableLite(found, QT_START_LITE, strategyAlternativesLite(keys));
+      return { drugs: found, severity: swap.length === found.length ? "warning" : "hold" };
+    },
+    basis: "Ribociclib, vandetanib, quizartinib and pacritinib prolong the QT interval, and their US labels do not start treatment above a baseline corrected QT (DailyMed, read 2026-12-12). Kisqali: \"Initiate treatment with KISQALI only in patients with QTcF values less than 450 ms\"; Caprelsa: \"Do not start CAPRELSA treatment in patients whose QTcF interval is greater than 450 ms\"; Vanflyta: \"Do not initiate treatment with VANFLYTA or escalate the VANFLYTA dose if the QT interval corrected by Fridericia's formula (QTcF) is greater than 450 ms\"; Vonjo: \"Avoid use of VONJO in patients with a baseline QTc of >480 msec.\" A QTc above 480 ms is above every one of these limits, so it bars starting any of them. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before one is considered.",
+  },
+  {
+    id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
+    match: (drugs) => {
+      const found = among(QT_MONITORED_LITE, drugs);
+      if (!found.length) return undefined;
+      return { drugs: found, severity: found.includes("nilotinib") ? "hold" : "warning" };
+    },
+    basis: "These drugs prolong the QT interval: a warning on their US label, or a known or possible risk on the CredibleMeds list (the interaction table, src/data/interactions.ts). With a corrected QT already above 480 ms, electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting. Nilotinib is held, not only warned: the Tasigna label carries a boxed warning for QT prolongation and sudden deaths, contraindicates it with hypokalaemia, hypomagnesaemia or long QT syndrome, and withholds it when the QTc is above 480 ms on treatment (DailyMed, read 2026-12-12); it sets no starting threshold of its own.",
+  },
+];
+const SCREEN_GATE_SET = new Set<GateLite>(SCREEN_GATES_LITE);
+
+/** patient-safety.ts `QTC_PLAUSIBLE_MS`, `QT_MEASURED_BASIS` and the platinum-free interval's basis, word for word. */
+export const QTC_PLAUSIBLE_MS_LITE = { min: 200, max: 900 } as const;
+const QT_MEASURED_BASIS_LITE = "Ribociclib, vandetanib and quizartinib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta and Vonjo; DailyMed, read 2026-12-12); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms, and nilotinib, which the Tasigna label withholds above 480 ms and contraindicates in long QT syndrome, is held there.";
+const PLATINUM_FREE_BASIS_LITE = "Recurrence within six months of the last platinum dose is the conventional threshold of platinum resistance; evidence for a platinum regimen gathered in platinum-naive or platinum-sensitive people may not transfer.";
+/** patient-safety.ts `num`: a number, or a numeric string, from the atoms. */
+function numLite(atoms: SafetyAtomsLite | undefined, key: string): number | undefined {
+  const v = atoms?.[key];
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : undefined;
+}
+
+/**
+ * patient-safety.ts `measuredDrugFindings` (its QTc findings) and `platinumFreeIntervalFinding`, as
+ * `contraindicationAlertsFor` raises them: a measured QTc against each drug's starting limit, or one outside the
+ * physiological range, and a platinum-free interval under six months on the option's own platinum or, failing that,
+ * on the platinum of a backbone its trials allowed (Wave 26A).
+ */
+export function measuredAlertsLite(o: SafetyOptionLite, patient: Patient, atoms: SafetyAtomsLite): SafetyAlertLite[] {
+  const out: SafetyAlertLite[] = [];
+  const drugs = optionDrugsLite(o.intervention);
+  const qt = (severity: SafetySeverityLite, found: string[]) => out.push({
+    option: o.id, gate: "qt-prolongation", severity, dimension: "baselineQtc", drugs: found, deferredToModel: false, basis: QT_MEASURED_BASIS_LITE,
+  });
+  const raw = numLite(atoms, "qtcMs");
+  const qtc = raw !== undefined && raw >= QTC_PLAUSIBLE_MS_LITE.min && raw <= QTC_PLAUSIBLE_MS_LITE.max ? raw : undefined;
+  const band = patient.baselineQtc;
+  // The stated band and the measured value are one fact: a band stated above 480 ms speaks through its own gate.
+  const bandOver = Array.isArray(band) && band.length > 0 && band.every((v) => v === "qtc-over-480");
+  if (qtc !== undefined && !bandOver) {
+    const over = among(QT_START_LITE, drugs).filter((d) => qtcBarsStartLite(d, qtc));
+    const swap = replaceableLite(over, over, strategyAlternativesLite(o.intervention));
+    const held = over.filter((d) => !swap.some((s) => s.drug === d));
+    if (held.length) qt("hold", held);
+    if (swap.length) qt("warning", swap.map((s) => s.drug));
+    if (qtc > 480 && drugs.includes("nilotinib")) qt("hold", ["nilotinib"]);
+    const monitored = qtc > 480 ? among(QT_MONITORED_LITE, drugs).filter((d) => d !== "nilotinib") : [];
+    if (monitored.length) qt("warning", monitored);
+  }
+  if (raw !== undefined && qtc === undefined) {
+    const found = among(SCREEN_LISTS_LITE.qtProlonging, drugs);
+    if (found.length) qt("warning", found);
+  }
+  const pfi = numLite(atoms, "platinumFreeMonths");
+  if (pfi !== undefined && pfi < 6) {
+    const own = among(SCREEN_LISTS_LITE.platinums, drugs);
+    const found = own.length ? own
+      : o.coAdministered?.length ? among(SCREEN_LISTS_LITE.platinums, [...new Set(safetyRegimensLite(o).flat())]) : [];
+    if (found.length) {
+      out.push({ option: o.id, gate: "platinum-free-interval", severity: "warning", dimension: "platinumFreeMonths", drugs: found, deferredToModel: false, basis: PLATINUM_FREE_BASIS_LITE });
+    }
+  }
+  return out;
+}
 
 // These checks consider every drug across all allowed backbones. A contraindication takes precedence over a
 // fetal-harm statement for that drug only. Keep the intervention id in the alert even when the route changes.
@@ -432,7 +629,7 @@ export function safetyAlertsLite(
   // Keep the profile toggles separate from gates that screen externally supplied facts.
   const setting = { cancer: patient.cancer ?? situation.cancer, parents };
   const gates: GateLite[] = [
-    ...SAFETY_GATES_LITE, ...HEPATIC_FITNESS_GATES,
+    ...SAFETY_GATES_LITE, ...HEPATIC_FITNESS_GATES, ...SCREEN_GATES_LITE,
     ...STATED_CYP3A4_LITE.map(gate => ({ ...gate, match: (drugs: readonly string[]) => gate.match(drugs, setting) })),
     ...FITNESS_GATES,
   ];
@@ -446,11 +643,16 @@ export function safetyAlertsLite(
     const fields = radiotherapyItemsLite(o.intervention);
     if (!drugs.length && !o.coAdministered?.length && !fields.length) continue;
     const branches = o.branches as unknown as Lite[];
-    if (evaluateEligibilityLite(branches, patient, parents).eligibility === "ineligible") continue;
+    // As evaluateDecision does, an indeterminate assay is no result for an option written on a definite one: it leaves
+    // the option open, so its safety screen still speaks (patient-safety.ts `assayResolvedPatient`).
+    if (evaluateEligibilityLite(branches, withoutIndeterminateLite(patient, branches), parents).eligibility === "ineligible") continue;
     const fitness = new Set<string>();
+    const screened = new Set<string>();
     for (const gate of gates) {
       // Severe fitness gates take priority over their broader fallback on the same dimension.
       if (gate.kind === "unverified-fitness" && fitness.has(gate.dimension)) continue;
+      // As in the engine, the first screen gate of an id to match an option speaks for the id.
+      if (SCREEN_GATE_SET.has(gate) && screened.has(gate.id)) continue;
       const reading = atoms && organScreenLite.clearance(gate.id, atoms.creatinineClearanceMlMin);
       const values = reading?.values ?? patient[gate.dimension];
       if (!Array.isArray(values) || !values.length || (!reading && !values.every((v) => gate.when.includes(v)))) continue;
@@ -458,11 +660,12 @@ export function safetyAlertsLite(
       const stated = values.map(String);
       const match = (regimen: readonly string[]) => {
         const read = gate.systemicOnly ? regimen.filter(d => !topicalDrugs(o).includes(d)) : regimen;
-        return read.length ? gate.match(read, stated, o.intervention, reading?.n) : undefined;
+        return read.length ? gate.match(read, stated, o.intervention, reading?.n, topicalDrugs(o)) : undefined;
       };
       const m = match(drugs) ?? backboneMatchLite(o, match);
       if (!m) continue;
       if (gate.kind === "unverified-fitness") fitness.add(gate.dimension);
+      if (SCREEN_GATE_SET.has(gate)) screened.add(gate.id);
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
       out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis: gate.basis });
     }
@@ -483,6 +686,7 @@ export function safetyAlertsLite(
       });
     }
     out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], patient));
+    if (atoms) out.push(...measuredAlertsLite(o, patient, atoms));
   }
   return out;
 }

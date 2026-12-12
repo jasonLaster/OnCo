@@ -1,6 +1,7 @@
 import { cohortParents, type Cohort, type CnsEnvelope, type EnrolmentEnvelope } from "./argument";
 import type { DecisionOption } from "./decision";
 import { numericBands, situationBranches, type AtomicValues, type Dimension, type Situation, type SituationOrUnion } from "./situation";
+import { priorTherapyExclusionsWave23 } from "@/data/reasoning/envelopes-wave23-breast-gynae";
 
 /**
  * TRIAL ENROLMENT ENVELOPES: WHETHER THE TRIALS BEHIND AN OPTION COULD HAVE ENROLLED THIS PATIENT.
@@ -17,8 +18,11 @@ import { numericBands, situationBranches, type AtomicValues, type Dimension, typ
  *                            parents inherits only the bounds every parent states alike; never a guess between two.
  *   evaluateEnrolmentEnvelope one finding per criterion: inside, outside, unknown (stated, but the patient's facts do not
  *                            decide it), or not-stated (the protocol bound is not recorded).
- *   optionEnrolment          the same across the cohorts of an option's supporting evidence: each result's nearest
- *                            cohort with an envelope, or its root cohorts when none resolves.
+ *   optionEnrolment          the same across the cohorts of an option's supporting evidence, its claims' premises
+ *                            included: each result's nearest cohort with an envelope, or its root cohorts when none
+ *                            resolves.
+ *   PRIOR_THERAPY_EXCLUSIONS treatment a protocol barred, read from a stated history atom beside the envelope, which has
+ *                            no field for it (Wave 26A). Only a history the bar names puts a patient outside.
  *
  * MONOTONE. A measured atom (`ecogScore`, `ageYears`, `creatinineClearanceMlMin`, `lvefPercent`) is read before the band
  * it refines (`performanceStatus`, `ageBand`, `renalFunction`, `cardiacFunction`); a patient stated as several possible
@@ -43,7 +47,11 @@ export type EnvelopeCriterion = "ecog" | "age" | "cns" | "renal" | "cardiac";
 /** The part of an argument graph this module reads. `ArgumentGraph` satisfies it. */
 export type EnvelopeGraph = {
   readonly cohorts: ReadonlyMap<string, Cohort>;
-  readonly claims: ReadonlyMap<string, { readonly evidence: readonly { readonly result?: string; readonly direction: string }[] }>;
+  readonly claims: ReadonlyMap<string, {
+    readonly evidence: readonly { readonly result?: string; readonly direction: string }[];
+    /** Claims this one rests on (argument.ts `ClaimSchema.premises`). */
+    readonly premises?: readonly string[];
+  }>;
   readonly results: ReadonlyMap<string, { readonly result: unknown }>;
   readonly bindings?: ReadonlyMap<string, { readonly result: string; readonly population: SituationOrUnion }>;
 };
@@ -446,6 +454,53 @@ export function envelopeVerdict(findings: readonly EnvelopeFinding[]): EnvelopeF
 const conflictsOf = (findings: readonly EnvelopeFinding[]): EnvelopeCriterion[] =>
   ENVELOPE_CRITERIA.filter(c => findings.some(f => f.criterion === c && f.conflict));
 
+/**
+ * Treatment a protocol barred before enrolment, which `EnrolmentEnvelopeSchema` has no field for: a stated history atom
+ * whose value is among `outside` puts a patient outside the cohort and every sub-cohort inside it through single
+ * parents. Any other value, or none, decides nothing: a bar on several treatments is not met by denying one of them.
+ */
+export type PriorTherapyExclusion = {
+  cohortId: string;
+  nctId: string;
+  /** The atom (`AtomicValues`) the history is stated on. */
+  atom: string;
+  /** The stated values the bar excludes. */
+  outside: readonly string[];
+  /** The bar in words, for printing. */
+  bound: string;
+  sources: readonly { readonly label: string; readonly url: string; readonly text: string; readonly checkedOn: string }[];
+};
+
+export const PRIOR_THERAPY_EXCLUSIONS: readonly PriorTherapyExclusion[] = [...priorTherapyExclusionsWave23];
+
+/** A prior-therapy bar the patient's stated history meets. */
+export type HistoryFinding = { atom: string; value: string; fit: "outside"; bound: string; from: string };
+
+/** The cohort and its ancestors through single parents, nearest first: a sub-cohort lies inside its parent's protocol. */
+function singleParentChain(g: Pick<EnvelopeGraph, "cohorts">, cohortId: string): string[] {
+  const out: string[] = [];
+  for (let id: string | undefined = cohortId; id && !out.includes(id);) {
+    out.push(id);
+    const parents = cohortParents(g.cohorts.get(id));
+    id = parents.length === 1 ? parents[0] : undefined;
+  }
+  return out;
+}
+
+/** The prior-therapy bars of a cohort's chain that the stated history meets. */
+function historyFindings(g: Pick<EnvelopeGraph, "cohorts">, cohortId: string, atoms?: AtomicValues): HistoryFinding[] {
+  if (!atoms) return [];
+  const chain = singleParentChain(g, cohortId);
+  return PRIOR_THERAPY_EXCLUSIONS.flatMap(x => {
+    const v = atoms[x.atom];
+    return chain.includes(x.cohortId) && typeof v === "string" && x.outside.includes(v)
+      ? [{ atom: x.atom, value: v, fit: "outside" as const, bound: x.bound, from: x.cohortId }] : [];
+  });
+}
+
+/** A cohort's verdict with its met prior-therapy bars: any bar met puts the patient outside. */
+const withHistory = (fit: EnvelopeFit, history: readonly HistoryFinding[] | undefined): EnvelopeFit => (history?.length ? "outside" : fit);
+
 export type CohortEnrolment = {
   cohort: string;
   /** The nearest cohort whose envelope was read: the cohort itself, or the single-parent ancestor it inherits from. */
@@ -461,15 +516,18 @@ export type CohortEnrolment = {
   conflicts?: EnvelopeCriterion[];
   /** The protocol's other organ criteria, in its words, for printing. */
   organNotes?: string;
+  /** Prior-therapy bars the stated history meets (`PRIOR_THERAPY_EXCLUSIONS`). Absent when none. */
+  history?: HistoryFinding[];
 };
 
 /** One finding per criterion for a cohort's envelope against a patient's situation and measured atoms. */
 export function evaluateEnrolmentEnvelope(g: Pick<EnvelopeGraph, "cohorts">, cohortId: string, patient: Patient, atoms?: AtomicValues): CohortEnrolment {
   const r = resolveCohortEnvelope(g, cohortId);
   const findings = CRITERIA.map(spec => findingFor(spec, r.envelope, patient, atoms));
-  const fit = envelopeVerdict(findings);
+  const history = historyFindings(g, cohortId, atoms);
+  const fit = withHistory(envelopeVerdict(findings), history);
   const conflicts = conflictsOf(findings);
-  const flagged = conflicts.length ? { conflicts } : {};
+  const flagged = { ...(conflicts.length ? { conflicts } : {}), ...(history.length ? { history } : {}) };
   if (r.envelope === undefined) return { cohort: cohortId, inherited: false, missing: r.reason, fit, findings, ...flagged };
   return {
     cohort: cohortId, from: r.from, inherited: r.inherited, chain: r.chain, ...(r.envelope.organNotes ? { organNotes: r.envelope.organNotes } : {}),
@@ -500,16 +558,30 @@ export function optionRootCohorts(g: EnvelopeGraph, option: Pick<DecisionOption,
   return [...roots].sort();
 }
 
+/** An option's `argumentsFor` claims and every claim they rest on (`premises`), transitively, each once. */
+function claimsWithPremises(g: EnvelopeGraph, option: Pick<DecisionOption, "argumentsFor">): string[] {
+  const out: string[] = [];
+  const visit = (id: string) => {
+    if (out.includes(id)) return;
+    out.push(id);
+    for (const p of g.claims.get(id)?.premises ?? []) visit(p);
+  };
+  for (const a of option.argumentsFor) visit(a.claim);
+  return out;
+}
+
 /**
- * The cohorts whose envelopes speak for an option, sorted. For each result supporting its `argumentsFor` claims: the
+ * The cohorts whose envelopes speak for an option, sorted. For each result supporting its `argumentsFor` claims, or a
+ * claim they rest on (a practice claim may cite its trial only through a premise, as the short-course glioblastoma
+ * claim cites Perry): the
  * nearest cohort with an envelope, the result's own cohort or an ancestor (`resolveCohortEnvelope` merges in what its
  * ancestors declare), so a sub-cohort with its own envelope is read rather than skipped for its root; where no envelope
  * resolves (none recorded, two parents, a cycle), the result's root cohorts, as `optionRootCohorts` gives them.
  */
 export function optionEnvelopeCohorts(g: EnvelopeGraph, option: Pick<DecisionOption, "argumentsFor">): string[] {
   const out = new Set<string>();
-  for (const a of option.argumentsFor) {
-    for (const line of g.claims.get(a.claim)?.evidence ?? []) {
+  for (const claim of claimsWithPremises(g, option)) {
+    for (const line of g.claims.get(claim)?.evidence ?? []) {
       if (line.direction !== "supports" || !line.result) continue;
       const c = resultCohort(g, line.result);
       if (!c) continue;
@@ -552,7 +624,7 @@ export function optionEnrolment(
   const cohorts = optionEnvelopeCohorts(g, option).map(id => {
     const c = evaluateEnrolmentEnvelope(g, id, patient, atoms);
     const findings = c.findings.map(f => (encoded.includes(f.criterion) ? { ...f, encodedByOption: true as const } : f));
-    return { ...c, findings, fit: envelopeVerdict(findings) };
+    return { ...c, findings, fit: withHistory(envelopeVerdict(findings), c.history) };
   });
   const stated = cohorts.filter(c => c.fit !== "not-stated");
   const fit: EnvelopeFit = !stated.length ? "not-stated"

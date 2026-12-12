@@ -37,6 +37,7 @@ import { idhMutantGlioma } from "./idh-mutant-glioma";
 import { waldenstromTreatment } from "./waldenstrom-treatment";
 import { tCellLymphoma } from "./t-cell-lymphoma";
 import { uvealMelanoma } from "./uveal-melanoma";
+import { adrenocorticalCarcinoma } from "./adrenocortical-carcinoma";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
@@ -140,6 +141,7 @@ const rawSlices = [
   ["waldenstrom-treatment", waldenstromTreatment],
   ["uveal-melanoma", uvealMelanoma],
   ["t-cell-lymphoma", tCellLymphoma],
+  ["adrenocortical-carcinoma", adrenocorticalCarcinoma],
 ] as const;
 
 /**

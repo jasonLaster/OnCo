@@ -1,0 +1,1247 @@
+{
+ "22551107": [
+  {
+   "id": "acc-firmact-orr",
+   "cohort": "acc-firmact-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced adrenocortical carcinoma, first-line systemic chemotherapy",
+   "assessment": "during first-line treatment",
+   "groups": [
+    {
+     "group": "EDP-mitotane",
+     "percent": 23.2
+    },
+    {
+     "group": "Streptozocin-mitotane",
+     "percent": 9.2
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For first-line therapy, patients in the EDP-mitotane group had a significantly higher response rate than those in the streptozocin-mitotane group (23.2% vs. 9.2%, P<0.001) and longer median progression-free survival (5.0 months vs. 2.1 months; hazard ratio, 0.55; 95% confidence interval [CI], 0.43 to 0.69; P<0.001); there was no significant between-group difference in overall survival (14.8 months and 12.0 months, respectively; hazard ratio, 0.79; 95% CI, 0.61 to 1.02; P=0.07).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22551107/"
+   }
+  },
+  {
+   "id": "acc-firmact-pfs",
+   "cohort": "acc-firmact-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced adrenocortical carcinoma, first-line systemic chemotherapy",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "EDP-mitotane",
+     "median": 5.0
+    },
+    {
+     "group": "Streptozocin-mitotane",
+     "median": 2.1
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "For first-line therapy, patients in the EDP-mitotane group had a significantly higher response rate than those in the streptozocin-mitotane group (23.2% vs. 9.2%, P<0.001) and longer median progression-free survival (5.0 months vs. 2.1 months; hazard ratio, 0.55; 95% confidence interval [CI], 0.43 to 0.69; P<0.001); there was no significant between-group difference in overall survival (14.8 months and 12.0 months, respectively; hazard ratio, 0.79; 95% CI, 0.61 to 1.02; P=0.07).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22551107/"
+   }
+  },
+  {
+   "id": "acc-firmact-pfs-hr",
+   "cohort": "acc-firmact-itt",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced adrenocortical carcinoma, first-line systemic chemotherapy",
+   "measure": "hazard-ratio",
+   "estimate": 0.55,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.69
+   },
+   "group": "EDP-mitotane",
+   "referenceGroup": "Streptozocin-mitotane",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "For first-line therapy, patients in the EDP-mitotane group had a significantly higher response rate than those in the streptozocin-mitotane group (23.2% vs. 9.2%, P<0.001) and longer median progression-free survival (5.0 months vs. 2.1 months; hazard ratio, 0.55; 95% confidence interval [CI], 0.43 to 0.69; P<0.001); there was no significant between-group difference in overall survival (14.8 months and 12.0 months, respectively; hazard ratio, 0.79; 95% CI, 0.61 to 1.02; P=0.07).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22551107/"
+   }
+  },
+  {
+   "id": "acc-firmact-os",
+   "cohort": "acc-firmact-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced adrenocortical carcinoma, first-line systemic chemotherapy",
+   "unit": "months",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "EDP-mitotane",
+     "median": 14.8
+    },
+    {
+     "group": "Streptozocin-mitotane",
+     "median": 12.0
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "For first-line therapy, patients in the EDP-mitotane group had a significantly higher response rate than those in the streptozocin-mitotane group (23.2% vs. 9.2%, P<0.001) and longer median progression-free survival (5.0 months vs. 2.1 months; hazard ratio, 0.55; 95% confidence interval [CI], 0.43 to 0.69; P<0.001); there was no significant between-group difference in overall survival (14.8 months and 12.0 months, respectively; hazard ratio, 0.79; 95% CI, 0.61 to 1.02; P=0.07).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22551107/"
+   }
+  },
+  {
+   "id": "acc-firmact-os-hr",
+   "cohort": "acc-firmact-itt",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced adrenocortical carcinoma, first-line systemic chemotherapy",
+   "measure": "hazard-ratio",
+   "analysis": "primary",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 1.02
+   },
+   "group": "EDP-mitotane",
+   "referenceGroup": "Streptozocin-mitotane",
+   "hypothesisTest": {
+    "pValue": 0.07
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "For first-line therapy, patients in the EDP-mitotane group had a significantly higher response rate than those in the streptozocin-mitotane group (23.2% vs. 9.2%, P<0.001) and longer median progression-free survival (5.0 months vs. 2.1 months; hazard ratio, 0.55; 95% confidence interval [CI], 0.43 to 0.69; P<0.001); there was no significant between-group difference in overall survival (14.8 months and 12.0 months, respectively; hazard ratio, 0.79; 95% CI, 0.61 to 1.02; P=0.07).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22551107/"
+   }
+  },
+  {
+   "id": "acc-firmact-sae",
+   "cohort": "acc-firmact-itt",
+   "kind": "stated-comparison",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Advanced adrenocortical carcinoma, first-line systemic chemotherapy",
+   "groups": [
+    {
+     "group": "EDP-mitotane"
+    },
+    {
+     "group": "Streptozocin-mitotane"
+    }
+   ],
+   "direction": "rates did not differ significantly between treatments",
+   "source": {
+    "section": "abstract",
+    "text": "Rates of serious adverse events did not differ significantly between treatments.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22551107/"
+   }
+  }
+ ],
+ "37619579": [
+  {
+   "id": "acc-adiuvo-rfs-5y",
+   "cohort": "acc-adiuvo-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Completely resected (R0) stage I to III adrenocortical carcinoma with Ki-67 of 10% or less",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant mitotane",
+     "percent": 79,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 67,
+      "upper": 94
+     }
+    },
+    {
+     "group": "Surveillance",
+     "percent": 75,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 63,
+      "upper": 90
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "5-year recurrence-free survival was 79% (95% CI 67-94) in the mitotane group and 75% (63-90) in the surveillance group (hazard ratio 0·74 [95% CI 0·30-1·85]).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37619579/"
+   },
+   "context": {
+    "text": "Between Oct 23, 2008, and Dec 27, 2018, 45 patients were randomly assigned to mitotane and 46 to surveillance alone."
+   }
+  },
+  {
+   "id": "acc-adiuvo-rfs-hr",
+   "cohort": "acc-adiuvo-itt",
+   "kind": "relative-effect",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Completely resected (R0) stage I to III adrenocortical carcinoma with Ki-67 of 10% or less",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "estimate": 0.74,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 1.85
+   },
+   "group": "Adjuvant mitotane",
+   "referenceGroup": "Surveillance",
+   "source": {
+    "section": "abstract",
+    "text": "5-year recurrence-free survival was 79% (95% CI 67-94) in the mitotane group and 75% (63-90) in the surveillance group (hazard ratio 0·74 [95% CI 0·30-1·85]).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37619579/"
+   },
+   "context": {
+    "text": "Between Oct 23, 2008, and Dec 27, 2018, 45 patients were randomly assigned to mitotane and 46 to surveillance alone."
+   }
+  },
+  {
+   "id": "acc-adiuvo-os-5y",
+   "cohort": "acc-adiuvo-itt",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Completely resected (R0) stage I to III adrenocortical carcinoma with Ki-67 of 10% or less",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant mitotane",
+     "percent": 95,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 89,
+      "upper": 100
+     }
+    },
+    {
+     "group": "Surveillance",
+     "percent": 86,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 74,
+      "upper": 100
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Two people in the mitotane group and five people in the surveillance group died, and 5-year overall survival was not significantly different (95% [95% CI 89-100] in the mitotane group and 86% [74-100] in the surveillance group).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37619579/"
+   },
+   "context": {
+    "text": "Between Oct 23, 2008, and Dec 27, 2018, 45 patients were randomly assigned to mitotane and 46 to surveillance alone."
+   }
+  },
+  {
+   "id": "acc-adiuvo-discontinued",
+   "cohort": "acc-adiuvo-treated",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinued mitotane",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Completely resected (R0) stage I to III adrenocortical carcinoma with Ki-67 of 10% or less",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Adjuvant mitotane",
+     "percent": 19,
+     "numerator": 8,
+     "denominator": 42
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "All 42 patients who received mitotane had adverse events, and eight (19%) discontinued treatment.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37619579/"
+   }
+  }
+ ],
+ "17554118": [
+  {
+   "id": "acc-terzolo-rfs",
+   "cohort": "acc-terzolo",
+   "kind": "median-time-to-event",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "population": "Adrenocortical carcinoma after radical surgery, 1985 to 2005",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Adjuvant mitotane (Italy)",
+     "n": 47,
+     "median": 42
+    },
+    {
+     "group": "No adjuvant treatment (Italy)",
+     "n": 55,
+     "median": 10
+    },
+    {
+     "group": "No adjuvant treatment (Germany)",
+     "n": 75,
+     "median": 25
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Recurrence-free survival was significantly prolonged in the mitotane group, as compared with the two control groups (median recurrence-free survival, 42 months, as compared with 10 months in control group 1 and 25 months in control group 2).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17554118/"
+   },
+   "context": {
+    "text": "Adjuvant mitotane was administered to 47 Italian patients after radical surgery (mitotane group), whereas 55 Italian patients and 75 German patients (control groups 1 and 2, respectively) did not receive adjuvant treatment after surgery."
+   }
+  },
+  {
+   "id": "acc-terzolo-hr-italy",
+   "cohort": "acc-terzolo",
+   "kind": "relative-effect",
+   "endpoint": "Recurrence",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "population": "Adrenocortical carcinoma after radical surgery, 1985 to 2005",
+   "measure": "hazard-ratio",
+   "estimate": 2.91,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.77,
+    "upper": 4.78
+   },
+   "group": "No adjuvant treatment (Italy)",
+   "referenceGroup": "Adjuvant mitotane (Italy)",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Hazard ratios for recurrence were 2.91 (95% confidence interval [CI], 1.77 to 4.78; P<0.001) and 1.97 (95% CI, 1.21 to 3.20; P=0.005), respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17554118/"
+   },
+   "context": {
+    "text": "Adjuvant mitotane was administered to 47 Italian patients after radical surgery (mitotane group), whereas 55 Italian patients and 75 German patients (control groups 1 and 2, respectively) did not receive adjuvant treatment after surgery."
+   }
+  },
+  {
+   "id": "acc-terzolo-hr-germany",
+   "cohort": "acc-terzolo",
+   "kind": "relative-effect",
+   "endpoint": "Recurrence",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "population": "Adrenocortical carcinoma after radical surgery, 1985 to 2005",
+   "measure": "hazard-ratio",
+   "estimate": 1.97,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.21,
+    "upper": 3.2
+   },
+   "group": "No adjuvant treatment (Germany)",
+   "referenceGroup": "Adjuvant mitotane (Italy)",
+   "hypothesisTest": {
+    "pValue": 0.005
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Hazard ratios for recurrence were 2.91 (95% confidence interval [CI], 1.77 to 4.78; P<0.001) and 1.97 (95% CI, 1.21 to 3.20; P=0.005), respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17554118/"
+   },
+   "context": {
+    "text": "Adjuvant mitotane was administered to 47 Italian patients after radical surgery (mitotane group), whereas 55 Italian patients and 75 German patients (control groups 1 and 2, respectively) did not receive adjuvant treatment after surgery."
+   }
+  }
+ ],
+ "28324035": [
+  {
+   "id": "acc-berruti-rfs-italy",
+   "cohort": "acc-berruti",
+   "kind": "relative-effect",
+   "endpoint": "Recurrence",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "population": "The 2007 Italian and German series, people free of recurrence and alive three months after surgery, with nine more years of follow-up",
+   "measure": "hazard-ratio",
+   "estimate": 2.98,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.75,
+    "upper": 5.09
+   },
+   "group": "No adjuvant treatment (Italy)",
+   "referenceGroup": "Adjuvant mitotane (Italy)",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "An increased risk of recurrence was found in both control cohorts [group 1: hazard ratio (HR) = 2.98; 95% confidence interval (CI), 1.75 to 5.09; P < 0.0001; group 2: HR = 2.61; 95% CI, 1.56 to 4.36; P < 0.0001] compared with the mitotane group.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28324035/"
+   },
+   "context": {
+    "text": "Forty-seven patients were enrolled in four Italian centers where adjuvant mitotane was routinely recommended (mitotane group), 45 patients in four Italian centers where no adjuvant strategy was undertaken (control group 1), and 70 German patients left untreated after surgery (control group 2)."
+   }
+  },
+  {
+   "id": "acc-berruti-rfs-germany",
+   "cohort": "acc-berruti",
+   "kind": "relative-effect",
+   "endpoint": "Recurrence",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "population": "The 2007 Italian and German series, people free of recurrence and alive three months after surgery, with nine more years of follow-up",
+   "measure": "hazard-ratio",
+   "estimate": 2.61,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.56,
+    "upper": 4.36
+   },
+   "group": "No adjuvant treatment (Germany)",
+   "referenceGroup": "Adjuvant mitotane (Italy)",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "An increased risk of recurrence was found in both control cohorts [group 1: hazard ratio (HR) = 2.98; 95% confidence interval (CI), 1.75 to 5.09; P < 0.0001; group 2: HR = 2.61; 95% CI, 1.56 to 4.36; P < 0.0001] compared with the mitotane group.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28324035/"
+   },
+   "context": {
+    "text": "Forty-seven patients were enrolled in four Italian centers where adjuvant mitotane was routinely recommended (mitotane group), 45 patients in four Italian centers where no adjuvant strategy was undertaken (control group 1), and 70 German patients left untreated after surgery (control group 2)."
+   }
+  },
+  {
+   "id": "acc-berruti-os-italy",
+   "cohort": "acc-berruti",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "population": "The 2007 Italian and German series, people free of recurrence and alive three months after surgery, with nine more years of follow-up",
+   "measure": "hazard-ratio",
+   "estimate": 2.03,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.17,
+    "upper": 3.51
+   },
+   "group": "No adjuvant treatment (Italy)",
+   "referenceGroup": "Adjuvant mitotane (Italy)",
+   "hypothesisTest": {
+    "pValue": 0.011
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The risk of death was higher in control group 1 (HR = 2.03; 95% CI, 1.17 to 3.51; P = 0.011) but not in control group 2 (HR = 1.60; 95% CI, 0.94 to 2.74; P = 0.083), which had better prognostic factors and more aggressive treatment of recurrences than control group 1.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28324035/"
+   },
+   "context": {
+    "text": "Forty-seven patients were enrolled in four Italian centers where adjuvant mitotane was routinely recommended (mitotane group), 45 patients in four Italian centers where no adjuvant strategy was undertaken (control group 1), and 70 German patients left untreated after surgery (control group 2)."
+   }
+  },
+  {
+   "id": "acc-berruti-os-germany",
+   "cohort": "acc-berruti",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "population": "The 2007 Italian and German series, people free of recurrence and alive three months after surgery, with nine more years of follow-up",
+   "measure": "hazard-ratio",
+   "estimate": 1.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.94,
+    "upper": 2.74
+   },
+   "group": "No adjuvant treatment (Germany)",
+   "referenceGroup": "Adjuvant mitotane (Italy)",
+   "hypothesisTest": {
+    "pValue": 0.083
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The risk of death was higher in control group 1 (HR = 2.03; 95% CI, 1.17 to 3.51; P = 0.011) but not in control group 2 (HR = 1.60; 95% CI, 0.94 to 2.74; P = 0.083), which had better prognostic factors and more aggressive treatment of recurrences than control group 1.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28324035/"
+   },
+   "context": {
+    "text": "Forty-seven patients were enrolled in four Italian centers where adjuvant mitotane was routinely recommended (mitotane group), 45 patients in four Italian centers where no adjuvant strategy was undertaken (control group 1), and 70 German patients left untreated after surgery (control group 2)."
+   }
+  }
+ ],
+ "30991359": [
+  {
+   "id": "acc-calabrese-recurrence",
+   "cohort": "acc-calabrese",
+   "kind": "relative-effect",
+   "endpoint": "Recurrence",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "population": "Non-metastatic adrenocortical carcinoma after complete resection, one Italian hospital",
+   "measure": "hazard-ratio",
+   "estimate": 2.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.58,
+    "upper": 4.91
+   },
+   "group": "No adjuvant treatment",
+   "referenceGroup": "Adjuvant mitotane",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Results The non-treated group had a higher risk of recurrence (HR: 2.79, 95%CI: 1.58-4.91; P < 0.001) than mitotane-treated group, while overall survival was not significantly different between groups.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30991359/"
+   },
+   "context": {
+    "text": "We retrospectively reviewed data from 152 non-metastatic ACC patients followed at the San Luigi Gonzaga Hospital: 100 patients were treated with adjuvant mitotane and 52 patients were left untreated following surgery."
+   }
+  },
+  {
+   "id": "acc-calabrese-os",
+   "cohort": "acc-calabrese",
+   "kind": "stated-comparison",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "population": "Non-metastatic adrenocortical carcinoma after complete resection, one Italian hospital",
+   "groups": [
+    {
+     "group": "Adjuvant mitotane",
+     "n": 100
+    },
+    {
+     "group": "No adjuvant treatment",
+     "n": 52
+    }
+   ],
+   "direction": "overall survival was not significantly different between groups",
+   "source": {
+    "section": "abstract",
+    "text": "The non-treated group had a higher risk of recurrence (HR: 2.79, 95%CI: 1.58-4.91; P < 0.001) than mitotane-treated group, while overall survival was not significantly different between groups.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30991359/"
+   },
+   "context": {
+    "text": "We retrospectively reviewed data from 152 non-metastatic ACC patients followed at the San Luigi Gonzaga Hospital: 100 patients were treated with adjuvant mitotane and 52 patients were left untreated following surgery."
+   }
+  },
+  {
+   "id": "acc-calabrese-os-ki67",
+   "cohort": "acc-calabrese",
+   "kind": "comparison-test",
+   "endpoint": "Death",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "population": "Non-metastatic adrenocortical carcinoma after complete resection, one Italian hospital: raised Ki-67 index",
+   "groups": [
+    "Adjuvant mitotane",
+    "No adjuvant treatment"
+   ],
+   "direction": "lower risk of death with adjuvant mitotane",
+   "hypothesisTest": {
+    "pValue": 0.005
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Raised Ki-67 index",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Adjuvant mitotane treatment reduced significantly the risk of death in patients with elevated Ki67 index (P = 0.005) and in patients with stage III ACC (P = 0.02).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30991359/"
+   },
+   "context": {
+    "text": "We retrospectively reviewed data from 152 non-metastatic ACC patients followed at the San Luigi Gonzaga Hospital: 100 patients were treated with adjuvant mitotane and 52 patients were left untreated following surgery."
+   }
+  },
+  {
+   "id": "acc-calabrese-os-stage-iii",
+   "cohort": "acc-calabrese",
+   "kind": "comparison-test",
+   "endpoint": "Death",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "population": "Non-metastatic adrenocortical carcinoma after complete resection, one Italian hospital: ENSAT stage III",
+   "groups": [
+    "Adjuvant mitotane",
+    "No adjuvant treatment"
+   ],
+   "direction": "lower risk of death with adjuvant mitotane",
+   "hypothesisTest": {
+    "pValue": 0.02
+   },
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "ENSAT stage III",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Adjuvant mitotane treatment reduced significantly the risk of death in patients with elevated Ki67 index (P = 0.005) and in patients with stage III ACC (P = 0.02).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30991359/"
+   },
+   "context": {
+    "text": "We retrospectively reviewed data from 152 non-metastatic ACC patients followed at the San Luigi Gonzaga Hospital: 100 patients were treated with adjuvant mitotane and 52 patients were left untreated following surgery."
+   }
+  }
+ ],
+ "25795408": [
+  {
+   "id": "acc-galacctic-os",
+   "cohort": "acc-galacctic-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Locally advanced or metastatic adrenocortical carcinoma not amenable to surgery, previously treated",
+   "unit": "days",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Linsitinib",
+     "n": 90,
+     "median": 323,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 256,
+      "upper": 507
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 49,
+     "median": 356,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 249,
+      "upper": 556
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "At database lock and based on 92 deaths, no difference in overall survival was noted between linsitinib and placebo (median 323 days [95% CI 256-507] vs 356 days [249-556]; hazard ratio 0·94 [95% CI 0·61-1·44]; p=0·77).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25795408/"
+   },
+   "context": {
+    "text": "Between Dec 2, 2009, and July 11, 2011, 139 patients were enrolled, of whom 90 were assigned to linsitinib and 49 to placebo."
+   }
+  },
+  {
+   "id": "acc-galacctic-os-hr",
+   "cohort": "acc-galacctic-itt",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Locally advanced or metastatic adrenocortical carcinoma not amenable to surgery, previously treated",
+   "measure": "hazard-ratio",
+   "analysis": "primary",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 1.44
+   },
+   "group": "Linsitinib",
+   "referenceGroup": "Placebo",
+   "hypothesisTest": {
+    "pValue": 0.77
+   },
+   "nEvents": 92,
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "At database lock and based on 92 deaths, no difference in overall survival was noted between linsitinib and placebo (median 323 days [95% CI 256-507] vs 356 days [249-556]; hazard ratio 0·94 [95% CI 0·61-1·44]; p=0·77).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25795408/"
+   },
+   "context": {
+    "text": "Between Dec 2, 2009, and July 11, 2011, 139 patients were enrolled, of whom 90 were assigned to linsitinib and 49 to placebo."
+   }
+  }
+ ],
+ "38608694": [
+  {
+   "id": "acc-cabo-pfs-4m",
+   "cohort": "acc-cabo",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma not suitable for curative surgery, one United States centre",
+   "analysis": "primary",
+   "landmark": {
+    "value": 4,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 72.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46.5,
+      "upper": 90.3
+     },
+     "n": 18
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "At 4 months, 13 (72·2%; 95% CI 46·5-90·3) of 18 patients had progression-free survival and median progression-free survival was 6 months (95% CI 4·3 to not reached).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38608694/"
+   },
+   "context": {
+    "text": "Between March 1, 2018, and May 31, 2021, we enrolled 18 patients (ten males and eight females), all of whom received at least one dose of study treatment."
+   }
+  },
+  {
+   "id": "acc-cabo-mpfs",
+   "cohort": "acc-cabo",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma not suitable for curative surgery, one United States centre",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "n": 18,
+     "median": 6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.3,
+      "upper": "not-reached"
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "At 4 months, 13 (72·2%; 95% CI 46·5-90·3) of 18 patients had progression-free survival and median progression-free survival was 6 months (95% CI 4·3 to not reached).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38608694/"
+   },
+   "context": {
+    "text": "Between March 1, 2018, and May 31, 2021, we enrolled 18 patients (ten males and eight females), all of whom received at least one dose of study treatment."
+   }
+  },
+  {
+   "id": "acc-cabo-trae",
+   "cohort": "acc-cabo",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related adverse events of grade 3 or worse",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma not suitable for curative surgery, one United States centre",
+   "assessment": "during treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "numerator": 11,
+     "denominator": 18
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Treatment-related adverse events of grade 3 or worse occurred in 11 (61%) of 18 patients.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38608694/"
+   }
+  }
+ ],
+ "31533818": [
+  {
+   "id": "acc-pembro-npr-27w",
+   "cohort": "acc-pembro",
+   "kind": "observed-proportion",
+   "endpoint": "Alive and progression-free at 27 weeks",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic adrenocortical carcinoma with earlier treatment failure in the past six months, one United States centre",
+   "assessment": "at 27 weeks",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 5,
+     "denominator": 14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13,
+      "upper": 65
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Five of 14 patients were alive and progression-free at 27 weeks (non-progression rate at 27 weeks was 36, 95% confidence interval 13-65%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31533818/"
+   },
+   "context": {
+    "text": "Sixteen patients with ACC (including eight women [50%]) were included in this cohort."
+   }
+  },
+  {
+   "id": "acc-pembro-orr",
+   "cohort": "acc-pembro",
+   "kind": "observed-proportion",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic adrenocortical carcinoma with earlier treatment failure in the past six months, one United States centre",
+   "assessment": "on imaging",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 2,
+     "denominator": 14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 43
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of the 14 patients evaluable for imaging response by immune-related Response Evaluation Criteria in Solid Tumors, two had a partial response (including one with cortisol-producing ACC), seven had stable disease (including three with cortisol-producing ACC), and five had progressive disease, representing an objective response rate of 14% (95% confidence interval 2-43%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31533818/"
+   },
+   "context": {
+    "text": "Sixteen patients with ACC (including eight women [50%]) were included in this cohort."
+   }
+  },
+  {
+   "id": "acc-pembro-trae",
+   "cohort": "acc-pembro",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related adverse events of grade 3 or worse",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic adrenocortical carcinoma with earlier treatment failure in the past six months, one United States centre",
+   "assessment": "during treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 2,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Severe treatment-related adverse events (≥grade 3) were seen in 2 of 16 patients (13%) and resulted in one patient discontinuing study participation.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31533818/"
+   }
+  }
+ ],
+ "31276163": [
+  {
+   "id": "acc-nivo-mpfs",
+   "cohort": "acc-nivo",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic adrenocortical carcinoma, previously treated or declining chemotherapy",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "n": 10,
+     "median": 1.8
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The median PFS was 1.8 months.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31276163/"
+   },
+   "context": {
+    "text": "Ten patients with metastatic ACC were enrolled between March and December 2016."
+   }
+  }
+ ],
+ "30348224": [
+  {
+   "id": "acc-avel-orr",
+   "cohort": "acc-avelumab",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic adrenocortical carcinoma after platinum-based therapy",
+   "assessment": "RECIST 1.1",
+   "groups": [
+    {
+     "group": "Avelumab",
+     "percent": 6.0,
+     "numerator": 3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.3,
+      "upper": 16.5
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The objective response rate (ORR) was 6.0% (95% CI, 1.3% to 16.5%; partial response in 3 patients).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30348224/"
+   },
+   "context": {
+    "text": "Fifty patients received avelumab and were followed for a median of 16.5 months."
+   }
+  },
+  {
+   "id": "acc-avel-mpfs",
+   "cohort": "acc-avelumab",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic adrenocortical carcinoma after platinum-based therapy",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Avelumab",
+     "median": 2.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.4,
+      "upper": 4.0
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 2.6 months (95% CI, 1.4 to 4.0), median overall survival (OS) was 10.6 months (95% CI, 7.4 to 15.0), and the 1-year OS rate was 43.4% (95% CI, 27.9% to 57.9%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30348224/"
+   },
+   "context": {
+    "text": "Fifty patients received avelumab and were followed for a median of 16.5 months."
+   }
+  },
+  {
+   "id": "acc-avel-mos",
+   "cohort": "acc-avelumab",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "Metastatic adrenocortical carcinoma after platinum-based therapy",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Avelumab",
+     "median": 10.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.4,
+      "upper": 15.0
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 2.6 months (95% CI, 1.4 to 4.0), median overall survival (OS) was 10.6 months (95% CI, 7.4 to 15.0), and the 1-year OS rate was 43.4% (95% CI, 27.9% to 57.9%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30348224/"
+   },
+   "context": {
+    "text": "Fifty patients received avelumab and were followed for a median of 16.5 months."
+   }
+  }
+ ],
+ "29092062": [
+  {
+   "id": "acc-henning-mpfs",
+   "cohort": "acc-henning",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma treated with gemcitabine-based chemotherapy in routine practice",
+   "unit": "weeks",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Gemcitabine-based chemotherapy",
+     "n": 145,
+     "median": 12,
+     "range": {
+      "lower": 1,
+      "upper": 94
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The median PFS for the patient population was 12 weeks (range, 1 to 94).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29092062/"
+   },
+   "context": {
+    "text": "A total of 145 patients with advanced ACC were treated with GEM-based chemotherapy (132 with concomitant capecitabine)."
+   }
+  },
+  {
+   "id": "acc-henning-pr",
+   "cohort": "acc-henning",
+   "kind": "reported-percentage",
+   "endpoint": "Partial response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma treated with gemcitabine-based chemotherapy in routine practice",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Gemcitabine-based chemotherapy",
+     "percent": 4.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A partial response or stable disease was achieved in 4.9% and 25.0% of cases, with a median duration of 26.8 weeks.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29092062/"
+   },
+   "context": {
+    "text": "A total of 145 patients with advanced ACC were treated with GEM-based chemotherapy (132 with concomitant capecitabine)."
+   }
+  },
+  {
+   "id": "acc-henning-sd",
+   "cohort": "acc-henning",
+   "kind": "reported-percentage",
+   "endpoint": "Stable disease",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma treated with gemcitabine-based chemotherapy in routine practice",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Gemcitabine-based chemotherapy",
+     "percent": 25.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A partial response or stable disease was achieved in 4.9% and 25.0% of cases, with a median duration of 26.8 weeks.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29092062/"
+   },
+   "context": {
+    "text": "A total of 145 patients with advanced ACC were treated with GEM-based chemotherapy (132 with concomitant capecitabine)."
+   }
+  },
+  {
+   "id": "acc-henning-toxicity",
+   "cohort": "acc-henning",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events of grade 3 or 4",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma treated with gemcitabine-based chemotherapy in routine practice",
+   "assessment": "during treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Gemcitabine-based chemotherapy",
+     "percent": 11.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Treatment was generally well tolerated, with adverse events of grade 3 or 4 occurring in 11.0% of cases.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29092062/"
+   },
+   "context": {
+    "text": "A total of 145 patients with advanced ACC were treated with GEM-based chemotherapy (132 with concomitant capecitabine)."
+   }
+  }
+ ],
+ "20410174": [
+  {
+   "id": "acc-sperone-nonprogression-4m",
+   "cohort": "acc-sperone",
+   "kind": "landmark-rate",
+   "endpoint": "Not progressed after four months of treatment",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma progressing after mitotane and one or two lines of chemotherapy",
+   "analysis": "primary",
+   "landmark": {
+    "value": 4,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Gemcitabine with 5-fluorouracil or capecitabine, mitotane continued",
+     "percent": 46.3
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The rate of non-progressing patients after 4 months of treatment was 46.3%.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20410174/"
+   },
+   "context": {
+    "text": "From 1998 to 2008, 28 patients with advanced ACC progressing after mitotane plus one or two systemic chemotherapy lines were enrolled."
+   }
+  },
+  {
+   "id": "acc-sperone-cr",
+   "cohort": "acc-sperone",
+   "kind": "reported-percentage",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma progressing after mitotane and one or two lines of chemotherapy",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Gemcitabine with 5-fluorouracil or capecitabine, mitotane continued",
+     "percent": 3.5,
+     "numerator": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A complete response was observed in 1 patient (3.5%); 1 patient (3.5%) obtained a partial regression, 11 patients (39.3%) obtained a disease stabilization and 15 patients (53.7%) progressed.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20410174/"
+   },
+   "context": {
+    "text": "From 1998 to 2008, 28 patients with advanced ACC progressing after mitotane plus one or two systemic chemotherapy lines were enrolled."
+   }
+  },
+  {
+   "id": "acc-sperone-ttp",
+   "cohort": "acc-sperone",
+   "kind": "median-time-to-event",
+   "endpoint": "Time to progression",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma progressing after mitotane and one or two lines of chemotherapy",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gemcitabine with 5-fluorouracil or capecitabine, mitotane continued",
+     "n": 28,
+     "median": 5.3,
+     "range": {
+      "lower": 1,
+      "upper": 43
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Median time to progression and overall survival in the patient population were 5.3 (range: 1-43) and 9.8 months (range: 3-73) respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20410174/"
+   },
+   "context": {
+    "text": "From 1998 to 2008, 28 patients with advanced ACC progressing after mitotane plus one or two systemic chemotherapy lines were enrolled."
+   }
+  },
+  {
+   "id": "acc-sperone-os",
+   "cohort": "acc-sperone",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "Advanced adrenocortical carcinoma progressing after mitotane and one or two lines of chemotherapy",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Gemcitabine with 5-fluorouracil or capecitabine, mitotane continued",
+     "n": 28,
+     "median": 9.8,
+     "range": {
+      "lower": 3,
+      "upper": 73
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Median time to progression and overall survival in the patient population were 5.3 (range: 1-43) and 9.8 months (range: 3-73) respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20410174/"
+   },
+   "context": {
+    "text": "From 1998 to 2008, 28 patients with advanced ACC progressing after mitotane plus one or two systemic chemotherapy lines were enrolled."
+   }
+  }
+ ]
+}

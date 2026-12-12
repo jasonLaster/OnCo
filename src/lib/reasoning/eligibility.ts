@@ -148,6 +148,7 @@ const dimensions = [
   "umSetting", "umTumourSize", "umHlaA0201", "umLiverSpread", "umLiverInvolvement", "umPriorTherapy",
   "lungSurgeryStance", "lungFunctionAssessment",
   "tclSetting", "tclCd30", "tclAge", "tclTransplant", "tclHistology", "tclSkinStage", "tclBexarotene",
+  "accSetting", "accResectionMargin", "accKi67", "accStage", "accPriorPlatinum",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

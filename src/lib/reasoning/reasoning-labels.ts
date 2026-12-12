@@ -157,6 +157,11 @@ const DIMENSION_NAME: Record<string, string> = {
   allPhStatus: "Philadelphia chromosome status",
   allMrd: "Measurable residual disease",
   allAge: "Age group (acute lymphoblastic leukaemia)",
+  accSetting: "Treatment point (adrenocortical carcinoma)",
+  accResectionMargin: "Surgical margin",
+  accKi67: "Ki-67 index (adrenocortical carcinoma)",
+  accStage: "ENSAT stage",
+  accPriorPlatinum: "Prior platinum chemotherapy",
 };
 
 /**
@@ -184,6 +189,9 @@ const DIMENSION_VALUE_NAME: Record<string, Record<string, string>> = {
     "strong-inhibitor": "A strong CYP2D6 inhibitor",
   },
   pregnancyStatus: { "not-pregnant": "Not pregnant", pregnant: "Pregnant" },
+  accResectionMargin: { r0: "R0 (complete)", r1: "R1", rx: "RX (unknown)" },
+  accKi67: { "10-or-less": "10% or less", "over-10": "Over 10%" },
+  accStage: { "i-ii": "Stage I or II", iii: "Stage III" },
 };
 
 /** A situation value as a reader reads it: `ros1-rearranged` → "ROS1 rearrangement", `not-pregnant` → "Not pregnant". */

@@ -1172,6 +1172,46 @@ boundaries.push(
       { excludes: ["tcl-nlg", "tcl-ro-chop", "tcl-act"] })],
 );
 
+// Adrenocortical carcinoma. The randomised trial after surgery covers lower-risk tumours only, and the later-line
+// drugs have single-group evidence.
+const accModel = "adrenocortical-carcinoma-decision";
+const acc = (...keys: string[]) => keys.map(k => `acc-${k}`);
+const accLow = acc("surveillance-low-risk", "mitotane-low-risk");
+const accFirst = acc("edp-mitotane", "streptozocin-mitotane", "mitotane-alone");
+const accLater = acc("cabozantinib", "pembrolizumab", "gemcitabine-fluoropyrimidine", "nivolumab", "linsitinib");
+const accResected: Situation = { cancer: "adrenocortical", accSetting: ["resected"] };
+
+boundaries.push(
+  ["acc-low-risk-adjuvant", "A completely removed stage I or II adrenocortical carcinoma with Ki-67 of 10% or less: mitotane or surveillance?",
+    single(accModel, { ...accResected, accResectionMargin: ["r0"], accKi67: ["10-or-less"], accStage: ["i-ii"] },
+      { applies: accLow, pair: ["acc-surveillance-low-risk", "acc-mitotane-low-risk", "acc-adiuvo-rfs-hr"],
+        excludes: [...acc("mitotane-high-risk"), ...accFirst, ...accLater] })],
+  ["acc-later-line", "Advanced adrenocortical carcinoma after platinum treatment: what has only single-group evidence?",
+    single(accModel, { cancer: "adrenocortical", accSetting: ["previously-treated"], accPriorPlatinum: ["given"] },
+      { applies: [...accLater, ...acc("avelumab")], excludes: [...accLow, ...accFirst],
+        uncertainty: ["acc-cabozantinib", "acc-no-salvage-comparison"],
+        open: [["acc-cabozantinib", "acc-cabo-pfs-4m-no-control"], ["acc-pembrolizumab", "acc-pembro-npr-27w-no-control"]] })],
+);
+missing.push(
+  ["acc-adjuvant-risk-unknown", "After surgery for adrenocortical carcinoma with Ki-67 or the margin still unknown: which adjuvant choices can be judged?",
+    single(accModel, { ...accResected, accResectionMargin: ["r0"], accStage: ["i-ii"] },
+      { unknown: { "acc-surveillance-low-risk": ["accKi67"], "acc-mitotane-low-risk": ["accKi67"], "acc-mitotane-high-risk": ["accKi67"] },
+        excludes: accFirst }),
+    single(accModel, { ...accResected, accKi67: ["10-or-less"], accStage: ["i-ii"] },
+      { unknown: { "acc-surveillance-low-risk": ["accResectionMargin"], "acc-mitotane-low-risk": ["accResectionMargin"], "acc-mitotane-high-risk": ["accResectionMargin"] } }),
+    single(accModel, { ...accResected, accResectionMargin: ["r0"], accKi67: ["over-10"], accStage: ["i-ii"] },
+      { applies: acc("mitotane-high-risk"), excludes: accLow, uncertainty: ["acc-mitotane-high-risk", "acc-no-high-risk-adjuvant-rct"],
+        open: [["acc-mitotane-high-risk", "acc-terzolo-hr-italy-confounded"]] })],
+);
+comparisons.push(
+  ["acc-first-line", "Advanced adrenocortical carcinoma, first treatment: what did the randomised comparison show, and what did it not?",
+    single(accModel, { cancer: "adrenocortical", accSetting: ["advanced-first-line"] },
+      { applies: accFirst, excludes: [...accLow, ...accLater],
+        pair: ["acc-edp-mitotane", "acc-streptozocin-mitotane", "acc-firmact-pfs-hr"],
+        uncertainty: ["acc-mitotane-alone", "acc-no-mitotane-alone-comparison"],
+        open: [["acc-edp-mitotane", "acc-firmact-pfs-not-survival"]] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

@@ -103,7 +103,7 @@ const CASES: Case[] = [
     quoteGaps: [],
   },
   {
-    name: "TNBC after chemotherapy", served: false, reference: tnbcReference, config: tnbcConfig, modelId: "tnbc-residual-adjuvant-decision", vectors: 24,
+    name: "TNBC after chemotherapy", served: true, reference: tnbcReference, config: tnbcConfig, modelId: "tnbc-residual-adjuvant-decision", vectors: 24,
     consumers: tnbcResidual.consumers,
     slots: {
       olaparib: [1, 2, 3, "self-row"],

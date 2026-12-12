@@ -6,6 +6,7 @@ import { gallbladderPolypConfig } from "./gallbladder-polyp";
 import { incidentalGallbladderCompiledConfig } from "./incidental-gallbladder-cancer";
 import { pancreaticFirstTreatmentCompiledConfig } from "./pancreatic-first-treatment";
 import { prostateLocalisedCompiledConfig } from "./prostate-localised";
+import { tnbcAfterChemotherapyCompiledConfig } from "./tnbc-after-chemotherapy";
 
 /**
  * Compiled decision aids configured in their own files, keyed by decision-model id: those that replace a hand-written
@@ -21,4 +22,5 @@ export const COMPILED_TOOL_CONFIGS: Record<string, CompileConfig> = {
   "incidental-gallbladder-decision": incidentalGallbladderCompiledConfig,
   "pancreatic-first-decision": pancreaticFirstTreatmentCompiledConfig,
   "prostate-localised-decision": prostateLocalisedCompiledConfig,
+  "tnbc-residual-adjuvant-decision": tnbcAfterChemotherapyCompiledConfig,
 };

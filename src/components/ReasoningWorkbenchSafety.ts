@@ -1,3 +1,4 @@
+import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 
 /**
@@ -11,18 +12,19 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * drug lists, the regimen expansions and the severities. ReasoningWorkbenchSafety.test.ts compares the original gates
  * with `contraindicationAlertsFor` and checks the expanded regimens against the pregnancy label lists. It also mirrors
  * the radiotherapy-in-pregnancy gate (reproductive-safety.ts `radiotherapyPregnancyAlerts`, Wave 21C), which reads the
- * option's radiotherapy rather than its drugs. Gates on facts the profile filter does not offer (liver function, DPYD,
+ * option's radiotherapy rather than its drugs. Some gates on facts the profile filter does not offer (DPYD,
  * QT, hepatitis B, CYP3A4, fitness) are engine-only, so vorasidenib's hepatotoxicity gate and the fitness lists
  * (`CYTOTOXIC`) have nothing to mirror here. Wave 22D: the HEPZATO KIT gates read an option's procedure
  * (`procedure:percutaneous-hepatic-perfusion`) beside its melphalan, so the gates here receive the intervention keys
  * too; its gates on heart function, anticoagulation and bleeding risk are mirrored, and those on liver function,
- * varices and brain metastases are engine-only. So is ibrutinib's hepatic dosing gate.
+ * varices and brain metastases are engine-only.
  *
- * It imports only the eligibility mirror, which imports nothing (src/lib/client-bundle.test.ts).
+ * The eligibility and organ mirrors do not import the corpus (src/lib/client-bundle.test.ts).
  */
 
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
+  | OrganGate
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
   | "bleomycin-renal" | "ifosfamide-renal" | "mitomycin-renal"
   | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
@@ -143,7 +145,7 @@ type GateLite = {
   dimension: string;
   when: readonly string[];
   /** `values`: the person's stated values on the dimension, each among `when`. `keys`: the option's intervention keys. */
-  match: (drugs: readonly string[], values?: readonly string[], keys?: readonly string[]) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
+  match: (drugs: readonly string[], values?: readonly string[], keys?: readonly string[], clearance?: number) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
   /** patient-safety.ts `SAFETY_GATES[].basis`, word for word. */
   basis: string;
 };
@@ -154,6 +156,7 @@ const hit = (list: readonly string[], severity: SafetySeverityLite) => (drugs: r
 };
 
 export const SAFETY_GATES_LITE: readonly GateLite[] = [
+  ...organScreenLite.bandGates,
   {
     id: "checkpoint-ineligible", dimension: "checkpointEligibility", when: ["ineligible"], match: hit(DRUG_LISTS_LITE.checkpoint, "contraindicated"),
     basis: "The patient is stated to be ineligible for a checkpoint inhibitor (for example active autoimmune disease, an organ transplant, or a prior severe immune-related toxicity). An option that gives a PD-1, PD-L1, CTLA-4 or LAG-3 antibody cannot be offered.",
@@ -195,8 +198,9 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
   },
   {
     id: "pemetrexed-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
-    match: (drugs, values) => {
+    match: (drugs, values, _keys, clearance) => {
       if (!drugs.includes("pemetrexed")) return undefined;
+      if (clearance !== undefined) return { drugs: ["pemetrexed"], severity: "hold" };
       return values && !values.every((v) => v === "crcl-under-30") ? { drugs: ["pemetrexed"], severity: "warning" } : { drugs: ["pemetrexed"], severity: "hold" };
     },
     basis: "The US pemetrexed label says: \"Do not administer Pemetrexed Injection if the creatinine clearance is less than 45 mL/min\" (Cockcroft-Gault), and withholds it until clearance is 45 mL/min or more (DailyMed, setid 7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3, read 2026-12-12). The interaction table (src/data/interactions.ts) records the same floor: \"Not recommended for CrCl below 45.\"",
@@ -425,7 +429,7 @@ export function safetyAlertsLite(
   situation: Lite,
   patient: Patient,
   parents: ReadonlyMap<string, string>,
-  _atoms?: SafetyAtomsLite,
+  atoms?: SafetyAtomsLite,
 ): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
   const out: SafetyAlertLite[] = [];
@@ -441,15 +445,18 @@ export function safetyAlertsLite(
     const branches = o.branches as unknown as Lite[];
     if (evaluateEligibilityLite(branches, patient, parents).eligibility === "ineligible") continue;
     for (const gate of SAFETY_GATES_LITE) {
-      const values = patient[gate.dimension];
-      if (!Array.isArray(values) || !values.length || !values.every((v) => gate.when.includes(v))) continue;
+      const reading = atoms && organScreenLite.clearance(gate.id, atoms.creatinineClearanceMlMin);
+      const values = reading?.values ?? patient[gate.dimension];
+      if (!Array.isArray(values) || !values.length || (!reading && !values.every((v) => gate.when.includes(v)))) continue;
       if (readsDimension([branches], undefined, gate.dimension, patient.cancer, parents, String(values[0]))) continue;
       const stated = values.map(String);
-      const m = (drugs.length ? gate.match(drugs, stated, o.intervention) : undefined) ?? backboneMatchLite(gate, o, stated);
+      const m = (drugs.length ? gate.match(drugs, stated, o.intervention, reading?.n) : undefined) ?? backboneMatchLite(gate, o, stated);
       if (!m) continue;
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
       out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis: gate.basis });
     }
+    if (organScreenLite.hasInputs(patient, atoms))
+      out.push(...organScreenLite.alerts(o.id, safetyRegimensLite(o), patient, atoms, out));
     if (active.length) {
       const expanded = o.coAdministered?.length ? [...new Set(safetyRegimensLite(o).flat())] : drugs;
       for (const gate of active) {

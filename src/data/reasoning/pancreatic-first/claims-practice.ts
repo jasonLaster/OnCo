@@ -108,6 +108,10 @@ export const practiceClaims: ClaimInput[] = [
     nice("1.9.7", "Consider oxaliplatin-based chemotherapy as second-line treatment for people who have not had first-line oxaliplatin."),
     nice("1.9.8", "Consider gemcitabine-based chemotherapy as second-line treatment for people whose cancer has progressed after first-line FOLFIRINOX."),
     nice("1.9.9", "Pegylated liposomal irinotecan with 5-fluorouracil and leucovorin is not recommended in NICE technology appraisal guidance for treating metastatic adenocarcinoma of the pancreas that has progressed after gemcitabine-based therapy."),
+    // Read from the raw TA440 page on 12 December 2026, with NICE's non-breaking hyphen in "5‑fluorouracil".
+    { quote: { label: "NICE TA440 1.1", url: "https://www.nice.org.uk/guidance/ta440/chapter/1-Recommendations", checkedOn: "2026-12-12",
+      text: "Pegylated liposomal irinotecan, in combination with 5‑fluorouracil and leucovorin, is not recommended, within its marketing authorisation, for treating metastatic adenocarcinoma of the pancreas in adults whose disease has progressed after gemcitabine-based therapy." },
+      direction: "supports", inference: "guideline" },
   ]),
   practice("panc-support", PDAC, "NICE distinguishes offering pancreatic enzymes for unresectable disease from considering them around surgery and advises assessment of psychological distress and selected pain interventions.", [
     nice("1.6.1", "Offer enteric-coated pancreatin for people with unresectable pancreatic cancer."),

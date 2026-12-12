@@ -3071,6 +3071,128 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
     ],
     asOf: "2026-12-12",
   },
+  "bone-sarcoma-decision": {
+    cancerId: "sarcoma",
+    entityIds: ["sarcoma", "osteosarcoma", "ewing-sarcoma"],
+    title: "Osteosarcoma and Ewing sarcoma: chemotherapy, and treatment after the cancer grows",
+    short: "Bone sarcoma by diagnosis and stage of treatment",
+    lede: `For osteosarcoma and Ewing sarcoma: the trials of chemotherapy after surgery, of chemotherapy schedules and high-dose treatment, and of medicines studied when the cancer grew after chemotherapy. Start with the diagnosis on the pathology report. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("bone-sarcoma", "bone-sarcoma-decision"),
+    questions: [
+      { id: "type", label: "What does the pathology report say?", icon: "shape", options: [
+        { value: "osteosarcoma", label: "Osteosarcoma", cancer: "osteosarcoma" },
+        { value: "ewing", label: "Ewing sarcoma", cancer: "ewing-sarcoma" },
+        NOT_KNOWN,
+      ] },
+      { id: "setting", label: "Where are you in treatment?", hint: "MAP is methotrexate, doxorubicin and cisplatin. VIDE is vincristine, ifosfamide, doxorubicin and etoposide. VAI is vincristine, dactinomycin and ifosfamide.", icon: "clock", options: [
+        { value: "new-local", label: "Newly diagnosed, with no spread found", set: { boneSarcomaSetting: ["localised-at-diagnosis"] } },
+        { value: "new-metastatic", label: "Newly diagnosed, with spread to other parts of the body", set: { boneSarcomaSetting: ["metastatic-at-diagnosis"] } },
+        { value: "after-surgery", label: "Osteosarcoma without known spread, removed by surgery after MAP chemotherapy", set: { boneSarcomaSetting: ["localised-after-map-and-surgery"] } },
+        { value: "high-risk", label: "Ewing sarcoma without spread, after VIDE, which your team calls high risk", set: { boneSarcomaSetting: ["high-risk-localised-after-vide"] } },
+        { value: "lung-only", label: "Ewing sarcoma that had spread only to the lungs or the lining around them, after VIDE and VAI", set: { boneSarcomaSetting: ["lung-or-pleura-only-after-vide-vai"] } },
+        { value: "progressive", label: "Cancer that has spread and grew after chemotherapy", set: { boneSarcomaSetting: ["progressive-metastatic-after-chemotherapy"] } },
+        { value: "other", label: "Another situation", set: { boneSarcomaSetting: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "response", label: "After surgery for osteosarcoma, how much living tumour did the report find?", hint: "Your team may call this the response to chemotherapy.", icon: "scan", options: [
+        { value: "good", label: "Less than 10% (a good response)", set: { osteosarcomaResponse: ["under-10-percent-viable"] } },
+        { value: "poor", label: "10% or more (a poor response)", set: { osteosarcomaResponse: ["at-least-10-percent-viable"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "mifamurtide", label: "For mifamurtide: were you aged 2 to 30 at diagnosis, with all the tumour removed?", icon: "flag", options: [
+        { value: "yes", label: "Yes, both", set: { osteosarcomaMtpGroup: ["age-2-to-30-complete-resection"] } },
+        { value: "no", label: "No", set: { osteosarcomaMtpGroup: ["outside-group"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "age", label: "Age now", icon: "age", options: [
+        { value: "under-12", label: "Under 12", set: { boneSarcomaAge: ["under-12"] } },
+        { value: "12-to-17", label: "12 to 17", set: { boneSarcomaAge: ["12-to-17"] } },
+        { value: "adult", label: "Adult", set: { boneSarcomaAge: ["adult"] } },
+        NOT_KNOWN,
+      ] },
+      ECOG,
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Has a specialist bone sarcoma team confirmed the diagnosis and the treatment plan?",
+      "What does the response to chemotherapy on my surgery report mean for the next step?",
+      "Which side effects of these medicines would need urgent attention?",
+    ],
+    notes: [
+      "Each card is a trial population. The trials had their own entry rules, which your team can check against your situation.",
+      "CABONE gave cabozantinib to everyone in each group, with no comparison group, so its results cannot show whether it works better than other treatment.",
+    ],
+    links: [
+      { label: "Osteosarcoma", href: "/cancers/osteosarcoma/" },
+      { label: "Ewing sarcoma", href: "/cancers/ewing-sarcoma/" },
+      { label: "Sarcoma", href: "/cancers/sarcoma/" },
+      { label: "EURAMOS-1", href: "/trials/euramos-1/" },
+      { label: "AEWS0031", href: "/trials/aews0031/" },
+    ],
+    asOf: "2026-12-12",
+  },
+  "idh-mutant-glioma-decision": {
+    cancerId: "glioblastoma",
+    entityIds: ["glioblastoma", "idh-mutant-astrocytoma", "oligodendroglioma"],
+    title: "IDH-mutant astrocytoma and oligodendroglioma: when to treat, and with what",
+    short: "IDH-mutant glioma by tumour type and grade",
+    lede: `For IDH-mutant astrocytoma and oligodendroglioma: the trial of vorasidenib when radiotherapy and chemotherapy can wait, and the trials of radiotherapy with or without chemotherapy when treatment is needed, by tumour type and grade. ${LEDE_END}`,
+    icon: "scan",
+    guideline: model("idh-mutant-glioma", "idh-mutant-glioma-decision"),
+    questions: [
+      { id: "type", label: "Which tumour type is on your pathology report?", hint: "Both are IDH-mutant. An oligodendroglioma also has the 1p/19q codeletion.", icon: "shape", options: [
+        { value: "astrocytoma", label: "IDH-mutant astrocytoma", cancer: "idh-mutant-astrocytoma" },
+        { value: "oligodendroglioma", label: "Oligodendroglioma (IDH-mutant, 1p/19q codeleted)", cancer: "oligodendroglioma" },
+        NOT_KNOWN,
+      ] },
+      { id: "grade", label: "WHO grade", icon: "layers", options: [
+        { value: "2", label: "Grade 2", set: { idhgGrade: ["2"] } },
+        { value: "3", label: "Grade 3", set: { idhgGrade: ["3"] } },
+        { value: "4", label: "Grade 4", set: { idhgGrade: ["4"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "prior", label: "Treatment since diagnosis", icon: "clock", options: [
+        { value: "surgery", label: "Surgery or biopsy only", set: { idhgPriorTherapy: ["surgery-only"] } },
+        { value: "treated", label: "Radiotherapy or chemotherapy as well", set: { idhgPriorTherapy: ["radiotherapy-or-chemotherapy"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "remaining", label: "After surgery, is tumour still visible on scans, or has it come back?", icon: "scan", options: [
+        { value: "yes", label: "Yes, tumour remains or has come back", set: { idhgTumourRemaining: ["residual-or-recurrent"] } },
+        { value: "no", label: "No tumour is visible", set: { idhgTumourRemaining: ["none-visible"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "need", label: "Has your team said radiotherapy or chemotherapy can wait?", icon: "watch", options: [
+        { value: "wait", label: "Yes, it can wait for now", set: { idhgTreatmentNeed: ["can-wait"] } },
+        { value: "now", label: "No, treatment is needed now", set: { idhgTreatmentNeed: ["needed-now"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+      { id: "risk", label: "For grade 2 needing treatment now: are you in the RTOG 9802 high-risk group?", hint: "That trial counted as high risk anyone aged 40 or over, and anyone under 40 whose tumour was not completely removed.", icon: "flag", options: [
+        { value: "high", label: "Yes", set: { idhgRisk: ["high-risk"] } },
+        { value: "lower", label: "No", set: { idhgRisk: ["lower-risk"] } },
+        { value: "unknown", label: "Not known or does not apply" },
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Has my tumour been tested for IDH mutation and the 1p/19q codeletion, and what were the results?",
+      "Can radiotherapy and chemotherapy safely wait for now, and how would we watch the tumour?",
+      "What would each treatment mean for my memory, work and daily life?",
+    ],
+    notes: [
+      "INDIGO enrolled people with grade 2 tumours after surgery alone, with tumour remaining or back and no need yet for radiotherapy or chemotherapy. It included both tumour types together.",
+      "The RTOG 9802 results for each tumour type come from a later molecular analysis of stored tumour tissue.",
+      "No trial here enrolled grade 4 IDH-mutant astrocytoma.",
+    ],
+    links: [
+      { label: "IDH-mutant astrocytoma", href: "/cancers/idh-mutant-astrocytoma/" },
+      { label: "Oligodendroglioma", href: "/cancers/oligodendroglioma/" },
+      { label: "Glioma and glioblastoma", href: "/cancers/glioblastoma/" },
+      { label: "Vorasidenib", href: "/drugs/vorasidenib/" },
+      { label: "INDIGO", href: "/trials/indigo/" },
+    ],
+    asOf: "2026-12-12",
+  },
 };
 
 const CONFIGS: Record<string, CompileConfig> = { ...INLINE_CONFIGS, ...COMPILED_TOOL_CONFIGS };

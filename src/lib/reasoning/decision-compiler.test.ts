@@ -119,20 +119,24 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 53 compiled and six classic aids covering 59 of 61 decision models", () => {
+  it("serves 56 compiled and five classic aids covering all 61 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
-      "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
+      "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
-      "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision",
+      "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision",
       "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
-      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "testicular-gct-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
-    // Gallbladder polyp, localised prostate and basal cell carcinoma are compiled and served under the hand-written aids' ids, in their slots.
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(53);
-    expect(DECISION_TOOLS).toHaveLength(59);
-    expect(CLASSIC_DECISION_TOOLS).toHaveLength(6);
+    // Gallbladder polyp, localised prostate, basal cell carcinoma and pancreatic first treatment are compiled and served
+    // under the hand-written aids' ids, in their slots. The incidental gallbladder compile is proved but not yet served.
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(56);
+    expect(DECISION_TOOLS).toHaveLength(61);
+    expect(CLASSIC_DECISION_TOOLS).toHaveLength(5);
+    expect(CLASSIC_DECISION_TOOLS.map((t) => t.id).sort()).toEqual([
+      "breast-surgery-choice", "colorectal-adjuvant-chemotherapy", "incidental-gallbladder-cancer", "lung-early-stage", "tnbc-after-chemotherapy",
+    ]);
     expect(DECISION_TOOLS.slice(0, 9).map((t) => t.id)).toEqual(HAND_WRITTEN_DECISION_TOOLS.map((t) => t.id));
     // A count alone could hide a missing model. The classic colorectal aid maps to different models by answer.
     const covered = new Set(COMPILED_MODEL_IDS);
@@ -140,9 +144,9 @@ describe("decision compiler: compiled aids", () => {
       for (const a of enumerateAnswers(t)) covered.add(TOOL_ADAPTERS[t.id].adapt(a).modelId);
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
-    expect(notYet).toEqual(["bone-sarcoma-decision", "idh-mutant-glioma-decision"]);
+    expect(notYet).toEqual([]);
     expect(decisionModels).toHaveLength(61);
-    expect(covered.size).toBe(59);
+    expect(covered.size).toBe(61);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -480,6 +484,69 @@ describe("decision compiler: compiled aids", () => {
     expect(t.compiled!.status({ ...poor, markers: "unknown" })["tgct-dose-dense"].eligibility).toBe("undetermined");
     expect(t.decide({ ...non, setting: "relapse" })).toEqual(["tgct-tip-second-line"]);
     expect(t.decide({ ...non, setting: "incomplete" })).toEqual([GAP_CARD_ID]);
+  });
+
+  it("keeps osteosarcoma and Ewing sarcoma options apart, by setting and by the CABONE and REGOBONE age and fitness limits", () => {
+    const t = toolById("bone-sarcoma-decision")!;
+    const model = modelOf(t)!;
+    const of = (cancer: string) => new Set(model.options.filter((o) => optionSituations(o).every((b) => b.cancer === cancer)).map((o) => o.id));
+    const osteo = of("osteosarcoma"), ewing = of("ewing-sarcoma");
+    expect(osteo.size + ewing.size).toBe(model.options.length);
+    for (const a of enumerateAnswers(t)) {
+      const ids = t.decide(a);
+      if (a.type === "osteosarcoma") expect(ids.filter((id) => ewing.has(id)), JSON.stringify(a)).toEqual([]);
+      if (a.type === "ewing") expect(ids.filter((id) => osteo.has(id)), JSON.stringify(a)).toEqual([]);
+    }
+    const id = (key: string) => `bone-sarcoma-${key}`;
+    const post = { type: "osteosarcoma", setting: "after-surgery", response: "poor", mifamurtide: "yes", age: "adult", ecog: "0-1" };
+    expect(t.decide(post)).toEqual([id("map-poor"), id("mapie"), id("mtp")]);
+    expect(t.decide({ ...post, response: "good", mifamurtide: "no" })).toEqual([id("map-good")]);
+    expect(t.decide({ ...post, setting: "new-local" })).toEqual([GAP_CARD_ID]);
+    const ew = { ...post, type: "ewing", setting: "new-local", response: "unknown", mifamurtide: "unknown" };
+    expect(t.decide(ew)).toEqual([id("vdc-ie"), id("three-week"), id("vide")]);
+    expect(t.decide({ ...ew, setting: "new-metastatic" })).toEqual([id("vide"), id("metastatic-vdc-ie")]);
+    expect(t.decide({ ...ew, setting: "high-risk" })).toEqual([id("bumel")]);
+    expect(t.decide({ ...ew, setting: "lung-only" })).toEqual([id("vai-lung")]);
+    expect(t.decide({ ...ew, setting: "after-surgery" })).toEqual([GAP_CARD_ID]);
+    const progressive = { ...post, setting: "progressive", response: "unknown", mifamurtide: "unknown" };
+    expect(t.decide(progressive)).toEqual([id("regorafenib"), id("cabo-osteo")]);
+    expect(t.decide({ ...progressive, age: "12-to-17" })).toEqual([id("cabo-osteo")]);
+    expect(t.decide({ ...progressive, age: "under-12" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...progressive, ecog: "2" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...progressive, type: "ewing" })).toEqual([id("cabo-ewing")]);
+    // Without a diagnosis, the three progressive-disease options all wait on it.
+    const unknown = { ...progressive, type: "unknown" };
+    expect(t.decide(unknown)).toEqual([id("regorafenib"), id("cabo-osteo"), id("cabo-ewing")]);
+    for (const key of ["regorafenib", "cabo-osteo", "cabo-ewing"]) {
+      expect(t.compiled!.status(unknown)[id(key)], key).toEqual({ eligibility: "undetermined", dependsOn: ["What does the pathology report say?"] });
+    }
+  });
+
+  it("separates grade 2 INDIGO from RTOG 9802, and grade 3 CATNON from RTOG 9402 and EORTC 26951, by IDH-mutant tumour type", () => {
+    const t = toolById("idh-mutant-glioma-decision")!;
+    const id = (key: string) => `idhg-${key}`;
+    const cited = (key: string) => t.cards.find((c) => c.id === id(key))!.quotes.map((q) => q.source.url.match(/\/(\d+)\/$/)![1]);
+    const INDIGO = ["37272516", "41175888"], RTOG_9802 = ["27050206", "32706640"], CATNON = ["28801186", "34000245"], CODELETED = ["35731991", "23071247", "23071237"];
+    const wait = { type: "astrocytoma", grade: "2", prior: "surgery", remaining: "yes", need: "wait", risk: "unknown" };
+    expect(t.decide(wait)).toEqual([id("vorasidenib-astrocytoma"), id("surveillance-astrocytoma")]);
+    expect(t.decide({ ...wait, type: "oligodendroglioma" })).toEqual([id("vorasidenib-oligodendroglioma"), id("surveillance-oligodendroglioma")]);
+    expect(t.decide({ ...wait, remaining: "no" })).toEqual([GAP_CARD_ID]);
+    const now = { ...wait, need: "now", risk: "high" };
+    expect(t.decide(now)).toEqual([id("rt-pcv-astrocytoma"), id("rt-alone-astrocytoma"), id("tmz-alone-astrocytoma")]);
+    expect(t.decide({ ...now, type: "oligodendroglioma" })).toEqual([id("rt-pcv-oligodendroglioma"), id("rt-alone-oligodendroglioma"), id("tmz-alone-oligodendroglioma")]);
+    expect(t.decide({ ...now, risk: "lower" })).toEqual([GAP_CARD_ID]);
+    const g3 = { ...wait, grade: "3" };
+    expect(t.decide(g3)).toEqual([id("rt-adjuvant-tmz-grade3-astrocytoma"), id("rt-alone-grade3-astrocytoma")]);
+    expect(t.decide({ ...g3, type: "oligodendroglioma" })).toEqual([id("rt-pcv-grade3-oligodendroglioma"), id("rt-alone-grade3-oligodendroglioma"), id("tmz-alone-grade3-oligodendroglioma")]);
+    expect(t.decide({ ...g3, grade: "4" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...g3, prior: "treated" })).toEqual([GAP_CARD_ID]);
+    // Each card quotes its own trial: INDIGO at grade 2 when treatment can wait, RTOG 9802 when it cannot, CATNON for
+    // grade 3 astrocytoma, and the long-term RTOG 9402 and EORTC 26951 results for grade 3 oligodendroglioma.
+    for (const key of ["vorasidenib-astrocytoma", "vorasidenib-oligodendroglioma"]) expect(cited(key).every((p) => INDIGO.includes(p)), key).toBe(true);
+    for (const key of ["rt-pcv-astrocytoma", "rt-pcv-oligodendroglioma"]) expect(cited(key).every((p) => RTOG_9802.includes(p)), key).toBe(true);
+    expect(cited("rt-adjuvant-tmz-grade3-astrocytoma").every((p) => CATNON.includes(p))).toBe(true);
+    expect(cited("rt-pcv-grade3-oligodendroglioma").every((p) => CODELETED.includes(p))).toBe(true);
+    for (const key of ["vorasidenib-astrocytoma", "rt-pcv-astrocytoma", "rt-adjuvant-tmz-grade3-astrocytoma", "rt-pcv-grade3-oligodendroglioma"]) expect(cited(key).length, key).toBeGreaterThan(0);
   });
 
   it("makes each option a card that quotes its cited results word for word", () => {

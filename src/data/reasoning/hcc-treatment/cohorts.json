@@ -1,0 +1,128 @@
+[
+  {
+    "id": "hcc-im150",
+    "description": "IMbrave150, previously untreated unresectable HCC, randomised population",
+    "trial": "imbrave150",
+    "n": 501
+  },
+  {
+    "id": "hcc-im150-safety",
+    "description": "IMbrave150, treated participants",
+    "trial": "imbrave150",
+    "containedIn": "hcc-im150"
+  },
+  {
+    "id": "hcc-himalaya",
+    "description": "HIMALAYA, three main randomised groups with unresectable HCC",
+    "trial": "himalaya",
+    "n": 1171
+  },
+  {
+    "id": "hcc-stride",
+    "description": "HIMALAYA, STRIDE and sorafenib arms",
+    "trial": "himalaya",
+    "containedIn": "hcc-himalaya",
+    "overlapsWith": [
+      "hcc-durva"
+    ]
+  },
+  {
+    "id": "hcc-durva",
+    "description": "HIMALAYA, durvalumab and sorafenib arms",
+    "trial": "himalaya",
+    "containedIn": "hcc-himalaya",
+    "overlapsWith": [
+      "hcc-stride"
+    ]
+  },
+  {
+    "id": "hcc-cm9dw",
+    "description": "CheckMate 9DW, previously untreated unresectable HCC, randomised population",
+    "trial": "checkmate-9dw",
+    "n": 668
+  },
+  {
+    "id": "hcc-cm9dw-safety",
+    "description": "CheckMate 9DW, treated participants",
+    "trial": "checkmate-9dw",
+    "containedIn": "hcc-cm9dw"
+  },
+  {
+    "id": "hcc-reflect",
+    "description": "REFLECT, first-line unresectable HCC",
+    "trial": "reflect",
+    "n": 954
+  },
+  {
+    "id": "hcc-leap",
+    "description": "LEAP-002, first-line unresectable HCC",
+    "trial": "leap-002",
+    "n": 794
+  },
+  {
+    "id": "hcc-im050",
+    "description": "IMbrave050, high recurrence risk after resection or ablation",
+    "trial": "imbrave050",
+    "n": 668
+  },
+  {
+    "id": "hcc-im050-safety",
+    "description": "IMbrave050, safety population after resection or ablation",
+    "trial": "imbrave050",
+    "containedIn": "hcc-im050"
+  },
+  {
+    "id": "hcc-emerald",
+    "description": "EMERALD-1, unresectable HCC amenable to embolisation",
+    "trial": "emerald-1",
+    "n": 616
+  },
+  {
+    "id": "hcc-emerald-bev",
+    "description": "EMERALD-1, durvalumab plus bevacizumab and placebo control arms with TACE",
+    "trial": "emerald-1",
+    "containedIn": "hcc-emerald",
+    "overlapsWith": [
+      "hcc-emerald-durva"
+    ]
+  },
+  {
+    "id": "hcc-emerald-durva",
+    "description": "EMERALD-1, durvalumab plus placebo and placebo control arms with TACE",
+    "trial": "emerald-1",
+    "containedIn": "hcc-emerald",
+    "overlapsWith": [
+      "hcc-emerald-bev"
+    ]
+  },
+  {
+    "id": "hcc-stride-safety",
+    "description": "HIMALAYA, STRIDE and sorafenib safety groups",
+    "trial": "himalaya",
+    "containedIn": "hcc-stride",
+    "overlapsWith": [
+      "hcc-durva-safety"
+    ]
+  },
+  {
+    "id": "hcc-durva-safety",
+    "description": "HIMALAYA, Durvalumab and sorafenib safety groups",
+    "trial": "himalaya",
+    "containedIn": "hcc-durva",
+    "overlapsWith": [
+      "hcc-stride-safety"
+    ]
+  },
+  {
+    "id": "hcc-reflect-safety",
+    "description": "REFLECT, participants receiving treatment",
+    "trial": "reflect",
+    "containedIn": "hcc-reflect"
+  },
+  {
+    "id": "hcc-leap-safety",
+    "description": "LEAP-002, safety population",
+    "trial": "leap-002",
+    "containedIn": "hcc-leap"
+  }
+]

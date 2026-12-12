@@ -302,6 +302,13 @@ export const DIMENSIONS = {
   gastricCps: ["below-1", "1-to-4", "5-to-9", "10-or-more"],
   /** Moderate or strong membranous CLDN18 staining in at least 75% of tumour cells. */
   cldn182: ["positive", "negative"],
+  // Unresectable HCC need not be metastatic. Ablation need not involve surgery.
+  hccSetting: ["unresectable-first-line", "high-risk-after-resection", "high-risk-after-ablation", "tace-eligible", "other"],
+  childPugh: ["a", "b7", "b8-9", "c"],
+  // IMbrave150 required endoscopy, management of varices and no variceal bleed in the previous six months.
+  hccVarices: ["screened-and-managed", "unscreened", "untreated-high-risk", "recent-variceal-bleed"],
+  // Time since the most recent gastrointestinal bleed, including non-variceal events.
+  hccGiBleeding: ["within-28-days", "over-28-days-to-six-months", "over-six-to-twelve-months", "none-within-year"],
 
   // A reproductive goal and a reason for testing describe different decisions.
   menopausalStatus: ["premenopausal", "postmenopausal"],
@@ -377,6 +384,7 @@ const RCC = ["rcc"] as const;
 const DLBCL = ["dlbcl"] as const;
 const UROTHELIAL = ["urothelial"] as const;
 const MYELOMA = ["multiple-myeloma"] as const;
+const HCC = ["hcc"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
 
@@ -513,6 +521,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   gastricHer2: { cancers: ["gastric"] },
   gastricCps: { cancers: ["gastric"] },
   cldn182: { cancers: ["gastric"] },
+  hccSetting: { cancers: HCC },
+  childPugh: { cancers: HCC },
+  hccVarices: { cancers: HCC },
+  hccGiBleeding: { cancers: HCC },
   menopausalStatus: { cancers: BREAST },
   fertilityGoal: { cancers: BREAST },
   endometrialHistory: { cancers: ["endometrial"] },

@@ -1,0 +1,807 @@
+{
+  "32402160": [
+    {
+      "id": "hcc-im150-os-primary",
+      "cohort": "hcc-im150",
+      "endpoint": "Overall survival",
+      "population": "IMbrave150, previously untreated unresectable HCC, randomised population",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 0.79,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "At the time of the primary analysis (August 29, 2019), the hazard ratio for death with atezolizumab-bevacizumab as compared with sorafenib was 0.58 (95% confidence interval [CI], 0.42 to 0.79; P<0.001)."
+      }
+    },
+    {
+      "id": "hcc-im150-pfs-primary",
+      "cohort": "hcc-im150",
+      "endpoint": "Progression-free survival",
+      "population": "IMbrave150, previously untreated unresectable HCC, randomised population",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 0.76,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 6.8 months (95% CI, 5.7 to 8.3) and 4.3 months (95% CI, 4.0 to 5.6) in the respective groups (hazard ratio for disease progression or death, 0.59; 95% CI, 0.47 to 0.76; P<0.001)."
+      }
+    }
+  ],
+  "34902530": [
+    {
+      "id": "hcc-im150-os",
+      "cohort": "hcc-im150",
+      "endpoint": "Overall survival",
+      "population": "IMbrave150, previously untreated unresectable HCC, randomised population",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "lower": 0.52,
+        "upper": 0.85,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 15.6
+      },
+      "supersedes": "hcc-im150-os-primary",
+      "source": {
+        "section": "abstract",
+        "text": "On August 31, 2020, after a median 15.6 (range, 0-28.6) months of follow-up, the median OS was 19.2 months (95% CI 17.0-23.7) with atezolizumab plus bevacizumab and 13.4 months (95% CI 11.4-16.9) with sorafenib (hazard ratio [HR] 0.66; 95% CI 0.52-0.85; descriptive p <0.001)."
+      }
+    },
+    {
+      "id": "hcc-im150-pfs",
+      "cohort": "hcc-im150",
+      "endpoint": "Progression-free survival",
+      "population": "IMbrave150, previously untreated unresectable HCC, randomised population",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.81,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "supersedes": "hcc-im150-pfs-primary",
+      "source": {
+        "section": "abstract",
+        "text": "The median PFS was 6.9 (95% CI 5.7-8.6) and 4.3 (95% CI 4.0-5.6) months in the respective treatment groups (HR 0.65; 95% CI 0.53-0.81; descriptive p < 0.001)."
+      }
+    },
+    {
+      "id": "hcc-im150-safety",
+      "cohort": "hcc-im150-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "IMbrave150, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "percent": 43
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 46
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related grade 3/4 adverse events occurred in 143 (43%) of 329 and 72 (46%) of 156 safety-evaluable patients in the respective groups, and treatment-related grade 5 events occurred in 6 (2%) and 1 (<1%) patients."
+      }
+    }
+  ],
+  "38319892": [
+    {
+      "id": "hcc-stride-os-primary",
+      "cohort": "hcc-stride",
+      "endpoint": "Overall survival",
+      "population": "HIMALAYA, STRIDE and sorafenib arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STRIDE",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 0.93,
+        "levelPercent": 96.02
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "The overall survival hazard ratio for STRIDE versus sorafenib was 0.78 (96.02% CI, 0.65 to 0.93; P=0.0035)."
+      }
+    },
+    {
+      "id": "hcc-durva-os",
+      "cohort": "hcc-durva",
+      "endpoint": "Overall survival",
+      "population": "HIMALAYA, durvalumab and sorafenib arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.73,
+        "upper": 1.03,
+        "levelPercent": 95.67
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.08,
+        "marginScale": "hazard-ratio"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival with durvalumab monotherapy was noninferior to sorafenib (hazard ratio, 0.86; 95.67% CI, 0.73 to 1.03; noninferiority margin, 1.08)."
+      }
+    },
+    {
+      "id": "hcc-stride-safety",
+      "cohort": "hcc-stride-safety",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "population": "HIMALAYA, STRIDE and sorafenib safety groups",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "STRIDE",
+          "percent": 50.5
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 52.4
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3/4 treatment-emergent adverse events occurred for 50.5% of patients with STRIDE, 37.1% with durvalumab, and 52.4% with sorafenib."
+      }
+    },
+    {
+      "id": "hcc-durva-safety",
+      "cohort": "hcc-durva-safety",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "population": "HIMALAYA, Durvalumab and sorafenib safety groups",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 37.1
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 52.4
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3/4 treatment-emergent adverse events occurred for 50.5% of patients with STRIDE, 37.1% with durvalumab, and 52.4% with sorafenib."
+      }
+    }
+  ],
+  "38382875": [
+    {
+      "id": "hcc-stride-os-four-year",
+      "cohort": "hcc-stride",
+      "endpoint": "Overall survival",
+      "population": "HIMALAYA, STRIDE and sorafenib arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STRIDE",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "lower": 0.67,
+        "upper": 0.92,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "supersedes": "hcc-stride-os-primary",
+      "source": {
+        "section": "abstract",
+        "text": "OS hazard ratio (95% CI) for STRIDE versus sorafenib was 0.78 (0.67-0.92). The 36-month OS rate for STRIDE was 30.7% versus 19.8% for sorafenib. The 48-month OS rate remained higher for STRIDE at 25.2%, versus 15.1% for sorafenib."
+      },
+      "context": {
+        "text": "For STRIDE, durvalumab, and sorafenib, median [95% confidence interval (CI)] follow-up was 49.12 months (46.95-50.17 months), 48.46 months (46.82-49.81 months), and 47.31 months (45.08-49.15 months), respectively."
+      }
+    }
+  ],
+  "40222621": [
+    {
+      "id": "hcc-stride-os",
+      "cohort": "hcc-stride",
+      "endpoint": "Overall survival",
+      "population": "HIMALAYA, STRIDE and sorafenib arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STRIDE",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "supersedes": "hcc-stride-os-four-year",
+      "source": {
+        "section": "abstract",
+        "text": "The OS hazard ratio (95% CI) for STRIDE vs. sorafenib was 0.76 (0.65-0.89)."
+      },
+      "context": {
+        "text": "Median (95% CI) follow-up durations were 62.49 (59.47-64.79) months (STRIDE) and 59.86 (58.32-61.54) months (sorafenib)."
+      }
+    },
+    {
+      "id": "hcc-stride-os-landmark",
+      "cohort": "hcc-stride",
+      "endpoint": "Overall survival",
+      "population": "HIMALAYA, STRIDE and sorafenib arms",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "STRIDE",
+          "percent": 19.6
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 9.4
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "OS rates at 60 months for STRIDE vs. sorafenib were 19.6% vs. 9.4% overall, 28.7% vs. 12.7% in participants achieving disease control per RECIST v1.1, and 50.7% vs. 26.3% in participants achieving >25% tumour shrinkage."
+      }
+    }
+  ],
+  "40349714": [
+    {
+      "id": "hcc-cm9dw-os",
+      "cohort": "hcc-cm9dw",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 9DW, previously untreated unresectable HCC, randomised population",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Investigator choice of lenvatinib or sorafenib",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 0.96,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "hazards": "non-proportional",
+      "hypothesisTest": {
+        "pValue": 0.018,
+        "sidedness": "two-sided",
+        "test": "stratified log-rank"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 35.2
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 35·2 months (IQR 31·1-39·9), overall survival was significantly improved with nivolumab plus ipilimumab versus lenvatinib or sorafenib (median 23·7 months [95% CI 18·8-29·4] vs 20·6 months [17·5-22·5]; hazard ratio 0·79 [0·65-0·96]; two-sided stratified log-rank p=0·018); respective overall survival rates were 49% (95% CI 44-55) versus 39% (34-45) at 24 months and 38% (32-43) versus 24% (19-30) at 36 months."
+      },
+      "context": {
+        "text": "Early crossing of the overall survival Kaplan-Meier curves reflected a higher number of deaths during the first 6 months after randomisation with nivolumab plus ipilimumab (hazard ratio 1·65 [95% CI 1·12-2·43]) but was followed by a sustained separation of the curves thereafter in favour of nivolumab plus ipilimumab (0·61 [0·48-0·77])."
+      }
+    },
+    {
+      "id": "hcc-cm9dw-early",
+      "cohort": "hcc-cm9dw",
+      "endpoint": "Overall survival during the first six months",
+      "population": "CheckMate 9DW, previously untreated unresectable HCC, randomised population",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Investigator choice of lenvatinib or sorafenib",
+      "estimate": 1.65,
+      "confidenceInterval": {
+        "lower": 1.12,
+        "upper": 2.43,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "endpointDefinition": "Deaths during the first six months after randomisation",
+      "source": {
+        "section": "abstract",
+        "text": "Early crossing of the overall survival Kaplan-Meier curves reflected a higher number of deaths during the first 6 months after randomisation with nivolumab plus ipilimumab (hazard ratio 1·65 [95% CI 1·12-2·43]) but was followed by a sustained separation of the curves thereafter in favour of nivolumab plus ipilimumab (0·61 [0·48-0·77])."
+      }
+    },
+    {
+      "id": "hcc-cm9dw-os-landmark",
+      "cohort": "hcc-cm9dw",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 9DW, previously untreated unresectable HCC, randomised population",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 38
+        },
+        {
+          "group": "Investigator choice of lenvatinib or sorafenib",
+          "percent": 24
+        }
+      ],
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 35·2 months (IQR 31·1-39·9), overall survival was significantly improved with nivolumab plus ipilimumab versus lenvatinib or sorafenib (median 23·7 months [95% CI 18·8-29·4] vs 20·6 months [17·5-22·5]; hazard ratio 0·79 [0·65-0·96]; two-sided stratified log-rank p=0·018); respective overall survival rates were 49% (95% CI 44-55) versus 39% (34-45) at 24 months and 38% (32-43) versus 24% (19-30) at 36 months."
+      }
+    },
+    {
+      "id": "hcc-cm9dw-safety",
+      "cohort": "hcc-cm9dw-safety",
+      "endpoint": "Grade 3-4 treatment-related adverse events",
+      "population": "CheckMate 9DW, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 41
+        },
+        {
+          "group": "Investigator choice of lenvatinib or sorafenib",
+          "percent": 42
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Overall, 137 (41%) of 332 patients receiving nivolumab plus ipilimumab and 138 (42%) of 325 patients receiving lenvatinib or sorafenib had grade 3-4 treatment-related adverse events. 12 deaths were attributed to treatment with nivolumab plus ipilimumab and three were attributed to treatment with lenvatinib or sorafenib."
+      }
+    }
+  ],
+  "29433850": [
+    {
+      "id": "hcc-reflect-os",
+      "cohort": "hcc-reflect",
+      "endpoint": "Overall survival",
+      "population": "REFLECT, first-line unresectable HCC",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib",
+      "referenceGroup": "Sorafenib",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "lower": 0.79,
+        "upper": 1.06,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.08,
+        "marginScale": "hazard-ratio"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median survival time for lenvatinib of 13·6 months (95% CI 12·1-14·9) was non-inferior to sorafenib (12·3 months, 10·4-13·9; hazard ratio 0·92, 95% CI 0·79-1·06), meeting criteria for non-inferiority."
+      },
+      "context": {
+        "text": "The non-inferiority margin was set at 1·08."
+      }
+    },
+    {
+      "id": "hcc-reflect-safety",
+      "cohort": "hcc-reflect-safety",
+      "endpoint": "Any-grade hypertension",
+      "population": "REFLECT, participants receiving treatment",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 42
+        },
+        {
+          "group": "Sorafenib",
+          "percent": 30
+        }
+      ],
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common any-grade adverse events were hypertension (201 [42%]), diarrhoea (184 [39%]), decreased appetite (162 [34%]), and decreased weight (147 [31%]) for lenvatinib, and palmar-plantar erythrodysaesthesia (249 [52%]), diarrhoea (220 [46%]), hypertension (144 [30%]), and decreased appetite (127 [27%]) for sorafenib."
+      }
+    }
+  ],
+  "38039993": [
+    {
+      "id": "hcc-leap-os",
+      "cohort": "hcc-leap",
+      "endpoint": "Overall survival",
+      "population": "LEAP-002, first-line unresectable HCC",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Lenvatinib plus placebo",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 1,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "testType": "superiority",
+        "test": "stratified log-rank",
+        "pValue": 0.023,
+        "prespecifiedAlpha": 0.019,
+        "sidedness": "one-sided"
+      },
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 32.1
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median follow up as of data cutoff for the final analysis (June 21, 2022) was 32·1 months (IQR 29·4-35·3). Median overall survival was 21·2 months (95% CI 19·0-23·6; 252 [64%] of 395 died) with lenvatinib plus pembrolizumab versus 19·0 months (17·2-21·7; 282 [71%] of 399 died) with lenvatinib plus placebo (hazard ratio [HR] 0·84; 95% CI 0·71-1·00; stratified log-rank p=0·023)."
+      },
+      "context": {
+        "text": "Dual primary endpoints were overall survival (superiority threshold at final overall survival analysis, one-sided p=0·019; final analysis to occur after 532 events) and progression-free survival (superiority threshold one-sided p=0·002; final analysis to occur after 571 events) in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "hcc-leap-pfs",
+      "cohort": "hcc-leap",
+      "endpoint": "Progression-free survival",
+      "population": "LEAP-002, first-line unresectable HCC",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Lenvatinib plus pembrolizumab",
+      "referenceGroup": "Lenvatinib plus placebo",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "lower": 0.73,
+        "upper": 1.02,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "testType": "superiority",
+        "test": "stratified log-rank",
+        "pValue": 0.047,
+        "prespecifiedAlpha": 0.002,
+        "sidedness": "one-sided"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of data cutoff for the progression-free survival final analysis (April 5, 2021), median progression-free survival was 8·2 months (95% CI 6·4-8·4; 270 events occurred [42 deaths; 228 progressions]) with lenvatinib plus pembrolizumab versus 8·0 months (6·3-8·2; 301 events occurred [36 deaths; 265 progressions]) with lenvatinib plus placebo (HR 0·87; 95% CI 0·73-1·02; stratified log-rank p=0·047)."
+      },
+      "context": {
+        "text": "Dual primary endpoints were overall survival (superiority threshold at final overall survival analysis, one-sided p=0·019; final analysis to occur after 532 events) and progression-free survival (superiority threshold one-sided p=0·002; final analysis to occur after 571 events) in the intention-to-treat population."
+      }
+    },
+    {
+      "id": "hcc-leap-safety",
+      "cohort": "hcc-leap-safety",
+      "endpoint": "Grade 3-4 treatment-related increase in aspartate aminotransferase",
+      "population": "LEAP-002, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "percent": 7
+        },
+        {
+          "group": "Lenvatinib plus placebo",
+          "percent": 4
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common treatment-related grade 3-4 adverse events were hypertension (69 [17%] of 395 patients in the lenvatinib plus pembrolizumab group vs 68 [17%] of 395 patients) in the lenvatinib plus placebo group), increased aspartate aminotransferase (27 [7%] vs 17 [4%]), and diarrhoea (25 [6%] vs 15 [4%])."
+      }
+    }
+  ],
+  "37871608": [
+    {
+      "id": "hcc-im050-rfs-interim",
+      "cohort": "hcc-im050",
+      "endpoint": "Recurrence-free survival",
+      "population": "IMbrave050, high recurrence risk after resection or ablation",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab",
+      "referenceGroup": "Active surveillance",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.98,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.012
+      },
+      "endpointDefinition": "Recurrence-free survival by independent review, adjusted confidence interval",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 17.4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the prespecified interim analysis (Oct 21, 2022), median duration of follow-up was 17·4 months (IQR 13·9-22·1). Adjuvant atezolizumab plus bevacizumab was associated with significantly improved recurrence-free survival (median, not evaluable [NE]; [95% CI 22·1-NE]) compared with active surveillance (median, NE [21·4-NE]; hazard ratio, 0·72 [adjusted 95% CI 0·53-0·98]; p=0·012)."
+      }
+    },
+    {
+      "id": "hcc-im050-safety",
+      "cohort": "hcc-im050-safety",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "population": "IMbrave050, safety population after resection or ablation",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab",
+          "percent": 41
+        },
+        {
+          "group": "Active surveillance",
+          "percent": 13
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 adverse events occurred in 136 (41%) of 332 patients who received atezolizumab plus bevacizumab and 44 (13%) of 330 patients in the active surveillance group."
+      }
+    }
+  ],
+  "41580093": [
+    {
+      "id": "hcc-im050-rfs",
+      "cohort": "hcc-im050",
+      "endpoint": "Recurrence-free survival",
+      "population": "IMbrave050, high recurrence risk after resection or ablation",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab",
+      "referenceGroup": "Active surveillance",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "lower": 0.72,
+        "upper": 1.12,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "supersedes": "hcc-im050-rfs-interim",
+      "source": {
+        "section": "abstract",
+        "text": "In the updated analysis, RFS HR was 0.90 (95% CI 0.72-1.12)."
+      }
+    },
+    {
+      "id": "hcc-im050-os",
+      "cohort": "hcc-im050",
+      "endpoint": "Overall survival",
+      "population": "IMbrave050, high recurrence risk after resection or ablation",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab",
+      "referenceGroup": "Active surveillance",
+      "estimate": 1.26,
+      "confidenceInterval": {
+        "lower": 0.85,
+        "upper": 1.87,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the second IA, OS data remained immature (HR 1.26; 95% CI 0.85-1.87)."
+      }
+    }
+  ],
+  "39798579": [
+    {
+      "id": "hcc-emerald-pfs",
+      "cohort": "hcc-emerald-bev",
+      "endpoint": "Progression-free survival",
+      "population": "EMERALD-1, durvalumab plus bevacizumab and placebo control arms with TACE",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus bevacizumab with TACE",
+      "referenceGroup": "Placebo with TACE",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.61,
+        "upper": 0.98,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "sidedness": "two-sided"
+      },
+      "endpointDefinition": "Blinded independent central review per RECIST 1.1",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 27.9
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of data cutoff (Sept 11, 2023) median follow-up for progression-free survival was 27·9 months (95% CI 27·4-30·4), median progression-free survival was 15·0 months (95% CI 11·1-18·9) with durvalumab plus bevacizumab, 10·0 months (9·0-12·7) with durvalumab, and 8·2 months (6·9-11·1) with placebo. Progression-free survival hazard ratio was 0·77 (95% CI 0·61-0·98; two-sided p=0·032) for durvalumab plus bevacizumab versus placebo, and 0·94 (0·75-1·19; two-sided p=0·64) for durvalumab plus placebo versus placebo."
+      }
+    },
+    {
+      "id": "hcc-emerald-durva-pfs",
+      "cohort": "hcc-emerald-durva",
+      "endpoint": "Progression-free survival",
+      "population": "EMERALD-1, durvalumab plus placebo and placebo control arms with TACE",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus placebo with TACE",
+      "referenceGroup": "Placebo with TACE",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "lower": 0.75,
+        "upper": 1.19,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.64,
+        "sidedness": "two-sided"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 27.9
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of data cutoff (Sept 11, 2023) median follow-up for progression-free survival was 27·9 months (95% CI 27·4-30·4), median progression-free survival was 15·0 months (95% CI 11·1-18·9) with durvalumab plus bevacizumab, 10·0 months (9·0-12·7) with durvalumab, and 8·2 months (6·9-11·1) with placebo. Progression-free survival hazard ratio was 0·77 (95% CI 0·61-0·98; two-sided p=0·032) for durvalumab plus bevacizumab versus placebo, and 0·94 (0·75-1·19; two-sided p=0·64) for durvalumab plus placebo versus placebo."
+      }
+    }
+  ]
+}

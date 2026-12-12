@@ -32,6 +32,7 @@ import gynae from "./paper-results-gynae-endometrial-cervical.json";
 import urothelialTreatment from "./paper-results-urothelial-2026-12.json";
 import gastricGej from "./paper-results-gastric-gej.json";
 import myelomaTreatment from "./paper-results-myeloma-2026-12.json";
+import hccTreatment from "./paper-results-hcc.json";
 import ingestionBackfill from "./paper-results-backfill-2026-12.json";
 import ingestionBackfillWave8 from "./paper-results-backfill-wave8-2026-12.json";
 import mastectomyType from "./paper-results-mastectomy-type-2026-12.json";
@@ -45,7 +46,7 @@ import tnbcPerioperative from "./paper-results-tnbc-perioperative-2026-12.json";
  * Later batches keep their own files; when two slices extract distinct results from a shared foundational paper
  * (e.g. a pan-subtype pooled cohort), their arrays are merged here while duplicate result ids remain forbidden.
  */
-const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, urothelialTreatment, myelomaTreatment, gastricGej, mastectomyType, ingestionBackfill, ingestionBackfillWave8];
+const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

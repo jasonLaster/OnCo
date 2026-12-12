@@ -41,6 +41,7 @@ const dimensions = [
   "myelomaSetting", "myelomaTransplant", "myelomaAge", "myelomaFrailty", "priorMyelomaLines",
   "lenalidomideRefractory", "myelomaExposure", "lastRegimenRefractory", "priorBcma",
   "gastricHer2", "gastricCps", "cldn182",
+  "hccSetting", "childPugh", "hccVarices", "hccGiBleeding",
   "menopausalStatus", "fertilityGoal", "endometrialHistory", "cervicalCps", "cervicalFigo2014", "cervicalFigo2008",
   "surveillanceContext",
 ];

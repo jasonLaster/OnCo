@@ -626,6 +626,8 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     /** "risk-ratio" is a ratio of proportions (relative risk), which a publication may report beside or instead of odds. "rate-ratio" is a ratio of rates per person-time. */
     measure: z.enum(["hazard-ratio", "odds-ratio", "risk-ratio", "rate-ratio"]),
     ...clinical,
+    // REFLECT and HIMALAYA report non-inferiority by the upper confidence limit alone.
+    hypothesisTest: intervalHypothesisTest.optional(),
     group: label.optional(),
     /** "not-stated" when the publication gives a ratio without naming its comparator. */
     referenceGroup: label.optional(),
@@ -659,6 +661,9 @@ export const PaperResultSchema = z.discriminatedUnion("kind", [
     posteriorProbability: z.strictObject({ statement: label, probability }).optional(),
   })
     .refine(r => r.confidenceInterval || r.confidenceBound || r.credibleInterval || r.hypothesisTest, "A ratio needs a confidence or credible interval, a one-sided bound, or a hypothesis test")
+    .refine(r => !r.hypothesisTest || hasTestProbability(r.hypothesisTest) ||
+      ((r.confidenceInterval || r.confidenceBound) && (r.hypothesisTest.marginScale === r.measure || r.hypothesisTest.marginScale === "ratio")),
+      "A ratio margin without a p-value needs a confidence interval or bound on the same scale")
     .refine(r => !(r.confidenceInterval && r.confidenceBound), "Give a two-sided interval or a one-sided bound, not both")
     .refine(r => (r.perUnit === undefined) === (r.group !== undefined && r.referenceGroup !== undefined),
       "A ratio compares a group with a reference group, or is per unit of a continuous predictor, not both")

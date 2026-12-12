@@ -3606,6 +3606,60 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
     links: [{ label: "Thymoma", href: "/cancers/thymoma/" }, { label: "Thymic carcinoma", href: "/cancers/thymic-carcinoma/" }],
     asOf: "2026-12-12",
   },
+  "vulvar-cancer-decision": {
+    cancerId: "vulvar",
+    entityIds: ["vulvar", "hpv-associated-vulvar-cancer", "hpv-independent-vulvar-cancer"],
+    title: "Vulvar squamous cell cancer treatment evidence",
+    short: "Squamous cell cancer of the vulva, from groin staging to advanced disease",
+    lede: `Start with the cell type on the pathology report and where things stand now. Several of these studies had no control group, so their response rates cannot rank treatments. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("vulvar-cancer", "vulvar-cancer-decision"),
+    questions: [
+      { id: "histology", label: "What cell type did the pathology team find?", icon: "shape", options: [
+        { value: "squamous", label: "Squamous cell carcinoma", set: { vulvarHistology: ["squamous"] } },
+        { value: "other", label: "Something else, such as melanoma or a gland cancer", set: { vulvarHistology: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "setting", label: "Which situation fits now?", icon: "clock", options: [
+        { value: "early", label: "Early cancer, planning how to check the groin lymph nodes", set: { vulvarSetting: ["early-groin-staging"] } },
+        { value: "nodes", label: "Groin lymph nodes held cancer after they were removed", set: { vulvarSetting: ["node-positive-after-groin-surgery"] } },
+        { value: "advanced", label: "A tumour too advanced to remove without major surgery", set: { vulvarSetting: ["locally-advanced-unresectable"] } },
+        { value: "spread", label: "Cancer that has come back or spread", set: { vulvarSetting: ["recurrent-or-metastatic"] } },
+        { value: "other", label: "Another situation", set: { vulvarSetting: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "early-tumour", label: "For early cancer: is there one tumour under 4 cm, with no suspicious groin nodes on examination or scans?", icon: "shape", options: [
+        { value: "yes", label: "Yes, both", set: { vulvarEarlyTumour: ["unifocal-under-4cm-nodes-clear"] } },
+        { value: "no", label: "No", set: { vulvarEarlyTumour: ["other"] } },
+        NOT_APPLICABLE,
+      ] },
+      { id: "sentinel", label: "What did a sentinel node biopsy show, if one was done?", icon: "layers", options: [
+        { value: "not-done", label: "Not done yet", set: { vulvarSentinelNode: ["not-done"] } },
+        { value: "negative", label: "No cancer in the sentinel node", set: { vulvarSentinelNode: ["negative"] } },
+        { value: "micro", label: "A deposit of 2 mm or less", set: { vulvarSentinelNode: ["micrometastasis"] } },
+        { value: "macro", label: "A deposit over 2 mm", set: { vulvarSentinelNode: ["macrometastasis"] } },
+        NOT_APPLICABLE,
+      ] },
+      { id: "prior", label: "Have you already had drug treatment for this cancer?", icon: "bag", options: [
+        { value: "yes", label: "Yes", set: { vulvarPriorDrugTreatment: ["previous-drug-treatment"] } },
+        { value: "no", label: "No", set: { vulvarPriorDrugTreatment: ["none"] } },
+        NOT_KNOWN,
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "What type of vulvar cancer do I have, and what stage is it?",
+      "Is a sentinel node biopsy suitable for me, and what would each result mean for my groin treatment?",
+      "How might radiotherapy and drug treatment affect my skin, bowel, bladder, sex life and leg swelling?",
+    ],
+    notes: [
+      "This aid covers squamous cell carcinoma of the vulva. It does not cover vaginal cancer, vulvar melanoma or Bartholin gland tumours.",
+      "The randomised radiotherapy trial compared radiotherapy with removal of the pelvic nodes, not with no further treatment.",
+      "Several drug and chemoradiation studies were small or had no comparison group.",
+    ],
+    links: [{ label: "Vulvar cancer", href: "/cancers/vulvar/" }],
+    asOf: "2026-12-12",
+  },
 };
 
 const CONFIGS: Record<string, CompileConfig> = { ...INLINE_CONFIGS, ...COMPILED_TOOL_CONFIGS };

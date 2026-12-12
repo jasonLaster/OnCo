@@ -121,7 +121,7 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 68 compiled aids and no classic one, covering all 69 decision models", () => {
+  it("serves 69 compiled aids and no classic one, covering all 70 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
@@ -129,12 +129,12 @@ describe("decision compiler: compiled aids", () => {
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
       "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
-      "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "t-cell-lymphoma-decision", "testicular-gct-decision", "thymic-tumours-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision", "uveal-melanoma-decision", "waldenstrom-treatment-decision",
+      "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "t-cell-lymphoma-decision", "testicular-gct-decision", "thymic-tumours-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision", "uveal-melanoma-decision", "vulvar-cancer-decision", "waldenstrom-treatment-decision",
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(68);
-    expect(DECISION_TOOLS).toHaveLength(68);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(69);
+    expect(DECISION_TOOLS).toHaveLength(69);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -146,8 +146,8 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(decisionModels).toHaveLength(69);
-    expect(covered.size).toBe(69);
+    expect(decisionModels).toHaveLength(70);
+    expect(covered.size).toBe(70);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -224,6 +224,41 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("keeps every uncontrolled vulvar cancer estimate at low or very low certainty on the aid", () => {
+    const meta = metaFor(toolById("vulvar-cancer-decision")!);
+    const seen = new Set<string>();
+    for (const card of Object.values(meta)) for (const claim of card.claims) {
+      const measured = g.claims.get(claim.id)!.evidence.some(line => {
+        const result = line.result && g.results.get(line.result)?.result;
+        return result && "groupBasis" in result && result.groupBasis === "single-group";
+      });
+      if (!measured) continue;
+      seen.add(claim.id);
+      expect(card.defeaters.map(d => d.id), claim.id).toContain(claim.id + "-no-control");
+      expect(["low", "very-low"], claim.id).toContain(claim.tier);
+    }
+    expect(seen.size).toBe(15);
+  });
+
+  it("routes vulvar cancer by setting, sentinel node result and earlier drug treatment", () => {
+    const tool = toolById("vulvar-cancer-decision")!;
+    const base = { histology: "squamous", setting: "early", "early-tumour": "yes", sentinel: "not-done", prior: "no" };
+    expect(tool.decide(base)).toEqual(["vul-sentinel"]);
+    expect(tool.decide({ ...base, sentinel: "micro" })).toEqual(["vul-groin-radiotherapy"]);
+    expect(tool.decide({ ...base, sentinel: "macro" })).toEqual(["vul-groin-dissection", "vul-macro-radiotherapy-warning"]);
+    expect(tool.decide({ ...base, "early-tumour": "no" })).toEqual([GAP_CARD_ID]);
+    expect(tool.decide({ ...base, histology: "other" })).toEqual([GAP_CARD_ID]);
+    expect(tool.decide({ ...base, setting: "nodes" })).toEqual(["vul-adjuvant-radiotherapy"]);
+    const spread = { ...base, setting: "spread", prior: "yes" };
+    expect(tool.decide(spread)).toContain("vul-pembrolizumab");
+    expect(tool.decide(spread)).not.toContain("vul-cisplatin-vinorelbine");
+    expect(tool.decide({ ...spread, prior: "no" })).toContain("vul-cisplatin-vinorelbine");
+    expect(tool.compiled!.status({ ...spread, prior: "unknown" })["vul-pembrolizumab"].eligibility).toBe("undetermined");
+    const unstaged = tool.compiled!.status({ ...base, sentinel: "unknown" });
+    expect(unstaged["vul-groin-radiotherapy"].eligibility).toBe("undetermined");
+    expect(unstaged["vul-groin-dissection"].eligibility).toBe("undetermined");
   });
 
   it("distinguishes GIST mutations, an untested tumour and the actual previous treatments", () => {

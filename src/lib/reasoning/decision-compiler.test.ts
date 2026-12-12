@@ -590,11 +590,10 @@ describe("decision compiler: compiled aids", () => {
           allowedNumbers(g, c).forEach((f) => allowed.add(f));
           statementNumbers(c.statement).forEach(put);
           for (const l of c.evidence) {
-            let cid = l.result ? g.bindings.get(l.result)?.cohort : undefined;
-            while (cid) {
-              const cohort = g.cohorts.get(cid);
-              if (cohort?.n !== undefined) put(cohort.n);
-              cid = cohort?.containedIn;
+            const coh = l.result ? g.results.get(l.result)?.result.cohort : undefined;
+            if (coh) for (const cid of g.cohortChain(coh)) {
+              const n = g.cohorts.get(cid)?.n;
+              if (n !== undefined) put(n);
             }
           }
         };

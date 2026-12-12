@@ -56,6 +56,8 @@ const ovarian = "ovarian-maintenance-decision";
 const gbm = "glioblastoma-1l-decision";
 const incidental = "incidental-gallbladder-decision";
 const pancreas = "pancreatic-first-decision";
+const hnscc = "hnscc-treatment-decision";
+const hnFirst: Situation = { cancer: "recurrent-metastatic-hnscc", phase: ["metastatic-first-line"], hnsccPlatinumStatus: ["not-refractory"] };
 
 const residual: Situation = {
   cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["II"], phase: ["post-neoadjuvant"],
@@ -289,6 +291,9 @@ const comparisons: Case[] = [
     single("mastectomy-type-decision", { cancer: "breast-cancer", clinicalStage: ["II"], conservationWithRt: ["feasible"],
       tumourToNippleDistance: ["1-to-2cm"], nippleMargin: ["negative"] },
       { pair: ["mst-nsm", "mst-bct"], uncertainty: ["mst-nsm", "mst-no-direct-trial"] })],
+  ["hnscc-mono-vs-combo", "KEYNOTE-048 never randomised pembrolizumab alone against pembrolizumab with chemotherapy in a score of 20 or more",
+    single(hnscc, { ...hnFirst, hnsccCps: ["20-or-more"] },
+      { pair: ["hn-pembrolizumab-alone", "hn-pembrolizumab-chemotherapy"], uncertainty: ["hn-pembrolizumab-alone", "hn-no-mono-vs-combo"] })],
   ["soft-text-direct", "SOFT and TEXT compare exemestane versus tamoxifen with ovarian suppression directly in premenopausal HR-positive disease",
     single("breast-survivorship-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["adjuvant-after-primary-surgery"],
       receptorStatus: ["hr-positive-her2-negative"], hormoneReceptor: ["positive"], menopausalStatus: ["premenopausal"] },
@@ -341,6 +346,10 @@ const sequencing: Case[] = [
       uncertainty: ["panc-perioperative", "panc-await-sequence"], scope: [["panc-adjuvant-os", "panc-perioperative-extrapolation", "residual", false]] }),
     single(pancreas, { ...operable, phase: ["adjuvant-after-primary-surgery"] }, { applies: ["panc-postop-modified", "panc-postop-gemcap"],
       open: [["panc-postop-gemcap", "panc-cycle-length"]] })],
+  ["hnscc-cps-below-1", "Recurrent head and neck cancer with a combined positive score below 1 fits chemotherapy combinations and excludes pembrolizumab alone and second-line single agents",
+    single(hnscc, { ...hnFirst, hnsccCps: ["below-1"] },
+      { applies: ["hn-pembrolizumab-chemotherapy", "hn-cetuximab-chemotherapy"],
+        excludes: ["hn-pembrolizumab-alone", "hn-nivolumab-after-platinum", "hn-pembrolizumab-after-platinum", "hn-radiotherapy-cisplatin"] })],
   ["protect-low", "CPG 1 with curative options, ProtecT monitoring and mortality limitations",
     single(prostate, { ...local, prostateCpg: ["1"] }, { applies: ["opt-prostate-surveillance"], excludes: ["opt-prostate-ebrt-high"],
       open: [["opt-prostate-surveillance", "prostate-cpg1-unsuitable"]],

@@ -300,6 +300,18 @@ export const DIMENSIONS = {
   menopausalStatus: ["premenopausal", "postmenopausal"],
   fertilityGoal: ["ovarian-protection", "future-pregnancy", "not-applicable"],
   surveillanceContext: ["asymptomatic-curative-follow-up", "new-symptoms-or-suspicion"],
+
+  // Head and neck squamous cell carcinoma. KEYNOTE-048 cuts the PD-L1 combined positive score at 1 and 20,
+  // KEYNOTE-689 at 1 and 10. Four bands let each trial's population be written as a union of them.
+  hnsccCps: ["below-1", "1-to-9", "10-to-19", "20-or-more"],
+  /** Progression within six months of platinum, as CheckMate 141 and KEYNOTE-040 enrolled; not-refractory is the first-line population. */
+  hnsccPlatinumStatus: ["refractory", "not-refractory"],
+  /** Primary treatment route for locally advanced disease: surgery first, or radiotherapy-based treatment without surgery. */
+  hnsccPathway: ["surgery-based", "definitive-radiotherapy"],
+  /** Whether cisplatin can be given with radiotherapy. Both de-escalation trials enrolled people who could receive it. */
+  hnsccCisplatinFitness: ["eligible", "ineligible"],
+  /** De-ESCALaTE enrolled only never-smokers or lifetime smokers under 10 pack-years; RTOG 1016 split at 10 and enrolled both. */
+  hnsccSmokingRisk: ["under-10-pack-years", "10-or-more-pack-years"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -362,6 +374,7 @@ const RCC = ["rcc"] as const;
 const DLBCL = ["dlbcl"] as const;
 const UROTHELIAL = ["urothelial"] as const;
 const MYELOMA = ["multiple-myeloma"] as const;
+const HEAD_NECK = ["head-and-neck"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
 
@@ -383,7 +396,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   neoadjuvantHer2Therapy: { cancers: BREAST },
   adjuvantHer2Therapy: { cancers: BREAST },
   driverAlteration: { cancers: LUNG },
-  pdl1TumourCells: { cancers: [...LUNG, ...UROTHELIAL] },
+  pdl1TumourCells: { cancers: [...LUNG, ...UROTHELIAL, ...HEAD_NECK] },
   lungStage: { cancers: LUNG },
   stagingEdition: { cancers: "all" },
   adjuvantChemotherapy: { cancers: "all" },
@@ -498,6 +511,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   menopausalStatus: { cancers: BREAST },
   fertilityGoal: { cancers: BREAST },
   surveillanceContext: { cancers: BREAST },
+  hnsccCps: { cancers: HEAD_NECK },
+  hnsccPlatinumStatus: { cancers: HEAD_NECK },
+  hnsccPathway: { cancers: HEAD_NECK },
+  hnsccCisplatinFitness: { cancers: HEAD_NECK },
+  hnsccSmokingRisk: { cancers: HEAD_NECK },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */
@@ -839,6 +857,10 @@ export const NUMERIC_DIMENSIONS = {
   pdl1TumourCells: {
     dimension: "pdl1TumourCells", unit: "%", min: 0, cuts: [1, 50], closure: "[a,b)", bands: DIMENSIONS.pdl1TumourCells,
     basis: "The lung trials' bands: below 1%, 1 to 49%, 50% or more of tumour cells. Assays differ; a binding names its own in `assay`.",
+  },
+  hnsccCps: {
+    dimension: "hnsccCps", unit: "score", min: 0, cuts: [1, 10, 20], closure: "[a,b)", bands: DIMENSIONS.hnsccCps,
+    basis: "The combined positive score bands of KEYNOTE-048 (below 1, 1 or more, 20 or more) and KEYNOTE-689 (1 or more, 10 or more): below 1, 1 to 9, 10 to 19, 20 or more.",
   },
   ageBand: { dimension: "ageBand", unit: "years", min: 0, cuts: [70], closure: "[a,b)", bands: DIMENSIONS.ageBand, basis: "Under 70, and 70 or older, as the adjuvant oxaliplatin literature splits age." },
   ki67: { dimension: "ki67", unit: "%", min: 0, cuts: [20], closure: "[a,b)", bands: DIMENSIONS.ki67, basis: "monarchE's cut: Ki-67 below 20%, and 20% or more." },

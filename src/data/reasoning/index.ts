@@ -12,6 +12,7 @@ import { breastSurgery } from "./breast-surgery";
 import { mastectomyType } from "./mastectomy-type";
 import { breastRadiotherapy } from "./breast-radiotherapy";
 import { breastSurvivorship } from "./breast-survivorship";
+import { hnsccTreatment } from "./hnscc-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
 import { metastaticNsclc } from "./metastatic-nsclc";
@@ -69,6 +70,7 @@ const rawSlices = [
   ["mastectomy-type", mastectomyType],
   ["breast-radiotherapy", breastRadiotherapy],
   ["breast-survivorship", breastSurvivorship],
+  ["hnscc-treatment", hnsccTreatment],
 ] as const;
 
 /**

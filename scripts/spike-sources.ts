@@ -59,6 +59,7 @@ import urothelialTreatmentPapers from "../src/data/spikes/urothelial-treatment-p
 import breastRadiotherapyPapers from "../src/data/spikes/breast-radiotherapy-papers";
 import myelomaTreatmentPapers from "../src/data/spikes/myeloma-treatment-papers";
 import breastSurvivorshipPapers from "../src/data/spikes/breast-survivorship-papers";
+import hnsccPapers from "../src/data/spikes/hnscc-papers";
 import melanomaIoPapers from "../src/data/spikes/melanoma-io-papers";
 import hrPositiveCdk46Adjuvant from "../src/data/spikes/hr-positive-cdk46-adjuvant-papers";
 import tnbcFulltextPapers from "../src/data/spikes/tnbc-fulltext-papers";
@@ -141,6 +142,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "breast-radiotherapy-papers": breastRadiotherapyPapers,
   "myeloma-treatment-papers": myelomaTreatmentPapers,
   "breast-survivorship-papers": breastSurvivorshipPapers,
+  "hnscc-papers": hnsccPapers,
   "melanoma-io-papers": melanomaIoPapers,
   nsclc, prostate, pancreatic, "pancreatic-core": pancreaticCore, "pancreatic-uk": pancreaticUk, "colorectal-uk": colorectalUk, "lung-uk": lungUk, "prostate-evidence": prostateEvidence, glioblastoma, "glioblastoma-reasoning-papers": glioblastomaReasoningPapers, "breast-hr-positive": breastHr, "breast-her2-positive": breastHer2, hcc, cholangiocarcinoma, neuroendocrine, melanoma, "prostate-uk": prostateUk, "breast-uk": breastUk, "skin-uk": skinUk,
   "head-and-neck": headAndNeck, thyroid, colorectal, "colorectal-core": colorectalCore, "colorectal-fulltext-papers": colorectalFulltextPapers, gastric, esophageal, sclc, mesothelioma, urothelial, rcc, ovarian, endometrial, cervical, aml, "all-leukemia": allLeukemia,

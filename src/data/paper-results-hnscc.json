@@ -1,0 +1,2099 @@
+{
+ "31679945": [
+  {
+   "id": "hn-k048-mono-os-cps20-2019",
+   "cohort": "hn-k048-cps20",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.61,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0007,
+    "relation": "equal"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "The definitive finding for this hypothesis was obtained at the second interim analysis."
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 20 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "PD-L1 combined positive score of 1 or more"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the second interim analysis, pembrolizumab alone improved overall survival versus cetuximab with chemotherapy in the CPS of 20 or more population (median 14·9 months vs 10·7 months, hazard ratio [HR] 0·61 [95% CI 0·45-0·83], p=0·0007) and CPS of 1 or more population (12·3 vs 10·3, 0·78 [0·64-0·96], p=0·0086) and was non-inferior in the total population (11·6 vs 10·7, 0·85 [0·71-1·03])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-cps1-2019",
+   "cohort": "hn-k048-cps1",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.78,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.64,
+    "upper": 0.96,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0086,
+    "relation": "equal"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "The definitive finding for this hypothesis was obtained at the second interim analysis."
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "Total population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the second interim analysis, pembrolizumab alone improved overall survival versus cetuximab with chemotherapy in the CPS of 20 or more population (median 14·9 months vs 10·7 months, hazard ratio [HR] 0·61 [95% CI 0·45-0·83], p=0·0007) and CPS of 1 or more population (12·3 vs 10·3, 0·78 [0·64-0·96], p=0·0086) and was non-inferior in the total population (11·6 vs 10·7, 0·85 [0·71-1·03])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-total-2019",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.85,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 1.03,
+    "levelPercent": 95
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "The definitive finding for this hypothesis was obtained at the second interim analysis."
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the second interim analysis, pembrolizumab alone improved overall survival versus cetuximab with chemotherapy in the CPS of 20 or more population (median 14·9 months vs 10·7 months, hazard ratio [HR] 0·61 [95% CI 0·45-0·83], p=0·0007) and CPS of 1 or more population (12·3 vs 10·3, 0·78 [0·64-0·96], p=0·0086) and was non-inferior in the total population (11·6 vs 10·7, 0·85 [0·71-1·03])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-total-2019",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.77,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 0.93,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0034,
+    "relation": "equal"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "The definitive finding for this hypothesis was obtained at the second interim analysis."
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab with chemotherapy improved overall survival versus cetuximab with chemotherapy in the total population (13·0 months vs 10·7 months, HR 0·77 [95% CI 0·63-0·93], p=0·0034) at the second interim analysis and in the CPS of 20 or more population (14·7 vs 11·0, 0·60 [0·45-0·82], p=0·0004) and CPS of 1 or more population (13·6 vs 10·4, 0·65 [0·53-0·80], p<0·0001) at final analysis."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps20-2019",
+   "cohort": "hn-k048-cps20",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.6,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.82,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0004,
+    "relation": "equal"
+   },
+   "analysis": "primary",
+   "maturity": {
+    "final": true
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 20 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "PD-L1 combined positive score of 1 or more"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab with chemotherapy improved overall survival versus cetuximab with chemotherapy in the total population (13·0 months vs 10·7 months, HR 0·77 [95% CI 0·63-0·93], p=0·0034) at the second interim analysis and in the CPS of 20 or more population (14·7 vs 11·0, 0·60 [0·45-0·82], p=0·0004) and CPS of 1 or more population (13·6 vs 10·4, 0·65 [0·53-0·80], p<0·0001) at final analysis."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps1-2019",
+   "cohort": "hn-k048-cps1",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.65,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 0.8,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "maturity": {
+    "final": true
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "Total population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab with chemotherapy improved overall survival versus cetuximab with chemotherapy in the total population (13·0 months vs 10·7 months, HR 0·77 [95% CI 0·63-0·93], p=0·0034) at the second interim analysis and in the CPS of 20 or more population (14·7 vs 11·0, 0·60 [0·45-0·82], p=0·0004) and CPS of 1 or more population (13·6 vs 10·4, 0·65 [0·53-0·80], p<0·0001) at final analysis."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-cps20-median",
+   "cohort": "hn-k048-cps20",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more, second interim analysis",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": 14.9
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil",
+     "median": 10.7
+    }
+   ],
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At the second interim analysis, pembrolizumab alone improved overall survival versus cetuximab with chemotherapy in the CPS of 20 or more population (median 14·9 months vs 10·7 months, hazard ratio [HR] 0·61 [95% CI 0·45-0·83], p=0·0007) and CPS of 1 or more population (12·3 vs 10·3, 0·78 [0·64-0·96], p=0·0086) and was non-inferior in the total population (11·6 vs 10·7, 0·85 [0·71-1·03])."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-total-median",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population, second interim analysis",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab with platinum and fluorouracil",
+     "median": 13.0
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil",
+     "median": 10.7
+    }
+   ],
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab with chemotherapy improved overall survival versus cetuximab with chemotherapy in the total population (13·0 months vs 10·7 months, HR 0·77 [95% CI 0·63-0·93], p=0·0034) at the second interim analysis and in the CPS of 20 or more population (14·7 vs 11·0, 0·60 [0·45-0·82], p=0·0004) and CPS of 1 or more population (13·6 vs 10·4, 0·65 [0·53-0·80], p<0·0001) at final analysis."
+   }
+  },
+  {
+   "id": "hn-k048-mono-pfs-2019",
+   "cohort": "hn-k048",
+   "endpoint": "Progression-free survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "stated-comparison",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab"
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil"
+    }
+   ],
+   "direction": "Pembrolizumab alone did not improve progression-free survival",
+   "statedSignificance": "not-significant",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "Neither pembrolizumab alone nor pembrolizumab with chemotherapy improved progression-free survival at the second interim analysis."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-combo-pfs-2019",
+   "cohort": "hn-k048",
+   "endpoint": "Progression-free survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "stated-comparison",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab with platinum and fluorouracil"
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil"
+    }
+   ],
+   "direction": "Pembrolizumab with chemotherapy did not improve progression-free survival",
+   "statedSignificance": "not-significant",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "Neither pembrolizumab alone nor pembrolizumab with chemotherapy improved progression-free survival at the second interim analysis."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "KEYNOTE-048 was a randomised, phase 3 study of participants with untreated locally incurable recurrent or metastatic HNSCC done at 200 sites in 37 countries."
+   }
+  },
+  {
+   "id": "hn-k048-safety",
+   "cohort": "hn-k048",
+   "endpoint": "Grade 3 or worse all-cause adverse events",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, as-treated population",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At final analysis",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 55,
+     "numerator": 164,
+     "denominator": 300
+    },
+    {
+     "group": "Pembrolizumab with platinum and fluorouracil",
+     "percent": 85,
+     "numerator": 235,
+     "denominator": 276
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil",
+     "percent": 83,
+     "numerator": 239,
+     "denominator": 287
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "as-treated",
+   "source": {
+    "section": "abstract",
+    "text": "At final analysis, grade 3 or worse all-cause adverse events occurred in 164 (55%) of 300 treated participants in the pembrolizumab alone group, 235 (85%) of 276 in the pembrolizumab with chemotherapy group, and 239 (83%) of 287 in the cetuximab with chemotherapy group."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Safety was assessed in the as-treated population (all participants who received at least one dose of allocated treatment)."
+   }
+  }
+ ],
+ "36219809": [
+  {
+   "id": "hn-k048-mono-os-cps20-2023",
+   "cohort": "hn-k048-cps20",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.61,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.81,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "maturity": {
+    "note": "A post hoc analysis of long-term efficacy with a median study follow-up of 45.0 months."
+   },
+   "supersedes": "hn-k048-mono-os-cps20-2019",
+   "source": {
+    "section": "abstract",
+    "text": "At data cutoff (February 18, 2020), overall survival improved with pembrolizumab in the PD-L1 CPS ≥ 20 (hazard ratio [HR], 0.61; 95% CI, 0.46 to 0.81) and CPS ≥ 1 populations (HR, 0.74; 95% CI, 0.61 to 0.89) and was noninferior in the total population (HR, 0.81; 95% CI, 0.68 to 0.97)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Efficacy was evaluated in programmed death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20, CPS ≥ 1, and total populations, with no multiplicity or alpha adjustment."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-cps1-2023",
+   "cohort": "hn-k048-cps1",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.74,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "maturity": {
+    "note": "A post hoc analysis of long-term efficacy with a median study follow-up of 45.0 months."
+   },
+   "supersedes": "hn-k048-mono-os-cps1-2019",
+   "source": {
+    "section": "abstract",
+    "text": "At data cutoff (February 18, 2020), overall survival improved with pembrolizumab in the PD-L1 CPS ≥ 20 (hazard ratio [HR], 0.61; 95% CI, 0.46 to 0.81) and CPS ≥ 1 populations (HR, 0.74; 95% CI, 0.61 to 0.89) and was noninferior in the total population (HR, 0.81; 95% CI, 0.68 to 0.97)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Efficacy was evaluated in programmed death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20, CPS ≥ 1, and total populations, with no multiplicity or alpha adjustment."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-total-2023",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.81,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.68,
+    "upper": 0.97,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "maturity": {
+    "note": "A post hoc analysis of long-term efficacy with a median study follow-up of 45.0 months."
+   },
+   "supersedes": "hn-k048-mono-os-total-2019",
+   "source": {
+    "section": "abstract",
+    "text": "At data cutoff (February 18, 2020), overall survival improved with pembrolizumab in the PD-L1 CPS ≥ 20 (hazard ratio [HR], 0.61; 95% CI, 0.46 to 0.81) and CPS ≥ 1 populations (HR, 0.74; 95% CI, 0.61 to 0.89) and was noninferior in the total population (HR, 0.81; 95% CI, 0.68 to 0.97)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Efficacy was evaluated in programmed death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20, CPS ≥ 1, and total populations, with no multiplicity or alpha adjustment."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps20-2023",
+   "cohort": "hn-k048-cps20",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.62,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.84,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "maturity": {
+    "note": "A post hoc analysis of long-term efficacy with a median study follow-up of 45.0 months."
+   },
+   "supersedes": "hn-k048-combo-os-cps20-2019",
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival improved with pembrolizumab-chemotherapy in the PD-L1 CPS ≥ 20 (HR, 0.62; 95% CI, 0.46 to 0.84), CPS ≥ 1 (HR, 0.64; 95% CI, 0.53 to 0.78), and total (HR, 0.71; 95% CI, 0.59 to 0.85) populations."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Efficacy was evaluated in programmed death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20, CPS ≥ 1, and total populations, with no multiplicity or alpha adjustment."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps1-2023",
+   "cohort": "hn-k048-cps1",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.64,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 0.78,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "maturity": {
+    "note": "A post hoc analysis of long-term efficacy with a median study follow-up of 45.0 months."
+   },
+   "supersedes": "hn-k048-combo-os-cps1-2019",
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival improved with pembrolizumab-chemotherapy in the PD-L1 CPS ≥ 20 (HR, 0.62; 95% CI, 0.46 to 0.84), CPS ≥ 1 (HR, 0.64; 95% CI, 0.53 to 0.78), and total (HR, 0.71; 95% CI, 0.59 to 0.85) populations."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Efficacy was evaluated in programmed death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20, CPS ≥ 1, and total populations, with no multiplicity or alpha adjustment."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-total-2023",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.71,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 0.85,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "maturity": {
+    "note": "A post hoc analysis of long-term efficacy with a median study follow-up of 45.0 months."
+   },
+   "supersedes": "hn-k048-combo-os-total-2019",
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival improved with pembrolizumab-chemotherapy in the PD-L1 CPS ≥ 20 (HR, 0.62; 95% CI, 0.46 to 0.84), CPS ≥ 1 (HR, 0.64; 95% CI, 0.53 to 0.78), and total (HR, 0.71; 95% CI, 0.59 to 0.85) populations."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Efficacy was evaluated in programmed death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20, CPS ≥ 1, and total populations, with no multiplicity or alpha adjustment."
+   }
+  }
+ ],
+ "40262400": [
+  {
+   "id": "hn-k048-mono-os-cps20-2025",
+   "cohort": "hn-k048-cps20",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.61,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.81,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Five-year follow-up update; the median study follow-up was 69.2 months with pembrolizumab and 68.6 months with pembrolizumab-chemotherapy."
+   },
+   "supersedes": "hn-k048-mono-os-cps20-2023",
+   "source": {
+    "section": "abstract",
+    "text": "Median OS remained longer for pembrolizumab versus EXTREME in the programmed cell death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20 (HR, 0.61; 95 % CI, 0.46-0.81) and CPS ≥ 1 populations (HR, 0.74; 95 % CI, 0.61-0.89), and similar in the total population (HR, 0.82; 95 % CI, 0.69-0.97)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-cps1-2025",
+   "cohort": "hn-k048-cps1",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.74,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Five-year follow-up update; the median study follow-up was 69.2 months with pembrolizumab and 68.6 months with pembrolizumab-chemotherapy."
+   },
+   "supersedes": "hn-k048-mono-os-cps1-2023",
+   "source": {
+    "section": "abstract",
+    "text": "Median OS remained longer for pembrolizumab versus EXTREME in the programmed cell death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20 (HR, 0.61; 95 % CI, 0.46-0.81) and CPS ≥ 1 populations (HR, 0.74; 95 % CI, 0.61-0.89), and similar in the total population (HR, 0.82; 95 % CI, 0.69-0.97)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-total-2025",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.82,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.69,
+    "upper": 0.97,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Five-year follow-up update; the median study follow-up was 69.2 months with pembrolizumab and 68.6 months with pembrolizumab-chemotherapy."
+   },
+   "supersedes": "hn-k048-mono-os-total-2023",
+   "source": {
+    "section": "abstract",
+    "text": "Median OS remained longer for pembrolizumab versus EXTREME in the programmed cell death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20 (HR, 0.61; 95 % CI, 0.46-0.81) and CPS ≥ 1 populations (HR, 0.74; 95 % CI, 0.61-0.89), and similar in the total population (HR, 0.82; 95 % CI, 0.69-0.97)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps20-2025",
+   "cohort": "hn-k048-cps20",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.63,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.47,
+    "upper": 0.84,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Five-year follow-up update; the median study follow-up was 69.2 months with pembrolizumab and 68.6 months with pembrolizumab-chemotherapy."
+   },
+   "supersedes": "hn-k048-combo-os-cps20-2023",
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab-chemotherapy prolonged median OS in the PD-L1 CPS ≥ 20 (HR, 0.63; 95 % CI, 0.47-0.84), CPS ≥ 1 (HR, 0.65; 95 % CI, 0.53-0.79), and total (HR, 0.72; 95 % CI, 0.60-0.86) populations."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps1-2025",
+   "cohort": "hn-k048-cps1",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.65,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 0.79,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Five-year follow-up update; the median study follow-up was 69.2 months with pembrolizumab and 68.6 months with pembrolizumab-chemotherapy."
+   },
+   "supersedes": "hn-k048-combo-os-cps1-2023",
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab-chemotherapy prolonged median OS in the PD-L1 CPS ≥ 20 (HR, 0.63; 95 % CI, 0.47-0.84), CPS ≥ 1 (HR, 0.65; 95 % CI, 0.53-0.79), and total (HR, 0.72; 95 % CI, 0.60-0.86) populations."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-total-2025",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.72,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 0.86,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Five-year follow-up update; the median study follow-up was 69.2 months with pembrolizumab and 68.6 months with pembrolizumab-chemotherapy."
+   },
+   "supersedes": "hn-k048-combo-os-total-2023",
+   "source": {
+    "section": "abstract",
+    "text": "Pembrolizumab-chemotherapy prolonged median OS in the PD-L1 CPS ≥ 20 (HR, 0.63; 95 % CI, 0.47-0.84), CPS ≥ 1 (HR, 0.65; 95 % CI, 0.53-0.79), and total (HR, 0.72; 95 % CI, 0.60-0.86) populations."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-5y",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "percent": 14.4
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil (EXTREME)",
+     "percent": 6.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year OS rate in the total population was 14.4 % for pembrolizumab versus 6.5 % for EXTREME and 16.0 % for pembrolizumab-chemotherapy versus 5.2 % for EXTREME."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-5y",
+   "cohort": "hn-k048",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab with platinum and fluorouracil",
+     "percent": 16.0
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil (EXTREME)",
+     "percent": 5.2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year OS rate in the total population was 14.4 % for pembrolizumab versus 6.5 % for EXTREME and 16.0 % for pembrolizumab-chemotherapy versus 5.2 % for EXTREME."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Median study follow-up was 69.2 months (pembrolizumab) and 68.6 months (pembrolizumab-chemotherapy)."
+   }
+  },
+  {
+   "id": "hn-k048-pfs-2025",
+   "cohort": "hn-k048",
+   "endpoint": "Progression-free survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, all reported populations",
+   "groupBasis": "assigned-treatment",
+   "kind": "stated-comparison",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab"
+    },
+    {
+     "group": "Pembrolizumab with platinum and fluorouracil"
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil (EXTREME)"
+    }
+   ],
+   "direction": "No clinically meaningful difference in progression-free survival among the three groups",
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "abstract",
+    "text": "There was no clinically meaningful difference in PFS among pembrolizumab, pembrolizumab-chemotherapy, or EXTREME groups in any populations."
+   }
+  }
+ ],
+ "35333599": [
+  {
+   "id": "hn-k048-mono-os-cps0",
+   "cohort": "hn-k048-cps0",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS below 1",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 1.51,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 2.37,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score below 1",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "Total population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For pembrolizumab versus cetuximab-chemotherapy, the median overall survival was 7.9 versus 11.3 months in the PD-L1 CPS < 1 subgroup (hazard ratio [HR], 1.51 [95% CI, 0.96 to 2.37]) and 10.8 versus 10.1 months in the CPS 1-19 subgroup (HR, 0.86 [95% CI, 0.66 to 1.12])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Post hoc efficacy analyses of the PD-L1 CPS < 1 and CPS 1-19 subgroups were performed."
+   }
+  },
+  {
+   "id": "hn-k048-mono-os-cps119",
+   "cohort": "hn-k048-cps119",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 to 19",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.86,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.66,
+    "upper": 1.12,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score 1 to 19",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "PD-L1 combined positive score of 1 or more"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For pembrolizumab versus cetuximab-chemotherapy, the median overall survival was 7.9 versus 11.3 months in the PD-L1 CPS < 1 subgroup (hazard ratio [HR], 1.51 [95% CI, 0.96 to 2.37]) and 10.8 versus 10.1 months in the CPS 1-19 subgroup (HR, 0.86 [95% CI, 0.66 to 1.12])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Post hoc efficacy analyses of the PD-L1 CPS < 1 and CPS 1-19 subgroups were performed."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps0",
+   "cohort": "hn-k048-cps0",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS below 1",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 1.21,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.76,
+    "upper": 1.94,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score below 1",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "Total population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For pembrolizumab-chemotherapy versus cetuximab-chemotherapy, the median overall survival was 11.3 versus 10.7 months in the PD-L1 CPS < 1 subgroup (HR, 1.21 [95% CI, 0.76 to 1.94]) and 12.7 versus 9.9 months in the CPS 1-19 subgroup (HR, 0.71 [95% CI, 0.54 to 0.94])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Post hoc efficacy analyses of the PD-L1 CPS < 1 and CPS 1-19 subgroups were performed."
+   }
+  },
+  {
+   "id": "hn-k048-combo-os-cps119",
+   "cohort": "hn-k048-cps119",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 to 19",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Cetuximab with platinum and fluorouracil",
+   "estimate": 0.71,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.94,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score 1 to 19",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "PD-L1 combined positive score of 1 or more"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For pembrolizumab-chemotherapy versus cetuximab-chemotherapy, the median overall survival was 11.3 versus 10.7 months in the PD-L1 CPS < 1 subgroup (HR, 1.21 [95% CI, 0.76 to 1.94]) and 12.7 versus 9.9 months in the CPS 1-19 subgroup (HR, 0.71 [95% CI, 0.54 to 0.94])."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "Post hoc efficacy analyses of the PD-L1 CPS < 1 and CPS 1-19 subgroups were performed."
+   }
+  }
+ ],
+ "42433120": [
+  {
+   "id": "hn-k048-cross-os-cps119",
+   "cohort": "hn-k048-recon",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 1 to 19, reconstructed comparison of the two pembrolizumab arms",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab with platinum and fluorouracil",
+   "referenceGroup": "Pembrolizumab",
+   "estimate": 0.87,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.67,
+    "upper": 1.15,
+    "levelPercent": 95
+   },
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "PD-L1 combined positive score 1 to 19",
+    "basis": "measured-characteristic",
+    "prespecified": false,
+    "formedAt": "before-randomization",
+    "containedIn": "PD-L1 combined positive score of 1 or more"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the CPS 1-19 subgroup, pembrolizumab-chemotherapy showed numerically longer median PFS2 (10.1 vs. 8.0 months; hazard ratio [HR]: 0.81; 95% confidence interval [CI]: 0.62-1.06) and OS (12.8 vs. 10.8 months; HR: 0.87; 95% CI: 0.67-1.15) versus monotherapy, without statistical significance."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We analyzed 4-year progression-free survival on next-line therapy (PFS2) and 5-year overall survival (OS) data from KEYNOTE-048 by reconstructing time-to-event data using KMSubtraction."
+   }
+  },
+  {
+   "id": "hn-k048-cross-os-cps20-median",
+   "cohort": "hn-k048-recon",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-048, untreated recurrent or metastatic head and neck squamous cell carcinoma, PD-L1 CPS 20 or more, reconstructed comparison of the two pembrolizumab arms",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab with platinum and fluorouracil",
+     "median": 14.7
+    },
+    {
+     "group": "Pembrolizumab",
+     "median": 14.9
+    }
+   ],
+   "analysis": "post-hoc",
+   "source": {
+    "section": "abstract",
+    "text": "For CPS ≥ 20 patients, efficacy was comparable between regimens, with similar median PFS2 (11.3 vs. 11.7 months; HR: 0.95) and OS (14.7 vs. 14.9 months; HR: 0.96)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "We analyzed 4-year progression-free survival on next-line therapy (PFS2) and 5-year overall survival (OS) data from KEYNOTE-048 by reconstructing time-to-event data using KMSubtraction."
+   }
+  }
+ ],
+ "18784101": [
+  {
+   "id": "hn-extreme-os",
+   "cohort": "hn-extreme",
+   "endpoint": "Overall survival",
+   "population": "EXTREME, untreated recurrent or metastatic squamous-cell carcinoma of the head and neck",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cetuximab with platinum and fluorouracil",
+   "referenceGroup": "Platinum and fluorouracil",
+   "estimate": 0.8,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.64,
+    "upper": 0.99,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Adding cetuximab to platinum-based chemotherapy with fluorouracil (platinum-fluorouracil) significantly prolonged the median overall survival from 7.4 months in the chemotherapy-alone group to 10.1 months in the group that received chemotherapy plus cetuximab (hazard ratio for death, 0.80; 95% confidence interval, 0.64 to 0.99; P=0.04)."
+   }
+  },
+  {
+   "id": "hn-extreme-os-median",
+   "cohort": "hn-extreme",
+   "endpoint": "Overall survival",
+   "population": "EXTREME, untreated recurrent or metastatic squamous-cell carcinoma of the head and neck",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Platinum and fluorouracil",
+     "median": 7.4
+    },
+    {
+     "group": "Cetuximab with platinum and fluorouracil",
+     "median": 10.1
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Adding cetuximab to platinum-based chemotherapy with fluorouracil (platinum-fluorouracil) significantly prolonged the median overall survival from 7.4 months in the chemotherapy-alone group to 10.1 months in the group that received chemotherapy plus cetuximab (hazard ratio for death, 0.80; 95% confidence interval, 0.64 to 0.99; P=0.04)."
+   }
+  },
+  {
+   "id": "hn-extreme-pfs",
+   "cohort": "hn-extreme",
+   "endpoint": "Progression-free survival",
+   "population": "EXTREME, untreated recurrent or metastatic squamous-cell carcinoma of the head and neck",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Cetuximab with platinum and fluorouracil",
+   "referenceGroup": "Platinum and fluorouracil",
+   "estimate": 0.54,
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The addition of cetuximab prolonged the median progression-free survival time from 3.3 to 5.6 months (hazard ratio for progression, 0.54; P<0.001) and increased the response rate from 20% to 36% (P<0.001)."
+   }
+  },
+  {
+   "id": "hn-extreme-sepsis",
+   "cohort": "hn-extreme",
+   "endpoint": "Sepsis",
+   "population": "EXTREME, untreated recurrent or metastatic squamous-cell carcinoma of the head and neck",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "endpointType": "safety",
+   "groups": [
+    {
+     "group": "Cetuximab with platinum and fluorouracil",
+     "events": 9
+    },
+    {
+     "group": "Platinum and fluorouracil",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Sepsis occurred in 9 patients in the cetuximab group and in 1 patient in the chemotherapy-alone group (P=0.02)."
+   }
+  }
+ ],
+ "27718784": [
+  {
+   "id": "hn-cm141-os-2016",
+   "cohort": "hn-cm141",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab",
+   "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+   "estimate": 0.7,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.51,
+    "upper": 0.96,
+    "levelPercent": 97.73
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival was significantly longer with nivolumab than with standard therapy (hazard ratio for death, 0.70; 97.73% CI, 0.51 to 0.96; P=0.01), and the estimates of the 1-year survival rate were approximately 19 percentage points higher with nivolumab than with standard therapy (36.0% vs. 16.6%)."
+   }
+  },
+  {
+   "id": "hn-cm141-os-1y",
+   "cohort": "hn-cm141",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 36.0
+    },
+    {
+     "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+     "percent": 16.6
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival was significantly longer with nivolumab than with standard therapy (hazard ratio for death, 0.70; 97.73% CI, 0.51 to 0.96; P=0.01), and the estimates of the 1-year survival rate were approximately 19 percentage points higher with nivolumab than with standard therapy (36.0% vs. 16.6%)."
+   }
+  },
+  {
+   "id": "hn-cm141-os-median",
+   "cohort": "hn-cm141",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "median": 7.5,
+     "confidenceInterval": {
+      "lower": 5.5,
+      "upper": 9.1,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+     "median": 5.1,
+     "confidenceInterval": {
+      "lower": 4.0,
+      "upper": 6.0,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 7.5 months (95% confidence interval [CI], 5.5 to 9.1) in the nivolumab group versus 5.1 months (95% CI, 4.0 to 6.0) in the group that received standard therapy."
+   }
+  },
+  {
+   "id": "hn-cm141-pfs",
+   "cohort": "hn-cm141",
+   "endpoint": "Progression-free survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab",
+   "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+   "estimate": 0.89,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 1.13,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.32,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "The median progression-free survival was 2.0 months (95% CI, 1.9 to 2.1) with nivolumab versus 2.3 months (95% CI, 1.9 to 3.1) with standard therapy (hazard ratio for disease progression or death, 0.89; 95% CI, 0.70 to 1.13; P=0.32)."
+   }
+  },
+  {
+   "id": "hn-cm141-safety-2016",
+   "cohort": "hn-cm141",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 13.1
+    },
+    {
+     "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+     "percent": 35.1
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Treatment-related adverse events of grade 3 or 4 occurred in 13.1% of the patients in the nivolumab group versus 35.1% of those in the standard-therapy group."
+   }
+  }
+ ],
+ "29884413": [
+  {
+   "id": "hn-cm141-os-2018",
+   "cohort": "hn-cm141",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab",
+   "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+   "estimate": 0.68,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.86,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Two-year follow-up with a minimum of 24.2 months; data cutoff September 2017."
+   },
+   "supersedes": "hn-cm141-os-2016",
+   "source": {
+    "section": "abstract",
+    "text": "With 24.2 months' minimum follow-up, nivolumab (n = 240) continued to improve OS vs IC (n = 121), hazard ratio (HR) = 0.68 (95% CI 0.54-0.86)."
+   }
+  },
+  {
+   "id": "hn-cm141-os-24m",
+   "cohort": "hn-cm141",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 16.9
+    },
+    {
+     "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+     "percent": 6.0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Nivolumab nearly tripled the estimated 24-month OS rate (16.9%) vs IC (6.0%)"
+   }
+  },
+  {
+   "id": "hn-cm141-os-pdl1-pos",
+   "cohort": "hn-cm141-pdl1-pos",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy, tumour PD-L1 expression of 1% or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab",
+   "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+   "estimate": 0.55,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.39,
+    "upper": 0.78,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Two-year follow-up with a minimum of 24.2 months; data cutoff September 2017."
+   },
+   "subgroup": {
+    "definition": "Tumour PD-L1 expression of 1% or more",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "All randomised participants"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "demonstrated OS benefit across patients with tumor PD-L1 expression ≥1% (HR [95% CI] = 0.55 [0.39-0.78]) and  < 1% (HR [95% CI] = 0.73 [0.49-1.09])"
+   }
+  },
+  {
+   "id": "hn-cm141-os-pdl1-neg",
+   "cohort": "hn-cm141-pdl1-neg",
+   "endpoint": "Overall survival",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy, tumour PD-L1 expression below 1%",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Nivolumab",
+   "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+   "estimate": 0.73,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 1.09,
+    "levelPercent": 95
+   },
+   "maturity": {
+    "note": "Two-year follow-up with a minimum of 24.2 months; data cutoff September 2017."
+   },
+   "subgroup": {
+    "definition": "Tumour PD-L1 expression below 1%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "All randomised participants"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "demonstrated OS benefit across patients with tumor PD-L1 expression ≥1% (HR [95% CI] = 0.55 [0.39-0.78]) and  < 1% (HR [95% CI] = 0.73 [0.49-1.09])"
+   }
+  },
+  {
+   "id": "hn-cm141-safety-2018",
+   "cohort": "hn-cm141",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment, two-year follow-up",
+   "groups": [
+    {
+     "group": "Nivolumab",
+     "percent": 15.3
+    },
+    {
+     "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+     "percent": 36.9
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3-4 treatment-related adverse event rates were 15.3% and 36.9% for nivolumab and IC, respectively."
+   }
+  }
+ ],
+ "30509740": [
+  {
+   "id": "hn-k040-os",
+   "cohort": "hn-k040",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-040, recurrent or metastatic head-and-neck squamous cell carcinoma that progressed after platinum-containing treatment",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+   "estimate": 0.8,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 0.98,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0161,
+    "relation": "equal"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival in the intention-to-treat population was 8·4 months (95% CI 6·4-9·4) with pembrolizumab and 6·9 months (5·9-8·0) with standard of care (hazard ratio 0·80, 0·65-0·98; nominal p=0·0161)."
+   }
+  },
+  {
+   "id": "hn-k040-os-median",
+   "cohort": "hn-k040",
+   "endpoint": "Overall survival",
+   "population": "KEYNOTE-040, recurrent or metastatic head-and-neck squamous cell carcinoma that progressed after platinum-containing treatment",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "median": 8.4,
+     "confidenceInterval": {
+      "lower": 6.4,
+      "upper": 9.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard of care",
+     "median": 6.9,
+     "confidenceInterval": {
+      "lower": 5.9,
+      "upper": 8.0,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Median overall survival in the intention-to-treat population was 8·4 months (95% CI 6·4-9·4) with pembrolizumab and 6·9 months (5·9-8·0) with standard of care (hazard ratio 0·80, 0·65-0·98; nominal p=0·0161)."
+   }
+  },
+  {
+   "id": "hn-k040-safety",
+   "cohort": "hn-k040",
+   "endpoint": "Grade 3 or worse treatment-related adverse events",
+   "population": "KEYNOTE-040, recurrent or metastatic head-and-neck squamous cell carcinoma that progressed after platinum-containing treatment, as-treated population",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "endpointType": "safety",
+   "assessment": "During treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "as-treated",
+   "groups": [
+    {
+     "group": "Pembrolizumab",
+     "numerator": 33,
+     "denominator": 246
+    },
+    {
+     "group": "Standard of care",
+     "numerator": 85,
+     "denominator": 234
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Fewer patients treated with pembrolizumab than with standard of care had grade 3 or worse treatment-related adverse events (33 [13%] of 246 vs 85 [36%] of 234)."
+   }
+  }
+ ],
+ "30449625": [
+  {
+   "id": "hn-rtog-os",
+   "cohort": "hn-rtog1016-eligible",
+   "endpoint": "Overall survival",
+   "population": "RTOG 1016, p16-positive oropharyngeal squamous cell carcinoma treated with accelerated radiotherapy, eligible participants",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Radiotherapy with cetuximab",
+   "referenceGroup": "Radiotherapy with cisplatin",
+   "estimate": 1.45,
+   "timeOrigin": "randomization",
+   "confidenceBound": {
+    "levelPercent": 95,
+    "direction": "upper",
+    "value": 1.94
+   },
+   "hypothesisTest": {
+    "pValue": 0.5056,
+    "relation": "equal",
+    "testType": "non-inferiority",
+    "sidedness": "one-sided"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "After median follow-up duration of 4·5 years, radiotherapy plus cetuximab did not meet the non-inferiority criteria for overall survival (hazard ratio [HR] 1·45, one-sided 95% upper CI 1·94; p=0·5056 for non-inferiority; one-sided log-rank p=0·0163)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary endpoint was overall survival, defined as time from randomisation to death from any cause, with non-inferiority margin 1·45."
+   }
+  },
+  {
+   "id": "hn-rtog-os-5y",
+   "cohort": "hn-rtog1016-eligible",
+   "endpoint": "Overall survival",
+   "population": "RTOG 1016, p16-positive oropharyngeal squamous cell carcinoma treated with accelerated radiotherapy, eligible participants",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Radiotherapy with cetuximab",
+     "percent": 77.9,
+     "confidenceInterval": {
+      "lower": 73.4,
+      "upper": 82.5
+     }
+    },
+    {
+     "group": "Radiotherapy with cisplatin",
+     "percent": 84.6,
+     "confidenceInterval": {
+      "lower": 80.6,
+      "upper": 88.6
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "Estimated 5-year overall survival was 77·9% (95% CI 73·4-82·5) in the cetuximab group versus 84·6% (80·6-88·6) in the cisplatin group."
+   }
+  },
+  {
+   "id": "hn-rtog-pfs",
+   "cohort": "hn-rtog1016-eligible",
+   "endpoint": "Progression-free survival",
+   "population": "RTOG 1016, p16-positive oropharyngeal squamous cell carcinoma treated with accelerated radiotherapy, eligible participants",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Radiotherapy with cetuximab",
+   "referenceGroup": "Radiotherapy with cisplatin",
+   "estimate": 1.72,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 1.29,
+    "upper": 2.29,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0002,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Progression-free survival was significantly lower in the cetuximab group compared with the cisplatin group (HR 1·72, 95% CI 1·29-2·29; p=0·0002; 5-year progression-free survival 67·3%, 95% CI 62·4-72·2 vs 78·4%, 73·8-83·0), and locoregional failure was significantly higher in the cetuximab group compared with the cisplatin group (HR 2·05, 95% CI 1·35-3·10; 5-year proportions 17·3%, 95% CI 13·7-21·4 vs 9·9%, 6·9-13·6)."
+   }
+  },
+  {
+   "id": "hn-rtog-lrf",
+   "cohort": "hn-rtog1016-eligible",
+   "endpoint": "Locoregional failure",
+   "population": "RTOG 1016, p16-positive oropharyngeal squamous cell carcinoma treated with accelerated radiotherapy, eligible participants",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Radiotherapy with cetuximab",
+   "referenceGroup": "Radiotherapy with cisplatin",
+   "estimate": 2.05,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 1.35,
+    "upper": 3.1,
+    "levelPercent": 95
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Progression-free survival was significantly lower in the cetuximab group compared with the cisplatin group (HR 1·72, 95% CI 1·29-2·29; p=0·0002; 5-year progression-free survival 67·3%, 95% CI 62·4-72·2 vs 78·4%, 73·8-83·0), and locoregional failure was significantly higher in the cetuximab group compared with the cisplatin group (HR 2·05, 95% CI 1·35-3·10; 5-year proportions 17·3%, 95% CI 13·7-21·4 vs 9·9%, 6·9-13·6)."
+   }
+  },
+  {
+   "id": "hn-rtog-acute",
+   "cohort": "hn-rtog1016-eligible",
+   "endpoint": "Acute moderate to severe toxicity",
+   "population": "RTOG 1016, p16-positive oropharyngeal squamous cell carcinoma treated with accelerated radiotherapy, eligible participants",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Radiotherapy with cetuximab",
+     "percent": 77.4,
+     "confidenceInterval": {
+      "lower": 73.0,
+      "upper": 81.5
+     }
+    },
+    {
+     "group": "Radiotherapy with cisplatin",
+     "percent": 81.7,
+     "confidenceInterval": {
+      "lower": 77.5,
+      "upper": 85.3
+     }
+    }
+   ],
+   "endpointType": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Proportions of acute moderate to severe toxicity (77·4%, 95% CI 73·0-81·5 vs 81·7%, 77·5-85·3; p=0·1586) and late moderate to severe toxicity (16·5%, 95% CI 12·9-20·7 vs 20·4%, 16·4-24·8; p=0·1904) were similar between the cetuximab and cisplatin groups."
+   }
+  },
+  {
+   "id": "hn-rtog-late",
+   "cohort": "hn-rtog1016-eligible",
+   "endpoint": "Late moderate to severe toxicity",
+   "population": "RTOG 1016, p16-positive oropharyngeal squamous cell carcinoma treated with accelerated radiotherapy, eligible participants",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "After treatment",
+   "groups": [
+    {
+     "group": "Radiotherapy with cetuximab",
+     "percent": 16.5,
+     "confidenceInterval": {
+      "lower": 12.9,
+      "upper": 20.7
+     }
+    },
+    {
+     "group": "Radiotherapy with cisplatin",
+     "percent": 20.4,
+     "confidenceInterval": {
+      "lower": 16.4,
+      "upper": 24.8
+     }
+    }
+   ],
+   "endpointType": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Proportions of acute moderate to severe toxicity (77·4%, 95% CI 73·0-81·5 vs 81·7%, 77·5-85·3; p=0·1586) and late moderate to severe toxicity (16·5%, 95% CI 12·9-20·7 vs 20·4%, 16·4-24·8; p=0·1904) were similar between the cetuximab and cisplatin groups."
+   }
+  }
+ ],
+ "30449623": [
+  {
+   "id": "hn-escalate-toxicity",
+   "cohort": "hn-escalate",
+   "endpoint": "Overall severe (grade 3-5) toxicity events",
+   "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer treated with radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "continuous-summary",
+   "endpointType": "safety",
+   "measure": "Mean number of severe (grade 3-5) toxicity events per patient",
+   "measureUnit": "events per patient",
+   "timepoint": "24 months from the end of treatment",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.98,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Radiotherapy with cisplatin",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.8,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 4.2,
+       "upper": 5.4
+      }
+     }
+    },
+    {
+     "group": "Radiotherapy with cetuximab",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.8,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 4.2,
+       "upper": 5.4
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Overall (acute and late) severe (grade 3-5) toxicity did not differ significantly between treatment groups at 24 months (mean number of events per patient 4·8 [95% CI 4·2-5·4] with cisplatin vs 4·8 [4·2-5·4] with cetuximab; p=0·98)."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary outcome was overall severe (grade 3-5) toxicity events at 24 months from the end of treatment."
+   }
+  },
+  {
+   "id": "hn-escalate-os-2y",
+   "cohort": "hn-escalate",
+   "endpoint": "Overall survival",
+   "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer treated with radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Radiotherapy with cisplatin",
+     "percent": 97.5
+    },
+    {
+     "group": "Radiotherapy with cetuximab",
+     "percent": 89.4
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "However, there was a significant difference between cisplatin and cetuximab in 2-year overall survival (97·5% vs 89·4%, hazard ratio 5·0 [95% CI 1·7-14·7]; p=0·001) and 2-year recurrence (6·0% vs 16·1%, 3·4 [1·6-7·2]; p=0·0007)."
+   }
+  },
+  {
+   "id": "hn-escalate-os",
+   "cohort": "hn-escalate",
+   "endpoint": "Overall survival",
+   "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer treated with radiotherapy",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Radiotherapy with cetuximab",
+   "referenceGroup": "Radiotherapy with cisplatin",
+   "estimate": 5.0,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 1.7,
+    "upper": 14.7,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "However, there was a significant difference between cisplatin and cetuximab in 2-year overall survival (97·5% vs 89·4%, hazard ratio 5·0 [95% CI 1·7-14·7]; p=0·001) and 2-year recurrence (6·0% vs 16·1%, 3·4 [1·6-7·2]; p=0·0007)."
+   }
+  }
+ ],
+ "40532178": [
+  {
+   "id": "hn-k689-efs-cps10",
+   "cohort": "hn-k689-cps10",
+   "endpoint": "Event-free survival",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin, PD-L1 CPS 10 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+   "referenceGroup": "Standard care alone",
+   "estimate": 0.66,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 0.88,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "First interim analysis."
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 10 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "Total population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis, the median follow-up was 38.3 months. Event-free survival at 36 months was 59.8% in the pembrolizumab group and 45.9% in the control group (hazard ratio for progression, recurrence, or death, 0.66; 95% confidence interval [CI], 0.49 to 0.88; two-sided P = 0.004) in the CPS-10 population; 58.2% and 44.9%, respectively (hazard ratio, 0.70; 95% CI, 0.55 to 0.89; two-sided P = 0.003), in the CPS-1 population; and 57.6% and 46.4%, respectively (hazard ratio, 0.73; 95% CI, 0.58 to 0.92; two-sided P = 0.008), in the total population."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was event-free survival, sequentially assessed in participants whose tumors expressed programmed death ligand 1 (PD-L1) with a combined positive score (CPS) of 10 or more (CPS-10 population), participants whose tumors expressed PD-L1 with a CPS of 1 or more (CPS-1 population), and all the participants."
+   }
+  },
+  {
+   "id": "hn-k689-efs-cps10-36m",
+   "cohort": "hn-k689-cps10",
+   "endpoint": "Event-free survival",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin, PD-L1 CPS 10 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+     "percent": 59.8
+    },
+    {
+     "group": "Standard care alone",
+     "percent": 45.9
+    }
+   ],
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis, the median follow-up was 38.3 months. Event-free survival at 36 months was 59.8% in the pembrolizumab group and 45.9% in the control group (hazard ratio for progression, recurrence, or death, 0.66; 95% confidence interval [CI], 0.49 to 0.88; two-sided P = 0.004) in the CPS-10 population; 58.2% and 44.9%, respectively (hazard ratio, 0.70; 95% CI, 0.55 to 0.89; two-sided P = 0.003), in the CPS-1 population; and 57.6% and 46.4%, respectively (hazard ratio, 0.73; 95% CI, 0.58 to 0.92; two-sided P = 0.008), in the total population."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was event-free survival, sequentially assessed in participants whose tumors expressed programmed death ligand 1 (PD-L1) with a combined positive score (CPS) of 10 or more (CPS-10 population), participants whose tumors expressed PD-L1 with a CPS of 1 or more (CPS-1 population), and all the participants."
+   }
+  },
+  {
+   "id": "hn-k689-efs-cps1",
+   "cohort": "hn-k689-cps1",
+   "endpoint": "Event-free survival",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+   "referenceGroup": "Standard care alone",
+   "estimate": 0.7,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.55,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "First interim analysis."
+   },
+   "subgroup": {
+    "definition": "PD-L1 combined positive score of 1 or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization",
+    "containedIn": "Total population"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis, the median follow-up was 38.3 months. Event-free survival at 36 months was 59.8% in the pembrolizumab group and 45.9% in the control group (hazard ratio for progression, recurrence, or death, 0.66; 95% confidence interval [CI], 0.49 to 0.88; two-sided P = 0.004) in the CPS-10 population; 58.2% and 44.9%, respectively (hazard ratio, 0.70; 95% CI, 0.55 to 0.89; two-sided P = 0.003), in the CPS-1 population; and 57.6% and 46.4%, respectively (hazard ratio, 0.73; 95% CI, 0.58 to 0.92; two-sided P = 0.008), in the total population."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was event-free survival, sequentially assessed in participants whose tumors expressed programmed death ligand 1 (PD-L1) with a combined positive score (CPS) of 10 or more (CPS-10 population), participants whose tumors expressed PD-L1 with a CPS of 1 or more (CPS-1 population), and all the participants."
+   }
+  },
+  {
+   "id": "hn-k689-efs-cps1-36m",
+   "cohort": "hn-k689-cps1",
+   "endpoint": "Event-free survival",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin, PD-L1 CPS 1 or more",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+     "percent": 58.2
+    },
+    {
+     "group": "Standard care alone",
+     "percent": 44.9
+    }
+   ],
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis, the median follow-up was 38.3 months. Event-free survival at 36 months was 59.8% in the pembrolizumab group and 45.9% in the control group (hazard ratio for progression, recurrence, or death, 0.66; 95% confidence interval [CI], 0.49 to 0.88; two-sided P = 0.004) in the CPS-10 population; 58.2% and 44.9%, respectively (hazard ratio, 0.70; 95% CI, 0.55 to 0.89; two-sided P = 0.003), in the CPS-1 population; and 57.6% and 46.4%, respectively (hazard ratio, 0.73; 95% CI, 0.58 to 0.92; two-sided P = 0.008), in the total population."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was event-free survival, sequentially assessed in participants whose tumors expressed programmed death ligand 1 (PD-L1) with a combined positive score (CPS) of 10 or more (CPS-10 population), participants whose tumors expressed PD-L1 with a CPS of 1 or more (CPS-1 population), and all the participants."
+   }
+  },
+  {
+   "id": "hn-k689-efs-total",
+   "cohort": "hn-k689",
+   "endpoint": "Event-free survival",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+   "referenceGroup": "Standard care alone",
+   "estimate": 0.73,
+   "timeOrigin": "randomization",
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 0.92,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "note": "First interim analysis."
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis, the median follow-up was 38.3 months. Event-free survival at 36 months was 59.8% in the pembrolizumab group and 45.9% in the control group (hazard ratio for progression, recurrence, or death, 0.66; 95% confidence interval [CI], 0.49 to 0.88; two-sided P = 0.004) in the CPS-10 population; 58.2% and 44.9%, respectively (hazard ratio, 0.70; 95% CI, 0.55 to 0.89; two-sided P = 0.003), in the CPS-1 population; and 57.6% and 46.4%, respectively (hazard ratio, 0.73; 95% CI, 0.58 to 0.92; two-sided P = 0.008), in the total population."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was event-free survival, sequentially assessed in participants whose tumors expressed programmed death ligand 1 (PD-L1) with a combined positive score (CPS) of 10 or more (CPS-10 population), participants whose tumors expressed PD-L1 with a CPS of 1 or more (CPS-1 population), and all the participants."
+   }
+  },
+  {
+   "id": "hn-k689-efs-total-36m",
+   "cohort": "hn-k689",
+   "endpoint": "Event-free survival",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin, total population",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 36,
+    "unit": "months"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+     "percent": 57.6
+    },
+    {
+     "group": "Standard care alone",
+     "percent": 46.4
+    }
+   ],
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At the first interim analysis, the median follow-up was 38.3 months. Event-free survival at 36 months was 59.8% in the pembrolizumab group and 45.9% in the control group (hazard ratio for progression, recurrence, or death, 0.66; 95% confidence interval [CI], 0.49 to 0.88; two-sided P = 0.004) in the CPS-10 population; 58.2% and 44.9%, respectively (hazard ratio, 0.70; 95% CI, 0.55 to 0.89; two-sided P = 0.003), in the CPS-1 population; and 57.6% and 46.4%, respectively (hazard ratio, 0.73; 95% CI, 0.58 to 0.92; two-sided P = 0.008), in the total population."
+   },
+   "context": {
+    "location": "Abstract",
+    "text": "The primary end point was event-free survival, sequentially assessed in participants whose tumors expressed programmed death ligand 1 (PD-L1) with a combined positive score (CPS) of 10 or more (CPS-10 population), participants whose tumors expressed PD-L1 with a CPS of 1 or more (CPS-1 population), and all the participants."
+   }
+  },
+  {
+   "id": "hn-k689-safety",
+   "cohort": "hn-k689",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+     "percent": 44.6
+    },
+    {
+     "group": "Standard care alone",
+     "percent": 42.9
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or higher treatment-related adverse events occurred in 44.6% of the participants in the pembrolizumab group and in 42.9% of those in the control group, including death in 1.1% and 0.3%, respectively."
+   }
+  },
+  {
+   "id": "hn-k689-immune",
+   "cohort": "hn-k689",
+   "endpoint": "Potentially immune-mediated adverse events of grade 3 or higher",
+   "population": "KEYNOTE-689, locally advanced head and neck squamous cell carcinoma treated with surgery and adjuvant radiotherapy with or without cisplatin",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Neoadjuvant and adjuvant pembrolizumab with standard care",
+     "percent": 10.0
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Potentially immune-mediated adverse events of grade 3 or higher occurred in 10.0% of the participants in the pembrolizumab group."
+   }
+  }
+ ]
+}

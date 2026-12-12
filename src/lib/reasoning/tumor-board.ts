@@ -382,7 +382,8 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
       const outcomeUnknown = !opts.priorLines && req?.outcome && req.outcome !== "any" && [...(given ?? [])].some(d => lineInClass({ drug: d, outcome: "ongoing" }, req.drugClass));
       return outcomeUnknown && c.eligibility === "ineligible" ? { ...c, eligibility: "undetermined" as const, detail: `${c.detail}; a ${req!.drugClass} drug was given, with its outcome not recorded` } : c;
     });
-    const otherCriteria = ev.criteria.filter(c => c.kind !== "requires-prior-line");
+    // A contraindication criterion is the board's to report, as contraindicated under the evidence's own verdict.
+    const otherCriteria = ev.criteria.filter(c => c.kind !== "requires-prior-line" && c.kind !== "contraindication");
     const unmet = prerequisites.some(p => p.status === "unmet") || classRules.some(c => c.eligibility === "ineligible");
     const unknownPrior = prerequisites.some(p => p.status === "unknown") || classRules.some(c => c.eligibility === "undetermined");
     let verdict: BoardVerdict;

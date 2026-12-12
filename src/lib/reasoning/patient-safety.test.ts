@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { evaluateDecision, optionSituations } from "./decision";
+import { evaluateDecision, evidenceEligibility, optionSituations, type EvaluationContext } from "./decision";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "./eligibility";
 import {
   CHECKPOINT_INHIBITORS, contraindicationAlertsFor, isIntensiveRegimen, optionDrugs, readDimensions, SAFETY_DIMENSIONS, unreadFactsFor,
 } from "./patient-safety";
+import { compareOptions, validatePlan } from "./reasoner";
 import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
 import { compareOptionsForBoard, tumorBoard, validateTrajectory } from "./tumor-board";
 
@@ -339,5 +340,121 @@ describe("the board's invariants", () => {
     const t = validateTrajectory(g, [{ ...step, patient: P({ ...step.patient, checkpointEligibility: ["ineligible"] }) }], []);
     expect(t.valid).toBe(false);
     expect(t.issues.map(i => i.kind)).toContain("contraindicated");
+  });
+});
+
+/*
+ * The engine itself, not only the board (Wave 10A). Until then a stated checkpoint ineligibility reached only
+ * `tumorBoard`: `evaluateDecision` and `compareOptions` still answered "applies" for nivolumab with ipilimumab, and a
+ * measured creatinine clearance of 42 mL/min never challenged a nominal cisplatin-eligible flag. Now a contraindication
+ * on an enrolment dimension is an ineligibility criterion of the evaluation, the board keeps reporting it as
+ * contraindicated under the evidence's own verdict, and measured atoms and history reach `validatePlan` as
+ * patient-specific issues.
+ */
+describe("safety in the engine", () => {
+  const rcc = P({ cancer: "rcc", phase: ["metastatic-first-line"], rccHistology: ["clear-cell"] });
+  const uro = P({ cancer: "urothelial", phase: ["metastatic-first-line"], platinumFitness: ["cisplatin"] });
+  const row = (m: string, p: Situation, id: string, context?: EvaluationContext) => evaluateDecision(g, model(m), p, context).find(o => o.id === id)!;
+  const issues = (m: string, p: Situation, id: string, context: EvaluationContext = {}) => validatePlan(g, model(m), p, [id], [], context).issues;
+  const specific = (m: string, p: Situation, id: string, context: EvaluationContext) =>
+    issues(m, p, id, context).filter(x => x.kind === "contraindication" || x.kind === "safety-warning").map(x => x.detail);
+
+  it("rules a checkpoint inhibitor out in evaluateDecision and compareOptions, keeping the evidence's eligibility", () => {
+    const blocked = ["opt-rcc-1l-nivolumab-ipilimumab", "opt-rcc-1l-nivolumab-cabozantinib", "opt-rcc-1l-pembrolizumab-axitinib", "opt-rcc-1l-lenvatinib-pembrolizumab"];
+    const ineligible = P({ ...rcc, checkpointEligibility: ["ineligible"] });
+    const rows = evaluateDecision(g, model("rcc-treatment-decision"), ineligible);
+    const compared = compareOptions(g, model("rcc-treatment-decision"), ineligible).options;
+    for (const id of blocked) {
+      const r = rows.find(o => o.id === id)!;
+      expect(r.eligibility).toBe("ineligible");
+      expect(r.criteria.map(c => c.kind)).toContain("contraindication");
+      expect(evidenceEligibility(r)).toBe("applies");
+      expect(compared.find(o => o.id === id)!.eligibility).toBe("ineligible");
+      expect(row("rcc-treatment-decision", P({ ...rcc, checkpointEligibility: ["eligible"] }), id).eligibility).toBe("applies");
+      expect(validatePlan(g, model("rcc-treatment-decision"), ineligible, [id]).issues.some(x => x.kind === "contraindication" && x.severity === "error")).toBe(true);
+    }
+    // A model whose own options are written on the dimension decides it; the gate defers.
+    const tnbc = P({ cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["IV"], phase: ["metastatic-first-line"], pdl1Cps: ["10-or-more"], checkpointEligibility: ["ineligible"] });
+    expect(evaluateDecision(g, model("metastatic-tnbc-sequencing-decision"), tnbc).flatMap(o => o.criteria).filter(c => c.kind === "contraindication")).toEqual([]);
+  });
+
+  it("excludes the darolutamide-docetaxel triplet in the engine for an unfit patient", () => {
+    const base = P({ cancer: "prostate", prostateDiseaseState: ["mhspc"], metastaticVolume: ["high"] });
+    expect(row("metastatic-prostate-decision", base, "mprost-triplet-darolutamide").eligibility).toBe("applies");
+    expect(row("metastatic-prostate-decision", P({ ...base, treatmentFitness: ["not-fit"] }), "mprost-triplet-darolutamide").eligibility).toBe("ineligible");
+    // Less fit is a warning only.
+    expect(row("metastatic-prostate-decision", P({ ...base, treatmentFitness: ["less-fit"] }), "mprost-triplet-darolutamide").eligibility).toBe("applies");
+  });
+
+  it("lets measured cisplatin ineligibility outweigh a nominal cisplatin-eligible flag", () => {
+    expect(row("urothelial-treatment-decision", uro, "uro-nivolumab-gc").eligibility).toBe("applies");
+    for (const atoms of [{ creatinineClearanceMlMin: 42 }, { neuropathyGrade: 2 }, { hearingLossGrade: 2 }]) {
+      const r = row("urothelial-treatment-decision", uro, "uro-nivolumab-gc", { atoms });
+      expect(r.eligibility, JSON.stringify(atoms)).toBe("ineligible");
+      expect(issues("urothelial-treatment-decision", uro, "uro-nivolumab-gc", { atoms }).some(x => x.severity === "error" && /cisplatin ineligible/.test(x.detail))).toBe(true);
+      expect(row("urothelial-treatment-decision", uro, "uro-ev-pembrolizumab", { atoms }).eligibility).toBe("applies");
+    }
+    // At 60 mL/min, grade 1: nothing.
+    expect(row("urothelial-treatment-decision", uro, "uro-nivolumab-gc", { atoms: { creatinineClearanceMlMin: 60, neuropathyGrade: 1, hearingLossGrade: 1 } }).eligibility).toBe("applies");
+    // Where carboplatin may replace cisplatin the option stays, with the warning.
+    const egfr = P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["egfr-sensitizing"], nsclcHistology: ["non-squamous"] });
+    expect(row("metastatic-nsclc-1l-decision", egfr, "opt-mnsclc-flaura2", { atoms: { creatinineClearanceMlMin: 42 } }).eligibility).toBe("applies");
+    expect(specific("metastatic-nsclc-1l-decision", egfr, "opt-mnsclc-flaura2", { atoms: { creatinineClearanceMlMin: 42 } }).join()).toMatch(/only carboplatin/);
+  });
+
+  it("names a patient-specific caution for each measured toxicity, and none without the measurement", () => {
+    const dlbcl = P({ cancer: "dlbcl", dlbclLine: ["first-line"], dlbclIpi: ["3-5"] });
+    const egfr = P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["egfr-sensitizing"] });
+    const mcrpc = P({ cancer: "prostate", prostateDiseaseState: ["mcrpc"], priorArpi: ["given"], priorTaxane: ["given"], psmaPet: ["positive"] });
+    const cases: [string, Situation, string, NonNullable<EvaluationContext["atoms"]>, RegExp, NonNullable<EvaluationContext["atoms"]>][] = [
+      ["dlbcl-treatment-decision", dlbcl, "dlbcl-pola-r-chp", { lvefPercent: 35 }, /\(LVEF\) 35%/, { lvefPercent: 55 }],
+      ["dlbcl-treatment-decision", dlbcl, "dlbcl-pola-r-chp", { priorDoxorubicinMgM2: 500 }, /cumulative anthracycline/, { priorDoxorubicinMgM2: 300 }],
+      ["dlbcl-treatment-decision", dlbcl, "dlbcl-pola-r-chp", { neuropathyGrade: 2 }, /polatuzumab-vedotin.*neuropathy/, { neuropathyGrade: 1 }],
+      ["metastatic-nsclc-1l-decision", egfr, "opt-mnsclc-osimertinib", { interstitialLungDisease: "active" }, /interstitial pneumonitis/, { interstitialLungDisease: "none" }],
+      ["urothelial-treatment-decision", uro, "uro-ev-pembrolizumab", { neuropathyGrade: 2 }, /enfortumab-vedotin.*neuropathy/, { neuropathyGrade: 1 }],
+      ["urothelial-treatment-decision", uro, "uro-nivolumab-gc", { platinumFreeMonths: 3 }, /platinum-free interval of 3 months/, { platinumFreeMonths: 9 }],
+      ["metastatic-prostate-decision", mcrpc, "mprost-lu-psma-after-taxane", { priorLuPsmaCycles: 6 }, /six doses/, { priorLuPsmaCycles: 4 }],
+      ["metastatic-prostate-decision", mcrpc, "mprost-lu-psma-after-taxane", { fdgPsmaDiscordance: "present" }, /FDG\/PSMA discordance/, { fdgPsmaDiscordance: "absent" }],
+    ];
+    for (const [m, p, id, atoms, re, below] of cases) {
+      expect(specific(m, p, id, { atoms }).some(d => re.test(d)), `${id} ${JSON.stringify(atoms)}`).toBe(true);
+      expect(specific(m, p, id, { atoms: below }), `${id} ${JSON.stringify(below)}`).toEqual([]);
+      expect(specific(m, p, id, {})).toEqual([]);
+    }
+  });
+
+  it("cautions on frailty with an intensive myeloma regimen without excluding it", () => {
+    const base = P({ cancer: "multiple-myeloma", myelomaSetting: ["newly-diagnosed"], myelomaTransplant: ["ineligible"], myelomaAge: ["71-79"] });
+    const frail = P({ ...base, myelomaFrailty: ["frail"] });
+    expect(row("myeloma-treatment-decision", frail, "mm-isa-vrd").eligibility).toBe("applies");
+    expect(specific("myeloma-treatment-decision", frail, "mm-isa-vrd", {}).some(d => /frail/.test(d))).toBe(true);
+    expect(specific("myeloma-treatment-decision", P({ ...base, myelomaFrailty: ["fit-or-intermediate"] }), "mm-isa-vrd", {})).toEqual([]);
+  });
+
+  it("warns on retreatment with the same drug or class within 12 months of its last dose, and not after", () => {
+    const melanoma = P({ cancer: "melanoma", clinicalStage: ["IV"], phase: ["metastatic-first-line"], melanomaPrimary: ["cutaneous"], brafV600: ["wild-type"] });
+    const egfr = P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["egfr-sensitizing"] });
+    const at = (drug: string, months: number): EvaluationContext => ({ priorLines: [{ drug, outcome: "completed" }], atoms: { monthsSinceLastDose: months } });
+    expect(specific("melanoma-io-decision", melanoma, "opt-mel-first-nivolumab", at("pembrolizumab", 12)).join()).toMatch(/PD-1\/PD-L1 checkpoint inhibitor/);
+    expect(specific("melanoma-io-decision", melanoma, "opt-mel-first-nivolumab", at("pembrolizumab", 13))).toEqual([]);
+    expect(specific("metastatic-nsclc-1l-decision", egfr, "opt-mnsclc-osimertinib", at("osimertinib", 6)).join()).toMatch(/osimertinib.*the same drug/);
+    // Another class is not a retreatment.
+    expect(specific("metastatic-nsclc-1l-decision", egfr, "opt-mnsclc-osimertinib", at("pembrolizumab", 6))).toEqual([]);
+  });
+
+  it("withdraws a biomarker result its measurements contradict or cannot carry", () => {
+    const dmmr = P({ cancer: "colorectal", primarySite: ["rectum"], clinicalStage: ["III"], phase: ["neoadjuvant"], mismatchRepair: ["deficient"] });
+    expect(row("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab").eligibility).toBe("applies");
+    const discordant = { atoms: { mmrIhc: "deficient", msi: "stable" } };
+    const r = row("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab", discordant);
+    expect([r.eligibility, ...r.missingDimensions]).toEqual(["undetermined", "mismatchRepair"]);
+    expect(issues("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab", discordant).find(x => x.kind === "eligibility-undetermined")?.detail).toMatch(/mismatchRepair.*disagree/);
+    expect(row("rectal-neoadjuvant-decision", dmmr, "rectal-dostarlimab", { atoms: { mmrIhc: "deficient", msi: "high" } }).eligibility).toBe("applies");
+
+    const negative = P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["50-or-more"], nsclcHistology: ["non-squamous"] });
+    expect(row("metastatic-nsclc-1l-decision", negative, "opt-mnsclc-pembrolizumab").eligibility).toBe("applies");
+    const plasma = row("metastatic-nsclc-1l-decision", negative, "opt-mnsclc-pembrolizumab", { atoms: { plasmaDriver: "negative", tissueDriver: "untested" } });
+    expect([plasma.eligibility, ...plasma.missingDimensions]).toEqual(["undetermined", "driverAlteration"]);
+    expect(row("metastatic-nsclc-1l-decision", negative, "opt-mnsclc-pembrolizumab", { atoms: { plasmaDriver: "negative", tissueDriver: "negative" } }).eligibility).toBe("applies");
   });
 });

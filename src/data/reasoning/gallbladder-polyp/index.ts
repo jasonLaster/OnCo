@@ -20,6 +20,7 @@ export const gallbladderPolyp = {
     card("no-follow-up", "discharge", "operate-risk", "crude", "yield", "by-size", "babu"),
     card("grew-2mm", "review", "growth"),
     card("symptoms", "symptoms", "pain"),
+    card("clarify-shape", "operate-risk"),
     card("ultrasound", "ultrasound", "largest", "scope", "revision", "other-guidance"),
   ],
 };

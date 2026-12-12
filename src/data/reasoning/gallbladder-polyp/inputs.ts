@@ -28,6 +28,7 @@ export const inputs: ModelInputInput[] = [
   row("symptoms", "symptoms", "Panel agreement on counselling and surgery, percent", [100], "symptoms"),
   row("symptoms", "pain", "Approximate number in ten with persistent pain as described by the guideline", [6, 10], "pain",
     "The guideline reports 85 of 140, or 60.7%. Rounding to the nearest tenth gives six in ten."),
+  row("clarify-shape", "shape", "One open risk factor, focal wall thickening threshold in mm and panel agreement in percent", [1, 4, 100], "operate-risk", factors),
   row("ultrasound", "imaging", "Panel agreement on initial ultrasound, percent", [100], "ultrasound"),
   // The always-present ultrasound card carries the version and comparison notes for the whole aid.
   row("ultrasound", "version", "Guideline issue year and number of recommendations", [2022, 8], "ultrasound",

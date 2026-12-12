@@ -391,7 +391,7 @@ const EMPTY_AUDITS = (): ApiAudits => ({
   citeClosure: { count: 0, rows: [] },
   coverageGaps: { claims: 0, cells: 0, rows: [] },
   trialFreshness: { count: 0, staleFigures: 0, missingHeadPaper: 0, rows: [] },
-  supersession: { edges: 0, heads: [], cycles: [], branches: [], cohortMismatches: [], unnotedCitations: [], landmarkMismatches: [] },
+  supersession: { edges: 0, heads: [], cycles: [], branches: [], cohortMismatches: [], unnotedCitations: [], landmarkMismatches: [], assessorMismatches: [] },
   crossTrial: { count: 0, rows: [] },
   patterns: { drugsAudited: 0, absencesAudited: 0, cardsAudited: 0, gaps: 0, byPattern: { "adjuvant-drug-evidence": 0, "absence-bridge": 0, "decision-card-integrity": 0 }, rows: [] },
   attribution: EXPORT_LICENCE,

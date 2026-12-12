@@ -364,6 +364,7 @@ export class ArgumentGraph {
     const ra = this.results.get(a)?.result, rb = this.results.get(b)?.result;
     const ca = ra && clinical(ra)?.cohort, cb = rb && clinical(rb)?.cohort;
     if (!ca || !cb) return false;
+    if (ca === cb) return true;
     const ancA = new Set(this.cohortChain(ca));
     const ancB = new Set(this.cohortChain(cb));
     if (ancA.has(cb) || ancB.has(ca)) return true;
@@ -833,15 +834,8 @@ export class ArgumentGraph {
     return out;
   }
 
-  /**
-   * A claim's standing: its lines by inference, how many independent cohorts support it, and its doubts by status,
-   * its own and those it inherits from premises.
-   */
-  standing(claimId: string) {
-    const claim = this.claims.get(claimId)!;
-    const own = [...this.doubts(claim).map(d => d.status), ...this.defeatersOn(claimId).map(d => d.status)];
-    const inherited = this.premisesOf(claimId).flatMap(p => [...this.doubts(this.claims.get(p)!).map(d => d.status), ...this.defeatersOn(p).map(d => d.status)]);
-    const count = (xs: string[]) => ({ identified: xs.length, resolved: xs.filter(x => x === "resolved").length, residual: xs.filter(x => x === "residual").length, open: xs.filter(x => x === "open").length });
+  /** Count connected components of the supporting lines that share participants. */
+  independentCohorts(claim: Claim): number {
     const supporting = claim.evidence.filter(l => l.direction === "supports" && l.result);
     const seen = new Set<number>();
     let independentCohorts = 0;
@@ -859,12 +853,24 @@ export class ArgumentGraph {
         }
       }
     }
+    return independentCohorts;
+  }
+
+  /**
+   * A claim's standing: its lines by inference, how many independent cohorts support it, and its doubts by status,
+   * its own and those it inherits from premises.
+   */
+  standing(claimId: string) {
+    const claim = this.claims.get(claimId)!;
+    const own = [...this.doubts(claim).map(d => d.status), ...this.defeatersOn(claimId).map(d => d.status)];
+    const inherited = this.premisesOf(claimId).flatMap(p => [...this.doubts(this.claims.get(p)!).map(d => d.status), ...this.defeatersOn(p).map(d => d.status)]);
+    const count = (xs: string[]) => ({ identified: xs.length, resolved: xs.filter(x => x === "resolved").length, residual: xs.filter(x => x === "residual").length, open: xs.filter(x => x === "open").length });
     return {
       lines: claim.evidence.length,
       supports: claim.evidence.filter(l => l.direction === "supports").length,
       disputes: claim.evidence.filter(l => l.direction === "disputes").length,
       byInference: Object.fromEntries(INFERENCES.map(i => [i, claim.evidence.filter(l => l.inference === i).length]).filter(([, n]) => n)),
-      independentCohorts,
+      independentCohorts: this.independentCohorts(claim),
       own: count(own),
       inherited: count(inherited),
       assumption: claim.assumption !== undefined,

@@ -136,9 +136,9 @@ function untested(claim: Claim, independentCohorts: number): ClaimGrade {
 }
 
 function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
-  const standing = g.standing(claim.id);
+  const independentCohorts = g.independentCohorts(claim);
   // A claim that something does not exist measured nothing: never an efficacy tier, whatever it rests on.
-  if (claim.kind === "absence") return untested(claim, standing.independentCohorts);
+  if (claim.kind === "absence") return untested(claim, independentCohorts);
   const resultLines = claim.evidence.filter(l => l.result && g.results.has(l.result));
   const supporting = resultLines.filter(l => l.direction === "supports");
   const premiseGrades = claim.premises.filter(p => g.claims.has(p)).map(p => gradeClaim(g, p));
@@ -146,11 +146,12 @@ function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
 
   const candidates: Candidate[] = [];
   const starts = [...new Set(supporting.map(l => lineStart(g, claim, l)))].sort((a, b) => a - b);
-  for (const s of starts) candidates.push(gradeBody(g, claim, supporting.filter(l => lineStart(g, claim, l) === s), resultLines, s, standing.independentCohorts));
+  const doubts = starts.length ? g.doubts(claim) : [];
+  for (const s of starts) candidates.push(gradeBody(g, claim, supporting.filter(l => lineStart(g, claim, l) === s), resultLines, s, independentCohorts, doubts));
   if (gradedPremises.length && (supporting.length === 0 || claim.kind === "translation" || claim.assumption !== undefined)) {
     candidates.push(premiseRoute(g, claim, gradedPremises));
   }
-  if (!candidates.length) return untested(claim, standing.independentCohorts);
+  if (!candidates.length) return untested(claim, independentCohorts);
 
   const best = candidates.reduce((a, b) => (b.index < a.index ? b : a));
   const ledger = [...best.ledger];
@@ -167,11 +168,11 @@ function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
       index = weakestIndex;
     }
   }
-  return { claim: claim.id, tier: tierAt(index), start: tierAt(best.start), basis: best.basis, primaryLines: best.primary, independentCohorts: standing.independentCohorts, ledger };
+  return { claim: claim.id, tier: tierAt(index), start: tierAt(best.start), basis: best.basis, primaryLines: best.primary, independentCohorts: independentCohorts, ledger };
 }
 
 /** One body of evidence: the supporting lines of one design level, each result once. */
-function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], resultLines: EvidenceLine[], start: number, independentCohorts: number): Candidate {
+function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], resultLines: EvidenceLine[], start: number, independentCohorts: number, doubts: Doubt[]): Candidate {
   const seen = new Set<string>();
   const primary = lines.filter(l => !seen.has(l.result!) && seen.add(l.result!));
   const primaryIds = primary.map(l => l.result!);
@@ -181,7 +182,6 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
     reason: basis === "randomized" ? "randomized evidence starts high"
       : basis === "prognostic-cohort" ? `cohorts measuring a ${claim.kind} start high` : "observational evidence for an effect starts low",
   }];
-  const doubts = g.doubts(claim);
   const doubtsOn = (rid: string) => doubts.filter(d => d.on.result === rid);
   const taken = new Set<GradeDomain>();
 
@@ -193,9 +193,14 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   // estimate (more events answer an interim's imprecision) or, for the analysis's limitations, a clean analysis of the
   // claim's own people (a prespecified whole-trial line answers a post-hoc look at the same trial). A crossover-adjusted
   // model answers nothing (`model-based`).
+  const gapsPer = primary.map(l => g.lineGaps(claim, l));
+  const onContrast = primary.filter((_, i) => !gapsPer[i].some(gap =>
+    gap.key === "intervention" || gap.key === "comparator" || gap.key === "regimen"));
+  // An endpoint match in another treatment comparison cannot displace evidence on the claim's own comparison.
+  const comparable = onContrast.length ? onContrast : primary;
   const family = endpointFamily(claim.outcome?.endpoint);
-  const onFamily = family === undefined ? primary : primary.filter(l => endpointFamily(g.endpointOf(l.result!)) === family);
-  const judged = onFamily.length ? onFamily : primary;
+  const onFamily = family === undefined ? comparable : comparable.filter(l => endpointFamily(g.endpointOf(l.result!)) === family);
+  const judged = onFamily.length ? onFamily : comparable;
   const familyBound = onFamily.length > 0 && family !== undefined;
   const laterCut = (later: string, earlier: string) => {
     const seenCut = new Set<string>([earlier]);
@@ -228,7 +233,6 @@ function gradeBody(g: ArgumentGraph, claim: Claim, lines: EvidenceLine[], result
   judge("imprecision", d => IMPRECISION.has(doubtSuffix(d)) && !(doubtSuffix(d) === "imprecise" && d.advisory));
 
   // Indirectness: two steps when every primary line measured other people or other treatments.
-  const gapsPer = primary.map(l => g.lineGaps(claim, l));
   if (gapsPer.every(x => x.length > 0)) {
     const serious = gapsPer.every(x => x.some(gp => gp.population?.kind === "differs" || gp.key === "intervention" || gp.key === "comparator" || gp.key === "regimen"));
     const keys = [...new Set(gapsPer.flat().map(gp => gp.key))].sort();

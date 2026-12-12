@@ -5,6 +5,7 @@
  * the pre-merge copies of any record two spikes both define. `scripts/audit.test.ts` checks that this
  * list matches the files on disk, so a new spike cannot be missed silently.
  */
+import indolentMantleLymphomaPapers from "../src/data/spikes/indolent-mantle-lymphoma-papers";
 import type { Spike } from "../src/data/spikes";
 import nsclc from "../src/data/spikes/nsclc";
 import prostate from "../src/data/spikes/prostate";
@@ -160,6 +161,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "urothelial-treatment-papers": urothelialTreatmentPapers,
   "breast-radiotherapy-papers": breastRadiotherapyPapers,
   "myeloma-treatment-papers": myelomaTreatmentPapers,
+  "indolent-mantle-lymphoma-papers": indolentMantleLymphomaPapers,
   "hcc-papers": hccPapers,
   "breast-survivorship-papers": breastSurvivorshipPapers,
   "ingestion-backfill-wave9-heme-gynae-papers": ingestionBackfillWave9HemePapers,

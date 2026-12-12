@@ -30,9 +30,9 @@ type Line = NonNullable<ClaimInput["evidence"]>[number];
 function report(slice: SliceAddition, situation: Situation, comparison: Comparison) {
   const { intervention, comparator, regimen } = comparison;
   return (results: string[], endpoint: Endpoint, kind: ClaimInput["kind"], statement: string,
-    limit: string, inference: Line["inference"] = "rate-description", applicability: Line["applicability"] = {}) => {
+    limit: string, inference: Line["inference"] = "rate-description", applicability: Line["applicability"] = {}, assay?: string) => {
     const id = results[0] + "-claim";
-    for (const result of results) slice.bindings.push({ result, population: situation, endpoint, ...comparison });
+    for (const result of results) slice.bindings.push({ result, population: situation, endpoint, ...comparison, ...(assay ? { assay } : {}) });
     slice.claims.push({
       id, kind, statement, situation, intervention, comparator, regimen, outcome: { endpoint },
       evidence: results.map((result, i) => ({
@@ -52,7 +52,8 @@ const cm = report(gastric, negative, { ...arms.cm, comparatorKind: "active" });
 const interim = "The trial tested these cutoffs at the interim survival analysis. The tests cannot establish that an individual below either cutoff would have no benefit.";
 cm(["gge-cm-os-interaction-5", "gge-cm-os-interaction-1"], "overall-survival", "effect",
   "The survival effect of adding nivolumab to chemotherapy differed across a PD-L1 combined positive score cutoff of 5 (interaction P = 0.0107). The test at a cutoff of 1 did not show a clear difference (P = 0.2041).",
-  interim, "randomized-subgroup", { immature: interim, analysis: "These prespecified exploratory tests used a separate interaction threshold." });
+  interim, "randomized-subgroup", { immature: interim, analysis: "These prespecified exploratory tests used a separate interaction threshold." },
+  "Dako PD-L1 IHC 28-8 pharmDx");
 cm(["gge-cm-initial-stop"], "treatment-discontinuation", "safety",
   "At the first report, treatment-related side effects led 36% on nivolumab plus chemotherapy and 24% on chemotherapy to stop at least one component.",
   "Patients could continue other components of the regimen after stopping one.");

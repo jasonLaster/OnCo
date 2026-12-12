@@ -32,6 +32,7 @@ const endocrine: DecisionOptionInput[] = [
   {
     id: "mhrpos-elacestrant", label: "Elacestrant for ER-positive, ESR1-mutated disease", appliesTo: esr1, intervention: ["elacestrant"],
     argumentsFor: [arg("elacestrant-pfs", "EMERALD compared elacestrant with endocrine monotherapy after CDK4/6 treatment.")],
+    argumentsAgainst: [arg("emerald-survival", "The interim EMERALD analysis did not establish an overall survival gain.")],
     uncertainties: ["mhrpos-no-dual-comparison"],
   },
   {

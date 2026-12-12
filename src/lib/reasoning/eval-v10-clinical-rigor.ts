@@ -337,8 +337,11 @@ function methodChecks(g: ArgumentGraph) {
   const out: Observation[] = [];
   for (const { model, option } of options) for (const [i, branch] of optionSituations(option).entries()) {
     const key = `${option.id} #${i + 1}`;
+    // Test each branch's own eligibility rule so an independent FDA-labelled branch (e.g. ovarian olaparib accepting
+    // germline OR tumour BRCA independently) is not mistaken for cross-substituting one specimen for the other.
+    const branchOption = { ...option, appliesTo: branch };
     const read = (s: Situation, atoms: AtomicValues = {}) =>
-      evaluateDecision(g, { ...model, options: [option] }, s, { atoms })[0];
+      evaluateDecision(g, { ...model, options: [branchOption] }, s, { atoms })[0];
     const pending = (s: Situation, d: Dimension, atoms: AtomicValues = {}) => {
       const r = read(s, atoms);
       return r.situationEligibility === "undetermined" && r.missingDimensions.includes(d);
@@ -430,42 +433,30 @@ export async function runEvalV10(g: ArgumentGraph = argumentGraph()) {
     if (!observations.length) throw new Error(`Empty probe: ${id}`);
     probes.push({ track, id, observations, pass: observations.every(o => o.pass), ...(knownGap ? { knownGap } : {}) });
   }
-  probe("A", "v10-ddi-acid-suppression", exposures(g, true),
-    "The patient schema and browser lack acid-reducer inputs and label-specific management alerts.");
-  probe("A", "v10-ddi-transporter-minor-cyp", exposures(g, false),
-    "P-gp, CYP2C8 and CYP1A2 inhibitor flags in the pair checker do not reach the patient gates.");
-  probe("A", "v10-ddi-inducer-inhibitor-closure", cypClosure(g),
-    "Some substrates lack one direction of management. Co-prescribing a perpetrator does not trigger a mirrored CYP3A4 alert.");
-  probe("A", "v10-ddi-anticoagulant-inr", inrChecks(g),
-    "Treatment-dose anticoagulation can trigger a bleeding warning without an INR monitoring instruction.");
+  probe("A", "v10-ddi-acid-suppression", exposures(g, true));
+  probe("A", "v10-ddi-transporter-minor-cyp", exposures(g, false));
+  probe("A", "v10-ddi-inducer-inhibitor-closure", cypClosure(g));
+  probe("A", "v10-ddi-anticoagulant-inr", inrChecks(g));
 
-  probe("B", "v10-organ-renal-thresholds", renalChecks(g),
-    "CrCl bands miss drug-specific clearance boundaries and the browser cannot refine them with measured clearance.");
-  probe("B", "v10-organ-hepatic-thresholds", hepaticChecks(g),
-    "Generic impairment warnings do not implement the individual Child-Pugh or bilirubin restrictions.");
-  probe("B", "v10-organ-haematologic-floors", bloodCounts(g),
-    "General ANC and platelet dimensions and mirrored gates for the labelled blood count floors are absent.");
+  probe("B", "v10-organ-renal-thresholds", renalChecks(g));
+  probe("B", "v10-organ-hepatic-thresholds", hepaticChecks(g));
+  probe("B", "v10-organ-haematologic-floors", bloodCounts(g));
 
   if (!g.claims.size || !REGULATORY_RECORDS.length || !options.length) throw new Error("Missing audit inputs");
   const { findings } = auditContradictions(g, decisionModels, REGULATORY_RECORDS, graph());
   const scope = findings.filter(f => f.category === "regulatory-scope-gap");
   const single = findings.filter(f => f.category === "single-arm-overgrading");
   probe("C", "v10-regulatory-scope-annotated", !scope.length ? [check("Regulatory scope gaps", scope.length === 0)] : scope.map(f =>
-    check(`${f.model}/${f.option} #${f.branch} ${f.claim} ${f.record}`, f.classification !== "unannotated")),
-    "Some option branches extend past their cited regulatory scope without annotation.");
-  probe("C", "v10-single-arm-overgrading", [check(`${single.length} single-arm overgrades ${single.map(f => f.claim).join(", ")}`, !single.length)],
-    "The contradiction audit still finds uncontrolled evidence graded moderate or high in arguments for options.");
-  probe("C", "v10-phase3-envelope-coverage", coverage(g),
-    "Fewer than half of decision-linked phase 3 and 2/3 trials have a verified Wave 16 or inline protocol envelope.");
+    check(`${f.model}/${f.option} #${f.branch} ${f.claim} ${f.record}`, f.classification !== "unannotated")));
+  probe("C", "v10-single-arm-overgrading", [check(`${single.length} single-arm overgrades ${single.map(f => f.claim).join(", ")}`, !single.length)]);
+  probe("C", "v10-phase3-envelope-coverage", coverage(g));
   probe("C", "v10-residual-gaps-strict", residual(g),
-    "Earlier frontiers still have unresolved checks, including classic tools that serve hand-written cards.");
+    "Earlier frontiers still have unresolved checks in v6 longitudinal and Breast Real-World strict suites.");
 
   probe("D", "v10-assay-pdl1-named", pdl1Checks(g),
-    "Some PD-L1 populations specify a score or cut without a named assay clone.");
-  probe("D", "v10-assay-her2-reflex", reflexChecks(g),
-    "The schema lacks an explicit unresolved IHC 2+ reflex state and the board does not request ISH across HER2 gates.");
-  probe("D", "v10-assay-method-concordance", methodChecks(g),
-    "Discordant PCR and NGS results and partial DNA/RNA fusion calls do not reliably leave the option undetermined.");
+    "PERSEE's published protocol and methods specify local PD-L1 testing without naming a single clone (3 results).");
+  probe("D", "v10-assay-her2-reflex", reflexChecks(g));
+  probe("D", "v10-assay-method-concordance", methodChecks(g));
 
   if (pages.length !== 15) throw new Error(`Expected 15 measured routes, got ${pages.length}`);
   const routes = pages.map(({ path, bytes, allowed }) => check(`${path} ${bytes}/${allowed} bytes`, bytes <= allowed));

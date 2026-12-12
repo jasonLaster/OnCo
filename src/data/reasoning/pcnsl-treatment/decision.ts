@@ -97,7 +97,10 @@ export const decisions: DecisionModelInput[] = [{
       id: "pcnsl-alliance-asct", label: "Carmustine and thiotepa with transplant in the Alliance study",
       appliesTo: s.responding(s.alliance), intervention: arms.alliance.intervention, conflictsWith: ["pcnsl-ea"],
       argumentsFor: [reason("alliance-pfs", "Disease control favoured the transplant plan from assignment before induction.")],
-      argumentsAgainst: [landmark],
+      argumentsAgainst: [
+        landmark,
+        reason("alliance-os", "No clear overall survival difference was established between the planned consolidation strategies."),
+      ],
     },
     {
       id: "pcnsl-ea", label: "Etoposide and cytarabine consolidation without transplant",

@@ -25,6 +25,7 @@ const secondLine: DecisionOptionInput[] = ["docetaxel", "paclitaxel"].map(taxane
   argumentsFor: [
     { claim: "mher2-db03-pfs", summary: "Longer progression-free survival than T-DM1 after trastuzumab and a taxane." },
     { claim: "mher2-db03-os", summary: "Longer survival in the same trial. Prior HER2 antibody-drug conjugates were excluded." },
+    { claim: "mher2-db03-median", summary: "Median overall survival remained longer with T-DXd in the exploratory follow-up update." },
   ],
   argumentsAgainst: [{ claim: "mher2-db03-ild", summary: "Lung inflammation was more common with T-DXd." }],
   conflictsWith: [taxane === "docetaxel" ? "mher2-tdxd-after-paclitaxel" : "mher2-tdxd-after-docetaxel", "mher2-tucatinib-clear", "mher2-tucatinib-stable", "mher2-after-tdxd"],

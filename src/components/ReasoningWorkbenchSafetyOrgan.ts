@@ -32,6 +32,11 @@ export const organRulesLite: OrganRules = {
     eribulin: { kind: "crcl", through: 49 },
     pluvicto: { kind: "crcl", below: 50 },
     bleomycin: { kind: "crcl", below: 50 },
+    mitotane: { kind: "severe" },
+    pralatrexate: { kind: "severe" },
+    belinostat: { kind: "crcl", through: 59 },
+    vorasidenib: { kind: "crcl", through: 40 },
+    "brentuximab-vedotin": { kind: "crcl", below: 30 },
   },
   liver: {
     osimertinib: grades("C"), erlotinib: { kind: "doubled" }, gefitinib: grades("C"),
@@ -45,6 +50,8 @@ export const organRulesLite: OrganRules = {
     everolimus: grades("ABC"), docetaxel: { kind: "above-uln" },
     doxorubicin: { kind: "umol", ranges: [[20, 50], [50, 85]] },
     trabectedin: grades("BC", true), eribulin: grades("AB"),
+    mitotane: grades("ABC", true), romidepsin: grades("BC"), vorinostat: grades("ABC"),
+    belinostat: grades("BC", true), vorasidenib: grades("C"), "brentuximab-vedotin": grades("BC"),
   },
   counts: {
     zynlonta: { anc: hold(1000), platelets: hold(50000) },

@@ -41,6 +41,7 @@ const options: DecisionOptionInput[] = [
       reason("eu-label-nivolumab", "The EU authorisation covers only a score of 5 or more."),
       reason("nice-ta857", "NICE recommends it only for a score of 5 or more, and only on the commercial arrangement."),
       reason("cm-cps0-label", "For a score below 1 the label's exploratory estimate had an interval that included no difference."),
+      reason("cm-os-interaction-5-claim", "The interim survival effect differed across the PD-L1 combined positive score cutoff of five."),
       reason("overlap", "Where both markers are positive, separate trials cannot rank the options.")],
     uncertainties: ["gge-no-zol-vs-cm"], conflictsWith: alternatives("gge-nivolumab"),
   },

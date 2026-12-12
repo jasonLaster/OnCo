@@ -22,6 +22,7 @@ export const decisions: DecisionModelInput[] = [{
         arg("echelon-pfs", "Brentuximab vedotin with CHP delayed progression or death overall. Most participants had systemic anaplastic large cell lymphoma. The benefit for other types is less certain."),
         arg("echelon-os", "More people were alive at five years in the exploratory follow-up."),
       ],
+      argumentsAgainst: [arg("echelon-os-histology", "Subtype survival estimates lacked a formal interaction test in exploratory follow-up.")],
     },
     {
       id: id("chop"), label: "CHOP in the first-line CD30-positive comparison",

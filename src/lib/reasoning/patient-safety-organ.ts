@@ -12,6 +12,7 @@ function renalRule(text: string): RenalRule | undefined {
   const kind = cut[2].toLowerCase() === "egfr" ? "egfr" : "crcl";
   if (cut[1] || cut[3]) return { kind, below: Number(cut[4]) };
   if (cut[5]) return { kind, through: Number(cut[5]) };
+  if (/\bor lower\b/i.test(text.slice(cut.index))) return { kind, through: Number(cut[4]) };
 }
 
 function liverRule(text: string): LiverRule | undefined {

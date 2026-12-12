@@ -36,6 +36,7 @@ export const decisions: DecisionModelInput[] = [{
       id: "wm-ibrutinib-rituximab", label: "Ibrutinib with rituximab as first treatment", appliesTo: first, intervention: arms.innovate.intervention,
       argumentsFor: [reason("wm-innovate-pfs", "Adding ibrutinib delayed progression compared with placebo and rituximab. Overall survival benefit remains unproven.")],
       argumentsAgainst: [
+        reason("wm-innovate-os", "The final iNNOVATE analysis did not establish an overall survival difference."),
         reason("wm-innovate-af", "Severe atrial fibrillation was more frequent with the combination."),
         reason("wm-innovate-flare", "IgM levels can rise suddenly with rituximab. This flare was less common when ibrutinib was added."),
         reason("wm-innovate-bleeding", "Major bleeding occurred in both groups at the same reported rate."),

@@ -677,6 +677,12 @@ export const DIMENSIONS = {
   accStage: ["i-ii", "iii"],
   /** Whether platinum-based chemotherapy has been given, which the avelumab cohort required. */
   accPriorPlatinum: ["given", "not-given"],
+  // Primary CNS lymphoma. Age and fitness are independent. Induction history matters at consolidation.
+  pcnslSetting: ["untreated", "consolidation", "relapsed-refractory"],
+  pcnslAge: ["under-18", "18-59", "60", "61-64", "65", "66-70", "71-75", "over-75"],
+  pcnslFitness: ["transplant-fit", "methotrexate-without-transplant", "unfit-for-methotrexate"],
+  pcnslInduction: ["matrix", "mtx-ara-c", "r-mtx-ara-c", "r-mbvp-r-ara-c", "mtr-ara-c", "r-mpv", "mtx-with-or-without-ifosfamide"],
+  pcnslResponse: ["partial-or-complete", "stable", "progression"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1096,6 +1102,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   accKi67: { cancers: ["adrenocortical"] },
   accStage: { cancers: ["adrenocortical"] },
   accPriorPlatinum: { cancers: ["adrenocortical"] },
+  pcnslSetting: { cancers: ["primary-cns-lymphoma"] },
+  pcnslAge: { cancers: ["primary-cns-lymphoma"] },
+  pcnslFitness: { cancers: ["primary-cns-lymphoma"] },
+  pcnslInduction: { cancers: ["primary-cns-lymphoma"] },
+  pcnslResponse: { cancers: ["primary-cns-lymphoma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

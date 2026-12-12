@@ -313,3 +313,143 @@ describe("the card as the reader sees it", () => {
     expect(out).toContain("Imprecision");
   });
 });
+
+describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
+  const metastaticOnly = (phase?: string[]) => !!phase?.length && phase.every((v) => /metastatic|advanced/.test(v));
+  const html = (card: ReasoningCard) => renderToStaticMarkup(createElement(AskReasoningCard, { card }));
+
+  it("1. a metastatic claim never answers a question about early disease, pregnancy or fertility", () => {
+    expect(ask("Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?", "side-effects")).toBeUndefined();
+    for (const q of [
+      "Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?",
+      "Can I have a baby after early breast cancer and endocrine therapy?",
+      "fertility after abemaciclib for early breast cancer",
+      "endocrine therapy sequence after curative surgery for breast cancer",
+      "abemaciclib early breast cancer",
+    ]) {
+      const card = ask(q);
+      for (const c of [...(card?.claims ?? []), ...(card?.optionClaims ?? [])]) expect(metastaticOnly(c.phase), `${q} -> ${c.id}`).toBe(false);
+      if (card?.comparison) expect(metastaticOnly(card.comparison.phase), q).toBe(false);
+    }
+  });
+
+  it("2. a comparison card is never empty: olaparib against capecitabine shows what each option rests on", () => {
+    const card = must("Olaparib versus capecitabine for BRCA-mutated residual breast cancer");
+    expect(card.comparison).toMatchObject({ modelId: "tnbc-residual-adjuvant-decision", relation: "incomparable" });
+    expect(card.claims.length + (card.optionClaims?.length ?? 0)).toBeGreaterThan(0);
+    const sides = card.optionClaims!.map((c) => (c.core ?? c.drugs).includes("olaparib") ? "olaparib" : (c.core ?? c.drugs).includes("capecitabine") ? "capecitabine" : "?");
+    expect(sides.sort()).toEqual(["capecitabine", "olaparib"]);
+    // Each option's claim is about that option alone, in the post-neoadjuvant setting of the comparison.
+    for (const c of card.optionClaims!) {
+      expect(c.drugs.includes("olaparib") && c.drugs.includes("capecitabine"), c.id).toBe(false);
+      expect(c.phase ?? ["post-neoadjuvant"], c.id).toContain("post-neoadjuvant");
+    }
+    const out = html(card);
+    expect(out).toContain("Each option on its own");
+    expect(out).toContain("not a comparison between them");
+    // And across every pair of drugs any decision model holds, a card that rests on a comparison has something under it.
+    for (const c of index.comparisons.slice(0, 200)) {
+      const q = `${index.names[c.drugsA[0]] ?? c.drugsA[0]} versus ${index.names[c.drugsB[0]] ?? c.drugsB[0]}`;
+      const got = ask(q, "compare");
+      if (got?.comparison) {
+        const said = got.claims.length + (got.optionClaims?.length ?? 0) + (got.comparison.untestedWarning?.claims.length ?? 0) + (got.comparison.safetyClaims?.length ?? 0) + got.comparison.headToHeadClaims.length;
+        expect(said, q).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("3. pathologic complete response and the neoadjuvant backbone never reach a residual-disease claim", () => {
+    for (const q of [
+      "Does pCR after neoadjuvant carboplatin improve survival in TNBC?",
+      "pathologic complete response with pembrolizumab in triple negative breast cancer",
+      "carboplatin neoadjuvant triple negative breast cancer survival",
+      "anthracycline neoadjuvant chemotherapy survival in HER2 breast cancer",
+      "Does adding carboplatin improve survival in triple-negative breast cancer?",
+    ]) {
+      for (const c of ask(q)?.claims ?? []) {
+        expect(c.phase?.every((v) => v === "post-neoadjuvant") ?? false, `${q} -> ${c.id}`).toBe(false);
+        expect(/\bresidual\b/i.test(c.statement) && !/complete response|\bpCR\b/i.test(c.statement), `${q} -> ${c.id}`).toBe(false);
+      }
+    }
+    expect(ask("Does pCR after neoadjuvant carboplatin improve survival in TNBC?")!.claims.map((c) => c.id)).not.toContain("capecitabine-effect-carries-over-after-io");
+    // The residual-disease question itself still reaches the residual-disease claims.
+    expect(must("capecitabine after pembrolizumab in TNBC").claims[0].id).toBe("no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab");
+  });
+
+  it("4. a pair of options from two phases is not a choice: first-line ipilimumab-nivolumab, not the adjuvant option", () => {
+    const card = must("nivolumab plus ipilimumab versus pembrolizumab plus axitinib in RCC", "compare");
+    expect(card.comparison!.modelId).toBe("rcc-treatment-decision");
+    expect([card.comparison!.labelA, card.comparison!.labelB].sort()).toEqual(["Nivolumab plus ipilimumab (CheckMate 214)", "Pembrolizumab plus axitinib (KEYNOTE-426)"]);
+    expect(card.comparison!.crossPhase).toBeUndefined();
+    expect(card.comparison!.phase).toEqual(["metastatic-first-line"]);
+    // Asked as a sequence, the adjuvant option is the one meant.
+    const seq = ask("pembrolizumab plus axitinib after adjuvant nivolumab in RCC");
+    if (seq?.comparison) expect([seq.comparison.labelA, seq.comparison.labelB].join(" ")).toMatch(/Adjuvant nivolumab/);
+    // No cross-phase pair is ever chosen without a word asking for a sequence.
+    for (const c of index.comparisons.filter((x) => x.crossPhase)) {
+      const q = `${c.drugsA.map((d) => index.names[d]).join(" plus ")} versus ${c.drugsB.map((d) => index.names[d]).join(" plus ")}`;
+      expect(ask(q, "compare")?.comparison?.crossPhase, q).toBeUndefined();
+    }
+  });
+
+  it("5. no internal id reaches the reader: notes name the trial, year and PMID, and the card cites trials and papers", () => {
+    const resultIds = [...g.results.keys()];
+    for (const c of index.claims.filter((x) => x.supersededNote)) {
+      for (const rid of resultIds) expect(c.supersededNote!.includes(rid), `${c.id}: ${rid}`).toBe(false);
+      expect(c.supersededNote!, c.id).toMatch(/^Cites the (\d{4} )?report/);
+      expect(c.supersededNote!, c.id).toMatch(/PMID \d+/);
+    }
+    for (const q of ["ADAURA overall survival", "KATHERINE T-DM1", "CHAARTED overall survival", "T-DXd vs T-DM1 in HER2 breast cancer", "capecitabine after pembrolizumab in TNBC"]) {
+      const card = must(q);
+      const out = html(card);
+      expect(out, q).not.toContain("<code>");
+      for (const c of [...card.claims, ...card.questions]) expect(out.includes(`>${c.id}<`), `${q}: ${c.id}`).toBe(false);
+      for (const rid of resultIds) expect(out.includes(rid), `${q}: ${rid}`).toBe(false);
+    }
+    const adaura = must("ADAURA overall survival");
+    expect(adaura.supersessionNote).toContain("Cites the 2023 report of ADAURA (PMID 37272535), an earlier cut; the latest is the 2026 report (PMID 42732874).");
+    const out = html(adaura);
+    expect(out).toContain('href="/trials/adaura/"');
+    expect(out).toContain('href="https://pubmed.ncbi.nlm.nih.gov/42732874/"');
+  });
+
+  it("6a. one drug, a cancer and what is asked of the evidence is enough; one drug and a cancer alone is not", () => {
+    const ids = (q: string) => must(q).claims.map((c) => c.id);
+    expect(ids("abemaciclib early breast cancer").every((id) => id.startsWith("hrpos-"))).toBe(true);
+    expect(ids("abemaciclib early breast cancer")).toContain("hrpos-abemaciclib-idfs-node-positive");
+    expect(ids("daratumumab survival myeloma")).toContain("mm-maia-os");
+    expect(ids("temozolomide older glioblastoma")).toContain("gbm-perry-os");
+    expect(ids("olaparib safe with radiotherapy")).toEqual(["olaparib-with-radiotherapy-skin"]);
+    // Still silent: a drug and a cancer with nothing asked of them, and side-effect questions that share only "side effects".
+    expect(ask("osimertinib in lung cancer")).toBeUndefined();
+    expect(ask("If I do not carry a BRCA variant, is capecitabine an option for me, for how long, and what are the side effects?", "side-effects")).toBeUndefined();
+    // "Card" is an ordinary word: an alert card is not the CARD trial, which is still reached by its own name.
+    expect(ask("Which immune-related side effects should I watch for, which can be permanent, and what is on the alert card?", "side-effects")).toBeUndefined();
+    expect(must("CARD trial cabazitaxel survival").matched.trials).toEqual(["card"]);
+  });
+
+  it("6b. a trial whose headline result a later cut replaced shows the head cut, and says when OnCo's summary is behind", () => {
+    const expected: Array<[string, string, string]> = [
+      ["ADAURA overall survival", "adaura", "HR 0.52 (95% CI 0.39 to 0.71)"],
+      ["KATHERINE T-DM1", "katherine", "HR 0.54 (95% CI 0.44 to 0.66)"],
+      ["CHAARTED overall survival", "chaarted", "HR 0.78 (95% CI 0.66 to 0.93)"],
+      ["EV-302 survival", "ev-302", "HR 0.51 (95% CI 0.43 to 0.61)"],
+    ];
+    for (const [q, trial, figure] of expected) {
+      const card = must(q);
+      const o = card.outcomes?.find((x) => x.trialId === trial);
+      expect(o, q).toBeDefined();
+      expect(o!.cuts.map((c) => c.figure), q).toContain(figure);
+      expect(o!.updatedNote, q).toMatch(/^Updated data cut: OnCo's summary of /);
+      const out = html(card);
+      expect(out, q).toContain(figure);
+      expect(out, q).toContain("Updated data cut");
+    }
+    expect(must("ADAURA overall survival").outcomes![0].updatedNote).toBe("Updated data cut: OnCo's summary of ADAURA still quotes 0.49 (2023 report), where the latest cut gives overall survival HR 0.52 (95% CI 0.39 to 0.71) in 2026.");
+    // Every outcome in the index is the engine's head cut, with what it replaced.
+    for (const [trial, o] of Object.entries(index.outcomes ?? {})) {
+      expect(o.cuts.some((c) => c.replaces?.length), trial).toBe(true);
+      for (const s of o.stale ?? []) expect(o.cuts[s.head], trial).toBeDefined();
+    }
+  });
+});

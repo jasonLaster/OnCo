@@ -13,7 +13,7 @@ const baseline = [
   // decision    claims            lineage           Ask
   ["11111111", "1111111101101",  "11111110110111", "101"], // Q1
   ["10000",    "11110000",       "111110000",      "111"], // Q2
-  ["11000",    "1111000",        "11110",          "001"], // Q3
+  ["11000",    "1111000",        "11110",          "101"], // Q3 (Q3.1 fixed by Wave 7G optionClaims)
   ["000",      "00",             "00",             "001"], // Q4
   ["00",       "00001000000",    "00001000000",    "001"], // Q5 (GeparSixto 30335131 landed in Wave 6G)
   ["00",       "1000000",        "1100000000",     "001"], // Q6
@@ -67,7 +67,7 @@ describe("Real-world clinical questions", () => {
       expect(r.passed).toBe(r.score === 1);
     }
     expect(report.score).toBe(report.results.reduce((sum, r) => sum + r.score, 0) / 15);
-    expect(report.score).toBeGreaterThanOrEqual(0.328);
+    expect(report.score).toBeGreaterThanOrEqual(0.348);
     expect(report.strictPassRate).toBe(report.results.filter(r => r.passed).length / 15);
     expect(report.newDefects).toEqual([]);
   });

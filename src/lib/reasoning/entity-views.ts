@@ -1,12 +1,15 @@
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
-import { routeFor } from "@/lib/kinds";
 import { COMPILED_DECISION_TOOLS, toolById } from "@/lib/decision-tools";
-import type { PaperResult } from "@/lib/paper-result";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs } from "./intervention";
 import type { ClosureGap, GradeEntry, GradeTier, ResolutionTarget, TrialFreshness } from "./reasoner";
+import { cutViewFor, supersessionChainsFor, trialsOfResult, type ChainView, type CutView } from "./trial-outcomes";
+
+// The cut and chain views, and the figure formatter, are the trial-outcome engine's (src/lib/reasoning/trial-outcomes.ts):
+// one reading of a trial's data cuts for the trial page, Ask and the prose audit.
+export { figureOf, type ChainView, type CutView } from "./trial-outcomes";
 
 /**
  * WHAT THE ARGUMENT GRAPH SAYS ABOUT ONE RECORD.
@@ -51,25 +54,7 @@ export type ClaimView = {
   drugs: string[];
 };
 
-export type CutView = {
-  resultId: string;
-  pmid: string;
-  pubmedUrl: string;
-  /** The corpus paper record of this cut, when the corpus has one. */
-  paper?: { id: string; name: string; year?: number; route: string };
-  endpoint: string;
-  /** "HR 0.50 (95% CI 0.39 to 0.64)", "94.5% vs 88.3% at 3 years": the figure as the result holds it. */
-  figure: string;
-  population: string;
-  followUp?: string;
-  /** False when the paper itself calls the analysis interim or immature. */
-  final?: boolean;
-  isHead: boolean;
-};
-
 export type NullStratumView = ClosureGap & { stratumCut: CutView };
-
-export type ChainView = { endpoint: string; /** The people the latest cut counts, as its paper words them. */ population: string; cuts: CutView[] };
 
 export type TrialReasoningView = {
   trial: string;
@@ -142,7 +127,6 @@ type Index = {
   drugModels: Map<string, ModelRef[]>;
   freshness: Map<string, TrialFreshness[]>;
   closure: Map<string, ClosureGap[]>;
-  papers: Map<string, { id: string; name: string; year?: number; route: string }>;
 };
 
 let index: Index | undefined;
@@ -150,13 +134,6 @@ const caches = { trial: new Map<string, TrialReasoningView | null>(), drug: new 
 const resolutions = new Map<string, ResolutionTarget[]>();
 
 const push = <K, V>(m: Map<K, V[]>, k: K, v: V) => { const l = m.get(k); if (l) { if (!l.includes(v)) l.push(v); } else m.set(k, [v]); };
-
-/** The corpus trial ids a result belongs to: the `trial` of its cohort and of every cohort that contains it. */
-function trialsOfResult(g: ArgumentGraph, resultId: string): string[] {
-  const cohort = (g.results.get(resultId)?.result as { cohort?: string } | undefined)?.cohort;
-  if (!cohort) return [];
-  return [...new Set(g.cohortChain(cohort).map(c => g.cohorts.get(c)?.trial).filter((t): t is string => Boolean(t)))];
-}
 
 function claimView(g: ArgumentGraph, c: Claim, trials: string[]): ClaimView {
   const grade = g.gradeClaim(c.id);
@@ -177,12 +154,6 @@ function claimView(g: ArgumentGraph, c: Claim, trials: string[]): ClaimView {
 function build(): Index {
   const g = argumentGraph();
   const corpus = graph();
-
-  const papers = new Map<string, { id: string; name: string; year?: number; route: string }>();
-  for (const p of corpus.kind("paper")) {
-    const pmid = (p as { pmid?: string; pubmedIndex?: { pmid?: string } }).pmid ?? (p as { pubmedIndex?: { pmid?: string } }).pubmedIndex?.pmid;
-    if (pmid) papers.set(pmid, { id: p.id, name: p.name, year: (p as { year?: number }).year, route: routeFor(p) });
-  }
 
   const trialResults = new Map<string, string[]>();
   for (const rid of g.results.keys()) for (const t of trialsOfResult(g, rid)) push(trialResults, t, rid);
@@ -228,72 +199,10 @@ function build(): Index {
   const closure = new Map<string, ClosureGap[]>();
   for (const gap of g.citeClosure()) push(closure, gap.claim, gap);
 
-  return { g, claimViews, trialResults, trialClaims, drugClaims, cancerClaims, children, models, drugModels, freshness, closure, papers };
+  return { g, claimViews, trialResults, trialClaims, drugClaims, cancerClaims, children, models, drugModels, freshness, closure };
 }
 
 const ix = (): Index => (index ??= build());
-
-// ---------------------------------------------------------------------------------------------------------------------
-// FORMATTING
-// ---------------------------------------------------------------------------------------------------------------------
-
-const MEASURE: Record<string, string> = { "hazard-ratio": "HR", "odds-ratio": "OR", "risk-ratio": "RR", "rate-ratio": "rate ratio" };
-const num = (n: number) => String(n);
-const level = (ci: { levelPercent?: number }) => (ci.levelPercent !== undefined ? `${ci.levelPercent}% CI` : "CI");
-
-function timeText(value: number, unit: string): string {
-  const u = unit.replace(/s$/, "");
-  const short = u === "month" ? "mo" : u === "year" ? "y" : u === "week" ? "wk" : u === "day" ? "d" : u;
-  return `${num(value)} ${short}`;
-}
-
-/** The figure a result states, in the words its own fields give: nothing is computed or rounded. */
-export function figureOf(r: PaperResult): string {
-  const x = r as Record<string, unknown>;
-  const groups = Array.isArray(x.groups) ? x.groups as Record<string, unknown>[] : [];
-  switch (r.kind) {
-    case "relative-effect": {
-      const ci = r.confidenceInterval, bound = r.confidenceBound, cred = r.credibleInterval;
-      const head = `${MEASURE[r.measure] ?? r.measure} ${num(r.estimate)}`;
-      if (ci) return `${head} (${level(ci)} ${num(ci.lower)} to ${num(ci.upper)})`;
-      if (cred) return `${head} (credible interval ${num(cred.lower)} to ${num(cred.upper)})`;
-      if (bound) return `${head} (one-sided ${bound.direction} bound ${num(bound.value)})`;
-      return head;
-    }
-    case "landmark-rate": {
-      const lm = r.landmark === "time-not-stated" ? "" : ` at ${timeText(r.landmark.value, r.landmark.unit)}`;
-      const parts = groups.map(g => `${g.group}: ${g.percent !== undefined ? (g.percent === "not-estimable" ? "not estimable" : `${g.percent}%`) : `${g.proportion}`}`);
-      return parts.length ? `${parts.join("; ")}${lm}` : "rate as printed";
-    }
-    case "median-time-to-event": {
-      const parts = groups.map(g => `${g.group}: median ${typeof g.median === "number" ? timeText(g.median, r.unit) : String(g.median).replace(/-/g, " ")}`);
-      return parts.join("; ");
-    }
-    case "observed-proportion":
-      return groups.map(g => `${g.group}: ${g.numerator}/${g.denominator}`).join("; ");
-    case "reported-percentage":
-      return groups.map(g => `${g.group}: ${g.percent !== undefined ? `${g.percent}%` : "range as printed"}`).join("; ");
-    default:
-      return String(r.kind).replace(/-/g, " ");
-  }
-}
-
-function followUpOf(r: PaperResult): string | undefined {
-  const f = (r as { followUp?: { statistic: string; value: number; unit: string } }).followUp;
-  return f ? `${f.statistic} follow-up ${timeText(f.value, f.unit)}` : undefined;
-}
-
-function cutView(i: Index, rid: string, isHead: boolean): CutView {
-  const cited = i.g.results.get(rid)!;
-  const r = cited.result as PaperResult & { endpoint?: string; population?: string; maturity?: { final?: boolean }; analysis?: string };
-  return {
-    resultId: rid, pmid: cited.pmid, pubmedUrl: `https://pubmed.ncbi.nlm.nih.gov/${cited.pmid}/`, paper: i.papers.get(cited.pmid),
-    endpoint: r.endpoint ?? String(r.kind), figure: figureOf(cited.result), population: r.population ?? "",
-    followUp: followUpOf(cited.result),
-    final: r.maturity?.final !== undefined ? r.maturity.final : r.analysis === "interim" ? false : undefined,
-    isHead,
-  };
-}
 
 // ---------------------------------------------------------------------------------------------------------------------
 // VIEWS
@@ -309,25 +218,11 @@ export function trialReasoningView(trialId: string): TrialReasoningView | null {
   if (!results.length && !claimIds.length) { caches.trial.set(trialId, null); return null; }
 
   const inTrial = new Set(results);
-  const supersedes = (rid: string) => (i.g.results.get(rid)?.result as { supersedes?: string } | undefined)?.supersedes;
-  const chains: ChainView[] = [];
-  for (const head of results) {
-    if (i.g.supersededBy(head)) continue;
-    const path = [head];
-    for (let e = supersedes(head); e && !path.includes(e) && i.g.results.has(e); e = supersedes(e)) path.push(e);
-    path.reverse();
-    // A result no later cut replaces and that replaces none is a single estimate, not a timeline; the claims that cite it state it.
-    if (path.length < 2) continue;
-    const cuts = path.map(rid => cutView(i, rid, rid === head));
-    chains.push({ endpoint: cuts[cuts.length - 1].endpoint, population: cuts[cuts.length - 1].population, cuts });
-  }
-  // The same trial's chains in the order their latest cut was published, then by name, so the page does not shuffle.
-  const latestYear = (c: ChainView) => c.cuts[c.cuts.length - 1].paper?.year ?? 0;
-  chains.sort((a, b) => b.cuts.length - a.cuts.length || latestYear(b) - latestYear(a) || a.endpoint.localeCompare(b.endpoint));
+  const chains: ChainView[] = supersessionChainsFor(trialId, { g: i.g });
 
   const claims = claimIds.map(id => i.claimViews.get(id)!).sort(byTier);
   const closure = claimIds.flatMap(id => i.closure.get(id) ?? []).filter(gap => gap.trials.includes(trialId) || inTrial.has(gap.cited))
-    .map(gap => ({ ...gap, stratumCut: cutView(i, gap.stratum, true) }));
+    .map(gap => ({ ...gap, stratumCut: cutViewFor(gap.stratum, true, { g: i.g }) }));
   const view: TrialReasoningView = {
     trial: trialId, supersessionChains: chains, claims,
     freshnessAlerts: i.freshness.get(trialId) ?? [], uncitedNullStrata: closure,

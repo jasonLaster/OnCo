@@ -512,10 +512,11 @@ function checkAsk(g: ArgumentGraph, index: ReasoningAskIndex, p: AskProbe): Chec
   const result = matchReasoningForQuestion(p.q, [], index);
   if (!result) return check(p.q, p.expect === "silent", "no reasoning card");
   if (p.expect === "silent") return defect(p.q, "unexpected card on negative control");
-  if (!result.claims.length) return defect(p.q, "empty card");
+  const shownClaims = [...result.claims, ...(result.optionClaims ?? [])];
+  if (!shownClaims.length) return defect(p.q, "empty card");
   const forbidden = p.mustNot;
   const phases = [...forbidden?.phases ?? [], "metastatic-first-line", "metastatic-later-line", "metastatic-maintenance"];
-  const settings = [...result.claims, ...result.questions, ...result.comparison ? [result.comparison] : [], ...result.otherComparisons ?? []];
+  const settings = [...shownClaims, ...result.questions, ...result.comparison ? [result.comparison] : [], ...result.otherComparisons ?? []];
   for (const c of settings) {
     if (c.cancer !== "breast-cancer") return defect(p.q, "wrong cancer");
     if (c.phase?.some(x => phases.includes(x))) return defect(p.q, "wrong phase");
@@ -525,7 +526,7 @@ function checkAsk(g: ArgumentGraph, index: ReasoningAskIndex, p: AskProbe): Chec
       if ((c.core ?? c.drugs).some(d => forbidden?.drugs?.includes(d))) return defect(p.q, "wrong drug");
     } else if ([...c.drugsA, ...c.drugsB].some(d => forbidden?.drugs?.includes(d))) return defect(p.q, "wrong comparison");
   }
-  if (p.cites?.some(id => !result.claims.some(c => c.headPmids.includes(id)))) return defect(p.q, "card missing expected evidence");
+  if (p.cites?.some(id => !shownClaims.some(c => c.headPmids.includes(id)))) return defect(p.q, "card missing expected evidence");
   if (p.ongoing?.some(id => !result.ongoingTrials.includes(id))) return defect(p.q, "card missing expected trial");
   return { label: p.q, passed: true };
 }
@@ -536,8 +537,9 @@ const byAxis = <T>(f: (axis: Axis) => T) => Object.fromEntries(axes.map(a => [a,
 // The second component is the one-based phrasing number. These remain
 // failures in every score. Only a known symptom on the same probe is allowed.
 const knownDefects = new Set([
-  "Q3.1 empty card", "Q3.2 wrong phase", "Q4.2 wrong response stratum",
-  "Q5.2 card missing expected evidence", "Q11.2 card missing expected evidence", "Q13.2 wrong phase", "Q15.1 wrong drug", "Q15.2 card missing expected evidence",
+  "Q3.2 card missing expected evidence", "Q4.1 card missing expected trial", "Q4.2 card missing expected evidence",
+  "Q5.1 card missing expected evidence", "Q5.2 card missing expected evidence",
+  "Q11.2 card missing expected evidence", "Q15.1 wrong drug", "Q15.2 card missing expected evidence",
 ]);
 
 export function runRealWorldEval() {

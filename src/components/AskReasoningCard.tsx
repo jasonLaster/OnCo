@@ -1,10 +1,12 @@
 import type { ReactNode } from "react";
 import type { ReasoningCard, ReasoningClaim, ReasoningComparison, ReasoningTier } from "@/lib/ask-reasoning";
+import { routeFor } from "@/lib/kinds";
 
 /**
  * The structured evidence card Ask OnCo shows beneath an answer when the question names a drug, trial or comparison the
  * argument graph models (src/lib/ask-reasoning.ts). Presentational and server-renderable: it reads one `ReasoningCard`
- * and draws it, certainty first, then what stands against it and what is still open.
+ * and draws it, certainty first, then what stands against it and what is still open. Nothing internal reaches the
+ * reader: a claim is cited by the trials and papers it rests on, each a link, never by its id.
  */
 
 const TIER: Record<ReasoningTier, { label: string; tone: string; title: string }> = {
@@ -21,6 +23,12 @@ const nct = (id: string) => (
   <a key={id} href={`https://clinicaltrials.gov/study/${id}`} target="_blank" rel="noopener noreferrer" className="underline">{id}</a>
 );
 const list = (items: ReactNode[]) => items.flatMap((x, i) => (i ? [", ", x] : [x]));
+const pubmed = (pmid: string, label: ReactNode = `PMID ${pmid}`) => (
+  <a key={pmid} href={`https://pubmed.ncbi.nlm.nih.gov/${pmid}/`} target="_blank" rel="noopener noreferrer" className="underline">{label}</a>
+);
+const humanise = (id: string) => id.replace(/-/g, " ");
+const nameOf = (card: ReasoningCard, id: string) => card.names[id] ?? humanise(id);
+
 
 function Ledger({ claim }: { claim: ReasoningClaim }) {
   if (!claim.downgrades.length) return null;
@@ -41,7 +49,19 @@ function Ledger({ claim }: { claim: ReasoningClaim }) {
   );
 }
 
-function Claim({ claim }: { claim: ReasoningClaim }) {
+/** What a claim rests on, as a reader can follow it: the trials (each its OnCo page) and the papers of their latest cuts. */
+function Sources({ claim, card }: { claim: ReasoningClaim; card: ReasoningCard }) {
+  if (!claim.trials.length && !claim.headPmids.length) return null;
+  return (
+    <p className="mt-1.5 text-xs text-muted">
+      {claim.trials.length > 0 && <>From {list(claim.trials.map((t) => <a key={t} href={routeFor({ kind: "trial", id: t })} className="underline">{nameOf(card, t)}</a>))}</>}
+      {claim.trials.length > 0 && claim.headPmids.length > 0 && " · "}
+      {claim.headPmids.length > 0 && list(claim.headPmids.slice(0, 4).map((p) => pubmed(p)))}
+    </p>
+  );
+}
+
+function Claim({ claim, card }: { claim: ReasoningClaim; card: ReasoningCard }) {
   const tier = TIER[claim.tier];
   return (
     <li className="py-3 first:pt-0 last:pb-0">
@@ -62,13 +82,13 @@ function Claim({ claim }: { claim: ReasoningClaim }) {
           <ul className="mt-1 space-y-1 pl-4 list-disc">{claim.openDefeaters.map((d) => <li key={d.id}>{d.statement}</li>)}</ul>
         </div>
       )}
-      <p className="mt-1.5 text-[11px] text-muted"><code>{claim.id}</code></p>
+      <Sources claim={claim} card={card} />
     </li>
   );
 }
 
 function Comparison({ c, card }: { c: ReasoningComparison; card: ReasoningCard }) {
-  const name = (ids: string[]) => ids.map((d) => card.names[d] ?? d.replace(/-/g, " ")).join(" + ");
+  const name = (ids: string[]) => ids.map((d) => nameOf(card, d)).join(" + ");
   const byId = new Map([...card.claims, ...card.questions].map((x) => [x.id, x]));
   const said = (ids: string[]) => ids.map((id) => byId.get(id)?.statement).filter((x): x is string => !!x);
   const head = c.relation === "head-to-head";
@@ -80,15 +100,44 @@ function Comparison({ c, card }: { c: ReasoningComparison; card: ReasoningCard }
         <span className={`chip ${head ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200" : "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200"}`}>{head ? "Compared head to head" : "No head-to-head comparison"}</span>
         <span className="font-medium">{name(c.drugsA)} and {name(c.drugsB)}</span>
       </div>
-      <p className="mt-1 text-muted">{card.names[c.modelId] ?? c.modelId}: {c.labelA} / {c.labelB}.</p>
+      <p className="mt-1 text-muted">{card.names[c.modelId] ?? "A decision model"}: {c.labelA} / {c.labelB}.</p>
       <p className="mt-1.5">
         {head
           ? "A trial gave one against the other, so the claims below compare them directly."
           : "No claim in OnCo's argument graph compares them directly. Setting one above the other would rest on separate trials in different people, which is not evidence of a difference between them."}
       </p>
+      {c.crossPhase && <p className="mt-1.5">The two apply at different points in treatment, so one would follow the other rather than replace it.</p>}
       {c.conflicts && <p className="mt-1.5">The decision model treats them as exclusive, or as needing an order that no trial has tested.</p>}
       {untested.length > 0 && <p className="mt-1.5"><strong className="font-medium">Given together or in sequence:</strong> {untested[0]}</p>}
       {harms.length > 0 && <p className="mt-1.5"><strong className="font-medium">Harms measured together:</strong> {harms[0]}</p>}
+    </div>
+  );
+}
+
+/** Each trial's headline result at its latest data cut, what it replaced, and whether OnCo's own summary is behind it. */
+function Outcomes({ card }: { card: ReasoningCard }) {
+  if (!card.outcomes?.length) return null;
+  return (
+    <div className="mt-3 border-t border-border pt-3">
+      <div className="kicker mb-1.5">Latest data cut</div>
+      <ul className="space-y-2 text-sm">
+        {card.outcomes.map((o) => (
+          <li key={o.trialId}>
+            <a href={routeFor({ kind: "trial", id: o.trialId })} className="font-medium underline">{nameOf(card, o.trialId)}</a>
+            <ul className="mt-1 space-y-0.5 pl-4 list-disc marker:text-muted">
+              {o.cuts.map((c, i) => (
+                <li key={i}>
+                  {c.endpoint}: {c.figure}{c.year ? `, ${c.year}` : ""} ({pubmed(c.pmid, "PubMed")}{c.doi && <>, <a href={`https://doi.org/${c.doi}`} target="_blank" rel="noopener noreferrer" className="underline">DOI</a></>})
+                  {c.replaces && c.replaces.length > 0 && <span className="text-muted">. Replaces {c.replaces.join("; ")}</span>}
+                </li>
+              ))}
+            </ul>
+            {o.updatedNote && (
+              <p role="note" className="mt-1.5 rounded border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">{o.updatedNote}</p>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -99,7 +148,7 @@ export function AskReasoningCard({ card }: { card: ReasoningCard }) {
       <div className="flex flex-wrap items-center gap-2 mb-2">
         <span className="kicker">Structured evidence check</span>
         {card.matched.trials.length + card.matched.drugs.length > 0 && (
-          <span className="text-xs text-muted">on {[...card.matched.trials, ...card.matched.drugs].map((id) => card.names[id] ?? id.replace(/-/g, " ")).join(", ")}</span>
+          <span className="text-xs text-muted">on {[...card.matched.trials, ...card.matched.drugs].map((id) => nameOf(card, id)).join(", ")}</span>
         )}
       </div>
       <p className="text-xs text-muted mb-3">Computed from the OnCo argument graph: each claim is graded from the results it cites, with every step written down. This is not a recommendation.</p>
@@ -109,13 +158,21 @@ export function AskReasoningCard({ card }: { card: ReasoningCard }) {
           {card.otherComparisons?.map((c) => <Comparison key={c.modelId} c={c} card={card} />)}
         </div>
       )}
-      <ul className="divide-y divide-border">{card.claims.map((c) => <Claim key={c.id} claim={c} />)}</ul>
+      <ul className="divide-y divide-border">{card.claims.map((c) => <Claim key={c.id} claim={c} card={card} />)}</ul>
+      {card.optionClaims && card.optionClaims.length > 0 && (
+        <div className="mt-1">
+          <div className="kicker mb-1">Each option on its own</div>
+          <p className="text-xs text-muted mb-2">From separate trials in different people: what each option rests on, not a comparison between them.</p>
+          <ul className="divide-y divide-border">{card.optionClaims.map((c) => <Claim key={c.id} claim={c} card={card} />)}</ul>
+        </div>
+      )}
       {card.questions.length > 0 && (
         <div className="mt-3 border-t border-border pt-3">
           <div className="kicker mb-1.5">Left open for the same drugs</div>
-          <ul className="divide-y divide-border">{card.questions.map((c) => <Claim key={c.id} claim={c} />)}</ul>
+          <ul className="divide-y divide-border">{card.questions.map((c) => <Claim key={c.id} claim={c} card={card} />)}</ul>
         </div>
       )}
+      <Outcomes card={card} />
       {card.supersessionNote && <p className="mt-3 text-sm text-muted">{card.supersessionNote}</p>}
     </section>
   );

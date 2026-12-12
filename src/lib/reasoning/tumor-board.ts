@@ -34,11 +34,9 @@ export { minimalMissingDimensions } from "./decision";
  *
  * `compareOptionsForBoard` answers instead with:
  *
- *   strata              options the patient is eligible for, in a partial order. An option sits below another only
- *                       when a claim compares the two head to head and the other's case is stronger on every count
- *                       (`OptionComparison.dominatedBy`). Options no claim compares are never ordered: a stratum is a
- *                       set, listed by id for display only, and stratum k holds the options k head-to-head steps from
- *                       the top. Renaming the options renames the strata and changes nothing else.
+ *   strata              open options layered by head-to-head dominance and one evidence rule. An option with
+ *                       arguments only against it sits below every option with an argument for it. This does not
+ *                       assert a trial comparison. Within each layer ids serve only to order the display.
  *   comparable          the head-to-head edges that order them, each with its claim.
  *   pending             options whose eligibility turns on what is not yet known, with the smallest set of tests that
  *                       decides each (`minimalMissingDimensions`) and the prior treatment not recorded.
@@ -856,6 +854,18 @@ function boardFor(
   const headToHead = base.pairs.filter(p => p.relation === "head-to-head" && openIds.has(p.a) && openIds.has(p.b))
     .map(p => (byId(p.a, p.b) <= 0 ? { a: p.a, b: p.b, claims: [...p.claims].sort(byId) } : { a: p.b, b: p.a, claims: [...p.claims].sort(byId) }))
     .sort((x, y) => byId(x.a, y.a) || byId(x.b, y.b));
+  // Keep negative trials visible, below every open option with evidence in its favour.
+  // Only the layering graph gets these edges. comparable and dominatedBy require a real
+  // head-to-head claim. An option with no arguments either way gets no new edges.
+  const againstOnly = available.filter(o => !o.for.length && o.against.length);
+  if (againstOnly.length) {
+    for (const o of available) {
+      if (!o.for.length) continue;
+      const below = beats.get(o.id) ?? new Set<string>();
+      for (const other of againstOnly) below.add(other.id);
+      beats.set(o.id, below);
+    }
+  }
   const strata = layer(available.map(o => o.id), beats);
 
   const pending: BoardPending[] = options.filter(o => o.verdict === "undetermined" && !safetyExcluded(o)).map(o => ({

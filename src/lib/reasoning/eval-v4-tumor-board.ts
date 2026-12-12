@@ -23,7 +23,7 @@ import type { Dimension, Situation } from "./situation";
  *   v4-tb-rechallenge-after-adjuvant re-using a drug or class the disease came back on carries a warning
  *   v4-tb-undetermined-never-ranked  an option that turns on an untested biomarker is pending, never ranked
  *   v4-tb-missing-test-minimal       the tests named are complete and each is necessary (brute-force oracle)
- *   v4-tb-partial-order              options no trial compared are never ordered; renaming changes nothing
+ *   v4-tb-partial-order              head-to-head order and against-only demotion survive renaming
  *   v4-tb-trajectory                 a patient followed across models; contradictory histories are errors
  *   v4-tb-vignette-battery           24 written cases with a typed expected answer
  *   v4-tb-refinement-monotone        learning more never reverses a settled answer
@@ -323,7 +323,7 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
   });
 
   // ===================================================================================================================
-  probe("tumor-board", "v4-tb-partial-order", "Options no claim compares head to head are never ordered: strata are a partial order, invariant under renaming option ids", L => {
+  probe("tumor-board", "v4-tb-partial-order", "Strata follow head-to-head comparisons and place against-only options below those with support, invariant under renaming option ids", L => {
     const r = rng(seed ^ 0x5eed);
     let patients = 0, flips = 0, legacyTopFlips = 0, legacyTopIncomparable = 0, legacyCases = 0, edges = 0;
     for (const m of decisionModels) {
@@ -345,9 +345,16 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
           L.check(stratumOf.get(e.winner)! < stratumOf.get(e.loser)!, `${m.id}: ${e.winner} over ${e.loser} is not reflected in the strata`);
           L.check(b.headToHead.some(h => (h.a === e.winner && h.b === e.loser) || (h.a === e.loser && h.b === e.winner)) && b.headToHead.some(h => h.claims.includes(e.claim)), `${m.id}: edge ${e.winner}>${e.loser} by ${e.claim} is not a head-to-head comparison`);
         }
+        // Evidence-only demotion has no head-to-head claim. Check its exact depth
+        // independently from the authored arguments, including when no support is open.
+        const supported = m.options.filter(o => stratumOf.has(o.id) && o.argumentsFor.length);
+        const lastSupport = Math.max(-1, ...supported.map(o => stratumOf.get(o.id)!));
         b.strata.forEach((s, k) => {
           for (const id of s) {
-            if (k > 0) L.check(b.comparable.some(e => e.loser === id && stratumOf.get(e.winner) === k - 1), `${m.id}: ${id} sits in stratum ${k} with no head-to-head winner above it`);
+            const opt = m.options.find(o => o.id === id)!;
+            if (!opt.argumentsFor.length && opt.argumentsAgainst.length)
+              L.check(k === lastSupport + 1, `${m.id}: ${id} sits in stratum ${k}, expected immediately below all options with support`);
+            else if (k > 0) L.check(b.comparable.some(e => e.loser === id && stratumOf.get(e.winner) === k - 1), `${m.id}: ${id} sits in stratum ${k} with no head-to-head winner above it`);
             L.check(!b.comparable.some(e => e.winner === id && s.includes(e.loser)), `${m.id}: an ordered pair shares stratum ${k}`);
           }
         });

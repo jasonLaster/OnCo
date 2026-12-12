@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { optionSituations } from "@/lib/reasoning/decision";
+import { optionSituations, type DecisionModel } from "@/lib/reasoning/decision";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import {
+  CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS,
   ANTHRACYCLINES, BLEEDING_HIGH_RISK_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC,
   REGIMEN_COMPONENTS, SAFETY_GATES, BTK_INHIBITORS, HEPATIC_DELIVERY_PROCEDURES, contraindicationAlertsFor, optionDrugs, optionProcedures, safetyRegimens, unreadFactsFor,
 } from "@/lib/reasoning/patient-safety";
@@ -341,5 +342,80 @@ describe("workbench safety: the Wave 22D gates mirror the engine", () => {
     const o: SafetyOptionLite = { id: "test", intervention: ["tebentafusp"], branches: [situation] };
     expect(safetyAlertsLite([o], situation, { ...situation, pregnancyStatus: ["pregnant"] }, parents).map((a) => [a.gate, a.severity, a.drugs]))
       .toEqual([["pregnancy-fetal-harm", "hold", ["tebentafusp"]]]);
+  });
+});
+
+describe("safety facts supplied outside the profile toggles", () => {
+  it("matches every stated CYP3A4 target in each direction, including guidance-only drugs", () => {
+    const situation = { cancer: "cll" };
+    const ids = [...new Set([...CYP3A4_INDUCER_TARGETS, ...CYP3A4_INHIBITOR_TARGETS, "cisplatin"])];
+    const model: DecisionModel = {
+      id: "interactions", title: "Interaction review", situation,
+      options: ids.map(id => ({
+        id, label: id, intervention: [id], appliesTo: situation, argumentsFor: [], argumentsAgainst: [],
+        uncertainties: [], requiresPrior: [], conflictsWith: [],
+      })),
+    };
+    const options = liteOptions(model);
+    for (const value of ["strong-inducer", "strong-inhibitor"] as const) {
+      const patient: Situation = { ...situation, cyp3a4Comedication: [value] };
+      const full = contraindicationAlertsFor(g, model, patient);
+      const lite = safetyAlertsLite(options, situation, patient, parents);
+      expect(lite).toEqual(full.map(({ option, gate, drugs, dimension, severity, deferredToModel, basis }) =>
+        ({ option, gate, drugs, dimension, severity, deferredToModel, basis })));
+      const targets = value === "strong-inducer" ? CYP3A4_INDUCER_TARGETS : CYP3A4_INHIBITOR_TARGETS;
+      expect(sorted(lite.map(a => a.option))).toEqual(sorted(targets));
+      expect(lite.find(a => a.option === "pacritinib")?.severity).toBe("contraindicated");
+      expect(lite.find(a => a.option === "lorlatinib")?.severity).toBe(value === "strong-inducer" ? "contraindicated" : "warning");
+      expect(lite.find(a => a.option === "venetoclax")?.severity).toBe(value === "strong-inhibitor" ? "hold" : "warning");
+      expect(safetyAlertsLite(options, situation, { ...situation, cyp3a4Comedication: ["none", value] }, parents)).toEqual([]);
+    }
+  });
+
+  it("warns for AML subtypes and optional backbones without conflating them with CLL or a fixed regimen", () => {
+    const patient = { cancer: "aml-child", cyp3a4Comedication: ["strong-inhibitor"] };
+    const branches = [{ cancer: "aml" }];
+    const alerts = safetyAlertsLite([
+      { id: "fixed", intervention: ["venetoclax"], branches },
+      { id: "optional", intervention: ["cisplatin"], coAdministered: [["pacritinib"], ["gemcitabine"]], branches },
+    ], branches[0], patient, new Map([["aml-child", "aml"]]));
+    expect(alerts).toMatchObject([
+      { option: "fixed", gate: "drug-interaction-cyp3a4", drugs: ["venetoclax"], severity: "warning" },
+      { option: "optional", gate: "drug-interaction-cyp3a4", drugs: ["pacritinib"], severity: "warning" },
+    ]);
+  });
+
+  it("preserves measured cisplatin exclusions and never reopens an unrelated situation", () => {
+    const m = decisionModels.find(m => m.id === "urothelial-treatment-decision")!;
+    const id = "uro-nivolumab-gc";
+    const patient: Situation = { cancer: "urothelial", phase: ["metastatic-first-line"], platinumFitness: ["cisplatin"] };
+    for (const n of [52, 59.9, 60]) {
+      const atoms = { creatinineClearanceMlMin: n };
+      for (const p of [patient, { ...patient, platinumFitness: ["carboplatin-only"] } as Situation]) {
+        const full = contraindicationAlertsFor(g, m, p, undefined, { atoms });
+        const lite = safetyAlertsLite(liteOptions(m), m.situation, p, parents, atoms);
+        const expected = n < 60 && p === patient ? [{ gate: "cisplatin-renal", severity: "contraindicated", drugs: ["cisplatin"] }] : [];
+        for (const rows of [full, lite]) expect(rows.filter(a => a.option === id)).toMatchObject(expected);
+      }
+    }
+  });
+
+  it("defers PS 2 to the glioblastoma model and screens only systemic drugs once at the highest severity", () => {
+    const m = decisionModels.find(m => m.id === "glioblastoma-1l-decision")!;
+    const alerts = safetyAlertsLite(liteOptions(m), m.situation, { cancer: "glioblastoma", performanceStatus: ["2"] }, parents);
+    expect(alerts.filter(a => a.option === "tmz-alone")).toMatchObject([
+      { gate: "performance-status-2", severity: "warning", drugs: ["temozolomide"], deferredToModel: true },
+    ]);
+    expect(alerts.some(a => a.option === "short")).toBe(false);
+    const s = { cancer: "pancreatic" };
+    const severe = safetyAlertsLite([
+      { id: "ff", intervention: ["folfirinox"], branches: [s] },
+      { id: "bcc-fluorouracil", intervention: ["fluorouracil"], branches: [s] },
+    ], s, { ...s, hepaticFunction: ["severely-impaired"], performanceStatus: ["3-4"] }, parents);
+    const drugs = ["fluorouracil", "irinotecan", "oxaliplatin"];
+    expect(severe).toMatchObject([
+      { option: "ff", gate: "hepatic-function", severity: "hold", drugs },
+      { option: "ff", gate: "performance-status-3-4", severity: "hold", drugs },
+    ]);
   });
 });

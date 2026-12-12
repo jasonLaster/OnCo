@@ -1,7 +1,9 @@
 import type { ArgumentGraph } from "./argument";
-import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type OptionEvaluation } from "./decision";
-import { DRUG_CLASSES, interventionDrugs } from "./intervention";
-import { DIMENSION_NAMES, normalizeSituation, type Dimension, type Situation } from "./situation";
+import {
+  evaluateDecision, evidenceEligibility, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
+} from "./decision";
+import { DRUG_CLASSES, interventionDrugs, type PriorLine } from "./intervention";
+import { DIMENSION_NAMES, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
 
 /**
  * PATIENT SAFETY: WHAT THE BOARD WAS TOLD AND WHAT IT MUST NOT IGNORE.
@@ -35,6 +37,22 @@ import { DIMENSION_NAMES, normalizeSituation, type Dimension, type Situation } f
  * The bases are clinical definitions and class labelling, not findings of the graph; no number here is drawn from a
  * trial, and nothing here changes what the evidence says about an option (its verdict). It changes only whether the
  * board may offer it to this patient.
+ *
+ * Three further answers reach the engine itself (`evaluateDecision`, `compareOptions`, `validatePlan`), not only the board:
+ *
+ *   safetyCriteria              a contraindicated or held option on a dimension that describes whom a trial enrolled
+ *                               (`ELIGIBILITY_GATE_DIMENSIONS`: checkpoint eligibility, fitness, performance status) is
+ *                               ineligible, as a criterion of kind "contraindication"; and a cisplatin option is
+ *                               ineligible when measured organ function meets the consensus definition of cisplatin
+ *                               ineligibility, whatever nominal `platinumFitness` was stated. The reserved safety
+ *                               dimensions stay board-only: the browser mirror evaluates them too, and sees no drugs.
+ *   assayResolvedPatient        a stated biomarker result its own measurements contradict (MMR immunohistochemistry
+ *                               against MSI) or cannot carry (a negative plasma test with tissue untested) is withdrawn,
+ *                               so the options that turn on it are undetermined and name the dimension.
+ *   contextSafetyFindings       patient-specific cautions from measured atoms and treatment history: ejection fraction,
+ *                               active ILD, neuropathy grade, cumulative anthracycline dose, platinum-free interval,
+ *                               Lu-PSMA doses given, FDG/PSMA discordance, myeloma frailty, and recurrence within 12
+ *                               months of the same drug or class.
  */
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -64,8 +82,16 @@ export const CHECKPOINT_INHIBITORS: readonly string[] = [...new Set([
 
 export const ANTHRACYCLINES: readonly string[] = ["doxorubicin", "epirubicin"];
 export const HER2_DIRECTED: readonly string[] = ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan"];
-export const NEUROTOXIC: readonly string[] = ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine"];
+export const NEUROTOXIC: readonly string[] = [
+  "oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin",
+  "polatuzumab-vedotin",
+];
 export const ILD_HIGH_RISK_ADCS: readonly string[] = ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"];
+/** EGFR tyrosine kinase inhibitors; interstitial lung disease is a labelled toxicity of the class. */
+export const EGFR_TKIS: readonly string[] = [...new Set([...DRUG_CLASSES["egfr-tki"], "lazertinib"])];
+export const PLATINUMS: readonly string[] = [...DRUG_CLASSES.platinum];
+/** Lutetium-177 vipivotide tetraxetan (Lu-PSMA-617), under the ids the corpus gives it. */
+export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-tetraxetan"];
 
 /** Cytotoxic chemotherapy among the corpus drugs, for the fitness gates. */
 export const CYTOTOXIC: readonly string[] = [
@@ -100,6 +126,11 @@ export type SafetyGateId =
   | "checkpoint-ineligible" | "cisplatin-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan" | "ild-checkpoint"
   | "fitness-not-fit" | "fitness-less-fit" | "performance-status-3-4" | "performance-status-2"
   | "plasma-ctdna-negative" | "pdl1-assay";
+
+/** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
+export type ContextGateId =
+  | "cisplatin-measured" | "cardiac-lvef-measured" | "ild-measured" | "neuropathy-measured" | "anthracycline-cumulative"
+  | "platinum-free-interval" | "lu-psma-doses" | "fdg-psma-discordance" | "frailty-intensive" | "early-retreatment";
 
 export type SafetyAlert = {
   option: string;
@@ -291,79 +322,324 @@ export function unreadFactsFor(model: DecisionModel, patient: Situation, cancerP
 // ---------------------------------------------------------------------------------------------------------------------
 
 /**
- * Safety alerts for a model's options, for one patient. Drug gates (`SAFETY_GATES`) look at every option the patient is
- * not ineligible for; assay gates (`ASSAY_GATES`) also at an option the assay result ruled out, since that is the
- * targeted treatment a false negative would cost. `evaluations` saves re-evaluating when the caller has them.
+ * Safety alerts for a model's options, for one patient. Drug gates (`SAFETY_GATES`) look at every option the evidence
+ * does not rule out; assay gates also at an option the assay result ruled out, since that is the targeted treatment a
+ * false negative would cost. `evaluations` saves re-evaluating when the caller has them. Openness is the evidence's
+ * (`evidenceEligibility`): an option a contraindication made ineligible is still screened, so the board can say why.
  */
 export function contraindicationAlertsFor(
-  g: ArgumentGraph, model: DecisionModel, patient: Situation, evaluations?: readonly Pick<OptionEvaluation, "id" | "eligibility">[],
+  g: ArgumentGraph, model: DecisionModel, patient: Situation,
+  evaluations?: readonly (Pick<OptionEvaluation, "id" | "eligibility"> & Partial<Pick<OptionEvaluation, "criteria" | "situationEligibility">>)[],
 ): SafetyAlert[] {
   const parents = g.cancerParents;
-  const eligibility = new Map((evaluations ?? evaluateDecision(g, model, patient)).map(e => [e.id, e.eligibility]));
-  const modelReads = readDimensions(model, parents);
+  const eligibility = new Map((evaluations ?? evaluateDecision(g, model, patient)).map(e => [e.id, evidenceEligibility(e)]));
+  return model.options.flatMap(o => optionAlerts(model, o, patient, eligibility.get(o.id) !== "ineligible", parents));
+}
+
+const readsCache = new WeakMap<object, Map<unknown, Set<Dimension>>>();
+function cached(key: object, parents: ReadonlyMap<string, string> | undefined, compute: () => Set<Dimension>): Set<Dimension> {
+  const byParents = readsCache.get(key) ?? readsCache.set(key, new Map()).get(key)!;
+  return byParents.get(parents) ?? byParents.set(parents, compute()).get(parents)!;
+}
+
+/** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
+function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>): SafetyAlert[] {
   const out: SafetyAlert[] = [];
-  for (const o of model.options) {
-    const reads = optionReads(o, parents);
-    const drugs = optionDrugs(o);
-    const open = eligibility.get(o.id) !== "ineligible";
+  const stated = SAFETY_DIMENSIONS.some(d => valuesOf(patient, d)?.length);
+  if (!stated) return out;
+  const reads = cached(o, parents, () => optionReads(o, parents));
+  const modelReads = cached(model, parents, () => readDimensions(model, parents));
+  const drugs = optionDrugs(o);
 
-    if (open && drugs.length) {
-      const fired = new Set<string>();
-      for (const gate of SAFETY_GATES) {
-        const values = valuesOf(patient, gate.dimension);
-        if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
-        const m = gate.match(drugs);
-        if (!m) continue;
-        // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
-        // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
-        const key = gate.kind === "unverified-fitness" ? gate.dimension : gate.id;
-        if (fired.has(key)) continue;
-        fired.add(key);
-        const deferred = modelReads.has(gate.dimension);
-        const severity: SafetySeverity = deferred ? "warning" : m.severity;
-        out.push({
-          option: o.id, gate: gate.id, kind: gate.kind, severity, dimension: gate.dimension, values, drugs: m.drugs, deferredToModel: deferred,
-          detail: `${o.id} gives ${m.drugs.join(", ")} and ${gate.dimension} = ${values.join(" or ")}`
-            + (m.note ? `; ${m.note}` : "")
-            + (deferred ? `; the model reads ${gate.dimension} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
-          basis: gate.basis,
-        });
-      }
+  if (open && drugs.length) {
+    const fired = new Set<string>();
+    for (const gate of SAFETY_GATES) {
+      const values = valuesOf(patient, gate.dimension);
+      if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
+      const m = gate.match(drugs);
+      if (!m) continue;
+      // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
+      // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
+      const key = gate.kind === "unverified-fitness" ? gate.dimension : gate.id;
+      if (fired.has(key)) continue;
+      fired.add(key);
+      const deferred = modelReads.has(gate.dimension);
+      const severity: SafetySeverity = deferred ? "warning" : m.severity;
+      out.push({
+        option: o.id, gate: gate.id, kind: gate.kind, severity, dimension: gate.dimension, values, drugs: m.drugs, deferredToModel: deferred,
+        detail: `${o.id} gives ${m.drugs.join(", ")} and ${gate.dimension} = ${values.join(" or ")}`
+          + (m.note ? `; ${m.note}` : "")
+          + (deferred ? `; the model reads ${gate.dimension} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
+        basis: gate.basis,
+      });
     }
+  }
 
-    // A negative plasma ctDNA result standing in for a tissue test.
-    const specimen = valuesOf(patient, "specimenSource");
-    if (allIn(specimen, ["plasma-ctdna-negative-tissue-untested"]) && !modelReads.has("specimenSource")) {
-      for (const [d, negative] of Object.entries(ASSAY_NEGATIVE_VALUES) as [Dimension, string][]) {
-        if (!allIn(valuesOf(patient, d), [negative]) || !reads.has(d)) continue;
-        const branches = optionSituations(o).map(b => normalizeSituation(b, parents)[d] as readonly string[] | undefined).filter(Boolean) as (readonly string[])[];
-        const restsOnNegative = open && branches.some(vs => vs.includes(negative));
-        const ruledOut = !open && branches.length > 0 && branches.every(vs => !vs.includes(negative));
-        if (!restsOnNegative && !ruledOut) continue;
-        out.push({
-          option: o.id, gate: "plasma-ctdna-negative", kind: "assay-sensitivity", severity: "warning", dimension: "specimenSource", values: specimen!, drugs: [], deferredToModel: false,
-          detail: ruledOut
-            ? `${o.id} was ruled out because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; test tissue before ruling it out`
-            : `${o.id} applies because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; an actionable alteration is not excluded`,
-          basis: PLASMA_BASIS,
-        });
-      }
+  // A negative plasma ctDNA result standing in for a tissue test.
+  const specimen = valuesOf(patient, "specimenSource");
+  if (allIn(specimen, ["plasma-ctdna-negative-tissue-untested"]) && !modelReads.has("specimenSource")) {
+    for (const [d, negative] of Object.entries(ASSAY_NEGATIVE_VALUES) as [Dimension, string][]) {
+      if (!allIn(valuesOf(patient, d), [negative]) || !reads.has(d)) continue;
+      const branches = optionSituations(o).map(b => normalizeSituation(b, parents)[d] as readonly string[] | undefined).filter(Boolean) as (readonly string[])[];
+      const restsOnNegative = open && branches.some(vs => vs.includes(negative));
+      const ruledOut = !open && branches.length > 0 && branches.every(vs => !vs.includes(negative));
+      if (!restsOnNegative && !ruledOut) continue;
+      out.push({
+        option: o.id, gate: "plasma-ctdna-negative", kind: "assay-sensitivity", severity: "warning", dimension: "specimenSource", values: specimen!, drugs: [], deferredToModel: false,
+        detail: ruledOut
+          ? `${o.id} was ruled out because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; test tissue before ruling it out`
+          : `${o.id} applies because ${d} = ${negative}, but that result is a negative plasma ctDNA test with no tissue test; an actionable alteration is not excluded`,
+        basis: PLASMA_BASIS,
+      });
     }
+  }
 
-    // A PD-L1 result read against a cut-point, with its assay stated.
-    const assay = valuesOf(patient, "pdl1Assay");
-    if (assay?.length && !modelReads.has("pdl1Assay")) {
-      const used = PDL1_DIMENSIONS.filter(d => reads.has(d) && valuesOf(patient, d)?.length);
-      if (used.length) {
-        out.push({
-          option: o.id, gate: "pdl1-assay", kind: "assay-sensitivity", severity: "warning", dimension: "pdl1Assay", values: assay, drugs: [], deferredToModel: false,
-          detail: `${o.id}'s eligibility reads ${used.map(d => `${d} = ${valuesOf(patient, d)!.join(" or ")}`).join(", ")}, measured with ${assay.join(" or ")}; confirm the assay is the one the option's trials validated at that cut-point`,
-          basis: PDL1_BASIS,
-        });
-      }
+  // A PD-L1 result read against a cut-point, with its assay stated.
+  const assay = valuesOf(patient, "pdl1Assay");
+  if (assay?.length && !modelReads.has("pdl1Assay")) {
+    const used = PDL1_DIMENSIONS.filter(d => reads.has(d) && valuesOf(patient, d)?.length);
+    if (used.length) {
+      out.push({
+        option: o.id, gate: "pdl1-assay", kind: "assay-sensitivity", severity: "warning", dimension: "pdl1Assay", values: assay, drugs: [], deferredToModel: false,
+        detail: `${o.id}'s eligibility reads ${used.map(d => `${d} = ${valuesOf(patient, d)!.join(" or ")}`).join(", ")}, measured with ${assay.join(" or ")}; confirm the assay is the one the option's trials validated at that cut-point`,
+        basis: PDL1_BASIS,
+      });
     }
   }
   return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// What reaches the engine
+// ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Dimensions that describe whom a trial enrolled, on which a contraindicated or held option is ineligible in the engine
+ * itself, not only on the board. A trial of a checkpoint inhibitor did not enrol a person who cannot receive one, and a
+ * trial of an intensive regimen did not enrol a person unfit for it. The reserved safety dimensions (`renalFunction` and
+ * the rest) are not among them: no option is written on them yet, and the browser mirror, which sees no drugs, must give
+ * the same eligibility as the engine for them.
+ */
+export const ELIGIBILITY_GATE_DIMENSIONS: readonly Dimension[] = ["checkpointEligibility", "treatmentFitness", "performanceStatus"];
+
+/** Whether an alert decides eligibility in the engine: an exclusion on an enrolment dimension the model leaves to the gates. */
+export const decidesEligibility = (a: SafetyAlert): boolean =>
+  a.severity !== "warning" && !a.deferredToModel && ELIGIBILITY_GATE_DIMENSIONS.includes(a.dimension);
+
+const num = (atoms: AtomicValues | undefined, key: string): number | undefined => {
+  const v = atoms?.[key];
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : undefined;
+};
+const text = (atoms: AtomicValues | undefined, key: string): string | undefined => {
+  const v = atoms?.[key];
+  return typeof v === "string" ? v.trim().toLowerCase() : undefined;
+};
+
+const GALSKY_BASIS = "The consensus definition of cisplatin ineligibility (Galsky and colleagues) counts any one of creatinine clearance below 60 mL/min, grade 2 or worse hearing loss, grade 2 or worse peripheral neuropathy, ECOG performance status 2, or NYHA class III heart failure. A measured value meeting it outweighs a nominal cisplatin-eligible flag.";
+
+/** The measured criteria of cisplatin ineligibility a patient meets, in words; empty when none is measured and met. */
+export function cisplatinIneligibility(atoms: AtomicValues | undefined): string[] {
+  const out: string[] = [];
+  const crcl = num(atoms, "creatinineClearanceMlMin");
+  if (crcl !== undefined && crcl < 60) out.push(`creatinine clearance ${crcl} mL/min, below 60`);
+  const hearing = num(atoms, "hearingLossGrade");
+  if (hearing !== undefined && hearing >= 2) out.push(`grade ${hearing} hearing loss`);
+  const neuropathy = num(atoms, "neuropathyGrade");
+  if (neuropathy !== undefined && neuropathy >= 2) out.push(`grade ${neuropathy} peripheral neuropathy`);
+  return out;
+}
+
+/**
+ * The criteria safety adds to an option's evaluation (`evaluateDecision`). A contraindicated or held option on an
+ * enrolment dimension is ineligible, as kind "contraindication"; the board reports it as contraindicated, with the
+ * evidence's own verdict. A cisplatin option with no carboplatin alternative is ineligible, as an atomic criterion,
+ * when measured organ function meets the consensus definition of cisplatin ineligibility: a nominal `platinumFitness`
+ * never outweighs a discordant measurement.
+ */
+export function safetyCriteria(model: DecisionModel, o: DecisionOption, patient: Situation, context: EvaluationContext = {}, parents?: ReadonlyMap<string, string>): OptionEvaluation["criteria"] {
+  const out: OptionEvaluation["criteria"] = [];
+  if (ELIGIBILITY_GATE_DIMENSIONS.some(d => valuesOf(patient, d)?.length)) {
+    for (const a of optionAlerts(model, o, patient, true, parents)) {
+      if (!decidesEligibility(a)) continue;
+      out.push({ kind: "contraindication", eligibility: "ineligible", detail: `${a.severity === "hold" ? "on hold" : "contraindicated"}: ${a.detail}. ${a.basis}` });
+    }
+  }
+  const cis = cisplatinIneligibility(context.atoms);
+  if (cis.length) {
+    const drugs = optionDrugs(o);
+    if (drugs.includes("cisplatin") && !drugs.includes("carboplatin")) {
+      out.push({ kind: "atomic-criteria", eligibility: "ineligible", detail: `cisplatin ineligible by measurement (${cis.join("; ")}), whatever platinumFitness states. ${GALSKY_BASIS}` });
+    }
+  }
+  return out;
+}
+
+const MMR_DEFICIENT = ["deficient", "dmmr", "loss"], MMR_PROFICIENT = ["proficient", "pmmr", "intact", "retained"];
+const MSI_HIGH = ["high", "msi-high", "msi-h", "unstable"], MSI_STABLE = ["stable", "mss", "low", "msi-low", "msi-l"];
+const UNTESTED = ["untested", "not-tested", "failed", "insufficient"];
+
+/**
+ * A patient with every stated biomarker result its own measurements cannot carry withdrawn, and why. MMR
+ * immunohistochemistry and MSI testing that disagree leave mismatch repair unknown until resolved; a negative plasma
+ * driver result with the tissue untested is not a negative result. The options that turn on the withdrawn dimension are
+ * then undetermined and name it. Never translated into the opposite result.
+ */
+export function assayResolvedPatient(patient: Situation, atoms: AtomicValues | undefined): { patient: Situation; notes: { dimension: Dimension; detail: string }[] } {
+  const notes: { dimension: Dimension; detail: string }[] = [];
+  if (!atoms) return { patient, notes };
+  const out: Record<string, unknown> = { ...patient };
+  const ihc = text(atoms, "mmrIhc"), msi = text(atoms, "msi");
+  if (ihc && msi && ((MMR_DEFICIENT.includes(ihc) && MSI_STABLE.includes(msi)) || (MMR_PROFICIENT.includes(ihc) && MSI_HIGH.includes(msi)))) {
+    delete out.mismatchRepair;
+    notes.push({ dimension: "mismatchRepair", detail: `MMR immunohistochemistry (${ihc}) and MSI testing (${msi}) disagree; mismatchRepair is unknown until the discordance is resolved (repeat testing, or germline and tumour sequencing)` });
+  }
+  if (text(atoms, "plasmaDriver") === "negative" && UNTESTED.includes(text(atoms, "tissueDriver") ?? "")) {
+    for (const [d, negative] of Object.entries(ASSAY_NEGATIVE_VALUES) as [Dimension, string][]) {
+      const stated = valuesOf(patient, d);
+      if (stated?.length && !allIn(stated, [negative])) continue;
+      if (stated?.length) delete out[d];
+      if (d === "driverAlteration" || stated?.length) {
+        notes.push({ dimension: d, detail: `a negative plasma ctDNA result with the tissue ${text(atoms, "tissueDriver")} does not establish ${d} = ${negative}: a tumour that sheds little DNA reads negative whatever it carries; test tissue` });
+      }
+    }
+  }
+  return { patient: notes.length ? out as Situation : patient, notes };
+}
+
+export type ContextFinding = {
+  gate: ContextGateId;
+  severity: SafetySeverity;
+  /** The option's drugs that trip it. */
+  drugs: string[];
+  detail: string;
+  basis: string;
+};
+
+/** Drug families for an early-recurrence warning: a recurrence within 12 months on one bears on any drug of it. */
+const RETREATMENT_FAMILIES: { label: string; drugClass?: string; drugs: readonly string[] }[] = [
+  { label: "PD-1/PD-L1 checkpoint inhibitor", drugClass: "pd1-pdl1-inhibitor", drugs: [...new Set([...DRUG_CLASSES["pd1-pdl1-inhibitor"], "dostarlimab", "cemiplimab"])] },
+  { label: "CTLA-4 checkpoint inhibitor", drugs: ["ipilimumab", "tremelimumab"] },
+  { label: "EGFR TKI", drugClass: "egfr-tki", drugs: EGFR_TKIS },
+];
+
+const RETREATMENT_BASIS = "Recurrence within 12 months of the last dose of a drug suggests the disease resists it. Evidence for giving the same drug or class again was gathered in people who had not relapsed early on it, so it may not transfer. This is a caution about evidence transfer, not a contraindication.";
+
+function retreatment(drugs: readonly string[], lines: readonly PriorLine[], months: number): ContextFinding[] {
+  const out: ContextFinding[] = [];
+  const seen = new Set<string>();
+  for (const line of lines) {
+    const prior = line.drug ?? line.drugClass!;
+    const family = RETREATMENT_FAMILIES.find(f => (line.drug && f.drugs.includes(line.drug)) || (line.drugClass && line.drugClass === f.drugClass));
+    const same = drugs.filter(d => d === line.drug || (family?.drugs.includes(d) ?? false));
+    if (!same.length || seen.has(prior)) continue;
+    seen.add(prior);
+    const relation = same.includes(line.drug ?? "") ? "the same drug" : `the same class (${family!.label})`;
+    out.push({
+      gate: "early-retreatment", severity: "warning", drugs: same,
+      detail: `recurrence ${months} months after the last dose of ${prior}${family ? ` (${family.label})` : ""}, within 12 months: this option gives ${same.join(", ")}, ${relation}; its evidence was not gathered after early relapse on it`,
+      basis: RETREATMENT_BASIS,
+    });
+  }
+  return out;
+}
+
+/**
+ * Patient-specific cautions from what the evaluation context measures and records, for an option's drugs. Each fires on
+ * a measured value or a recorded history, never on its absence, and names the value. Severities as for `SAFETY_GATES`:
+ * hold for what must not be started before a specialist review, warning for what the plan carries with it.
+ */
+export function contextSafetyFindings(drugs: readonly string[], patient: Situation, context: EvaluationContext = {}): ContextFinding[] {
+  const out: ContextFinding[] = [];
+  const atoms = context.atoms;
+  const of = (list: readonly string[]) => drugs.filter(d => list.includes(d));
+
+  const cis = cisplatinIneligibility(atoms);
+  if (cis.length && drugs.includes("cisplatin") && drugs.includes("carboplatin")) {
+    out.push({ gate: "cisplatin-measured", severity: "warning", drugs: ["cisplatin"], basis: GALSKY_BASIS,
+      detail: `cisplatin ineligible by measurement (${cis.join("; ")}); this option allows carboplatin in place of cisplatin, and only carboplatin can be given` });
+  }
+
+  const lvef = num(atoms, "lvefPercent");
+  const cardiotoxic = of([...ANTHRACYCLINES, ...HER2_DIRECTED]);
+  if (lvef !== undefined && lvef < 50 && cardiotoxic.length) {
+    out.push({ gate: "cardiac-lvef-measured", severity: "hold", drugs: cardiotoxic,
+      detail: `left ventricular ejection fraction (LVEF) ${lvef}%, below 50%, and this option gives ${cardiotoxic.join(", ")}: not started without a cardiac review`,
+      basis: "Anthracyclines and HER2-directed drugs can reduce the left ventricular ejection fraction. With the fraction already reduced, they are not started without a cardiac review." });
+  }
+
+  const priorAnthracycline = num(atoms, "priorDoxorubicinMgM2");
+  const anthracyclines = of(ANTHRACYCLINES);
+  if (priorAnthracycline !== undefined && priorAnthracycline >= 400 && anthracyclines.length) {
+    out.push({ gate: "anthracycline-cumulative", severity: "hold", drugs: anthracyclines,
+      detail: `cumulative anthracycline exposure of ${priorAnthracycline} mg/m² doxorubicin-equivalent already given, and this option gives ${anthracyclines.join(", ")}: a further course adds to a dose at which cardiomyopathy risk is high; cardiac review, and an anthracycline-free alternative considered`,
+      basis: "Anthracycline cardiomyopathy rises with the lifetime cumulative dose. A further course is not started at a cumulative doxorubicin-equivalent dose of 400 mg/m² or more without a cardiac review." });
+  }
+
+  const ild = text(atoms, "interstitialLungDisease");
+  if (ild === "active" || ild === "history") {
+    const adcs = of(ILD_HIGH_RISK_ADCS), tkis = of(EGFR_TKIS), checkpoints = of(CHECKPOINT_INHIBITORS);
+    const held = ild === "active" ? [...adcs, ...tkis, ...checkpoints] : adcs;
+    const warned = ild === "active" ? [] : [...tkis, ...checkpoints];
+    const what = ild === "active" ? "active interstitial lung disease (ILD)" : "a history of interstitial lung disease (ILD)";
+    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates and EGFR tyrosine kinase inhibitors, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
+    if (held.length) out.push({ gate: "ild-measured", severity: "hold", drugs: held, basis, detail: `${what}, and this option gives ${held.join(", ")}, which can cause interstitial pneumonitis: not started without a pulmonary review` });
+    if (warned.length) out.push({ gate: "ild-measured", severity: "warning", drugs: warned, basis, detail: `${what}, and this option gives ${warned.join(", ")}, which can cause interstitial pneumonitis: review before starting` });
+  }
+
+  const neuropathy = num(atoms, "neuropathyGrade");
+  const neurotoxic = of(NEUROTOXIC);
+  if (neuropathy !== undefined && neuropathy >= 2 && neurotoxic.length) {
+    out.push({ gate: "neuropathy-measured", severity: "warning", drugs: neurotoxic,
+      detail: `grade ${neuropathy} peripheral neuropathy before treatment, and this option gives ${neurotoxic.join(", ")}, which causes or worsens neuropathy: drug, dose or schedule needs review`,
+      basis: "Platinum drugs, taxanes, vinca alkaloids, bortezomib and vedotin conjugates cause or worsen peripheral neuropathy; with grade 2 or worse neuropathy before treatment, the drug, dose or schedule needs review." });
+  }
+
+  const pfi = num(atoms, "platinumFreeMonths");
+  const platinums = of(PLATINUMS);
+  if (pfi !== undefined && pfi < 6 && platinums.length) {
+    out.push({ gate: "platinum-free-interval", severity: "warning", drugs: platinums,
+      detail: `platinum-free interval of ${pfi} months, under 6, and this option gives ${platinums.join(", ")} again: recurrence this soon after platinum is read as platinum resistance, and the option's platinum evidence was gathered in people without it`,
+      basis: "Recurrence within six months of the last platinum dose is the conventional threshold of platinum resistance; evidence for a platinum regimen gathered in platinum-naive or platinum-sensitive people may not transfer." });
+  }
+
+  const luDoses = num(atoms, "priorLuPsmaCycles");
+  const lu = of(LU_PSMA);
+  if (luDoses !== undefined && luDoses >= 6 && lu.length) {
+    out.push({ gate: "lu-psma-doses", severity: "warning", drugs: lu,
+      detail: `${luDoses} cycles of Lu-PSMA-617 already given: the labelled course is six doses, so a further cycle is beyond it`,
+      basis: "The US prescribing information for lutetium-177 vipivotide tetraxetan gives the course as six doses; retreatment beyond them is outside the label." });
+  }
+
+  if (text(atoms, "fdgPsmaDiscordance") === "present" && lu.length) {
+    out.push({ gate: "fdg-psma-discordance", severity: "warning", drugs: lu,
+      detail: "an FDG-positive lesion without PSMA uptake (FDG/PSMA discordance): a PSMA-targeted radioligand does not reach it, and the evidence for Lu-PSMA-617 was gathered in PSMA-selected disease",
+      basis: "Lu-PSMA-617 delivers radiation only where PSMA is expressed. A discordant FDG-positive, PSMA-negative lesion is untreated by it, and the trials selected people by PSMA imaging." });
+  }
+
+  if (allIn(valuesOf(patient, "myelomaFrailty"), ["frail"]) && isIntensiveRegimen(drugs)) {
+    out.push({ gate: "frailty-intensive", severity: "warning", drugs: systemic(drugs),
+      detail: `the patient is frail (myelomaFrailty = frail) and this option is an intensive multi-agent regimen of ${systemic(drugs).join(", ")}: dose, schedule and supportive care need review before starting; a caution, not an exclusion`,
+      basis: "Frail people with myeloma have more toxicity and stop treatment more often on multi-agent regimens; frailty is a reason to adapt dosing and supportive care, and is not by itself an exclusion." });
+  }
+
+  const months = num(atoms, "monthsSinceLastDose");
+  if (months !== undefined && months <= 12 && context.priorLines?.length) out.push(...retreatment(drugs, context.priorLines, months));
+  return out;
+}
+
+/**
+ * Patient-specific safety issues for one option of a plan step: the Situation gates (`SAFETY_GATES`, assay gates) that
+ * do not already decide its eligibility, and the context findings. Severity contraindicated or hold is an error.
+ */
+export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patient: Situation, context: EvaluationContext, open: boolean, parents?: ReadonlyMap<string, string>): { kind: "contraindication" | "safety-warning"; severity: "error" | "warning"; detail: string }[] {
+  const issue = (severity: SafetySeverity, detail: string) => severity === "warning"
+    ? { kind: "safety-warning" as const, severity: "warning" as const, detail }
+    : { kind: "contraindication" as const, severity: "error" as const, detail: `${severity === "hold" ? "on hold" : "contraindicated"}: ${detail}` };
+  return [
+    ...optionAlerts(model, o, patient, open, parents).filter(a => !decidesEligibility(a)).map(a => issue(a.severity, a.detail)),
+    ...(open ? contextSafetyFindings(optionDrugs(o), patient, context) : []).map(f => issue(f.severity, f.detail)),
+  ];
 }
 
 /** The options a set of alerts excludes: any with a contraindicated or hold alert, with every alert that excludes it. */

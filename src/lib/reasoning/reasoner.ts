@@ -2,6 +2,7 @@ import type { PaperResult } from "@/lib/paper-result";
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
 import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
+import { assayResolvedPatient, planSafetyIssues } from "./patient-safety";
 import { DIMENSION_NAMES, cancerRelation, dimensionRelation, within, type Dimension, type DimensionGap, type Situation } from "./situation";
 
 /**
@@ -375,12 +376,14 @@ function headToHead(g: ArgumentGraph, a: DecisionOption, b: DecisionOption, pati
  * not netted off. Dominance is in the certainty of the case for an option, never in the size of its benefit, which
  * this module does not estimate, and only between options a claim compares head to head. `ranking` orders eligible
  * options by verdict, then the certainty of the case for them, then the doubts still open; undetermined and
- * ineligible options follow.
+ * ineligible options follow. Eligibility is `evaluateDecision`'s, safety included: an option a stated patient fact
+ * contraindicates (a checkpoint inhibitor for a person ineligible for one) is ineligible here too. `context` passes
+ * measured atoms and treatment history to it.
  */
-export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation): { model: string; options: OptionComparison[]; ranking: string[]; pairs: OptionPair[] } {
+export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation, context: EvaluationContext = {}): { model: string; options: OptionComparison[]; ranking: string[]; pairs: OptionPair[] } {
   const graded = (args: { claim: string; summary: string; openDoubts: number; independentCohorts: number }[]): GradedArgument[] =>
     args.map(a => ({ claim: a.claim, summary: a.summary, tier: g.claims.has(a.claim) ? gradeClaim(g, a.claim).tier : "untested", independentCohorts: a.independentCohorts, openDoubts: a.openDoubts }));
-  const options: OptionComparison[] = evaluateDecision(g, model, patient).map(o => {
+  const options: OptionComparison[] = evaluateDecision(g, model, patient, context).map(o => {
     const forArgs = graded(o.argumentsFor);
     const against = graded(o.argumentsAgainst);
     const strongestFor = strongest(forArgs);
@@ -431,7 +434,9 @@ export type PlanIssue = {
   option: string;
   kind: "unknown-option" | "empty-plan" | "missing-patient" | "duplicate-option" | "ineligible" | "eligibility-undetermined" | "requires-prior" | "requires-prior-class" | "conflict"
     | "open-defeater" | "uncertainty" | "untested-combination" | "combination-safety-evidence"
-    | "atomic-criteria" | "requires-prior-line" | "excluded-by-prior-line" | "cross-resistance";
+    | "atomic-criteria" | "requires-prior-line" | "excluded-by-prior-line" | "cross-resistance"
+    /** A stated or measured patient fact rules the option out or puts it on hold (an error), or a caution it carries (a warning). */
+    | "contraindication" | "safety-warning";
   /** errors make the plan invalid; warnings are doubts the plan carries with it. */
   severity: "error" | "warning";
   detail: string;
@@ -552,12 +557,16 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
     if (ev.situationEligibility === "ineligible") {
       issues.push({ option: id, kind: "ineligible", severity: "error", detail: `patient is outside every branch of appliesTo: ${ev.eligibilityGaps.map(x => `${x.dimension} (${x.kind})`).join(", ") || "no branch"}` });
     } else if (ev.eligibility === "undetermined" && ev.situationEligibility === "undetermined") {
-      issues.push({ option: id, kind: "eligibility-undetermined", severity: "warning", detail: `eligibility turns on ${ev.missingDimensions.join(", ")}, not yet known` });
+      const why = assayResolvedPatient(stepPatient(i), context.atoms).notes.filter(n => ev.missingDimensions.includes(n.dimension)).map(n => n.detail);
+      issues.push({ option: id, kind: "eligibility-undetermined", severity: "warning", detail: `eligibility turns on ${ev.missingDimensions.join(", ")}, not yet known${why.length ? `: ${why.join("; ")}` : ""}` });
     }
     for (const c of ev.criteria) {
       if (c.eligibility === "applies") continue;
       issues.push({ option: id, kind: c.kind, severity: c.eligibility === "ineligible" ? "error" : "warning", detail: c.detail });
     }
+    // Patient-specific safety the evaluation does not decide: measured organ function, toxicity, exposure and history.
+    const open = ev.situationEligibility !== "ineligible";
+    for (const x of planSafetyIssues(model, opt, stepPatient(i), context, open, g.cancerParents)) issues.push({ option: id, ...x });
     for (const req of opt.requiresPrior) {
       if (given.has(req)) continue;
       const via = [...given].filter(x => carries(x, req));

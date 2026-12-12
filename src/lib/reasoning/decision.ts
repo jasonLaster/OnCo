@@ -8,6 +8,8 @@ import {
 
 export { PriorLineSchema, type PriorLine } from "./intervention";
 import type { ArgumentGraph } from "./argument";
+// A cycle with patient-safety.ts, which reads evaluations; each module uses the other only inside functions.
+import { assayResolvedPatient, safetyCriteria } from "./patient-safety";
 
 /**
  * DECISIONS AS DATA (Strategy 10).
@@ -100,7 +102,7 @@ export type OptionEvaluation = {
    * What else decided eligibility, beyond the situation: an atomic criterion or a prior-line rule that was met, failed
    * or could not be judged. Empty for an option that states neither.
    */
-  criteria: { kind: "atomic-criteria" | "requires-prior-line" | "excluded-by-prior-line"; eligibility: Eligibility; detail: string }[];
+  criteria: { kind: "atomic-criteria" | "requires-prior-line" | "excluded-by-prior-line" | "contraindication"; eligibility: Eligibility; detail: string }[];
   /** Eligibility by the situation alone, before `criteria`. */
   situationEligibility: Eligibility;
   /** Minimum set of dimension gaps preventing `patient` from matching any eligibility branch of `appliesTo`. */
@@ -248,16 +250,34 @@ export function optionCriteria(opt: DecisionOption, context: EvaluationContext =
 }
 
 /**
+ * Eligibility by the evidence alone: the situation and every criterion but a safety contraindication. The board keeps
+ * an option a contraindication rules out under the evidence's verdict, and says it is contraindicated.
+ */
+export function evidenceEligibility(ev: Pick<OptionEvaluation, "eligibility"> & Partial<Pick<OptionEvaluation, "criteria" | "situationEligibility">>): Eligibility {
+  return ev.criteria && ev.situationEligibility
+    ? worst([ev.situationEligibility, ...ev.criteria.filter(c => c.kind !== "contraindication").map(c => c.eligibility)])
+    : ev.eligibility;
+}
+
+/**
  * Evaluate every option in a `DecisionModel` for a specific patient situation against the live `ArgumentGraph`.
  * An option applies when `patient` falls within at least one situation branch in `option.appliesTo` and meets its
  * atomic criteria and prior-line rules; it is undetermined when what would decide it is not yet known (`eligibilityOf`,
  * `optionCriteria`), and ineligible when anything known rules it out.
+ *
+ * Patient safety decides too (patient-safety.ts). A stated result the context's measurements contradict or cannot carry
+ * is withdrawn first (`assayResolvedPatient`: discordant MMR immunohistochemistry and MSI, a negative plasma test with
+ * tissue untested), so an option that turns on it is undetermined and names it. And `safetyCriteria` adds what rules an
+ * option out for this patient whatever its evidence: a checkpoint inhibitor for a person stated ineligible for one, an
+ * intensive regimen for a person stated unfit, cisplatin for a person whose measured organ function meets the consensus
+ * definition of cisplatin ineligibility.
  */
-export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, patient: Situation, context: EvaluationContext = {}): OptionEvaluation[] {
+export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, rawPatient: Situation, context: EvaluationContext = {}): OptionEvaluation[] {
+  const patient = assayResolvedPatient(rawPatient, context.atoms).patient;
   return model.options.map(opt => {
     const branches = optionSituations(opt);
     const situational = eligibilityOf(patient, branches, graph.cancerParents);
-    const criteria = optionCriteria(opt, context);
+    const criteria = [...optionCriteria(opt, context), ...safetyCriteria(model, opt, patient, context, graph.cancerParents)];
     const eligibility = worst([situational.eligibility, ...criteria.map(c => c.eligibility)]);
     const missingDimensions = eligibility === "undetermined" ? situational.missingDimensions : [];
     const applies = eligibility === "applies";

@@ -1,7 +1,7 @@
 import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-wave15";
 import { enrolmentEnvelopesWave16, type Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-wave16";
 import type { ArgumentGraph } from "./argument";
-import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
+import { HER2_DIMENSIONS, evaluateDecision, resolveHer2Reflex, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
 import { ENVELOPE_CRITERIA, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import {
@@ -378,6 +378,7 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
  *   cns-evidence-restricted  a supporting claim's analysis was of people without brain metastases, and the patient has them
  *   leptomeningeal           leptomeningeal disease, kept apart from parenchymal brain metastases
  *   receptor-conversion      the primary tumour and a metastatic biopsy give different receptor types
+ *   her2-reflex              HER2 IHC 2+ awaits in situ hybridisation before this option can be assessed
  *   acquired-resistance      the disease progressed on an EGFR, ALK or KIT inhibitor: re-test for the mechanism before the
  *                            next line (acquired-resistance.ts). Raised on every option, whatever its eligibility.
  *
@@ -385,7 +386,7 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
  */
 export type BoardCaveat = {
   option: string;
-  kind: "enrolment-outside" | "enrolment-uncertain" | "enrolment-unrecorded" | "cns-evidence-restricted" | "leptomeningeal" | "receptor-conversion" | "acquired-resistance";
+  kind: "enrolment-outside" | "enrolment-uncertain" | "enrolment-unrecorded" | "cns-evidence-restricted" | "leptomeningeal" | "receptor-conversion" | "her2-reflex" | "acquired-resistance";
   dimension: Dimension;
   values: readonly string[];
   detail: string;
@@ -710,11 +711,16 @@ function envelopeGraphCohortLepto(g: ArgumentGraph, cohort: string | undefined):
  * `opts.priorLines` give the treatment history; with neither, the history is unknown, and an option with a
  * prerequisite is pending on it rather than assumed met or unmet.
  */
-export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, patient: Situation, opts: BoardOptions = {}): BoardComparison {
+export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, rawPatient: Situation, opts: BoardOptions = {}): BoardComparison {
+  const patient = resolveHer2Reflex(rawPatient, opts.atoms);
   const conflicts = situationConflicts(patient, g.cancerParents);
   const historyKnown = opts.priorDrugs !== undefined || opts.priorLines !== undefined;
   const given = historyKnown ? new Set([...(opts.priorDrugs ?? []), ...(opts.priorLines ?? []).flatMap(l => (l.drug ? [l.drug] : []))]) : undefined;
-  const unreadFacts = unreadFactsFor(model, patient, g.cancerParents);
+  const unreadFacts = unreadFactsFor(model, patient, g.cancerParents).filter(f => {
+    if (f.dimension !== "her2Reflex") return true;
+    const read = readDimensions(model, g.cancerParents);
+    return !HER2_DIMENSIONS.some(d => read.has(d));
+  });
   if (conflicts.length) {
     return {
       model: model.id, options: [], strata: [], comparable: [], headToHead: [], pending: [], nextTests: [], coverage: "none", conflicts, rejected: true,
@@ -790,13 +796,21 @@ function boardFor(
     const rechallenge = historyKnown && open ? rechallengeWarnings(g, model, opt, opts.priorDrugs ?? [], opts.priorLines ?? [], opts.treatmentFreeInterval) : [];
     const safety = alerts.filter(a => a.option === b.id);
     const enrolment = open && envelopeFactsStated(patient, opts.atoms) ? optionEnrolment(envelopeGraph(g), opt, patient, opts.atoms) : undefined;
+    const caveats = open ? boardCaveats(g, opt, patient, opts.atoms, enrolment, safety) : [];
+    if (open && patient.her2Reflex && HER2_DIMENSIONS.some(d => ev.missingDimensions.includes(d))) {
+      caveats.push({
+        option: opt.id, kind: "her2-reflex", dimension: "her2Reflex", values: patient.her2Reflex,
+        detail: "HER2 IHC is 2+. Obtain the reflex in situ hybridisation (ISH, for example FISH) result before choosing treatment based on HER2 status.",
+        basis: "The reported IHC 2+ result is awaiting confirmation. Apply the HER2 criteria for this cancer and treatment when the result is available.",
+      });
+    }
     return {
       ...b, applies: OPEN.includes(verdict) && !excluded.has(b.id), eligibility: ev.eligibility, missingDimensions: ev.situationEligibility === "undetermined" ? ev.missingDimensions : [],
       verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge, safety,
       requiredScreens: open ? requiredScreensFor(opt, patient, g.cancerParents, opts.atoms) : [],
       ...(enrolment ? { enrolment } : {}),
       caveats: [
-        ...(open ? boardCaveats(g, opt, patient, opts.atoms, enrolment, safety) : []),
+        ...caveats,
         // Whatever the option's eligibility: after progression on these inhibitors every option may be the wrong one.
         ...resistance.map((r): BoardCaveat => ({ option: b.id, kind: "acquired-resistance", dimension: r.dimension, values: r.values, detail: r.detail, basis: r.basis })),
       ],

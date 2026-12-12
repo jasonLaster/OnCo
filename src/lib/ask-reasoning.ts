@@ -10,8 +10,13 @@
  * for a page that never loads an index.
  *
  * The matcher is built to say nothing rather than say something doubtful. It fires only on a named trial, on two named
- * drugs, or on one named drug together with a named cancer and a further word the claim shares; a question about
- * definitions, approvals, cost, people, companies or journals is never matched. Names are matched on whole tokens
+ * drugs, or on one named drug that the claim itself gives, together with a named cancer and a word that says what is
+ * being asked of the evidence (an endpoint, a setting, a population, a further word the claim shares); a question about
+ * definitions, approvals, cost, people, companies or journals is never matched. A claim restricted to one phase of
+ * treatment is not shown for a question about another: a metastatic claim never answers a question about early disease,
+ * pregnancy or fertility, a residual-disease claim never answers one about pathologic complete response or the
+ * neoadjuvant backbone, and a pair of options from two phases is not a choice between them unless the question asks
+ * about a sequence. Names are matched on whole tokens
  * (`imid` can never match inside `pyrimidine`), longest name first, so `trastuzumab emtansine` is one drug and not
  * `trastuzumab` followed by a stray word.
  */
@@ -82,6 +87,8 @@ export type ReasoningComparison = {
   conflicts: boolean;
   /** Claims recording that no trial has tested the two together or one after the other. */
   untestedWarning?: { claims: string[] };
+  /** Set when the two options apply in different phases of treatment (adjuvant against first-line): a sequence, not a choice. */
+  crossPhase?: true;
   /** Claims that measured harms of the two given together. */
   safetyClaims?: string[];
 };
@@ -93,6 +100,23 @@ export type ReasoningSupersession = {
   headYear?: number;
   earlierCount: number;
   headline: string;
+};
+
+/** One headline result of a trial at its latest data cut (src/lib/reasoning/trial-outcomes.ts). */
+export type ReasoningOutcomeCut = {
+  endpoint: string;
+  /** The figure as the result holds it: "HR 0.52 (95% CI 0.39 to 0.71)". */
+  figure: string;
+  pmid: string;
+  year?: number;
+  doi?: string;
+  /** The earlier cuts this one replaced, nearest first, as "HR 0.49 (95.03% CI 0.34 to 0.7), 2023". */
+  replaces?: string[];
+};
+export type ReasoningTrialOutcome = {
+  cuts: ReasoningOutcomeCut[];
+  /** Figures the trial record's own summary still prints from a replaced cut, with the index in `cuts` of the cut that replaced it. */
+  stale?: Array<{ figure: number; year?: number; head: number }>;
 };
 
 /**
@@ -115,11 +139,14 @@ export type ReasoningAskIndex = {
   claims: ReasoningClaim[];
   comparisons: ReasoningComparison[];
   supersessions: ReasoningSupersession[];
+  /** Trials whose headline result a later data cut replaced, by corpus trial id. Absent from an index built before it existed. */
+  outcomes?: Record<string, ReasoningTrialOutcome>;
 };
 
 /** What the question matched, and what the graph says about it. */
 export type ReasoningCard = {
-  basis: "comparison" | "standing" | "absence";
+  /** latest-cut: Ask named a trial the claims do not reach, and the card shows only its headline result at the latest cut. */
+  basis: "comparison" | "standing" | "absence" | "latest-cut";
   matched: { drugs: string[]; trials: string[]; cancers: string[] };
   /** Display names for every id in the card. */
   names: Record<string, string>;
@@ -127,11 +154,21 @@ export type ReasoningCard = {
   /** Absence claims the shown claims leave open, and what the registries held when they were written. */
   questions: ReasoningClaim[];
   comparison?: ReasoningComparison;
+  /**
+   * When no claim compares the two sides, the strongest claim about each side on its own, in the comparison's setting:
+   * evidence for each option from separate trials, shown as such and never as a comparison.
+   */
+  optionClaims?: ReasoningClaim[];
   /** The same drugs compared in other decision models (another setting). */
   otherComparisons?: ReasoningComparison[];
   openDefeaters: ReasoningDefeater[];
   ongoingTrials: string[];
   supersessionNote?: string;
+  /**
+   * The headline result at its latest cut of each trial the card is about whose result a later cut replaced, and, when
+   * OnCo's own summary of the trial still prints an earlier cut's figure, the sentence that says so.
+   */
+  outcomes?: Array<ReasoningTrialOutcome & { trialId: string; updatedNote?: string }>;
 };
 
 export const REASONING_INDEX_URL = "/api/v1/ask-reasoning.json";
@@ -226,6 +263,20 @@ const FIRST_LINE = ["first line", "1l", "frontline", "front line"];
 const LATER_LINE = ["second line", "later line", "third line", "2l", "previously treated", "pretreated", "after progression"];
 const METASTATIC = ["metastatic", "advanced", "stage iv"];
 const ADJUVANT = ["adjuvant", "resected", "after surgery", "residual disease"];
+/** Early, curable disease, and life after it: a claim restricted to metastatic disease does not speak to these. */
+const EARLY = ["early", "early stage", "curative", "curable", "operable", "resectable", "localised", "localized", "survivor", "survivors", "survivorship"];
+const EARLY_LIFE = /\b(?:pregnan\w*|fertility|fertile|conceiv\w*|breastfeed\w*|contracept\w*)\b/;
+const NEOADJUVANT = ["neoadjuvant", "preoperative", "pre operative", "before surgery"];
+const PCR = ["pcr", "pathologic complete response", "pathological complete response"];
+const RESIDUAL = ["residual", "no pcr", "without pcr", "non pcr", "not achieve", "did not achieve"];
+/** The neoadjuvant chemotherapy backbone: a question about it is not about what follows residual disease. */
+const BACKBONE = ["carboplatin", "anthracycline", "doxorubicin", "epirubicin"];
+/** Words that place a question about an evidence base on a population, rather than only naming a drug and a cancer. */
+const POPULATION_CUE = /\b(?:older|elderly|aged|younger|young|frail|fit|unfit|ineligible|eligible)\b/;
+const SAFETY_CUE = /\b(?:safe|safely|safety|side effects?|toxicit\w*|harms?|adverse)\b/;
+const HARM_WORDS = new Set(["safe", "safely", "safety", "side", "effect", "toxicity", "toxicitie", "harm", "adverse", "event", "watch", "risk"]);
+/** What a question must say before a pair of options from two phases of treatment is read as the sequence it is. */
+const EXPLICIT_SEQUENCE = /\b(?:after|sequenc\w*|then|followed by|relaps\w*)\b/;
 const ENDPOINT_PHRASES: Array<[string, string[]]> = [
   ["overall survival", ["overall-survival"]], ["os", ["overall-survival"]],
   ["progression free survival", ["progression-free-survival"]], ["pfs", ["progression-free-survival"]],
@@ -314,20 +365,40 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
 
   const asks = (list: string[]) => list.some((p) => phraseAt(tokens, p).length > 0);
   const [first, later, metastatic, adjuvant] = [asks(FIRST_LINE), asks(LATER_LINE), asks(METASTATIC), asks(ADJUVANT)];
+  const early = asks(EARLY) || EARLY_LIFE.test(text);
+  const residual = asks(RESIDUAL);
+  const pcr = asks(PCR);
+  // "After neoadjuvant pembrolizumab" places a question after surgery; "neoadjuvant carboplatin" places it before.
+  const neoadjuvant = NEOADJUVANT.some((p) => phraseAt(tokens, p).some((i) => !/^(?:after|following|post)$/.test(tokens[i - 1] ?? "")));
+  const backbone = asks(BACKBONE) || drugs.has("carboplatin") || drugs.has("doxorubicin") || drugs.has("epirubicin");
+  const postNeoadjuvantOnly = (phase?: readonly string[]) => !!phase && phase.length > 0 && phase.every((v) => v === "post-neoadjuvant");
   const phaseOk = (phase?: readonly string[]) => {
     if (!phase) return true;
     if (first && !later && !phase.some((v) => /first-line/.test(v))) return false;
     if (later && !first && !phase.some((v) => /later-line/.test(v))) return false;
     if (metastatic && !adjuvant && !phase.some((v) => /metastatic|advanced/.test(v))) return false;
     if (adjuvant && !metastatic && !phase.some((v) => /adjuvant/.test(v) && v !== "neoadjuvant")) return false;
+    // Early disease, pregnancy or fertility: a claim that holds only in metastatic disease is about other people.
+    if ((early || adjuvant || neoadjuvant || pcr) && !metastatic && phase.every((v) => /metastatic|advanced/.test(v))) return false;
+    // Before surgery: a claim that holds only after it is about another decision.
+    if (neoadjuvant && !residual && !adjuvant && !phase.includes("neoadjuvant")) return false;
+    return true;
+  };
+  // Pathologic complete response, or the neoadjuvant backbone, is not the residual-disease question that follows it.
+  const strataOk = (c: ReasoningClaim) => {
+    if (residual || adjuvant) return true;
+    if ((pcr || backbone) && postNeoadjuvantOnly(c.phase)) return false;
+    if (pcr && /\bresidual\b/i.test(c.statement) && !/complete response|\bpCR\b/i.test(c.statement)) return false;
     return true;
   };
   const receptorOk = (r?: readonly string[]) => !r || !receptors.size || r.some((x) => receptors.has(x));
   const cancerOk = (c: string) => !C.length || cancers.has(c);
 
   // Words the question adds beyond the names it used: what separates the adjuvant claim from the first-line one.
-  const content = new Set(tokens.filter((t, i) => !used[i] && !STOP.has(t) && t.length > 2).map(singular));
+  const content = new Set(tokens.filter((t, i) => !used[i] && !STOP.has(t) && t.length > 2).map(singular).map((t) => (t === "elderly" ? "older" : t)));
   const overlap = (c: ReasoningClaim) => { const ct = p.claimTokens.get(c.id)!; let n = 0; for (const t of content) if (ct.has(t)) n++; return Math.min(n, 3); };
+  // A shared word that is not itself a word for harms: "radiotherapy" in "is olaparib safe with radiotherapy", not "side effects".
+  const specificOverlap = (c: ReasoningClaim) => { const ct = p.claimTokens.get(c.id)!; let n = 0; for (const t of content) if (!HARM_WORDS.has(t) && ct.has(t)) n++; return n; };
   const endpointMatch = (c: ReasoningClaim) => endpointHints.size > 0 && c.endpoints.some((e) => endpointHints.has(e));
 
   /* comparisons: two or more named drugs, one on each side of a pair of options */
@@ -336,9 +407,12 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     const bestPerModel = new Map<string, { c: ReasoningComparison; extra: number }>();
     for (const c of index.comparisons) {
       if (!cancerOk(c.cancer) || !receptorOk(c.receptor) || !phaseOk(c.phase) || !splitsDrugs(c, D)) continue;
+      // Adjuvant nivolumab against first-line pembrolizumab with axitinib is a sequence, not a choice, unless asked as one.
+      if (c.crossPhase && !EXPLICIT_SEQUENCE.test(text)) continue;
       const extra = c.drugsA.length + c.drugsB.length - D.length;
       const held = bestPerModel.get(c.modelId);
-      if (!held || (c.relation === "head-to-head" ? 0 : 1) < (held.c.relation === "head-to-head" ? 0 : 1) || (c.relation === held.c.relation && extra < held.extra)) bestPerModel.set(c.modelId, { c, extra });
+      const rank = (x: ReasoningComparison) => (x.relation === "head-to-head" ? 0 : 2) + (x.crossPhase ? 1 : 0);
+      if (!held || rank(c) < rank(held.c) || (rank(c) === rank(held.c) && extra < held.extra)) bestPerModel.set(c.modelId, { c, extra });
     }
     comparisons = [...bestPerModel.values()].sort((a, b) => (a.c.relation === "head-to-head" ? 0 : 1) - (b.c.relation === "head-to-head" ? 0 : 1) || a.extra - b.extra || a.c.modelId.localeCompare(b.c.modelId)).map((x) => x.c);
   }
@@ -347,8 +421,12 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const directClaims = new Set(comparisons.slice(0, 1 + CARD_SETTINGS).flatMap((c) => c.headToHeadClaims));
   type Scored = { c: ReasoningClaim; score: number };
   const scored: Scored[] = [];
+  // What a question naming one drug and a cancer says it wants of the evidence, beyond the two names.
+  const settingCue = first || later || metastatic || adjuvant || early || neoadjuvant || pcr || residual;
+  const intentCue = clinicalCue || endpointHints.size > 0 || SAFETY_CUE.test(text) || POPULATION_CUE.test(text) || settingCue;
+  const safetyAsked = SAFETY_CUE.test(text);
   for (const c of index.claims) {
-    if (!cancerOk(c.cancer) || !receptorOk(c.receptor) || !phaseOk(c.phase)) continue;
+    if (!cancerOk(c.cancer) || !receptorOk(c.receptor) || !phaseOk(c.phase) || !strataOk(c)) continue;
     const drugHits = D.filter((d) => c.drugs.includes(d)).length;
     const trialHit = T.some((t) => c.trials.includes(t));
     const allDrugs = D.length >= 2 && drugHits === D.length;
@@ -357,7 +435,14 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     if (trialHit) qualifies = true;
     else if (allDrugs) qualifies = true;
     else if (classes.size && C.length && (wantAbsence || sequence) && c.kind === "absence") qualifies = [...classes].some((k) => (index.classes[k] ?? []).filter((d) => c.drugs.includes(d)).length >= 2);
-    else if (D.length === 1 && C.length && drugHits === 1 && ov >= 2) qualifies = true;
+    else if (D.length === 1 && drugHits === 1 && (c.core ?? c.drugs).includes(D[0])) {
+      // One drug the claim itself gives, in a named cancer: two further words the claim shares, or one together with a
+      // word saying what is asked (an endpoint, survival, safety, a population), or a setting the claim is restricted to.
+      // With no cancer named, only a question about safety reaches a claim about harms that shares its words
+      // ("olaparib safe with radiotherapy").
+      if (C.length) qualifies = ov >= 2 || (intentCue && (ov >= 1 || endpointMatch(c))) || (settingCue && !!c.phase?.length);
+      else qualifies = safetyAsked && c.kind === "safety" && specificOverlap(c) >= 1;
+    }
     if (!qualifies) continue;
     let score = (trialHit ? 6 : 0) + drugHits * 2 + (C.length ? 1.5 : 0) + ov + (c.receptor && receptors.size ? 1 : 0);
     // A claim about more drugs than the question named is about something else too.
@@ -384,16 +469,37 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const top = pool.length ? pool[0].score : 0;
   const claims = pool.filter((s) => s.score >= top - 3).slice(0, CARD_CLAIMS).map((s) => s.c);
 
+  // A comparison no claim speaks to directly still shows what each side rests on, from its own trials, in the
+  // comparison's setting. A comparison with nothing at all to show is dropped rather than shown empty.
+  let optionClaims: ReasoningClaim[] = [];
+  if (comparisons.length && !claims.length) {
+    const c0 = comparisons[0];
+    const sameSetting = (c: ReasoningClaim) => c.cancer === c0.cancer && receptorOk(c.receptor) && phaseOk(c.phase) && strataOk(c)
+      && (!c.phase || !c0.phase || c.phase.some((v) => c0.phase!.includes(v)));
+    const bestFor = (mine: string[], theirs: string[]) => index.claims
+      .filter((c) => sameSetting(c) && c.kind !== "absence" && mine.every((d) => (c.core ?? c.drugs).includes(d)) && !theirs.some((d) => c.drugs.includes(d)))
+      .map((c) => ({ c, score: overlap(c) + (endpointMatch(c) ? 1 : 0) + (c.kind === "effect" ? 1 : 0) + (c.endpoints.includes("overall-survival") ? 0.5 : 0) + Math.min(c.lines, 10) / 20 - (c.drugs.length - mine.length) * 0.25 }))
+      .sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id))[0]?.c;
+    optionClaims = [bestFor(c0.drugsA, c0.drugsB), bestFor(c0.drugsB, c0.drugsA)].filter((c): c is ReasoningClaim => !!c);
+    const verdict = c0.untestedWarning?.claims.length || c0.safetyClaims?.length || c0.headToHeadClaims.length;
+    if (!optionClaims.length && !verdict) comparisons = [];
+  }
+
   if (!claims.length && !comparisons.length) return undefined;
 
   const shown = unique([...D, ...claims.flatMap((c) => c.drugs.filter((d) => D.includes(d)))]);
-  const ids = unique([...shown, ...T, ...C, ...claims.flatMap((c) => [...c.drugs, ...c.trials, c.cancer]), ...comparisons.flatMap((c) => [...c.drugsA, ...c.drugsB, c.cancer])]);
+  // The latest data cut of each trial the card is about whose headline result a later cut replaced.
+  const outcomeTrials = unique([...T, ...claims.flatMap((c) => c.trials), ...optionClaims.flatMap((c) => c.trials)]).filter((t) => index.outcomes?.[t]).slice(0, CARD_SETTINGS + 1);
+  const outcomes = outcomeTrials.map((trialId) => outcomeFor(index, trialId)!);
+
+  const ids = unique([...shown, ...T, ...C, ...outcomeTrials, ...[...claims, ...optionClaims].flatMap((c) => [...c.drugs, ...c.trials, c.cancer]), ...comparisons.flatMap((c) => [...c.drugsA, ...c.drugsB, c.cancer])]);
   const names: Record<string, string> = {};
   for (const id of ids) if (index.names[id]) names[id] = index.names[id];
 
   const notes = unique(claims.flatMap((c) => [
     ...c.heads.slice(0, 2).map((h) => p.superByHead.get(h)).filter((x): x is ReasoningSupersession => !!x).map((x) => latestCut(x, index.names[x.trialId])),
-    ...(c.supersededNote ? [c.supersededNote] : []),
+    // A claim's note may hold several sentences; two claims citing the same earlier report say it once.
+    ...(c.supersededNote ? c.supersededNote.split(/(?<=\.)\s+(?=Cites the )/) : []),
   ]));
   const basis: ReasoningCard["basis"] = comparisons.length ? "comparison" : claims.length && claims.every((c) => c.kind === "absence") ? "absence" : "standing";
   return {
@@ -403,11 +509,58 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     claims,
     questions: claims.flatMap((c) => c.openQuestions).filter((id, i, a) => a.indexOf(id) === i && !claims.some((c) => c.id === id)).slice(0, 2).map((id) => p.byId.get(id)).filter((c): c is ReasoningClaim => !!c),
     ...(comparisons.length ? { comparison: comparisons[0] } : {}),
+    ...(optionClaims.length && comparisons.length ? { optionClaims } : {}),
     ...(comparisons.length > 1 ? { otherComparisons: comparisons.slice(1, 1 + CARD_SETTINGS) } : {}),
     openDefeaters: uniqueBy(claims.flatMap((c) => c.openDefeaters), (d) => d.id),
     ongoingTrials: unique([...claims.flatMap((c) => c.ongoingTrials), ...comparisons.slice(0, 1 + CARD_SETTINGS).flatMap((c) => c.untestedWarning?.claims ?? []).flatMap((id) => p.byId.get(id)?.ongoingTrials ?? [])]),
     ...(notes.length ? { supersessionNote: notes.join(" ") } : {}),
+    ...(outcomes.length ? { outcomes } : {}),
   };
+}
+
+function outcomeFor(index: ReasoningAskIndex, trialId: string): NonNullable<ReasoningCard["outcomes"]>[number] | undefined {
+  const o = index.outcomes?.[trialId];
+  if (!o) return undefined;
+  const note = updatedCutNote(o, index.names[trialId]);
+  return { trialId, ...o, ...(note ? { updatedNote: note } : {}) };
+}
+
+/**
+ * The card with the latest data cut of every trial Ask's answer is about added to it: `trialIds` are the trial records
+ * the question named, as Ask resolved them. Ask's answer for a trial quotes the trial record's own summary, which can
+ * trail a later cut (KATHERINE's 0.50, replaced by 0.54); the head cut is shown beside it, and the sentence saying the
+ * summary is behind, whether or not the claims matched. A question Ask reads as a definition, an approval or a cost
+ * gets nothing added, as it gets no card.
+ */
+export function withTrialOutcomes(card: ReasoningCard | undefined, trialIds: readonly string[], index: ReasoningAskIndex, opts: { intent?: string } = {}): ReasoningCard | undefined {
+  if (opts.intent && SKIP_INTENTS.has(opts.intent)) return card;
+  const have = new Set(card?.outcomes?.map((o) => o.trialId) ?? []);
+  const add = unique(trialIds).filter((t) => !have.has(t)).map((t) => outcomeFor(index, t)).filter((o): o is NonNullable<typeof o> => !!o);
+  if (!add.length) return card;
+  const outcomes = [...(card?.outcomes ?? []), ...add].slice(0, CARD_SETTINGS + 1);
+  const names = { ...(card?.names ?? {}) };
+  for (const o of add) if (index.names[o.trialId]) names[o.trialId] = index.names[o.trialId];
+  if (card) return { ...card, names, outcomes };
+  return {
+    basis: "latest-cut", matched: { drugs: [], trials: add.map((o) => o.trialId), cancers: [] }, names,
+    claims: [], questions: [], openDefeaters: [], ongoingTrials: [], outcomes,
+  };
+}
+
+/**
+ * The sentence that says OnCo's own summary of a trial quotes a cut a later one replaced: the stale figure and its year,
+ * and the latest figure with its year. Undefined when the summary prints nothing stale.
+ */
+export function updatedCutNote(o: ReasoningTrialOutcome, trialName?: string): string | undefined {
+  if (!o.stale?.length) return undefined;
+  const heads = unique(o.stale.map((x) => x.head));
+  const parts = heads.map((h) => {
+    const head = o.cuts[h];
+    const old = o.stale!.filter((x) => x.head === h).map((x) => `${x.figure}${x.year ? ` (${x.year} report)` : ""}`);
+    const latest = head ? `${head.endpoint.toLowerCase()} ${head.figure}${head.year ? ` in ${head.year}` : ""}` : "a later figure";
+    return `${old.join(" and ")}, where the latest cut gives ${latest}`;
+  });
+  return `Updated data cut: OnCo's summary of ${trialName ?? "this trial"} still quotes ${parts.join("; and ")}.`;
 }
 
 /** The sentence that says which cut of a result is shown: the newest, with the paper and year, and how many earlier ones it replaces. */

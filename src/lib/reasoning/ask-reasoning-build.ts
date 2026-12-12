@@ -1,16 +1,18 @@
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs } from "./intervention";
+import { headlineFor, type OutcomeCorpus } from "./trial-outcomes";
 import { ASK_ALIASES } from "../ask-lexicon";
 import {
   OTHER_CANCER, normalise, preparedTerms, scanTerms, tokensOf,
-  type ReasoningAskIndex, type ReasoningClaim, type ReasoningComparison, type ReasoningKind, type ReasoningSupersession, type ReasoningTerm,
+  type ReasoningAskIndex, type ReasoningClaim, type ReasoningComparison, type ReasoningKind, type ReasoningSupersession, type ReasoningTerm, type ReasoningTrialOutcome,
 } from "../ask-reasoning";
 
 /**
  * Distils the argument graph into the compact index Ask OnCo reads (src/lib/ask-reasoning.ts). Server and build time
- * only: it takes the graph and the decision models as arguments, so nothing here imports the corpus or the paper
- * results, and a browser bundle that imports the matcher never reaches this file.
+ * only: it takes the graph, the decision models and the corpus as arguments, and a browser bundle that imports the
+ * matcher never reaches this file. A trial's headline result at its latest cut is the trial-outcome engine's
+ * (src/lib/reasoning/trial-outcomes.ts), read for the graph and corpus passed in.
  *
  * Nothing in the index is written by hand. Tiers and ledgers are `ArgumentGraph.gradeClaim`; the pairs are
  * `compareOptions` read for each model's own situation, with the combination warnings of `validatePlan`; the latest
@@ -20,6 +22,13 @@ import {
 /** The fields of a corpus record the builder reads. `graph()` satisfies it. */
 export type CorpusEntity = { id: string; kind: string; name: string; aka?: string[]; brand?: string; code?: string; nct?: string; technologies?: string[]; year?: number; pmid?: string };
 export type ReasoningCorpus = { get(id: string): CorpusEntity | undefined; kind(k: string): CorpusEntity[] };
+
+/** A phrase for one cut of a trial a reader can follow: "the 2023 report of ADAURA (PMID 37272535)". */
+function cutPhrase(g: ArgumentGraph, resultId: string, trialName: string | undefined, paperYear: ReadonlyMap<string, number>): string {
+  const pmid = g.results.get(resultId)?.pmid;
+  const year = pmid ? paperYear.get(pmid) : undefined;
+  return `the ${year ? `${year} ` : ""}report${trialName ? ` of ${trialName}` : ""}${pmid ? ` (PMID ${pmid})` : ""}`;
+}
 
 /** Claim kinds the card can show. Practice claims quote a guideline or a label and carry no certainty of evidence. */
 const SHOWN_KINDS = new Set<Claim["kind"]>(["effect", "absence", "safety", "rate", "prognosis", "translation"]);
@@ -48,7 +57,7 @@ const CONNECTIVE = /^(?:the|a|an|of|and|or|in|for|with|to)$/;
  * likely to be the word as the trial, so the matcher takes one only when it is spelled as the trial is, or when a drug
  * or cancer of the trial's own claims stands beside it.
  */
-const COMMON_TRIAL_WORDS = new Set(["alex", "alina", "alliance", "altair", "ascent", "atomic", "crown", "dynamic", "emerald", "galaxy", "idea", "impact", "mosaic", "pivot", "polo", "prima", "prospect", "protect", "quasar", "scot", "sins", "solo", "stampede", "vega"]);
+const COMMON_TRIAL_WORDS = new Set(["alex", "alina", "alliance", "altair", "ascent", "atomic", "card", "crown", "dynamic", "emerald", "galaxy", "idea", "impact", "mosaic", "pivot", "polo", "prima", "prospect", "protect", "quasar", "scot", "sins", "solo", "stampede", "vega"]);
 
 const CANCER_WORD = /cancer|carcinoma|tumou?r|neoplasm|malignan|leuk|lymphoma|melanoma|sarcoma|blastoma|myeloma|glioma/i;
 const GENERIC_CANCER = new Set(["adenocarcinoma", "carcinoma", "tumor", "tumour", "neoplasm", "cancer", "adult", "malignancy", "sarcoma"]);
@@ -162,6 +171,10 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     return coh ? g.cohortChain(coh).map((x) => g.cohorts.get(x)?.trial).filter((t): t is string => !!t) : [];
   });
 
+  const trialOfResult = (rid: string): string | undefined => {
+    const coh = (g.results.get(rid)?.result as { cohort?: string } | undefined)?.cohort;
+    return coh ? g.cohortChain(coh).map((x) => g.cohorts.get(x)?.trial).find((t): t is string => !!t) : undefined;
+  };
   const supersessionByHead = new Map<string, ReasoningSupersession>();
   const supersessionFor = (head: string): ReasoningSupersession | undefined => {
     const hit = supersessionByHead.get(head);
@@ -196,7 +209,11 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     }).sort();
     const uncertain = openQuestions.flatMap((id) => ongoingOf(g.claims.get(id)!));
     const replacing = heads.filter((h) => supersessionFor(h));
-    const stale = lines.filter((l) => headOf(g, l.result!) !== l.result).map((l) => `Cites ${l.result}, an earlier cut; the latest is ${headOf(g, l.result!)}.`);
+    const stale = lines.filter((l) => headOf(g, l.result!) !== l.result).map((l) => {
+      const trial = trialOfResult(l.result!);
+      const name = trial ? displayName(entity(trial), trial) : undefined;
+      return `Cites ${cutPhrase(g, l.result!, name, paperYear)}, an earlier cut; the latest is ${cutPhrase(g, headOf(g, l.result!), undefined, paperYear)}.`;
+    });
     return {
       id: c.id, cancer: c.situation.cancer, ...(c.situation.receptorStatus ? { receptor: [...c.situation.receptorStatus] } : {}), ...(c.situation.phase ? { phase: [...c.situation.phase] } : {}),
       drugs, ...(core.length < drugs.length ? { core } : {}), lines: c.evidence.length, trials, kind: c.kind as ReasoningKind, statement: c.statement, tier: grade.tier,
@@ -218,7 +235,18 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   for (const m of models) {
     const byId = new Map(m.options.map((o) => [o.id, o]));
     const { pairs } = g.compareOptions(m, m.situation);
-    type Group = { a: string; b: string; drugsA: string[]; drugsB: string[]; relation: "head-to-head" | "incomparable"; claims: Set<string>; conflicts: boolean };
+    // The phases an option applies to: a model can span adjuvant and first-line options (RCC), and a pair of options from
+    // two phases is a sequence, not a choice between them.
+    const phasesOf = (o: DecisionModel["options"][number]): string[] => {
+      const list = Array.isArray(o.appliesTo) ? o.appliesTo : [o.appliesTo];
+      const own = list.flatMap((x) => x.phase ?? []);
+      return unique(own.length ? own : (m.situation.phase ?? [])).sort();
+    };
+    const crossPhase = (x: DecisionModel["options"][number], y: DecisionModel["options"][number]) => {
+      const [px, py] = [phasesOf(x), phasesOf(y)];
+      return px.length > 0 && py.length > 0 && !px.some((v) => py.includes(v));
+    };
+    type Group = { a: string; b: string; drugsA: string[]; drugsB: string[]; relation: "head-to-head" | "incomparable"; claims: Set<string>; conflicts: boolean; cross: boolean };
     const groups = new Map<string, Group>();
     for (const p of pairs) {
       const oa = byId.get(p.a)!, ob = byId.get(p.b)!;
@@ -228,20 +256,28 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
       if (ka === kb) continue;
       const flip = ka > kb;
       const [x, y, dx, dy] = flip ? [ob, oa, db, da] : [oa, ob, da, db];
-      const key = `${sortedKey(dx)}|${sortedKey(dy)}`;
-      const g0 = groups.get(key) ?? { a: x.id, b: y.id, drugsA: dx, drugsB: dy, relation: "incomparable" as const, claims: new Set<string>(), conflicts: false };
+      const cross = crossPhase(x, y);
+      const key = `${sortedKey(dx)}|${sortedKey(dy)}${cross ? "|cross" : ""}`;
+      const g0 = groups.get(key) ?? { a: x.id, b: y.id, drugsA: dx, drugsB: dy, relation: "incomparable" as const, claims: new Set<string>(), conflicts: false, cross };
       if (p.relation === "head-to-head" && g0.relation === "incomparable") { g0.relation = "head-to-head"; g0.a = x.id; g0.b = y.id; }
       p.claims.forEach((cid) => g0.claims.add(cid));
       g0.conflicts ||= x.conflictsWith.includes(y.id) || y.conflictsWith.includes(x.id);
       groups.set(key, g0);
     }
-    for (const grp of [...groups.values()].sort((u, v) => `${sortedKey(u.drugsA)}|${sortedKey(u.drugsB)}`.localeCompare(`${sortedKey(v.drugsA)}|${sortedKey(v.drugsB)}`))) {
+    for (const grp of [...groups.values()].sort((u, v) => `${sortedKey(u.drugsA)}|${sortedKey(u.drugsB)}|${u.cross}`.localeCompare(`${sortedKey(v.drugsA)}|${sortedKey(v.drugsB)}|${v.cross}`))) {
       const plan = g.validatePlan(m, m.situation, [grp.a, grp.b]);
       const untested = plan.combinationWarnings.filter((w) => w.kind === "untested-combination");
       const safety = plan.combinationWarnings.filter((w) => w.kind === "combination-safety-evidence");
+      // Two options from different phases are a sequence, not a choice: the pair is kept only when the graph has something
+      // to say about it (a trial that compared them, or a claim about giving one after the other or both together).
+      if (grp.cross && grp.relation !== "head-to-head" && !untested.length && !safety.length) continue;
       const shownIds = new Set(claims.map((c) => c.id));
+      const [oa, ob] = [byId.get(grp.a)!, byId.get(grp.b)!];
+      // The setting of the pair: the model's own phase, or where the model spans phases, the options' phases.
+      const phase = m.situation.phase ? [...m.situation.phase] : unique([...phasesOf(oa), ...phasesOf(ob)]).sort();
       comparisons.push({
-        modelId: m.id, cancer: m.situation.cancer, ...(m.situation.receptorStatus ? { receptor: [...m.situation.receptorStatus] } : {}), ...(m.situation.phase ? { phase: [...m.situation.phase] } : {}),
+        modelId: m.id, cancer: m.situation.cancer, ...(m.situation.receptorStatus ? { receptor: [...m.situation.receptorStatus] } : {}), ...(phase.length ? { phase } : {}),
+        ...(grp.cross ? { crossPhase: true as const } : {}),
         drugsA: grp.drugsA, drugsB: grp.drugsB, labelA: byId.get(grp.a)!.label, labelB: byId.get(grp.b)!.label,
         relation: grp.relation, headToHeadClaims: [...grp.claims].filter((id) => shownIds.has(id)), conflicts: grp.conflicts,
         ...(untested.length ? { untestedWarning: { claims: unique(untested.flatMap((w) => w.claims)) } } : {}),
@@ -300,5 +336,22 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
   const cited = new Set(claims.flatMap((c) => c.heads));
   const supersessions = [...supersessionByHead.values()].filter((s) => cited.has(s.headResultId)).sort((u, v) => u.headResultId.localeCompare(v.headResultId));
 
-  return { version: 1, terms, names, classes, claims, comparisons, supersessions };
+  /* ---------------------------------------------------------------- trial outcomes at their latest cut */
+  // Every trial a claim cites whose headline result a later data cut replaced: the head cuts, what they replaced, and the
+  // figures the trial record's own summary still prints from a replaced cut.
+  const outcomes: Record<string, ReasoningTrialOutcome> = {};
+  for (const trial of trialIds) {
+    const h = headlineFor(trial, { g, corpus: corpus as unknown as OutcomeCorpus });
+    if (!h.cuts.some((c) => c.replaces)) continue;
+    outcomes[trial] = {
+      cuts: h.cuts.map((c) => ({
+        endpoint: c.endpoint, figure: c.figure, pmid: c.pmid, ...(c.year ? { year: c.year } : {}), ...(c.doi ? { doi: c.doi } : {}),
+        ...(c.replaces ? { replaces: c.replaces.map((r) => r.label) } : {}),
+      })),
+      ...(h.staleFigures.length ? { stale: h.staleFigures.map((x) => ({ figure: x.figure, ...(x.year ? { year: x.year } : {}), head: h.cuts.findIndex((c) => c.resultId === x.head) })) } : {}),
+    };
+    names[trial] ??= displayName(entity(trial), trial);
+  }
+
+  return { version: 1, terms, names, classes, claims, comparisons, supersessions, outcomes };
 }

@@ -10,7 +10,7 @@ import { retrieveIds, type Source } from "./ask";
 import { analyseQuestion, kindPriority, prepareIndex, type Analysis } from "./ask-intent";
 import { batchFromQuestion, composeTemplated, regionDrugs, regionFromQuestion, trialsOf, type AskAnswer, type AskEntityRecord } from "./ask-compose";
 import type { AskIndex, AskIndexEntry } from "./ask-index";
-import { matchReasoningForQuestion, type ReasoningAskIndex } from "./ask-reasoning";
+import { matchReasoningForQuestion, withTrialOutcomes, type ReasoningAskIndex } from "./ask-reasoning";
 import type { Region } from "@/data/regional-approvals";
 
 /** Question words that say nothing about which journal is meant. */
@@ -190,8 +190,12 @@ export async function answerQuestion(question: string, deps: AskDeps): Promise<A
   });
   const consulted: Source[] = [...loaded.values()].map((r) => ({ id: r.entity.id, kind: r.entity.kind, name: r.entity.name, route: r.route }));
   // The records the question itself named (not the ones retrieval added) decide whether the reasoning card applies.
+  // A trial the answer is about (the primary record, or one the question named outright) also gets its headline result
+  // at the latest data cut, because the answer quotes the trial record's own summary and that can trail a later cut.
+  const named = a.entities.filter((r) => r.strong).map((r) => r.entry.id);
+  const answeredTrials = unique([primary?.entity.kind === "trial" ? primary.entity.id : undefined, ...secondary.filter((r) => r.entity.kind === "trial").map((r) => r.entity.id)]);
   const reasoning = deps.reasoning
-    ? matchReasoningForQuestion(question, a.entities.filter((r) => r.strong).map((r) => r.entry.id), deps.reasoning, { intent: a.intent })
+    ? withTrialOutcomes(matchReasoningForQuestion(question, named, deps.reasoning, { intent: a.intent }), answeredTrials, deps.reasoning, { intent: a.intent })
     : undefined;
   return { ...answer, ...(reasoning ? { reasoning } : {}), analysis: a, consulted };
 }

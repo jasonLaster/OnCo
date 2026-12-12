@@ -442,8 +442,10 @@
       "endpoint": "Overall response",
       "population": "Previously treated MYD88 L265P Waldenström macroglobulinaemia, mixed prior BTK inhibitor exposure",
       "source": {
-        "section": "abstract",
-        "text": "The overall, major, and very good partial response rates were 84%, 81%, and 19%, respectively."
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683218/",
+        "location": "Response to Therapy",
+        "text": "Categorical responses included VGPR (n = 6; 19%), PR (n = 19; 61%), and MR (n = 1; 3%), for an ORR of 84% (95% CI, 66 to 95) and major response rate of 81% (95% CI, 63 to 93; Fig 2A)."
       },
       "kind": "reported-percentage",
       "assessment": "At the phase II analysis",
@@ -452,10 +454,16 @@
       "groups": [
         {
           "group": "Venetoclax",
-          "percent": 84
+          "percent": 84,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66,
+            "upper": 95
+          }
         }
       ],
-      "analysisSet": "evaluable"
+      "analysisSet": "evaluable",
+      "analysis": "primary"
     },
     {
       "id": "wm-venetoclax-neutropenia",

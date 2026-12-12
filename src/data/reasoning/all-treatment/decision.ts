@@ -167,7 +167,10 @@ export const decisions: DecisionModelInput[] = [{
       id: "all-nelarabine-adult", label: "One course of nelarabine after induction chemotherapy in adults with T-cell ALL",
       appliesTo: s.tAdult, intervention: arms.ukall14.intervention,
       coAdministered: ukallBackbones,
-      argumentsAgainst: [reason("ukall14-efs", "No significant gain in event-free survival was shown.")],
+      argumentsAgainst: [
+        reason("ukall14-efs", "No significant gain in event-free survival was shown."),
+        reason("ukall14-os", "The trial also found no clear overall survival difference."),
+      ],
     },
   ],
 }];

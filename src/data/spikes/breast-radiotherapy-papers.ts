@@ -1,0 +1,143 @@
+import type { PaperInput } from "@/lib/schema";
+import type { Spike } from "./index";
+
+function paper(p: Omit<PaperInput, "kind" | "asOf" | "links" | "cancers"> & { doi: string; pmid: string; nct?: string }): PaperInput {
+  const { nct, ...record } = p;
+  return {
+    ...record, kind: "paper", asOf: "2026-12-11", cancers: ["breast-cancer"], tags: ["reasoning-pilot"],
+    links: [
+      { label: p.journal, url: `https://doi.org/${p.doi}` },
+      { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` },
+      ...(nct ? [{ label: `ClinicalTrials.gov ${nct}`, url: `https://clinicaltrials.gov/study/${nct}` }] : []),
+    ],
+  };
+}
+
+const spike: Spike = {
+  cancerId: "breast-cancer",
+  patch: {},
+  entities: [
+    paper({
+      id: "paper-eortc-boost-nejm-2001", name: "Recurrence rates after treatment of breast cancer with standard radiotherapy with or without additional radiation",
+      authors: "Bartelink H, Horiot JC, Poortmans P, et al.", journal: "N Engl J Med", year: 2001,
+      doi: "10.1056/nejmoa010874", pmid: "11794170", participants: 5318, paperType: "rct",
+      tldr: "An extra dose where the tumour had been removed reduced the chance of cancer returning in the breast.",
+      summary: "After complete removal of stage I or II cancer, everyone received five weeks of whole-breast radiotherapy. Random assignment determined who received a further 16 Gy at the site of surgery.",
+      findings: ["Five-year local recurrence was 4.3% with the boost and 7.3% without it."],
+      whatItMeans: "This was the first report. Later follow-up of the same trial also measured severe scarring.",
+      trials: ["eortc-22881-boost"], nct: "NCT02295033",
+    }),
+    paper({
+      id: "paper-eortc-boost-20y", name: "Whole-breast irradiation with or without a boost for patients treated with breast-conserving surgery for early breast cancer: 20-year follow-up of a randomised phase 3 trial",
+      authors: "Bartelink H, Maingon P, Poortmans P, et al.", journal: "Lancet Oncol", year: 2015,
+      doi: "10.1016/s1470-2045(14)71156-8", pmid: "25500422", participants: 5318, paperType: "rct", studyRole: "updated-analysis",
+      tldr: "A boost reduced local recurrence but increased severe scarring. The trial found no improvement in survival.",
+      summary: "After breast conservation and whole-breast irradiation, the trial compared a 16 Gy boost with no boost. At twenty years, recurrence in the treated breast was 12.0% with a boost and 16.4% without.",
+      findings: ["Severe fibrosis occurred in 5.2% with a boost and 1.8% without."],
+      whatItMeans: "The absolute local control benefit was largest in younger patients. This trial used a five-week whole-breast course.",
+      trials: ["eortc-22881-boost"], nct: "NCT02295033",
+    }),
+    paper({
+      id: "paper-import-high-lancet", name: "Dose-escalated simultaneous integrated boost radiotherapy in early breast cancer (IMPORT HIGH): a multicentre, phase 3, non-inferiority, open-label, randomised controlled trial",
+      authors: "Coles CE, Haviland JS, Kirby AM, et al.", journal: "Lancet", year: 2023,
+      doi: "10.1016/s0140-6736(23)00619-0", pmid: "37302395", participants: 2617, paperType: "rct",
+      tldr: "Giving a boost during whole-breast treatment saved visits and met the trial’s local control target at 48 Gy.",
+      summary: "IMPORT HIGH compared a separate boost after radiotherapy with two integrated schedules. The integrated schedules delivered different doses to the whole breast, part of the breast and the small area where the tumour had been.",
+      findings: ["Five-year recurrence in the treated breast was 1.9% with a separate boost, 2.0% with 48 Gy and 3.2% with 53 Gy."],
+      whatItMeans: "The higher dose did not meet the same statistical test and clinicians recorded more breast hardness.",
+      technologies: ["hypofractionated-radiotherapy"],
+    }),
+    paper({
+      id: "paper-rtog-1005-jco", name: "Concurrent Versus Sequential Radiation Dose Escalation to the Surgical Cavity for Conservative Treatment of High-Risk Early Breast Cancer: NRG/RTOG 1005 Phase III Trial",
+      authors: "Vicini FA, Winter K, Freedman GM, et al.", journal: "J Clin Oncol", year: 2026,
+      doi: "10.1200/jco-25-02465", pmid: "42114027", participants: 2354, paperType: "rct",
+      tldr: "Giving the boost during breast radiotherapy shortened treatment for people at higher risk of a local recurrence.",
+      summary: "RTOG 1005 compared a boost delivered during 15 whole-breast treatments with a boost given after 16 or 25 treatments. The analysis included 2255 eligible participants.",
+      findings: ["Seven-year breast recurrence was 2.6% with a concurrent boost and 2.2% with a separate boost."],
+      whatItMeans: "The concurrent schedule met the trial’s non-inferiority criterion. Both arms received a boost.",
+      technologies: ["hypofractionated-radiotherapy"],
+    }),
+    paper({
+      id: "paper-fast-forward-10y", name: "Hypofractionated breast radiotherapy for 1 week versus 3 weeks (FAST-Forward): 10-year efficacy and late normal tissue effects from a multicentre, open-label, non-inferiority, phase 3, randomised controlled trial and 5-year efficacy results from a randomised axillary substudy",
+      authors: "Brunt AM, Cafferty FH, Kirby AM, et al.", journal: "Lancet Oncol", year: 2026,
+      doi: "10.1016/s1470-2045(26)00076-8", pmid: "42134381", participants: 4087, paperType: "rct", studyRole: "updated-analysis",
+      tldr: "Ten-year follow-up supports a one-week course for the breast or chest wall.",
+      summary: "FAST-Forward compared two five-treatment schedules with 40 Gy in 15 treatments. Among participants with a ten-year assessment, clinicians recorded moderate or marked tissue changes in 14.4% after 26 Gy, 19.3% after 27 Gy and 13.1% after 40 Gy.",
+      findings: ["Ten-year recurrence was 2.1% after 26 Gy and 3.6% after 40 Gy."],
+      whatItMeans: "The smaller study of treatment to the armpit had shorter follow-up and less precise estimates.",
+      trials: ["fast-forward"], technologies: ["hypofractionated-radiotherapy"],
+    }),
+    paper({
+      id: "paper-hypog-01-lancet", name: "5-year results of hypofractionated locoregional radiotherapy in early breast cancer HypoG-01 (UNICANCER): a French multicentre, randomised, non-inferiority, phase 3, open-label, controlled trial",
+      authors: "Rivera S, Ghodssighassemabadi R, Auzac G, et al.", journal: "Lancet", year: 2026,
+      doi: "10.1016/s0140-6736(25)02597-8", pmid: "41794436", participants: 1265, paperType: "rct",
+      tldr: "Three weeks of radiotherapy to the breast or chest wall and nearby nodes met the study’s limit for arm swelling.",
+      summary: "HypoG-01 compared 40 Gy in 15 treatments with 50 Gy in 25 treatments. The primary outcome was lymphoedema, measured as an increase in arm circumference. The per-protocol analysis included 1221 patients.",
+      findings: ["Three-year lymphoedema incidence was 23.4% versus 22.2%."],
+      whatItMeans: "Arm swelling occurred in both groups. This trial did not test a one-week course.",
+      nct: "NCT03127995", technologies: ["hypofractionated-radiotherapy"],
+    }),
+    paper({
+      id: "paper-rt-charm-jco", name: "Randomized Trial of Hypofractionated Postmastectomy Radiation Therapy in Women With Breast Reconstruction (RT CHARM, Alliance A221505)",
+      authors: "Poppe MM, Le-Rademacher JJ, Haffty BG, et al.", journal: "J Clin Oncol", year: 2026,
+      doi: "10.1200/jco-26-00474", pmid: "42863096", participants: 898, paperType: "rct",
+      tldr: "A shorter course after mastectomy met the study’s limit for reconstruction complications.",
+      summary: "RT CHARM compared 42.56 Gy in 16 treatments with 50 Gy in 25. The trial included immediate and delayed reconstruction using implants or a person’s own tissue. The main analysis included 825 participants.",
+      findings: ["At 24 months, complication rates were 12.3% with the shorter course and 10.2% with the longer course."],
+      whatItMeans: "The result concerns a combined measure including wound problems, readmission and reconstruction failure. It cannot establish the risks of five treatments.",
+      technologies: ["hypofractionated-radiotherapy"],
+    }),
+    paper({
+      id: "paper-fabrec-jama-oncol", name: "Hypofractionated vs Conventionally Fractionated Postmastectomy Radiation After Implant-Based Reconstruction: A Randomized Clinical Trial",
+      authors: "Wong JS, Uno H, Tramontano AC, et al.", journal: "JAMA Oncol", year: 2024,
+      doi: "10.1001/jamaoncol.2024.2652", pmid: "39115975", participants: 400, paperType: "rct",
+      tldr: "The shorter course did not significantly improve overall physical well-being after immediate implant reconstruction.",
+      summary: "FABREC randomly assigned women with an expander or implant to 16 or 25 chest wall treatments. Researchers compared change in physical well-being from baseline to six months in 330 women with both assessments.",
+      findings: ["The estimated difference was 0.13 points, with a confidence interval from −0.86 to 1.11."],
+      whatItMeans: "The study measured how people felt as well as treatment complications. A similar average score can hide differences by age.",
+      nct: "NCT03422003", technologies: ["hypofractionated-radiotherapy"],
+    }),
+    paper({
+      id: "paper-high-risk-pmrt-lancet-oncol", name: "Hypofractionated versus conventional fractionated postmastectomy radiotherapy for patients with high-risk breast cancer: a randomised, non-inferiority, open-label, phase 3 trial",
+      authors: "Wang SL, Fang H, Song YW, et al.", journal: "Lancet Oncol", year: 2019,
+      doi: "10.1016/s1470-2045(18)30813-1", pmid: "30711522", participants: 820, paperType: "rct",
+      tldr: "A three-week course after mastectomy met the study’s target for control in the chest wall and nearby nodes.",
+      summary: "The trial enrolled people with at least four positive axillary nodes or a T3 or T4 tumour. It compared 43.5 Gy in 15 treatments with 50 Gy in 25 treatments to the chest wall and nodes.",
+      findings: ["Five-year locoregional recurrence was 8.3% with the shorter course and 8.1% with the longer course."],
+      whatItMeans: "The shorter schedule used a different total dose from the 40 Gy schedule studied in START-B.",
+      nct: "NCT00793962", technologies: ["hypofractionated-radiotherapy"],
+    }),
+    paper({
+      id: "paper-breast-rt-coronary-events", name: "Risk of ischemic heart disease in women after radiotherapy for breast cancer",
+      authors: "Darby SC, Ewertz M, McGale P, et al.", journal: "N Engl J Med", year: 2013,
+      doi: "10.1056/nejmoa1209825", pmid: "23484825", participants: 2168, paperType: "observational",
+      tldr: "Higher average radiation doses to the heart were linked to more serious coronary events.",
+      summary: "Researchers compared women who had a major coronary event after breast radiotherapy with controls in Sweden and Denmark. They estimated heart exposure using historical treatment charts.",
+      findings: ["The rate of major coronary events rose by 7.4% per gray of mean heart dose."],
+      whatItMeans: "This is a relative change in the event rate. The absolute increase depends on the starting risk.",
+      terms: ["gray-unit"],
+    }),
+    paper({
+      id: "paper-europa-interim-lancet-oncol", name: "Single-modality endocrine therapy versus radiotherapy after breast-conserving surgery in women aged 70 years and older with luminal A-like early breast cancer (EUROPA): a preplanned interim analysis of a phase 3, non-inferiority, randomised trial",
+      authors: "Meattini I, De Santis MC, Visani L, et al.", journal: "Lancet Oncol", year: 2025,
+      doi: "10.1016/s1470-2045(24)00661-2", pmid: "39675376", participants: 731, paperType: "rct",
+      tldr: "Quality of life declined less with radiotherapy alone than with endocrine therapy alone at two years.",
+      summary: "EUROPA enrolled women aged 70 or older with stage I luminal A-like disease after breast conservation. The interim analysis included 207 participants and assessed change in global health status.",
+      findings: ["The adjusted difference was 6.39 points in favour of radiotherapy."],
+      whatItMeans: "The report left the five-year breast recurrence comparison open. It cannot show whether the treatments control cancer equally well.",
+      drugs: ["tamoxifen"], nct: "NCT04134598",
+    }),
+    paper({
+      id: "paper-pembrolizumab-breast-rt", name: "Real-world Safety of Concurrent Pembrolizumab and Radiotherapy in Triple-negative Breast Cancer",
+      authors: "El Fakih A, Loap P, Cabel L, et al.", journal: "Am J Clin Oncol", year: 2026,
+      doi: "10.1097/coc.0000000000001236", pmid: "40778461", participants: 89, paperType: "observational",
+      tldr: "Mild skin reactions were more common when pembrolizumab was given during radiotherapy in this small series.",
+      summary: "Researchers reviewed records of people with locally advanced triple-negative disease after chemotherapy, immunotherapy and surgery. They compared 48 people receiving pembrolizumab during radiotherapy with 41 receiving radiotherapy alone.",
+      findings: ["Grade 1 radiation dermatitis occurred in 83.3% versus 43.9%."],
+      whatItMeans: "Treatment was not randomly assigned. Median follow-up of 16 months leaves long-term safety uncertain.",
+      drugs: ["pembrolizumab"],
+    }),
+  ],
+};
+
+export default spike;

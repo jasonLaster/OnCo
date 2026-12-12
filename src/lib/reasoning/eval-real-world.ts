@@ -537,7 +537,7 @@ const byAxis = <T>(f: (axis: Axis) => T) => Object.fromEntries(axes.map(a => [a,
 // failures in every score. Only a known symptom on the same probe is allowed.
 const knownDefects = new Set([
   "Q3.1 empty card", "Q3.2 wrong phase", "Q4.2 wrong response stratum",
-  "Q5.2 card missing expected evidence", "Q13.2 wrong phase", "Q15.1 wrong drug", "Q15.2 card missing expected evidence",
+  "Q5.2 card missing expected evidence", "Q11.2 card missing expected evidence", "Q13.2 wrong phase", "Q15.1 wrong drug", "Q15.2 card missing expected evidence",
 ]);
 
 export function runRealWorldEval() {

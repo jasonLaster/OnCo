@@ -64,6 +64,9 @@ export const ENDPOINTS = [
   "complete-response", "objective-response",
   // Months from leukapheresis to infusion: a CAR T-cell trial cannot start the comparison until the product is made.
   "time-to-treatment",
+  // Breast-only relapse excludes regional failure. Preserve the direction of recurrence-free estimates.
+  "ipsilateral-breast-tumour-recurrence", "locoregional-recurrence-free",
+  "late-normal-tissue-effect", "cardiac-event", "quality-of-life",
   // Myeloma response depth and measurable residual disease have different denominators and criteria.
   "complete-response-or-better", "stringent-complete-response", "mrd-negativity", "mrd-negative-complete-response",
 ] as const;
@@ -1065,13 +1068,15 @@ export const ENDPOINT_FAMILY: Record<Endpoint, string> = {
   "cns-recurrence": "event", "time-to-recurrence": "event", "distant-metastasis": "event", "clinical-progression": "event",
   "axillary-recurrence": "event", "locoregional-recurrence": "event", "invasive-breast-cancer-recurrence-free-interval": "event",
   "nipple-areola-recurrence": "event", "contralateral-breast-cancer": "event",
+  "ipsilateral-breast-tumour-recurrence": "event", "locoregional-recurrence-free": "event",
   "biochemical-or-clinical-failure": "event", "disease-related-treatment-failure": "event", "tme-free-survival": "event", "local-regrowth": "event",
   "local-treatment-failure": "event", "local-treatment-success": "event", "second-primary": "event", "port-site-metastasis": "event",
   "pathologic-complete-response": "response", "major-pathologic-response": "response", "complete-response": "response", "objective-response": "response",
   "complete-response-or-better": "response", "stringent-complete-response": "response", "mrd-negativity": "response", "mrd-negative-complete-response": "response",
   "clinical-complete-response": "response", "psa-response": "response", "ctdna-detection": "response",
   "adverse-event": "harm", "treatment-discontinuation": "harm", "reconstruction-complication": "harm",
-  "urinary-incontinence": "function", "erectile-function": "function", "faecal-leakage": "function", "cosmetic-outcome": "function", "persistent-symptoms": "function",
+  "late-normal-tissue-effect": "harm", "cardiac-event": "harm",
+  "urinary-incontinence": "function", "erectile-function": "function", "faecal-leakage": "function", "cosmetic-outcome": "function", "persistent-symptoms": "function", "quality-of-life": "function",
   "treatment-received": "care", "time-to-treatment": "care",
   "gallbladder-cancer-detection": "detection", "polyp-malignancy": "detection", "polyp-growth": "detection", "polyp-size": "detection", "false-negative-rate": "detection",
 };

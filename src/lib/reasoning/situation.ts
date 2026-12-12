@@ -150,6 +150,11 @@ export const DIMENSIONS = {
   postMastectomyRisk: ["macro-or-involved-margin", "node-negative-t3-t4-clear", "low"],
   /** Whole-breast irradiation with systemic treatment, the setting for the axillary discussion in NG101 1.4.13. */
   wholeBreastRtWithSystemic: ["planned", "not-planned"],
+  // Breast radiotherapy. The two reconstruction trials used 16 fractions, outside these schedule bands.
+  breastRtField: ["whole-breast", "partial-breast", "regional-nodal", "chest-wall-pmrt"],
+  breastRtSchedule: ["ultra-hypofractionated-5f", "moderate-hypofractionated-15f", "conventional-25f"],
+  breastReconstruction: ["none", "implant", "autologous"],
+  concurrentSystemicRt: ["none", "capecitabine", "olaparib", "pembrolizumab"],
   /** Local BCC risk is a clinical assessment incorporating site, size, borders, histology and host factors. */
   bccRisk: ["low", "high"],
   bccSubtype: ["superficial", "nodular", "other"],
@@ -407,6 +412,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   breastRtOmission: { cancers: BREAST },
   postMastectomyRisk: { cancers: BREAST },
   wholeBreastRtWithSystemic: { cancers: BREAST },
+  breastRtField: { cancers: BREAST },
+  breastRtSchedule: { cancers: BREAST },
+  breastReconstruction: { cancers: BREAST },
+  concurrentSystemicRt: { cancers: BREAST },
   bccRisk: { cancers: BCC },
   bccSubtype: { cancers: BCC },
   bccPresentation: { cancers: BCC },

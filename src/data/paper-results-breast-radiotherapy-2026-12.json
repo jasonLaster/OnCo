@@ -1,0 +1,856 @@
+{
+  "11794170": [
+    {
+      "id": "brt-boost-5y",
+      "cohort": "brt-eortc",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "population": "EORTC boost trial after complete excision of stage I or II disease and conventional whole-breast irradiation.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Additional radiation",
+          "percent": 4.3,
+          "confidenceInterval": {
+            "lower": 3.8,
+            "upper": 4.7,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Standard treatment",
+          "percent": 7.3,
+          "confidenceInterval": {
+            "lower": 6.8,
+            "upper": 7.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The five-year actuarial rates of local recurrence were 7.3 percent (95 percent confidence interval, 6.8 to 7.6 percent) and 4.3 percent (95 percent confidence interval, 3.8 to 4.7 percent), respectively (P<0.001), yielding a hazard ratio for local recurrence of 0.59 (99 percent confidence interval, 0.43 to 0.81) associated with an additional dose."
+      },
+      "context": {
+        "text": "After lumpectomy and axillary dissection, patients with stage I or II breast cancer received 50 Gy of radiation to the whole breast in 2-Gy fractions over a five-week period."
+      }
+    }
+  ],
+  "25500422": [
+    {
+      "id": "brt-boost-20y",
+      "cohort": "brt-eortc",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "population": "EORTC boost trial after complete excision of stage I or II disease and conventional whole-breast irradiation.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 20,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Boost",
+          "percent": 12,
+          "confidenceInterval": {
+            "lower": 9.8,
+            "upper": 14.4,
+            "levelPercent": 99
+          }
+        },
+        {
+          "group": "No boost",
+          "percent": 16.4,
+          "confidenceInterval": {
+            "lower": 14.1,
+            "upper": 18.8,
+            "levelPercent": 99
+          }
+        }
+      ],
+      "supersedes": "brt-boost-5y",
+      "source": {
+        "section": "abstract",
+        "text": "The 20-year cumulative incidence of ipsilatelal breast tumour recurrence was 16.4% (99% CI 14.1-18.8) in the no boost group versus 12.0% (9.8-14.4) in the boost group."
+      },
+      "context": {
+        "text": "Patients with microscopically complete excision for invasive disease followed by whole-breast irradiation of 50 Gy in 5 weeks were centrally randomised (1:1) with a minimisation algorithm to receive 16 Gy boost or no boost, with minimisation for age, menopausal status, presence of extensive ductal carcinoma in situ, clinical tumour size, nodal status, and institution."
+      }
+    },
+    {
+      "id": "brt-boost-os",
+      "cohort": "brt-eortc",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "EORTC boost trial after complete excision of stage I or II disease and conventional whole-breast irradiation.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 20,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Boost",
+          "percent": 59.7,
+          "confidenceInterval": {
+            "lower": 56.3,
+            "upper": 63,
+            "levelPercent": 99
+          }
+        },
+        {
+          "group": "No boost",
+          "percent": 61.1,
+          "confidenceInterval": {
+            "lower": 57.6,
+            "upper": 64.3,
+            "levelPercent": 99
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.323
+      },
+      "source": {
+        "section": "abstract",
+        "text": "20-year overall survival was 59.7% (99% CI 56.3-63.0) in the boost group versus 61.1% (57.6-64.3) in the no boost group, hazard ratio (HR) 1.05 (99% CI 0.92-1.19, p=0.323)."
+      }
+    },
+    {
+      "id": "brt-fibrosis",
+      "cohort": "brt-eortc",
+      "endpoint": "Severe fibrosis",
+      "endpointType": "safety",
+      "population": "EORTC boost trial after complete excision of stage I or II disease and conventional whole-breast irradiation.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 20,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Boost",
+          "percent": 5.2,
+          "confidenceInterval": {
+            "lower": 3.9,
+            "upper": 6.4,
+            "levelPercent": 99
+          }
+        },
+        {
+          "group": "No boost",
+          "percent": 1.8,
+          "confidenceInterval": {
+            "lower": 1.1,
+            "upper": 2.5,
+            "levelPercent": 99
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The cumulative incidence of severe fibrosis at 20 years was 1.8% (99% CI 1.1-2.5) in the no boost group versus 5.2% (99% CI 3.9-6.4) in the boost group (p<0.0001)."
+      }
+    }
+  ],
+  "37302395": [
+    {
+      "id": "brt-import",
+      "cohort": "brt-import",
+      "endpoint": "Ipsilateral breast tumour relapse",
+      "endpointType": "clinical",
+      "population": "IMPORT HIGH after breast conservation for invasive pT1–3 pN0–3a M0 disease.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Sequential boost",
+          "percent": 1.9,
+          "confidenceInterval": {
+            "lower": 1.2,
+            "upper": 3.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Integrated 48 Gy",
+          "percent": 2,
+          "confidenceInterval": {
+            "lower": 1.2,
+            "upper": 3.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Integrated 53 Gy",
+          "percent": 3.2,
+          "confidenceInterval": {
+            "lower": 2.2,
+            "upper": 4.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "5-year IBTR incidence was 1·9% (95% CI 1·2 to 3·1) for the control group, 2·0% (1·2 to 3·2) for test group 1, and 3·2% (2·2 to 4·7) for test group 2. The estimated absolute differences versus the control group were 0·1% (-0·8 to 1·7) for test group 1 and 1·4% (0·03 to 3·8) for test group 2. The upper confidence limit for test group 1 versus the control group indicated non-inferiority for 48 Gy."
+      },
+      "context": {
+        "text": "The control group received 40 Gy in 15 fractions to the whole breast and 16 Gy in 8 fractions sequential photon tumour-bed boost. Test group 1 received 36 Gy in 15 fractions to the whole breast, 40 Gy in 15 fractions to the partial breast, and 48 Gy in 15 fractions concomitant photon boost to the tumour-bed volume. Test group 2 received 36 Gy in 15 fractions to the whole breast, 40 Gy in 15 fractions to the partial breast, and 53 Gy in 15 fractions concomitant photon boost to the tumour-bed volume."
+      }
+    }
+  ],
+  "42114027": [
+    {
+      "id": "brt-rtog",
+      "cohort": "brt-rtog",
+      "endpoint": "Ipsilateral breast recurrence",
+      "endpointType": "clinical",
+      "population": "RTOG 1005 eligible analysis after lumpectomy and axillary surgery for disease at higher risk of breast recurrence.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Concurrent boost",
+          "percent": 2.6
+        },
+        {
+          "group": "Sequential boost",
+          "percent": 2.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "With median follow-up of 7.3 years, there were 56 IBR events; 5- and 7-year IBR were 2.1% and 2.2% on the sequential arm and 1.9% and 2.6% on the concurrent arm, respectively. The noninferiority criterion was met: HR (90% CI): 1.31 (0.84 to 2.04)"
+      },
+      "context": {
+        "text": "NRG/RTOG 1005 randomly assigned patients at higher risk for IBR after lumpectomy and axillary surgery to either a sequential boost of 12 Gy in six fractions(F) or 14 Gy in 7F after WBI of 50 Gy in 25F or 42.7 Gy in 16F (sequential arm) or a concurrent boost of 8 Gy in 15F of 0.53 Gy per day with WBI of 40 Gy in 15F (concurrent arm) using 3-dimensional conformal radiation therapy (RT) or intensity-modulated RT."
+      }
+    }
+  ],
+  "32580883": [
+    {
+      "id": "brt-fast-5y",
+      "cohort": "brt-fast",
+      "endpoint": "Ipsilateral breast tumour relapse, difference for 26 Gy relative to 40 Gy",
+      "endpointType": "clinical",
+      "population": "FAST-Forward main trial, invasive pT1–3 pN0–1 M0 after conservation or mastectomy. The initial analysis included 4096 participants and the update included 4087 with consent for data use.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "40 Gy",
+          "percent": 2.1,
+          "confidenceInterval": {
+            "lower": 1.4,
+            "upper": 3.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -0.7,
+        "confidenceInterval": {
+          "lower": -1.3,
+          "upper": 0.3
+        }
+      },
+      "source": {
+        "section": "abstract",
+        "text": "5-year incidence of ipsilateral breast tumour relapse after 40 Gy was 2·1% (1·4 to 3·1); estimated absolute differences versus 40 Gy in 15 fractions were -0·3% (-1·0 to 0·9) for 27 Gy in five fractions (probability of incorrectly accepting an inferior five-fraction schedule: p=0·0022 vs 40 Gy in 15 fractions) and -0·7% (-1·3 to 0·3) for 26 Gy in five fractions (p=0·00019 vs 40 Gy in 15 fractions)."
+      },
+      "context": {
+        "text": "26 Gy in five fractions over 1 week is non-inferior to the standard of 40 Gy in 15 fractions over 3 weeks for local tumour control, and is as safe in terms of normal tissue effects up to 5 years for patients prescribed adjuvant local radiotherapy after primary surgery for early-stage breast cancer."
+      }
+    }
+  ],
+  "42134381": [
+    {
+      "id": "brt-fast-10y",
+      "cohort": "brt-fast",
+      "endpoint": "Ipsilateral breast recurrence",
+      "endpointType": "clinical",
+      "population": "FAST-Forward main trial, invasive pT1–3 pN0–1 M0 after conservation or mastectomy. The initial analysis included 4096 participants and the update included 4087 with consent for data use.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "26 Gy",
+          "percent": 2.1,
+          "confidenceInterval": {
+            "lower": 1.5,
+            "upper": 3.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "40 Gy",
+          "percent": 3.6,
+          "confidenceInterval": {
+            "lower": 2.7,
+            "upper": 4.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "27 Gy",
+          "percent": 2.9,
+          "confidenceInterval": {
+            "lower": 2.1,
+            "upper": 4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "supersedes": "brt-fast-5y",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "Ipsilateral breast recurrence was reported for 116 participants (45 in the 40 Gy group, 41 in the 27 Gy group, and 30 in the 26 Gy group), with 10-year cumulative incidence of 3·6% (95% CI 2·7-4·9) for the 40 Gy group, 2·9% (2·1-4·0) for the 27 Gy group, and 2·1% (1·5-3·1) for the 26 Gy group."
+      },
+      "context": {
+        "text": "We randomly allocated patients (in a 1:1:1 ratio with random permuted blocks, stratified by radiotherapy centre) to either 40 Gy in 15 fractions (over 3 weeks), 27 Gy in five fractions (over 1 week), or 26 Gy in five fractions (over 1 week) to the whole breast or chest wall."
+      }
+    },
+    {
+      "id": "brt-fast-late",
+      "cohort": "brt-fast-late",
+      "endpoint": "Moderate or marked breast or chest wall effects",
+      "endpointType": "safety",
+      "population": "FAST-Forward participants assessed by clinicians at ten years.",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "At ten years",
+      "groups": [
+        {
+          "group": "26 Gy",
+          "percent": 14.4,
+          "numerator": 111,
+          "denominator": 770
+        },
+        {
+          "group": "40 Gy",
+          "percent": 13.1,
+          "numerator": 100,
+          "denominator": 765
+        },
+        {
+          "group": "27 Gy",
+          "percent": 19.3,
+          "numerator": 157,
+          "denominator": 814
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "10-year clinician-reported moderate or marked breast or chest wall effects occurred in 100 (13·1%) of 765 participants in the 40 Gy group, 157 (19·3%) of 814 in the 27 Gy group, and 111 (14·4%) of 770 in the 26 Gy group."
+      },
+      "context": {
+        "text": "We randomly allocated patients (in a 1:1:1 ratio with random permuted blocks, stratified by radiotherapy centre) to either 40 Gy in 15 fractions (over 3 weeks), 27 Gy in five fractions (over 1 week), or 26 Gy in five fractions (over 1 week) to the whole breast or chest wall."
+      }
+    }
+  ],
+  "24055415": [
+    {
+      "id": "brt-start",
+      "cohort": "brt-start",
+      "endpoint": "Local-regional relapse",
+      "endpointType": "clinical",
+      "population": "START-B after primary surgery without immediate reconstruction, invasive pT1–3a pN0–1 M0 disease.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "40 Gy",
+          "percent": 4.3,
+          "confidenceInterval": {
+            "lower": 3.2,
+            "upper": 5.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "50 Gy",
+          "percent": 5.5,
+          "confidenceInterval": {
+            "lower": 4.2,
+            "upper": 7.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.21
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The proportion of patients with local-regional relapse at 10 years did not differ significantly between the 40 Gy group (4·3%, 95% CI 3·2-5·9) and the 50 Gy group (5·5%, 95% CI 4·2-7·2; HR 0·77, 95% CI 0·51-1·16; p=0·21)."
+      },
+      "context": {
+        "text": "In START-B, a regimen of 50 Gy in 25 fractions over 5 weeks was compared with 40 Gy in 15 fractions over 3 weeks. Eligibility criteria included age older than 18 years and no immediate surgical reconstruction."
+      }
+    }
+  ],
+  "41794436": [
+    {
+      "id": "brt-hypog",
+      "cohort": "brt-hypog",
+      "endpoint": "Ipsilateral arm lymphoedema",
+      "endpointType": "safety",
+      "population": "HypoG-01 per-protocol analysis after complete microscopic resection requiring regional nodal irradiation.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Three weeks",
+          "percent": 23.4,
+          "confidenceInterval": {
+            "lower": 19.7,
+            "upper": 27.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Five weeks",
+          "percent": 22.2,
+          "confidenceInterval": {
+            "lower": 19.5,
+            "upper": 26.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "per-protocol",
+      "source": {
+        "section": "abstract",
+        "text": "with a 3-year cumulative incidence of 23·4% (95% CI 19·7-27·6) and 22·2% (95% CI 19·5-26·3), respectively."
+      },
+      "context": {
+        "text": "3-week radiotherapy (40 Gy in 15 fractions) was found to be non-inferior to 5-week radiotherapy (50 Gy in 25 fractions) for arm lymphoedema risk and was comparably safe regarding other late normal tissue effects for patients prescribed locoregional radiotherapy for early-breast cancer."
+      }
+    }
+  ],
+  "42863096": [
+    {
+      "id": "brt-charm",
+      "cohort": "brt-charm",
+      "endpoint": "Composite reconstruction complications",
+      "endpointType": "safety",
+      "population": "RT CHARM participants evaluable for complications after mastectomy with planned immediate or delayed reconstruction.",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "24 months",
+      "groups": [
+        {
+          "group": "Hypofractionated",
+          "percent": 12.3,
+          "numerator": 52,
+          "denominator": 422
+        },
+        {
+          "group": "Conventional",
+          "percent": 10.2,
+          "numerator": 41,
+          "denominator": 403
+        }
+      ],
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "abstract",
+        "text": "The 24-month reconstruction complication rates were 12.3% (52/422) with hypofractionated PMRT and 10.2% (41/403) with conventional PMRT, corresponding to an estimated difference of -2.1% (95% CI, -6.5 to 2.2)."
+      },
+      "context": {
+        "text": "Women with unilateral invasive breast cancer with planned immediate or delayed reconstruction and PMRT were randomly assigned (1:1) to 50 Gy (25 fractions/5 weeks) or 42.56 Gy (16 fractions/3 weeks). This study was designed with a noninferiority margin of 10%, assuming a 2-year reconstruction complication rate of 25% with conventional PMRT. Randomization was stratified by immediate versus delayed and autologous versus implant-only reconstruction."
+      }
+    }
+  ],
+  "39115975": [
+    {
+      "id": "brt-fabrec",
+      "cohort": "brt-fabrec",
+      "endpoint": "Change in physical well-being",
+      "endpointType": "patient-reported",
+      "population": "FABREC participants with immediate expander or implant reconstruction and paired physical well-being scores.",
+      "groupBasis": "assigned-treatment",
+      "kind": "score-difference",
+      "instrument": "FACT-B physical well-being",
+      "timepoint": "Six months after starting radiotherapy",
+      "group": "Hypofractionated",
+      "referenceGroup": "Conventional",
+      "difference": 0.13,
+      "confidenceInterval": {
+        "lower": -0.86,
+        "upper": 1.11,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Of 400 women (201 in the CF arm and 199 in the HF arm; median [range] age, 47 [23-79] years), 330 patients had PWB scores at baseline and at 6 months. There was no difference in the change in PWB between the study arms (estimate, 0.13; 95% CI, -0.86 to 1.11; P = .80), but there was a significant interaction between age group and study arm (P = .03 for interaction)."
+      },
+      "context": {
+        "text": "Chest wall doses were 4256 cGy for 16 fractions for HF and 5000 cGy for 25 fractions for CF."
+      }
+    }
+  ],
+  "30711522": [
+    {
+      "id": "brt-pmrt",
+      "cohort": "brt-pmrt",
+      "endpoint": "Locoregional recurrence",
+      "endpointType": "clinical",
+      "population": "High-risk mastectomy trial, modified intention-to-treat analysis of women aged 18–75 with at least four positive axillary nodes or T3–4 disease.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Hypofractionated",
+          "percent": 8.3,
+          "confidenceInterval": {
+            "lower": 5.8,
+            "upper": 10.7,
+            "levelPercent": 90
+          }
+        },
+        {
+          "group": "Conventional",
+          "percent": 8.1,
+          "confidenceInterval": {
+            "lower": 5.4,
+            "upper": 10.6,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "analysisSet": "modified-intention-to-treat",
+      "difference": {
+        "percentagePoints": 0.2,
+        "confidenceInterval": {
+          "lower": -3,
+          "upper": 2.6,
+          "levelPercent": 90
+        }
+      },
+      "source": {
+        "section": "abstract",
+        "text": "the 5-year cumulative incidence of locoregional recurrence was 8·3% (90% CI 5·8-10·7) in the hypofractionated radiotherapy group and 8·1% (90% CI 5·4-10·6) in the conventional fractionated radiotherapy group (absolute difference 0·2%, 90% CI -3·0 to 2·6; hazard ratio 1·10, 90% CI 0·72 to 1·69; p<0·0001 for non-inferiority)."
+      },
+      "context": {
+        "text": "Patients aged 18-75 years who had undergone mastectomy and had at least four positive axillary lymph nodes or primary tumour stage T3-4 disease were eligible to participate. Patients were randomly assigned (1:1) according to a computer-generated central randomisation schedule, without stratification, to receive chest wall and nodal irradiation at a dose of 50 Gy in 25 fractions over 5 weeks (conventional fractionated radiotherapy) or 43·5 Gy in 15 fractions over 3 weeks (hypofractionated radiotherapy)."
+      }
+    }
+  ],
+  "23484825": [
+    {
+      "id": "brt-heart",
+      "cohort": "brt-heart",
+      "endpoint": "Rate of major coronary events",
+      "endpointType": "safety",
+      "population": "Swedish and Danish case-control study of women treated with breast radiotherapy between 1958 and 2001.",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-change",
+      "measure": "Proportional increase per gray of mean heart dose",
+      "scale": "percent-change",
+      "direction": "increase",
+      "value": 7.4,
+      "group": "One gray higher mean heart dose",
+      "comparator": "Reference mean heart dose",
+      "confidenceInterval": {
+        "lower": 2.9,
+        "upper": 14.5,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Rates of major coronary events increased linearly with the mean dose to the heart by 7.4% per gray (95% confidence interval, 2.9 to 14.5; P<0.001), with no apparent threshold."
+      },
+      "context": {
+        "text": "We conducted a population-based case-control study of major coronary events (i.e., myocardial infarction, coronary revascularization, or death from ischemic heart disease) in 2168 women who underwent radiotherapy for breast cancer between 1958 and 2001 in Sweden and Denmark; the study included 963 women with major coronary events and 1205 controls."
+      }
+    }
+  ],
+  "36791159": [
+    {
+      "id": "brt-prime-local",
+      "cohort": "brt-prime",
+      "endpoint": "Local breast cancer recurrence",
+      "endpointType": "clinical",
+      "population": "PRIME II after clear-margin conservation with endocrine therapy, age at least 65, hormone receptor-positive, node-negative tumours up to 3 cm.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "No radiotherapy",
+          "percent": 9.5,
+          "confidenceInterval": {
+            "lower": 6.8,
+            "upper": 12.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy",
+          "percent": 0.9,
+          "confidenceInterval": {
+            "lower": 0.1,
+            "upper": 1.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The cumulative incidence of local breast cancer recurrence within 10 years was 9.5% (95% confidence interval [CI], 6.8 to 12.3) in the no-radiotherapy group and 0.9% (95% CI, 0.1 to 1.7) in the radiotherapy group (hazard ratio, 10.4; 95% CI, 4.1 to 26.1; P<0.001)."
+      },
+      "context": {
+        "text": "We performed a phase 3 randomized trial of the omission of irradiation; the trial population included women 65 years of age or older who had hormone receptor-positive, node-negative, T1 or T2 primary breast cancer (with tumors ≤3 cm in the largest dimension) treated with breast-conserving surgery with clear excision margins and adjuvant endocrine therapy."
+      }
+    },
+    {
+      "id": "brt-prime-os",
+      "cohort": "brt-prime",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "PRIME II after clear-margin conservation with endocrine therapy, age at least 65, hormone receptor-positive, node-negative tumours up to 3 cm.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "No radiotherapy",
+          "percent": 80.8,
+          "confidenceInterval": {
+            "lower": 77.2,
+            "upper": 84.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy",
+          "percent": 80.7,
+          "confidenceInterval": {
+            "lower": 76.9,
+            "upper": 84.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival at 10 years was almost identical in the two groups, at 80.8% (95% CI, 77.2 to 84.3) with no radiotherapy and 80.7% (95% CI, 76.9 to 84.3) with radiotherapy."
+      },
+      "context": {
+        "text": "We performed a phase 3 randomized trial of the omission of irradiation; the trial population included women 65 years of age or older who had hormone receptor-positive, node-negative, T1 or T2 primary breast cancer (with tumors ≤3 cm in the largest dimension) treated with breast-conserving surgery with clear excision margins and adjuvant endocrine therapy."
+      }
+    }
+  ],
+  "37585627": [
+    {
+      "id": "brt-lumina",
+      "cohort": "brt-lumina",
+      "endpoint": "Ipsilateral local recurrence",
+      "endpointType": "clinical",
+      "population": "LUMINA prospective cohort aged at least 55 with centrally assessed low Ki67, grade 1 or 2 luminal A, T1N0, after conservation and endocrine therapy.",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 2.3,
+          "confidenceInterval": {
+            "lower": 1.3,
+            "upper": 3.8,
+            "levelPercent": 90
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At 5 years after enrollment, recurrence was reported in 2.3% of the patients (90% confidence interval [CI], 1.3 to 3.8; 95% CI, 1.2 to 4.1), a result that met the prespecified boundary."
+      },
+      "context": {
+        "text": "We performed a prospective cohort study involving women who were at least 55 years of age, had undergone breast-conserving surgery for T1N0 (tumor size <2 cm and node negative), grade 1 or 2, luminal A-subtype breast cancer (defined as estrogen receptor positivity of ≥1%, progesterone receptor positivity of >20%, negative human epidermal growth factor receptor 2, and Ki67 index of ≤13.25%), and had received adjuvant endocrine therapy."
+      }
+    }
+  ],
+  "23690420": [
+    {
+      "id": "brt-calgb",
+      "cohort": "brt-calgb",
+      "endpoint": "Freedom from local and regional recurrence",
+      "endpointType": "clinical",
+      "population": "CALGB 9343 after lumpectomy for clinical stage I ER-positive disease at age 70 or older.",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Tamoxifen alone",
+          "percent": 90,
+          "confidenceInterval": {
+            "lower": 85,
+            "upper": 93,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Tamoxifen and radiation",
+          "percent": 98,
+          "confidenceInterval": {
+            "lower": 96,
+            "upper": 99,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At 10 years, 98% of patients receiving TamRT (95% CI, 96% to 99%) compared with 90% of those receiving Tam (95% CI, 85% to 93%) were free from local and regional recurrences."
+      },
+      "context": {
+        "text": "Between July 1994 and February 1999, 636 women (age ≥ 70 years) who had clinical stage I (T1N0M0 according to TNM classification) estrogen receptor (ER) -positive breast carcinoma treated by lumpectomy were randomly assigned to receive tamoxifen plus radiation therapy (TamRT; 317 women) or tamoxifen alone (Tam; 319 women)."
+      }
+    }
+  ],
+  "39675376": [
+    {
+      "id": "brt-europa",
+      "cohort": "brt-europa",
+      "endpoint": "Adjusted difference in change in global health status",
+      "endpointType": "patient-reported",
+      "population": "EUROPA interim analysis of women aged at least 70 with stage I luminal A-like disease after conservation. At 24 months 86 and 75 completed assessment.",
+      "groupBasis": "assigned-treatment",
+      "kind": "score-difference",
+      "instrument": "EORTC QLQ-C30 global health status",
+      "timepoint": "24 months",
+      "group": "Radiotherapy alone",
+      "referenceGroup": "Endocrine therapy alone",
+      "difference": 6.39,
+      "confidenceInterval": {
+        "lower": 0.14,
+        "upper": 12.65,
+        "levelPercent": 95
+      },
+      "analysis": "interim",
+      "source": {
+        "section": "abstract",
+        "text": "At 24 months, the age-adjusted, G8 score-adjusted mean change from baseline in GHS was -3·40 (95% CI -7·82 to 1·03; p=0·13) in the radiotherapy group and -9·79 (-14·45 to -5·13; p<0·0001) in the endocrine therapy group, with an adjusted mean difference of 6·39 (0·14 to 12·65; p=0·045) favouring radiotherapy."
+      },
+      "context": {
+        "text": "The co-primary endpoints were the change in HRQOL, assessed by the global health status (GHS) scale of the European Organisation for Research and Treatment of Cancer Quality of Life Questionnaire 30-item core module at 24 months, and 5-year IBTR rates (not reported here)."
+      }
+    }
+  ],
+  "40778461": [
+    {
+      "id": "brt-pembro",
+      "cohort": "brt-pembro",
+      "endpoint": "Grade 1 radiation dermatitis",
+      "endpointType": "safety",
+      "population": "Single-centre retrospective series of locally advanced triple-negative breast cancer after neoadjuvant chemotherapy and immunotherapy and surgery.",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Concurrent pembrolizumab",
+          "percent": 83.3
+        },
+        {
+          "group": "Radiotherapy alone",
+          "percent": 43.9
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A total of 89 patients were included, with a median follow-up of 16 months. Forty-one patients received radiotherapy alone, and 48 received concurrent radiotherapy and pembrolizumab. No significant differences were observed between groups in baseline characteristics or overall toxicity, except for grade 1 radiodermatitis, which was more frequent in the RT-P group (83.3% vs. 43.9%). No grade ≥3 toxicities were reported."
+      },
+      "context": {
+        "text": "This monocentric retrospective study, conducted at Institut Curie in Paris, included patients with locally advanced TNBC treated according to the KEYNOTE-522 protocol-neoadjuvant chemotherapy and immunotherapy, followed by surgery and adjuvant therapy, including radiotherapy with or without pembrolizumab."
+      }
+    }
+  ]
+}

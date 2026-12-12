@@ -1,0 +1,73 @@
+import type { ClaimInput, EvidenceLine } from "@/lib/reasoning/argument";
+import { RESIDUAL_AFTER_IO, RESIDUAL_AFTER_IO_BRCA } from "../tnbc-residual/situations";
+import { PEMBRO } from "./situations";
+import { absenceClaims } from "./claims-absence";
+import { bindings } from "./bindings";
+
+// Each statement reports one analysis in its own population. The decision keeps the
+// evidence separate where the field, endpoint, treatment or study design changes.
+function report(id: string, kind: ClaimInput["kind"], statement: string,
+  inference: EvidenceLine["inference"] = "randomized-comparison", applicability?: Record<string, string>): ClaimInput {
+  const result = "brt-" + id;
+  const binding = bindings.find(b => b.result === result);
+  if (!binding) throw new Error("Missing breast radiotherapy result binding for " + result);
+  return {
+    id: result, kind, statement, situation: binding.population, outcome: { endpoint: binding.endpoint },
+    regimen: binding.regimen, intervention: binding.intervention,
+    evidence: [{ result, direction: "supports", inference, applicability }],
+  };
+}
+
+const primeAge = { ageBand: "PRIME II began at 65. The shared under-70 band also contains younger patients who were excluded." };
+
+// Earlier cuts document the original treatment schedule and primary analysis.
+// They share participants with the updates and are not independent replications.
+function withInitialReport(update: ClaimInput, initial: string, overlapNote: string): ClaimInput {
+  return { ...update, evidence: [
+    ...(update.evidence ?? []),
+    { result: initial, direction: "supports", inference: "randomized-comparison", overlapNote,
+      applicability: { superseded: "The later report supplies the longer follow-up of the same trial." } },
+  ] };
+}
+
+export const claims: ClaimInput[] = [
+  withInitialReport(report("boost-20y", "effect", "After conventional whole-breast irradiation, a 16 Gy boost reduced recurrence in the treated breast at 20 years from 16.4% to 12.0%."),
+    "brt-boost-5y", "The original analysis documents the conventional whole-breast dose before boost allocation."),
+  report("boost-os", "effect", "The boost trial found no significant overall survival benefit at 20 years (59.7% with a boost versus 61.1% without)."),
+  report("fibrosis", "safety", "Severe fibrosis at 20 years rose from 1.8% without a boost to 5.2% with one."),
+  report("import", "effect", "In IMPORT HIGH the 48 Gy integrated boost met the non-inferiority criterion for breast recurrence at five years (2.0% versus 1.9% with a sequential boost)."),
+  report("rtog", "effect", "RTOG 1005 met its non-inferiority criterion with a boost during 15 whole-breast treatments, with seven-year recurrence of 2.6% versus 2.2% after a sequential boost."),
+  withInitialReport(report("fast-10y", "effect", "FAST-Forward met its five-year non-inferiority criterion for local control, with ten-year recurrence of 2.1% after 26 Gy in five fractions and 3.6% after 40 Gy in 15 fractions to the breast or chest wall."),
+    "brt-fast-5y", "The earlier report tests the prespecified five-year endpoint. The update reports longer follow-up of the main trial."),
+  report("fast-late", "safety", "At ten years clinicians recorded moderate or marked breast or chest wall changes in 14.4% after 26 Gy, 19.3% after 27 Gy and 13.1% after 40 Gy among those assessed."),
+  report("start", "effect", "START-B found no significant difference in ten-year locoregional relapse after 40 Gy in 15 fractions versus 50 Gy in 25 (4.3% versus 5.5%)."),
+  report("hypog", "safety", "For regional nodal treatment, HypoG-01 found 40 Gy in 15 fractions non-inferior to 50 Gy in 25 for arm lymphoedema (23.4% versus 22.2% at three years)."),
+  report("pmrt", "effect", "After mastectomy for high-risk disease, 43.5 Gy in 15 fractions to the chest wall and nodes met the non-inferiority criterion for five-year locoregional recurrence (8.3% versus 8.1% with 50 Gy in 25)."),
+  report("charm", "safety", "RT CHARM reported reconstruction complications at 24 months in 12.3% after 16 fractions versus 10.2% after 25, within its non-inferiority margin."),
+  report("fabrec", "effect", "After immediate implant-based reconstruction, FABREC found no significant difference in change in physical well-being at six months between 16 and 25 treatments."),
+  report("heart", "safety", "A historical case-control study linked each additional gray of mean heart dose to a 7.4% relative increase in the rate of major coronary events (95% confidence interval 2.9% to 14.5%).", "observational-comparison"),
+  report("prime-local", "effect", "In PRIME II, women aged 65 or older with small node-negative hormone receptor-positive cancers receiving endocrine therapy had more local recurrence at ten years without radiotherapy (9.5% versus 0.9%).", "randomized-comparison", primeAge),
+  report("prime-os", "effect", "PRIME II reported similar ten-year survival without and with radiotherapy (80.8% versus 80.7%) in its selected older population.", "randomized-comparison", primeAge),
+  report("lumina", "rate", "In the prospective single-arm LUMINA cohort aged at least 55 with grade 1 or 2 T1N0 luminal A disease and endocrine therapy, five-year local recurrence without irradiation was 2.3%.", "single-arm",
+    { ageBand: "Entry began at 55 and required central Ki67 assessment. The under-70 band cannot establish eligibility." }),
+  report("calgb", "effect", "In CALGB-9343, women aged at least 70 with stage I ER-positive disease had ten-year freedom from local and regional recurrence of 90% on tamoxifen alone versus 98% with added radiation."),
+  report("europa", "effect", "EUROPA’s interim comparison of radiotherapy alone versus endocrine therapy alone favoured radiotherapy by 6.39 points on global health status at 24 months.", "randomized-comparison",
+    { immature: "Five-year breast recurrence was not reported in this interim quality-of-life analysis." }),
+  report("pembro", "safety", "In a retrospective series of 89 patients with locally advanced triple-negative disease, grade 1 radiation dermatitis occurred in 83.3% with concurrent pembrolizumab and 43.9% with radiotherapy alone.", "observational-comparison"),
+  ...absenceClaims,
+  {
+    id: "brt-pembrolizumab-timing", kind: "translation", situation: PEMBRO, intervention: ["pembrolizumab"],
+    premises: ["brt-no-randomized-timing-pembrolizumab", "brt-pembro"],
+    statement: "The retrospective comparison can inform a discussion of skin reactions during pembrolizumab, but it cannot establish whether separating the treatments would reduce toxicity.",
+  },
+  {
+    id: "brt-capecitabine-timing", kind: "translation", situation: { ...RESIDUAL_AFTER_IO, concurrentSystemicRt: ["capecitabine"] },
+    intervention: ["capecitabine"], premises: ["brt-no-randomized-timing-capecitabine", "capecitabine-with-radiotherapy"],
+    statement: "The capecitabine cohorts can inform discussion of dermatitis, but differences in who received each schedule could explain the observed survival difference.",
+  },
+  {
+    id: "brt-olaparib-timing", kind: "translation", situation: { ...RESIDUAL_AFTER_IO_BRCA, concurrentSystemicRt: ["olaparib"] },
+    intervention: ["olaparib"], premises: ["brt-no-randomized-timing-olaparib", "olaparib-with-radiotherapy-skin"],
+    statement: "The dermatitis signal from adding olaparib in inflammatory disease warrants discussion, while the dose-finding study in triple-negative disease cannot determine which schedule is safer.",
+  },
+];

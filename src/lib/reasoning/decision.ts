@@ -3,7 +3,7 @@ import { InterventionSchema, PRIOR_OUTCOMES, interventionKey, lineInClass, type 
 import { excludesSubtype } from "./subtype-exclusions";
 import { OTHER_VALUE, minimizeMissing } from "./eligibility";
 import {
-  DIMENSIONS, DIMENSION_IMPLICATIONS, RequirementSchema, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
+  DIMENSIONS, DIMENSION_IMPLICATIONS, DIMENSION_NAMES, RequirementSchema, SituationOrUnionSchema, SituationSchema, cancerRelation, dimensionRelation, evaluateCompositeRequirement,
   inDimensionOrder, normalizeSituation, situationBranches, situationDimensions, situationGaps, type AtomicValues, type Dimension, type DimensionGap, type Situation,
 } from "./situation";
 
@@ -27,11 +27,17 @@ import { CYTOTOXIC, assayResolvedPatient, optionDrugs, safetyCriteria } from "./
 
 const id = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "ids are kebab-case");
 
+const scopeValues = z.union([z.literal("any"), z.array(z.string()).min(1)]);
 export const DecisionArgumentSchema = z.strictObject({
   claim: id,
   /** Short clinical label explaining why this claim weighs for or against the option. */
   summary: z.string().min(1),
-});
+  /** The summary explains this exact difference between the option and the scope detected in a cited record. */
+  scopeNote: z.strictObject({
+    record: id, branch: z.number().int().nonnegative(), dimension: z.enum(DIMENSION_NAMES),
+    option: scopeValues, detected: scopeValues,
+  }).optional(),
+}).refine(a => !a.scopeNote || a.summary.trim().length > 20, "Explain the scope limit in the argument summary");
 
 export const DecisionOptionSchema = z.strictObject({
   id,

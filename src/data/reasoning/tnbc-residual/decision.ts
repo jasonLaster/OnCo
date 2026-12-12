@@ -95,7 +95,8 @@ export const decisions: DecisionModelInput[] = [
         appliesTo: RESIDUAL_AFTER_IO,
         intervention: [BREAST_RT],
         argumentsFor: [
-          { claim: "bsurg-whole", summary: "Whole-breast irradiation is usual after breast conservation with clear margins." },
+          { claim: "bsurg-whole", summary: "The NICE advice on whole-breast radiotherapy applies after breast conservation with clear margins. After mastectomy the team assesses the need for radiotherapy separately.",
+            scopeNote: { record: "nice-ng101-2025-04", branch: 0, dimension: "breastProcedure", option: "any", detected: ["conservation"] } },
           { claim: "axrt-high-pmrt", summary: "After mastectomy, initial locally advanced disease or residual nodal metastases support irradiation." },
         ],
         argumentsAgainst: [

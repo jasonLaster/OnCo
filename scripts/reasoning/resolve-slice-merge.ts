@@ -1745,8 +1745,18 @@ export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(
       }
       importedFiles.set(base, imp.defaultBinding);
     }
-
     const dataDir = join(rootDir, "src/data");
+    // Recognize thin TS wrapper modules (e.g., `./reasoning/metastatic-colorectal/legacy`) that attach ids/cohorts to a shared JSON batch.
+    for (const imp of imports) {
+      if (imp.moduleSpecifier.endsWith(".json") || !imp.moduleSpecifier.startsWith("./")) continue;
+      const wrapperPath = join(dataDir, `${imp.moduleSpecifier}.ts`);
+      if (!existsSync(wrapperPath)) continue;
+      const wrapperSrc = readFileSync(wrapperPath, "utf8");
+      const jsonMatch = wrapperSrc.match(/from\s+["']([^"']*paper-results[^"']*\.json)["']/);
+      if (!jsonMatch) continue;
+      const binding = imp.defaultBinding ?? imp.namedBindings[0]?.local;
+      if (binding) importedFiles.set(basename(jsonMatch[1]), binding);
+    }
     const onDiskJson = existsSync(dataDir)
       ? readdirSync(dataDir)
         .filter((f) => /^(?:paper-results(?:-[^/]+)?|.+-paper-results)\.json$/.test(f))

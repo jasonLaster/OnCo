@@ -842,8 +842,7 @@ export function v6Trajectories(): V6Trajectory[] {
         gate("a poor DPD metaboliser cannot receive capecitabine", COLON, capox, { dpydStatus: ["poor-metaboliser"] }, "opt-colon-capox-3m", "dpyd-deficiency", "contraindicated"),
         gate("an intermediate DPD metaboliser needs a reduced starting dose", COLON, capox, { dpydStatus: ["intermediate-metaboliser"] }, "opt-colon-capox-3m", "dpyd-deficiency", "warning"),
         gate("grade 2 neuropathy is a caution on oxaliplatin", COLON, capox, { baselineNeuropathy: ["grade-2-or-higher"] }, "opt-colon-capox-3m", "neuropathy", "warning"),
-        modelCovers("a decision model for metastatic colorectal cancer", "metastatic colorectal cancer", m => ["colorectal", "colon-cancer", "rectal-cancer"].includes(m.situation.cancer) && writtenOn(m, "phase", "metastatic-first-line"),
-          "The metastatic colorectal slice (#36) has not merged; after relapse the graph has no model to offer."),
+        modelCovers("a decision model for metastatic colorectal cancer", "metastatic colorectal cancer", m => ["colorectal", "colon-cancer", "rectal-cancer"].includes(m.situation.cancer) && writtenOn(m, "phase", "metastatic-first-line")),
       ],
     });
   }

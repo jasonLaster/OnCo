@@ -132,7 +132,7 @@ describe("comparisons: head to head, or incomparable", () => {
     for (const q of ["capecitabine after pembrolizumab in TNBC", "Is there a trial of capecitabine after pembrolizumab?"]) {
       const card = must(q);
       expect(card.claims[0], q).toMatchObject({ id: "no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab", kind: "absence", tier: "untested" });
-      expect(card.claims[0].ongoingTrials, q).toEqual(["NCT07869628"]);
+      expect(card.claims[0].ongoingTrials, q).toEqual(["NCT07869628", "NCT05973864"]);
       expect(card.ongoingTrials, q).toContain("NCT07869628");
       expect(card.comparison, q).toMatchObject({ modelId: "tnbc-residual-adjuvant-decision", relation: "incomparable" });
       expect(card.comparison!.untestedWarning!.claims, q).toContain("no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab");

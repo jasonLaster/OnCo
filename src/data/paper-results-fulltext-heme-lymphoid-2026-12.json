@@ -1,0 +1,774 @@
+{
+  "38598710": [
+    {
+      "id": "pcnsl-alliance-os",
+      "cohort": "pcnsl-alliance",
+      "population": "Alliance 51101, eligible participants who began induction",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Results",
+        "text": "With a median follow-up of 4.1 years, there have been 26 deaths in the 108 evaluable patients. Median OS was not reached in either arm, and there was no difference in OS in the myeloablative vs nonmyeloablative arms (HR, 0.60; 95% CI, 0.27-1.31; P = .19; Figure 3C)."
+      },
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "randomization",
+      "group": "Autologous transplant",
+      "referenceGroup": "Etoposide and cytarabine",
+      "measure": "hazard-ratio",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 1.31
+      },
+      "hypothesisTest": {
+        "pValue": 0.19
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 4.1,
+        "unit": "years"
+      },
+      "maturity": {
+        "eventsObserved": 26,
+        "note": "Median survival was not reached in either arm."
+      },
+      "context": {
+        "location": "Methods > Outcomes",
+        "text": "OS was defined as the time from randomization until death from any cause, censoring patients alive at last follow-up."
+      }
+    },
+    {
+      "id": "pcnsl-alliance-blood",
+      "cohort": "pcnsl-alliance-consolidation",
+      "population": "Alliance participants who began consolidation",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher blood-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Results",
+        "text": "Most patients experienced a grade ≥3 hematologic AE, with a comparable proportion between myeloablative and nonmyeloablative arms (92% vs 94%; P = .99)."
+      },
+      "assessment": "During or after consolidation",
+      "groups": [
+        {
+          "group": "Autologous transplant",
+          "percent": 92
+        },
+        {
+          "group": "Etoposide and cytarabine",
+          "percent": 94
+        }
+      ],
+      "analysisSet": "safety",
+      "hypothesisTest": {
+        "pValue": 0.99
+      },
+      "context": {
+        "location": "Results",
+        "text": "Overall, of 72 patients who received consolidation, only 2 did not complete consolidation therapy, and they were the 2 randomized to myeloablative therapy who discontinued treatment during stem cell collection, described above."
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "pcnsl-alliance-other",
+      "cohort": "pcnsl-alliance-consolidation",
+      "population": "Alliance participants who began consolidation",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher nonhematologic adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/",
+        "location": "Results",
+        "text": "Grade ≥3 nonhematologic AEs were not significantly different between the 2 arms (79% in the myeloablative arm vs 68% in the nonmyeloablative arm; P = .30)."
+      },
+      "assessment": "During or after consolidation",
+      "groups": [
+        {
+          "group": "Autologous transplant",
+          "percent": 79
+        },
+        {
+          "group": "Etoposide and cytarabine",
+          "percent": 68
+        }
+      ],
+      "analysisSet": "safety",
+      "hypothesisTest": {
+        "pValue": 0.3
+      },
+      "context": {
+        "location": "Results",
+        "text": "Overall, of 72 patients who received consolidation, only 2 did not complete consolidation therapy, and they were the 2 randomized to myeloablative therapy who discontinued treatment during stem cell collection, described above."
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "pcnsl-alliance-efs",
+      "cohort": "pcnsl-alliance",
+      "population": "Alliance 51101, eligible participants who began induction",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "location": "Supplemental Figure 1A, page 6",
+        "text": "EFS estimates at 2 years were 66%\n(95% CI: 51-77%) and 49% (95% CI: 34-61%) in the myeloablative and non-\nmyeloablative arms, respectively.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225669/"
+      },
+      "context": {
+        "location": "Methods > Outcomes",
+        "text": "EFS was defined from randomization until the first disease progression, start of alternative therapy, or death from any cause, censoring event-free patients at last disease assessment."
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "modified-intention-to-treat",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Autologous transplant",
+          "percent": 66,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 51,
+            "upper": 77
+          }
+        },
+        {
+          "group": "Etoposide and cytarabine",
+          "percent": 49,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34,
+            "upper": 61
+          }
+        }
+      ]
+    }
+  ],
+  "30707661": [
+    {
+      "id": "tcl-lumiere-os",
+      "cohort": "tcl-lumiere",
+      "population": "Relapsed or refractory peripheral T-cell lymphoma",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494247/",
+        "location": "RESULTS > Efficacy",
+        "text": "More mature survival data (62% deaths in each arm) were obtained in January 2016. Results were similar to the earlier data cutoff, with a median OS of 14.0 months versus 12.1 months for alisertib versus comparators (HR, 0.98; 95% CI, 0.698 to 1.373)."
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "group": "Alisertib",
+      "referenceGroup": "Investigator's choice",
+      "measure": "hazard-ratio",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.698,
+        "upper": 1.373
+      },
+      "maturity": {
+        "note": "January 2016 update with deaths in 62% of each arm."
+      }
+    },
+    {
+      "id": "tcl-lumiere-severe",
+      "cohort": "tcl-lumiere-treated",
+      "population": "LUMIERE participants who received study treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events from any cause",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494247/",
+        "location": "RESULTS > Safety",
+        "text": "In both arms, most patients experienced grade 3 or greater AEs (alisertib, n = 116 [85%] of 137 patients; comparators, n = 100 [79%] of 127 patients)"
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Alisertib",
+          "percent": 85,
+          "numerator": 116,
+          "denominator": 137
+        },
+        {
+          "group": "Investigator's choice",
+          "percent": 79,
+          "numerator": 100,
+          "denominator": 127
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "RESULTS > Patients",
+        "text": "The safety population consisted of 264 patients (alisertib, n = 137; comparator n = 127)."
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "tcl-lumiere-related",
+      "cohort": "tcl-lumiere-treated",
+      "population": "LUMIERE participants who received study treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Drug-related grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494247/",
+        "location": "RESULTS > Safety",
+        "text": "70% and 68% of patients, respectively, experienced drug-related grade 3 or greater AEs (Data Supplement)"
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Alisertib",
+          "percent": 70
+        },
+        {
+          "group": "Investigator's choice",
+          "percent": 68
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "RESULTS > Patients",
+        "text": "The safety population consisted of 264 patients (alisertib, n = 137; comparator n = 127)."
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "tcl-lumiere-stop",
+      "cohort": "tcl-lumiere-treated",
+      "population": "LUMIERE participants who received study treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Study drug discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494247/",
+        "location": "RESULTS > Safety",
+        "text": "Thirteen alisertib-treated patients (9%) and 18 comparators-treated patients (14%) experienced AEs that resulted in study drug discontinuation."
+      },
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Alisertib",
+          "percent": 9,
+          "numerator": 13
+        },
+        {
+          "group": "Investigator's choice",
+          "percent": 14,
+          "numerator": 18
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "RESULTS > Patients",
+        "text": "The safety population consisted of 264 patients (alisertib, n = 137; comparator n = 127)."
+      }
+    },
+    {
+      "id": "tcl-lumiere-region",
+      "cohort": "tcl-lumiere-response",
+      "population": "Relapsed or refractory peripheral T-cell lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6494247/",
+        "location": "RESULTS > Efficacy",
+        "text": "Whereas the numbers of patients in the alisertib and comparator arms were fairly balanced across regions, there was a greater difference in ORR between treatment arms in North America (29% v 59% for alisertib v comparator) than in other regions (Western Europe: 33% v 36%; rest of world: 36% v 41%, respectively), possibly because romidepsin was available only in the United States (18 response-evaluable patients)."
+      },
+      "contrast": "Alisertib versus Investigator's choice",
+      "modifier": "Region",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "North America",
+        "Western Europe",
+        "Rest of world"
+      ],
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "analysisSet": "evaluable"
+    }
+  ],
+  "34921960": [
+    {
+      "id": "tcl-echelon-os-histology",
+      "cohort": "tcl-echelon",
+      "population": "Previously untreated CD30-positive peripheral T-cell lymphoma",
+      "kind": "effect-modification-claim",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "RESULTS",
+        "text": "Median OS was not reached in either arm. The OS analyses for key prespecified subgroups were generally consistent with the overall study results (Figure 4)."
+      },
+      "contrast": "Brentuximab vedotin plus CHP versus CHOP",
+      "modifier": "Histology",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Systemic anaplastic large cell lymphoma",
+        "Angioimmunoblastic T-cell lymphoma",
+        "Peripheral T-cell lymphoma, unspecified"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "analysis": "exploratory",
+      "numbersIn": "Figure 4",
+      "maturity": {
+        "note": "Median overall survival was not reached in either arm."
+      },
+      "context": {
+        "location": "RESULTS",
+        "text": "and 5-year OS was 75.8% (95% CI: 68.2% to 81.9%) for the A+CHP arm versus 68.7% (95% CI: 60.5% to 75.6%) for the CHOP arm. In patients with AITL, the estimated 5-year OS was 67.8% (95% CI: 46.8% to 81.9%) for A+CHP and 62.5% (95% CI: 37.7% to 79.7%) for CHOP. In patients with PTCL-NOS, the estimated 5-year OS was 46.2% (95% CI: 26.1% to 64.2%) for A+CHP and 35.9% (21.0% to 51.1%) for CHOP."
+      }
+    },
+    {
+      "id": "tcl-echelon-pn",
+      "cohort": "tcl-echelon-treated",
+      "population": "ECHELON-2 participants who received study treatment",
+      "kind": "reported-percentage",
+      "endpoint": "Ongoing peripheral neuropathy",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "RESULTS",
+        "text": "At last follow-up, 47 (21%) patients in the A+CHP had ongoing PN (33, 13, and 1 patient with grade 1, 2, and 3, respectively). In the CHOP arm, 42 (19%) patients had ongoing PN (30, 11, and 1 patient with grade 1, 2, and 3, respectively)."
+      },
+      "assessment": "At last follow-up",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus CHP",
+          "percent": 21,
+          "numerator": 47
+        },
+        {
+          "group": "CHOP",
+          "percent": 19,
+          "numerator": 42
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "RESULTS",
+        "text": "Assessment of PN outcome of grade 2 or 3 events was confounded in 19 of 29 patients by death (N = 12), withdrawal from the study (N = 6), and loss to follow-up (N = 1)."
+      }
+    },
+    {
+      "id": "tcl-echelon-pn-severe",
+      "cohort": "tcl-echelon-ongoing-pn",
+      "population": "ECHELON-2 participants with ongoing peripheral neuropathy at last follow-up",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 peripheral neuropathy among those with persistent symptoms",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9447792/",
+        "location": "RESULTS",
+        "text": "In the A+CHP arm, maximum severity was grade 1 for 33 (70%) of 47 patients, grade 2 for 13 (28%), and grade 3 for 1 (2%). In the CHOP arm, maximum severity was grade 1 for 30 (64%) of 42 patients, grade 2 for 11 (23%), and grade 3 for 1 (2%)."
+      },
+      "assessment": "At last follow-up",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus CHP",
+          "numerator": 1,
+          "denominator": 47,
+          "percent": 2
+        },
+        {
+          "group": "CHOP",
+          "numerator": 1,
+          "denominator": 42,
+          "percent": 2
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "RESULTS",
+        "text": "Assessment of PN outcome of grade 2 or 3 events was confounded in 19 of 29 patients by death (N = 12), withdrawal from the study (N = 6), and loss to follow-up (N = 1)."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      }
+    }
+  ],
+  "37478390": [
+    {
+      "id": "wm-aspen-os",
+      "cohort": "wm-aspen-mutated",
+      "population": "ASPEN randomised cohort with MYD88-mutated Waldenström macroglobulinaemia",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666987/",
+        "location": "RESULTS > Efficacy",
+        "text": "Fewer progression-free survival (PFS; hazard ratio [HR], 0.63 [95% CI, 0.36 to 1.12]) and overall survival (OS; HR, 0.75 [95% CI, 0.36 to 1.59]) events were observed on zanubrutinib (cohort 1); median PFS or OS were not reached in the intent-to-treat population (Table 2; Figs 1B and 1C)."
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "measure": "hazard-ratio",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 1.59
+      },
+      "context": {
+        "location": "RESULTS > Patient Disposition and Characteristics",
+        "text": "At a median follow-up of 44.4 months (range, 0.4-57.3), 65.7% of patients on zanubrutinib and 51.5% on ibrutinib remained on treatment (cohort 1)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 44.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "note": "Neither median had been reached."
+      }
+    },
+    {
+      "id": "wm-aspen-pfs",
+      "cohort": "wm-aspen-mutated",
+      "population": "ASPEN randomised cohort with MYD88-mutated Waldenström macroglobulinaemia",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666987/",
+        "location": "RESULTS > Efficacy",
+        "text": "Fewer progression-free survival (PFS; hazard ratio [HR], 0.63 [95% CI, 0.36 to 1.12]) and overall survival (OS; HR, 0.75 [95% CI, 0.36 to 1.59]) events were observed on zanubrutinib (cohort 1); median PFS or OS were not reached in the intent-to-treat population (Table 2; Figs 1B and 1C)."
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "group": "Zanubrutinib",
+      "referenceGroup": "Ibrutinib",
+      "measure": "hazard-ratio",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 1.12
+      },
+      "context": {
+        "location": "RESULTS > Patient Disposition and Characteristics",
+        "text": "At a median follow-up of 44.4 months (range, 0.4-57.3), 65.7% of patients on zanubrutinib and 51.5% on ibrutinib remained on treatment (cohort 1)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 44.4,
+        "unit": "months"
+      },
+      "maturity": {
+        "note": "Neither median had been reached."
+      }
+    },
+    {
+      "id": "wm-aspen-stop",
+      "cohort": "wm-aspen-treated",
+      "population": "Treated participants in the randomised ASPEN cohort",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation due to treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666987/",
+        "location": "RESULTS > Long-Term Safety",
+        "text": "Treatment-emergent AEs led to discontinuation in 20 (20.4%) patients on ibrutinib versus nine (8.9%) on zanubrutinib."
+      },
+      "assessment": "At final analysis",
+      "groups": [
+        {
+          "group": "Zanubrutinib",
+          "percent": 8.9,
+          "numerator": 9
+        },
+        {
+          "group": "Ibrutinib",
+          "percent": 20.4,
+          "numerator": 20
+        }
+      ],
+      "analysisSet": "safety"
+    },
+    {
+      "id": "wm-aspen-cxcr4",
+      "cohort": "wm-aspen-mutated",
+      "population": "ASPEN randomised cohort with MYD88-mutated Waldenström macroglobulinaemia",
+      "kind": "effect-modification-claim",
+      "endpoint": "Complete or very good partial response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Zanubrutinib versus ibrutinib",
+      "modifier": "CXCR4 mutation status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "CXCR4 mutant",
+        "CXCR4 wild type"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Table 2",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666987/",
+        "location": "RESULTS > Efficacy",
+        "text": "Regardless of CXCR4 mutational status or mutation type (nonsense v frameshift), VGPR + complete response (CR) rates were numerically higher for zanubrutinib versus ibrutinib."
+      },
+      "context": {
+        "location": "DISCUSSION",
+        "text": "Study limitations include an open-label design, unknown CXCR4 mutational status, and more patients with CXCR4 mutations randomly assigned to zanubrutinib versus ibrutinib (cohort 1), all of which may have influenced the VGPR + CR rates observed."
+      }
+    }
+  ],
+  "34606378": [
+    {
+      "id": "wm-innovate-os",
+      "cohort": "wm-innovate",
+      "population": "Symptomatic Waldenström macroglobulinaemia, untreated or recurrent",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683240/",
+        "location": "RESULTS > OS",
+        "text": "Median OS was not reached in either treatment arm (HR, 0.81; 95% CI, 0.33 to 1.99; P = .6430). Estimated 54-month OS rates were similar with ibrutinib-rituximab and placebo-rituximab (86% [95% CI, 74 to 93] v 84% [95% CI, 71 to 92], respectively) (Data Supplement [Fig S4]) and consistent with the estimated 48-month OS rates of 90% [95% CI, 79 to 95] in the ibrutinib-rituximab arm and 88% [95% CI, 77 to 93] in the placebo-rituximab arm. At the final analysis, nine patients (12%) on ibrutinib-rituximab and 10 patients (13%) on placebo-rituximab had died."
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "group": "Ibrutinib plus rituximab",
+      "referenceGroup": "Placebo plus rituximab",
+      "measure": "hazard-ratio",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 1.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.643
+      },
+      "maturity": {
+        "final": true,
+        "note": "Median overall survival was not reached in either arm."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 50,
+        "unit": "months"
+      },
+      "context": {
+        "location": "RESULTS > Patient Disposition",
+        "text": "The final analysis was performed upon study closure; the median follow-up was 50 (range, 0.5-63) months."
+      }
+    },
+    {
+      "id": "wm-innovate-genotype",
+      "cohort": "wm-innovate",
+      "population": "Symptomatic Waldenström macroglobulinaemia, untreated or recurrent",
+      "kind": "effect-modification-claim",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683240/",
+        "location": "RESULTS > PFS",
+        "text": "PFS benefit with ibrutinib-rituximab was observed regardless of genotype (Fig 1B). In patients with the MYD88WT/CXCR4WT genotype, the 54-month PFS rate was 70% with ibrutinib-rituximab versus 30% with placebo-rituximab. In patients with the MYD88\nL265P/CXCR4WT genotype, the 54-month PFS rate was 72% with ibrutinib-rituximab versus 25% with placebo-rituximab. In patients with the MYD88\nL265P/CXCR4WHIM genotype, the 54-month PFS rate was 63% with ibrutinib-rituximab versus 21% with placebo-rituximab."
+      },
+      "contrast": "Ibrutinib plus rituximab versus Placebo plus rituximab",
+      "modifier": "Genotype",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "MYD88WT/CXCR4WT",
+        "MYD88L265P/CXCR4WT",
+        "MYD88L265P/CXCR4WHIM"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "METHODS > Statistical Analysis",
+        "text": "This study was powered to evaluate the effect of treatment on the PFS end point, defined as the duration from date of random assignment to date of PD or death."
+      }
+    },
+    {
+      "id": "wm-innovate-prior",
+      "cohort": "wm-innovate",
+      "population": "Symptomatic Waldenström macroglobulinaemia, untreated or recurrent",
+      "kind": "effect-modification-claim",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683240/",
+        "location": "RESULTS > PFS",
+        "text": "Likewise, PFS benefit with ibrutinib-rituximab was observed regardless of prior treatment status (Fig 1C). In previously untreated patients, the 54-month PFS rate was not evaluable in either the ibrutinib-rituximab or placebo-rituximab arm; the 48-month PFS rate in these subgroups was 70% and 32%, respectively. In previously treated patients, the 54-month PFS rate was 68% with ibrutinib-rituximab versus 20% with placebo-rituximab, with similar 48-month PFS rates of 71% and 20%, respectively."
+      },
+      "contrast": "Ibrutinib plus rituximab versus Placebo plus rituximab",
+      "modifier": "Prior treatment",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Previously untreated",
+        "Previously treated"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "METHODS > Statistical Analysis",
+        "text": "This study was powered to evaluate the effect of treatment on the PFS end point, defined as the duration from date of random assignment to date of PD or death."
+      }
+    },
+    {
+      "id": "wm-innovate-final-af",
+      "cohort": "wm-innovate-ibrutinib",
+      "population": "iNNOVATE combination arm, treated participants",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 atrial fibrillation",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683240/",
+        "location": "RESULTS > Safety",
+        "text": "In total, 19 patients (25%) experienced any grade hypertension (grade 3 or 4, n = 11 [15%]) and 14 patients (19%) experienced any grade atrial fibrillation (grade 3 or 4, n = 12 [16%])."
+      },
+      "assessment": "At final analysis",
+      "groups": [
+        {
+          "group": "Ibrutinib plus rituximab",
+          "percent": 16,
+          "numerator": 12,
+          "denominator": 75
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "RESULTS > Patient Demographics and Characteristics",
+        "text": "A total of 150 patients (n = 75 per randomized arm) were enrolled."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "wm-innovate-final-hypertension",
+      "cohort": "wm-innovate-ibrutinib",
+      "population": "iNNOVATE combination arm, treated participants",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 hypertension",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683240/",
+        "location": "RESULTS > Safety",
+        "text": "In total, 19 patients (25%) experienced any grade hypertension (grade 3 or 4, n = 11 [15%]) and 14 patients (19%) experienced any grade atrial fibrillation (grade 3 or 4, n = 12 [16%])."
+      },
+      "assessment": "At final analysis",
+      "groups": [
+        {
+          "group": "Ibrutinib plus rituximab",
+          "percent": 15,
+          "numerator": 11,
+          "denominator": 75
+        }
+      ],
+      "analysisSet": "safety",
+      "context": {
+        "location": "RESULTS > Patient Demographics and Characteristics",
+        "text": "A total of 150 patients (n = 75 per randomized arm) were enrolled."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "wm-innovate-stop",
+      "cohort": "wm-innovate-ibrutinib",
+      "population": "iNNOVATE combination arm, treated participants",
+      "kind": "observed-proportion",
+      "endpoint": "Ibrutinib discontinuation because of an adverse event",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8683240/",
+        "location": "RESULTS > Safety",
+        "text": "Four patients discontinued treatment because of AEs (pneumonia, atrial fibrillation, small-cell lung cancer, and metastatic breast cancer) in the ibrutinib-rituximab arm during the last 24 months of treatment, for a total of eight patients overall who discontinued ibrutinib because of an AE (Table 3 and the Data Supplement [Table S2])."
+      },
+      "assessment": "At final analysis",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus rituximab",
+          "numerator": 8,
+          "denominator": 75
+        }
+      ],
+      "context": {
+        "location": "RESULTS > Patient Demographics and Characteristics",
+        "text": "A total of 150 patients (n = 75 per randomized arm) were enrolled."
+      }
+    }
+  ]
+}

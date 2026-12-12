@@ -67,11 +67,21 @@
    "groups": [
     {
      "group": "Brentuximab vedotin plus CHP",
-     "percent": 70.1
+     "percent": 70.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 63.3,
+      "upper": 75.9
+     }
     },
     {
      "group": "CHOP",
-     "percent": 61
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 54,
+      "upper": 67.3
+     }
     }
    ],
    "landmark": {
@@ -83,6 +93,13 @@
     "section": "abstract",
     "text": "At median follow-up of 47.6 months, 5-year PFS rates were 51.4% [95% confidence interval (CI): 42.8% to 59.4%] with A+CHP versus 43.0% (95% CI: 35.8% to 50.0%) with CHOP (hazard ratio = 0.70; 95% CI: 0.53-0.91), and 5-year overall survival (OS) rates were 70.1% (95% CI: 63.3% to 75.9%) with A+CHP versus 61.0% (95% CI: 54.0% to 67.3%) with CHOP (hazard ratio = 0.72; 95% CI: 0.53-0.99).",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34921960/"
+   },
+   "maturity": {
+    "note": "Neither arm had reached median overall survival."
+   },
+   "context": {
+    "location": "RESULTS",
+    "text": "The estimated 5-year OS was 70.1% (95% CI: 63.3% to 75.9%) for the A+CHP arm versus 61.0% (95% CI: 54.0% to 67.3%) for the CHOP arm. Median OS was not reached in either arm."
    }
   },
   {
@@ -108,6 +125,13 @@
     "section": "abstract",
     "text": "At median follow-up of 47.6 months, 5-year PFS rates were 51.4% [95% confidence interval (CI): 42.8% to 59.4%] with A+CHP versus 43.0% (95% CI: 35.8% to 50.0%) with CHOP (hazard ratio = 0.70; 95% CI: 0.53-0.91), and 5-year overall survival (OS) rates were 70.1% (95% CI: 63.3% to 75.9%) with A+CHP versus 61.0% (95% CI: 54.0% to 67.3%) with CHOP (hazard ratio = 0.72; 95% CI: 0.53-0.99).",
     "url": "https://pubmed.ncbi.nlm.nih.gov/34921960/"
+   },
+   "maturity": {
+    "note": "Neither arm had reached median overall survival."
+   },
+   "context": {
+    "location": "RESULTS",
+    "text": "The estimated 5-year OS was 70.1% (95% CI: 63.3% to 75.9%) for the A+CHP arm versus 61.0% (95% CI: 54.0% to 67.3%) for the CHOP arm. Median OS was not reached in either arm."
    }
   }
  ],
@@ -378,11 +402,17 @@
     "section": "abstract",
     "text": "Median PFS was 115 days for alisertib and 104 days for the comparator arm (hazard ratio, 0.87; 95% CI, 0.637 to 1.178).",
     "url": "https://pubmed.ncbi.nlm.nih.gov/30707661/"
-   }
+   },
+   "sourceConflict": {
+    "location": "RESULTS > Efficacy",
+    "text": "Median PFS was 115 versus 104 days for alisertib versus comparators, respectively (HR, 0.87; 95% CI, 0.644 to 1.162; Fig 2).",
+    "note": "The Results paragraph differs from the abstract and Figure 2 on the confidence limits for the same hazard ratio."
+   },
+   "analysis": "co-primary"
   },
   {
    "id": "tcl-lumiere-orr",
-   "cohort": "tcl-lumiere",
+   "cohort": "tcl-lumiere-response",
    "kind": "reported-percentage",
    "endpoint": "Objective response",
    "endpointType": "surrogate",
@@ -391,11 +421,15 @@
    "groups": [
     {
      "group": "Alisertib",
-     "percent": 33
+     "percent": 33,
+     "numerator": 34,
+     "denominator": 102
     },
     {
      "group": "Investigator's choice",
-     "percent": 45
+     "percent": 45,
+     "numerator": 41,
+     "denominator": 92
     }
    ],
    "assessment": "During the study",
@@ -403,6 +437,12 @@
     "section": "abstract",
     "text": "Centrally assessed overall response rate was 33% for alisertib and 45% for the comparator arm (odds ratio, 0.60; 95% CI, 0.33 to 1.08).",
     "url": "https://pubmed.ncbi.nlm.nih.gov/30707661/"
+   },
+   "analysis": "co-primary",
+   "analysisSet": "evaluable",
+   "context": {
+    "location": "RESULTS > Efficacy",
+    "text": "ORR was 33% (n = 34 of 102 patients) with alisertib versus 45% (n = 41 of 92 patients) with comparators (odds ratio, 0.60; 95% CI, 0.33 to 1.08; Table 3)."
    }
   }
  ],

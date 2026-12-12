@@ -20,6 +20,10 @@ const expected = [
   "bone-sarcoma-euramos", "bone-sarcoma-vtc", "idhg-indigo-itt", "idhg-catnon-itt",
   "wm-aspen-mutated", "wm-innovate", "wm-stil", "um-202", "um-scandium", "um-focus",
   "tcl-echelon", "tcl-ro", "tcl-alcanza-enrolled", "tcl-mavoric", "acc-firmact-itt", "acc-adiuvo-itt",
+  "cll-cll14", "cll-cll13", "cll-glow", "cll-elevate-tn", "cll-sequoia-all", "cll-alpine", "cll-elevate-rr", "cll-murano",
+  "mm-perseus", "mm-imroz", "mm-cepheus", "mm-cartitude", "mm-karmma", "dreamm-8-itt", "mm-maia",
+  "chl-swog", "chl-hd21", "chl-echelon", "chl-keynote", "iml-triangle", "iml-shine", "iml-sympatico",
+  "iml-gallium", "iml-augment", "belinda-itt", "pcnsl-ielsg43",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -222,12 +226,26 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(qt(optic)).toMatchObject({ section: "inclusion", text: expect.stringContaining("<=450 milliseconds (ms) in males or <=470 ms in females") });
   });
 
+  it("keeps conditional lymphoid criteria separate from universal thresholds", () => {
+    expect(rowFor("cll-elevate-tn").ageMin).toBeUndefined();
+    expect(rowFor("pcnsl-ielsg43").ecogMax).toBeUndefined();
+    expect(rowFor("mm-cartitude").renalMinCrCl).toBeUndefined();
+    expect(rowFor("chl-swog").renalMinCrCl).toBeUndefined();
+    for (const id of ["chl-swog", "mm-perseus", "iml-gallium"]) expect(rowFor(id).lvefMin).toBeUndefined();
+    expect(rowFor("mm-karmma")).toMatchObject({ renalMinCrCl: 45, lvefMin: 45 });
+    expect(rowFor("belinda-itt")).toMatchObject({
+      cns: "treated-stable-only", qtcFMaxMs: { male: 450, female: 460, exclusive: true },
+    });
+  });
+
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
       "npc-jup-itt", "npc-cap-itt", "cml-optic", "anal-scc-podium", "tgct-getug13-randomised",
       "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt", "wm-aspen-mutated", "wm-stil",
       "tcl-alcanza-enrolled", "acc-firmact-itt",
+      "cll-cll13", "mm-perseus", "mm-imroz", "mm-cepheus", "mm-cartitude", "dreamm-8-itt", "mm-maia",
+      "chl-hd21", "pcnsl-ielsg43",
     ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);

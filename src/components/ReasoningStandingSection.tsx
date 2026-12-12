@@ -8,6 +8,7 @@ import {
   type CancerReasoningView, type ChainView, type ClaimView, type CutView, type DrugCancerView, type DrugReasoningView, type ModelRef, type TrialReasoningView,
 } from "@/lib/reasoning/entity-views";
 import type { GradeTier, TrialFreshness } from "@/lib/reasoning/reasoner";
+import { claimKindLabel, domainLabel, REASONING_TIERS, TIER_LABEL } from "@/lib/reasoning/reasoning-labels";
 
 /**
  * WHAT THE ARGUMENT GRAPH SAYS ABOUT THIS RECORD, on the record's own page.
@@ -21,11 +22,8 @@ import type { GradeTier, TrialFreshness } from "@/lib/reasoning/reasoner";
  * trials that could answer them. It puts no probability on anything and picks no treatment.
  */
 
-const TIER_LABEL: Record<GradeTier, string> = { high: "High", moderate: "Moderate", low: "Low", "very-low": "Very low", untested: "Not graded" };
 const TIER_BAR: Record<GradeTier, string> = { high: "bg-emerald-500", moderate: "bg-sky-500", low: "bg-amber-500", "very-low": "bg-orange-500", untested: "bg-stone-400" };
-const TIERS: GradeTier[] = ["high", "moderate", "low", "very-low", "untested"];
-const KIND_LABEL: Record<string, string> = { effect: "Effect", prognosis: "Outlook", rate: "Rate", safety: "Safety", absence: "Not yet tested", practice: "Practice", translation: "Borrowed from another setting" };
-const DOMAIN_LABEL: Record<string, string> = { design: "Design", "risk-of-bias": "Risk of bias", inconsistency: "Inconsistency", indirectness: "Indirectness", imprecision: "Imprecision", premise: "Premise", note: "Note" };
+const TIERS = REASONING_TIERS;
 
 const SMALL = "text-[13px] leading-snug";
 
@@ -76,10 +74,10 @@ function Claim({ c }: { c: ClaimView }) {
   return (
     <li>
       <details className="card">
-        <summary className={`cursor-pointer p-3 ${SMALL}`}><TierPill tier={c.tier} /> <span className="kicker">{KIND_LABEL[c.kind] ?? c.kind}</span> {c.statement}</summary>
+        <summary className={`cursor-pointer p-3 ${SMALL}`}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</summary>
         <div className="space-y-2 border-t border-border p-3 text-xs text-muted">
           <p>{start}. {stand}.</p>
-          {c.downgrades.length > 0 && <ul className="list-disc space-y-1 ps-5">{c.downgrades.map((l, i) => <li key={i}><span className="font-medium text-foreground">{DOMAIN_LABEL[l.domain] ?? l.domain} <span className="tabular-nums">&minus;{l.steps}</span></span>: {l.reason}{l.status ? ` (${l.status === "open" ? "open" : "stated by the authors"})` : ""}</li>)}</ul>}
+          {c.downgrades.length > 0 && <ul className="list-disc space-y-1 ps-5">{c.downgrades.map((l, i) => <li key={i}><span className="font-medium text-foreground">{domainLabel(l.domain)} <span className="tabular-nums">&minus;{l.steps}</span></span>: {l.reason}{l.status ? ` (${l.status === "open" ? "open" : "stated by the authors"})` : ""}</li>)}</ul>}
           {c.openDefeaters.length > 0 && <div><div className="kicker mb-1">Open reasons for doubt</div><ul className="list-disc space-y-1 ps-5">{c.openDefeaters.map((d) => <li key={d.id}>{d.statement}</li>)}</ul></div>}
           {c.ongoingTrials.length > 0 && <div className="flex flex-wrap items-center gap-1.5"><span className="kicker me-1">Registered trials that could answer it</span>{c.ongoingTrials.map(nctLink)}</div>}
         </div>
@@ -100,7 +98,7 @@ function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { 
       {restAll.length > 0 && (
         <details className="mt-2">
           <summary className="cursor-pointer text-xs text-muted">{restAll.length} more {restAll.length === 1 ? "claim" : "claims"}</summary>
-          {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{KIND_LABEL[c.kind] ?? c.kind}</span> {c.statement}</li>)}</ul>}
+          {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</li>)}</ul>}
           {hidden > 0 && <p className="mt-1.5 text-xs text-muted">{hidden} further {hidden === 1 ? "claim" : "claims"} in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</p>}
         </details>
       )}
@@ -108,18 +106,29 @@ function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { 
   );
 }
 
-function ModelList({ models }: { models: ModelRef[] }) {
+function ModelList({ models, cap = 6 }: { models: ModelRef[]; cap?: number }) {
   if (!models.length) return null;
+  const shown = models.slice(0, cap), rest = models.slice(cap);
   return (
     <div>
-      <h3 className="kicker mb-2">Decisions modelled</h3>
-      <ul className="grid gap-2 sm:grid-cols-2">{models.map((m) => (
+      <h3 className="kicker mb-2">Decisions modelled <span className="tabular-nums font-normal">({models.length})</span></h3>
+      <ul className="grid gap-2 sm:grid-cols-2">{shown.map((m) => (
         <li key={m.id} className="card p-3 text-sm">
           <div className="font-medium">{m.title}</div>
           <div className="mt-0.5 text-xs text-muted tabular-nums">{m.options} {m.options === 1 ? "option" : "options"} compared, each with its evidence and doubts</div>
           {m.tool && <Link className="mt-1.5 inline-block text-xs underline" href={m.tool.href}>Walk through it: {m.tool.name}</Link>}
         </li>
       ))}</ul>
+      {rest.length > 0 && (
+        <details className="mt-2">
+          <summary className="cursor-pointer text-xs text-muted">{rest.length} more {rest.length === 1 ? "decision" : "decisions"} modelled</summary>
+          <ul className="mt-2 space-y-1 text-xs text-muted">
+            {rest.map((m) => (
+              <li key={m.id}>{m.title} ({m.options} {m.options === 1 ? "option" : "options"}){m.tool ? <> — <Link className="underline" href={m.tool.href}>{m.tool.name}</Link></> : null}</li>
+            ))}
+          </ul>
+        </details>
+      )}
     </div>
   );
 }
@@ -218,13 +227,35 @@ function CancerGroup({ c, compact = false }: { c: DrugCancerView; compact?: bool
   );
 }
 
+const MAX_DRUG_CANCERS = 5;
+
 function DrugStanding({ v, name }: { v: DrugReasoningView; name: string }) {
   const cancers = v.byCancer.length;
   const compact = cancers >= 3;
+  const shown = v.byCancer.slice(0, MAX_DRUG_CANCERS);
+  const rest = v.byCancer.slice(MAX_DRUG_CANCERS);
   return (
     <Frame kind="drug" title={`The evidence profile of ${name}`}
       lede={`${v.claimCount} ${v.claimCount === 1 ? "claim" : "claims"} in ${cancers} ${cancers === 1 ? "cancer" : "cancers"}, each graded for how far the evidence can be trusted, with the questions no trial has answered kept in view.`}>
-      {v.byCancer.map((c) => <CancerGroup key={c.cancer} c={c} compact={compact} />)}
+      {shown.map((c) => <CancerGroup key={c.cancer} c={c} compact={compact} />)}
+      {rest.length > 0 && (
+        <details className="card p-4">
+          <summary className="cursor-pointer text-sm font-medium">{rest.length} more {rest.length === 1 ? "cancer" : "cancers"} in the argument graph</summary>
+          <ul className="mt-2 space-y-1 text-xs text-muted">
+            {rest.map((c) => {
+              const record = graph().get(c.cancer);
+              const total = c.efficacy.length + c.overallSurvival.length + c.safety.length + c.absence.length;
+              return (
+                <li key={c.cancer}>
+                  {record ? <Link className="font-medium text-foreground underline" href={routeFor(record)}>{record.name}</Link> : <span className="font-medium text-foreground">{c.cancer.replace(/-/g, " ")}</span>}
+                  {" — "}<span className="tabular-nums">{total} {total === 1 ? "claim" : "claims"}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-2 text-xs text-muted">Explore every cancer and claim in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</p>
+        </details>
+      )}
       <ModelList models={v.decisionModels} />
     </Frame>
   );

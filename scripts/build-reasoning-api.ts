@@ -27,6 +27,7 @@ const kb = (n: number) => `${(n / 1024).toFixed(1)} KB`;
 const decisionBytes = Object.entries(sizes).filter(([p]) => p.startsWith("decisions/")).map(([, n]) => n);
 console.log(
   `reasoning api: ${api.index.counts.claims} claims, ${api.index.counts.decisions} decisions, ${api.index.openQuestions.length} top open questions; ` +
-  `index ${kb(sizes["index.json"])}, claims ${kb(sizes["claims.json"])}, audits ${kb(sizes["audits.json"])}, ` +
+  `index ${kb(sizes["index.json"])}, claims ${kb(sizes["claims.json"])}, audits ${kb(sizes["audits.json"])}, timeline ${kb(sizes["timeline.json"])} ` +
+  `(${api.timeline.supersessions.length} chains of data cuts, ${api.timeline.regulatory.events.length} regulatory events), ` +
   `decisions ${decisionBytes.length} files, largest ${kb(Math.max(...decisionBytes))}`,
 );

@@ -4,7 +4,7 @@ import type {
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
 import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption } from "./decision";
-import { GRADE_TIERS, type GradeEntry, type GradeTier } from "./reasoner";
+import { GRADE_TIERS, compareOptions, type GradeEntry, type GradeTier } from "./reasoner";
 import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, type Dimension, type Situation } from "./situation";
 
 /**
@@ -27,6 +27,17 @@ import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, type Di
  *
  * The compiled tool is a server object: it holds functions and reaches the graph. The interactive view receives
  * `clientTool` (src/lib/decision-tools.ts) and the evidence meta as JSON props, so the browser never loads the graph.
+ *
+ * Compiler v2 adds three things a model with many dimensions needs:
+ *
+ *  - Reachability without enumeration. A model distinguishing on ten dimensions can have millions of combinations of
+ *    answers. Every card is shown reachable by a witness, one complete set of answers found by a guided search over
+ *    the browser's program and checked against `decide`; a card with none fails the compile. Whether the gap card is
+ *    reachable is settled by enumeration up to `EXHAUSTIVE_LIMIT` combinations and by a pruned search above it.
+ *  - The pairs of alternatives no claim compares head to head (`compareOptions`), so the view can say when two
+ *    options shown together come from separate trials and are not a ranking.
+ *  - An answer may narrow the cancer (muscle-invasive bladder cancer within urothelial cancer), for a model whose
+ *    options are written for a subtype of the cancer it is about.
  */
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -86,7 +97,7 @@ function evidenceClaim(graph: ArgumentGraph, ref: ClaimRef): EvidenceClaim {
 }
 
 /** One card's standing, from the claims it rests on and the numbers it prints or its model uses. */
-function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: ClaimRef[], compiled: boolean): CardEvidenceMeta {
+function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: ClaimRef[], compiled: boolean, modelId?: string): CardEvidenceMeta {
   const known = refs.filter(r => graph.claims.has(r.claim));
   const claims = known.map(r => evidenceClaim(graph, r));
   const graded = (xs: EvidenceClaim[]) => xs.filter(c => c.tier !== "untested");
@@ -132,8 +143,12 @@ function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: Clai
     defeaters,
     papers: [...papers.values()].sort((a, b) => a.pmid.localeCompare(b.pmid)),
     trials: [...trials].sort().map(nctId => ({ nctId, url: registry(nctId) })),
+    ...(modelId && known.length ? { lineage: lineageHref(modelId) } : {}),
   };
 }
+
+/** The argument graph explorer, opened on one decision model: every option, claim, downgrade and source span behind it. */
+export const lineageHref = (modelId: string) => `/reasoning/?decision=${encodeURIComponent(modelId)}`;
 
 /**
  * The evidence standing of every card of a tool, keyed by card id, as plain JSON. Pass the decision model for a tool
@@ -142,7 +157,7 @@ function cardMeta(graph: ArgumentGraph, toolId: string, card: string, refs: Clai
  */
 export function buildCardEvidenceMeta(graph: ArgumentGraph, toolId: string, cardIds: readonly string[], model?: DecisionModel): Record<string, CardEvidenceMeta> {
   const refs = cardClaims(graph, toolId, model);
-  return Object.fromEntries(cardIds.map(card => [card, cardMeta(graph, toolId, card, refs.get(card) ?? [], Boolean(model))]));
+  return Object.fromEntries(cardIds.map(card => [card, cardMeta(graph, toolId, card, refs.get(card) ?? [], Boolean(model), model?.id)]));
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -156,6 +171,11 @@ export type CompiledAnswer = {
   hint?: string;
   /** Dimensions this answer fixes. An answer that sets nothing ("Not known") leaves the model's own situation in place. */
   set?: Partial<Record<Dimension, readonly string[]>>;
+  /**
+   * The cancer this answer places the reader in, when it is narrower than the model's: muscle-invasive bladder cancer
+   * within a model about urothelial cancer. Only one question may set it, and only to the model's cancer or one below.
+   */
+  cancer?: string;
   /** Drugs this answer says were given before, for options that require a prior treatment. */
   drugs?: readonly string[];
   /**
@@ -199,10 +219,31 @@ export function distinguishingDimensions(model: DecisionModel): Dimension[] {
 export function situationFor(model: DecisionModel, questions: readonly CompiledQuestion[], a: Answers): Situation {
   const s: Situation = { ...model.situation };
   for (const q of questions) {
-    const set = q.options.find(o => o.value === a[q.id])?.set;
-    if (set) for (const [d, v] of Object.entries(set)) (s as Record<string, unknown>)[d] = [...(v as readonly string[])];
+    const answer = q.options.find(o => o.value === a[q.id]);
+    if (answer?.cancer) s.cancer = answer.cancer;
+    if (answer?.set) for (const [d, v] of Object.entries(answer.set)) (s as Record<string, unknown>)[d] = [...(v as readonly string[])];
   }
   return s;
+}
+
+/**
+ * Above this many combinations of answers the compiler does not enumerate them to learn whether the gap card is
+ * reachable; it searches, pruning on the program's contradictions, within `SEARCH_BUDGET` steps.
+ */
+export const EXHAUSTIVE_LIMIT = 20_000;
+export const SEARCH_BUDGET = 2_000_000;
+
+/**
+ * The pairs of options a model holds as alternatives that no claim compares head to head. Read at the model's own
+ * situation, the broadest reader it covers: an answer only narrows the reader, and a narrower reader can only lose a
+ * head-to-head claim, never gain one, so a pair listed here is not compared for any set of answers. Alternatives are
+ * the options a model says conflict; in a model that declares no conflicts, every pair.
+ */
+export function incomparablePairs(graph: ArgumentGraph, model: DecisionModel): [string, string][] {
+  const byId = new Map(model.options.map(o => [o.id, o]));
+  const declares = model.options.some(o => o.conflictsWith.length);
+  const alternatives = (a: string, b: string) => !declares || byId.get(a)!.conflictsWith.includes(b) || byId.get(b)!.conflictsWith.includes(a);
+  return compareOptions(graph, model, model.situation).pairs.filter(p => p.relation === "incomparable" && alternatives(p.a, p.b)).map(p => [p.a, p.b]);
 }
 
 export const priorDrugsFor = (questions: readonly CompiledQuestion[], a: Answers): string[] =>
@@ -302,7 +343,17 @@ function gapCard(model: DecisionModel): ToolCard {
 export function compileDecisionModelToTool(graph: ArgumentGraph, model: DecisionModel, config: CompileConfig): DecisionTool {
   const distinguishing = distinguishingDimensions(model);
   const owner = new Map<Dimension, number>();
+  let cancerOwner: number | undefined;
   config.questions.forEach((q, qi) => {
+    if (q.options.length < 2) throw new Error(`${model.id}: question ${q.id} has fewer than two answers`);
+    if (new Set(q.options.map(o => o.value)).size !== q.options.length) throw new Error(`${model.id}: question ${q.id} repeats an answer`);
+    for (const o of q.options) {
+      if (o.cancer === undefined) continue;
+      const r = cancerRelation(o.cancer, model.situation.cancer, graph.cancerParents);
+      if (r !== "match" && r !== "broader") throw new Error(`${model.id}: question ${q.id} sets cancer ${o.cancer}, which is not ${model.situation.cancer} or a cancer within it`);
+      if (cancerOwner !== undefined && cancerOwner !== qi) throw new Error(`${model.id}: the cancer is set by two questions`);
+      cancerOwner = qi;
+    }
     for (const o of q.options) for (const [d, values] of Object.entries(o.set ?? {}) as [Dimension, readonly string[]][]) {
       if (!DIMENSION_NAMES.includes(d)) throw new Error(`${model.id}: question ${q.id} sets unknown dimension ${d}`);
       const bad = values.filter(v => !(DIMENSIONS[d] as readonly string[]).includes(v));
@@ -355,7 +406,11 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
 
   // The browser's copy of the same rule: each branch's relation to each answer of each question.
   const asked = config.questions.map(q => [...new Set(q.options.flatMap(o => Object.keys(o.set ?? {}) as Dimension[]))]);
-  const relation = (branch: Situation, patient: Situation, dims: readonly Dimension[]): "m" | "d" | "o" => {
+  const relation = (branch: Situation, patient: Situation, dims: readonly Dimension[], cancer: boolean): "m" | "d" | "o" => {
+    if (cancer) {
+      const c = cancerRelation(branch.cancer, patient.cancer, graph.cancerParents);
+      if (c !== "match" && c !== "narrower") return "d";
+    }
     let open = false;
     for (const d of dims) {
       if (!branch[d]) continue;
@@ -370,8 +425,9 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     card,
     requiresPrior: [...o.requiresPrior],
     branches: optionSituations(o).flatMap(b => {
+      // When a question narrows the cancer, each of its answers carries the branch's cancer relation instead.
       const cancer = cancerRelation(b.cancer, model.situation.cancer, graph.cancerParents);
-      if (cancer !== "match" && cancer !== "narrower") return [];
+      if (cancerOwner === undefined && cancer !== "match" && cancer !== "narrower") return [];
       const fixed: number[] = [];
       for (const d of fixedDims) {
         if (!b[d]) continue;
@@ -379,15 +435,31 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
         if (r === "differs") return [];
         if (r !== "match" && r !== "narrower") fixed.push(labelOf(d));
       }
-      const rel = config.questions.map((q, qi) => q.options.map(ans => relation(b, situationFor(model, [q], { [q.id]: ans.value }), asked[qi])).join("")).join("");
+      const rel = config.questions.map((q, qi) => q.options.map(ans => relation(b, situationFor(model, [q], { [q.id]: ans.value }), asked[qi], qi === cancerOwner)).join("")).join("");
       return [{ rel, fixed: [...new Set(fixed)] }];
     }),
   }));
 
-  // The gap card exists only when some combination of answers reaches it.
-  const combos = config.questions.reduce<Answers[]>((all, q) => all.flatMap(a => q.options.map(o => ({ ...a, [q.id]: o.value }))), [{}]);
-  const reachesGap = combos.some(a => evaluate(a).ids.length === 0);
-  if (reachesGap) cards.push(gapCard(model));
+  // Every option card must be reachable, and the gap card exists only when some combination of answers reaches it.
+  const search = programSearch(config.questions, programOptions, model.options.map(o => o.id), evaluate);
+  const witnesses: Record<string, Answers> = {};
+  for (const [card, o] of model.options.entries()) {
+    const w = search.show(card);
+    if (!w) throw new Error(`${model.id}: no combination of answers shows option ${o.id}; a question rules it out everywhere`);
+    witnesses[o.id] = w;
+  }
+  const space = config.questions.reduce((n, q) => n * q.options.length, 1);
+  let gapWitness: Answers | undefined;
+  if (space <= EXHAUSTIVE_LIMIT) {
+    for (let i = 0; i < space && !gapWitness; i++) {
+      const a: Answers = {};
+      let k = i;
+      for (let q = config.questions.length - 1; q >= 0; q--) { const n = config.questions[q].options.length; a[config.questions[q].id] = config.questions[q].options[k % n].value; k = Math.floor(k / n); }
+      if (evaluate(a).ids.length === 0) gapWitness = a;
+    }
+  } else gapWitness = search.gap();
+  const reachesGap = gapWitness !== undefined;
+  if (reachesGap) { cards.push(gapCard(model)); witnesses[GAP_CARD_ID] = gapWitness!; }
   const cache = new Map<string, ReturnType<typeof evaluate>>();
   const decideOnce = (a: Answers) => {
     const key = config.questions.map(q => a[q.id] ?? "").join("|");
@@ -425,6 +497,9 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
       model: model.id,
       status: a => decideOnce(a).status,
       unasked: config.unasked.map(u => ({ dimension: u.dimension, label: u.label, reason: u.reason })),
+      incomparable: incomparablePairs(graph, model),
+      space,
+      witnesses,
       program: {
         labels,
         answers: config.questions.map(q => q.options.map(o => ({ drugs: [...(o.drugs ?? [])], priorUnknown: Boolean(o.priorUnknown) }))),
@@ -434,4 +509,101 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
       ...(reachesGap ? { gapCard: GAP_CARD_ID } : {}),
     },
   };
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Reachability by search, for answer spaces too large to enumerate
+// ---------------------------------------------------------------------------------------------------------------------
+
+type ProgramOption = { card: number; requiresPrior: string[]; branches: { rel: string; fixed: number[] }[] };
+
+/**
+ * A depth-first search over the questions, in order, that prunes on the program's contradictions and accepts a
+ * complete set of answers only when the server's own rule (`evaluate`) agrees. The program is exact per question
+ * (no two questions set the same dimension), so a branch an answer contradicts is dead whatever else is answered.
+ *
+ *  - `show(card)` finds answers that show an option: it keeps a branch of the option alive (no answer so far
+ *    contradicts it, and every question still to come has an answer that does not), tries first the answers that
+ *    place the reader inside it or supply a drug it requires, and accepts when `evaluate` returns the option.
+ *  - `gap()` finds answers that show no option: every branch of every option must still be contradicted by an answer
+ *    given or one still to come; it tries first the answers that contradict most, and accepts when `evaluate`
+ *    returns nothing. An option that requires an earlier treatment may be left out by the history, so it never prunes.
+ *
+ * Both stop after `SEARCH_BUDGET` steps and throw rather than guess: an aid whose reachability cannot be settled asks
+ * too many questions at once.
+ */
+function programSearch(questions: readonly CompiledQuestion[], options: readonly ProgramOption[], optionIds: readonly string[], evaluate: (a: Answers) => { ids: string[] }) {
+  const counts = questions.map(q => q.options.length);
+  const offsets = counts.map((_, i) => counts.slice(0, i).reduce((n, c) => n + c, 0));
+  const relAt = (b: { rel: string }, q: number, k: number) => b.rel[offsets[q] + k];
+  const anyNot = (b: { rel: string }, q: number, ch: string) => { for (let k = 0; k < counts[q]; k++) if (relAt(b, q, k) !== ch) return true; return false; };
+  const anyIs = (b: { rel: string }, q: number, ch: string) => { for (let k = 0; k < counts[q]; k++) if (relAt(b, q, k) === ch) return true; return false; };
+  const supplies = (q: number, k: number, req: string) => (questions[q].options[k].drugs ?? []).some(d => d === req || d.startsWith(`${req}-`));
+  const toAnswers = (picked: readonly number[]): Answers => Object.fromEntries(questions.map((q, i) => [q.id, q.options[picked[i]].value]));
+  let steps = 0;
+  const step = () => { if (++steps > SEARCH_BUDGET) throw new Error(`the reachability search passed ${SEARCH_BUDGET} steps; ask fewer questions or fold some together`); };
+
+  function dfs(alive: (picked: number[], depth: number) => boolean, order: (picked: number[], q: number) => number[], accept: (a: Answers) => boolean): Answers | undefined {
+    const picked: number[] = [];
+    const go = (q: number): Answers | undefined => {
+      step();
+      if (!alive(picked, q)) return undefined;
+      if (q === questions.length) { const a = toAnswers(picked); return accept(a) ? a : undefined; }
+      for (const k of order(picked, q)) {
+        picked[q] = k;
+        const hit = go(q + 1);
+        if (hit) return hit;
+      }
+      picked.length = q;
+      return undefined;
+    };
+    return go(0);
+  }
+
+  const branchAlive = (b: { rel: string }, picked: readonly number[], depth: number) => {
+    for (let q = 0; q < questions.length; q++) {
+      if (q < depth ? relAt(b, q, picked[q]) === "d" : !anyNot(b, q, "d")) return false;
+    }
+    return true;
+  };
+  const priorPossible = (o: ProgramOption, picked: readonly number[], depth: number) => o.requiresPrior.every(req => {
+    for (let q = 0; q < questions.length; q++) {
+      const can = questions[q].options.some((_, k) => supplies(q, k, req));
+      if (!can) continue;
+      if (q >= depth) return true;
+      if (supplies(q, picked[q], req) || questions[q].options[picked[q]].priorUnknown) return true;
+    }
+    return false;
+  });
+
+  function show(card: number): Answers | undefined {
+    const o = options.find(x => x.card === card)!;
+    return dfs(
+      (picked, depth) => o.branches.some(b => branchAlive(b, picked, depth)) && priorPossible(o, picked, depth),
+      (picked, q) => {
+        const live = o.branches.filter(b => branchAlive(b, picked, q));
+        const score = (k: number) => (live.every(b => relAt(b, q, k) === "d") ? 10 : 0) - (live.some(b => relAt(b, q, k) === "m") ? 2 : 0) - (o.requiresPrior.some(req => supplies(q, k, req)) ? 3 : 0);
+        return [...Array(counts[q]).keys()].filter(k => score(k) < 10).sort((x, y) => score(x) - score(y) || x - y);
+      },
+      a => evaluate(a).ids.includes(optionIds[card]),
+    );
+  }
+
+  function gap(): Answers | undefined {
+    const killable = (picked: readonly number[], depth: number) => options.every(o => o.requiresPrior.length > 0 || o.branches.every(b => {
+      for (let q = 0; q < questions.length; q++) if (q < depth ? relAt(b, q, picked[q]) === "d" : anyIs(b, q, "d")) return true;
+      return false;
+    }));
+    return dfs(
+      killable,
+      (picked, q) => {
+        const live = options.flatMap(o => o.branches.filter(b => { for (let x = 0; x < q; x++) if (relAt(b, x, picked[x]) === "d") return false; return true; }));
+        const kills = (k: number) => live.filter(b => relAt(b, q, k) === "d").length;
+        return [...Array(counts[q]).keys()].sort((x, y) => kills(y) - kills(x) || x - y);
+      },
+      a => evaluate(a).ids.length === 0,
+    );
+  }
+
+  return { show, gap };
 }

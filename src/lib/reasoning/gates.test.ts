@@ -311,7 +311,9 @@ describe("model inputs", () => {
   it("names a decision card only where the tool and card exist", () => {
     const cards = new Set(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)));
     const tools = new Set(DECISION_TOOLS.map(t => t.id));
-    expect(g.inputs.filter(i => tools.has(i.use.split("#")[0]) && !cards.has(i.use)).map(i => i.id)).toEqual([]);
+    // A use written `tool#card` names a card. A bare id names a whole model or plan, not a card: a compiled aid takes
+    // its decision model's id, so an input whose use is that model's id is about the model and is not checked here.
+    expect(g.inputs.filter(i => i.use.includes("#") && tools.has(i.use.split("#")[0]) && !cards.has(i.use)).map(i => i.id)).toEqual([]);
   });
 
   it("lets an open defeater on a result reach an input in the same provenance family, not across unrelated slices", () => {

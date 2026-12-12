@@ -57,7 +57,7 @@ export function clientTool(tool: DecisionTool): ClientTool {
   const { decide: _decide, compiled, ...rest } = tool;
   void _decide;
   const base = { ...rest, cards: tool.cards, sources: tool.sources };
-  if (compiled) return { ...base, compiled: { model: compiled.model, unasked: compiled.unasked, ...(compiled.gapCard ? { gapCard: compiled.gapCard } : {}) }, logic: { kind: "program", ...compiled.program } };
+  if (compiled) return { ...base, compiled: { model: compiled.model, unasked: compiled.unasked, incomparable: compiled.incomparable, ...(compiled.gapCard ? { gapCard: compiled.gapCard } : {}) }, logic: { kind: "program", ...compiled.program } };
   const index = new Map(tool.cards.map((c, i) => [c.id, i]));
   const rows: number[][] = [];
   const seen = new Map<string, number>();

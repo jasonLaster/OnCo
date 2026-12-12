@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TIER_CLASS, TIER_LABEL, type CardEvidenceMeta, type EvidenceClaim } from "@/lib/decision-tool-core";
 
 /**
@@ -6,6 +7,10 @@ import { TIER_CLASS, TIER_LABEL, type CardEvidenceMeta, type EvidenceClaim } fro
  * and running trials behind it. The data is computed on the server from the argument graph (buildCardEvidenceMeta)
  * and arrives as plain JSON; this component imports nothing heavier than the labels. It has no state: the fold is a
  * <details> element, so it works without JavaScript and in print.
+ *
+ * A card compiled from a decision model ends with a link to that model in the argument graph explorer
+ * (`/reasoning/?decision=<id>`), where the reader can trace the card to its claims, the verbatim source spans and the
+ * papers on PubMed.
  */
 
 const ROLE: Record<EvidenceClaim["role"], string> = { card: "Rests on", for: "For", against: "Against", "open-question": "Open question" };
@@ -67,6 +72,9 @@ export function CardEvidenceProvenance({ meta }: { meta?: CardEvidenceMeta }) {
             {meta.papers.map((p) => <a key={p.pmid} href={p.url} className="chip border bg-card border-border hover:bg-foreground/5" rel="noopener noreferrer">PMID {p.pmid}</a>)}
             {meta.trials.map((t) => <a key={t.nctId} href={t.url} className="chip border bg-card border-border hover:bg-foreground/5" rel="noopener noreferrer">{t.nctId} (running)</a>)}
           </div>
+        )}
+        {meta.lineage && (
+          <p><Link href={meta.lineage} className="underline font-medium" data-lineage-link={meta.lineage}>Trace lineage in argument graph →</Link> <span className="text-muted">From this card to each claim, the source sentence it rests on and the paper on PubMed.</span></p>
         )}
       </div>
     </details>

@@ -2,7 +2,7 @@
  * The part of a decision aid that is safe to send to the browser: the types, the tone of a card, a few pure helpers,
  * and the compact form the server hands the interactive view.
  *
- * `src/lib/decision-tools.ts` is the registry and is server-only, because six of its tools are compiled from the
+ * `src/lib/decision-tools.ts` is the registry and is server-only, because sixteen of its tools are compiled from the
  * argument graph (`src/lib/reasoning/decision-compiler.ts`), and the graph reaches the corpus and every publication
  * result. A "use client" file imports this module, never the registry: `src/lib/client-bundle.test.ts` fails the
  * build if a client component reaches the corpus. The server page calls `clientTool` and `buildCardEvidenceMeta`, and
@@ -88,6 +88,19 @@ export type CompiledToolInfo = {
   program: EligibilityProgram;
   /** The card that says no option in the model matches; it states the model's coverage and quotes nothing. */
   gapCard?: string;
+  /**
+   * Pairs of options (card ids) the model holds as alternatives that no claim in the graph compares head to head
+   * (`compareOptions` reports them `incomparable`). The view names a pair when both cards apply to the reader's
+   * answers, so two results from separate trials are not read as a ranking.
+   */
+  incomparable: [string, string][];
+  /** How many complete sets of answers the aid has: the product of its questions' answer counts. */
+  space: number;
+  /**
+   * For every card, one complete set of answers that shows it, found by the compiler's guided search and checked
+   * against `decide`. This is how a card is known to be reachable when the answers are too many to enumerate.
+   */
+  witnesses: Record<string, Answers>;
 };
 
 export type DecisionTool = {
@@ -128,8 +141,19 @@ export function isComplete(tool: Pick<DecisionTool, "inputs">, a: Answers): bool
   return tool.inputs.every((i) => i.options.some((o) => o.value === a[i.id]));
 }
 
+/** How many complete sets of answers a tool has. */
+export const answerSpace = (tool: Pick<DecisionTool, "inputs">): number => tool.inputs.reduce((n, i) => n * i.options.length, 1);
+
+/**
+ * Above this many complete sets of answers, `enumerateAnswers` refuses rather than build the list: an aid compiled
+ * from a model with many dimensions can reach millions. Walk such an aid with `answerAt` and its witnesses instead.
+ */
+export const ENUMERATION_LIMIT = 100_000;
+
 /** Every complete set of answers, for tests and for the printed algorithm. */
 export function enumerateAnswers(tool: Pick<DecisionTool, "inputs">): Answers[] {
+  const space = answerSpace(tool);
+  if (space > ENUMERATION_LIMIT) throw new Error(`${space} combinations of answers is more than ${ENUMERATION_LIMIT} to enumerate; sample them with answerAt`);
   let out: Answers[] = [{}];
   for (const i of tool.inputs) out = out.flatMap((a) => i.options.map((o) => ({ ...a, [i.id]: o.value })));
   return out;
@@ -149,6 +173,17 @@ export function answerIndex(tool: Pick<DecisionTool, "inputs">, a: Answers): num
   return index;
 }
 
+/** The complete set of answers at a position in `enumerateAnswers` order, the inverse of `answerIndex`. */
+export function answerAt(tool: Pick<DecisionTool, "inputs">, index: number): Answers {
+  const a: Answers = {};
+  for (let q = tool.inputs.length - 1; q >= 0; q--) {
+    const n = tool.inputs[q].options.length;
+    a[tool.inputs[q].id] = tool.inputs[q].options[index % n].value;
+    index = Math.floor(index / n);
+  }
+  return a;
+}
+
 /** Every https URL a tool cites, deduplicated. */
 export function toolUrls(tool: Pick<DecisionTool, "guideline" | "sources" | "cards">): string[] {
   const urls = new Set<string>();
@@ -164,7 +199,7 @@ export function toolUrls(tool: Pick<DecisionTool, "guideline" | "sources" | "car
  * `table[answerIndex(answers)]` is the row for those answers. A compiled tool carries its eligibility program instead.
  */
 export type ClientTool = Omit<DecisionTool, "decide" | "compiled"> & {
-  compiled?: { model: string; unasked: CompiledToolInfo["unasked"]; gapCard?: string };
+  compiled?: { model: string; unasked: CompiledToolInfo["unasked"]; gapCard?: string; incomparable: CompiledToolInfo["incomparable"] };
   logic: { kind: "table"; rows: number[][]; table: number[] } | ({ kind: "program" } & EligibilityProgram);
 };
 
@@ -259,7 +294,27 @@ export type CardEvidenceMeta = {
   papers: { pmid: string; doi?: string; url: string }[];
   /** Registered trials still running that could answer an open question under this card. */
   trials: { nctId: string; url: string }[];
+  /**
+   * Where to follow this card's lineage (card, claim, verbatim source span, PubMed) in the argument graph explorer:
+   * the decision model the card comes from. Absent when the card is not traced to a model.
+   */
+  lineage?: string;
 };
+
+/**
+ * The pairs of cards shown as applying that no claim compares head to head, in the order the cards are shown. Only a
+ * compiled tool carries the pairs; a hand-written tool returns none.
+ */
+export function incomparableShown(tool: Pick<ClientTool, "compiled">, decided: readonly DecidedCard[]): [ToolCard, ToolCard][] {
+  const pairs = tool.compiled?.incomparable ?? [];
+  if (!pairs.length) return [];
+  const applying = decided.filter((d) => d.status.eligibility === "applies").map((d) => d.card);
+  const at = new Map(applying.map((c, i) => [c.id, i]));
+  return pairs
+    .filter(([a, b]) => at.has(a) && at.has(b))
+    .map(([a, b]) => (at.get(a)! < at.get(b)! ? [applying[at.get(a)!], applying[at.get(b)!]] : [applying[at.get(b)!], applying[at.get(a)!]]) as [ToolCard, ToolCard])
+    .sort((x, y) => at.get(x[0].id)! - at.get(y[0].id)! || at.get(x[1].id)! - at.get(y[1].id)!);
+}
 
 export const TIER_LABEL: Record<CertaintyTier, string> = { high: "High", moderate: "Moderate", low: "Low", "very-low": "Very low", untested: "Not graded" };
 

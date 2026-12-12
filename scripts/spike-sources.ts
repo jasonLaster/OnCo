@@ -57,6 +57,7 @@ import ovarianMaintenancePapers from "../src/data/spikes/ovarian-maintenance-pap
 import metastaticHrposPapers from "../src/data/spikes/metastatic-hrpos-papers";
 import gynaePapers from "../src/data/spikes/gynae-endometrial-cervical-papers";
 import gastricGejPapers from "../src/data/spikes/gastric-gej-papers";
+import biliaryTractPapers from "../src/data/spikes/biliary-tract-papers";
 import urothelialTreatmentPapers from "../src/data/spikes/urothelial-treatment-papers";
 import breastRadiotherapyPapers from "../src/data/spikes/breast-radiotherapy-papers";
 import myelomaTreatmentPapers from "../src/data/spikes/myeloma-treatment-papers";
@@ -142,6 +143,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "her2-residual-adjuvant-papers": her2ResidualAdjuvantPapers,
   "gynae-endometrial-cervical-papers": gynaePapers,
   "gastric-gej-papers": gastricGejPapers,
+  "biliary-tract-papers": biliaryTractPapers,
   "urothelial-treatment-papers": urothelialTreatmentPapers,
   "breast-radiotherapy-papers": breastRadiotherapyPapers,
   "myeloma-treatment-papers": myelomaTreatmentPapers,

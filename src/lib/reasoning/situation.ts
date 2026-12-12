@@ -237,7 +237,7 @@ export const DIMENSIONS = {
   psmaPet: ["positive", "negative"],
   /** PROfound cohort A was BRCA1, BRCA2 or ATM. Cohort B had one of twelve other repair genes. */
   hrrAlteration: ["brca1-brca2-atm", "other-hrr", "none-detected"],
-  // Urothelial carcinoma. Cisplatin ineligibility alone does not establish carboplatin eligibility.
+  // Urothelial and biliary tract cancers. Cisplatin ineligibility alone does not establish carboplatin eligibility.
   platinumFitness: ["cisplatin", "carboplatin-only", "neither"],
   /** Pathology after radical resection. Positive nodes take precedence over local stage. */
   urothelialPathology: ["t2-n0", "t3-4a-or-node-positive", "other"],
@@ -322,6 +322,18 @@ export const DIMENSIONS = {
   cervicalFigo2014: ["ib2-iib-node-positive", "iii-iva", "other"],
   cervicalFigo2008: ["ib1-node-positive", "ib2-iib", "iiib", "iva", "other"],
   surveillanceContext: ["asymptomatic-curative-follow-up", "new-symptoms-or-suspicion"],
+
+  // Prior advanced disease treatment at progression. GemCis with immunotherapy
+  // belongs to other gemcitabine regimens, outside the ABC-06 comparison.
+  biliaryProgression: ["gemcis-alone", "other-gemcitabine", "fluorouracil-without-gemcitabine", "other", "none"],
+  priorBiliaryLines: ["one", "two", "three-or-more"],
+  idh1Mutation: ["mutant", "wild-type"],
+  fgfr2Alteration: ["fusion-or-rearrangement", "other", "none"],
+  // The HERIZON trial required amplification in addition to tumour staining.
+  biliaryHer2: ["amplified-ihc-3-plus", "amplified-ihc-2-plus", "other"],
+  priorIdhInhibitor: ["given", "none"],
+  priorSelectiveFgfrInhibitor: ["given", "none"],
+  priorHer2Targeted: ["given", "none"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -491,7 +503,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   arpiProgression: { cancers: PROSTATE },
   psmaPet: { cancers: PROSTATE },
   hrrAlteration: { cancers: BRCA_HRD },
-  platinumFitness: { cancers: UROTHELIAL },
+  platinumFitness: { cancers: [...UROTHELIAL, "biliary-tract-cancer"] },
   urothelialPathology: { cancers: UROTHELIAL },
   urothelialNac: { cancers: UROTHELIAL },
   urothelialMargins: { cancers: UROTHELIAL },
@@ -532,6 +544,14 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   cervicalFigo2014: { cancers: ["cervical"] },
   cervicalFigo2008: { cancers: ["cervical"] },
   surveillanceContext: { cancers: BREAST },
+  biliaryProgression: { cancers: ["biliary-tract-cancer"] },
+  priorBiliaryLines: { cancers: ["biliary-tract-cancer"] },
+  idh1Mutation: { cancers: ["cholangiocarcinoma"] },
+  fgfr2Alteration: { cancers: ["cholangiocarcinoma"] },
+  biliaryHer2: { cancers: ["biliary-tract-cancer"] },
+  priorIdhInhibitor: { cancers: ["cholangiocarcinoma"] },
+  priorSelectiveFgfrInhibitor: { cancers: ["cholangiocarcinoma"] },
+  priorHer2Targeted: { cancers: ["biliary-tract-cancer"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

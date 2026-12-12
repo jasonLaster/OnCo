@@ -44,6 +44,8 @@ const dimensions = [
   "hccSetting", "childPugh", "hccVarices", "hccGiBleeding",
   "menopausalStatus", "fertilityGoal", "endometrialHistory", "cervicalCps", "cervicalFigo2014", "cervicalFigo2008",
   "surveillanceContext",
+  "biliaryProgression", "priorBiliaryLines", "idh1Mutation", "fgfr2Alteration",
+  "biliaryHer2", "priorIdhInhibitor", "priorSelectiveFgfrInhibitor", "priorHer2Targeted",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

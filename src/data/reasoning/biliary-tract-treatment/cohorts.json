@@ -1,0 +1,86 @@
+[
+  {
+    "id": "btc-abc02",
+    "trial": "abc-02",
+    "n": 410,
+    "description": "ABC-02, locally advanced or metastatic biliary tract cancer including ampullary cancer"
+  },
+  {
+    "id": "btc-topaz",
+    "trial": "topaz-1",
+    "n": 685,
+    "description": "TOPAZ-1, previously untreated advanced cholangiocarcinoma or gallbladder cancer"
+  },
+  {
+    "id": "btc-topaz-treated",
+    "trial": "topaz-1",
+    "n": 680,
+    "description": "TOPAZ-1, previously untreated advanced cholangiocarcinoma or gallbladder cancer, treated participants",
+    "containedIn": "btc-topaz"
+  },
+  {
+    "id": "btc-keynote",
+    "trial": "keynote-966",
+    "n": 1069,
+    "description": "KEYNOTE-966, previously untreated advanced cholangiocarcinoma or gallbladder cancer"
+  },
+  {
+    "id": "btc-keynote-treated",
+    "trial": "keynote-966",
+    "n": 1063,
+    "description": "KEYNOTE-966, previously untreated advanced cholangiocarcinoma or gallbladder cancer, treated participants",
+    "containedIn": "btc-keynote"
+  },
+  {
+    "id": "btc-abc06",
+    "trial": "abc-06",
+    "n": 162,
+    "description": "ABC-06, advanced biliary tract cancer progressing on first-line cisplatin and gemcitabine"
+  },
+  {
+    "id": "btc-claridhy",
+    "trial": "claridhy",
+    "n": 187,
+    "description": "ClarIDHy, previously treated IDH1-mutant advanced cholangiocarcinoma"
+  },
+  {
+    "id": "btc-claridhy-pfs",
+    "trial": "claridhy",
+    "n": 185,
+    "description": "ClarIDHy, IDH1-mutant advanced cholangiocarcinoma randomised by the progression analysis cutoff",
+    "containedIn": "btc-claridhy"
+  },
+  {
+    "id": "btc-fight",
+    "trial": "fight-202",
+    "n": 108,
+    "description": "FIGHT-202, previously treated cholangiocarcinoma with FGFR2 fusions or rearrangements, final cohort A",
+    "containedIn": "btc-fight-all"
+  },
+  {
+    "id": "btc-herizon",
+    "trial": "herizon-btc-01",
+    "n": 80,
+    "description": "HERIZON-BTC-01, HER2-amplified advanced biliary tract cancer after gemcitabine, IHC 2+ or 3+"
+  },
+  {
+    "id": "btc-herizon-high",
+    "trial": "herizon-btc-01",
+    "n": 62,
+    "description": "HERIZON-BTC-01, HER2-amplified advanced biliary tract cancer after gemcitabine, IHC 3+",
+    "containedIn": "btc-herizon"
+  },
+  {
+    "id": "btc-claridhy-treated",
+    "trial": "claridhy",
+    "n": 180,
+    "description": "ClarIDHy, treated patients at the primary progression analysis",
+    "containedIn": "btc-claridhy-pfs"
+  },
+  {
+    "id": "btc-fight-all",
+    "trial": "fight-202",
+    "n": 147,
+    "description": "FIGHT-202, previously treated advanced cholangiocarcinoma across all molecular cohorts"
+  }
+]

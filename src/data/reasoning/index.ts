@@ -32,6 +32,7 @@ import { colonAdjuvant } from "./colon-adjuvant";
 import { melanomaIo } from "./melanoma-io";
 import { dlbclTreatment } from "./dlbcl-treatment";
 import { gynaeEndometrialCervical } from "./gynae-endometrial-cervical";
+import { biliaryTractTreatment } from "./biliary-tract-treatment";
 import { urothelialTreatment } from "./urothelial-treatment";
 import { gastricGejTreatment } from "./gastric-gej-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
@@ -69,6 +70,7 @@ const rawSlices = [
   ["rcc-treatment", rccTreatment],
   ["dlbcl-treatment", dlbclTreatment],
   ["gynae-endometrial-cervical", gynaeEndometrialCervical],
+  ["biliary-tract-treatment", biliaryTractTreatment],
   ["urothelial-treatment", urothelialTreatment],
   ["myeloma-treatment", myelomaTreatment],
   ["hcc-treatment", hccTreatment],

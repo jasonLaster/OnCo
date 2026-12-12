@@ -55,6 +55,7 @@ const mProstate = "metastatic-prostate-decision";
 const ovarian = "ovarian-maintenance-decision";
 const gbm = "glioblastoma-1l-decision";
 const incidental = "incidental-gallbladder-decision";
+const biliary = "biliary-tract-treatment-decision";
 const pancreas = "pancreatic-first-decision";
 
 const residual: Situation = {
@@ -176,6 +177,16 @@ const boundaries: Case[] = [
       { patient: { cancer: "recurrent-metastatic-cervical-cancer", phase: ["metastatic-first-line"], cervicalCps: ["below-1"] },
         excludes: ["gyn-cervical-pembrolizumab"], scope: [["gyn-k826-os", "gyn-k826-low-cps", "residual", true]] },
     ] }],
+  ["biliary-progression", "After gemcitabine with immunotherapy, which targeted evidence applies when the fusion test is pending?",
+    single(biliary, {
+      cancer: "cholangiocarcinoma", phase: ["metastatic-later-line"], resectability: ["metastatic"],
+      performanceStatus: ["0-1"], priorBiliaryLines: ["one"], biliaryProgression: ["other-gemcitabine"],
+      idh1Mutation: ["mutant"], priorIdhInhibitor: ["none"], priorSelectiveFgfrInhibitor: ["none"],
+      biliaryHer2: ["amplified-ihc-2-plus"], priorHer2Targeted: ["none"],
+    }, {
+      applies: ["btc-ivosidenib"], excludes: ["btc-zanidatamab", "btc-folfox", "btc-durvalumab-gemcis"],
+      unknown: { "btc-pemigatinib": ["fgfr2Alteration"] },
+    })],
   ["sentinel-only", "Stage III before definitive surgery, only a microscopic sentinel finding",
     single(mel, { ...resectedMel, phase: ["neoadjuvant"], melanomaNodalPresentation: ["sentinel-node-only"] },
       { excludes: ["opt-mel-neoadjuvant-ipi-nivo", "opt-mel-perioperative-pembrolizumab"] })],
@@ -267,6 +278,14 @@ const comparisons: Case[] = [
       pair: ["gyn-ruby-d", "gyn-gy018-d"], applies: ["gyn-ola-d", "gyn-duo-d"],
       excludes: ["gyn-ruby-p", "gyn-gy018-p", "gyn-lenvatinib-pembrolizumab"],
       uncertainty: ["gyn-ola-d", "gyn-no-head-to-head"],
+    })],
+  ["biliary-first", "Can the first-line checkpoint combinations be ranked against each other?",
+    single(biliary, {
+      cancer: "gallbladder", phase: ["metastatic-first-line"], resectability: ["locally-advanced"],
+      performanceStatus: ["0-1"], platinumFitness: ["cisplatin"], checkpointEligibility: ["eligible"],
+    }, {
+      applies: ["btc-gemcis"], pair: ["btc-durvalumab-gemcis", "btc-pembrolizumab-gemcis"],
+      uncertainty: ["btc-durvalumab-gemcis", "btc-no-head-to-head"], excludes: ["btc-folfox", "btc-zanidatamab"],
     })],
   ["cdk-indirect", "monarchE and NATALEE in high-risk node-positive disease",
     single(hr, highRisk, { pair: [abema, ribo], uncertainty: [abema, "hrpos-no-cdk46-head-to-head"] })],

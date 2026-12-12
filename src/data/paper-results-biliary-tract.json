@@ -1,0 +1,610 @@
+{
+  "20375404": [
+    {
+      "id": "btc-abc02-os",
+      "cohort": "btc-abc02",
+      "endpoint": "Overall survival",
+      "population": "ABC-02, locally advanced or metastatic biliary tract cancer including ampullary cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cisplatin plus gemcitabine",
+      "referenceGroup": "Gemcitabine",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 8.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 8.2 months and 327 deaths, the median overall survival was 11.7 months among the 204 patients in the cisplatin-gemcitabine group and 8.1 months among the 206 patients in the gemcitabine group (hazard ratio, 0.64; 95% confidence interval, 0.52 to 0.80; P<0.001)."
+      }
+    }
+  ],
+  "38319896": [
+    {
+      "id": "btc-topaz-os-primary",
+      "cohort": "btc-topaz",
+      "endpoint": "Overall survival",
+      "population": "TOPAZ-1, previously untreated advanced cholangiocarcinoma or gallbladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus gemcitabine and cisplatin",
+      "referenceGroup": "Placebo plus gemcitabine and cisplatin",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 0.97
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The hazard ratio for overall survival was 0.80 (95% confidence interval [CI], 0.66 to 0.97; P=0.021)."
+      }
+    }
+  ],
+  "38823398": [
+    {
+      "id": "btc-topaz-os-update",
+      "cohort": "btc-topaz",
+      "endpoint": "Overall survival",
+      "population": "TOPAZ-1, previously untreated advanced cholangiocarcinoma or gallbladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus gemcitabine and cisplatin",
+      "referenceGroup": "Placebo plus gemcitabine and cisplatin",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.64,
+        "upper": 0.91
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "supersedes": "btc-topaz-os-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Median follow-up at the updated data cutoff was 23·4 months (95% CI 20·6-25·2) in the durvalumab plus gemcitabine-cisplatin group and 22·4 months (21·4-23·8) in the placebo plus gemcitabine-cisplatin group. At the updated data cutoff, 248 (73%) participants in the durvalumab plus gemcitabine-cisplatin group and 279 (81%) participants in the placebo plus gemcitabine-cisplatin group had died (median overall survival 12·9 months [95% CI 11·6-14·1] vs 11·3 months [10·1-12·5]; hazard ratio 0·76 [95% CI 0·64-0·91])."
+      }
+    },
+    {
+      "id": "btc-topaz-safety",
+      "cohort": "btc-topaz-treated",
+      "endpoint": "Adverse events",
+      "population": "TOPAZ-1, previously untreated advanced cholangiocarcinoma or gallbladder cancer, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Durvalumab plus gemcitabine and cisplatin",
+          "percent": 74
+        },
+        {
+          "group": "Placebo plus gemcitabine and cisplatin",
+          "percent": 75
+        }
+      ],
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Maximum grade 3 or 4 adverse events occurred in 250 (74%) of 338 participants in the durvalumab plus gemcitabine-cisplatin group and 257 (75%) of 342 in the placebo plus gemcitabine-cisplatin group."
+      }
+    }
+  ],
+  "40381735": [
+    {
+      "id": "btc-topaz-os",
+      "cohort": "btc-topaz",
+      "endpoint": "Overall survival",
+      "population": "TOPAZ-1, previously untreated advanced cholangiocarcinoma or gallbladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus gemcitabine and cisplatin",
+      "referenceGroup": "Placebo plus gemcitabine and cisplatin",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "followUp": {
+        "statistic": "median",
+        "value": 41.3,
+        "unit": "months"
+      },
+      "supersedes": "btc-topaz-os-update",
+      "source": {
+        "section": "abstract",
+        "text": "After a median 41.3 (95% CI 39.3-44.1) months' follow-up in all participants, median OS (95% CI) for durvalumab+GemCis vs. placebo+GemCis was 12.9 (11.6-14.1) vs. 11.3 (10.1-12.5) months (hazard ratio, 0.74 [95% CI 0.63-0.87]); 36-month OS rate was 14.6% vs. 6.9%, respectively."
+      }
+    }
+  ],
+  "37075781": [
+    {
+      "id": "btc-keynote-os-primary",
+      "cohort": "btc-keynote",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-966, previously untreated advanced cholangiocarcinoma or gallbladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus gemcitabine and cisplatin",
+      "referenceGroup": "Placebo plus gemcitabine and cisplatin",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 0.95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 25.6,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median study follow-up at final analysis was 25·6 months (IQR 21·7-30·4). Median overall survival was 12·7 months (95% CI 11·5-13·6) in the pembrolizumab group versus 10·9 months (9·9-11·6) in the placebo group (hazard ratio 0·83 [95% CI 0·72-0·95]; one-sided p=0·0034 [significance threshold, p=0·0200])."
+      }
+    }
+  ],
+  "42898854": [
+    {
+      "id": "btc-keynote-os",
+      "cohort": "btc-keynote",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-966, previously untreated advanced cholangiocarcinoma or gallbladder cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus gemcitabine and cisplatin",
+      "referenceGroup": "Placebo plus gemcitabine and cisplatin",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 0.98
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 36.6,
+        "unit": "months"
+      },
+      "supersedes": "btc-keynote-os-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Median follow-up at data cutoff (Nov 14, 2023) was 36·6 months (IQR 32·7-41·4). The hazard ratio for overall survival was 0·86 (95% CI, 0·75-0·98) with pembrolizumab versus placebo; estimated 36-month overall survival rates were 13% (95% CI, 11-17) in the pembrolizumab group and 11% (95% CI, 8-14) in the placebo group."
+      }
+    },
+    {
+      "id": "btc-keynote-safety",
+      "cohort": "btc-keynote-treated",
+      "endpoint": "Treatment-related adverse events",
+      "population": "KEYNOTE-966, previously untreated advanced cholangiocarcinoma or gallbladder cancer, treated participants",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus gemcitabine and cisplatin",
+          "percent": 70
+        },
+        {
+          "group": "Placebo plus gemcitabine and cisplatin",
+          "percent": 69
+        }
+      ],
+      "analysisSet": "as-treated",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 treatment-related adverse events occurred in 370 (70%) of 529 participants in the pembrolizumab group and 367 (69%) of 534 participants in the placebo group."
+      }
+    }
+  ],
+  "33798493": [
+    {
+      "id": "btc-abc06-os",
+      "cohort": "btc-abc06",
+      "endpoint": "Overall survival",
+      "population": "ABC-06, advanced biliary tract cancer progressing on first-line cisplatin and gemcitabine",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFOX plus active symptom control",
+      "referenceGroup": "Active symptom control alone",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.97
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "value": 21.7,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median follow-up was 21·7 months (IQR 17·2-30·8). Overall survival was significantly longer in the ASC plus FOLFOX group than in the ASC alone group, with a median overall survival of 6·2 months (95% CI 5·4-7·6) in the ASC plus FOLFOX group versus 5·3 months (4·1-5·8) in the ASC alone group (adjusted hazard ratio 0·69 [95% CI 0·50-0·97]; p=0·031)."
+      }
+    },
+    {
+      "id": "btc-abc06-safety",
+      "cohort": "btc-abc06",
+      "endpoint": "Adverse events",
+      "population": "ABC-06, advanced biliary tract cancer progressing on first-line cisplatin and gemcitabine",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "FOLFOX plus active symptom control",
+          "percent": 69
+        },
+        {
+          "group": "Active symptom control alone",
+          "percent": 52
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-5 adverse events were reported in 42 (52%) of 81 patients in the ASC alone group and 56 (69%) of 81 patients in the ASC plus FOLFOX group, including three chemotherapy-related deaths (one each due to infection, acute kidney injury, and febrile neutropenia)."
+      }
+    }
+  ],
+  "32416072": [
+    {
+      "id": "btc-claridhy-pfs",
+      "cohort": "btc-claridhy-pfs",
+      "endpoint": "Progression-free survival",
+      "population": "ClarIDHy, IDH1-mutant advanced cholangiocarcinoma randomised by the progression analysis cutoff",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.54
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 6.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median follow-up for progression-free survival was 6·9 months (IQR 2·8-10·9). Progression-free survival was significantly improved with ivosidenib compared with placebo (median 2·7 months [95% CI 1·6-4·2] vs 1·4 months [1·4-1·6]; hazard ratio 0·37; 95% CI 0·25-0·54; one-sided p<0·0001)."
+      }
+    },
+    {
+      "id": "btc-claridhy-safety",
+      "cohort": "btc-claridhy-treated",
+      "endpoint": "Serious adverse events",
+      "population": "ClarIDHy, treated patients at the primary progression analysis",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Ivosidenib",
+          "numerator": 36,
+          "denominator": 121,
+          "percent": 30
+        },
+        {
+          "group": "Placebo",
+          "numerator": 13,
+          "denominator": 59,
+          "percent": 22
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Serious adverse events were reported in 36 (30%) of 121 patients receiving ivosidenib and 13 (22%) of 59 patients receiving placebo."
+      }
+    }
+  ],
+  "34554208": [
+    {
+      "id": "btc-claridhy-os",
+      "cohort": "btc-claridhy",
+      "endpoint": "Overall survival",
+      "population": "ClarIDHy, previously treated IDH1-mutant advanced cholangiocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.12
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "analysisMethod": "itt",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall, 187 patients (median age, 62 years [range, 33-83 years]) were randomly assigned to receive ivosidenib (n = 126; 82 women [65%]; median age, 61 years [range, 33-80 years]) or placebo (n = 61; 37 women [61%]; median age, 63 years [range, 40-83 years]); 43 patients crossed over from placebo to ivosidenib. The primary end point of progression-free survival was reported elsewhere. Median OS was 10.3 months (95% CI, 7.8-12.4 months) with ivosidenib vs 7.5 months (95% CI, 4.8-11.1 months) with placebo (hazard ratio, 0.79 [95% CI, 0.56-1.12]; 1-sided P = .09)."
+      }
+    },
+    {
+      "id": "btc-claridhy-rpsft",
+      "cohort": "btc-claridhy",
+      "endpoint": "Overall survival",
+      "population": "ClarIDHy, previously treated IDH1-mutant advanced cholangiocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 1.24
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisMethod": "rpsft",
+      "sourceConflict": {
+        "location": "Uncorrected PubMed abstract",
+        "text": "When adjusted for crossover, median OS with placebo was 5.1 months (95% CI, 3.8-7.6 months; hazard ratio, 0.49 [95% CI, 0.34-0.70]; 1-sided P < .001).",
+        "note": "The correction (PMID 42879142) identifies the narrower interval as an ad hoc analysis without bootstrapping. The corrected bootstrap interval includes no effect."
+      },
+      "source": {
+        "section": "full-text",
+        "text": "The RPSFT-adjusted median OS, based on bootstrapping, was 5.1 months (95% CI, 3.5-11.4 months) with placebo (HR, 0.49 [95% CI, 0.25-1.24]).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+        "location": "Results"
+      }
+    }
+  ],
+  "38838500": [
+    {
+      "id": "btc-fight-orr",
+      "cohort": "btc-fight",
+      "endpoint": "Objective response",
+      "population": "FIGHT-202, previously treated cholangiocarcinoma with FGFR2 fusions or rearrangements, final cohort A",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Independent review during study follow-up",
+      "groups": [
+        {
+          "group": "Pemigatinib",
+          "percent": 37,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 27.9,
+            "upper": 46.9
+          }
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 45.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median follow-up was 45.4 months. The ORR in cohort A was 37.0% (95% confidence interval 27.9% to 46.9%)"
+      }
+    },
+    {
+      "id": "btc-fight-stop",
+      "cohort": "btc-fight-all",
+      "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+      "population": "FIGHT-202, previously treated advanced cholangiocarcinoma across all molecular cohorts",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Pemigatinib",
+          "numerator": 15,
+          "percent": 10.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Overall, 15 (10.2%) patients experienced TEAEs leading to pemigatinib discontinuation"
+      }
+    },
+    {
+      "id": "btc-fight-os",
+      "cohort": "btc-fight",
+      "endpoint": "Overall survival",
+      "population": "FIGHT-202, previously treated cholangiocarcinoma with FGFR2 fusions or rearrangements, final cohort A",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Pemigatinib",
+          "median": 17.5
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Median DOR was 9.1 (6.0-14.5) months; median PFS and OS were 7.0 (6.1-10.5) months and 17.5 (14.4-22.9) months, respectively."
+      }
+    }
+  ],
+  "37276871": [
+    {
+      "id": "btc-herizon-orr",
+      "cohort": "btc-herizon",
+      "endpoint": "Objective response",
+      "population": "HERIZON-BTC-01, HER2-amplified advanced biliary tract cancer after gemcitabine, IHC 2+ or 3+",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Independent review during study follow-up",
+      "groups": [
+        {
+          "group": "Zanidatamab",
+          "percent": 41.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.4,
+            "upper": 52.8
+          }
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 12.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median duration of follow-up was 12·4 months (IQR 9·4-17·2). Confirmed objective responses by independent central review were observed in 33 patients in cohort 1 (41·3% [95% CI 30·4-52·8])."
+      }
+    }
+  ],
+  "41264278": [
+    {
+      "id": "btc-herizon-high-orr",
+      "cohort": "btc-herizon-high",
+      "endpoint": "Objective response",
+      "population": "HERIZON-BTC-01, HER2-amplified advanced biliary tract cancer after gemcitabine, IHC 3+",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Independent review during study follow-up",
+      "groups": [
+        {
+          "group": "Zanidatamab",
+          "percent": 51.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38.6,
+            "upper": 64.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "In 62 patients with IHC 3+ tumors, cORR was 51.6% (95% CI, 38.6-64.5)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+        "location": "Results"
+      },
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "btc-herizon-safety",
+      "cohort": "btc-herizon",
+      "endpoint": "Treatment-related adverse events",
+      "population": "HERIZON-BTC-01, HER2-amplified advanced biliary tract cancer after gemcitabine, IHC 2+ or 3+",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Zanidatamab",
+          "numerator": 61,
+          "percent": 76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "Overall, 61 patients (76%) experienced 1 or more treatment-related adverse event (TRAE).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "btc-herizon-high-os",
+      "cohort": "btc-herizon-high",
+      "endpoint": "Overall survival",
+      "population": "HERIZON-BTC-01, HER2-amplified advanced biliary tract cancer after gemcitabine, IHC 3+",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "analysis": "post-hoc",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Zanidatamab",
+          "median": 18.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.2,
+            "upper": 22.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "In 62 patients with IHC 3+ tumors, cORR was 51.6% (95% CI, 38.6-64.5), and median OS was 18.1 months (95% CI, 12.2-22.9)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+        "location": "Results"
+      }
+    }
+  ]
+}

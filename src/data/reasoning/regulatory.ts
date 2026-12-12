@@ -1847,7 +1847,7 @@ export const REGULATORY_CLAIMS: Partial<Record<string, ClaimInput[]>> = {
   "bone-sarcoma": [
     practice("ema-mepact-epar", "bone-reg-eu-mifamurtide", "osteosarcoma", ["mifamurtide"],
       "Mepact is indicated in children, adolescents and young adults for the treatment of high-grade resectable non-metastatic osteosarcoma after macroscopically complete surgical resection. It is used in combination with postoperative multi-agent chemotherapy. Safety and efficacy have been assessed in studies of patients two to 30 years of age at initial diagnosis.",
-      "In the EU, mifamurtide is approved with chemotherapy after surgery has removed all visible high-grade osteosarcoma that had not spread, in children, adolescents and young adults. It was studied in people aged 2 to 30 at diagnosis. This is not a US approval."),
+      "In the EU, mifamurtide is approved with chemotherapy after surgery has removed all visible high-grade osteosarcoma that had not spread, in children, adolescents and young adults. It was studied in people aged two to 30 at diagnosis. This is not a US approval."),
     practice("fda-methotrexate-injection-label-2026-10-29", "bone-reg-us-methotrexate-osteosarcoma", "osteosarcoma", ["methotrexate"],
       "1.4 Osteosarcoma Methotrexate Injection is indicated for the treatment of adults and pediatric patients with osteosarcoma as part of a combination chemotherapy regimen.",
       "The US label covers methotrexate injection as part of combination chemotherapy for osteosarcoma in adults and children."),
@@ -1950,7 +1950,7 @@ export const REGULATORY_CLAIMS: Partial<Record<string, ClaimInput[]>> = {
       "The US temozolomide label names glioblastoma and anaplastic astrocytoma. It does not name oligodendroglioma, so use there is off-label."),
     practice("ema-temodal-epar", "idhg-reg-eu-temozolomide-astrocytoma", "idh-mutant-astrocytoma", ["temozolomide"],
       "children from the age of three years, adolescents and adult patients with malignant glioma, such as glioblastoma multiforme or anaplastic astrocytoma, showing recurrence or progression after standard therapy.",
-      "In the EU, temozolomide is approved from age 3 for malignant glioma, such as anaplastic astrocytoma, that has come back or progressed after standard therapy. The wording does not cover newly diagnosed astrocytoma."),
+      "In the EU, temozolomide is approved from age three for malignant glioma, such as anaplastic astrocytoma, that has come back or progressed after standard therapy. The wording does not cover newly diagnosed astrocytoma."),
     practice("fda-gleostine-label-2025-09-25", "idhg-reg-us-lomustine-astrocytoma", "idh-mutant-astrocytoma", ["lomustine"],
       "1.1 Brain Tumors Gleostine is indicated for the treatment of patients with primary and metastatic brain tumors following appropriate surgical and/or radiotherapeutic procedures.",
       "The US label covers lomustine for brain tumours after surgery or radiotherapy, which includes astrocytoma. It does not set out a grade, an IDH status or the PCV combination."),

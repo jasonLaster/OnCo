@@ -78,8 +78,10 @@ export const decisions: DecisionModelInput[] = [
         uncertainties: ["colon-no-reported-circulate-us-result"],
         label: "Use postoperative ctDNA to guide whether to give chemotherapy (DYNAMIC)",
         appliesTo: STAGE_II,
-        // The strategy can still lead to fluoropyrimidine treatment if ctDNA is detected.
         intervention: [],
+        // DYNAMIC (PMID 40055522, Methods): cytotoxic drugs if ctDNA was detected.
+        // A fluoropyrimidine alone or with oxaliplatin (FOLFOX or CAPOX). Negative tests led to observation.
+        coAdministered: [["fluorouracil"], ["capecitabine"], ["fluorouracil", "oxaliplatin"], ["capecitabine", "oxaliplatin"]],
         argumentsFor: [
           { claim: "colon-stage2-dynamic-chemo-reduction", summary: "Fewer people received chemotherapy with ctDNA guidance than with standard management." },
           { claim: "colon-stage2-dynamic-rfs-os", summary: "DYNAMIC met its 2-year recurrence-free survival target. At 5 years, recurrence-free and overall survival were similar." },

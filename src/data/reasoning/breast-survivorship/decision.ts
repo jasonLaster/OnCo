@@ -12,6 +12,8 @@ export const decisions: DecisionModelInput[] = [{
       id: "bsurv-goserelin", label: "Discuss goserelin during chemotherapy for ovarian protection in hormone receptor-negative disease",
       appliesTo: receptorBranches({ ...poems, fertilityGoal: ["ovarian-protection", "future-pregnancy"] }),
       intervention: goserelin.intervention,
+      // POEMS (PMID 30371800) required cyclophosphamide-containing chemotherapy. Companion drugs varied.
+      coAdministered: [["cyclophosphamide"]],
       argumentsFor: [
         argument("ovarian-protection", "POEMS found less ovarian failure with goserelin in stage I to IIIA disease treated with cyclophosphamide-containing chemotherapy."),
         argument("poems-pregnancy", "More participants reported a pregnancy during follow-up."),

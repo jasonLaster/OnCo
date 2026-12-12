@@ -31,6 +31,7 @@ export const decisions: DecisionModelInput[] = [{
       id: id("doxorubicin"), label: "First-line doxorubicin alone", appliesTo: s.branches(s.first), intervention: arms.eortc.comparator,
       argumentsFor: [arg("eortc-fever", "Less fever with low neutrophils than with added ifosfamide."),
         arg("geddis-landmark", "Gemcitabine plus docetaxel did not improve early disease control."),
+        arg("geddis-os", "GeDDiS found no clear overall survival advantage for gemcitabine plus docetaxel over doxorubicin."),
         arg("announce-os", "Adding olaratumab failed to confirm the survival gain seen in the earlier trial.")],
       argumentsAgainst: [arg("eortc-response", "Fewer tumours shrank than with added ifosfamide.")],
     },
@@ -76,7 +77,8 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: id("eribulin"), label: "Later-line eribulin for dedifferentiated, myxoid, round cell or pleomorphic liposarcoma", appliesTo: s.branches(s.laterLipo), intervention: arms.eri.intervention,
-      argumentsFor: [arg("eri-lipo-os", "Survival favoured eribulin over dacarbazine in liposarcoma."),
+      argumentsFor: [arg("eri-os", "Overall survival favoured eribulin over dacarbazine in the trial as a whole, which included liposarcoma and leiomyosarcoma."),
+        arg("eri-lipo-os", "Survival favoured eribulin in the liposarcoma subgroup."),
         arg("eri-lipo-pfs", "Progression was also delayed in this subgroup.")],
       argumentsAgainst: [arg("eri-severe", "In the full trial severe side effects were more common with eribulin.")],
     },

@@ -27,7 +27,8 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [reason("mirasol-os", "Longer survival than investigator-choice chemotherapy."),
         reason("mirasol-pfs", "Longer time alive without progression by investigator assessment."),
         reason("mirasol-grade3", "Fewer severe adverse events than chemotherapy.")],
-      argumentsAgainst: [reason("mirasol-ocular", "Ocular adverse events were common."), indirect],
+      argumentsAgainst: [reason("mirasol-prior-bev-os", "In people who had received bevacizumab, the exploratory analysis favoured mirvetuximab but left the survival benefit uncertain."),
+        reason("mirasol-ocular", "Ocular adverse events were common."), indirect],
     },
     {
       id: bevacizumabChemo, label: "Bevacizumab with single-agent chemotherapy for platinum-resistant disease",
@@ -72,6 +73,9 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: surgeryOption, label: "Secondary cytoreductive surgery before chemotherapy for platinum-sensitive relapse",
       appliesTo: sensitive, intervention: arms.surgery.intervention,
+      // SOC-1 (PMID 33705695) used carboplatin with either taxane. GOG-0213 (NCT00565851,
+      // protocol section 5) also allowed gemcitabine in place of paclitaxel.
+      coAdministered: [["carboplatin", "paclitaxel"], ["carboplatin", "docetaxel"], ["carboplatin", "gemcitabine"]],
       argumentsFor: [reason("desktop3-os", "Longer survival in people selected by a positive AGO score."),
         reason("soc1-pfs", "A further randomised trial found longer time without progression.")],
       argumentsAgainst: [reason("gog213-surgery-os", "A second randomised trial showed no survival benefit."),

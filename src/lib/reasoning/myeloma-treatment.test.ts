@@ -109,11 +109,15 @@ describe("myeloma treatment evidence", () => {
   it("traces every planning value and links every added paper from a trial", () => {
     const inputs = graph.inputs.filter(i => i.use === "myeloma-treatment-plan");
     expect(inputs).toHaveLength(31);
-    // A figure from a single-arm study still traces to its paper, and is marked contested because the missing
-    // comparison is recorded as an open doubt on its claim.
-    const noControl = ["mm-majestec-response", "mm-majestec-duration", "mm-magnetismm-duration"];
+    // Figures from single-arm studies or surrogate-only endpoints with open OS caveats still trace to their papers,
+    // and are marked contested because the open doubt sits on their claim.
+    const contested = new Set([
+      "mm-majestec-response", "mm-majestec-duration", "mm-magnetismm-duration",
+      "mm-perseus-pfs", "mm-perseus-response", "mm-perseus-mrd-negative",
+      "mm-dreamm-8-pfs", "mm-dreamm-8-response", "mm-magnetismm-response", "mm-majestec-c-response",
+    ]);
     for (const input of inputs) {
-      expect(graph.inputStanding(input).verdict, input.id).toBe(noControl.includes(input.claim!) ? "contested" : "traceable");
+      expect(graph.inputStanding(input).verdict, input.id).toBe(contested.has(input.claim!) ? "contested" : "traceable");
     }
     for (const { id } of papers.entities) expect(corpus().incoming(id).get("trial")?.length, id).toBeGreaterThan(0);
   });

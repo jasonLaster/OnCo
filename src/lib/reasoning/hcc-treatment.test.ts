@@ -110,6 +110,7 @@ describe("hepatocellular carcinoma", () => {
     expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
     const inputs = g.inputs.filter(i => i.use === "hcc-treatment-plan");
     expect(inputs).toHaveLength(20);
-    for (const i of inputs) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");
+    const openSurrogate = new Set(["hcc-emerald-pfs"]);
+    for (const i of inputs) expect(g.inputStanding(i).verdict, i.id).toBe(openSurrogate.has(i.claim!) ? "contested" : "traceable");
   });
 });

@@ -101,7 +101,8 @@ describe("head and neck squamous cell carcinoma", () => {
   it("registers the model, binds every result and gives each new paper an incoming link", () => {
     expect(reasoningSlices.find(s => s.slice === "hnscc-treatment")?.decisionIds).toEqual([model.id]);
     expect([...graph.bindings.keys()].filter(id => id.startsWith("hn-")).sort()).toEqual(Object.values(batch).flat().map(r => r.id).sort());
-    for (const input of graph.inputs.filter(i => i.use === model.id)) expect(graph.inputStanding(input).verdict, input.id).toBe("traceable");
+    const openSurrogate = new Set(["hn-k689-cps10", "hn-k689-cps1", "hn-k689-total"]);
+    for (const input of graph.inputs.filter(i => i.use === model.id)) expect(graph.inputStanding(input).verdict, input.id).toBe(openSurrogate.has(input.claim!) ? "contested" : "traceable");
     for (const { id } of papers.entities) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
   });
 });

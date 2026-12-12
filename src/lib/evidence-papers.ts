@@ -1,3 +1,4 @@
+import adrenocorticalCarcinomaPapers from "@/data/spikes/adrenocortical-carcinoma-papers";
 import allTreatmentPapers from "@/data/spikes/all-treatment-papers";
 import amlMdsPapers from "@/data/spikes/aml-mds-papers";
 import analSccPapers from "@/data/spikes/anal-scc-papers";
@@ -56,6 +57,7 @@ import rccReasoningPapers from "@/data/spikes/rcc-reasoning-papers";
 import { rectalNeoadjuvantPapers } from "@/data/spikes/rectal-neoadjuvant-papers";
 import redTeamIntegrityPapers from "@/data/spikes/red-team-integrity-papers";
 import softTissueSarcomaPapers from "@/data/spikes/soft-tissue-sarcoma-papers";
+import tCellLymphomaPapers from "@/data/spikes/t-cell-lymphoma-papers";
 import testicularGctPapers from "@/data/spikes/testicular-gct-papers";
 import thyroidTreatmentPapers from "@/data/spikes/thyroid-treatment-papers";
 import tnbcFulltextPapers from "@/data/spikes/tnbc-fulltext-papers";
@@ -73,6 +75,7 @@ import waldenstromTreatmentPapers from "@/data/spikes/waldenstrom-treatment-pape
  * is missing here. Build-time only: the browser reads the mark from the search index, not this list.
  */
 const RECORDS = [
+  adrenocorticalCarcinomaPapers.entities,
   allTreatmentPapers.entities,
   amlMdsPapers.entities,
   analSccPapers.entities,
@@ -131,6 +134,7 @@ const RECORDS = [
   rectalNeoadjuvantPapers,
   redTeamIntegrityPapers.entities,
   softTissueSarcomaPapers.entities,
+  tCellLymphomaPapers.entities,
   testicularGctPapers.entities,
   thyroidTreatmentPapers.entities,
   tnbcFulltextPapers.entities,
@@ -141,7 +145,7 @@ const RECORDS = [
   waldenstromTreatmentPapers.entities,
 ];
 
-export const EVIDENCE_PAPER_FILES = 66;
+export const EVIDENCE_PAPER_FILES = 68;
 
 /** Added to a search document's tags; one word that no question contains. */
 export const EVIDENCE_PAPER_TAG = "slicepaper";

@@ -119,12 +119,15 @@ describe("metastatic colorectal treatment", () => {
       expect(g.results.get(row.id)?.pmid).toBe(pmid);
     }
     expect(new Set(ids.map(id => g.results.get(id)!.pmid)).size).toBe(17);
+    const openSurrogate = new Set(["mcrc-cm-first-pfs", "mcrc-cm-all-pfs", "mcrc-tribe-pfs"]);
     for (const input of g.inputs.filter(i => i.use === "metastatic-colorectal-plan")) {
       const standing = g.inputStanding(input);
       expect(standing.unsourcedValues, input.id).toEqual([]);
       if (input.claim === "mcrc-mount-orr") {
         expect(standing.verdict).toBe("contested");
         expect(standing.open.join(" ")).toContain("mcrc-mount-no-control");
+      } else if (openSurrogate.has(input.claim!)) {
+        expect(standing.verdict, input.id).toBe("contested");
       } else expect(standing.verdict, input.id).toBe("traceable");
     }
   });

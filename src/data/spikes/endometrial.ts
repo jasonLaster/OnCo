@@ -62,7 +62,7 @@ const trials: TrialInput[] = [
     setting: "Advanced endometrial cancer after platinum: lenvatinib + pembrolizumab vs doxorubicin or weekly paclitaxel",
     tldr: "A pill that blocks tumour blood vessels plus immunotherapy extended survival after chemotherapy, including in tumours that immunotherapy alone does not touch.",
     summary: "OS 18.3 vs 11.4 months in all comers (HR 0.62) and 17.4 vs 12.0 months in pMMR (HR 0.68); PFS 7.2 vs 3.8 months (NEJM 2022). The final overall survival analysis kept the benefit (HR 0.65 in all comers, 0.70 in pMMR; JCO 2023). Full US approval on 21 July 2021 for disease that is not dMMR or MSI-H and has progressed after prior systemic therapy. Toxicity is substantial: hypertension, hypothyroidism, diarrhoea, and lenvatinib dose reductions in two-thirds of patients. The trial excluded women who had already had a PD-1 drug, so it does not show how well the combination works after first-line chemo-immunotherapy.",
-    result: "OS 18.3 vs 11.4 months (HR 0.62).",
+    result: "Final prespecified OS HR 0.65 (95% CI 0.55 to 0.77) in all-comers and HR 0.70 (95% CI 0.58 to 0.83) in pMMR; PFS HR 0.56 all-comers.",
     outcomes: [
       { endpoint: "Overall survival (all comers)", primary: true, unit: "months", arms: [{ name: "Lenvatinib + pembrolizumab", n: 411, value: 18.3 }, { name: "Chemotherapy", n: 416, value: 11.4 }], hr: 0.62, ci: [0.51, 0.75], source: "https://www.nejm.org/doi/full/10.1056/NEJMoa2108330" },
       { endpoint: "Progression-free survival (all comers)", primary: true, unit: "months", arms: [{ name: "Lenvatinib + pembrolizumab", value: 7.2 }, { name: "Chemotherapy", value: 3.8 }], hr: 0.56, ci: [0.47, 0.66], source: "https://www.nejm.org/doi/full/10.1056/NEJMoa2108330" },

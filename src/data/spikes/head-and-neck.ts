@@ -60,7 +60,7 @@ const trials: TrialInput[] = [
     setting: "Platinum-refractory recurrent or metastatic HNSCC: nivolumab vs investigator's choice (methotrexate, docetaxel, or cetuximab)",
     tldr: "The first immunotherapy to extend survival in head and neck cancer, in patients who had progressed on platinum within six months.",
     summary: "CheckMate 141, trial NCT02105636 sponsored by Bristol Myers Squibb and reported in 2016, was the first immunotherapy to extend survival in head and neck cancer, in patients whose disease had progressed on platinum within six months. It randomised 361 patients to nivolumab or investigator's choice of methotrexate, docetaxel or cetuximab, met its primary overall survival endpoint with a durable tail at two years, and preserved quality of life where chemotherapy worsened it, leading to FDA approval in November 2016. OnCo links it to head and neck squamous cell carcinoma, PD-1 as a target and nivolumab, and KEYNOTE-040 with pembrolizumab showed a concordant, borderline survival benefit. Whether the minority with durable benefit can be identified in advance remains the open question for second-line immunotherapy.",
-    result: "OS 7.5 vs 5.1 months; HR 0.70.",
+    result: "OS HR 0.68 (95% CI 0.54 to 0.86) at 24.2 months minimum follow-up.",
     outcomes: [{ endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Nivolumab", value: 7.5 }, { name: "Investigator's choice", value: 5.1 }], hr: 0.70, source: "https://www.nejm.org/doi/full/10.1056/NEJMoa1602252" }],
     replication: "KEYNOTE-040 (pembrolizumab) showed a concordant, borderline OS benefit.",
     drugs: ["nivolumab"], targets: ["pd1"], cancers: ["head-and-neck", "oropharyngeal-cancer", "oral-cavity-cancer", "recurrent-metastatic-hnscc"],

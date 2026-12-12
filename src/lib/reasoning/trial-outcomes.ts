@@ -308,7 +308,14 @@ export function headlineFor(trialId: string, opts?: HeadlineOptions): TrialHeadl
   const stated = prose ? numbersIn(prose) : [];
   const staleFigures: StaleFigure[] = [];
   for (const c of cuts) {
-    const current = headlineNumbers(g.results.get(c.resultId)!.result);
+    const headResult = g.results.get(c.resultId)!.result;
+    // Include the head cut's own interval endpoints so a record printing e.g. "HR 0.90 (95% CI 0.72 to 1.12)" does not
+    // misflag its own lower bound as an earlier cut's point estimate.
+    const current = [
+      ...headlineNumbers(headResult),
+      ...(headResult.kind === "relative-effect" && headResult.confidenceInterval ? [headResult.confidenceInterval.lower, headResult.confidenceInterval.upper] : []),
+      ...(headResult.kind === "relative-effect" && headResult.credibleInterval ? [headResult.credibleInterval.lower, headResult.credibleInterval.upper] : []),
+    ];
     for (const e of c.replaces ?? []) {
       for (const n of headlineNumbers(g.results.get(e.resultId)!.result)) {
         if (current.some((m) => same(m, n)) || !stated.some((s) => same(s, n)) || staleFigures.some((x) => same(x.figure, n))) continue;

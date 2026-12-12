@@ -37,7 +37,7 @@ describe("lineage: one target of each kind, in every slice", () => {
         const layers = new Set(walkLineage(t.root).map(n => n.layer));
         for (const layer of ["argument", "evidence", "extraction", "primary"] as const) expect(layers.has(layer)).toBe(true);
       } else {
-        for (const need of ["claim", "evidence-line", "quote"] as const) expect(k.has(need), `${slice}/${claim!.id} reaches ${need}`).toBe(true);
+        for (const need of ["claim", "evidence-line", "statement"] as const) expect(k.has(need), `${slice}/${claim!.id} reaches ${need}`).toBe(true);
       }
     }
   });

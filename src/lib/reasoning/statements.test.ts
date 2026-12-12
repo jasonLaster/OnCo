@@ -331,7 +331,7 @@ describe("probe 9: diagnostics", () => {
     expect(d.selfCited).toEqual([]);
     const selfQuoted = {
       ...argumentData.claims[0]!,
-      evidence: [...argumentData.claims[0]!.evidence, { direction: "supports" as const, inference: "guideline" as const, quote: { label: "OnCo standard-of-care row: test", url: "https://onco.health/cancers/breast-cancer/", text: "Synthetic self-cited row." } }],
+      evidence: [...argumentData.claims[0]!.evidence, { direction: "supports" as const, inference: "guideline" as const, applicability: {}, quote: { label: "OnCo standard-of-care row: test", url: "https://onco.health/cancers/breast-cancer/", checkedOn: "2026-12-12", text: "Synthetic self-cited row." } }],
     };
     const faulted = buildStatementRegistry({ ...argumentData, claims: [selfQuoted, ...argumentData.claims.slice(1)] }, DECISION_TOOLS);
     expect(faulted.diagnostics.selfCited.length).toBeGreaterThan(0);

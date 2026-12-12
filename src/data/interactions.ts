@@ -116,7 +116,7 @@ export const agents: Agent[] = [
   { id: "vorasidenib", name: "Vorasidenib", class: "IDH1 and IDH2 inhibitor", props: { cyp1a2Substrate: true },
     management: { cyp1a2Inhibitor: "Avoid strong and moderate CYP1A2 inhibitors. If a moderate inhibitor is unavoidable, monitor for adverse reactions and adjust the dose for toxicity." },
     renal: "At CrCl 40 mL/min or lower or on dialysis, pharmacokinetics and safety have not been studied. Monitor for adverse reactions and adjust the dose for toxicity.",
-    hepatic: "In severe hepatic impairment (Child-Pugh C), pharmacokinetics and safety have not been studied. Monitor for adverse reactions and adjust the dose for toxicity.",
+    hepatic: "Hepatotoxicity warning: monitor liver tests before starting and in moderate hepatic impairment; in severe hepatic impairment (Child-Pugh C), pharmacokinetics and safety have not been studied. Monitor for adverse reactions and adjust the dose for toxicity.",
     source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=31405fee-55b7-4857-987e-2724ee76be84" },
   { id: "cabazitaxel", name: "Cabazitaxel", class: "Taxane", props: { cyp3a4Substrate: "moderate" },
     management: { cyp3a4Inhibitor: "Avoid strong CYP3A inhibitors. If one is necessary, consider reducing the cabazitaxel dose by 25%.", cyp3a4Inducer: "Rifampicin reduced cabazitaxel exposure by 17% in the interaction study." },

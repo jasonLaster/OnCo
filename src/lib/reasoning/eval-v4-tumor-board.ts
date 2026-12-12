@@ -587,6 +587,8 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
     const narrow = (outer: Patient): Patient => {
       const s: Record<string, unknown> = { ...outer };
       for (const d of S.DIMENSION_NAMES) {
+        // Adding her2Reflex withdraws any previously settled HER2 call in resolveHer2Reflex rather than narrowing it.
+        if (d === "her2Reflex") continue;
         if (r.next() > 0.12 && outer[d]) continue;
         if (!outer[d] && r.next() > 0.08) continue;
         const from = (outer[d] as readonly string[] | undefined) ?? (S.DIMENSIONS[d] as readonly string[]);

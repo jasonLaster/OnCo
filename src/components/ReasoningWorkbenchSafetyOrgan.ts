@@ -18,6 +18,10 @@ const grades = (grades: string, avoidSevere = false): LiverRule => ({ kind: "gra
 const hold = (floor: number) => ({ floor, hold: true });
 export const organRulesLite: OrganRules = {
   renal: {
+    mitotane: { kind: "severe" },
+    pralatrexate: { kind: "severe" },
+    belinostat: { kind: "crcl", through: 59 },
+    vorasidenib: { kind: "crcl", through: 40 },
     afatinib: { kind: "egfr", through: 29 },
     lenalidomide: { kind: "crcl", through: 60 },
     ruxolitinib: { kind: "crcl", below: 60 },
@@ -30,13 +34,9 @@ export const organRulesLite: OrganRules = {
     pemetrexed: { kind: "crcl", below: 45 },
     etoposide: { kind: "crcl", through: 50 },
     eribulin: { kind: "crcl", through: 49 },
+    "brentuximab-vedotin": { kind: "crcl", below: 30 },
     pluvicto: { kind: "crcl", below: 50 },
     bleomycin: { kind: "crcl", below: 50 },
-    mitotane: { kind: "severe" },
-    pralatrexate: { kind: "severe" },
-    belinostat: { kind: "crcl", through: 59 },
-    vorasidenib: { kind: "crcl", through: 40 },
-    "brentuximab-vedotin": { kind: "crcl", below: 30 },
   },
   liver: {
     osimertinib: grades("C"), erlotinib: { kind: "doubled" }, gefitinib: grades("C"),
@@ -51,7 +51,7 @@ export const organRulesLite: OrganRules = {
     doxorubicin: { kind: "umol", ranges: [[20, 50], [50, 85]] },
     trabectedin: grades("BC", true), eribulin: grades("AB"),
     mitotane: grades("ABC", true), romidepsin: grades("BC"), vorinostat: grades("ABC"),
-    belinostat: grades("BC", true), vorasidenib: grades("C"), "brentuximab-vedotin": grades("BC"),
+    belinostat: grades("BC", true), vorasidenib: grades("BC"), "brentuximab-vedotin": grades("BC"),
   },
   counts: {
     zynlonta: { anc: hold(1000), platelets: hold(50000) },

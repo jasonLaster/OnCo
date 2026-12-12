@@ -20,6 +20,12 @@ const expected = [
   "bone-sarcoma-euramos", "bone-sarcoma-vtc", "idhg-indigo-itt", "idhg-catnon-itt",
   "wm-aspen-mutated", "wm-innovate", "wm-stil", "um-202", "um-scandium", "um-focus",
   "tcl-echelon", "tcl-ro", "tcl-alcanza-enrolled", "tcl-mavoric", "acc-firmact-itt", "acc-adiuvo-itt",
+  "db05-itt", "katherine-itt", "aphinity-itt", "mher2-cleo", "mher2-db09",
+  "mher2-db03", "monarche-itt", "natalee-itt", "pallas-itt", "mhrpos-emerald",
+  "mhrpos-solar", "mhrpos-post", "bsurv-soft", "keynote-522-itt", "olympia-itt",
+  "ascent-04-itt", "mtnbc-embraca", "solo1-itt", "paola-itt", "prima-itt",
+  "athena-mono-itt", "ovrec-mirasol", "gyn-ruby", "gyn-gy018", "gyn-duo",
+  "gyn-k826",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -222,12 +228,27 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(qt(optic)).toMatchObject({ section: "inclusion", text: expect.stringContaining("<=450 milliseconds (ms) in males or <=470 ms in females") });
   });
 
+  it("keeps PAOLA-1 clearance strict and separates indexed clearance and conditional cardiac criteria", () => {
+    const g = envelopeGraph(argumentGraph());
+    const renal = (id: string, creatinineClearanceMlMin: number) =>
+      evaluateEnrolmentEnvelope(g, id, {}, { creatinineClearanceMlMin }).findings.find(f => f.criterion === "renal")?.fit;
+    expect([50, 51].map(n => renal("paola-itt", n))).toEqual(["outside", "inside"]);
+    expect(renal("pallas-itt", 45)).toBe("not-stated");
+    expect(rowFor("katherine-itt").notes?.lvefMin).toContain("55%");
+    expect(rowFor("natalee-itt").qtcFMaxMs).toEqual({ male: 450, female: 450, exclusive: true });
+    expect(rowFor("bsurv-soft")).toMatchObject({ ageMin: 18, ageMax: 65 });
+    expect(rowFor("athena-mono-itt").notes?.ageMin).toContain("20 years");
+    expect(rowFor("gyn-gy018").ecogMax).toBeUndefined();
+    expect(rowFor("mtnbc-embraca")).toMatchObject({ ecogMax: 2, cns: "treated-stable-only" });
+  });
+
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
       "npc-jup-itt", "npc-cap-itt", "cml-optic", "anal-scc-podium", "tgct-getug13-randomised",
       "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt", "wm-aspen-mutated", "wm-stil",
       "tcl-alcanza-enrolled", "acc-firmact-itt",
+      "mhrpos-emerald", "ascent-04-itt", "solo1-itt", "prima-itt", "gyn-ruby",
     ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);

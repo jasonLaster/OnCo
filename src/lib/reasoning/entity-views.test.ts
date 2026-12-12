@@ -10,6 +10,7 @@ import { hasReasoningStanding, ReasoningStandingSection } from "@/components/Rea
 import { graph } from "@/lib/graph";
 import { nestedAnchors, structureIssues } from "@/test-utils/html-structure";
 import { cancerReasoningView, drugReasoningView, figureOf, modeledEntities, trialReasoningView } from "./entity-views";
+import { graphSha256 } from "./proof-handle";
 import { GRADE_TIERS } from "./reasoner";
 
 /**
@@ -29,6 +30,7 @@ const CEILING_KB = 36;
 const router: AppRouterInstance = { push: vi.fn(), replace: vi.fn(), prefetch: vi.fn(), back: vi.fn(), forward: vi.fn(), refresh: vi.fn(), bfcacheId: "static" };
 const inRouter = (el: ReturnType<typeof createElement>) => renderToStaticMarkup(createElement(AppRouterContext.Provider, { value: router }, el));
 const section = (id: string) => inRouter(createElement(ReasoningStandingSection, { e: graph().must(id) }));
+const summary = (id: string) => inRouter(createElement(ReasoningStandingSection, { e: graph().must(id), mode: "summary" }));
 
 describe("which records the graph models", () => {
   const m = modeledEntities();
@@ -303,6 +305,54 @@ describe("the section", () => {
     expect(cancer).toContain("How certain the claims are");
     expect(cancer).toContain("Claims the evidence supports least");
     expect(cancer).toContain("Open questions that would settle the most");
+  });
+});
+
+/**
+ * The summary a cancer hub prints when its Trials and papers section has its own page (EntityDetail.tsx picks the mode,
+ * CancerRecord.tsx prints the whole section on /cancers/<id>/evidence/). It exists because /cancers/breast-cancer/
+ * was over its ceiling in src/data/page-weight.json on 12 December 2026. The summary
+ * keeps the heading and its id, the certainty bar, every decision aid, the caveat and the proof trace, and opens
+ * nothing: what it leaves out is one link away. The full section keeps every assertion above, and CEILING_KB.
+ */
+describe("the cancer summary", () => {
+  const SUMMARY_CEILING_KB = 12;
+  for (const id of ["breast-cancer", "nsclc", "tnbc", "ovarian", "prostate"]) {
+    it(`${id}: heading, certainty bar, every aid, a link to the whole section and the proof trace; nothing folded`, () => {
+      const v = cancerReasoningView(id)!;
+      const html = summary(id), whole = section(id);
+      expect(html).toContain('id="evidence-standing"');
+      expect(html).toContain('data-reasoning-standing="cancer"');
+      expect(html).toContain("How certain the claims are");
+      expect(html, "the weakest claims and open questions are on the evidence page, not folded here").not.toContain("<details");
+      expect(html).not.toContain("Open questions that would settle the most");
+      expect(html).not.toContain("Claims the evidence supports least");
+      // Every decision aid the full section links, the summary links too.
+      const tools = v.models.filter((m) => m.tool);
+      for (const m of tools) expect(html, m.tool!.id).toMatch(new RegExp(`href="/tools/${m.tool!.id}/?"`));
+      expect(html.match(/href="\/tools\//g)?.length ?? 0).toBe(tools.length);
+      expect(html).toMatch(new RegExp(`href="/cancers/${id}/evidence/?#evidence-standing"`));
+      // The same proof trace as the full section: same graph, same first claim, same verdict.
+      expect(html).toContain(`<code>${graphSha256().slice(0, 12)}</code>`);
+      const verdict = (h: string) => h.match(/data-proof-trace="([a-z]+)"/)?.[1];
+      expect(verdict(html)).toBe(verdict(whole));
+      if (v.weakestClaims.length) { expect(verdict(html)).not.toBe("none"); expect(html).toContain("in the full section"); }
+      expect(html).toContain("not forecasts for one person");
+      expect(nestedAnchors(html), id).toEqual([]);
+      expect(structureIssues(html), id).toEqual([]);
+      expect(html).not.toMatch(/<script|<button|onclick=|hydrate/i);
+      const kbs = Buffer.byteLength(html, "utf8") / 1024;
+      console.info(`${id} summary ${kbs.toFixed(1)} KB, full ${(Buffer.byteLength(whole, "utf8") / 1024).toFixed(1)} KB`);
+      expect(kbs, `${id} summary ${kbs.toFixed(1)} KB`).toBeLessThan(SUMMARY_CEILING_KB);
+    });
+  }
+
+  it("breast-cancer lists all twelve decision aids", () => {
+    expect(summary("breast-cancer").match(/href="\/tools\//g)?.length).toBe(12);
+  });
+
+  it("a trial or a medicine has no summary: the mode leaves its section whole", () => {
+    for (const id of ["katherine", "osimertinib"]) expect(summary(id), id).toBe(section(id));
   });
 });
 

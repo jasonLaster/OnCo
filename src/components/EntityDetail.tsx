@@ -15,7 +15,7 @@ import { interventionQuery } from "@/lib/ctgov";
 import { CitationChip, CitationChipDefs } from "./CitationChip";
 import { OrganSchematic } from "./OrganSchematic";
 import { cancerTabs } from "./CancerRecord";
-import { NEIGHBOUR_CAP, forwardedAnchors } from "@/lib/record-sections";
+import { NEIGHBOUR_CAP, forwardedAnchors, planFor } from "@/lib/record-sections";
 import { Neighbours, productGroups } from "./Neighbours";
 import { PathwayDiagram } from "./PathwayDiagram";
 import { rankInstitutions } from "@/lib/ranking";
@@ -182,7 +182,9 @@ export function EntityDetail({ e }: { e: Entity }) {
   const software = (e.kind === "technology" || e.kind === "company" || e.kind === "institution" || e.kind === "cancer") ? <SoftwarePanel id={e.id} name={e.name} kind={e.kind} /> : null;
   // What the argument graph holds about a trial, medicine or cancer it models: a server-rendered section under the
   // record's own sections, and nothing at all on the records it does not model (src/lib/reasoning/entity-views.ts).
-  const standing = hasReasoningStanding(e) ? <ReasoningStandingSection e={e} /> : null;
+  // A cancer whose Trials and papers section has its own page gets the summary here and the whole section on that page
+  // (CancerRecord.tsx, case "evidence"); every other record keeps the whole section on its own page.
+  const standing = hasReasoningStanding(e) ? <ReasoningStandingSection e={e} mode={e.kind === "cancer" && planFor(e, "evidence").placement === "page" ? "summary" : "full"} /> : null;
   const afterTabs = (standing || openSource || openMedical || software) ? <>{standing}{openSource}{software}{openMedical}</> : null;
 
   return (

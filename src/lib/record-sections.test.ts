@@ -10,6 +10,7 @@ import SectionPage, { generateStaticParams as sectionParams } from "@/app/cancer
 import { graph } from "@/lib/graph";
 import { HUB_BUDGET_KB, INLINE_MAX_KB, SECTIONS, SECTION_IDS, SUBPAGE_BUDGET_KB, anchorHref, cancerAnchorHref, forwardedAnchors, pagedSectionParams, sectionForAnchor, sectionPlan, sectionsJson, type SectionId } from "./record-sections";
 import { CancerSection } from "@/components/CancerRecord";
+import { modeledEntities } from "@/lib/reasoning/entity-views";
 
 /**
  * The section model of a cancer record (docs/INFORMATION-ARCHITECTURE.md): ten sections in a fixed order, each
@@ -247,5 +248,54 @@ describe("the routing note answers the question a reader arrives with", () => {
       if (data.includes("Which page is mine")) failures.push(`${c.id}: still in the Data section`);
     }
     expect(failures).toEqual([]);
+  });
+});
+
+/**
+ * The evidence-standing section on a cancer whose Trials and papers section has its own page: the hub prints the
+ * summary and the section page prints it whole (EntityDetail.tsx, CancerRecord.tsx). The mode follows the plan and
+ * never feeds back into it: the evidence estimate reads only the record and the graph, so no section moves.
+ */
+describe("evidence standing follows the evidence section", () => {
+  const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 120_000);
+
+  it("plans the same paged sections: breast cancer's Trials and papers is a page, and the route list is the plan", () => {
+    const params = pagedSectionParams();
+    expect(sectionParams()).toEqual(params);
+    expect(params.some((p) => p.id === "breast-cancer" && p.section === "evidence")).toBe(true);
+    const breast = sectionPlan(cancer("breast-cancer")).find((p) => p.def.id === "evidence")!;
+    expect(breast.placement).toBe("page");
+    // What the plan rests on, printed so a run can be compared with its base.
+    console.info(`paged sections: ${params.length}; breast-cancer evidence estimate ${JSON.stringify(breast.estimate)}`);
+  });
+
+  it("breast-cancer: the hub prints the summary once and links to the whole section on the evidence page", { timeout: SLOW_MS }, async () => {
+    const html = bare(await hub("breast-cancer"));
+    const at = html.indexOf('data-reasoning-standing="cancer"');
+    expect(at).toBeGreaterThan(0);
+    expect(html.indexOf('data-reasoning-standing', at + 1), "exactly once").toBe(-1);
+    expect(html.match(/id="evidence-standing"/g)?.length).toBe(1);
+    expect(html).toMatch(/href="\/cancers\/breast-cancer\/evidence\/?#evidence-standing"/);
+    expect(html).not.toContain("Open questions that would settle the most");
+  });
+
+  it("breast-cancer: /cancers/breast-cancer/evidence/ renders the whole section, once", { timeout: SLOW_MS }, async () => {
+    const html = bare(await page("breast-cancer", "evidence"));
+    expect(html.match(/id="evidence-standing"/g)?.length).toBe(1);
+    expect(html).toContain('data-reasoning-standing="cancer"');
+    expect(html).toContain("Claims the evidence supports least");
+    expect(html).toContain("Open questions that would settle the most");
+    expect(html).toContain("<details");
+    expect(html).toContain("the first claim above");
+  });
+
+  it("a modelled cancer whose Trials and papers stays on the hub keeps the whole section there, and has no evidence page", { timeout: SLOW_MS }, async () => {
+    const inline = modeledEntities().cancers.find((id) => sectionPlan(cancer(id)).find((p) => p.def.id === "evidence")!.placement === "inline");
+    if (!inline) { console.info("every modelled cancer pages its Trials and papers section"); return; }
+    expect(pagedSectionParams().some((p) => p.id === inline && p.section === "evidence")).toBe(false);
+    const html = bare(await hub(inline));
+    expect(html.match(/id="evidence-standing"/g)?.length, inline).toBe(1);
+    expect(html, inline).toContain("the first claim above");
+    expect(html, inline).not.toMatch(/evidence\/?#evidence-standing/);
   });
 });

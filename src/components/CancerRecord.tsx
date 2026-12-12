@@ -49,6 +49,7 @@ import { Bullets } from "./ui";
 import { machineRoutes } from "@/lib/seo";
 import { protocolsFor } from "@/lib/members";
 import { ProtocolList } from "./ProtocolDetail";
+import { hasReasoningStanding, ReasoningStandingSection } from "./ReasoningStandingSection";
 
 /**
  * A cancer record as ten sections (src/lib/record-sections.ts). `cancerTabs` builds the hub page: each section is
@@ -287,7 +288,7 @@ export function CancerSection({ c, id, plan }: { c: Cancer; id: SectionId; plan?
           {c.standardOfCare.map((s, i) => (
             <div key={i} className="card p-4">
               <div className="font-medium">{s.setting}</div>
-              <p className="text-[15px] text-foreground/85 mt-1">{s.approach}</p>
+              <p className="soc-a">{s.approach}</p>
               {s.guideline && <div className="mt-2"><GuidelineChip g={s.guideline} /></div>}
               <SocRefs ids={s.refs} />
             </div>
@@ -316,6 +317,8 @@ export function CancerSection({ c, id, plan }: { c: Cancer; id: SectionId; plan?
           ))}
         </ol>
       </Block>}
+      {/* On the section's own page, the whole evidence-standing section: the hub prints its summary and links here (EntityDetail.tsx). */}
+      {p.placement === "page" && hasReasoningStanding(c) && <ReasoningStandingSection e={c} mode="full" />}
     </>); }
 
     case "science": { const targets = forMe.get("target") ?? []; const pathways = forMe.get("pathway") ?? []; const m = modelsFor(c.id); return (<>

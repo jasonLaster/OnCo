@@ -116,11 +116,17 @@ async function existing(name: string, synonyms: string[], slug: string): Promise
 async function main() {
   const code = process.argv[2];
   if (!/^\d+$/.test(code ?? "")) throw new Error("give an Orphanet number, for example: npx tsx scripts/rare/pipeline.ts 95");
-  const queued = (JSON.parse(readFileSync(join(process.cwd(), "scripts/rare/queue.json"), "utf8")).diseases as Array<{ orpha: string; labels: string[] }>).find((d) => d.orpha === code);
+  const queued = (JSON.parse(readFileSync(join(process.cwd(), "scripts/rare/queue.json"), "utf8")).diseases as Array<{ orpha: string; labels: string[]; route?: string }>).find((d) => d.orpha === code);
   const pack = await gather(code, queued?.labels ?? []);
   console.log(`${pack.name} (ORPHA:${code}): ${pack.sources.length} sources, ${Math.round(pack.sources.reduce((n, s) => n + s.text.length, 0) / 1000)}k characters`);
   for (const s of pack.sources) console.log(`  ${s.id} ${s.kind} ${Math.round(s.text.length / 1000)}k ${s.label.slice(0, 100)}`);
   if (process.argv.includes("--gather")) return;
+  // Both checks come before any model is paid for. From ring 2 on (owner, 11 December 2026: "do the next ring") the
+  // queue reaches cancers that already have a curated page, such as CLL and Hodgkin lymphoma, and tumours so rare that
+  // nothing beyond Orphanet's entry is published: "Full schwannomatosis" was written from Orphanet alone and held back.
+  if (pack.sources.filter((s) => s.kind !== "orphanet").length < 3) throw new Error("too little published to write from: fewer than three sources beyond Orphanet");
+  const prior = await existing(pack.name, pack.synonyms, pack.slug);
+  if (queued?.route === "batch" && prior && (await import("../../src/data")).ALL_INPUTS.find((e) => e.id === prior)?.kind === "cancer") throw new Error(`already has a cancer page: ${prior}`);
 
   const dir = join(process.cwd(), ".cache", "rare", pack.slug);
   const title = (id: string) => (pack.sources.find((s) => s.id === id)?.label ?? id).replaceAll('"', "'");

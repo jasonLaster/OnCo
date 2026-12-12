@@ -22,7 +22,7 @@ if (!(budget > 0)) throw new Error("give a budget in dollars, for example --budg
 
 type Done = { status: "written" | "failed"; name: string; slug?: string; spent: number; error?: string; at: string };
 const state: Record<string, Done> = existsSync(STATE) ? JSON.parse(readFileSync(STATE, "utf8")) : {};
-const queue = (JSON.parse(readFileSync(join(ROOT, "scripts/rare/queue.json"), "utf8")).diseases as Array<{ orpha: string; name: string }>).filter((d) => !state[d.orpha]);
+const queue = (JSON.parse(readFileSync(join(ROOT, "scripts/rare/queue.json"), "utf8")).diseases as Array<{ orpha: string; name: string; route?: string }>).filter((d) => !state[d.orpha] && d.route !== "cancer-page");
 const total = () => Object.values(state).reduce((n, d) => n + d.spent, 0);
 /** The most one page has cost so far, as the margin kept below the budget before starting another. */
 const margin = () => Math.max(5, ...Object.values(state).map((d) => d.spent));

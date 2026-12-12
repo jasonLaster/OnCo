@@ -20,8 +20,8 @@ const POST_NAC = { phase: ["post-neoadjuvant" as const], pathologicResponse: RES
 const EITHER_PHASE: Situation["phase"] = ["post-neoadjuvant", "adjuvant-after-primary-surgery"];
 
 type B = ResultBindingInput;
-const bind = (population: Situation, endpoint: B["endpoint"], intervention: B["intervention"], comparator: string[], comparatorKind: B["comparatorKind"]) =>
-  (ids: string[]): B[] => ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind }));
+const bind = (population: Situation, endpoint: B["endpoint"], intervention: B["intervention"], comparator: string[], comparatorKind: B["comparatorKind"], assay?: string) =>
+  (ids: string[]): B[] => ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind, assay }));
 const versusNothing = (population: Situation, endpoint: B["endpoint"], drug: string) => bind(population, endpoint, [drug], [], "observation");
 const versusPlacebo = (population: Situation, endpoint: B["endpoint"], drug: string) => bind(population, endpoint, [drug], [], "placebo");
 
@@ -76,6 +76,9 @@ const magbanua = (rcb: "rcb-ii" | "rcb-iii"): Situation => ({ cancer: "breast-ca
 /* Sacituzumab govitecan, metastatic. */
 const metastaticLater: Situation = { ...TN, phase: ["metastatic-later-line"] };
 const metastaticFirst: Situation = { ...TN, phase: ["metastatic-first-line"] };
+// ASCENT-04 / KEYNOTE-D19 (NCT05382286): https://www.merck.com/product/usa/pi_circulars/k/keytruda/keytruda_pi.pdf
+const ascent04 = (endpoint: B["endpoint"]) => bind(metastaticFirst, endpoint,
+  ["sacituzumab-govitecan", "pembrolizumab"], ["pembrolizumab"], "active", "PD-L1 IHC 22C3 pharmDx (CPS ≥10)");
 
 export const bindings: B[] = [
   ...versusNothing(createXTnbc, "disease-free-survival", "capecitabine")(["create-x-dfs-hr-tnbc", "create-x-dfs-rate-tnbc"]),
@@ -162,9 +165,9 @@ export const bindings: B[] = [
   ...bind(metastaticLater, "progression-free-survival", ["sacituzumab-govitecan"], [], "active")(["ascent-pfs-hr-brain-metastasis-negative"]),
   ...bind(metastaticLater, "overall-survival", ["sacituzumab-govitecan"], [], "active")(["ascent-os-hr-brain-metastasis-negative", "ascent-os-median-brain-metastasis-negative"]),
   ...bind(metastaticFirst, "progression-free-survival", ["sacituzumab-govitecan"], [], "active")(["ascent-03-pfs-hr-itt"]),
-  ...bind(metastaticFirst, "progression-free-survival", ["sacituzumab-govitecan", "pembrolizumab"], ["pembrolizumab"], "active")(["ascent-04-pfs-hr-itt"]),
+  ...ascent04("progression-free-survival")(["ascent-04-pfs-hr-itt", "ascent-04-pfs-median-itt"]),
   ...bind(metastaticFirst, "adverse-event", ["sacituzumab-govitecan"], [], "active")(["ascent-03-grade3-ae-safety"]),
   ...bind(metastaticFirst, "treatment-discontinuation", ["sacituzumab-govitecan"], [], "active")(["ascent-03-ae-discontinuation-safety"]),
-  ...bind(metastaticFirst, "adverse-event", ["sacituzumab-govitecan", "pembrolizumab"], ["pembrolizumab"], "active")(["ascent-04-grade3-ae-safety"]),
-  ...bind(metastaticFirst, "treatment-discontinuation", ["sacituzumab-govitecan", "pembrolizumab"], ["pembrolizumab"], "active")(["ascent-04-ae-discontinuation-safety"]),
+  ...ascent04("adverse-event")(["ascent-04-grade3-ae-safety"]),
+  ...ascent04("treatment-discontinuation")(["ascent-04-ae-discontinuation-safety"]),
 ];

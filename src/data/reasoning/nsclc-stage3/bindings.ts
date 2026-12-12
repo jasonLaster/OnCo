@@ -17,6 +17,8 @@ export const arms = {
 export const os = "overall-survival", pfs = "progression-free-survival", ae = "adverse-event";
 function bind(arm: keyof typeof arms, population: Situation, endpoint: Endpoint, ...results: string[]): ResultBindingInput[] {
   return results.map(id => ({ result: "siii-" + id, population, endpoint, ...arms[arm],
+    // PACIFIC, retrospective tumour-cell staining: https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/
+    assay: arm === "pacific" && population.pdl1TumourCells ? "VENTANA PD-L1 SP263 (tumour cells)" : undefined,
     comparatorKind: arm === "dose" ? "active" : "placebo" }));
 }
 

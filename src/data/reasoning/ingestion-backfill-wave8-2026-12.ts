@@ -40,6 +40,11 @@ const talazoparib = ["talazoparib"];
 const atezolizumab = ["atezolizumab"];
 const pembrolizumab = ["pembrolizumab"];
 const imp = advanced(first);
+// IMpassion130 scored tumour-infiltrating immune cells: https://www.ema.europa.eu/en/documents/product-information/tecentriq-epar-product-information_en.pdf
+const impPositive = { assay: "VENTANA PD-L1 SP142 (immune cells ≥1%)" };
+// KEYNOTE-355 Asia, central testing: https://pmc.ncbi.nlm.nih.gov/articles/PMC11393332/
+const kn355 = (population: Situation, endpoint: B["endpoint"]) =>
+  bind(population, endpoint, pembrolizumab, [], "placebo", { assay: "PD-L1 IHC 22C3 pharmDx (CPS)" });
 const IMP_STAGE = "IMpassion130 enrolled unresectable locally advanced as well as metastatic disease.";
 const KN355_STAGE = "The trial included unresectable local disease as well as metastatic disease.";
 const ASIA = "Patients enrolled in Hong Kong, Japan, Korea, Malaysia and Taiwan: a geographic subgroup of the global trial.";
@@ -68,10 +73,19 @@ const metastaticTnbc: SliceAddition = {
     ...bind(imp, "progression-free-survival", atezolizumab, [], "placebo")("impassion130-pfs-hr-itt-2018", "impassion130-pfs-median-itt-2018"),
     ...bind(imp, "overall-survival", atezolizumab, [], "placebo")("impassion130-os-hr-itt-2018", "impassion130-os-median-itt-2018"),
     ...bind(imp, "treatment-discontinuation", atezolizumab, [], "placebo")("impassion130-discontinuation-2018"),
-    ...bind(advanced(highCps), "progression-free-survival", pembrolizumab, [], "placebo")("kn355-asia-pfs-hr-cps10-2024", "kn355-asia-pfs-median-cps10-2024"),
-    ...bind(advanced(highCps), "overall-survival", pembrolizumab, [], "placebo")("kn355-asia-os-hr-cps10-2024", "kn355-asia-os-median-cps10-2024"),
-    ...bind(imp, "progression-free-survival", pembrolizumab, [], "placebo")("kn355-asia-pfs-hr-cps1-2024", "kn355-asia-pfs-hr-itt-2024"),
-    ...bind(imp, "overall-survival", pembrolizumab, [], "placebo")("kn355-asia-os-hr-cps1-2024", "kn355-asia-os-hr-itt-2024"),
+    ...bind(imp, "progression-free-survival", atezolizumab, [], "placebo", impPositive)("impassion130-pfs-hr-pdl1-2018", "impassion130-pfs-median-pdl1-2018"),
+    ...bind(imp, "overall-survival", atezolizumab, [], "placebo", impPositive)("impassion130-os-hr-pdl1-2018", "impassion130-os-median-pdl1-2018"),
+    // The geographic consistency statement covers both PFS and OS. Its single binding indexes
+    // the first endpoint, as the graph does for the original two-endpoint text.
+    ...kn355(advanced(highCps), "progression-free-survival")("kn355-asia-pfs-hr-cps10-2024", "kn355-asia-pfs-median-cps10-2024",
+      "kn355-asia-pfs-6m-cps10-2024", "kn355-asia-pfs-events-cps10-2024", "kn355-asia-pdl1-benefit-claim-2024"),
+    ...kn355(advanced(highCps), "overall-survival")("kn355-asia-os-hr-cps10-2024", "kn355-asia-os-median-cps10-2024", "kn355-asia-os-events-cps10-2024"),
+    ...kn355(advanced(highCps), "objective-response")("kn355-asia-orr-cps10-2024"),
+    ...kn355(imp, "progression-free-survival")("kn355-asia-pfs-hr-cps1-2024", "kn355-asia-pfs-median-cps1-2024"),
+    ...kn355(imp, "overall-survival")("kn355-asia-os-hr-cps1-2024", "kn355-asia-os-median-cps1-2024"),
+    ...kn355(imp, "objective-response")("kn355-asia-orr-cps1-2024"),
+    ...bind(imp, "progression-free-survival", pembrolizumab, [], "placebo")("kn355-asia-pfs-hr-itt-2024"),
+    ...bind(imp, "overall-survival", pembrolizumab, [], "placebo")("kn355-asia-os-hr-itt-2024"),
     ...bind(imp, "adverse-event", pembrolizumab, [], "placebo")("kn355-asia-grade3-4-trae-2024", "kn355-asia-immune-mediated-ae-2024"),
   ],
   claims: [

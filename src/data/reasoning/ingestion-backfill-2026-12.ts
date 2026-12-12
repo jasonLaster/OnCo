@@ -39,8 +39,10 @@ const metastaticTnbc: SliceAddition = {
     ...ascent("ascent-final-os-hr-itt", "ascent-final-os-median-itt", "ascent-final-os-trop2-interaction", "ascent-final-os-her2-subgroups"),
     ...bind(ascentPopulation, "treatment-discontinuation", sg, "active")("ascent-final-discontinuation"),
     ...bind(ascentPopulation, "adverse-event", sg, "active")("ascent-final-grade3-neutropenia-sg", "ascent-final-grade3-diarrhea-sg", "ascent-final-grade3-leukopenia-sg"),
-    ...bind(advanced(first), "progression-free-survival", pembro, "placebo")(
-      "mtnbc-keynote-355-pfs-median-cps10", "mtnbc-keynote-355-pfs-median-cps1", "mtnbc-keynote-355-pfs-hr-cps1", "mtnbc-keynote-355-pfs-hr-itt", "mtnbc-keynote-355-pdl1-enrichment"),
+    // KEYNOTE-355 central testing: https://pmc.ncbi.nlm.nih.gov/articles/PMC11393332/
+    ...bind(advanced(first), "progression-free-survival", pembro, "placebo", { assay: "PD-L1 IHC 22C3 pharmDx (CPS)" })(
+      "mtnbc-keynote-355-pfs-median-cps10", "mtnbc-keynote-355-pfs-median-cps1", "mtnbc-keynote-355-pfs-hr-cps1"),
+    ...bind(advanced(first), "progression-free-survival", pembro, "placebo")("mtnbc-keynote-355-pfs-hr-itt", "mtnbc-keynote-355-pdl1-enrichment"),
     ...bind(advanced(first), "adverse-event", pembro, "placebo")("mtnbc-keynote-355-grade3-5-trae"),
   ],
   claims: [
@@ -135,6 +137,9 @@ const tnbcResidual: SliceAddition = {
   ],
   bindings: [
     ...bind(asiaPopulation, "pathologic-complete-response", pembro, "placebo")("kn522-asia-pcr", "kn522-asia-pcr-pdl1-consistency"),
+    // KEYNOTE-522 Asia methods: https://pmc.ncbi.nlm.nih.gov/articles/PMC10652156/
+    ...bind(asiaPopulation, "pathologic-complete-response", pembro, "placebo", { assay: "PD-L1 IHC 22C3 pharmDx (CPS)" })(
+      "kn522-asia-pcr-pdl1-positive", "kn522-asia-pcr-pdl1-negative"),
     ...kn("kn522-asia-efs-hr", "kn522-asia-efs-events", "kn522-asia-efs-36m"),
     ...bind(asiaPopulation, "overall-survival", pembro, "placebo")("kn522-asia-os-hr", "kn522-asia-os-36m"),
     ...bind(asiaPopulation, "adverse-event", pembro, "placebo")("kn522-asia-grade3-4-trae", "kn522-asia-immune-mediated-grade3-4"),

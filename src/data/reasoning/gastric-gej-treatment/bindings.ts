@@ -29,7 +29,12 @@ export const arms = {
 function bind(trial: keyof typeof arms, population: Situation, endpoint: Endpoint, ...ids: string[]): ResultBindingInput[] {
   const comparatorKind = trial === "neo" || trial === "inf" ? "none"
     : ["flot", "msi", "cm", "toga"].includes(trial) ? "active" : "placebo";
-  return ids.map(id => ({ result: "gge-" + id, population, endpoint, comparatorKind, ...arms[trial] }));
+  // CheckMate 649 (CPS): https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/
+  // KEYNOTE-811 and -859 (CPS): https://www.merck.com/product/usa/pi_circulars/k/keytruda/keytruda_pi.pdf
+  const assay = !population.gastricCps ? undefined
+    : trial === "cm" ? "PD-L1 IHC 28-8 pharmDx (CPS)"
+    : trial === "k811" || trial === "k859" ? "PD-L1 IHC 22C3 pharmDx (CPS)" : undefined;
+  return ids.map(id => ({ result: "gge-" + id, population, endpoint, comparatorKind, assay, ...arms[trial] }));
 }
 const os = "overall-survival";
 const efs = "event-free-survival";

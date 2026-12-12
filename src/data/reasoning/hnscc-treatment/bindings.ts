@@ -26,8 +26,15 @@ export const arms = {
 };
 
 function comparison(arm: keyof typeof arms) {
-  return (population: SituationOrUnion, endpoint: Endpoint, ...ids: string[]): ResultBindingInput[] =>
-    ids.map(id => ({ result: "hn-" + id, population, endpoint, comparatorKind: "active", ...arms[arm] }));
+  // KEYNOTE-048 and -689: https://www.merck.com/product/usa/pi_circulars/k/keytruda/keytruda_pi.pdf
+  // CheckMate 141: https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/
+  return (population: SituationOrUnion, endpoint: Endpoint, ...ids: string[]): ResultBindingInput[] => {
+    const keynote = arm === "mono" || arm === "combo" || arm === "cross" || arm === "perioperative";
+    const assay = Array.isArray(population) ? undefined
+      : keynote && population.hnsccCps ? "PD-L1 IHC 22C3 pharmDx (CPS)"
+      : arm === "nivolumab" && population.pdl1TumourCells ? "PD-L1 IHC 28-8 pharmDx (tumour cells)" : undefined;
+    return ids.map(id => ({ result: "hn-" + id, population, endpoint, assay, comparatorKind: "active", ...arms[arm] }));
+  };
 }
 const mono = comparison("mono");
 const combo = comparison("combo");

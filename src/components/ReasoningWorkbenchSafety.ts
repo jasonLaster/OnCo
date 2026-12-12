@@ -1,3 +1,4 @@
+import { ddiWarnings, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 
 /**
@@ -18,11 +19,13 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * too; its gates on heart function, anticoagulation and bleeding risk are mirrored, and those on liver function,
  * varices and brain metastases are engine-only. So is ibrutinib's hepatic dosing gate.
  *
- * It imports only the eligibility mirror, which imports nothing (src/lib/client-bundle.test.ts).
+ * In-plan CYP3A4 and stated interaction warnings use the small browser index in ReasoningWorkbenchSafetyDdi.
+ * Neither mirror imports the corpus (src/lib/client-bundle.test.ts).
  */
 
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
+  | DdiGate
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
   | "bleomycin-renal" | "ifosfamide-renal" | "mitomycin-renal"
   | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
@@ -464,6 +467,7 @@ export function safetyAlertsLite(
         dimension: "pregnancyStatus", drugs: fields, deferredToModel: false, basis: RADIOTHERAPY_PREGNANCY_BASIS_LITE,
       });
     }
+    out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], patient));
   }
   return out;
 }

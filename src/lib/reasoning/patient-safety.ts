@@ -1,3 +1,5 @@
+import { DDI_EXPOSURES, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
+import { ddiAlertsFor } from "./patient-safety-ddi";
 import type { ArgumentGraph } from "./argument";
 import {
   evaluateDecision, evidenceEligibility, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
@@ -333,6 +335,7 @@ export function isIntensiveRegimen(drugs: readonly string[]): boolean {
 export type SafetySeverity = "contraindicated" | "hold" | "warning";
 
 export type SafetyGateId =
+  | DdiGate
   | "checkpoint-ineligible" | "cisplatin-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan" | "ild-checkpoint"
   | "fitness-not-fit" | "fitness-less-fit" | "performance-status-3-4" | "performance-status-2"
   | "plasma-ctdna-negative" | "pdl1-assay"
@@ -934,7 +937,7 @@ const PLASMA_BASIS = "A negative plasma ctDNA result does not exclude an actiona
 const PDL1_BASIS = "The PD-L1 assays (22C3, 28-8, SP142, SP263) and their scoring are not interchangeable at every cut-point, and this graph does not record which assay each trial validated. A result is read against a trial's cut-point only when it comes from that trial's assay or one shown concordant at it.";
 
 /** Every dimension a safety gate reads. */
-export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), "specimenSource", "pdl1Assay", "resectability"])];
+export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), ...DDI_EXPOSURES, "specimenSource", "pdl1Assay", "resectability"])];
 
 /** Resectability values that rule out an operation: locally advanced here means unresectable (situation.ts). */
 const UNRESECTABLE: readonly string[] = ["locally-advanced", "metastatic"];
@@ -1076,6 +1079,7 @@ export function contraindicationAlertsFor(
   return model.options.flatMap(o => {
     const open = eligibility.get(o.id) !== "ineligible";
     const alerts = optionAlerts(model, o, patient, open, parents, context.atoms);
+    if (open) alerts.push(...ddiAlertsFor(g, o.id, safetyRegimens(o), patient, CYP3A4_SUBSTRATES));
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
         const qt = f.gate === "qtc-measured" || f.gate === "qtc-implausible";

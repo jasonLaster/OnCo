@@ -4,7 +4,7 @@ import { ae, arms, cr, ffs, orr, os, pfs } from "./bindings";
 import { iml } from "./cohorts";
 import {
   flAugment, flAxi, flFirst, flLater, flMosun, mclBruinSafety, mclEcho, mclPostBtk, mclShine,
-  mclSympatico, mclTriangle,
+  mclSympatico, mclTriangle, mclBtkNaive,
 } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
@@ -46,6 +46,22 @@ const relevanceInterim = { immature: "This was the second interim report. A late
 const median = "The median gives an absolute time on the same survival curves.";
 const landmark = "The landmark gives an absolute probability on the same survival curves.";
 
+type QuoteInference = "single-arm" | "randomized-comparison" | "rate-description" | "regulatory";
+const quoted = (label: string, url: string, text: string, inference: QuoteInference): Line =>
+  ({ direction: "supports", inference, quote: { label, url, text, checkedOn: "2026-12-11" } });
+const pubmed = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+
+/** A claim read from a published abstract: the covalent BTK inhibitor trials have no extracted result records yet. */
+function abstractClaim(id: string, kind: "effect" | "rate" | "safety", intervention: string, comparator: string[],
+  endpoint: Endpoint, statement: string, evidence: Line[]): ClaimInput {
+  return { id: iml(id), kind, situation: mclBtkNaive, intervention: [intervention], comparator, outcome: { endpoint }, statement, evidence };
+}
+const aceLy004 = (text: string) => quoted("ACE-LY-004 acalabrutinib abstract", pubmed("29241979"), text, "single-arm");
+const bgb206 = (text: string) => quoted("Zanubrutinib phase II relapsed mantle cell lymphoma abstract", pubmed("32461234"), text, "single-arm");
+const ray = (text: string) => quoted("RAY ibrutinib versus temsirolimus abstract", pubmed("26673811"), text, "randomized-comparison");
+
+const withdrawalNotice = "https://www.govinfo.gov/content/pkg/FR-2023-12-18/html/2023-27662.htm";
+
 function registry(condition: string, filter: Record<string, string>) {
   const params = new URLSearchParams({ countTotal: "true", pageSize: "100", "query.cond": condition, ...filter });
   return {
@@ -65,8 +81,15 @@ export const claims: ClaimInput[] = [
   safety("gallium-high-grade", "gallium", flFirst, "High-grade adverse events were more frequent with obinutuzumab-based therapy in the initial report."),
   effect("relevance-cr", "relevance", flFirst, cr, "Lenalidomide with rituximab did not improve the coprimary complete response endpoint over rituximab with chemotherapy."),
   effect("relevance-pfs", "relevance", flFirst, pfs,
-    "RELEVANCE did not establish superiority of lenalidomide with rituximab. Progression-free survival estimates were similar at six years.",
-    [randomized("relevance-pfs", { ...relevanceInterim, imprecise: "The interval leaves room for either regimen to be better." })]),
+    "RELEVANCE did not establish superiority of lenalidomide with rituximab. The hazard ratio for progression or death was 1.03 in the six-year report and 0.92 in the final registry analysis. The ten-year report gives median progression-free survival of 110.6 months with lenalidomide and 102.8 months with chemotherapy.",
+    [randomized("relevance-pfs", { ...relevanceInterim, imprecise: "The interval leaves room for either regimen to be better." }),
+      quoted("RELEVANCE posted final results, progression-free survival hazard ratio",
+        "https://clinicaltrials.gov/api/v2/studies/NCT01476787",
+        '"paramType":"Hazard Ratio (HR)","paramValue":"0.920","ciPctValue":"95","ciNumSides":"TWO_SIDED","ciLowerLimit":"0.756","ciUpperLimit":"1.120"',
+        "randomized-comparison"),
+      quoted("RELEVANCE ten-year report abstract", pubmed("41915772"),
+        "In the final analysis, at 120 months of follow-up, median progression-free survival (PFS) was comparable between the treatment groups: 110.6 months with R2 vs 102.8 months with R-Chemo, according to the independent review committee assessment.",
+        "randomized-comparison")]),
   effect("relevance-os", "relevance", flFirst, os, "Six-year overall survival was estimated at 89% in each arm.",
     [randomized("relevance-os", relevanceInterim)]),
   safety("relevance-neutropenia", "relevance", flFirst, "Severe neutropenia was more frequent in the chemotherapy arm."),
@@ -140,12 +163,12 @@ export const claims: ClaimInput[] = [
   {
     id: iml("ibrutinib-us-withdrawal"), kind: "practice", situation: { cancer: "mantle-cell-lymphoma" },
     intervention: ["ibrutinib"],
-    statement: "The FDA withdrew the US mantle cell lymphoma indication for ibrutinib after required postmarketing trials failed to verify clinical benefit.",
-    evidence: [{ direction: "supports", inference: "regulatory", quote: {
-      text: "the required postmarketing trials did not verify the clinical benefit of ibrutinib for these indications",
-      label: "FDA withdrawal notice", checkedOn: "2026-12-11",
-      url: "https://www.govinfo.gov/content/pkg/FR-2023-12-18/html/2023-27662.htm",
-    } }],
+    statement: "Pharmacyclics voluntarily asked the FDA to withdraw the US mantle cell lymphoma indication for ibrutinib, which covered patients who had received at least one prior therapy, after required postmarketing trials did not verify clinical benefit.",
+    evidence: [
+      quoted("FDA withdrawal notice", withdrawalNotice, "Pharmacyclics voluntarily requested that the Agency withdraw approval of these indications and waived its opportunity for a hearing.", "regulatory"),
+      quoted("FDA withdrawal notice", withdrawalNotice, "for the treatment of adult patients with MCL who have received at least one prior therapy (the MCL indication)", "regulatory"),
+      quoted("FDA withdrawal notice", withdrawalNotice, "the required postmarketing trials did not verify the clinical benefit of ibrutinib for these indications", "regulatory"),
+    ],
   },
   effect("sympatico-pfs", "sympatico", mclSympatico, pfs,
     "For relapsed mantle cell lymphoma without prior BTK or BCL2 inhibition, adding venetoclax to ibrutinib delayed progression or death.",
@@ -153,6 +176,24 @@ export const claims: ClaimInput[] = [
   effect("sympatico-os", "sympatico", mclSympatico, os, "The final SYMPATICO analysis did not establish an overall survival benefit.",
     [randomized("sympatico-os", uncertainSurvival)]),
   safety("sympatico-neutropenia", "sympatico", mclSympatico, "Severe neutropenia was more frequent when venetoclax was added."),
+  abstractClaim("mcl-acalabrutinib-response", "rate", "acalabrutinib", [], orr,
+    "In the single-arm ACE-LY-004 trial of previously treated mantle cell lymphoma, 81% of patients responded to acalabrutinib and 40% had a complete response.",
+    [aceLy004("At a median follow-up of 15·2 months, 100 (81%) patients achieved an overall response and 49 (40%) patients achieved a complete response.")]),
+  abstractClaim("mcl-acalabrutinib-safety", "safety", "acalabrutinib", [], ae,
+    "The most common severe adverse events with acalabrutinib were neutropenia in 10%, anaemia in 9% and pneumonia in 5%.",
+    [aceLy004("The most common grade 3 or worse adverse events were neutropenia (13 [10%]), anaemia (11 [9%]), and pneumonia (six [5%]).")]),
+  abstractClaim("mcl-zanubrutinib-response", "rate", "zanubrutinib", [], orr,
+    "In a single-arm phase II trial of relapsed or refractory mantle cell lymphoma, 84% of patients responded to zanubrutinib and 68.6% had a complete response.",
+    [bgb206("After a median follow-up of 18.4 months, 72 (84%) patients achieved an objective response, with 59 (68.6%) achieving a complete response (CR).")]),
+  abstractClaim("mcl-zanubrutinib-safety", "safety", "zanubrutinib", [], ae,
+    "The most common severe adverse events with zanubrutinib were neutropenia in 19.8% and lung infection or pneumonia in 9.3%.",
+    [bgb206("Most common grade ≥3 adverse events (AE) were neutropenia (19.8%) and lung infection/pneumonia (9.3%).")]),
+  abstractClaim("mcl-ibrutinib-pfs", "effect", "ibrutinib", ["temsirolimus"], pfs,
+    "In relapsed or refractory mantle cell lymphoma, ibrutinib delayed progression or death compared with temsirolimus, with a hazard ratio of 0.43. Median progression-free survival was 14.6 months versus 6.2 months.",
+    [ray("Primary efficacy analysis showed significant improvement in progression-free survival (p<0·0001) for patients treated with ibrutinib versus temsirolimus (hazard ratio 0·43 [95% CI 0·32-0·58]; median progression-free survival 14·6 months [95% CI 10·4-not estimable] vs 6·2 months [4·2-7·9], respectively).")]),
+  abstractClaim("mcl-ibrutinib-safety", "safety", "ibrutinib", ["temsirolimus"], ae,
+    "Severe treatment-emergent adverse events occurred in 68% of patients on ibrutinib and 87% on temsirolimus.",
+    [ray("Ibrutinib was better tolerated than temsirolimus, with grade 3 or higher treatment-emergent adverse events reported for 94 (68%) versus 121 (87%) patients, and fewer discontinuations of study medication due to adverse events for ibrutinib versus temsirolimus (9 [6%] vs 36 [26%]).")]),
   rate("zuma2-orr", "brexu", mclPostBtk, orr, "Most patients who received brexucabtagene autoleucel in the pivotal cohort responded after prior BTK inhibition."),
   rate("zuma2-os", "brexu", mclPostBtk, os, "Long-term follow-up describes survival in the pivotal infused cohort."),
   safety("zuma2-crs", "brexu", mclPostBtk, "Severe cytokine release syndrome occurred after brexucabtagene autoleucel."),

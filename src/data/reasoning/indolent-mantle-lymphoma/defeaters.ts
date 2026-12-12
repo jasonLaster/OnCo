@@ -7,6 +7,12 @@ function limitation(id: string, claim: string, result: string, status: Status, s
   return { id: iml(id), kind: "undercutting", status, target: { claim: iml(claim) }, basis: { result: iml(result) }, statement };
 }
 
+/** A single-arm trial read from its abstract: the design sentence is the basis for the missing comparison. */
+function noControl(id: string, claim: string, pmid: string, label: string, text: string, statement: string): Defeater {
+  return { id: iml(id), kind: "undercutting", status: "open", target: { claim: iml(claim) },
+    basis: { quote: { label, checkedOn: "2026-12-11", text, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` } }, statement };
+}
+
 export const defeaters: Defeater[] = [
   {
     id: iml("gallium-chemotherapy-selection"), kind: "undercutting", status: "residual",
@@ -47,4 +53,16 @@ export const defeaters: Defeater[] = [
     "The response estimate describes infused patients in a single-arm trial. It does not settle how CAR-T compares with pirtobrutinib or which to use first."),
   limitation("bruin-no-control", "bruin-orr", "bruin-orr", "open",
     "The study had no concurrent comparator and included people who had stopped a covalent inhibitor for different reasons. The response rate cannot rank pirtobrutinib against CAR-T."),
+  limitation("zuma5-pfs-no-control", "zuma5-fl-lymphoma-pfs", "zuma5-fl-lymphoma-pfs", "open",
+    "Every participant received the same CAR T-cell product. The lymphoma-specific time without progression has no concurrent comparison."),
+  limitation("mosun-pfs-no-control", "mosun-pfs", "mosun-pfs", "open",
+    "The single-arm cohort has no concurrent comparison, so the time without progression cannot rank mosunetuzumab against another treatment."),
+  limitation("zuma2-os-no-control", "zuma2-os", "zuma2-os", "open",
+    "Long-term survival describes infused patients in a single-arm trial. It cannot show how long they would have lived with another treatment."),
+  noControl("acalabrutinib-no-control", "mcl-acalabrutinib-response", "29241979", "ACE-LY-004 acalabrutinib abstract",
+    "In this open-label, phase 2 study, oral acalabrutinib (100 mg twice per day) was given to patients with relapsed or refractory mantle cell lymphoma, until disease progression or unacceptable toxicity.",
+    "Every participant received acalabrutinib. The response rate cannot rank it against another BTK inhibitor or another treatment."),
+  noControl("zanubrutinib-no-control", "mcl-zanubrutinib-response", "32461234", "Zanubrutinib phase II relapsed mantle cell lymphoma abstract",
+    "Patients with relapsed/refractory MCL were enrolled in this ongoing phase II, single-arm, open-label study, and treated with oral zanubrutinib 160 mg twice daily.",
+    "Every participant received zanubrutinib. The response rate cannot rank it against another BTK inhibitor or another treatment."),
 ];

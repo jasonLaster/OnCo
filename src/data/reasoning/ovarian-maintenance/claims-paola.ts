@@ -1,7 +1,7 @@
 import type { ClaimInput, EvidenceLine } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { paolaAssay } from "./bindings";
-import { afterBev, wildType, withHrd, withMutation, withoutHrd } from "./situations";
+import { afterBev, paolaMutation, paolaNegative, wildType, withHrd } from "./situations";
 
 const arms = { intervention: ["olaparib", "bevacizumab"], comparator: ["bevacizumab"] };
 const entry = {
@@ -61,13 +61,13 @@ export const paolaClaims: ClaimInput[] = [
   ...subgroup("hrd", withHrd(afterBev),
     "In HRD-positive disease, the updated PAOLA-1 hazard ratio for progression or death with olaparib plus bevacizumab versus bevacizumab alone was 0.41 (95% CI 0.32 to 0.54).",
     "In the exploratory HRD-positive subgroup, five-year survival was 65.5% with added olaparib versus 48.4% with bevacizumab alone (hazard ratio 0.62, 95% CI 0.45 to 0.85)."),
-  ...subgroup("brca", withMutation(afterBev),
+  ...subgroup("brca", paolaMutation(afterBev),
     "With a tumour BRCA mutation, adding olaparib to bevacizumab favoured longer progression-free survival in PAOLA-1 (updated hazard ratio 0.45, 95% CI 0.32 to 0.64).",
     "With a tumour BRCA mutation, exploratory five-year survival was 73.2% with added olaparib versus 53.8% with bevacizumab alone (hazard ratio 0.60, 95% CI 0.39 to 0.93)."),
   ...subgroup("wt", wildType(afterBev),
     "In HRD-positive tumours without a BRCA mutation, adding olaparib to bevacizumab favoured longer progression-free survival (updated hazard ratio 0.47, 95% CI 0.32 to 0.7).",
     "In HRD-positive tumours without a BRCA mutation, five-year survival was 54.7% with added olaparib versus 44.2% with bevacizumab alone, with an uncertain survival effect (hazard ratio 0.71, 95% CI 0.45 to 1.13).", false, true),
-  ...subgroup("negative", withoutHrd(afterBev),
+  ...subgroup("negative", paolaNegative(afterBev),
     "In HRD-negative disease, PAOLA-1 showed no clear delay in progression or death with added olaparib (updated hazard ratio 1.01, 95% CI 0.77 to 1.33).",
     "In HRD-negative disease, five-year survival was 25.7% with added olaparib versus 32.3% with bevacizumab alone, with an uncertain survival effect (hazard ratio 1.19, 95% CI 0.88 to 1.63).", true, true),
   {

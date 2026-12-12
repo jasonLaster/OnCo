@@ -149,6 +149,11 @@ const DIMENSION_NAME: Record<string, string> = {
   concurrentSystemicRt: "Systemic therapy with radiotherapy",
   wholeBreastRtWithSystemic: "Whole-breast radiotherapy with systemic therapy",
   urothelialNac: "Neoadjuvant chemotherapy (urothelial)",
+  allSetting: "Treatment point (acute lymphoblastic leukaemia)",
+  allLineage: "B-cell or T-cell disease",
+  allPhStatus: "Philadelphia chromosome status",
+  allMrd: "Measurable residual disease",
+  allAge: "Age group (acute lymphoblastic leukaemia)",
 };
 
 /** A situation dimension as a reader reads it: `clinicalStage` → "Clinical stage", `ctdna` → "ctDNA". */

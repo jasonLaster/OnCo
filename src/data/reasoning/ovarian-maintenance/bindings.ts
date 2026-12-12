@@ -1,6 +1,6 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation, SituationOrUnion } from "@/lib/reasoning/situation";
-import { advanced, prima, response, solo, wildType, withHrd, withMutation, withoutHrd } from "./situations";
+import { advanced, paolaMutation, paolaNegative, prima, response, solo, wildType, withHrd, withMutation, withoutHrd } from "./situations";
 
 const pfs = "progression-free-survival";
 const os = "overall-survival";
@@ -16,6 +16,8 @@ const ola = comparison(["olaparib"], "placebo");
 const combination = comparison(["olaparib", "bevacizumab"], "active", ["bevacizumab"]);
 // PAOLA-1, https://pmc.ncbi.nlm.nih.gov/articles/PMC10982633/.
 // Five central French academic laboratories tested tumour BRCA before entry.
+/** Said on the survival claims so a first-line result is not read against one from treatment after recurrence. */
+export const firstLineRegimen = "first-line-maintenance";
 export const paolaAssay = "Myriad MyChoice HRD Plus (tumour BRCA mutation or GIS ≥42)";
 const hrdCombination = comparison(["olaparib", "bevacizumab"], "active", ["bevacizumab"], paolaAssay);
 const nir = comparison(["niraparib"], "placebo");
@@ -34,13 +36,13 @@ export const bindings: ResultBindingInput[] = [
   ...combination(paola, pfs, "paola-pfs-itt-2019", "paola-pfs-itt-2023"),
   ...hrdCombination(withHrd(paola), pfs, "paola-pfs-hrd-2019", "paola-pfs-hrd-2023"),
   ...hrdCombination(wildType(paola), pfs, "paola-pfs-wt-2019", "paola-pfs-wt-2023"),
-  ...combination(withMutation(paola), pfs, "paola-pfs-brca-2023"),
-  ...hrdCombination(withoutHrd(paola), pfs, "paola-pfs-negative-2023"),
+  ...combination(paolaMutation(paola), pfs, "paola-pfs-brca-2023"),
+  ...hrdCombination(paolaNegative(paola), pfs, "paola-pfs-negative-2023"),
   ...combination(paola, os, "paola-os-itt"),
   ...hrdCombination(withHrd(paola), os, "paola-os-hrd", "paola-os-hrd-5y"),
   ...hrdCombination(wildType(paola), os, "paola-os-wt", "paola-os-wt-5y"),
-  ...combination(withMutation(paola), os, "paola-os-brca", "paola-os-brca-5y"),
-  ...hrdCombination(withoutHrd(paola), os, "paola-os-negative", "paola-os-negative-5y"),
+  ...combination(paolaMutation(paola), os, "paola-os-brca", "paola-os-brca-5y"),
+  ...hrdCombination(paolaNegative(paola), os, "paola-os-negative", "paola-os-negative-5y"),
   ...combination(paola, ae, "paola-marrow-2019", "paola-marrow-2020", "paola-marrow-2022"),
 
   ...nir(prima(response), pfs, "prima-pfs-itt-central", "prima-pfs-itt-investigator"),
@@ -48,9 +50,9 @@ export const bindings: ResultBindingInput[] = [
   ...nir(prima(withMutation(withHrd(response))), pfs, "prima-pfs-brca-investigator"),
   ...nir(prima(wildType(response)), pfs, "prima-pfs-wt-investigator"),
   ...nir(prima(withoutHrd(response)), pfs, "prima-pfs-negative-investigator"),
-  ...nir(prima(response), os, "prima-os-interim", "prima-os-final"),
-  ...nir(prima(withHrd(response)), os, "prima-os-hrd"),
-  ...nir(prima(withoutHrd(response)), os, "prima-os-negative"),
+  ...nir(prima(response), os, "prima-os-interim", "prima-os-final").map(b => ({ ...b, regimen: firstLineRegimen })),
+  ...nir(prima(withHrd(response)), os, "prima-os-hrd").map(b => ({ ...b, regimen: firstLineRegimen })),
+  ...nir(prima(withoutHrd(response)), os, "prima-os-negative").map(b => ({ ...b, regimen: firstLineRegimen })),
   ...nir(prima(response), ae, "prima-ae", "prima-mds-aml"),
 
   ...icon(iconAll, os, "icon7-rmst-itt", "icon7-os-hr-itt"),

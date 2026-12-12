@@ -390,7 +390,7 @@ describe("probe 10: the regulatory chain", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
       "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01",
-      "fda-avastin-label-2026-10-06", "fda-keytruda-label-2026-10-16", "fda-jemperli-label-2026-10-19",
+      "fda-avastin-label-2026-10-06", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-jemperli-label-2026-10-19",
       "fda-lumakras-label-2026-11-03", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
@@ -407,6 +407,7 @@ describe("probe 10: the regulatory chain", () => {
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
+      "fda-olaparib-2025-07-10:published:certain", "ema-imbruvica-mcl-ii-0092:published:certain",
       "nice-ta1065-2025-05-28:published:certain", "nice-ta1079-2025-07-23:published:certain", "nice-ta1091-2025-08-20:published:certain",
       "nice-ta1099-2025-10-01:published:certain", "fda-tibsovo-label-2025-12-22:published:certain",
       "fda-imbruvica-label-2025-10-21:published:certain", "fda-keytruda-hnscc-perioperative-2025-06-12:published:certain", "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",

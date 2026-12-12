@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Entity } from "@/lib/schema";
-import { argumentGraph, namedSlices } from "@/data/reasoning";
+import { namedSlices } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { routeFor } from "@/lib/kinds";
 import {
@@ -9,8 +9,7 @@ import {
   type CancerReasoningView, type ChainView, type ClaimView, type CutView, type DrugCancerView, type DrugReasoningView, type ModelRef, type TrialReasoningView,
 } from "@/lib/reasoning/entity-views";
 import type { GradeTier, TrialFreshness } from "@/lib/reasoning/reasoner";
-import { corpusLineageContext } from "@/lib/reasoning/lineage-export";
-import { buildProofBundle, computeGraphSha256, verifyProofBundle } from "@/lib/reasoning/proof";
+import { claimProofHandle, graphSha256 } from "@/lib/reasoning/proof-handle";
 import { claimKindLabel, domainLabel, REASONING_TIERS, TIER_LABEL } from "@/lib/reasoning/reasoning-labels";
 
 /**
@@ -55,36 +54,20 @@ let sliceOf: Map<string, string> | undefined;
 const SLICES = namedSlices as unknown as readonly (readonly [string, { readonly claims: readonly { id: string }[] }])[];
 const claimSlice = (id: string) => (sliceOf ??= new Map(SLICES.flatMap(([slice, data]) => data.claims.map((c) => [c.id, slice] as const)))).get(id);
 
-type ProofHandle = { verified: boolean; trace?: string; bundle: string };
-const proofCache = new Map<string, ProofHandle | null>();
-let graphSha: string | undefined;
-
-/** The first claim's proof bundle, built and verified against the graph once per claim per build. */
-function proofHandle(claimId: string): ProofHandle | null {
-  if (proofCache.has(claimId)) return proofCache.get(claimId)!;
-  const g = argumentGraph();
-  let out: ProofHandle | null = null;
-  if (g.claims.has(claimId)) {
-    const ctx = corpusLineageContext(g);
-    const b = buildProofBundle(g, { kind: "claim", claimId }, ctx);
-    const slice = claimSlice(claimId);
-    out = {
-      verified: verifyProofBundle(b, g, ctx).valid,
-      trace: slice ? `/reasoning/?claim=${encodeURIComponent(claimId)}&slice=${encodeURIComponent(slice)}` : undefined,
-      bundle: `/api/v1/reasoning/proofs/proofs/${b.merkleRoot}.json`,
-    };
-  }
-  proofCache.set(claimId, out);
-  return out;
-}
+/** The claim's place in the /reasoning/ workbench, when its slice is known. */
+const claimTrace = (claimId: string) => {
+  const slice = claimSlice(claimId);
+  return slice ? `/reasoning/?claim=${encodeURIComponent(claimId)}&slice=${encodeURIComponent(slice)}` : undefined;
+};
 
 /** The foot of the section: claim count, graph hash, and the verified proof of the first claim shown. Server-rendered, a few hundred bytes. */
 function ProofTrace({ claims, first }: { claims: number; first?: string }) {
-  const sha = (graphSha ??= computeGraphSha256(argumentGraph()));
-  const p = first ? proofHandle(first) : null;
+  const sha = graphSha256();
+  const handle = first ? claimProofHandle(first) : null;
+  const p = handle && { verified: handle.verified, bundle: handle.href, trace: claimTrace(first!) };
   return (
     <p className="mt-3 max-w-3xl text-xs text-muted" data-proof-trace={p ? (p.verified ? "verified" : "failed") : "none"}>
-      <span className="font-medium text-foreground">{p && !p.verified ? "Proof trace" : "Verified proof trace"}</span>: {claims} {claims === 1 ? "claim" : "claims"} from argument graph <code>{sha.slice(0, 12)}</code>.{" "}
+      <span className="font-medium text-foreground">{p?.verified ? "Verified proof trace" : "Proof trace"}</span>: {claims} {claims === 1 ? "claim" : "claims"} from argument graph <code>{sha.slice(0, 12)}</code>.{" "}
       {p ? <>The SHA-256 proof of the first claim above {p.verified ? "verifies against it" : "does not verify against it"}.{p.trace ? <> <Link className="underline" href={p.trace}>Follow it to its sources</Link> or <a className="underline" href={p.bundle}>read the proof</a>.</> : <> <a className="underline" href={p.bundle}>Read the proof</a>.</>}</>
         : <>Every claim&rsquo;s proof is in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</>}
     </p>

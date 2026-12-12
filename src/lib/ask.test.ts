@@ -1,12 +1,14 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import MiniSearch from "minisearch";
 import { abbreviationOf, answerText, composeAnswer, NAMED_CONCEPT_KINDS, NAMED_CONCEPT_MIN, namedAbbreviations, namedConcepts, namedDrugs, namedLookup, recordFromEntity, retrieveIds, sentences, specificConceptName, type AskRecord } from "./ask";
 import { benchmark, scoreAnswer } from "@/data/benchmark";
 import { askEval, askEvalNew, scoreAskEval } from "@/data/ask-eval";
+import { EVIDENCE_PAPER_FILES, isEvidencePaper } from "./evidence-papers";
 import { graph } from "./graph";
 import { routeFor } from "./kinds";
 import { searchDocs, type SearchDoc } from "./search-index";
-import { SEARCH_INDEX_OPTIONS } from "./search-rank";
+import { recordWeight, SEARCH_INDEX_OPTIONS } from "./search-rank";
 import { askLexical } from "./search-client";
 import { buildSemanticIndex, semanticSearch } from "./semantic";
 import { semanticDocs } from "./semantic-docs";
@@ -719,6 +721,16 @@ describe("Ask OnCo end to end", () => {
     // minus 0.005; the rubric floor stays where it is, below the measurement.
     { date: "2026-11-11", recall: 0.4293, rubric: 0.66, change: "a medicine the question names placed first in retrieval (measured 0.4343, rubric 0.6825)" },
   ];
+
+  it("gives every reasoning slice's evidence papers the reduced provenance weight", () => {
+    const files = readdirSync("src/data/spikes").filter((f) => f.endsWith("-papers.ts"));
+    expect(EVIDENCE_PAPER_FILES, "a *-papers.ts file is missing from src/lib/evidence-papers.ts").toBe(files.length);
+    const registry = readFileSync("src/lib/evidence-papers.ts", "utf8");
+    for (const f of files) expect(registry, f).toContain(`from "@/data/spikes/${f.slice(0, -3)}";`);
+    expect(isEvidencePaper("paper-pacific-31622733")).toBe(true);
+    const doc = searchDocs().find((d) => d.id === "paper-pacific-31622733")!;
+    expect(recordWeight(doc.kind, doc.tags)).toBe(0.5);
+  });
 
   it("only ever raises the extractive floor", () => {
     for (let i = 1; i < EXTRACTIVE_FLOORS.length; i++) {

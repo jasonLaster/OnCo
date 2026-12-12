@@ -192,4 +192,14 @@ export const defeaters: Defeater[] = [
     },
     status: "residual",
   },
+  {
+    id: "dlbcl-glofitamab-no-control", kind: "undercutting", status: "open", target: { claim: "dlbcl-glofitamab-single-arm" },
+    statement: "Every participant received glofitamab. The complete response rate and the progression-free survival have no concurrent comparison, so they cannot rank it against a CAR T-cell product or another drug.",
+    basis: { result: "np30179-cr-2022" },
+  },
+  {
+    id: "dlbcl-after-car-t-no-control", kind: "undercutting", status: "open", target: { claim: "dlbcl-bispecific-after-car-t" },
+    statement: "The rates come from subgroups of two single-arm trials. Nobody was assigned at random to a bispecific antibody or to another treatment after CAR T-cell therapy, so what either drug changed is unknown.",
+    basis: { result: "epcore-cr-prior-cart-2023" },
+  },
 ];

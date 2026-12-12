@@ -1,7 +1,7 @@
 import type { RegulatoryRecord } from "@/data/reasoning/regulatory";
 import { interventionKey, type ArgumentGraph, type Claim } from "./argument";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
-import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, situationGaps, type Situation } from "./situation";
+import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, situationGaps, type DimensionGap, type Situation } from "./situation";
 import { auditTrialProseAlignment, conflictingHeadFigures, type OutcomeCorpus, type ProseAlignment } from "./trial-outcomes";
 
 /** Review candidates, never an automatic change to evidence, grade or eligibility. */
@@ -9,7 +9,16 @@ export const CATEGORIES = [
   "claim-vs-claim", "regulatory-scope-gap", "dual-side-claim", "prose-vs-graph", "single-arm-overgrading",
 ] as const;
 
-type Point = { claim: string; result: string; measure: string; estimate: number; sign: number };
+/** `spansNull`: the result's own interval holds no effect, so its side of the null is a point and not a finding. */
+type Point = { claim: string; result: string; measure: string; estimate: number; sign: number; spansNull: boolean };
+/**
+ * opposed: two results on opposite sides of no effect, at least one with an interval that excludes it, from different
+ * trials or the same people. subgroup-of-parent: both come from one trial's people, one a subgroup of the other or both
+ * subgroups of one population, so the opposition is heterogeneity within a trial, not two trials disagreeing.
+ * both-null: neither interval excludes no effect, so the two points disagree on nothing either trial showed.
+ */
+export const CLAIM_PAIR_CLASSES = ["opposed", "subgroup-of-parent", "both-null"] as const;
+export type ClaimPairClass = (typeof CLAIM_PAIR_CLASSES)[number];
 type ScopeGap = {
   category: "regulatory-scope-gap"; model: string; option: string; claim: string; record: string;
   authority: RegulatoryRecord["authority"]; branch: number;
@@ -18,7 +27,7 @@ type ScopeGap = {
   summary: string;
 };
 export type Contradiction =
-  | { category: "claim-vs-claim"; endpoint: string; left: Point; right: Point }
+  | { category: "claim-vs-claim"; endpoint: string; classification: ClaimPairClass; left: Point; right: Point }
   | ScopeGap
   | { category: "dual-side-claim"; model: string; option: string; claim: string }
   | ({ category: "prose-vs-graph"; status: "stale" | "mixed" | "head-mismatch";
@@ -42,33 +51,87 @@ function points(g: ArgumentGraph, c: Claim): Point[] {
     if (!r || (b && (b.endpoint !== c.outcome?.endpoint ||
       JSON.stringify(arm(b.intervention)) !== JSON.stringify(arm(c.intervention)) ||
       JSON.stringify(arm(b.comparator)) !== JSON.stringify(arm(c.comparator))))) continue;
-    const add = (measure: string, estimate: number, neutral = 0) => {
-      if (estimate !== neutral) out.push({ claim: c.id, result: id, measure, estimate, sign: Math.sign(estimate - neutral) });
+    const add = (measure: string, estimate: number, neutral: number, interval: unknown) => {
+      if (estimate !== neutral) out.push({ claim: c.id, result: id, measure, estimate, sign: Math.sign(estimate - neutral), spansNull: spans(interval, neutral) });
     };
     if (r.kind === "relative-effect" && !r.perUnit && r.referenceGroup !== "not-stated") {
-      add(r.measure, r.estimate, 1);
+      add(r.measure, r.estimate, 1, r.confidenceInterval);
     } else if ("difference" in r && r.difference && typeof r.difference === "object") {
       const d = r.difference;
-      if ("percentagePoints" in d && typeof d.percentagePoints === "number") add("percentage-points", d.percentagePoints);
-      if ("value" in d && typeof d.value === "number") add(r.kind, "direction" in d && d.direction === "decrease" ? -Math.abs(d.value) : d.value);
+      const interval = "confidenceInterval" in d ? d.confidenceInterval : undefined;
+      if ("percentagePoints" in d && typeof d.percentagePoints === "number") add("percentage-points", d.percentagePoints, 0, interval);
+      // A signed value's interval is written in the same sign only when no direction flips it; otherwise it is unknown.
+      if ("value" in d && typeof d.value === "number") {
+        const decrease = "direction" in d && d.direction === "decrease";
+        add(r.kind, decrease ? -Math.abs(d.value) : d.value, 0, decrease ? undefined : interval);
+      }
     }
   }
   return out;
 }
 
+/** Whether an interval holds the neutral value strictly inside it. An interval not stated spans nothing known. */
+function spans(interval: unknown, neutral: number): boolean {
+  const i = interval as { lower?: unknown; upper?: unknown } | undefined;
+  return typeof i?.lower === "number" && typeof i.upper === "number" && i.lower < neutral && i.upper > neutral;
+}
+
+/**
+ * Whether one claim already answers the other: it cites the other's result as disputing it, or carries a defeater
+ * resting on the other claim or result. A rebuttal says the other is wrong; an undercutting defeater says why it does
+ * not carry over here (another population, another regimen, a subgroup). Either names the pair, so neither is a finding.
+ */
 function acknowledged(g: ArgumentGraph, a: Point, b: Point) {
   return g.claims.get(a.claim)!.evidence.some(l => l.direction === "disputes" && l.result === b.result)
-    || g.defeatersOn(a.claim).some(d => d.kind === "rebutting"
+    || g.defeatersOn(a.claim).some(d => (d.kind === "rebutting" || d.kind === "undercutting")
       && (!("result" in d.target) || d.target.result === a.result)
       && (("claim" in d.basis && d.basis.claim === b.claim) || ("result" in d.basis && d.basis.result === b.result)));
 }
 
-function auditClaims(g: ArgumentGraph, out: Contradiction[]) {
+/** The class of a witnessed opposition (`CLAIM_PAIR_CLASSES`). */
+function classify(g: ArgumentGraph, left: Point, right: Point): ClaimPairClass {
+  if (g.sameProvenance(left.result, right.result)) {
+    const sub = (id: string) => Boolean(clinicalOf(g, id)?.subgroup);
+    const [a, b] = [g.claims.get(left.claim)!, g.claims.get(right.claim)!];
+    if (sub(left.result) || sub(right.result) || JSON.stringify(a.situation) !== JSON.stringify(b.situation)) return "subgroup-of-parent";
+  }
+  return left.spansNull && right.spansNull ? "both-null" : "opposed";
+}
+const clinicalOf = (g: ArgumentGraph, id: string) => {
+  const r = g.results.get(id)?.result;
+  return r && "endpoint" in r ? r as { subgroup?: unknown } : undefined;
+};
+
+/** A defeater that says a result has no control arm: single-arm, uncontrolled, no independent or concurrent comparator. */
+const NO_CONTROL = /\b(?:single[- ]arm|uncontrolled|no (?:independent |concurrent |randomi[sz]ed |internal )?(?:control|comparator|comparison)|without (?:a )?(?:control|comparator))\b/i;
+
+/**
+ * Whether the lack of a control is already stated for a single-arm claim on a sibling: an open or residual defeater
+ * that says so, on another claim or result from the same trial's people (the broader cohort of one trial, its other
+ * endpoints). A single-arm trial is read once; its no-control caveat need not be restated on every claim drawn from it.
+ */
+function siblingNoControl(g: ArgumentGraph, claim: Claim, results: readonly string[]): boolean {
+  const kin = (rid: string) => results.some(r => g.sameProvenance(r, rid));
+  return g.defeaters.some(d => {
+    if (d.status === "resolved" || d.kind === "rebutting" || !NO_CONTROL.test(d.statement)) return false;
+    if ("result" in d.target && kin(d.target.result)) return true;
+    if (!("claim" in d.target) || d.target.claim === claim.id) return false;
+    const other = g.claims.get(d.target.claim);
+    return Boolean(other?.evidence.some(l => l.result && l.direction === "supports" && kin(l.result)));
+  });
+}
+
+/**
+ * `argued`: the claims some option cites in `argumentsFor`. A single-arm claim is over-graded only where it is weighed
+ * for an option: cited against one, or as an uncertainty, its grade does not lift the option.
+ */
+function auditClaims(g: ArgumentGraph, argued: ReadonlySet<string>, out: Contradiction[]) {
   const groups = new Map<string, { claim: Claim; points: Point[] }[]>();
   for (const c of g.claims.values()) {
     const support = c.evidence.filter(l => l.direction === "supports");
-    if (!c.premises.length && support.length && support.every(l => l.result && l.inference === "single-arm")
-      && !g.defeatersOn(c.id).some(d => d.status !== "resolved" && d.kind !== "rebutting")) {
+    if (argued.has(c.id) && !c.premises.length && support.length && support.every(l => l.result && l.inference === "single-arm")
+      && !g.defeatersOn(c.id).some(d => d.status !== "resolved" && d.kind !== "rebutting")
+      && !siblingNoControl(g, c, support.map(l => l.result!))) {
       const { tier } = g.gradeClaim(c.id);
       if (tier === "moderate" || tier === "high") {
         out.push({ category: "single-arm-overgrading", claim: c.id, tier, results: support.map(l => l.result!) });
@@ -89,7 +152,7 @@ function auditClaims(g: ArgumentGraph, out: Contradiction[]) {
         const right = current.find(p => p.measure === left.measure && p.sign !== left.sign
           && !acknowledged(g, left, p) && !acknowledged(g, p, left));
         if (!right) continue;
-        out.push({ category: "claim-vs-claim", endpoint: c.outcome.endpoint, left, right });
+        out.push({ category: "claim-vs-claim", endpoint: c.outcome.endpoint, classification: classify(g, left, right), left, right });
         break;
       }
     }
@@ -136,10 +199,40 @@ function scopeOf({ claim, record, summary }: Citation, option: DecisionOption): 
   return scope;
 }
 
+/**
+ * Guidance records whose recommendations, quoted one subgroup at a time, together cover a branch: NG131 recommends by
+ * CPG group, NG85 by resectability. On each dimension a recommendation leaves a gap on, either another recommendation
+ * of the same guideline leaves none, or the values they permit between them hold every value the branch admits. Read
+ * dimension by dimension, so a guideline covering stage II for one drug and stage III for another is read as covering
+ * both; a review queue may miss that, and say so, rather than list each part of a guideline as a gap.
+ */
+function coveredByParts(compared: readonly { record: RegulatoryRecord; gaps: readonly DimensionGap[] }[]): Set<string> {
+  const byRecord = new Map<string, (readonly DimensionGap[])[]>();
+  for (const c of compared) if (c.record.status === "guidance") byRecord.set(c.record.id, [...(byRecord.get(c.record.id) ?? []), c.gaps]);
+  const out = new Set<string>();
+  for (const [id, parts] of byRecord) {
+    if (parts.length < 2) continue;
+    const dims = new Set(parts.flatMap(gs => gs.map(gap => gap.dimension)));
+    const covered = [...dims].every(d => {
+      // Another recommendation of the guideline leaves no gap on this dimension.
+      if (parts.some(gs => !gs.some(gap => gap.dimension === d))) return true;
+      if (d === "cancer") return false;
+      const on = parts.flatMap(gs => gs.filter(gap => gap.dimension === d));
+      if (on.some(gap => gap.claim === "any")) return true;
+      const permitted = new Set(on.flatMap(gap => gap.claim as readonly string[]));
+      const need: readonly string[] = on[0].result === "any" ? DIMENSIONS[d] : on[0].result;
+      return need.length > 0 && need.every(v => permitted.has(v));
+    });
+    if (covered) out.add(id);
+  }
+  return out;
+}
+
 function auditOptions(g: ArgumentGraph, models: readonly DecisionModel[], records: readonly RegulatoryRecord[], out: Contradiction[]) {
   const byClaim = new Map<string, RegulatoryRecord[]>();
   for (const r of records) {
-    if (!["active-label", "optimized", "recommended"].includes(r.status)) continue;
+    // A guideline in force (NICE NG122 and the rest) limits an option as a label does.
+    if (!["active-label", "optimized", "recommended", "guidance"].includes(r.status)) continue;
     for (const id of r.affectedClaims) byClaim.set(id, [...(byClaim.get(id) ?? []), r]);
   }
   for (const model of models) for (const option of model.options) {
@@ -162,8 +255,9 @@ function auditOptions(g: ArgumentGraph, models: readonly DecisionModel[], record
     for (const [branch, situation] of optionSituations(option).entries()) {
       const compared = scopes.map(c => ({ ...c, gaps: situationGaps(c.scope, situation, g.cancerParents)
         .filter(d => d.kind !== "narrower") }));
+      const covered = coveredByParts(compared);
       for (const { claim, record, summary, gaps, against } of compared) {
-        if (!gaps.length) continue;
+        if (!gaps.length || covered.has(record.id)) continue;
         const split = compared.some(other => other.record.authority !== record.authority && !other.against && !other.gaps.length
           && (claim.intervention.length === 0 || claim.intervention.some(i => arm(other.claim.intervention).includes(interventionKey(i)))))
           || (/\b(?:US|FDA)\b/.test(summary) && /\b(?:EU|EMA)\b/.test(summary) && /\b(?:no score|unlike|whereas|but|only in)\b/i.test(summary));
@@ -179,7 +273,7 @@ function auditOptions(g: ArgumentGraph, models: readonly DecisionModel[], record
 
 export function auditContradictions(g: ArgumentGraph, models: readonly DecisionModel[], records: readonly RegulatoryRecord[], corpus: OutcomeCorpus) {
   const findings: Contradiction[] = [];
-  auditClaims(g, findings);
+  auditClaims(g, new Set(models.flatMap(m => m.options.flatMap(o => o.argumentsFor.map(a => a.claim)))), findings);
   auditOptions(g, models, records, findings);
   for (const row of auditTrialProseAlignment(g, corpus)) {
     const { trial, field, status, staleFigures } = row;
@@ -191,5 +285,7 @@ export function auditContradictions(g: ArgumentGraph, models: readonly DecisionM
       status: status === "mixed" || status === "stale" ? status : "head-mismatch" });
   }
   const counts = Object.fromEntries(CATEGORIES.map(category => [category, findings.filter(f => f.category === category).length])) as Record<typeof CATEGORIES[number], number>;
-  return { counts, findings };
+  // Claim pairs by class: only `opposed` is two results that disagree on something either showed.
+  const pairs = Object.fromEntries(CLAIM_PAIR_CLASSES.map(k => [k, findings.filter(f => f.category === "claim-vs-claim" && f.classification === k).length])) as Record<ClaimPairClass, number>;
+  return { counts, pairs, findings };
 }

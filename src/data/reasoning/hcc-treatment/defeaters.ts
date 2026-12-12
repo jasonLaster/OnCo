@@ -21,7 +21,7 @@ export const defeaters: Defeater[] = [
       text: "Active or prior documented GI bleeding (eg, esophageal varices or ulcer bleeding) within 12 months" } },
   },
   {
-    id: "hcc-crossing-curves", target: { claim: "hcc-cm9dw-os" }, kind: "undercutting", status: "residual",
+    id: "hcc-crossing-curves", target: { claim: "hcc-cm9dw-os" }, kind: "rebutting", status: "residual",
     statement: "The overall hazard ratio hides higher early mortality with dual immunotherapy before the survival curves crossed.",
     basis: { result: "hcc-cm9dw-early" },
   },

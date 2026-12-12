@@ -2,8 +2,10 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { nsclcStage3 } from "@/data/reasoning/nsclc-stage3";
 import spike from "@/data/spikes/nsclc-stage3-papers";
+import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { graph } from "@/lib/graph";
 import { evaluateDecision } from "./decision";
+import { compileDecisionModelToTool, distinguishingDimensions } from "./decision-compiler";
 import { contraindicationAlertsFor, optionDrugs } from "./patient-safety";
 import { compareOptions, validatePlan } from "./reasoner";
 import type { Situation } from "./situation";
@@ -45,7 +47,9 @@ describe("Unresectable stage III NSCLC", () => {
   it("separates a post hoc subgroup from the European indication and checks pulmonary risk", () => {
     const low: Situation = { ...wild, pdl1TumourCells: ["below-1"] };
     expect(row(low, "pacific").eligibility).toBe("ineligible");
-    expect(row(low, "low").argumentsFor).toEqual([]);
+    // The only argument for is the guideline's record of the United States approval, which sets no staining threshold.
+    expect(row(low, "low").argumentsFor.map(a => a.claim)).toEqual(["siii-us-practice"]);
+    expect(g.claims.get("siii-us-practice")?.statement).toContain("FDA approval without a tumour staining threshold");
     expect(g.supersededBy("siii-low-os-intermediate")).toBe("siii-low-os");
     expect(g.results.get("siii-low-os")?.result).toMatchObject({ estimate: 1.15 });
     expect(g.claims.get("siii-low-os")?.evidence[0].inference).toBe("randomized-subgroup");
@@ -102,5 +106,26 @@ describe("Unresectable stage III NSCLC", () => {
       const trials = graph().incoming(paper.id).get("trial") ?? [];
       expect(trials.some(t => t.kind === "trial" && t.keyPapers?.includes(paper.id)), paper.id).toBe(true);
     }
+  });
+
+  it("compiles into a decision aid whose ALK card quotes its sources", () => {
+    // The published aid's questions are written elsewhere; a config that asks nothing is enough to show every option
+    // card carries the words of a source.
+    const config = {
+      ...compiledToolConfig(COMPILED_MODEL_IDS[0])!,
+      cancerId: "nsclc", entityIds: ["nsclc"], questions: [],
+      unasked: distinguishingDimensions(model).map(dimension => ({ dimension, label: dimension, reason: "Not asked here." })),
+    };
+    const tool = compileDecisionModelToTool(g, model, config);
+    const alk = tool.cards.find(c => c.id === "siii-alk")!;
+    expect(alk.quotes.length).toBeGreaterThan(0);
+    const claims = ["siii-alk-tki-rwpfs", "siii-alk-tki-toxicity"].map(id => g.claims.get(id)!);
+    const texts = claims.flatMap(c => c.evidence.map(l => l.quote!.text));
+    for (const q of alk.quotes) expect(texts).toContain(q.text);
+    for (const option of model.options) expect(tool.cards.find(c => c.id === option.id)!.quotes.length, option.id).toBeGreaterThan(0);
+  });
+
+  it("states the two-sided p-value of the RTOG 0617 dose comparison", () => {
+    expect(g.results.get("siii-dose-os")?.result).toMatchObject({ hypothesisTest: { sidedness: "two-sided", pValue: 0.008 } });
   });
 });

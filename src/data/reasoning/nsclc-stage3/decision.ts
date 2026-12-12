@@ -35,6 +35,7 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "siii-low", label: "Durvalumab after concurrent chemoradiotherapy below the European tumour staining threshold",
       appliesTo: { ...low, driverAlteration: ["no-egfr-alk"] }, intervention: arms.pacific.intervention, conflictsWith: ["siii-gem"],
+      argumentsFor: [reason("siii-us-practice", "A guideline records United States approval after concurrent chemoradiotherapy with no tumour staining threshold.")],
       argumentsAgainst: [reason("siii-low-os", "Outside the European indication. The subgroup estimate leaves benefit uncertain."),
         reason("siii-low-pfs", "The exploratory interval also includes no effect on progression."), lung],
     },
@@ -78,6 +79,8 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "siii-alk", label: "Investigational alectinib consolidation for ALK-rearranged disease",
       appliesTo: alk, intervention: ["alectinib"], uncertainties: ["siii-alk-gap"],
+      argumentsFor: [reason("siii-alk-tki-rwpfs", "A retrospective comparison found longer time without progression with ALK inhibitor tablets, mostly alectinib, than with durvalumab. No randomised trial has reported.")],
+      argumentsAgainst: [reason("siii-alk-tki-toxicity", "Severe treatment-related side effects were more often reported than with durvalumab in the same small study.")],
     },
   ],
 }];

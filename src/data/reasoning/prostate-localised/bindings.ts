@@ -17,5 +17,5 @@ export const bindings: ResultBindingInput[] = [
   ...bind("overall-survival", "active", "rtog0815-os", "eortc22961-os"),
   ...bind("distant-metastasis", "active", "rtog0815-dm"),
   ...bind("adverse-event", "active", "rtog0815-acute-ae"),
-  { result: "stampede-m0-docetaxel-os", population: PROSTATE, endpoint: "overall-survival", comparatorKind: "active", intervention: ["docetaxel"] },
+  { result: "stampede-m0-docetaxel-os", regimen: "docetaxel-for-nonmetastatic-disease", population: PROSTATE, endpoint: "overall-survival", comparatorKind: "active", intervention: ["docetaxel"] },
 ];

@@ -1,6 +1,6 @@
 import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { ae, arms, orr, os, pfs, received, stop } from "./bindings";
+import { ae, arms, orr, os, pfs, received, recurrenceRegimen, stop } from "./bindings";
 import { absenceClaims } from "./claims-absence";
 import {
   afterBev, brcaRelapse, frHigh, frHighAfterBev, germlineBrca, her2Expressing, her2High, noGermlineBrca, parpNaive,
@@ -21,6 +21,12 @@ const exploratory = {
 const median = "The medians give the absolute times from the same survival curves.";
 const sameCurves = "This estimate comes from the same participants and survival curves.";
 const subgroup = "The subgroup is part of the whole trial population.";
+
+// Figures the slice's own result rows do not hold are quoted word for word from where they were read on 2026-12-11.
+const quoted = (label: string, url: string, text: string, inference: Line["inference"] = "randomized-comparison"): Line =>
+  ({ direction: "supports", inference, quote: { label, url, text, checkedOn: "2026-12-11" } });
+const pubmed = (pmid: string) => "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/";
+const soc1 = (text: string) => quoted("SOC-1, Shi and colleagues, Lancet Oncology 2021, abstract", pubmed("33705695"), text);
 
 const mirasol: Context = ["mirasol", frHigh];
 const mirasolBev: Context = ["mirasol", frHighAfterBev];
@@ -56,8 +62,12 @@ export const claims: ClaimInput[] = [
     "For platinum-resistant high-grade serous ovarian cancer with high folate receptor alpha expression after one to three earlier regimens, mirvetuximab soravtansine prolonged overall survival compared with investigator-choice chemotherapy. Median survival was 16.46 versus 12.75 months.",
     [line("mirasol-os-hr"), line("mirasol-os-median", {}, median)]),
   claim("mirasol-pfs", "effect", mirasol, pfs,
-    "Median progression-free survival assessed by the investigators was 5.62 months with mirvetuximab soravtansine and 3.98 months with chemotherapy. The main report gives no overall hazard ratio for progression.",
-    [line("mirasol-pfs-median"), line("mirasol-pfs-test", {}, "The prespecified test reports the same comparison in the same participants.")]),
+    "Median progression-free survival assessed by the investigators was 5.62 months with mirvetuximab soravtansine and 3.98 months with chemotherapy, a hazard ratio for progression or death of 0.65. The journal abstract states no hazard ratio for this endpoint, and the posted trial registry analysis gives 0.63.",
+    [line("mirasol-pfs-median"), line("mirasol-pfs-test", {}, "The prespecified test reports the same comparison in the same participants."),
+      quoted("Systematic review of mirvetuximab soravtansine, International Journal of Molecular Sciences 2026, abstract", pubmed("42450158"),
+        "Notably, the phase III MIRASOL trial demonstrated improved survival outcomes with MIRV over standard chemotherapy, extending median overall survival (16.46 vs. 12.75 months; HR 0.67) and progression-free survival (5.62 vs. 3.98 months; HR 0.65), with an objective response rate (ORR) of 42.3% versus 15.9%."),
+      quoted("MIRASOL, ClinicalTrials.gov posted results, progression-free survival", "https://clinicaltrials.gov/api/v2/studies/NCT04209855",
+        '"paramType":"Cox Proportional Hazard","paramValue":"0.63","ciPctValue":"95","ciNumSides":"TWO_SIDED","ciLowerLimit":"0.513","ciUpperLimit":"0.785"')]),
   claim("mirasol-orr", "effect", mirasol, orr,
     "Objective responses occurred in 42.3% with mirvetuximab soravtansine and 15.9% with chemotherapy.",
     [line("mirasol-orr")]),
@@ -150,12 +160,12 @@ export const claims: ClaimInput[] = [
   claim("nova-pfs-nongbrca", "effect", novaN, pfs,
     "In the cohort without a germline BRCA mutation, niraparib maintenance reduced the hazard of progression or death, with a hazard ratio of 0.45.",
     [line("nova-pfs-nongbrca-hr")]),
-  claim("nova-os-gbrca", "effect", novaG, os,
+  { ...claim("nova-os-gbrca", "effect", novaG, os,
     "In the germline BRCA mutation cohort, the overall survival hazard ratio was 0.85 and did not show a survival difference.",
-    [line("nova-os-gbrca-hr", imprecise)]),
-  claim("nova-os-nongbrca", "effect", novaN, os,
+    [line("nova-os-gbrca-hr", imprecise)]), regimen: recurrenceRegimen },
+  { ...claim("nova-os-nongbrca", "effect", novaN, os,
     "In the cohort without a germline BRCA mutation, the overall survival hazard ratio was 1.06. Median survival was 31.0 months with niraparib and 34.8 months with placebo.",
-    [line("nova-os-nongbrca-hr", imprecise), line("nova-os-nongbrca-median", {}, median)]),
+    [line("nova-os-nongbrca-hr", imprecise), line("nova-os-nongbrca-median", {}, median)]), regimen: recurrenceRegimen },
   claim("oreo-pfs-brca", "effect", oreoB, pfs,
     "After an earlier PARP inhibitor, olaparib retreatment lengthened median progression-free survival from 2.8 to 4.3 months in the BRCA-mutated cohort.",
     [line("oreo-pfs-brca-hr"), line("oreo-pfs-brca-median", {}, median)]),
@@ -180,6 +190,16 @@ export const claims: ClaimInput[] = [
   safety("dpt02-ild", dpt02, "Adjudicated drug-related interstitial lung disease occurred in 10.5% across all tumour types in the single-arm trial.", ae, "single-arm"),
   safety("dpt02-gyn-ild", dpt02, "Adjudicated interstitial lung disease or pneumonitis occurred in 13 patients (10.8%) in the combined endometrial, cervical and ovarian cohorts, and one event was fatal.", ae, "single-arm"),
   {
+    id: "ovrec-soc1-pfs", kind: "effect", situation: sensitive, ...arms.surgery, outcome: { endpoint: pfs },
+    statement: "In a randomised trial in China of secondary cytoreductive surgery before chemotherapy, median progression-free survival was 17.4 months with surgery and 11.9 months with chemotherapy alone, a hazard ratio of 0.58.",
+    evidence: [soc1("Median progression-free survival was 17·4 months (95% CI 15·0-19·8) in the surgery group and 11·9 months (10·0-13·8) in the no surgery group (hazard ratio [HR] 0·58; 95% CI 0·45-0·74; p<0·0001).")],
+  },
+  {
+    id: "ovrec-soc1-os", kind: "effect", situation: sensitive, ...arms.surgery, outcome: { endpoint: os },
+    statement: "At its interim analysis, the same trial did not show a difference in overall survival. Median survival was 58.1 months with surgery and 53.9 months without, a hazard ratio of 0.82.",
+    evidence: [soc1("At the interim overall survival analysis, median overall survival was 58·1 months (95% CI not estimable to not estimable) in the surgery group and 53·9 months (42·2-65·5) in the no surgery group (HR 0·82, 95% CI 0·57-1·19).")],
+  },
+  {
     id: "ovrec-indirect-resistant-folate", kind: "translation", situation: frHighAfterBev,
     statement: "Both mirvetuximab soravtansine and relacorilant with nab-paclitaxel prolonged survival against chemotherapy in platinum-resistant disease. The trials do not establish which is better for a person who could receive either.",
     premises: ["ovrec-mirasol-os", "ovrec-rosella-os", "ovrec-no-mirv-vs-relacorilant"],
@@ -187,9 +207,9 @@ export const claims: ClaimInput[] = [
   },
   {
     id: "ovrec-surgery-conflict", kind: "translation", situation: sensitive,
-    statement: "Two randomised trials of secondary cytoreductive surgery reached opposite survival results. The trials do not settle which people with platinum-sensitive relapse benefit.",
-    premises: ["ovrec-desktop3-os", "ovrec-gog213-surgery-os"],
-    assumption: "The trials selected patients differently: one required a positive AGO score and the other relied on the surgeon's judgement of resectability.",
+    statement: "Randomised trials of secondary cytoreductive surgery disagree on survival. One found longer survival, one did not, and a third found longer time without progression while its interim survival analysis did not show a difference. The trials do not settle which people with platinum-sensitive relapse benefit.",
+    premises: ["ovrec-desktop3-os", "ovrec-gog213-surgery-os", "ovrec-soc1-pfs", "ovrec-soc1-os"],
+    assumption: "The trials selected patients differently: a positive AGO score, the surgeon's judgement of resectability, and a prediction score combined with PET-CT imaging.",
   },
   {
     id: "ovrec-parp-progression-vs-survival", kind: "translation", situation: sensitive,

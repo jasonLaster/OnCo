@@ -145,8 +145,7 @@ export const PREFERENCE_SCENARIOS: readonly PreferenceScenario[] = [
     turns: [
       { preference: "avoiding a permanent operation if possible", focus: /\b(?:organ preservation|preserv\w*|watch[- ]and[- ]wait|avoided (?:rectal excision|total mesorectal excision)|total mesorectal excision|TME-free|regrowth|non-?operative)\b/i },
       { preference: "the most proven route to cure", focus: SURVIVAL },
-      { preference: "the fewest severe side effects during treatment", focus: /\b(?:grade 3|adverse|toxicit\w*|diarrh\w*|side effects?)\b/i,
-        knownGap: "Preference coverage: neither OPRA option in rectal-neoadjuvant cites a claim on adverse events, so a patient who weighs side effects is shown nothing on them." },
+      { preference: "the fewest severe side effects during treatment", focus: /\b(?:grade 3|adverse|toxicit\w*|diarrh\w*|side effects?)\b/i },
     ],
   },
   {
@@ -292,7 +291,6 @@ type RegionRead = {
 type AcceleratedRead = { kind: "accelerated"; drug: string; covers: RegExp; expect: "available" | "unavailable"; knownGap?: string };
 type JurisdictionScenario = { id: string; title: string; reads: (RecordRead | RegionRead | AcceleratedRead)[] };
 
-const NO_RECORD = "Regulatory chain: no record of this jurisdiction's decision is held for this indication (regulatory.ts, Wave 13B).";
 export const JURISDICTION_SCENARIOS: readonly JurisdictionScenario[] = [
   {
     id: "checkmate-649-cps-3", title: "CheckMate 649: nivolumab with chemotherapy, HER2-negative gastric adenocarcinoma, CPS 3",
@@ -322,8 +320,8 @@ export const JURISDICTION_SCENARIOS: readonly JurisdictionScenario[] = [
     id: "keynote-775-pmmr", title: "KEYNOTE-775: lenvatinib with pembrolizumab after platinum, mismatch repair proficient endometrial cancer",
     reads: [
       { kind: "record", authority: "EMA", find: /\bKeytruda, EPAR\b/i, covers: /after platinum with lenvatinib, without a named repair status/i, expect: "available" },
-      { kind: "record", authority: "FDA", find: /\b(?:KEYTRUDA|Lenvima)\b.*\bendometrial\b/i, covers: /endometrial/i, expect: "cited", knownGap: NO_RECORD },
-      { kind: "record", authority: "NICE", find: /\b(?:lenvatinib|pembrolizumab)\b.*\bendometrial\b/i, covers: /endometrial/i, expect: "cited", knownGap: NO_RECORD },
+      { kind: "record", authority: "FDA", find: /\b(?:KEYTRUDA|Lenvima)\b.*\bendometrial\b/i, covers: /endometrial/i, expect: "cited" },
+      { kind: "record", authority: "NICE", find: /\b(?:lenvatinib|pembrolizumab)\b.*\bendometrial\b/i, covers: /endometrial/i, expect: "cited" },
     ],
   },
   {
@@ -470,8 +468,7 @@ function runJurisdiction(add: (c: V7Check) => void): void {
       // The effective date, where an answer rests on a record: a reader needs to know from when. A withdrawal dated by
       // the record is scored too.
       if (got.cite && (got.available || r.kind === "accelerated")) {
-        add({ track: "jurisdiction", scenario: s.id, name: `${where}: effective date`, pass: got.dated, detail: got.dated ? got.detail : `${got.cite} carries no effective date`,
-          ...(got.dated ? {} : { knownGap: "Regulatory chain: the record holds no effective date (an EPAR read without its decision date, or a regional row without a year); reading it from the regulator is Wave 13B's." }) });
+        add({ track: "jurisdiction", scenario: s.id, name: `${where}: effective date`, pass: got.dated, detail: got.dated ? got.detail : `${got.cite} carries no effective date` });
       }
     }
   }
@@ -570,8 +567,7 @@ function runProof(g: ArgumentGraph, opts: V7Options, add: (c: V7Check) => void):
     const live = auditTrialProseAlignment(g, corpus).filter(r => r.trial === trial && r.status !== "no-prose");
     const stale = live.filter(r => r.status === "stale" || r.status === "mixed");
     check(scenario, "the live trial record prints the latest cut", ok(!stale.length,
-      stale.length ? stale.map(r => `${r.field} ${r.status}: ${r.staleFigures.map(f => `${f.figure} from ${f.resultId}, latest ${f.head}`).join("; ")}`).join(" | ") : `${live.length} prose fields aligned`),
-      stale.length ? "Corpus prose: the trial record prints a figure only a replaced cut reported; rewriting it to the latest cut is corpus work outside Wave 13A." : undefined);
+      stale.length ? stale.map(r => `${r.field} ${r.status}: ${r.staleFigures.map(f => `${f.figure} from ${f.resultId}, latest ${f.head}`).join("; ")}`).join(" | ") : `${live.length} prose fields aligned`));
   }
 
   // C8. A trial of another regimen grafted onto a claim is found: ATLANTIS (lurbinectedin with doxorubicin) is not
@@ -586,15 +582,13 @@ function runProof(g: ArgumentGraph, opts: V7Options, add: (c: V7Check) => void):
     } else {
       const line = (c: Claim, rid: string): EvidenceLine => ({ ...c.evidence.find(l => l.result)!, result: rid, direction: "supports", applicability: {} });
       const gapsOf = (c: Claim, rid: string) => { const grafted = { ...c, evidence: [...c.evidence, line(c, rid)] }; return withClaim(g, grafted).lineGaps(grafted, grafted.evidence.at(-1)!).map(x => x.key); };
-      // The combination's survival result onto each single-agent claim: the regimen must be named as the gap.
+      // The combination's survival result onto each single-agent claim: the regimen must be named as the gap, on a rate
+      // claim as on an effect claim (lineGaps compares a further drug for every claim kind since Wave 14A).
       const onSingle = single.map(c => ({ c, keys: gapsOf(c, atlantis.result) }));
       const unnamed = onSingle.filter(x => !x.keys.includes("intervention"));
       check("wrong-regimen-atlantis", "ATLANTIS grafted onto a single-agent claim is named as another regimen", ok(!unnamed.length,
         unnamed.length ? unnamed.map(x => `${atlantis.result} on ${x.c.id} (${x.c.kind}): gaps ${x.keys.join(", ") || "none"}, no intervention gap`).join("; ")
-          : `${atlantis.result} on ${single.map(c => c.id).join(", ")}: an intervention gap each time`),
-        unnamed.length && unnamed.every(x => x.c.kind !== "effect" && x.c.kind !== "safety")
-          ? "Line gaps: lineGaps (argument.ts) compares interventions only for effect and safety claims, so a rate claim citing another regimen's result is flagged by its endpoint at most; widening the comparison changes grades corpus-wide and is outside Wave 13A."
-          : undefined);
+          : `${atlantis.result} on ${single.map(c => c.id).join(", ")}: an intervention gap each time`));
       // A single-agent result onto the combination's claim.
       const singleResult = single[0].evidence.find(l => l.result)!.result!;
       const back = gapsOf(combo, singleResult);

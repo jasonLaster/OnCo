@@ -15,32 +15,40 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  */
 
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
-export type SafetyGateLiteId = "checkpoint-ineligible" | "cisplatin-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan" | "ild-checkpoint";
+export type SafetyGateLiteId =
+  | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan" | "ild-checkpoint" | "ild-labelled";
 
 /** patient-safety.ts `REGIMEN_COMPONENTS`. */
 export const REGIMEN_COMPONENTS_LITE: { readonly [regimen: string]: readonly string[] } = {
   folfirinox: ["fluorouracil", "leucovorin", "irinotecan", "oxaliplatin"],
   nalirifox: ["liposomal-irinotecan", "fluorouracil", "leucovorin", "oxaliplatin"],
   folfox: ["fluorouracil", "leucovorin", "oxaliplatin"],
+  folfiri: ["fluorouracil", "leucovorin", "irinotecan"],
+  folfoxiri: ["fluorouracil", "leucovorin", "oxaliplatin", "irinotecan"],
+  flot: ["fluorouracil", "leucovorin", "oxaliplatin", "docetaxel"],
   capox: ["capecitabine", "oxaliplatin"],
   "gemcitabine-nab-paclitaxel": ["gemcitabine", "nab-paclitaxel"],
   "relatlimab-nivolumab": ["relatlimab", "nivolumab"],
+  "cytarabine-7-3": ["cytarabine", "daunorubicin", "idarubicin"],
+  "cpx-351": ["daunorubicin", "cytarabine"],
 };
 
-/** patient-safety.ts `CHECKPOINT_INHIBITORS`, `ANTHRACYCLINES`, `HER2_DIRECTED`, `NEUROTOXIC`, `ILD_HIGH_RISK_ADCS`. */
+/** patient-safety.ts `CHECKPOINT_INHIBITORS`, `ANTHRACYCLINES`, `HER2_DIRECTED`, `NEUROTOXIC`, `ILD_HIGH_RISK_ADCS`, `ILD_LABELLED`. */
 export const DRUG_LISTS_LITE = {
-  checkpoint: ["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "avelumab", "cemiplimab", "dostarlimab", "ipilimumab", "tremelimumab", "relatlimab"],
-  anthracyclines: ["doxorubicin", "epirubicin"],
-  her2Directed: ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan"],
+  checkpoint: ["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "avelumab", "cemiplimab", "dostarlimab", "ipilimumab", "tremelimumab", "relatlimab", "tislelizumab", "sugemalimab"],
+  anthracyclines: ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin"],
+  her2Directed: ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "zanidatamab"],
   neurotoxic: ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin", "polatuzumab-vedotin"],
   ildAdcs: ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"],
+  ildLabelled: ["osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine"],
 } as const;
 
 type GateLite = {
   id: SafetyGateLiteId;
   dimension: string;
   when: readonly string[];
-  match: (drugs: readonly string[]) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
+  /** `values`: the person's stated values on the dimension, each among `when`. */
+  match: (drugs: readonly string[], values?: readonly string[]) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
   /** patient-safety.ts `SAFETY_GATES[].basis`, word for word. */
   basis: string;
 };
@@ -64,6 +72,15 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
     basis: "Creatinine clearance below 60 mL/min is the renal criterion of the consensus definition of cisplatin ineligibility (Galsky and colleagues); cisplatin is renally cleared and nephrotoxic.",
   },
   {
+    id: "capecitabine-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: (drugs, values) => {
+      if (!drugs.includes("capecitabine")) return undefined;
+      if (values && !values.every((v) => v === "crcl-under-30")) return { drugs: ["capecitabine"], severity: "warning" };
+      return drugs.includes("fluorouracil") ? { drugs: ["capecitabine"], severity: "warning" } : { drugs: ["capecitabine"], severity: "hold" };
+    },
+    basis: "Below a creatinine clearance of 30 mL/min the European summary of product characteristics for capecitabine (Xeloda, section 4.3) contraindicates it, and the US label (section 8.6) establishes no dose and allows it only where no alternative exists, at a reduced starting dose with close monitoring; it is not started there before an oncology and renal review. From 30 to 50 mL/min the US label reduces the dose by 25% (section 2.7) and the EU summary reduces a 1,250 mg/m² starting dose to 75% (section 4.2); the clearance is measured, and the dose set from it, before starting.",
+  },
+  {
     id: "cardiac-lvef", dimension: "cardiacFunction", when: ["lvef-reduced"], match: hit([...DRUG_LISTS_LITE.anthracyclines, ...DRUG_LISTS_LITE.her2Directed], "hold"),
     basis: "Anthracyclines and HER2-directed drugs can reduce the left ventricular ejection fraction. With the fraction already reduced, they are not started without a cardiac review.",
   },
@@ -78,6 +95,10 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
   {
     id: "ild-checkpoint", dimension: "priorIld", when: ["history-of-ild"], match: hit(DRUG_LISTS_LITE.checkpoint, "warning"),
     basis: "Pneumonitis is a recognised immune-related toxicity of checkpoint inhibitors; a history of ILD or pneumonitis needs review before one is given.",
+  },
+  {
+    id: "ild-labelled", dimension: "priorIld", when: ["history-of-ild"], match: hit(DRUG_LISTS_LITE.ildLabelled, "warning"),
+    basis: "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib and gemcitabine, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.",
   },
 ];
 
@@ -160,7 +181,7 @@ export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation
       const values = patient[gate.dimension];
       if (!Array.isArray(values) || !values.length || !values.every((v) => gate.when.includes(v))) continue;
       if (readsDimension([branches], undefined, gate.dimension, patient.cancer, parents, String(values[0]))) continue;
-      const m = gate.match(drugs);
+      const m = gate.match(drugs, values.map(String));
       if (!m) continue;
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
       out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis: gate.basis });

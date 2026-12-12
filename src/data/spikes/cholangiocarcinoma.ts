@@ -125,7 +125,10 @@ const trials: TrialInput[] = [
     tldr: "A second immunotherapy trial confirmed the modest survival benefit of adding PD-1 blockade to chemotherapy in bile duct cancer.",
     summary: "KEYNOTE-966, trial NCT04003636 sponsored by Merck and reported in 2023, was the second immunotherapy trial to confirm a modest survival benefit from adding PD-1 blockade to chemotherapy in first-line advanced biliary tract cancer. It randomised 1,069 patients to pembrolizumab or placebo with gemcitabine and cisplatin, with gemcitabine continued beyond eight cycles in both arms, met its primary overall survival endpoint and led to approval in October 2023. OnCo links it to biliary tract and gallbladder cancer, pembrolizumab, gemcitabine plus cisplatin and the pairing of chemotherapy with PD-1 or PD-L1 blockade, and it replicates TOPAZ-1. Whether the modest median gain justifies routine use for every patient, given the cost, is the open question.",
     result: "OS HR 0.86 (95% CI 0.75 to 0.98) at 36.6 months median follow-up; 36-month OS 13% vs 11%.",
-    outcomes: [{ endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Pembrolizumab + GemCis", n: 533, value: 12.7 }, { name: "Placebo + GemCis", n: 536, value: 10.9 }], hr: 0.83, ci: [0.72, 0.95], p: "0.0034", source: "https://doi.org/10.1016/S0140-6736(23)00727-4" }],
+    outcomes: [
+      { endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Pembrolizumab + GemCis", n: 533, value: 12.7 }, { name: "Placebo + GemCis", n: 536, value: 10.9 }], hr: 0.83, ci: [0.72, 0.95], p: "0.0034", source: "https://doi.org/10.1016/S0140-6736(23)00727-4" },
+      { endpoint: "Overall survival at 36.6 months median follow-up", arms: [{ name: "Pembrolizumab + GemCis" }, { name: "Placebo + GemCis" }], hr: 0.86, ci: [0.75, 0.98], source: "https://pubmed.ncbi.nlm.nih.gov/42898854/" },
+    ],
     replication: "Replicates TOPAZ-1.",
     drugs: ["pembrolizumab", "gemcitabine-cisplatin"], cancers: ["cholangiocarcinoma", "intrahepatic-cholangiocarcinoma", "extrahepatic-cholangiocarcinoma"], links: [ct("NCT04003636")] }),
   t({ id: "fight-202", technologies: ["kinase-inhibitors"], name: "FIGHT-202", nct: "NCT02924376", phase: "2", status: "positive", yearReported: 2020, sponsor: "Incyte", enrolled: 147,

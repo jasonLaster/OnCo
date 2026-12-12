@@ -488,6 +488,22 @@ export const DIMENSIONS = {
   /** Progression or intolerance after the active therapy specified for this primary site in CABINET. */
   netCabinetPrior: ["qualifying-prior-therapy", "no-qualifying-prior-therapy"],
   netPriorPrrt: ["no-prrt-after-systemic-treatment", "no-prrt-no-systemic-treatment", "prior-prrt"],
+  // Non-epithelioid includes sarcomatoid and biphasic tumours. Omit histology when unknown.
+  mesoSetting: ["unresectable-first-line", "resectable-after-induction", "progressing-after-platinum", "other"],
+  mesoHistology: ["epithelioid", "non-epithelioid"],
+  mesoSurgicalFitness: ["fit", "unfit"],
+  mesoBevacizumab: ["eligible", "unsuitable"],
+  mesoCheckpointHistory: ["naive", "previously-treated"],
+  // Acute lymphoblastic leukaemia (src/data/reasoning/all-treatment).
+  /** Where a person is in treatment: before first therapy, in consolidation after remission, or after relapse or failure. */
+  allSetting: ["newly-diagnosed", "consolidation", "relapsed-refractory"],
+  allLineage: ["b-cell", "t-cell"],
+  /** Philadelphia chromosome or BCR::ABL1. Leave an untested result open. */
+  allPhStatus: ["ph-negative", "ph-positive"],
+  /** Measurable residual disease after intensification, on the test the trial used. */
+  allMrd: ["negative", "positive"],
+  /** Age bands cut at the limits the leukaemia trials enrolled between. */
+  allAge: ["under-1", "1-to-2", "3-to-17", "18-to-24", "25", "26-to-29", "30-to-31", "32-to-65", "66-to-70", "over-70"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -796,6 +812,16 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   netPriorOctreotide: { cancers: ["neuroendocrine"] },
   netCabinetPrior: { cancers: ["neuroendocrine"] },
   netPriorPrrt: { cancers: ["neuroendocrine"] },
+  mesoSetting: { cancers: ["mesothelioma"] },
+  mesoHistology: { cancers: ["pleural-mesothelioma"] },
+  mesoSurgicalFitness: { cancers: ["pleural-mesothelioma"] },
+  mesoBevacizumab: { cancers: ["pleural-mesothelioma"] },
+  mesoCheckpointHistory: { cancers: ["mesothelioma"] },
+  allSetting: { cancers: ["all-leukemia"] },
+  allLineage: { cancers: ["all-leukemia"] },
+  allPhStatus: { cancers: ["all-leukemia"] },
+  allMrd: { cancers: ["all-leukemia"] },
+  allAge: { cancers: ["all-leukemia"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

@@ -42,6 +42,9 @@ function bind(arm: keyof typeof arms, population: Situation, endpoint: Endpoint,
   return ids.map(id => ({ result: "ovrec-" + id, population, endpoint, comparatorKind, ...arms[arm] }));
 }
 
+/** NOVA gave maintenance after a platinum-sensitive recurrence, not after first-line treatment. */
+export const recurrenceRegimen = "maintenance-after-recurrence";
+
 export const bindings: ResultBindingInput[] = [
   ...bind("mirasol", frHigh, pfs, "mirasol-pfs-median", "mirasol-pfs-test"),
   ...bind("mirasol", frHigh, os, "mirasol-os-hr", "mirasol-os-median"),
@@ -77,9 +80,9 @@ export const bindings: ResultBindingInput[] = [
   ...bind("rucaparibMaintenance", parpNaiveHrd, pfs, "ariel3-pfs-hrd-hr"),
   ...bind("rucaparibMaintenance", parpNaive, ae, "ariel3-grade3"),
   ...bind("niraparib", germlineBrca, pfs, "nova-pfs-gbrca-hr"),
-  ...bind("niraparib", germlineBrca, os, "nova-os-gbrca-hr"),
+  ...bind("niraparib", germlineBrca, os, "nova-os-gbrca-hr").map(b => ({ ...b, regimen: recurrenceRegimen })),
   ...bind("niraparib", noGermlineBrca, pfs, "nova-pfs-nongbrca-hr"),
-  ...bind("niraparib", noGermlineBrca, os, "nova-os-nongbrca-hr", "nova-os-nongbrca-median"),
+  ...bind("niraparib", noGermlineBrca, os, "nova-os-nongbrca-hr", "nova-os-nongbrca-median").map(b => ({ ...b, regimen: recurrenceRegimen })),
   ...bind("olaparib", rechallengeBrca, pfs, "oreo-pfs-brca-hr", "oreo-pfs-brca-median"),
   ...bind("olaparib", rechallengeNonBrca, pfs, "oreo-pfs-nonbrca-hr", "oreo-pfs-nonbrca-median"),
   ...bind("ariel4", brcaRelapse, pfs, "ariel4-pfs-hr", "ariel4-pfs-median"),

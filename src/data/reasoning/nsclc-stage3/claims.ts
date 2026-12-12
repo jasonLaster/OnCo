@@ -1,6 +1,6 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
 import { bindings } from "./bindings";
-import { alk, sequential } from "./situations";
+import { alk, concurrent, sequential } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
 const imprecise = { imprecise: "The confidence interval includes no difference between groups." };
@@ -34,6 +34,13 @@ function literature(query: string, found: number, reading: string) {
     url: "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=" + encodeURIComponent(query) + "&format=json&resultType=core" };
 }
 
+/** The retrospective ALK study (Nassar and colleagues, J Thorac Oncol 2025) is quoted; it has no extracted result record. */
+const alkStudy = (text: string, url = "https://pubmed.ncbi.nlm.nih.gov/39260522/") => ({
+  direction: "supports" as const, inference: "observational-comparison" as const,
+  quote: { label: "Nassar and colleagues, consolidation ALK inhibitor study", url, text, checkedOn: on },
+});
+const alkConcurrent = { ...alk, nsclcCrt: ["after-concurrent-stable" as const] };
+
 export const claims: ClaimInput[] = [
   readout("pacific-os-12m", "In the PACIFIC three-year report, survival with durvalumab versus placebo was 83.1% versus 74.6% at one year and 57.0% versus 43.5% at three years.",
     {}, "rate-description", "pacific-os-36m"),
@@ -61,6 +68,31 @@ export const claims: ClaimInput[] = [
   readout("five-sequential", "After sequential chemoradiotherapy alone, the progression-free survival estimate favoured durvalumab but the interval included no benefit.",
     imprecise, "randomized-subgroup"),
   readout("five-severe", "Across both schedules, maximum grade three or four adverse events occurred in 26.9% with durvalumab and 23.9% with placebo.", {}, "rate-description"),
+  {
+    id: "siii-alk-tki-rwpfs", kind: "effect", situation: alkConcurrent, intervention: ["alectinib"], comparator: ["durvalumab"],
+    outcome: { endpoint: "progression-free-survival" },
+    statement: "In a retrospective study from 17 institutions, consolidation ALK inhibitors, mostly alectinib, were linked to longer real-world progression-free survival than durvalumab after concurrent chemoradiation. The hazard ratio was 0.12 and the median was not reached versus 11.3 months.",
+    evidence: [alkStudy("After adjusting for stage, age, and nodal status, median rwPFS was significantly longer for ALK TKI (rwPFS not reached, 95% confidence interval [CI]: 22.7- not reached) versus durvalumab (11.3 mo, 95% CI: 8.9-18.5, hazard ratio [HR]\u00a0= 0.12, 95% CI: 0.026-0.5, p-adjusted [p-adj]\u00a0= 0.006) or observation (7.2 mo, 95% CI: 3.4-10.6, HR\u00a0= 0.04, 95% CI: 0.009-0.2, p-adj < 0.0001)."),
+      alkStudy("We conducted a retrospective study using a multicenter study of 17 institutions globally."),
+      alkStudy("Within the ALK TKI cohort, 10 patients were treated with alectinib, 3 with crizotinib, and 1 each with lorlatinib and brigatinib.",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC12874404/")],
+  },
+  {
+    id: "siii-alk-tki-toxicity", kind: "safety", situation: alkConcurrent, intervention: ["alectinib"], comparator: ["durvalumab"],
+    outcome: { endpoint: "adverse-event" },
+    statement: "In the same retrospective study, grade three or higher treatment-related adverse events occurred in 27% of patients on ALK inhibitors and 6.7% of patients on durvalumab.",
+    evidence: [alkStudy("Grade greater than or equal to three trAEs occurred in 27% (n\u00a0= 4) of patients treated with ALK TKI and 6.7% of patients treated with durvalumab.")],
+  },
+  {
+    id: "siii-us-practice", kind: "practice", situation: { ...concurrent, driverAlteration: ["no-egfr-alk"] },
+    intervention: ["durvalumab"],
+    statement: "A Pan-Asian adaptation of the ESMO guideline recommends durvalumab for one year after concurrent chemoradiotherapy for EGFR wild-type stage III disease without progression. It records FDA approval without a tumour staining threshold and European approval at one percent staining or more.",
+    evidence: [{ direction: "supports", inference: "guideline", quote: {
+      label: "Pan-Asian adapted ESMO guideline, ESMO Open 2026, recommendation 5f",
+      url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13839690/", checkedOn: on,
+      text: "Durvalumab consolidation for 1 year (initiated within 42 days after the end of CRT) is recommended after concurrent CRT in patients with EGFR wild-type, stage III NSCLC without disease progression [I, A; ESMO-MCBS v2.0 score: 4; FDA approved, EMA approved for PD-L1 TC ≥1%].",
+    } }],
+  },
   {
     id: "siii-alk-gap", kind: "absence", situation: alk, intervention: ["alectinib"], comparator: ["durvalumab"],
     statement: "The searches found no reported randomised comparison of alectinib with durvalumab after definitive chemoradiotherapy for unresectable ALK-positive disease.",

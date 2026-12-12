@@ -75,4 +75,9 @@ export const defeaters: Defeater[] = [
     statement: "ATLANTIS tested a different dose of lurbinectedin with doxorubicin. Its negative result leaves the comparative survival effect of single-agent lurbinectedin unresolved.",
     basis: { result: "sclc-atlantis-os" },
   },
+  {
+    id: "sclc-dellphi301-rate-no-control", kind: "undercutting", status: "open", target: { claim: "sclc-dellphi301-response" },
+    statement: "The later randomised trial answered the survival question. The response rate of this dose cohort still has no concurrent comparison.",
+    basis: { result: "sclc-dellphi301-response" },
+  },
 ];

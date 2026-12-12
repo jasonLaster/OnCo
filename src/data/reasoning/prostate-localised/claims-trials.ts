@@ -96,7 +96,7 @@ export const trialClaims: ClaimInput[] = [
     evidence: [assigned("eortc22961-os", { prostateCpg: "EORTC enrolled locally advanced disease without a Cambridge split and randomised only after radiation and the initial six months of suppression." })],
   },
   {
-    id: "prostate-docetaxel-os", kind: "effect", situation: HIGH, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
+    id: "prostate-docetaxel-os", kind: "effect", regimen: "docetaxel-for-nonmetastatic-disease", situation: HIGH, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
     statement: "Longer STAMPEDE follow-up in nonmetastatic disease did not establish a survival benefit from adding docetaxel (hazard ratio 0.88, 95% CI 0.64 to 1.21).",
     evidence: [assigned("stampede-m0-docetaxel-os", { prostateCpg: "The nonmetastatic comparison included men with or without prostate radiation and did not select by Cambridge group.", imprecise: "The interval allows benefit or harm." })],
   },

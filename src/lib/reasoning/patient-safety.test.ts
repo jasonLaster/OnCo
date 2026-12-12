@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { graph } from "@/lib/graph";
 import { evaluateDecision, evidenceEligibility, optionSituations, type EvaluationContext } from "./decision";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "./eligibility";
 import {
-  assayResolvedPatient, CHECKPOINT_INHIBITORS, contraindicationAlertsFor, isIntensiveRegimen, optionDrugs, readDimensions, SAFETY_DIMENSIONS,
-  unreadFactsFor,
+  ANTHRACYCLINES, assayResolvedPatient, CHECKPOINT_INHIBITORS, contraindicationAlertsFor, FLUOROPYRIMIDINES, HER2_DIRECTED, ILD_LABELLED,
+  isIntensiveRegimen, optionDrugs, readDimensions, REGIMEN_COMPONENTS, SAFETY_DIMENSIONS, unreadFactsFor,
 } from "./patient-safety";
+import { interventionDrugs } from "./intervention";
 import { compareOptions, validatePlan } from "./reasoner";
 import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
 import { compareOptionsForBoard, tumorBoard, validateTrajectory } from "./tumor-board";
@@ -646,3 +648,144 @@ describe("treatment before surgery, for a patient stated unresectable (Wave 13A)
     }
   }, SLOW_MS);
 });
+
+/*
+ * Wave 14A. A sweep of every option of every model against every gate found regimen ids the gates could not see
+ * through (FLOT, FOLFIRI, FOLFOXIRI, 7+3, CPX-351), drugs missing from their class (daunorubicin, zanidatamab,
+ * sugemalimab, tislelizumab), the ILD fact read for three drug families only, and two false positives: trifluridine with
+ * tipiracil barred for a DPD-deficient patient, and venetoclax held in AML with an azole, where the label gives a dose.
+ */
+describe("regimens, classes and labels (Wave 14A)", () => {
+  const inside = (modelId: string, optionId: string) => optionSituations(model(modelId).options.find(o => o.id === optionId)!)[0];
+  const alertsOn = (modelId: string, optionId: string, fact: Record<string, string[]>, patient: Situation = inside(modelId, optionId)) =>
+    contraindicationAlertsFor(g, model(modelId), P({ ...patient, ...fact })).filter(a => a.option === optionId);
+  /** The gate's alert on an option with the fact stated, and none with it left open. */
+  function fires(modelId: string, optionId: string, fact: Record<string, string[]>, gate: string, patient: Situation = inside(modelId, optionId)) {
+    const alert = alertsOn(modelId, optionId, fact, patient).find(a => a.gate === gate);
+    expect(alert, `${gate} on ${optionId}`).toBeDefined();
+    expect(alertsOn(modelId, optionId, {}, patient).filter(a => a.gate === gate)).toEqual([]);
+    return alert!;
+  }
+
+  it("expands every regimen or combined formulation an option gives, into corpus drugs", () => {
+    const corpus = graph();
+    const isRegimen = (id: string) => /\b(?:regimen|formulation|fixed-dose combination)\b/i.test((corpus.get(id) as { modality?: string } | undefined)?.modality ?? "");
+    const given = new Set(decisionModels.flatMap(m => m.options.flatMap(o => interventionDrugs(o.intervention))));
+    const regimens = [...given].filter(isRegimen);
+    expect(regimens.filter(r => !(r in REGIMEN_COMPONENTS)), "regimens no gate can see into").toEqual([]);
+    for (const r of ["flot", "folfiri", "folfoxiri", "cytarabine-7-3", "cpx-351"]) expect(regimens).toContain(r);
+    // Relatlimab has no record of its own: the corpus holds it only as the fixed-dose combination with nivolumab.
+    for (const [r, parts] of Object.entries(REGIMEN_COMPONENTS)) {
+      for (const d of parts) if (d !== "relatlimab") expect(corpus.get(d)?.kind, `${r}: ${d}`).toBe("drug");
+    }
+    // Each component list is the corpus record's own.
+    expect(REGIMEN_COMPONENTS.flot).toEqual(["fluorouracil", "leucovorin", "oxaliplatin", "docetaxel"]);
+    expect(REGIMEN_COMPONENTS.folfiri).toEqual(["fluorouracil", "leucovorin", "irinotecan"]);
+    expect(REGIMEN_COMPONENTS["cpx-351"]).toEqual(["daunorubicin", "cytarabine"]);
+    // Every multi-drug option names drugs the classes know: none is left with only a regimen id.
+    for (const m of decisionModels) for (const o of m.options) {
+      for (const d of interventionDrugs(o.intervention)) if (d in REGIMEN_COMPONENTS) expect(optionDrugs(o), `${m.id}/${o.id}`).toEqual(expect.arrayContaining([...REGIMEN_COMPONENTS[d]]));
+    }
+    expect(isIntensiveRegimen(optionDrugs(model("aml-mds-treatment-decision").options.find(o => o.id === "aml-liposomal-chemotherapy")!))).toBe(true);
+  });
+
+  it("puts the gates on the regimens' drugs: DPYD, UGT1A1, neuropathy and the ejection fraction", () => {
+    for (const [m, o] of [["metastatic-colorectal-decision", "mcrc-raise"], ["metastatic-colorectal-decision", "mcrc-triplet"], ["gastric-gej-treatment-decision", "gge-flot"],
+      ["gastric-gej-treatment-decision", "gge-durvalumab"], ["oesophageal-treatment-decision", "oes-flot"]] as const) {
+      const a = fires(m, o, { dpydStatus: ["poor-metaboliser"] }, "dpyd-deficiency");
+      expect([a.severity, ...a.drugs], o).toEqual(["contraindicated", "fluorouracil"]);
+    }
+    for (const o of ["mcrc-raise", "mcrc-triplet"]) expect(fires("metastatic-colorectal-decision", o, { ugt1a1Genotype: ["homozygous-28"] }, "ugt1a1-homozygous").drugs).toEqual(["irinotecan"]);
+    expect(fires("gastric-gej-treatment-decision", "gge-flot", { baselineNeuropathy: ["grade-2-or-higher"] }, "neuropathy").drugs).toEqual(["oxaliplatin", "docetaxel"]);
+    for (const o of ["aml-midostaurin-chemotherapy", "aml-quizartinib-chemotherapy", "aml-liposomal-chemotherapy"]) {
+      const a = fires("aml-mds-treatment-decision", o, { cardiacFunction: ["lvef-reduced"] }, "cardiac-lvef");
+      expect(a.severity, o).toBe("hold");
+      expect(a.drugs, o).toContain("daunorubicin");
+    }
+    expect(ANTHRACYCLINES).toEqual(expect.arrayContaining(["daunorubicin", "idarubicin"]));
+  });
+
+  it("holds zanidatamab when the ejection fraction is reduced", () => {
+    expect(HER2_DIRECTED).toContain("zanidatamab");
+    const a = fires("biliary-tract-treatment-decision", "btc-zanidatamab", { cardiacFunction: ["lvef-reduced"] }, "cardiac-lvef");
+    expect([a.severity, ...a.drugs]).toEqual(["hold", "zanidatamab"]);
+  });
+
+  it("counts sugemalimab and tislelizumab as checkpoint inhibitors", () => {
+    for (const d of ["sugemalimab", "tislelizumab"]) expect(CHECKPOINT_INHIBITORS).toContain(d);
+    expect(fires("nsclc-stage3-decision", "siii-gem", { checkpointEligibility: ["ineligible"] }, "checkpoint-ineligible").severity).toBe("contraindicated");
+    expect(rowOf("nsclc-stage3-decision", P({ ...inside("nsclc-stage3-decision", "siii-gem"), checkpointEligibility: ["ineligible"] }), "siii-gem").eligibility).toBe("ineligible");
+    for (const [m, o] of [["nsclc-stage3-decision", "siii-gem"], ["oesophageal-treatment-decision", "oes-tisle"]] as const) {
+      expect(fires(m, o, { immuneHistory: ["solid-organ-transplant"] }, "transplant-autoimmune").severity, o).toBe("hold");
+    }
+    // oes-tisle is written on checkpointEligibility itself, so its own evidence rules it out, not a gate.
+    const tisle = P({ ...inside("oesophageal-treatment-decision", "oes-tisle"), checkpointEligibility: ["ineligible"] });
+    expect(rowOf("oesophageal-treatment-decision", tisle, "oes-tisle").eligibility).toBe("ineligible");
+  });
+
+  it("reads a history of ILD for every drug whose label warns of pneumonitis, once", () => {
+    for (const d of ["osimertinib", "abemaciclib", "palbociclib", "ribociclib", "alpelisib", "gemcitabine"]) expect(ILD_LABELLED).toContain(d);
+    const cases: [string, string, string][] = [
+      ["metastatic-nsclc-1l-decision", "opt-mnsclc-osimertinib", "osimertinib"], ["hr-positive-cdk46-adjuvant-decision", "opt-hrpos-abemaciclib", "abemaciclib"],
+      ["metastatic-hrpos-sequencing-decision", "mhrpos-alpelisib-after-ribociclib", "alpelisib"], ["biliary-tract-treatment-decision", "btc-gemcis", "gemcitabine"],
+    ];
+    for (const [m, o, drug] of cases) {
+      const a = fires(m, o, { priorIld: ["history-of-ild"] }, "ild-labelled");
+      expect([a.severity, ...a.drugs], o).toEqual(["warning", drug]);
+      expect(alertsOn(m, o, { priorIld: ["none"] }).filter(x => x.gate === "ild-labelled")).toEqual([]);
+    }
+    // A drug with no such warning draws nothing.
+    expect(alertsOn("hr-positive-cdk46-adjuvant-decision", "opt-hrpos-endocrine-alone", { priorIld: ["history-of-ild"] }).filter(x => x.gate === "ild-labelled")).toEqual([]);
+    // The measured atom and the stated fact are one fact: the plan says it once.
+    const egfr = P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["egfr-sensitizing"] });
+    const ild = (p: Situation, atoms: EvaluationContext["atoms"]) => validatePlan(g, model("metastatic-nsclc-1l-decision"), p, ["opt-mnsclc-osimertinib"], [], { atoms }).issues
+      .filter(x => (x.kind === "contraindication" || x.kind === "safety-warning") && /interstitial|priorIld/.test(x.detail));
+    expect(ild(P({ ...egfr, priorIld: ["history-of-ild"] }), { interstitialLungDisease: "history" })).toHaveLength(1);
+    expect(ild(egfr, { interstitialLungDisease: "history" }).map(x => x.severity)).toEqual(["warning"]);
+    expect(ild(egfr, { interstitialLungDisease: "active" }).map(x => x.severity)).toEqual(["error"]);
+    expect(specificDetails("hr-positive-cdk46-adjuvant-decision", inside("hr-positive-cdk46-adjuvant-decision", "opt-hrpos-abemaciclib"), "opt-hrpos-abemaciclib", { interstitialLungDisease: "active" }).join()).toMatch(/abemaciclib.*pulmonary review/);
+  });
+
+  it("holds capecitabine below a creatinine clearance of 30, and cautions between 30 and 59", () => {
+    const hold = fires("colon-adjuvant-decision", "opt-colon-capox-3m", { renalFunction: ["crcl-under-30"] }, "capecitabine-renal");
+    expect([hold.severity, ...hold.drugs]).toEqual(["hold", "capecitabine"]);
+    expect(hold.basis).toMatch(/section 4\.3/);
+    expect(fires("colon-adjuvant-decision", "opt-colon-capox-3m", { renalFunction: ["crcl-30-to-59"] }, "capecitabine-renal").severity).toBe("warning");
+    // One alert per gate: below 30, the hold speaks and the caution does not repeat it.
+    expect(alertsOn("colon-adjuvant-decision", "opt-colon-capox-3m", { renalFunction: ["crcl-under-30"] }).filter(a => a.gate === "capecitabine-renal")).toHaveLength(1);
+    // Where infusional fluorouracil may replace it, the option stays, with the caution.
+    const either = fires("rectal-neoadjuvant-decision", "rectal-short-course", { renalFunction: ["crcl-under-30"] }, "capecitabine-renal");
+    expect(either.severity).toBe("warning");
+    expect(either.detail).toMatch(/fluorouracil/);
+    expect(alertsOn("colon-adjuvant-decision", "opt-colon-capox-3m", { renalFunction: ["crcl-60-or-higher"] }).filter(a => a.gate === "capecitabine-renal")).toEqual([]);
+    expect(alertsOn("colon-adjuvant-decision", "opt-colon-capox-3m", { renalFunction: ["crcl-60-or-higher", "crcl-under-30"] }).filter(a => a.gate === "capecitabine-renal")).toEqual([]);
+  });
+
+  it("does not bar trifluridine with tipiracil for a DPD-deficient patient: DPD does not clear it", () => {
+    expect(FLUOROPYRIMIDINES).not.toContain("trifluridine-tipiracil");
+    const sunlight = inside("metastatic-colorectal-decision", "mcrc-sunlight");
+    expect(optionDrugs(model("metastatic-colorectal-decision").options.find(o => o.id === "mcrc-sunlight")!)).toContain("trifluridine-tipiracil");
+    expect(alertsOn("metastatic-colorectal-decision", "mcrc-sunlight", { dpydStatus: ["poor-metaboliser"] }, sunlight).filter(a => a.gate === "dpyd-deficiency")).toEqual([]);
+    const b = tumorBoard(g, model("metastatic-colorectal-decision"), P({ ...sunlight, dpydStatus: ["poor-metaboliser"] }));
+    expect(b.contraindicated.map(c => c.option)).not.toContain("mcrc-sunlight");
+  });
+
+  it("holds venetoclax with a strong CYP3A inhibitor in CLL, and gives the label's reduced dose in AML", () => {
+    const cll = fires("cll-treatment-decision", "cll-venetoclax-obinutuzumab", { cyp3a4Comedication: ["strong-inhibitor"] }, "drug-interaction-cyp3a4");
+    expect(cll.severity).toBe("hold");
+    expect(cll.detail).toMatch(/CLL\/SLL/);
+    for (const o of ["aml-venetoclax-azacitidine-unfit", "aml-venetoclax-low-dose-cytarabine"]) {
+      const aml = fires("aml-mds-treatment-decision", o, { cyp3a4Comedication: ["strong-inhibitor"] }, "drug-interaction-cyp3a4");
+      expect(aml.severity, o).toBe("warning");
+      expect(aml.detail, o).toMatch(/70 mg with posaconazole or 100 mg/);
+      const p = P({ ...inside("aml-mds-treatment-decision", o), cyp3a4Comedication: ["strong-inhibitor"] });
+      const issues = validatePlan(g, model("aml-mds-treatment-decision"), p, [o]).issues.filter(x => /venetoclax/.test(x.detail) && /CYP3A|cyp3a4/i.test(x.detail));
+      expect(issues.map(x => [x.kind, x.severity]), o).toEqual([["safety-warning", "warning"]]);
+      expect(tumorBoard(g, model("aml-mds-treatment-decision"), p).contraindicated.map(c => c.option)).not.toContain(o);
+    }
+  });
+});
+
+const rowOf = (m: string, p: Situation, id: string) => evaluateDecision(g, model(m), p).find(o => o.id === id)!;
+const specificDetails = (m: string, p: Situation, id: string, atoms: NonNullable<EvaluationContext["atoms"]>) =>
+  validatePlan(g, model(m), p, [id], [], { atoms }).issues.filter(x => x.kind === "contraindication" || x.kind === "safety-warning").map(x => x.detail);

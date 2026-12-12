@@ -1,17 +1,22 @@
 import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { BREAST_RT } from "../breast-radiotherapy/situations";
-import { PCR_AFTER_IO, RESIDUAL_AFTER_IO, RESIDUAL_AFTER_IO_BRCA, STAGE_II_III_TNBC } from "./situations";
+import { PCR_AFTER_IO, RESIDUAL_AFTER_IO, RESIDUAL_AFTER_IO_BRCA, RESIDUAL_WITHOUT_IO, RESIDUAL_WITHOUT_IO_BRCA, STAGE_II_III_TNBC } from "./situations";
 
 /**
- * Structured decision model for residual triple-negative breast cancer after neoadjuvant chemotherapy plus
+ * Structured decision model for triple-negative breast cancer after neoadjuvant chemotherapy, with or without
  * pembrolizumab. Links every adjuvant option directly to its supporting, opposing, and absence claims so
  * clinicians and modellers can query the exact evidence standing and untested combinations.
+ *
+ * The pembrolizumab, radiotherapy-timing and ctDNA options stay scoped to neoadjuvant immunotherapy. Capecitabine and
+ * olaparib also apply where the course before surgery was chemotherapy alone: that is the population CREATE-X and
+ * OlympiA randomized, and the hand-written decision aid (tnbc-after-chemotherapy) shows both cards whatever its
+ * pembrolizumab answer.
  */
 export const decisions: DecisionModelInput[] = [
   {
     id: "tnbc-residual-adjuvant-decision",
     title: "Adjuvant therapy for triple-negative breast cancer after neoadjuvant chemo-immunotherapy",
-    situation: { ...RESIDUAL_AFTER_IO, pathologicResponse: [...(RESIDUAL_AFTER_IO.pathologicResponse ?? []), "pcr"] },
+    situation: { ...RESIDUAL_AFTER_IO, pathologicResponse: [...(RESIDUAL_AFTER_IO.pathologicResponse ?? []), "pcr"], neoadjuvantImmunotherapy: ["given", "not-given"] },
     options: [
       {
         id: "opt-tnbc-adjuvant-pembrolizumab",
@@ -45,6 +50,8 @@ export const decisions: DecisionModelInput[] = [
           { ...RESIDUAL_AFTER_IO, pathologicResponse: ["residual-class-not-stated"] },
           // The decision aid can report RCB-II or III together without a subtype or node result.
           RESIDUAL_AFTER_IO,
+          // CREATE-X's own population: residual disease after neoadjuvant chemotherapy without immunotherapy.
+          RESIDUAL_WITHOUT_IO,
         ],
         intervention: ["capecitabine"],
         argumentsFor: [
@@ -65,7 +72,8 @@ export const decisions: DecisionModelInput[] = [
       {
         id: "opt-tnbc-adjuvant-olaparib",
         label: "Adjuvant olaparib (germline BRCA1/2 pathogenic variant)",
-        appliesTo: RESIDUAL_AFTER_IO_BRCA,
+        // OlympiA enrolled before neoadjuvant immunotherapy was standard, so its own population is the second branch.
+        appliesTo: [RESIDUAL_AFTER_IO_BRCA, RESIDUAL_WITHOUT_IO_BRCA],
         intervention: ["olaparib"],
         argumentsFor: [
           { claim: "olaparib-idfs-gbrca-residual-without-io", summary: "OlympiA IDFS benefit in germline BRCA residual TNBC." },

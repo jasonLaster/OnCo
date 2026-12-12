@@ -171,8 +171,19 @@ describe("regressions on the original differential witnesses", () => {
       expect(ids).not.toContain("re-resection");
       expect(ids).not.toContain("adjuvant");
     }
-    expect(report(t.id).mismatches).toMatchObject([{ kind: "shown-undetermined-as-eligible", cardId: "re-resection",
+    // Fitness for a second operation is not asked and not assumed. "re-resection" conditions the operation on a fitness
+    // assessment, so it is not definitive and the open dimension is not a mismatch; counted as definitive, it would be.
+    expect(report(t.id).mismatches).toEqual([]);
+    const adapter = TOOL_ADAPTERS[t.id]!;
+    const undone = diffToolAgainst({ graph: g, tool: t, models: decisionModels, adapter: { ...adapter, definitiveCards: [...adapter.definitiveCards, "re-resection"] } });
+    expect(undone.mismatches).toMatchObject([{ kind: "shown-undetermined-as-eligible", cardId: "re-resection",
       trigger: { t: ["t2", "t3"] }, missingDimensions: ["treatmentFitness"] }]);
+  });
+
+  it("finds no disagreement in the colorectal or TNBC aids, whose last differences were closed in Wave 14B", () => {
+    for (const id of ["colorectal-adjuvant-chemotherapy", "tnbc-after-chemotherapy"]) expect(report(id).mismatches, id).toEqual([]);
+    expect(all.mismatches).toBe(0);
+    expect(all.vectorsWithMismatch).toBe(0);
   });
 
   it("does not assume fitness for borderline pancreatic combination treatment", () => {

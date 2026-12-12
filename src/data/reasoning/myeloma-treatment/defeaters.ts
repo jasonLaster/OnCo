@@ -64,4 +64,19 @@ export const defeaters: Defeater[] = [
     statement: "The CAR-T trials have different controls and entry criteria. The single-arm bispecific studies cannot resolve which treatment gives better outcomes.",
     basis: { claim: "mm-no-bcma-head-to-head" },
   },
+  {
+    id: "mm-majestec-response-no-control", kind: "undercutting", status: "open", target: { claim: "mm-majestec-response" },
+    statement: "Every participant received teclistamab. The response rate has no concurrent comparison, so it cannot rank teclistamab against CAR-T or another bispecific antibody.",
+    basis: { result: "mm-majestec-orr" },
+  },
+  {
+    id: "mm-majestec-duration-no-control", kind: "undercutting", status: "open", target: { claim: "mm-majestec-duration" },
+    statement: "The time without progression has no concurrent comparison. It cannot show how long the same people would have gone without progression on another treatment.",
+    basis: { result: "mm-majestec-pfs" },
+  },
+  {
+    id: "mm-magnetismm-duration-no-control", kind: "undercutting", status: "open", target: { claim: "mm-magnetismm-duration" },
+    statement: "The time without progression has no concurrent comparison. It cannot show how long the same people would have gone without progression on another treatment.",
+    basis: { result: "mm-magnetismm-pfs" },
+  },
 ];

@@ -99,31 +99,23 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("registers thirty-four compiled aids beside the nine hand-written ones, each at its own route", () => {
+  it("registers thirty-eight compiled aids beside the nine hand-written ones, each at its own route", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "aml-mds-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gastric-gej-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
-      "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hr-positive-cdk46-adjuvant-decision",
+      "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision",
       "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision",
-      "myeloma-treatment-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
-      "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
+      "myeloma-treatment-decision", "neuroendocrine-treatment-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "sclc-treatment-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
-    expect(DECISION_TOOLS).toHaveLength(43);
-    // Every decision model is on /tools/, compiled or as one of the nine hand-written aids, except the models named here
-    // with what stops them:
-    // - sclc-treatment-decision: arguments added in Wave 13B; queued for /tools/ compilation in Wave 14.
-    // - nsclc-stage3-decision: siii-alk cites only the absence claim siii-alk-gap under uncertainties and carries no
-    //   argumentsFor or argumentsAgainst, so its compiled card carries no verbatim quotes until the slice cites a result
-    //   or guideline statement on it.
-    // - hodgkin-lymphoma-decision, thyroid-treatment-decision, neuroendocrine-treatment-decision: added in Wave 13;
-    //   queued for /tools/ compilation in Wave 14.
+    expect(DECISION_TOOLS).toHaveLength(47);
+    // - nsclc-stage3-decision: ALK option arguments added in Wave 14E; queued for /tools/ compilation in Wave 15.
+    // - pleural-mesothelioma-decision, all-treatment-decision: added in Wave 14; queued for /tools/ compilation in Wave 15.
     const notYet = [
-      "sclc-treatment-decision",
       "nsclc-stage3-decision",
-      "hodgkin-lymphoma-decision",
-      "thyroid-treatment-decision",
-      "neuroendocrine-treatment-decision",
+      "pleural-mesothelioma-decision",
+      "all-treatment-decision",
     ];
     expect(decisionModels.length - COMPILED_MODEL_IDS.length - notYet.length).toBe(CLASSIC_DECISION_TOOLS.length);
     for (const id of notYet) expect(COMPILED_MODEL_IDS).not.toContain(id);
@@ -145,6 +137,80 @@ describe("decision compiler: compiled aids", () => {
     }
   });
 
+  it("keeps graph identifiers out of aid questions, cards and source labels", () => {
+    for (const t of COMPILED_DECISION_TOOLS) {
+      const model = modelOf(t)!;
+      // Some option ids are ordinary clinical words like "boost" and "bevacizumab".
+      // Match complete slugs and camelCase dimensions so those words remain usable in trial quotes.
+      const ids = new Set([model.id, ...Object.keys(DIMENSIONS).filter(d => /[A-Z]/.test(d)), ...model.options.flatMap(o => [
+        ...o.argumentsFor.map(a => a.claim), ...o.argumentsAgainst.map(a => a.claim), ...o.uncertainties,
+        ...(o.id.includes("-") ? [o.id] : []),
+      ])]);
+      const prose = [
+        t.title, t.short, t.lede, ...t.questions, ...t.notes, ...t.links.map(l => l.label), ...t.sources.map(s => s.label),
+        ...t.inputs.flatMap(i => [i.label, i.hint, ...i.options.flatMap(o => [o.label, o.hint])]),
+        ...t.compiled!.unasked.flatMap(u => [u.label, u.reason]),
+        ...t.cards.flatMap(c => [c.title, c.meaning, ...c.quotes.flatMap(q => [q.text, q.grade, q.source.label])]),
+      ].join(" ");
+      expect(prose.match(/[\w-]+/g)?.filter(word => ids.has(word)), t.id).toEqual([]);
+    }
+  });
+
+  it("requires the induction drugs before showing the small-cell maintenance comparison", () => {
+    const t = toolById("sclc-treatment-decision")!;
+    const a = { setting: "maintenance", response: "stable", brain: "none", ecog: "0-1" };
+    const pair = ["sclc-lurbinectedin-maintenance", "sclc-atezolizumab-maintenance"];
+    expect(t.decide(a)).toEqual(pair);
+    for (const id of pair) {
+      expect(t.decide({ ...a, setting: "other-maintenance" })).not.toContain(id);
+      expect(t.compiled!.status({ ...a, setting: "unknown" })[id].eligibility).toBe("undetermined");
+    }
+  });
+
+  it("uses the named Hodgkin trial risk group when interpreting an interim PET scan", () => {
+    const t = toolById("hodgkin-lymphoma-decision")!;
+    const a = { setting: "eortc-f", stage: "early", age: "18-60", pet: "negative", bv: "none", checkpoint: "none", ecog: "0-1" };
+    expect(t.decide(a)).toEqual(["chl-omit-node-f", "chl-inrt-f"]);
+    expect(t.decide({ ...a, pet: "positive" })).toEqual(["chl-escalate", "chl-pet-positive-abvd"]);
+    expect(t.decide({ ...a, setting: "ghsg" })).toEqual(["chl-short-combined", "chl-omit-field"]);
+  });
+
+  it("limits radioactive iodine options to papillary and follicular thyroid cancer", () => {
+    const t = toolById("thyroid-treatment-decision")!;
+    const a = { phase: "after", surgery: "total", tumour: "t1b", nodes: "n0-nx", course: "stable", iodine: "unknown", prior: "none", ret: "unknown" };
+    for (const type of ["papillary", "follicular"]) {
+      expect(t.decide({ ...a, type })).toEqual(["thy-no-radioiodine", "thy-low-activity-radioiodine"]);
+    }
+    for (const type of ["medullary", "anaplastic"]) expect(t.decide({ ...a, type })).toEqual([GAP_CARD_ID]);
+  });
+
+  it("distinguishes a missing scan from a negative scan and leaves CABINET history open", () => {
+    const t = toolById("neuroendocrine-treatment-decision")!;
+    const a = { setting: "metastatic-first", site: "pancreas", grade: "g2", ki67: "middle", receptors: "unknown",
+      hormones: "no", octreotide: "other", prrt: "untreated", ecog: "0-1" };
+    const id = "net-first-line-dotatate";
+    expect(t.compiled!.status(a)[id].eligibility).toBe("undetermined");
+    expect(t.compiled!.status({ ...a, receptors: "positive" })[id].eligibility).toBe("applies");
+    expect(t.decide({ ...a, receptors: "mixed" })).not.toContain(id);
+    const later = { ...a, setting: "metastatic-growth", prrt: "treated" };
+    expect(t.compiled!.status(later)["net-pancreatic-cabozantinib"]).toMatchObject({
+      eligibility: "undetermined", dependsOn: [t.compiled!.unasked.find(u => u.dimension === "netCabinetPrior")!.label],
+    });
+  });
+
+  it("keeps resected stage IIB or IIC separate from advanced melanoma", () => {
+    const t = toolById("melanoma-io-decision")!;
+    const a = { stage: "ii", line: "adjuvant", primary: "cutaneous", braf: "unknown", prior: "none" };
+    expect(situationFor(modelOf(t)!, compiledToolConfig(t.id)!.questions, a)).toMatchObject({
+      clinicalStage: ["II"], phase: ["adjuvant-after-primary-surgery"], melanomaPrimary: ["cutaneous"],
+    });
+    expect(t.decide(a)).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...a, line: "first" })).toEqual([GAP_CARD_ID]);
+    for (const stage of ["iii", "iv"]) {
+      expect(t.decide({ ...a, stage, line: "first" })).toContain("opt-mel-first-nivo-ipi");
+    }
+  });
+
   it("makes each option a card that quotes its cited results word for word", () => {
     for (const t of COMPILED_DECISION_TOOLS) {
       const model = modelOf(t)!;
@@ -155,6 +221,7 @@ describe("decision compiler: compiled aids", () => {
         const claims = [...o.argumentsFor, ...o.argumentsAgainst].map((a) => g.claims.get(a.claim)!);
         const verbatim = new Set(claims.flatMap((c) => c.evidence.flatMap((l) => (l.quote ? [l.quote.text] : l.result ? [g.results.get(l.result)?.result.source.text ?? ""] : []))));
         for (const q of card.quotes) {
+          expect(q.text.trim().length, o.id).toBeGreaterThan(0);
           expect(verbatim.has(q.text), `${o.id}: ${q.text.slice(0, 60)}`).toBe(true);
           expect(q.source.url).toMatch(/^https:\/\//);
         }

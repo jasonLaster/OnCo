@@ -16,6 +16,8 @@ function comparison(intervention: string[], comparatorKind: ResultBindingInput["
     ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind, regimen }));
 }
 
+/** Said so this metastatic result is not read against the docetaxel trial in disease that had not spread. */
+export const lowVolumeRegimen = "docetaxel-for-low-volume-metastatic-disease";
 const docetaxel = comparison(["docetaxel"], "active");
 const abiraterone = comparison(["abiraterone"], "placebo");
 const stampede = comparison(["abiraterone"], "active");
@@ -40,9 +42,9 @@ export const bindings: ResultBindingInput[] = [
   { result: "stopcap-arpi-os", population: MHSPC, endpoint: os, ...stopcap, comparator: [], comparatorKind: "active" },
   ...docetaxel(MHSPC, os, "chaarted-os-2015", "chaarted-os-2018", "chaarted-os-10y"),
   ...docetaxel(HIGH_VOLUME, os, "chaarted-os-high-volume-2018", "chaarted-os-high-volume-10y"),
-  ...docetaxel(LOW_VOLUME, os, "chaarted-os-low-volume-2018"),
-  ...docetaxel(SYNCHRONOUS_LOW_VOLUME, os, "chaarted-os-synchronous-low-volume-10y"),
-  ...docetaxel(METACHRONOUS_LOW_VOLUME, os, "chaarted-os-metachronous-low-volume-10y"),
+  ...docetaxel(LOW_VOLUME, os, "chaarted-os-low-volume-2018").map(b => ({ ...b, regimen: lowVolumeRegimen })),
+  ...docetaxel(SYNCHRONOUS_LOW_VOLUME, os, "chaarted-os-synchronous-low-volume-10y").map(b => ({ ...b, regimen: lowVolumeRegimen })),
+  ...docetaxel(METACHRONOUS_LOW_VOLUME, os, "chaarted-os-metachronous-low-volume-10y").map(b => ({ ...b, regimen: lowVolumeRegimen })),
   ...abiraterone(LATITUDE, os, "latitude-os-final"),
   // STAMPEDE randomised high-risk nonmetastatic and metastatic hormone-naive disease together.
   ...stampede(PROSTATE, os, "stampede-abiraterone-os-2017"),

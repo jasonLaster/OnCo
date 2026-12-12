@@ -20,6 +20,12 @@ export const defeaters: Defeater[] = [
   limit("sequential-limit", "siii-five-sequential", "siii-five-sequential",
     "The sequential subgroup estimate was imprecise. The trial randomised consolidation treatment and did not randomise the chemotherapy and radiation schedule."),
   {
+    id: "siii-alk-retrospective", kind: "undercutting", status: "open", target: { claim: "siii-alk-tki-rwpfs" },
+    statement: "Treatment was not assigned at random, the groups were small and follow-up was short. The comparison cannot show that the ALK inhibitor caused the difference.",
+    basis: { quote: { checkedOn, label: "Nassar and colleagues, study limitations", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12874404/",
+      text: "This study faces limitations, including its retrospective design, small sample size, and limited follow-up time." } },
+  },
+  {
     id: "siii-ema", kind: "undercutting", status: "residual", target: { claim: "wave9h-pacific-pfs-hr-claim" },
     statement: "The European indication requires tumour staining on at least one percent of cells, although PACIFIC enrolled people regardless of staining.",
     basis: { quote: { checkedOn, label: "Paz-Ares and colleagues on the European restriction in PACIFIC", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",

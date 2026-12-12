@@ -1,5 +1,5 @@
 import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
-import { stopcap } from "./bindings";
+import { lowVolumeRegimen, stopcap } from "./bindings";
 import { DE_NOVO, HIGH_VOLUME, LATITUDE, LOW_VOLUME, MHSPC } from "./situations";
 
 // Hormone-sensitive metastatic disease. Every comparison adds a drug to ADT; triplets add it to ADT and docetaxel.
@@ -41,7 +41,7 @@ export const mhspcClaims: ClaimInput[] = [
     evidence: [subgroup("chaarted-os-high-volume-10y")],
   },
   {
-    id: "mprost-chaarted-low-volume", kind: "effect", situation: LOW_VOLUME, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
+    id: "mprost-chaarted-low-volume", kind: "effect", regimen: lowVolumeRegimen, situation: LOW_VOLUME, outcome: outcome("overall-survival"), intervention: ["docetaxel"],
     statement: "CHAARTED showed no survival benefit from docetaxel in low-volume disease (hazard ratio 1.04, 95% CI 0.70 to 1.55); at ten years the estimate was 0.78 (0.51 to 1.18) when metastases were present at diagnosis and 1.72 (0.997 to 2.98) when they followed earlier local treatment.",
     evidence: [
       subgroup("chaarted-os-low-volume-2018", { imprecise: "The interval spans benefit and harm, so it neither shows nor excludes a modest effect." }),

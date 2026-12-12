@@ -1,0 +1,73 @@
+import { describe, expect, it } from "vitest";
+import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { allTreatment } from "@/data/reasoning/all-treatment";
+import { e1910, eliana, phFirstB, relapsed, relapsedPhNegative, tAdult, tYoung } from "@/data/reasoning/all-treatment/situations";
+import papers from "@/data/spikes/all-treatment-papers";
+import { graph } from "@/lib/graph";
+import { evaluateDecision } from "./decision";
+import { compareOptions } from "./reasoner";
+import type { Situation } from "./situation";
+
+const reasoning = argumentGraph();
+const decision = decisionModels.find(model => model.id === "all-treatment-decision")!;
+const options = (patient: Situation) => new Map(evaluateDecision(reasoning, decision, patient).map(option => [option.id, option]));
+
+describe("Acute lymphoblastic leukaemia trial reasoning", () => {
+  it("links every paper to its trial and traces each binding to a leukaemia cohort", () => {
+    for (const paper of papers.entities) {
+      if (paper.kind !== "paper") continue;
+      expect(paper.trials?.length, paper.id).toBeGreaterThan(0);
+      for (const trial of paper.trials ?? []) {
+        expect(graph().get(trial), trial).toHaveProperty("keyPapers", expect.arrayContaining([paper.id]));
+      }
+    }
+    for (const { result } of allTreatment.bindings) {
+      expect(reasoning.results.get(result)?.result, result).toHaveProperty("cohort", expect.stringMatching(/^all-/));
+    }
+  });
+
+  it("keeps Philadelphia status, residual disease and age limits distinct", () => {
+    expect(options(e1910).get("all-blina-consolidation")?.eligibility).toBe("applies");
+    expect(options({ ...e1910, allMrd: ["positive"] }).get("all-blina-consolidation")?.eligibility).toBe("ineligible");
+    expect(options({ ...relapsedPhNegative, allAge: ["32-to-65"] }).get("all-tisa")?.eligibility).toBe("ineligible");
+    expect(options({ ...eliana, allAge: ["3-to-17"] }).get("all-tisa")?.eligibility).toBe("applies");
+    expect(options({ ...relapsed, allAge: ["32-to-65"] }).get("all-blina-relapse"))
+      .toMatchObject({ eligibility: "undetermined", missingDimensions: ["allPhStatus"] });
+    expect(options({ ...phFirstB, allPhStatus: ["ph-negative"] }).get("all-ponatinib-chemo")?.eligibility).toBe("ineligible");
+    expect(options({ ...tYoung, allAge: ["3-to-17"] }).get("all-nelarabine-adult")?.eligibility).toBe("ineligible");
+    expect(options({ ...tAdult, allAge: ["32-to-65"] }).get("all-nelarabine-young")?.eligibility).toBe("ineligible");
+  });
+
+  it("marks every single-group option with an open doubt about the missing comparison", () => {
+    const dalba = options({ ...phFirstB, allAge: ["32-to-65"] }).get("all-dasatinib-blina")!;
+    expect(dalba.openDefeaters).toContain("all-dalba-no-control");
+    expect(options({ ...relapsed, allAge: ["32-to-65"] }).get("all-brexu")!.openDefeaters).toContain("all-zuma3-no-control");
+    expect(options({ ...eliana, allAge: ["3-to-17"] }).get("all-tisa")!.openDefeaters).toContain("all-eliana-no-control");
+  });
+
+  it("never ranks two relapse products without a direct trial", () => {
+    const pairs = compareOptions(reasoning, decision, { ...relapsedPhNegative, allAge: ["32-to-65"] }).pairs;
+    for (const [a, b] of [["all-blina-relapse", "all-inotuzumab"], ["all-inotuzumab", "all-brexu"]]) {
+      expect(pairs.find(pair => [pair.a, pair.b].includes(a) && [pair.a, pair.b].includes(b)))
+        .toMatchObject({ relation: "incomparable", claims: [] });
+    }
+  });
+
+  it("gives every option a reason and keeps liver injury against inotuzumab", () => {
+    for (const option of decision.options) {
+      const for_ = (option.argumentsFor ?? []).map(argument => argument.claim);
+      const against = (option.argumentsAgainst ?? []).map(argument => argument.claim);
+      expect(for_.length + against.length, option.id).toBeGreaterThan(0);
+      expect(for_.filter(claim => against.includes(claim)), option.id).toEqual([]);
+    }
+    const inotuzumab = decision.options.find(option => option.id === "all-inotuzumab")!;
+    expect(inotuzumab.argumentsAgainst?.map(argument => argument.claim)).toEqual(["all-inovate-vod", "all-inovate-vod-hsct"]);
+  });
+
+  it("uses the final analyses in place of the earlier ones", () => {
+    expect(reasoning.supersededBy("all-inovate-os-early")).toBe("all-inovate-os");
+    expect(reasoning.supersededBy("all-inovate-vod-early")).toBe("all-inovate-vod");
+    expect(reasoning.supersededBy("all-dalba-os-early")).toBe("all-dalba-os");
+    expect(reasoning.supersededBy("all-dalba-dfs-early")).toBe("all-dalba-dfs");
+  });
+});

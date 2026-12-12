@@ -9,7 +9,7 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "ovrec-mirasol-pfs-assessment", kind: "undermining", status: "residual", target: { claim: "ovrec-mirasol-pfs" },
-    statement: "Progression was assessed by the investigators, and the main report gives no overall hazard ratio for it. The medians and the prespecified test carry the comparison.",
+    statement: "Progression was assessed by the investigators, and the journal abstract states no overall hazard ratio for it. The hazard ratio comes from a later systematic review and the trial registry, which give slightly different figures.",
     basis: { result: "ovrec-mirasol-pfs-test" },
   },
   {
@@ -51,6 +51,11 @@ export const defeaters: Defeater[] = [
     id: "ovrec-gog213-surgery-selection", kind: "undercutting", status: "residual", target: { claim: "ovrec-gog213-surgery-os" },
     statement: "The trial relied on the surgeon's judgement of resectability rather than a validated score. A trial that selected people by a positive AGO score found a survival benefit from surgery.",
     basis: { claim: "ovrec-desktop3-os" },
+  },
+  {
+    id: "ovrec-soc1-interim-survival", kind: "undercutting", status: "residual", target: { claim: "ovrec-soc1-pfs" },
+    statement: "Longer time without progression did not establish longer survival: the interim survival analysis of the same trial did not show a difference.",
+    basis: { claim: "ovrec-soc1-os" },
   },
   {
     id: "ovrec-solo2-later-parp-use", kind: "undercutting", status: "residual", target: { claim: "ovrec-solo2-os" },

@@ -4,6 +4,7 @@
  */
 import { graph } from "./graph";
 import { KIND_META } from "./kinds";
+import { EVIDENCE_PAPER_TAG, isEvidencePaper } from "./evidence-papers";
 import { recordWeight } from "./search-rank";
 import { type Entity } from "./schema";
 import type { SemanticDoc } from "./semantic";
@@ -57,7 +58,7 @@ export function semanticDocs(): SemanticDoc[] {
     // Provenance weight shared with Ask's word search (search-rank.ts recordWeight): registry-ingested records 0.6;
     // biomarker readouts, generated gene pages and wave 4 subtypes 0.7 (measured 23 to 25 Sept 2026 against the Ask
     // OnCo extractive floor; wave 4 arriving at weight 1 took recall 0.416 to 0.403).
-    const weight = recordWeight(e.kind, e.tags);
+    const weight = recordWeight(e.kind, isEvidencePaper(e.id) ? [...e.tags, EVIDENCE_PAPER_TAG] : e.tags);
     return { id: e.id, kind: e.kind, text: semanticText(e, names), ...(weight !== 1 ? { weight } : {}) };
   });
 }

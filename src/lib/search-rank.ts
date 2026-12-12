@@ -64,6 +64,10 @@ export function recordWeight(kind: string, tags: readonly string[] | string): nu
   // weight the 174 of them took extractive recall from 0.4346 to 0.4246, below the floor, and flattened the concept
   // index's inverse document frequency for those words. The fix is the weight, not the bar (src/lib/ask.test.ts).
   if (kind === "year") return 0.5;
+  // A reasoning slice's evidence paper (src/lib/evidence-papers.ts marks it) reports a trial the corpus already holds
+  // records for. At full weight 16 of them entered Ask's top sixes and took extractive recall from 0.4293 to 0.4085.
+  // The year records' weight, for the year records' reason. An exact name still finds one.
+  if (t.includes("slicepaper")) return 0.5;
   // Rare-disease records (src/data/rare) are not about cancer, and share its vocabulary: mTOR, inhibitor, phase 3. At full
   // weight the first 90 took extractive recall to 0.4247, below its floor. An exact name still finds them.
   if (t.includes("rare-disease")) return 0.5;

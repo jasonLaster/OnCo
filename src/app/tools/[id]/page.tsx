@@ -7,6 +7,7 @@ import { routeFor } from "@/lib/schema";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { clientTool, DECISION_TOOLS, TONE_CLASS, TONE_ICON, TONE_LABEL, toolById, toolRoute } from "@/lib/decision-tools";
 import { buildCardEvidenceMeta } from "@/lib/reasoning/decision-compiler";
+import { toolProofHandles } from "@/lib/reasoning/proof-handle";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CancerIcon } from "@/components/CancerIcon";
@@ -21,7 +22,8 @@ import { ToolGlyph } from "@/components/ToolGlyph";
  *
  * The argument graph is read here, on the server, and only its compact results cross to the browser: the tool as
  * JSON (`clientTool`) and each card's evidence standing (`buildCardEvidenceMeta`): GRADE certainty, traced figures,
- * open caveats, papers and running trials. The same bar is printed under every statement below.
+ * open caveats, papers and running trials. The same bar is printed under every statement below, where each card also
+ * links its verified proof bundle by Merkle root (src/lib/reasoning/proof-handle.ts); that handle stays on the server.
  */
 export function generateStaticParams() {
   return DECISION_TOOLS.map((t) => ({ id: t.id }));
@@ -40,6 +42,8 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
   const c = graph().must(tool.cancerId);
   const model = tool.compiled ? decisionModels.find((m) => m.id === tool.compiled!.model) : undefined;
   const evidence = buildCardEvidenceMeta(argumentGraph(), tool.id, tool.cards.map((card) => card.id), model);
+  // Server-only: each card's verified proof root. Passed to the printed statements below, never to DecisionToolView.
+  const proofs = toolProofHandles(tool.id, tool.cards.map((card) => card.id));
   return (
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Decision aids", href: "/tools/" }, { label: tool.short, href: toolRoute(tool.id) }]} />
@@ -71,7 +75,7 @@ export default async function ToolPage({ params }: { params: Promise<{ id: strin
                   ))}
                 </div>
                 <p className="mt-3 text-[15px] leading-relaxed text-foreground/90"><span className="font-medium">What this means: </span>{card.meaning}</p>
-                <CardEvidenceProvenance meta={evidence[card.id]} />
+                <CardEvidenceProvenance meta={evidence[card.id]} proof={proofs[card.id]} />
                 {card.questions && card.questions.length > 0 && <ul className="mt-2 text-sm list-disc ps-5 space-y-0.5 text-foreground/85">{card.questions.map((qq, i) => <li key={i}>{qq}</li>)}</ul>}
                 {card.links && card.links.length > 0 && <div className="mt-3 flex flex-wrap gap-1.5">{card.links.map((l) => <Link key={l.href} href={l.href} className="chip border bg-card border-border hover:bg-foreground/5 text-xs">{l.label}</Link>)}</div>}
               </li>

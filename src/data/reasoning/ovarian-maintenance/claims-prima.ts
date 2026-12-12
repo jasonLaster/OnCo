@@ -1,6 +1,7 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { response, wildType, withHrd, withMutation, withoutHrd } from "./situations";
+import { firstLineRegimen } from "./bindings";
 
 const intervention = ["niraparib"];
 const pfs = { endpoint: "progression-free-survival", timeOrigin: "randomization" } as const;
@@ -27,7 +28,7 @@ export const primaClaims: ClaimInput[] = [
     ],
   },
   {
-    id: "ovarian-prima-os", kind: "effect", intervention, situation: response, outcome: os,
+    id: "ovarian-prima-os", kind: "effect", regimen: firstLineRegimen, intervention, situation: response, outcome: os,
     statement: "PRIMA found no overall survival advantage for niraparib over placebo at final analysis (median 46.6 versus 48.8 months, hazard ratio 1.01, 95% CI 0.84 to 1.23).",
     evidence: [{ result: "prima-os-final", direction: "supports", inference: "randomized-comparison", applicability: { imprecise: uncertain } }],
   },
@@ -51,12 +52,12 @@ export const primaClaims: ClaimInput[] = [
   updated("negative", withoutHrd(response),
     "In repair-proficient PRIMA patients, the updated hazard ratio for progression or death with niraparib versus placebo was 0.67 (95% CI 0.50 to 0.89)."),
   {
-    id: "ovarian-prima-os-hrd", kind: "effect", intervention, situation: withHrd(response), outcome: os,
+    id: "ovarian-prima-os-hrd", kind: "effect", regimen: firstLineRegimen, intervention, situation: withHrd(response), outcome: os,
     statement: "In HRD-positive PRIMA patients, the hazard ratio for death with niraparib versus placebo was 0.95 (95% CI 0.70 to 1.29), with no formal test after the overall result.",
     evidence: [{ result: "prima-os-hrd", direction: "supports", inference: "randomized-subgroup", applicability: { analysis: exploratory, imprecise: uncertain } }],
   },
   {
-    id: "ovarian-prima-os-negative", kind: "effect", intervention, situation: withoutHrd(response), outcome: os,
+    id: "ovarian-prima-os-negative", kind: "effect", regimen: firstLineRegimen, intervention, situation: withoutHrd(response), outcome: os,
     statement: "In repair-proficient PRIMA patients, there was no clear survival advantage with niraparib versus placebo (hazard ratio 0.93, 95% CI 0.69 to 1.26).",
     evidence: [{ result: "prima-os-negative", direction: "supports", inference: "randomized-subgroup",
       applicability: { analysis: exploratory, imprecise: uncertain, subgroup: "This group was outside the formal survival testing sequence." } }],

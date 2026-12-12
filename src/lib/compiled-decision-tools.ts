@@ -1,6 +1,6 @@
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import type { DecisionTool, ToolCard, ToolSource } from "@/lib/decision-tool-core";
-import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer } from "@/lib/reasoning/decision-compiler";
+import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer, type CompiledQuestion } from "@/lib/reasoning/decision-compiler";
 
 /**
  * DECISION AIDS COMPILED FROM THE ARGUMENT GRAPH.
@@ -15,8 +15,21 @@ import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer } f
 
 const ASOF = "2026-12-11";
 const REPO = "https://github.com/judegomila/OnCo/blob/main/src/data/reasoning";
-const model = (slice: string, id: string): ToolSource => ({ label: `OnCo decision model ${id}, compiled from the argument graph (src/data/reasoning/${slice}/decision.ts)`, url: `${REPO}/${slice}/decision.ts` });
+const model = (slice: string, id: string): ToolSource => {
+  const source = decisionModels.find(m => m.id === id);
+  if (!source) throw new Error(`No decision model ${id}`);
+  return { label: `OnCo decision model — ${source.title}`, url: `${REPO}/${slice}/decision.ts` };
+};
 const NOT_KNOWN: CompiledAnswer = { value: "unknown", label: "Not known yet", hint: "Options that turn on this answer show as depending on it." };
+const ECOG: CompiledQuestion = {
+  id: "ecog", label: "ECOG performance status", hint: "Your team's score for how much the illness limits your daily activities.", icon: "watch",
+  options: [
+    { value: "0-1", label: "0 or 1", set: { performanceStatus: ["0-1"] } },
+    { value: "2", label: "2", set: { performanceStatus: ["2"] } },
+    { value: "3-4", label: "3 or 4", set: { performanceStatus: ["3-4"] } },
+    NOT_KNOWN,
+  ],
+};
 const LEDE_END = "Educational aid to prepare for a conversation with your team, not advice.";
 
 const CONFIGS: Record<string, CompileConfig> = {
@@ -870,8 +883,15 @@ const CONFIGS: Record<string, CompileConfig> = {
     icon: "trend",
     guideline: model("melanoma-io", "melanoma-io-decision"),
     questions: [
-      { id: "line", label: "Line of treatment for advanced melanoma", icon: "clock", options: [
-        { value: "first", label: "First treatment", set: { phase: ["metastatic-first-line"] } },
+      { id: "stage", label: "Stage of melanoma", hint: "For stage IIB or IIC after surgery, see the KEYNOTE-716 trial linked below. This aid covers advanced melanoma.", icon: "layers", options: [
+        { value: "ii", label: "Stage IIB or IIC, completely removed by surgery", set: { clinicalStage: ["II"] } },
+        { value: "iii", label: "Stage III that cannot be removed by surgery", set: { clinicalStage: ["III"] } },
+        { value: "iv", label: "Stage IV", set: { clinicalStage: ["IV"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "line", label: "Where you are in treatment", icon: "clock", options: [
+        { value: "adjuvant", label: "After surgery to remove all the melanoma", set: { phase: ["adjuvant-after-primary-surgery"] } },
+        { value: "first", label: "First treatment for advanced melanoma", set: { phase: ["metastatic-first-line"] } },
         { value: "later", label: "After the first treatment stopped working", set: { phase: ["metastatic-later-line"] } },
         NOT_KNOWN,
       ] },
@@ -907,6 +927,7 @@ const CONFIGS: Record<string, CompileConfig> = {
     links: [
       { label: "Melanoma", href: "/cancers/melanoma/" },
       { label: "Melanoma decisions", href: "/cancers/melanoma/decisions/" },
+      { label: "KEYNOTE-716 for stage IIB or IIC after surgery", href: "/trials/keynote-716/" },
       { label: "Nivolumab", href: "/drugs/nivolumab/" },
       { label: "Ipilimumab", href: "/drugs/ipilimumab/" },
       { label: "Dabrafenib", href: "/drugs/dabrafenib/" },
@@ -2091,6 +2112,297 @@ const CONFIGS: Record<string, CompileConfig> = {
       { label: "Ibrutinib", href: "/drugs/ibrutinib/" },
       { label: "Brexucabtagene autoleucel", href: "/drugs/brexucabtagene-autoleucel/" },
       { label: "Pirtobrutinib", href: "/drugs/pirtobrutinib/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "sclc-treatment-decision": {
+    cancerId: "sclc",
+    entityIds: ["sclc", "limited-stage-sclc", "extensive-stage-sclc"],
+    title: "Small-cell lung cancer treatment by stage and response to chemotherapy",
+    short: "Small-cell lung cancer treatment",
+    lede: `See which trials studied treatment for limited or extensive-stage small-cell lung cancer, follow-up with brain scans and treatment if the cancer grows again. Each option quotes its sources and explains how certain the evidence is. ${LEDE_END}`,
+    icon: "layers",
+    guideline: model("sclc-treatment", "sclc-treatment-decision"),
+    questions: [
+      { id: "setting", label: "Which treatment decision are you facing?", icon: "clock", options: [
+        { value: "local", label: "Limited stage, planning chemotherapy and chest radiotherapy together", cancer: "limited-stage-sclc", set: { sclcTreatmentPoint: ["initial-local-treatment"] } },
+        { value: "consolidation", label: "Limited stage, after chemotherapy and chest radiotherapy given together", cancer: "limited-stage-sclc", set: { sclcTreatmentPoint: ["after-concurrent-chemoradiotherapy"] } },
+        { value: "first", label: "Extensive stage, choosing the first treatment", cancer: "extensive-stage-sclc", set: { phase: ["metastatic-first-line"] } },
+        { value: "maintenance", label: "Extensive stage, after atezolizumab with carboplatin and etoposide", cancer: "extensive-stage-sclc", set: { phase: ["metastatic-maintenance"], sclcTreatmentPoint: ["after-atezolizumab-induction"] }, drugs: ["atezolizumab", "carboplatin", "etoposide"] },
+        { value: "other-maintenance", label: "Extensive stage, considering maintenance after a different first treatment", cancer: "extensive-stage-sclc", set: { phase: ["metastatic-maintenance"] } },
+        { value: "second", label: "Cancer grew after one course of treatment with platinum chemotherapy", set: { phase: ["metastatic-later-line"], sclcPriorLines: ["one"] } },
+        { value: "later", label: "Cancer grew after two or more treatments, including platinum chemotherapy", set: { phase: ["metastatic-later-line"], sclcPriorLines: ["two-or-more"] } },
+        { ...NOT_KNOWN, priorUnknown: true },
+      ] },
+      { id: "response", label: "Response to platinum chemotherapy", hint: "Use the assessment from your team after treatment with cisplatin or carboplatin.", icon: "trend", options: [
+        { value: "response", label: "Complete or partial response", set: { platinumResponse: ["complete-or-partial"] } },
+        { value: "clear", label: "No evidence of disease", set: { platinumResponse: ["no-evidence-of-disease"] } },
+        { value: "stable", label: "Stable disease", set: { platinumResponse: ["stable"] } },
+        { value: "progressed", label: "The cancer grew or came back", set: { platinumResponse: ["progressed"] } },
+        { value: "unknown", label: "Not treated yet or result unknown" },
+      ] },
+      { id: "brain", label: "Spread to the brain", icon: "scan", options: [
+        { value: "none", label: "None seen on scans", set: { cnsMetastasisStatus: ["none"] } },
+        { value: "treated", label: "Treated and stable", set: { cnsMetastasisStatus: ["stable-treated"] } },
+        { value: "active", label: "Untreated or growing", set: { cnsMetastasisStatus: ["active-untreated", "active-progressing"] } },
+        NOT_KNOWN,
+      ] },
+      ECOG,
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Which stage and treatment group best match my situation?",
+      "What did my latest scans show, and how does that affect the next step?",
+      "What are the benefits and risks of preventive radiation to the brain compared with regular MRI scans alone?",
+    ],
+    notes: [
+      "Count different treatment plans, even if each plan included several cycles of the same drugs.",
+      "The aid separates trials of the first treatment from trials of maintenance treatment and treatment after the cancer grew.",
+    ],
+    links: [
+      { label: "Small-cell lung cancer", href: "/cancers/sclc/" },
+      { label: "Limited-stage disease", href: "/cancers/limited-stage-sclc/" },
+      { label: "Extensive-stage disease", href: "/cancers/extensive-stage-sclc/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "hodgkin-lymphoma-decision": {
+    cancerId: "hodgkin-lymphoma",
+    entityIds: ["hodgkin-lymphoma"],
+    title: "Classical Hodgkin lymphoma treatment by stage, PET scan result and earlier treatment",
+    short: "Classical Hodgkin lymphoma treatment",
+    lede: `Explore trials of chemotherapy with or without radiotherapy, treatment after a PET scan and options after a stem cell transplant or if the lymphoma comes back. Each card shows what the trial found and how certain the evidence is. ${LEDE_END}`,
+    icon: "scan",
+    guideline: model("hodgkin-lymphoma", "hodgkin-lymphoma-decision"),
+    questions: [
+      { id: "setting", label: "Treatment setting and risk group", hint: "GHSG and EORTC are study groups that use different definitions of early-stage risk. Ask your team which applies. An autologous transplant uses your own stem cells.", icon: "clock", options: [
+        { value: "ghsg", label: "Early stage, favourable by GHSG criteria", set: { chlSetting: ["ghsg-favourable"] } },
+        { value: "eortc-f", label: "Early stage, favourable by EORTC criteria", set: { chlSetting: ["eortc-favourable"] } },
+        { value: "eortc-u", label: "Early stage, unfavourable by EORTC criteria", set: { chlSetting: ["eortc-unfavourable"] } },
+        { value: "first", label: "Advanced stage, before the first treatment", set: { chlSetting: ["advanced-untreated"] } },
+        { value: "abvd", label: "Advanced stage, after starting ABVD chemotherapy", set: { chlSetting: ["advanced-after-abvd"] } },
+        { value: "high-risk", label: "High risk of relapse after an autologous transplant", set: { chlSetting: ["high-risk-post-asct"] } },
+        { value: "relapse", label: "Lymphoma came back after an autologous transplant", set: { chlSetting: ["relapse-after-asct"] } },
+        { value: "ineligible", label: "Lymphoma came back or did not respond, and an autologous transplant is unsuitable", set: { chlSetting: ["relapsed-asct-ineligible"] } },
+        { value: "other", label: "Another setting", set: { chlSetting: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "stage", label: "Stage at diagnosis", icon: "layers", options: [
+        { value: "early", label: "Stage I or II", set: { clinicalStage: ["I", "II"] } },
+        { value: "advanced", label: "Stage III or IV", set: { clinicalStage: ["III", "IV"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "age", label: "Age in years at this treatment decision", icon: "age", options: [
+        { value: "under-12", label: "Under 12", set: { chlAge: ["under-12"] } },
+        { value: "12-14", label: "12 to 14", set: { chlAge: ["12-14"] } },
+        { value: "15", label: "15", set: { chlAge: ["15"] } },
+        { value: "16-17", label: "16 or 17", set: { chlAge: ["16-17"] } },
+        { value: "18-60", label: "18 to 60", set: { chlAge: ["18-60"] } },
+        { value: "61-70", label: "61 to 70", set: { chlAge: ["61-70"] } },
+        { value: "71-75", label: "71 to 75", set: { chlAge: ["71-75"] } },
+        { value: "over-75", label: "Over 75", set: { chlAge: ["over-75"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "pet", label: "PET scan after two cycles of ABVD", hint: "Use your team's interpretation of the scan for the treatment plan you are following.", icon: "scan", options: [
+        { value: "negative", label: "Negative", set: { chlPetAfterAbvd: ["negative"] } },
+        { value: "positive", label: "Positive", set: { chlPetAfterAbvd: ["positive"] } },
+        { value: "none", label: "No scan at that point", set: { chlPetAfterAbvd: ["not-assessed"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "bv", label: "Earlier treatment with brentuximab vedotin", icon: "bag", options: [
+        { value: "none", label: "Never given", set: { chlPriorBv: ["none"] } },
+        { value: "response", label: "Given and the lymphoma responded", set: { chlPriorBv: ["responded"] } },
+        { value: "no-response", label: "Given and the lymphoma did not respond", set: { chlPriorBv: ["did-not-respond"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "checkpoint", label: "Earlier treatment with a checkpoint inhibitor, such as nivolumab or pembrolizumab", icon: "bag", options: [
+        { value: "none", label: "Never given", set: { chlPriorCheckpoint: ["none"] } },
+        { value: "given", label: "Given before", set: { chlPriorCheckpoint: ["exposed"] } },
+        NOT_KNOWN,
+      ] },
+      ECOG,
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Which risk group did my team use to plan treatment?",
+      "How would the PET result change the rest of my treatment?",
+      "Which side effects could affect me years later, and how can we reduce those risks?",
+    ],
+    notes: [
+      "The age groups reflect which trials enrolled people of that age.",
+      "For lymphoma that came back, the aid asks about earlier drugs because the trials differed in which previous treatments they allowed.",
+    ],
+    links: [
+      { label: "Hodgkin lymphoma", href: "/cancers/hodgkin-lymphoma/" },
+      { label: "Hodgkin lymphoma decisions", href: "/cancers/hodgkin-lymphoma/decisions/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "thyroid-treatment-decision": {
+    cancerId: "thyroid",
+    entityIds: ["thyroid", "papillary-thyroid-cancer", "follicular-thyroid-cancer", "medullary-thyroid-cancer"],
+    title: "Thyroid cancer treatment after surgery or when the cancer grows",
+    short: "Thyroid cancer treatment",
+    lede: `Explore the evidence for radioactive iodine after surgery and targeted drugs for papillary, follicular or medullary thyroid cancer. The aid uses the cancer type on your pathology report to show which trials may fit. ${LEDE_END}`,
+    icon: "shape",
+    guideline: model("thyroid-treatment", "thyroid-treatment-decision"),
+    questions: [
+      { id: "type", label: "Type of thyroid cancer on the pathology report", icon: "shape", options: [
+        { value: "papillary", label: "Papillary", cancer: "papillary-thyroid-cancer" },
+        { value: "follicular", label: "Follicular", cancer: "follicular-thyroid-cancer" },
+        { value: "medullary", label: "Medullary", cancer: "medullary-thyroid-cancer" },
+        { value: "anaplastic", label: "Anaplastic (outside this aid)", cancer: "anaplastic-thyroid-cancer" },
+        NOT_KNOWN,
+      ] },
+      { id: "phase", label: "Which decision are you facing?", icon: "clock", options: [
+        { value: "after", label: "Whether to have radioactive iodine after the first operation", set: { phase: ["adjuvant-after-primary-surgery"] } },
+        { value: "first", label: "First drug treatment for cancer that has spread to distant sites", set: { phase: ["metastatic-first-line"] } },
+        { value: "later", label: "Further drug treatment for cancer that has spread to distant sites", set: { phase: ["metastatic-later-line"] } },
+        { value: "unknown", label: "Another situation or unsure" },
+      ] },
+      { id: "surgery", label: "How much of the thyroid was removed?", icon: "scalpel", options: [
+        { value: "total", label: "All of it (total thyroidectomy)", set: { thyroidSurgery: ["total-thyroidectomy"] } },
+        { value: "lobe", label: "One lobe (lobectomy)", set: { thyroidSurgery: ["lobectomy"] } },
+        { value: "unknown", label: "No operation or unsure" },
+      ] },
+      { id: "tumour", label: "Tumour category (pT) on the pathology report", hint: "For papillary or follicular cancer after surgery.", icon: "ruler", options: [
+        { value: "t1a", label: "pT1a, one tumour", set: { dtcPathT: ["t1a-unifocal"] } },
+        { value: "t1am", label: "pT1a, more than one tumour", set: { dtcPathT: ["t1a-multifocal"] } },
+        { value: "t1b", label: "pT1b", set: { dtcPathT: ["t1b"] } },
+        { value: "t2", label: "pT2", set: { dtcPathT: ["t2"] } },
+        { value: "t3", label: "pT3", set: { dtcPathT: ["t3"] } },
+        { value: "t4", label: "pT4", set: { dtcPathT: ["t4"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "nodes", label: "Lymph node category (N) on the report", icon: "layers", options: [
+        { value: "n0-nx", label: "N0 or NX", set: { dtcNodes: ["n0-or-nx"] } },
+        { value: "n1a", label: "N1a", set: { dtcNodes: ["n1a"] } },
+        { value: "n1b", label: "N1b", set: { dtcNodes: ["n1b"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "course", label: "How the cancer is behaving now", icon: "trend", options: [
+        { value: "progressive", label: "Growing or causing symptoms", set: { thyroidDiseaseCourse: ["progressive-or-symptomatic"] } },
+        { value: "stable", label: "Stable and causing no symptoms", set: { thyroidDiseaseCourse: ["stable-and-asymptomatic"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "iodine", label: "Has your team said the cancer is resistant to radioactive iodine?", hint: "The report may say radioiodine-refractory. This question is for papillary or follicular cancer.", icon: "scan", options: [
+        { value: "yes", label: "Yes, resistant", set: { raiRefractory: ["refractory"] } },
+        { value: "no", label: "No, still sensitive", set: { raiRefractory: ["not-refractory"] } },
+        { value: "unknown", label: "Not assessed or unsure" },
+      ] },
+      { id: "prior", label: "Previous treatment with a tyrosine kinase inhibitor", hint: "For example, lenvatinib or sorafenib.", icon: "bag", options: [
+        { value: "none", label: "Never given", set: { thyroidPriorTki: ["none"] } },
+        { value: "given", label: "Given before", set: { thyroidPriorTki: ["given"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "ret", label: "RET test result for medullary thyroid cancer", icon: "scan", options: [
+        { value: "mutant", label: "RET mutation found", set: { mtcRetStatus: ["ret-mutant"] } },
+        { value: "negative", label: "No RET mutation found", set: { mtcRetStatus: ["no-ret-mutation"] } },
+        { value: "unknown", label: "Not tested, unsure or another cancer type" },
+      ] },
+    ],
+    unasked: [],
+    toolQuestions: [
+      "Which features of my pathology report affect the decision about radioactive iodine?",
+      "What do my scans show about whether the cancer is growing?",
+      "Which test results or previous treatments affect my drug options?",
+    ],
+    notes: [
+      "For papillary or follicular cancer, the surgery and pathology questions help match the trials of radioactive iodine.",
+      "For medullary cancer, the drug comparisons depend on symptoms or growth and the RET result. You can leave the other test results as unknown.",
+    ],
+    links: [
+      { label: "Thyroid cancer", href: "/cancers/thyroid/" },
+      { label: "Papillary thyroid cancer", href: "/cancers/papillary-thyroid-cancer/" },
+      { label: "Follicular thyroid cancer", href: "/cancers/follicular-thyroid-cancer/" },
+      { label: "Medullary thyroid cancer", href: "/cancers/medullary-thyroid-cancer/" },
+    ],
+    asOf: ASOF,
+  },
+
+  "neuroendocrine-treatment-decision": {
+    cancerId: "neuroendocrine",
+    entityIds: ["neuroendocrine"],
+    title: "Treatment for advanced neuroendocrine tumours by site, grade and scan results",
+    short: "Neuroendocrine tumour treatment",
+    lede: `Compare the trials of first treatment and treatment after a neuroendocrine tumour grows. The options depend on where the tumour started, its grade, what receptor scans show and which treatments you have had. ${LEDE_END}`,
+    icon: "scan",
+    guideline: model("neuroendocrine-treatment", "neuroendocrine-treatment-decision"),
+    questions: [
+      { id: "setting", label: "Spread and treatment so far", hint: "Metastatic means the tumour has spread to distant sites.", icon: "clock", options: [
+        { value: "local-first", label: "Cannot be removed by surgery, choosing the first treatment", set: { netSetting: ["unresectable-first-line"] } },
+        { value: "metastatic-first", label: "Metastatic, choosing the first treatment", set: { netSetting: ["metastatic-first-line"] } },
+        { value: "local-growth", label: "Cannot be removed by surgery and is growing", set: { netSetting: ["unresectable-progressive"] } },
+        { value: "metastatic-growth", label: "Metastatic and growing", set: { netSetting: ["metastatic-progressive"] } },
+        { value: "other", label: "Another setting", set: { netSetting: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "site", label: "Where the tumour started", hint: "Use the original site, even if the tumour has spread elsewhere.", icon: "compass", options: [
+        { value: "pancreas", label: "Pancreas", set: { netPrimary: ["pancreas"] } },
+        { value: "midgut", label: "Midgut", set: { netPrimary: ["midgut"] } },
+        { value: "hindgut", label: "Hindgut", set: { netPrimary: ["hindgut"] } },
+        { value: "gi", label: "Another part of the digestive tract", set: { netPrimary: ["other-gastrointestinal"] } },
+        { value: "lung", label: "Lung", set: { netPrimary: ["lung"] } },
+        { value: "other", label: "Another site outside the pancreas", set: { netPrimary: ["other-extrapancreatic"] } },
+        { value: "unidentified", label: "The team could not find the original site", set: { netPrimary: ["unknown-primary"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "grade", label: "Tumour type and grade on the pathology report", icon: "shape", options: [
+        { value: "g1", label: "Well differentiated, grade 1", set: { netGrade: ["grade-1"] } },
+        { value: "g2", label: "Well differentiated, grade 2", set: { netGrade: ["grade-2"] } },
+        { value: "g3", label: "Well differentiated, grade 3", set: { netGrade: ["grade-3"] } },
+        { value: "carcinoid", label: "Lung carcinoid", set: { netGrade: ["lung-carcinoid"] } },
+        { value: "poor", label: "Poorly differentiated carcinoma", set: { netGrade: ["poorly-differentiated"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "ki67", label: "Ki-67 percentage on the pathology report", icon: "ruler", options: [
+        { value: "low", label: "Below 10%", set: { netKi67: ["below-10"] } },
+        { value: "middle", label: "10% to 20%", set: { netKi67: ["10-through-20"] } },
+        { value: "higher", label: "Above 20% and up to 55%", set: { netKi67: ["above-20-through-55"] } },
+        { value: "high", label: "Above 55%", set: { netKi67: ["above-55"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "receptors", label: "Somatostatin receptor scan", icon: "scan", options: [
+        { value: "positive", label: "Positive in all the tumours being measured", set: { netSstr: ["positive"] } },
+        { value: "mixed", label: "Mixed or negative results", set: { netSstr: ["mixed-or-negative"] } },
+        { value: "unknown", label: "No scan, unclear result or unsure" },
+      ] },
+      { id: "hormones", label: "Does the tumour cause symptoms by releasing hormones?", icon: "watch", options: [
+        { value: "yes", label: "Yes (functioning)", set: { netFunctional: ["functioning"] } },
+        { value: "no", label: "No (nonfunctioning)", set: { netFunctional: ["nonfunctioning"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "octreotide", label: "Did the tumour grow while you were taking a fixed dose of octreotide?", icon: "trend", options: [
+        { value: "progressed", label: "Yes", set: { netPriorOctreotide: ["progressed-on-fixed-dose-octreotide"] } },
+        { value: "other", label: "No, or I have never taken it", set: { netPriorOctreotide: ["other"] } },
+        NOT_KNOWN,
+      ] },
+      { id: "prrt", label: "Previous peptide receptor radionuclide therapy (PRRT)", hint: "PRRT includes lutetium dotatate. Systemic treatment means treatment that travels through the body.", icon: "bag", options: [
+        { value: "treated", label: "Other systemic treatment, but no PRRT", set: { netPriorPrrt: ["no-prrt-after-systemic-treatment"] } },
+        { value: "untreated", label: "No systemic treatment or PRRT", set: { netPriorPrrt: ["no-prrt-no-systemic-treatment"] } },
+        { value: "prrt", label: "Already had PRRT", set: { netPriorPrrt: ["prior-prrt"] } },
+        NOT_KNOWN,
+      ] },
+      ECOG,
+    ],
+    unasked: [
+      { dimension: "netCabinetPrior", label: "whether earlier treatment meets the CABINET trial criteria", reason: "Your team can check which drugs count for the site where your tumour started and whether the tumour grew or side effects led you to stop treatment." },
+    ],
+    toolQuestions: [
+      "Which grade and Ki-67 result should we use for this decision?",
+      "Did all the tumours being measured show somatostatin receptors on the scan?",
+      "Does my earlier treatment match the CABINET trial criteria for my tumour site?",
+    ],
+    notes: [
+      "The aid leaves the CABINET treatment history check to your team. The drugs that count depend on where the tumour started.",
+      "Some cards describe the comparison group in a trial. Ask your team how each group relates to the options available to you.",
+    ],
+    links: [
+      { label: "Neuroendocrine tumours", href: "/cancers/neuroendocrine/" },
+      { label: "Neuroendocrine tumour decisions", href: "/cancers/neuroendocrine/decisions/" },
     ],
     asOf: ASOF,
   },

@@ -1,0 +1,1404 @@
+{
+  "33485464": [
+    {
+      "id": "meso-cm-interim",
+      "cohort": "meso-cm",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.74,
+      "analysis": "interim",
+      "maturity": {
+        "final": false
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 29.7
+      },
+      "confidenceInterval": {
+        "lower": 0.6,
+        "upper": 0.91,
+        "levelPercent": 96.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.002
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the prespecified interim analysis (database lock April 3, 2020; median follow-up of 29·7 months [IQR 26·7-32·9]), nivolumab plus ipilimumab significantly extended overall survival versus chemotherapy (median overall survival 18·1 months [95% CI 16·8-21·4] vs 14·1 months [12·4-16·2]; hazard ratio 0·74 [96·6% CI 0·60-0·91]; p=0·0020)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-cm-ae",
+      "cohort": "meso-cm-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 30,
+          "numerator": 91,
+          "denominator": 300
+        },
+        {
+          "group": "Platinum plus pemetrexed",
+          "percent": 32,
+          "numerator": 91,
+          "denominator": 284
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3-4 treatment-related adverse events were reported in 91 (30%) of 300 patients treated with nivolumab plus ipilimumab and 91 (32%) of 284 treated with chemotherapy."
+      }
+    },
+    {
+      "id": "meso-cm-stop",
+      "cohort": "meso-cm-io",
+      "kind": "reported-percentage",
+      "endpoint": "Both immunotherapies permanently stopped due to adverse reactions",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 23
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Both OPDIVO and ipilimumab were permanently discontinued due to adverse reactions in 23% of patients and 52% had at least one dose withheld due to an adverse reaction.",
+        "location": "US prescribing information, CheckMate 743 adverse reactions",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394"
+      }
+    }
+  ],
+  "35124183": [
+    {
+      "id": "meso-cm-three",
+      "cohort": "meso-cm",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.73,
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 43.1
+      },
+      "confidenceInterval": {
+        "lower": 0.61,
+        "upper": 0.87,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 43.1 months, nivolumab plus ipilimumab continued to prolong OS versus chemotherapy. Median OS was 18.1 versus 14.1 months [hazard ratio (95% confidence interval), 0.73 (0.61-0.87)], and 3-year OS rates were 23% versus 15%, respectively."
+      },
+      "supersedes": "meso-cm-interim",
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-cm-three-rate",
+      "cohort": "meso-cm",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 23
+        },
+        {
+          "group": "Platinum plus pemetrexed",
+          "percent": 15
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 43.1 months, nivolumab plus ipilimumab continued to prolong OS versus chemotherapy. Median OS was 18.1 versus 14.1 months [hazard ratio (95% confidence interval), 0.73 (0.61-0.87)], and 3-year OS rates were 23% versus 15%, respectively."
+      },
+      "timeOrigin": "not-stated"
+    }
+  ],
+  "41734361": [
+    {
+      "id": "meso-cm-os",
+      "cohort": "meso-cm",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.74,
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 66.8
+      },
+      "confidenceInterval": {
+        "lower": 0.62,
+        "upper": 0.88,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 66.8 months, nivolumab plus ipilimumab demonstrated continued overall survival (OS) benefit versus chemotherapy in all randomly assigned patients (5-year OS rates, 14% v 6%; hazard ratio [HR], 0.74 [95% CI, 0.62 to 0.88]);"
+      },
+      "supersedes": "meso-cm-three",
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-cm-five-rate",
+      "cohort": "meso-cm",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 14
+        },
+        {
+          "group": "Platinum plus pemetrexed",
+          "percent": 6
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With a median follow-up of 66.8 months, nivolumab plus ipilimumab demonstrated continued overall survival (OS) benefit versus chemotherapy in all randomly assigned patients (5-year OS rates, 14% v 6%; hazard ratio [HR], 0.74 [95% CI, 0.62 to 0.88]);"
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-cm-epi",
+      "cohort": "meso-cm-epi",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.85,
+      "subgroup": {
+        "definition": "Epithelioid histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "confidenceInterval": {
+        "lower": 0.69,
+        "upper": 1.03,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Five-year OS rates with nivolumab plus ipilimumab versus chemotherapy were 14% versus 8% in patients with epithelioid PM (HR, 0.85 [95% CI, 0.69 to 1.03]; Fig 2C) and 12% versus 1% in patients with nonepithelioid PM (HR, 0.48 [95% CI, 0.33 to 0.68]; Fig 2D).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001902/"
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-cm-non",
+      "cohort": "meso-cm-non",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.48,
+      "subgroup": {
+        "definition": "Non-epithelioid histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "confidenceInterval": {
+        "lower": 0.33,
+        "upper": 0.68,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Five-year OS rates with nivolumab plus ipilimumab versus chemotherapy were 14% versus 8% in patients with epithelioid PM (HR, 0.85 [95% CI, 0.69 to 1.03]; Fig 2C) and 12% versus 1% in patients with nonepithelioid PM (HR, 0.48 [95% CI, 0.33 to 0.68]; Fig 2D).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001902/"
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-cm-histology",
+      "cohort": "meso-cm",
+      "kind": "effect-modification-claim",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Nivolumab plus ipilimumab versus Platinum plus pemetrexed",
+      "modifier": "Histology",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Epithelioid",
+        "Non-epithelioid"
+      ],
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 2C and 2D",
+      "source": {
+        "section": "full-text",
+        "text": "The magnitude of clinical benefit with nivolumab plus ipilimumab versus chemotherapy was greater in patients with nonepithelioid PM versus epithelioid PM in CheckMate 743, consistent with results for pembrolizumab plus chemotherapy versus chemotherapy in KEYNOTE-483, and may have resulted from differences in immune-related gene expression across tumor histology subgroups, higher levels of tumor-infiltrating lymphocytes in nonepithelioid PM, and/or worse OS with chemotherapy in patients with nonepithelioid PM.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001902/"
+      }
+    },
+    {
+      "id": "meso-cm-pfs",
+      "cohort": "meso-cm",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 1.13,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Continued PFS improvement was observed with nivolumab plus ipilimumab versus chemotherapy in all randomly assigned patients (HR, 0.93 [95% CI, 0.77 to 1.13]);",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001902/"
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-cm-response",
+      "cohort": "meso-cm",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 39
+        },
+        {
+          "group": "Platinum plus pemetrexed",
+          "percent": 44
+        }
+      ],
+      "assessment": "Five-year analysis",
+      "source": {
+        "section": "full-text",
+        "text": "ORRs were 39% with nivolumab plus ipilimumab versus 44% with chemotherapy in all randomly assigned patients (Data Supplement, Table S2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13001902/"
+      }
+    }
+  ],
+  "37931632": [
+    {
+      "id": "meso-kn-os",
+      "cohort": "meso-kn",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum and pemetrexed",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.79,
+      "analysis": "primary",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 16.2
+      },
+      "confidenceInterval": {
+        "lower": 0.64,
+        "upper": 0.98,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0324
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At final analysis (database lock Dec 15, 2022), with a median follow-up of 16·2 months (IQR 8·3-27·8), overall survival was significantly longer with pembrolizumab (median overall survival 17·3 months [95% CI 14·4-21·3] with pembrolizumab vs 16·1 months [13·1-18·2] with chemotherapy alone, hazard ratio for death 0·79; 95% CI 0·64-0·98, two-sided p=0·0324)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-kn-median",
+      "cohort": "meso-kn",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus platinum and pemetrexed",
+          "median": 17.3,
+          "confidenceInterval": {
+            "lower": 14.4,
+            "upper": 21.3,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Platinum plus pemetrexed",
+          "median": 16.1,
+          "confidenceInterval": {
+            "lower": 13.1,
+            "upper": 18.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "abstract",
+        "text": "At final analysis (database lock Dec 15, 2022), with a median follow-up of 16·2 months (IQR 8·3-27·8), overall survival was significantly longer with pembrolizumab (median overall survival 17·3 months [95% CI 14·4-21·3] with pembrolizumab vs 16·1 months [13·1-18·2] with chemotherapy alone, hazard ratio for death 0·79; 95% CI 0·64-0·98, two-sided p=0·0324)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-kn-epi",
+      "cohort": "meso-kn-epi",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum and pemetrexed",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.89,
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Epithelioid histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "confidenceInterval": {
+        "lower": 0.7,
+        "upper": 1.13,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "text": "In a pre-specified exploratory analysis based on histology, in the subgroup of patients with epithelioid histology (n=345), the hazard ratio (HR) for OS was 0.89 (95% CI: 0.70, 1.13), with median OS of 19.8 months in KEYTRUDA in combination with chemotherapy and 18.2 months in chemotherapy alone. In the subgroup of patients with non-epithelioid histology (n=95), the HR for OS was 0.57 (95% CI: 0.36, 0.89), with median OS of 12.3 months in KEYTRUDA in combination with chemotherapy and 8.2 months in chemotherapy alone.",
+        "location": "US prescribing information, KEYNOTE-483 histology analysis",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287"
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-kn-non",
+      "cohort": "meso-kn-non",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus platinum and pemetrexed",
+      "referenceGroup": "Platinum plus pemetrexed",
+      "estimate": 0.57,
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Non-epithelioid histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "confidenceInterval": {
+        "lower": 0.36,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "text": "In a pre-specified exploratory analysis based on histology, in the subgroup of patients with epithelioid histology (n=345), the hazard ratio (HR) for OS was 0.89 (95% CI: 0.70, 1.13), with median OS of 19.8 months in KEYTRUDA in combination with chemotherapy and 18.2 months in chemotherapy alone. In the subgroup of patients with non-epithelioid histology (n=95), the HR for OS was 0.57 (95% CI: 0.36, 0.89), with median OS of 12.3 months in KEYTRUDA in combination with chemotherapy and 8.2 months in chemotherapy alone.",
+        "location": "US prescribing information, KEYNOTE-483 histology analysis",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287"
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-kn-ae",
+      "cohort": "meso-kn-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "Previously untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus platinum and pemetrexed",
+          "percent": 27,
+          "numerator": 60,
+          "denominator": 222
+        },
+        {
+          "group": "Platinum plus pemetrexed",
+          "percent": 15,
+          "numerator": 32,
+          "denominator": 211
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events related to study treatment of grade 3 or 4 occurred in 60 (27%) of 222 patients in the pembrolizumab group and 32 (15%) of 211 patients in the chemotherapy alone group."
+      }
+    },
+    {
+      "id": "meso-kn-admit",
+      "cohort": "meso-kn-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Hospital admission for serious drug-related adverse events",
+      "population": "Previously untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus platinum and pemetrexed",
+          "percent": 18,
+          "numerator": 40,
+          "denominator": 222
+        },
+        {
+          "group": "Platinum plus pemetrexed",
+          "percent": 6,
+          "numerator": 12,
+          "denominator": 211
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Hospital admissions for serious adverse events related to one or more study drugs were reported in 40 (18%) of 222 patients in the pembrolizumab group and 12 (6%) of 211 patients in the chemotherapy alone group."
+      }
+    }
+  ],
+  "26719230": [
+    {
+      "id": "meso-maps-os",
+      "cohort": "meso-maps",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma meeting MAPS eligibility",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab plus cisplatin and pemetrexed",
+      "referenceGroup": "Cisplatin plus pemetrexed",
+      "estimate": 0.77,
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.62,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0167
+      },
+      "source": {
+        "section": "abstract",
+        "text": "OS was significantly longer with PCB (median 18·8 months [95% CI 15·9-22·6]) than with PC (16·1 months [14·0-17·9]; hazard ratio 0·77 [0·62-0·95]; p=0·0167)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-maps-median",
+      "cohort": "meso-maps",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma meeting MAPS eligibility",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Bevacizumab plus cisplatin and pemetrexed",
+          "median": 18.8,
+          "confidenceInterval": {
+            "lower": 15.9,
+            "upper": 22.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Cisplatin plus pemetrexed",
+          "median": 16.1,
+          "confidenceInterval": {
+            "lower": 14,
+            "upper": 17.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "abstract",
+        "text": "OS was significantly longer with PCB (median 18·8 months [95% CI 15·9-22·6]) than with PC (16·1 months [14·0-17·9]; hazard ratio 0·77 [0·62-0·95]; p=0·0167)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-maps-ae",
+      "cohort": "meso-maps-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "population": "Untreated unresectable pleural mesothelioma meeting MAPS eligibility",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Bevacizumab plus cisplatin and pemetrexed",
+          "percent": 71,
+          "numerator": 158,
+          "denominator": 222
+        },
+        {
+          "group": "Cisplatin plus pemetrexed",
+          "percent": 62,
+          "numerator": 139,
+          "denominator": 224
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall, 158 (71%) of 222 patients given PCB and 139 (62%) of 224 patients given PC had grade 3-4 adverse events."
+      }
+    },
+    {
+      "id": "meso-maps-clot",
+      "cohort": "meso-maps-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Thrombotic events",
+      "population": "Untreated unresectable pleural mesothelioma meeting MAPS eligibility",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Bevacizumab plus cisplatin and pemetrexed",
+          "percent": 6,
+          "numerator": 13,
+          "denominator": 222
+        },
+        {
+          "group": "Cisplatin plus pemetrexed",
+          "percent": 1,
+          "numerator": 2,
+          "denominator": 224
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "We noted more grade 3 or higher hypertension (51 [23%] of 222 vs 0) and thrombotic events (13 [6%] of 222 vs 2 [1%] of 224) with PCB than with PC."
+      }
+    },
+    {
+      "id": "meso-maps-bp",
+      "cohort": "meso-maps-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher hypertension",
+      "population": "Untreated unresectable pleural mesothelioma meeting MAPS eligibility",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Safety follow-up",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Bevacizumab plus cisplatin and pemetrexed",
+          "numerator": 51,
+          "denominator": 222
+        },
+        {
+          "group": "Cisplatin plus pemetrexed",
+          "numerator": 0,
+          "denominator": 224
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "We noted more grade 3 or higher hypertension (51 [23%] of 222 vs 0) and thrombotic events (13 [6%] of 222 vs 2 [1%] of 224) with PCB than with PC."
+      }
+    }
+  ],
+  "38740044": [
+    {
+      "id": "meso-mars-os",
+      "cohort": "meso-mars",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival in the first 42 months",
+      "population": "Resectable pleural mesothelioma after induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Pleurectomy decortication plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 1.28,
+      "hazards": "non-proportional",
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "text": "The majority received either extended pleurectomy decortication (139 [89%] of 157) or pleurectomy decortication (13 [8%] of 157; appendix pp 26–27)."
+      },
+      "confidenceInterval": {
+        "lower": 1.02,
+        "upper": 1.6,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.032
+      },
+      "source": {
+        "section": "full-text",
+        "text": "In the first 42 months (the point where the Kaplan–Meier curves intersected), the HR for participants randomly assigned to surgery and chemotherapy versus chemotherapy alone was 1·28 (95% CI 1·02 to 1·60, p=0·032), indicating a 28% increase in the risk of death in the surgery group.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136673/"
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "meso-mars-median",
+      "cohort": "meso-mars",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Resectable pleural mesothelioma after induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pleurectomy decortication plus chemotherapy",
+          "median": 19.3
+        },
+        {
+          "group": "Chemotherapy alone",
+          "median": 24.8
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 22.4
+      },
+      "unit": "months",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 22·4 months (IQR 11·3-30·8), median survival was shorter in the surgery and chemotherapy group (19·3 months [IQR 10·0-33·7]) than in the chemotherapy alone group (24·8 months [IQR 12·6-37·4]), and the difference in restricted mean survival time at 2 years was -1·9 months (95% CI -3·4 to -0·3, p=0·019)."
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "meso-mars-landmark",
+      "cohort": "meso-mars",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Resectable pleural mesothelioma after induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Pleurectomy decortication plus chemotherapy",
+          "proportion": 0.41,
+          "confidenceInterval": {
+            "lower": 0.34,
+            "upper": 0.49,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Chemotherapy alone",
+          "proportion": 0.52,
+          "confidenceInterval": {
+            "lower": 0.44,
+            "upper": 0.59,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Survival probabilities at 24 months: surgery 0·41 (95% CI 0·34–0·49), no surgery 0·52 (0·44–0·59).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136673/"
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "meso-mars-interaction",
+      "cohort": "meso-mars",
+      "kind": "interaction-test",
+      "endpoint": "Overall survival",
+      "population": "Resectable pleural mesothelioma after induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Pleurectomy decortication plus chemotherapy versus Chemotherapy alone",
+      "modifier": "Histology at randomisation",
+      "strata": [
+        "Pure epithelioid",
+        "All other subtypes"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.049
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "text": "The effect of surgery and chemotherapy versus chemotherapy alone on overall survival differed between participants with pure epithelioid histology (HR 1·12 [95% CI 0·86–1·47]) and all other subtypes (2·66 [1·22–5·81], p=0·049; figure 4A).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136673/"
+      }
+    },
+    {
+      "id": "meso-mars-events",
+      "cohort": "meso-mars",
+      "kind": "relative-effect",
+      "endpoint": "Grade 3 or higher serious adverse events",
+      "population": "Resectable pleural mesothelioma after induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "rate-ratio",
+      "group": "Pleurectomy decortication plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 3.6,
+      "endpointType": "safety",
+      "hypothesisTest": {
+        "relation": "less-than",
+        "pValue": 0.0001
+      },
+      "confidenceInterval": {
+        "lower": 2.3,
+        "upper": 5.5,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "There were 318 serious adverse events (grade ≥3) in the surgery group and 169 in the chemotherapy group (incidence rate ratio 3·6 [95% CI 2·3 to 5·5], p<0·0001),"
+      }
+    },
+    {
+      "id": "meso-mars-qol",
+      "cohort": "meso-mars",
+      "kind": "score-difference",
+      "endpoint": "Global health status",
+      "population": "Resectable pleural mesothelioma after induction chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "instrument": "EORTC QLQ-C30 global health",
+      "group": "Pleurectomy decortication plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "difference": -5.51,
+      "confidenceInterval": {
+        "lower": -9.73,
+        "upper": -1.89,
+        "levelPercent": 95
+      },
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "text": "All statistically significant differences in EORTC HRQoL scales favoured chemotherapy alone. For global health and social functioning, the mean difference between groups did not vary with follow-up time (global health –5·51 [95% CI –9·73 to –1·89]",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136673/"
+      }
+    },
+    {
+      "id": "meso-mars-early",
+      "cohort": "meso-operated",
+      "kind": "reported-percentage",
+      "endpoint": "Death within 90 days of surgery",
+      "population": "Resectable pleural mesothelioma after induction chemotherapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Patients who underwent surgery",
+          "percent": 9,
+          "numerator": 14,
+          "denominator": 157
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "timeOrigin": "surgery",
+      "source": {
+        "section": "full-text",
+        "text": "The in-hospital mortality and 30-day mortality for those who underwent surgery were both six (4%) of 157, and the 90-day mortality was 14 (9%).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11136673/"
+      }
+    }
+  ],
+  "39814199": [
+    {
+      "id": "meso-beat-os",
+      "cohort": "meso-beat",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab, carboplatin and pemetrexed",
+      "referenceGroup": "Bevacizumab plus carboplatin and pemetrexed",
+      "estimate": 0.84,
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 35
+      },
+      "confidenceInterval": {
+        "lower": 0.66,
+        "upper": 1.06,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.14
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 35 months (data cut-off 1 September 2023), the median OS was 20.5 months for ABC versus 18.1 months for BC [HR 0.84, 95% confidence interval (CI) 0.66-1.06, P = 0.14]."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-beat-pfs",
+      "cohort": "meso-beat",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab, carboplatin and pemetrexed",
+      "referenceGroup": "Bevacizumab plus carboplatin and pemetrexed",
+      "estimate": 0.72,
+      "analysis": "secondary",
+      "confidenceInterval": {
+        "lower": 0.59,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0021
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median PFS was significantly longer for ABC than for BC (9.2 versus 7.6 months) (HR 0.72, 95% CI 0.59-0.89, P = 0.0021)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-beat-non",
+      "cohort": "meso-beat-non",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab, carboplatin and pemetrexed",
+      "referenceGroup": "Bevacizumab plus carboplatin and pemetrexed",
+      "estimate": 0.51,
+      "subgroup": {
+        "definition": "Non-epithelioid histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "confidenceInterval": {
+        "lower": 0.32,
+        "upper": 0.8,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Histology showed significant treatment interaction for both PFS and OS, with an OS HR of 0.51 (95% CI 0.32-0.80) for non-epithelioid and 1.01 (95% CI 0.77-1.32) for epithelioid (interaction P = 0.012)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-beat-epi",
+      "cohort": "meso-beat-epi",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus bevacizumab, carboplatin and pemetrexed",
+      "referenceGroup": "Bevacizumab plus carboplatin and pemetrexed",
+      "estimate": 1.01,
+      "subgroup": {
+        "definition": "Epithelioid histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 1.32,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Histology showed significant treatment interaction for both PFS and OS, with an OS HR of 0.51 (95% CI 0.32-0.80) for non-epithelioid and 1.01 (95% CI 0.77-1.32) for epithelioid (interaction P = 0.012)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-beat-interaction",
+      "cohort": "meso-beat",
+      "kind": "interaction-test",
+      "endpoint": "Overall survival",
+      "population": "Untreated advanced pleural mesothelioma",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Atezolizumab plus bevacizumab, carboplatin and pemetrexed versus Bevacizumab plus carboplatin and pemetrexed",
+      "modifier": "Histology",
+      "strata": [
+        "Epithelioid",
+        "Non-epithelioid"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.012
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Histology showed significant treatment interaction for both PFS and OS, with an OS HR of 0.51 (95% CI 0.32-0.80) for non-epithelioid and 1.01 (95% CI 0.77-1.32) for epithelioid (interaction P = 0.012)."
+      }
+    },
+    {
+      "id": "meso-beat-ae",
+      "cohort": "meso-beat-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "Untreated advanced pleural mesothelioma",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Atezolizumab plus bevacizumab, carboplatin and pemetrexed",
+          "percent": 55
+        },
+        {
+          "group": "Bevacizumab plus carboplatin and pemetrexed",
+          "percent": 47
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade ≥3 treatment-related AEs were reported in 55% of patients in ABC and 47% in BC;"
+      }
+    }
+  ],
+  "34656227": [
+    {
+      "id": "meso-confirm-early-os",
+      "cohort": "meso-confirm",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Relapsed pleural or peritoneal mesothelioma after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.69,
+      "adjustment": "adjusted",
+      "analysis": "co-primary",
+      "confidenceInterval": {
+        "lower": 0.52,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.009
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 10·2 months (95% CI 8·5-12·1) in the nivolumab group versus 6·9 months (5·0-8·0) in the placebo group (adjusted HR 0·69 [95% CI 0·52-0·91]; p=0·0090)."
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "text": "Median follow-up was 11·6 months (IQR 7·2-16·8)."
+      },
+      "maturity": {
+        "final": false
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 11.6
+      }
+    },
+    {
+      "id": "meso-confirm-early-pfs",
+      "cohort": "meso-confirm",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed pleural or peritoneal mesothelioma after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.67,
+      "adjustment": "adjusted",
+      "analysis": "co-primary",
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 0.85,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0012
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival was 3·0 months (95% CI 2·8-4·1) in the nivolumab group versus 1·8 months (1·4-2·6) in the placebo group (adjusted hazard ratio [HR] 0·67 [95% CI 0·53-0·85; p=0·0012)."
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "meso-confirm-stop",
+      "cohort": "meso-confirm-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to treatment discontinuation",
+      "population": "Relapsed pleural or peritoneal mesothelioma after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 14,
+          "numerator": 30,
+          "denominator": 217
+        },
+        {
+          "group": "Placebo",
+          "percent": 3,
+          "denominator": 110
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "text": "Adverse events leading to treatment discontinuation occurred in 30 (14%) of 217 patients in the nivolumab group compared with three (3%) of 110 patients in the placebo group (appendix p 64).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8560642/"
+      }
+    }
+  ],
+  "40691143": [
+    {
+      "id": "meso-confirm-os",
+      "cohort": "meso-confirm",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Relapsed pleural or peritoneal mesothelioma after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.81,
+      "analysis": "co-primary",
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "lower": 0.64,
+        "upper": 1.04,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.096
+      },
+      "source": {
+        "section": "full-text",
+        "text": "The median OS was 9.49 months (95% confidence interval [CI], 7.69-11.01; number of events 198/221) vs 6.77 months (95% CI, 5.03-7.92; number of events 100/111) for the nivolumab vs placebo groups respectively, unadjusted hazard ratio 0.81 (0.64 to 1.04, p = 0.093 Fig. 1A, supplementary note 1 table 6. The adjusted HR was 0.81 (95% CI 0.64 to 1.04; p = 0.096).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12280041/"
+      },
+      "supersedes": "meso-confirm-early-os",
+      "timeOrigin": "randomization",
+      "context": {
+        "text": "The median follow-up with censoring at death was 37.2 months inter-quartile range (IQR) 30.3–44.4."
+      },
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 37.2
+      }
+    },
+    {
+      "id": "meso-confirm-pfs",
+      "cohort": "meso-confirm",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed pleural or peritoneal mesothelioma after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.65,
+      "analysis": "co-primary",
+      "adjustment": "unadjusted",
+      "confidenceInterval": {
+        "lower": 0.51,
+        "upper": 0.82,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Median investigator reported PFS was longer in the nivolumab treated group; 2.89 months (95% confidence interval [CI], 2.76 to 4.11; number of events 216/221), compared with 1.64 months (95% CI, 1.38 to 2.56; number of events 108/111) in the placebo group; unadjusted hazard ratio 0.65 (95% CI 0.51 to 0.82)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12280041/"
+      },
+      "supersedes": "meso-confirm-early-pfs",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "meso-confirm-ae",
+      "cohort": "meso-confirm",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "Relapsed pleural or peritoneal mesothelioma after platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 20.4
+        },
+        {
+          "group": "Placebo",
+          "percent": 7.2
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The nivolumab response rate was 10.3%, and related grade 3 or above adverse events occurred in 20.4% versus 7.2% for placebo."
+      }
+    }
+  ],
+  "34750557": [
+    {
+      "id": "meso-pre-os",
+      "cohort": "meso-pre",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Durvalumab plus platinum and pemetrexed",
+          "median": 20.4,
+          "confidenceInterval": {
+            "lower": 13,
+            "upper": 28.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 24.2
+      },
+      "unit": "months",
+      "source": {
+        "section": "full-text",
+        "text": "The median follow-up was 24.2 months at the time of this analysis, with 33 death events. The median OS for all patients enrolled was 20.4 months (95% confidence interval (CI): 13.0–28.5, 80% CI: 15.1–27.9) and was significantly longer than the historical control of 12 months (one-sided P = 0.0014; Fig. 1a), with an observed hazard rate of 0.034.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604731/"
+      },
+      "timeOrigin": "registration",
+      "hypothesisTest": {
+        "pValue": 0.0014,
+        "sidedness": "one-sided",
+        "test": "Comparison with historical survival benchmark"
+      }
+    },
+    {
+      "id": "meso-pre-ae",
+      "cohort": "meso-pre",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "population": "Untreated unresectable pleural mesothelioma",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Durvalumab plus platinum and pemetrexed",
+          "percent": 65.5
+        }
+      ],
+      "assessment": "Safety follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Grade 3 or higher TEAEs occurred in 65.5% of patients",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604731/"
+      }
+    }
+  ],
+  "12860938": [
+    {
+      "id": "meso-vog-os",
+      "cohort": "meso-vog",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Chemotherapy-naive pleural mesothelioma unsuitable for curative surgery",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Cisplatin plus pemetrexed",
+      "referenceGroup": "Cisplatin alone",
+      "estimate": 0.77,
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median survival time in the pemetrexed/cisplatin arm was 12.1 months versus 9.3 months in the control arm (P =.020, two-sided log-rank test). The hazard ratio for death of patients in the pemetrexed/cisplatin arm versus those in the control arm was 0.77."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-vog-median",
+      "cohort": "meso-vog",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Chemotherapy-naive pleural mesothelioma unsuitable for curative surgery",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Cisplatin plus pemetrexed",
+          "median": 12.1
+        },
+        {
+          "group": "Cisplatin alone",
+          "median": 9.3
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "abstract",
+        "text": "Median survival time in the pemetrexed/cisplatin arm was 12.1 months versus 9.3 months in the control arm (P =.020, two-sided log-rank test). The hazard ratio for death of patients in the pemetrexed/cisplatin arm versus those in the control arm was 0.77."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-vog-ttp",
+      "cohort": "meso-vog",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to progression",
+      "population": "Chemotherapy-naive pleural mesothelioma unsuitable for curative surgery",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Cisplatin plus pemetrexed",
+          "median": 5.7
+        },
+        {
+          "group": "Cisplatin alone",
+          "median": 3.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001
+      },
+      "unit": "months",
+      "source": {
+        "section": "abstract",
+        "text": "Median time to progression was significantly longer in the pemetrexed/cisplatin arm: 5.7 months versus 3.9 months (P =.001)."
+      },
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "meso-vog-response",
+      "cohort": "meso-vog",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "population": "Chemotherapy-naive pleural mesothelioma unsuitable for curative surgery",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Cisplatin plus pemetrexed",
+          "percent": 41.3
+        },
+        {
+          "group": "Cisplatin alone",
+          "percent": 16.7
+        }
+      ],
+      "assessment": "Trial follow-up",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Response rates were 41.3% in the pemetrexed/cisplatin arm versus 16.7% in the control arm (P <.0001)."
+      }
+    }
+  ]
+}

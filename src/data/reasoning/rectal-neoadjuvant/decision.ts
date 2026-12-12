@@ -33,13 +33,19 @@ const strategies: DecisionOptionInput[] = [
     id: "rectal-opra-induction", label: "FOLFOX or CAPOX before chemoradiotherapy, then reassess", appliesTo: LOCAL,
     intervention: ["folfox", "capox"],
     argumentsFor: [argument("rectal-opra-dfs", "OPRA found similar disease-free survival estimates with either order.")],
-    argumentsAgainst: [argument("rectal-opra-preservation", "Fewer patients avoided rectal excision than with consolidation.")],
+    argumentsAgainst: [
+      argument("rectal-opra-preservation", "Fewer patients avoided rectal excision than with consolidation."),
+      argument("rectal-opra-safety", "Grade 3 or worse side effects affected 41% with induction and 34% with consolidation. OPRA did not establish a difference."),
+    ],
   },
   {
     id: "rectal-consolidation", label: "Chemoradiotherapy, then consolidation FOLFOX or CAPOX and reassessment", appliesTo: LOCAL,
     intervention: ["folfox", "capox"],
     argumentsFor: [argument("rectal-opra-preservation", "More patients avoided total mesorectal excision in OPRA.")],
-    argumentsAgainst: [argument("rectal-opra-dfs", "The preservation advantage did not establish a survival advantage.")],
+    argumentsAgainst: [
+      argument("rectal-opra-dfs", "The preservation advantage did not establish a survival advantage."),
+      argument("rectal-opra-safety", "Grade 3 or worse side effects affected 34% with consolidation and 41% with induction. OPRA did not establish a difference."),
+    ],
   },
   {
     id: "rectal-selective", label: "FOLFOX with chemoradiotherapy for inadequate shrinkage or intolerance before surgery", appliesTo: PROSPECT,

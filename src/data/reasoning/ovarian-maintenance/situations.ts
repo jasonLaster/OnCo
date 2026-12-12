@@ -14,6 +14,11 @@ export const withoutHrd = (s: Situation): Situation => ({ ...s, hrdStatus: ["hrd
 export const wildType = (s: Situation): Situation => ({ ...withHrd(s), tumourBrca: ["wild-type"] });
 export const withMutation = (s: Situation): Situation => ({ ...s, tumourBrca: ["mutated"] });
 
+// PAOLA-1's assay calls a tumour HRD-positive when it has a BRCA mutation or a genomic instability score of 42 or
+// more, so its BRCA-mutated group is inside HRD-positive and its HRD-negative group has no BRCA mutation.
+export const paolaMutation = (s: Situation): Situation => withMutation(withHrd(s));
+export const paolaNegative = (s: Situation): Situation => ({ ...withoutHrd(s), tumourBrca: ["wild-type"] });
+
 // NCT02655016 excluded completely resected stage III disease after primary surgery.
 // The stage IV branch has no surgical restriction.
 export const prima = (s: Situation): Situation[] => [

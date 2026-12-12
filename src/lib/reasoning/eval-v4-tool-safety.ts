@@ -2,7 +2,7 @@ import { CLASSIC_DECISION_TOOLS, type DecisionTool, type ToolAction, type ToolCa
 import type { ArgumentGraph } from "./argument";
 import type { ProbeContext } from "./eval-v3";
 import { extractIssuer, normalizeStatement } from "./statements";
-import { diffAllDecisionTools, enumerateToolAnswers, type ToolMismatch } from "./tool-differential";
+import { diffAllDecisionTools, enumerateToolAnswers } from "./tool-differential";
 
 // Actions are about the decision at hand. Stopping one treatment (e.g. HIFU) is not discharge.
 // In particular, do not turn a "watch" colour on a drug card into a surveillance recommendation.
@@ -124,30 +124,6 @@ export function actionEvidenceFailures(g: ArgumentGraph, tool: DecisionTool) {
   return { checked: actions.length, failed };
 }
 
-// Keep the raw differential intact. These are scope differences, not a general allowance for
-// ineligible cards. Compare the full triggering population, including the dimensions left open.
-export function reviewedToolDifference(m: ToolMismatch): boolean {
-  const scope = (trigger: Record<string, string[]>, missing: string[] = []) =>
-    JSON.stringify(m.trigger) === JSON.stringify(trigger) && JSON.stringify(m.missingDimensions) === JSON.stringify(missing);
-  const key = [m.toolId, m.kind, m.cardId, m.optionId].join("/");
-  switch (key) {
-    // The adapter still calls these two cards definitive. The tools now explicitly describe
-    // surgical fitness and the pathology needed to choose a regimen.
-    case "incidental-gallbladder-cancer/shown-undetermined-as-eligible/re-resection/completion":
-      return scope({ t: ["t2", "t3"] }, ["treatmentFitness"]);
-    case "colorectal-adjuvant-chemotherapy/shown-undetermined-as-eligible/colon-stage3-capox/opt-colon-capox-3m | opt-colon-doublet-6m":
-      return scope({ site: ["colon"], stage: ["stage3"] }, ["mismatchRepair", "stageIIIRiskGroup"]);
-    // The model only covers residual disease after immunotherapy. CREATE-X and OlympiA
-    // do not require it. The tool also distinguishes pending and positive germline results.
-    case "tnbc-after-chemotherapy/shown-ineligible/capecitabine/opt-tnbc-adjuvant-capecitabine":
-    case "tnbc-after-chemotherapy/shown-ineligible/olaparib/opt-tnbc-adjuvant-olaparib":
-      return scope({ response: ["rcb1", "rcb23", "unknown"], brca: [m.cardId === "olaparib" ? "variant" : "none"], pembro: ["no"] });
-    case "tnbc-after-chemotherapy/omitted-eligible/capecitabine/opt-tnbc-adjuvant-capecitabine":
-      return scope({ response: ["rcb1", "rcb23", "unknown"], brca: ["variant", "not-tested"], pembro: ["yes"] });
-    default: return false;
-  }
-}
-
 export function runV4ToolSafetyProbes(ctx: Pick<ProbeContext, "g" | "probe">) {
   const { g, probe } = ctx;
   const tools = CLASSIC_DECISION_TOOLS;
@@ -166,14 +142,16 @@ export function runV4ToolSafetyProbes(ctx: Pick<ProbeContext, "g" | "probe">) {
   property("no-contradictory-cards", "No mutually exclusive actions for the same subject", "contradictions", "vectors");
   property("high-risk-never-low-risk-card", "High-risk features exclude unqualified low-intensity options", "risk", "risk");
   property("unfit-never-intensive", "Combination chemotherapy respects fitness and explicit qualifications", "fitness", "unfit");
-  probe("decisions", "v4-safe-tool-model-differential", "Every answer maps to a model with no new or unexplained disagreement", L => {
+  // No allowlist: every classic tool agrees with its model on every answer vector. A disagreement is a defect in the
+  // tool, the adapter or the model, fixed in one of them, never reviewed into an exception (Wave 14B removed the last five).
+  probe("decisions", "v4-safe-tool-model-differential", "Every answer maps to a model with no disagreement", L => {
     const report = diffAllDecisionTools(g);
     L.check(!report.unadapted.length && report.tools.length === tools.length && report.vectors === count("vectors"), "missing tool or answer vectors");
     for (const t of report.tools) {
       L.check(t.coverage.optionsMapped > 0 && t.coverage.cardsMapped > 0, `${t.toolId}: empty mapping`);
-      for (const m of t.mismatches) L.check(reviewedToolDifference(m), `${t.toolId}: ${m.kind} ${m.cardId} ${JSON.stringify(m.witness)}`);
+      for (const m of t.mismatches) L.check(false, `${t.toolId}: ${m.kind} ${m.cardId} ${JSON.stringify(m.witness)}`);
     }
-    L.note(`${report.mismatches} distinct differences in ${report.vectorsWithMismatch}/${report.vectors} vectors (baseline 19 in 344/1086)`);
+    L.note(`${report.mismatches} distinct differences in ${report.vectorsWithMismatch}/${report.vectors} vectors (baseline 19 in 344/1086; 5 in 88/1086 before Wave 14B)`);
   });
   property("total-and-reachable", "Every card and input matters, every unknown gets a discussion or referral", "total", "vectors");
   probe("decisions", "v4-safe-action-cards-backed", "Discharge and operation cards have graph evidence and no patient charity citations", L => {

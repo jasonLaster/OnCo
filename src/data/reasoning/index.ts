@@ -1,3 +1,4 @@
+import { REGULATORY_CLAIMS } from "./regulatory";
 import { incidentalGallbladder } from "./incidental-gallbladder";
 import { rccTreatment } from "./rcc-treatment";
 import { z } from "zod";
@@ -21,6 +22,8 @@ import { indolentMantleLymphoma } from "./indolent-mantle-lymphoma";
 import { hodgkinLymphoma } from "./hodgkin-lymphoma";
 import { thyroidTreatment } from "./thyroid-treatment";
 import { neuroendocrineTreatment } from "./neuroendocrine-treatment";
+import { pleuralMesothelioma } from "./pleural-mesothelioma";
+import { allTreatment } from "./all-treatment";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
@@ -106,6 +109,8 @@ const rawSlices = [
   ["hodgkin-lymphoma", hodgkinLymphoma],
   ["thyroid-treatment", thyroidTreatment],
   ["neuroendocrine-treatment", neuroendocrineTreatment],
+  ["pleural-mesothelioma", pleuralMesothelioma],
+  ["all-treatment", allTreatment],
 ] as const;
 
 /**
@@ -114,10 +119,11 @@ const rawSlices = [
  */
 function extend<S extends { claims: readonly unknown[]; defeaters: readonly unknown[]; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
   const adds = [ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name], wave10hBreastBackfill[name], wave11iBreastBackfill[name]].filter((a): a is NonNullable<typeof a> => Boolean(a));
-  if (!adds.length) return slice;
+  const regulatory = REGULATORY_CLAIMS[name] ?? [];
+  if (!adds.length && !regulatory.length) return slice;
   return {
     ...slice,
-    claims: [...slice.claims, ...adds.flatMap(a => a.claims)],
+    claims: [...slice.claims, ...adds.flatMap(a => a.claims), ...regulatory],
     defeaters: [...slice.defeaters, ...adds.flatMap(a => a.defeaters)],
     bindings: [...slice.bindings, ...adds.flatMap(a => a.bindings)],
     cohorts: [...slice.cohorts, ...adds.flatMap(a => a.cohorts)],

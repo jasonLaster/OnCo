@@ -13,6 +13,8 @@ export function bindLegacyResults(byPmid: Record<string, unknown[]>) {
   }
   const clock = { cohort: "siii-dose", timeOrigin: "randomization" };
   dose[0] = { ...median, ...clock, id: "siii-dose-median" };
+  // The Lancet Oncology abstract gives p=0.004; the full text (PMC4419359) states that this is the one-sided
+  // log-rank value and that the two-sided value is 0.008. Checked 11 December 2026.
   dose[1] = { ...hr, ...clock, id: "siii-dose-os",
     hypothesisTest: { sidedness: "two-sided", pValue: 0.008, relation: "equal" } };
 

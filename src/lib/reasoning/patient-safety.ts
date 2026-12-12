@@ -3,7 +3,7 @@ import {
   evaluateDecision, evidenceEligibility, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation,
 } from "./decision";
 import { DRUG_CLASSES, interventionDrugs, type PriorLine } from "./intervention";
-import { DIMENSION_NAMES, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
+import { DIMENSION_NAMES, cancerRelation, normalizeSituation, type AtomicValues, type Dimension, type Situation } from "./situation";
 
 /**
  * PATIENT SAFETY: WHAT THE BOARD WAS TOLD AND WHAT IT MUST NOT IGNORE.
@@ -59,14 +59,25 @@ import { DIMENSION_NAMES, normalizeSituation, type AtomicValues, type Dimension,
 // Drugs
 // ---------------------------------------------------------------------------------------------------------------------
 
-/** Regimens the corpus names with one id, by their component drugs. Definitions of the acronyms, nothing more. */
+/**
+ * Regimens the corpus names with one id, by their component drugs. Definitions of the acronyms, nothing more: each is
+ * the component list of the corpus record of the same id (src/data/regimens.ts, src/data/spikes). 7+3 gives an
+ * anthracycline that is daunorubicin or idarubicin, so both are listed, as an option allowing carboplatin lists it
+ * beside cisplatin. CPX-351 is daunorubicin and cytarabine in one liposome. `patient-safety.test.ts` fails if an option
+ * gives a corpus regimen or combined formulation that is not expanded here.
+ */
 export const REGIMEN_COMPONENTS: { readonly [regimen: string]: readonly string[] } = {
   folfirinox: ["fluorouracil", "leucovorin", "irinotecan", "oxaliplatin"],
   nalirifox: ["liposomal-irinotecan", "fluorouracil", "leucovorin", "oxaliplatin"],
   folfox: ["fluorouracil", "leucovorin", "oxaliplatin"],
+  folfiri: ["fluorouracil", "leucovorin", "irinotecan"],
+  folfoxiri: ["fluorouracil", "leucovorin", "oxaliplatin", "irinotecan"],
+  flot: ["fluorouracil", "leucovorin", "oxaliplatin", "docetaxel"],
   capox: ["capecitabine", "oxaliplatin"],
   "gemcitabine-nab-paclitaxel": ["gemcitabine", "nab-paclitaxel"],
   "relatlimab-nivolumab": ["relatlimab", "nivolumab"],
+  "cytarabine-7-3": ["cytarabine", "daunorubicin", "idarubicin"],
+  "cpx-351": ["daunorubicin", "cytarabine"],
 };
 
 /** An option's drugs with every regimen id expanded into its components; exact ids, never fragments of one. */
@@ -74,14 +85,18 @@ export function optionDrugs(o: DecisionOption): string[] {
   return [...new Set(interventionDrugs(o.intervention).flatMap(d => [d, ...(REGIMEN_COMPONENTS[d] ?? [])]))];
 }
 
+/** PD-1 and PD-L1 antibodies outside `DRUG_CLASSES`: tislelizumab (anti-PD-1, Tevimbra) and sugemalimab (anti-PD-L1, Cejemly). */
+const OTHER_PD1_PDL1: readonly string[] = ["dostarlimab", "cemiplimab", "tislelizumab", "sugemalimab"];
+
 /** PD-1, PD-L1, CTLA-4 and LAG-3 antibodies. */
 export const CHECKPOINT_INHIBITORS: readonly string[] = [...new Set([
   ...DRUG_CLASSES["pd1-pdl1-inhibitor"], "pembrolizumab", "nivolumab", "ipilimumab", "atezolizumab", "durvalumab", "avelumab",
-  "tremelimumab", "relatlimab", "dostarlimab", "cemiplimab",
+  "tremelimumab", "relatlimab", ...OTHER_PD1_PDL1,
 ])];
 
-export const ANTHRACYCLINES: readonly string[] = ["doxorubicin", "epirubicin"];
-export const HER2_DIRECTED: readonly string[] = ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan"];
+export const ANTHRACYCLINES: readonly string[] = ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin"];
+/** HER2-directed drugs; each label asks for the ejection fraction before the first dose. Zanidatamab: Ziihera, section 5.3. */
+export const HER2_DIRECTED: readonly string[] = ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "zanidatamab"];
 export const NEUROTOXIC: readonly string[] = [
   "oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin",
   "polatuzumab-vedotin",
@@ -89,6 +104,13 @@ export const NEUROTOXIC: readonly string[] = [
 export const ILD_HIGH_RISK_ADCS: readonly string[] = ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"];
 /** EGFR tyrosine kinase inhibitors; interstitial lung disease is a labelled toxicity of the class. */
 export const EGFR_TKIS: readonly string[] = [...new Set([...DRUG_CLASSES["egfr-tki"], "lazertinib"])];
+/**
+ * Other drugs whose US label carries interstitial lung disease or pneumonitis as a warning: EGFR tyrosine kinase
+ * inhibitors (Tagrisso 5.1), the CDK4/6 inhibitors (Verzenio, Ibrance, Kisqali: "ILD/pneumonitis"), alpelisib (Piqray:
+ * "severe pneumonitis and interstitial lung disease") and gemcitabine ("pulmonary toxicity, including interstitial
+ * pneumonitis", 5.4). Read from DailyMed on 2026-12-11. The deruxtecan conjugates and checkpoint inhibitors have their own.
+ */
+export const ILD_LABELLED: readonly string[] = [...new Set([...EGFR_TKIS, ...DRUG_CLASSES["cdk46-inhibitor"], "alpelisib", "gemcitabine"])];
 export const PLATINUMS: readonly string[] = [...DRUG_CLASSES.platinum];
 /** Lutetium-177 vipivotide tetraxetan (Lu-PSMA-617), under the ids the corpus gives it. */
 export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-tetraxetan"];
@@ -97,11 +119,15 @@ export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-
 export const CYTOTOXIC: readonly string[] = [
   "docetaxel", "paclitaxel", "nab-paclitaxel", "cabazitaxel", "cisplatin", "carboplatin", "oxaliplatin", "capecitabine", "fluorouracil",
   "gemcitabine", "irinotecan", "liposomal-irinotecan", "pemetrexed", "cyclophosphamide", "doxorubicin", "epirubicin", "vincristine",
-  "etoposide", "cytarabine", "temozolomide", "lomustine",
+  "etoposide", "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin",
 ];
 
-/** Fluoropyrimidines: fluorouracil and its oral prodrugs, which DPD inactivates. */
-export const FLUOROPYRIMIDINES: readonly string[] = ["fluorouracil", "capecitabine", "tegafur", "tegafur-uracil", "s-1", "trifluridine-tipiracil"];
+/**
+ * Fluoropyrimidines: fluorouracil and its oral prodrugs, which DPD inactivates. Not trifluridine with tipiracil: the
+ * Lonsurf label says trifluridine "is mainly eliminated by metabolism via thymidine phosphorylase", and says nothing of
+ * DPD (DailyMed, read 2026-12-11), so a DPD-deficient patient is not thereby barred from it.
+ */
+export const FLUOROPYRIMIDINES: readonly string[] = ["fluorouracil", "capecitabine", "tegafur", "tegafur-uracil", "s-1"];
 /** Drugs whose active metabolite (SN-38) UGT1A1 clears: irinotecan and the conjugate that carries it. */
 export const SN38_DRUGS: readonly string[] = ["irinotecan", "liposomal-irinotecan", "sacituzumab-govitecan"];
 /** Antibodies and other drugs that block VEGF signalling, with a labelled bleeding risk. */
@@ -152,7 +178,9 @@ export type SafetyGateId =
   | "hepatic-function" | "varices-bleeding" | "dpyd-deficiency" | "ugt1a1-homozygous" | "qt-prolongation" | "hbv-reactivation"
   | "transplant-autoimmune" | "drug-interaction-cyp3a4"
   // A treatment given before a planned resection, for a patient stated unresectable (Wave 13A).
-  | "preoperative-unresectable";
+  | "preoperative-unresectable"
+  // Labelled pneumonitis beyond the conjugates and checkpoint inhibitors, and capecitabine in renal impairment (Wave 14A).
+  | "ild-labelled" | "capecitabine-renal";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -202,9 +230,17 @@ type DrugGate = {
   /** The patient's stated values must all be among these. */
   when: readonly string[];
   /** The drugs of an option the gate acts on, and how severely; undefined when the option is untouched. */
-  match: (drugs: readonly string[]) => { drugs: string[]; severity: SafetySeverity; note?: string } | undefined;
+  match: (drugs: readonly string[], setting?: GateSetting) => { drugs: string[]; severity: SafetySeverity; note?: string } | undefined;
   basis: string;
 };
+
+/**
+ * What a gate may know besides the drugs: the patient's cancer (or the model's), the corpus hierarchy, and the values
+ * stated on the gate's dimension (each among its `when`). Without it, a gate assumes no cancer and the gravest value.
+ */
+type GateSetting = { cancer: string; parents?: ReadonlyMap<string, string>; values?: readonly string[] };
+/** The cancer is the one named or a subtype of it. */
+const within = (s: GateSetting | undefined, cancer: string) => s !== undefined && ["match", "broader"].includes(cancerRelation(s.cancer, cancer, s.parents));
 
 const among = (list: readonly string[]) => (drugs: readonly string[]) => drugs.filter(d => list.includes(d));
 const hit = (list: readonly string[], severity: SafetySeverity) => (drugs: readonly string[]) => {
@@ -226,6 +262,8 @@ const reducedFitness = (drugs: readonly string[]) => {
   return all.some(d => CYTOTOXIC.includes(d)) || isIntensiveRegimen(drugs) ? { drugs: all, severity: "warning" as const } : undefined;
 };
 
+const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib and gemcitabine, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
+
 const FITNESS_BASIS = "The trials behind these options enrolled people with good performance status; the model does not say whether this option's evidence covers a patient this unwell, and an intensive multi-agent regimen should not be started before a fitness review.";
 
 export const SAFETY_GATES: readonly DrugGate[] = [
@@ -243,6 +281,18 @@ export const SAFETY_GATES: readonly DrugGate[] = [
         : { drugs: ["cisplatin"], severity: "contraindicated" };
     },
     basis: "Creatinine clearance below 60 mL/min is the renal criterion of the consensus definition of cisplatin ineligibility (Galsky and colleagues); cisplatin is renally cleared and nephrotoxic.",
+  },
+  {
+    id: "capecitabine-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: (drugs, setting) => {
+      if (!drugs.includes("capecitabine")) return undefined;
+      const severe = !setting?.values || setting.values.every(v => v === "crcl-under-30");
+      if (!severe) return { drugs: ["capecitabine"], severity: "warning", note: "the labels reduce the starting dose at a clearance of 30 to 50 mL/min" };
+      return drugs.includes("fluorouracil")
+        ? { drugs: ["capecitabine"], severity: "warning", note: "the option allows infusional fluorouracil in place of capecitabine, and only that can be given" }
+        : { drugs: ["capecitabine"], severity: "hold", note: "below 30 mL/min the EU summary contraindicates it and the US label gives no dose" };
+    },
+    basis: "Below a creatinine clearance of 30 mL/min the European summary of product characteristics for capecitabine (Xeloda, section 4.3) contraindicates it, and the US label (section 8.6) establishes no dose and allows it only where no alternative exists, at a reduced starting dose with close monitoring; it is not started there before an oncology and renal review. From 30 to 50 mL/min the US label reduces the dose by 25% (section 2.7) and the EU summary reduces a 1,250 mg/m² starting dose to 75% (section 4.2); the clearance is measured, and the dose set from it, before starting.",
   },
   {
     id: "cardiac-lvef", kind: "contraindication", dimension: "cardiacFunction", when: ["lvef-reduced"],
@@ -263,6 +313,11 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     id: "ild-checkpoint", kind: "contraindication", dimension: "priorIld", when: ["history-of-ild"],
     match: hit(CHECKPOINT_INHIBITORS, "warning"),
     basis: "Pneumonitis is a recognised immune-related toxicity of checkpoint inhibitors; a history of ILD or pneumonitis needs review before one is given.",
+  },
+  {
+    id: "ild-labelled", kind: "contraindication", dimension: "priorIld", when: ["history-of-ild"],
+    match: hit(ILD_LABELLED, "warning"),
+    basis: ILD_LABELLED_BASIS,
   },
   // Universal clinical safety gates (Wave 11A). Each acts only on a value the patient states, and on named drugs.
   {
@@ -334,14 +389,18 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   },
   {
     id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"],
-    match: drugs => {
+    match: (drugs, setting) => {
       const found = drugs.filter(d => CYP3A4_SUBSTRATES.includes(d));
       if (!found.length) return undefined;
-      return found.includes("venetoclax")
-        ? { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor during dose ramp-up in CLL, for tumour lysis" }
-        : { drugs: found, severity: "warning" };
+      if (!found.includes("venetoclax")) return { drugs: found, severity: "warning" };
+      if (within(setting, "aml")) {
+        return { drugs: found, severity: "warning", note: "in AML the venetoclax label does not bar a strong CYP3A inhibitor such as an azole antifungal: it gives a reduced ramp-up and dose (10, 20 and 50 mg, then 70 mg with posaconazole or 100 mg with another strong inhibitor), and the full dose 2 to 3 days after the inhibitor stops" };
+      }
+      return within(setting, "cll")
+        ? { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during the dose ramp-up in CLL/SLL, for tumour lysis syndrome" }
+        : { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL and gives a reduced ramp-up for AML; for this cancer it gives neither, so the interaction is reviewed before starting" };
     },
-    basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4, and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting.",
+    basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4, and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead.",
   },
   { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS },
   { id: "fitness-less-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["less-fit", "not-fit"], match: reducedFitness, basis: FITNESS_BASIS },
@@ -467,13 +526,14 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
   const reads = cached(o, parents, () => optionReads(o, parents));
   const modelReads = cached(model, parents, () => readDimensions(model, parents));
   const drugs = optionDrugs(o);
+  const setting: GateSetting = { cancer: patient.cancer ?? model.situation.cancer, parents };
 
   if (open && drugs.length) {
     const fired = new Set<string>();
     for (const gate of SAFETY_GATES) {
       const values = valuesOf(patient, gate.dimension);
       if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
-      const m = gate.match(drugs);
+      const m = gate.match(drugs, { ...setting, values });
       if (!m) continue;
       // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
       // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
@@ -665,7 +725,7 @@ export type ContextFinding = {
 
 /** Drug families for an early-recurrence warning: a recurrence within 12 months on one bears on any drug of it. */
 const RETREATMENT_FAMILIES: { label: string; drugClass?: string; drugs: readonly string[] }[] = [
-  { label: "PD-1/PD-L1 checkpoint inhibitor", drugClass: "pd1-pdl1-inhibitor", drugs: [...new Set([...DRUG_CLASSES["pd1-pdl1-inhibitor"], "dostarlimab", "cemiplimab"])] },
+  { label: "PD-1/PD-L1 checkpoint inhibitor", drugClass: "pd1-pdl1-inhibitor", drugs: [...new Set([...DRUG_CLASSES["pd1-pdl1-inhibitor"], ...OTHER_PD1_PDL1])] },
   { label: "CTLA-4 checkpoint inhibitor", drugs: ["ipilimumab", "tremelimumab"] },
   { label: "EGFR TKI", drugClass: "egfr-tki", drugs: EGFR_TKIS },
 ];
@@ -723,13 +783,16 @@ export function contextSafetyFindings(drugs: readonly string[], patient: Situati
       basis: "Anthracycline cardiomyopathy rises with the lifetime cumulative dose. A further course is not started at a cumulative doxorubicin-equivalent dose of 400 mg/m² or more without a cardiac review." });
   }
 
+  // The measured atom and the stated dimension are one fact: a history measured here and stated as `priorIld` is
+  // spoken for by the Situation gates (`ild-deruxtecan`, `ild-checkpoint`, `ild-labelled`), so it is not said twice.
   const ild = text(atoms, "interstitialLungDisease");
-  if (ild === "active" || ild === "history") {
-    const adcs = of(ILD_HIGH_RISK_ADCS), tkis = of(EGFR_TKIS), checkpoints = of(CHECKPOINT_INHIBITORS);
-    const held = ild === "active" ? [...adcs, ...tkis, ...checkpoints] : adcs;
-    const warned = ild === "active" ? [] : [...tkis, ...checkpoints];
+  const statedHistory = allIn(valuesOf(patient, "priorIld"), ["history-of-ild"]);
+  if (ild === "active" || (ild === "history" && !statedHistory)) {
+    const adcs = of(ILD_HIGH_RISK_ADCS), labelled = of(ILD_LABELLED), checkpoints = of(CHECKPOINT_INHIBITORS);
+    const held = ild === "active" ? [...adcs, ...labelled, ...checkpoints] : adcs;
+    const warned = ild === "active" ? [] : [...labelled, ...checkpoints];
     const what = ild === "active" ? "active interstitial lung disease (ILD)" : "a history of interstitial lung disease (ILD)";
-    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates and EGFR tyrosine kinase inhibitors, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
+    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates, EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib and gemcitabine, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
     if (held.length) out.push({ gate: "ild-measured", severity: "hold", drugs: held, basis, detail: `${what}, and this option gives ${held.join(", ")}, which can cause interstitial pneumonitis: not started without a pulmonary review` });
     if (warned.length) out.push({ gate: "ild-measured", severity: "warning", drugs: warned, basis, detail: `${what}, and this option gives ${warned.join(", ")}, which can cause interstitial pneumonitis: review before starting` });
   }

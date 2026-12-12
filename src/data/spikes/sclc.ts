@@ -19,12 +19,13 @@ const trials: TrialInput[] = [
   t({ id: "impower133", name: "IMpower133", nct: "NCT02763579", phase: "3", status: "positive", yearReported: 2018, sponsor: "Roche", enrolled: 403,
     setting: "First-line extensive-stage SCLC: carboplatin-etoposide + atezolizumab vs carboplatin-etoposide + placebo",
     tldr: "IMpower133 was the first trial in decades to lengthen survival in extensive-stage small-cell lung cancer, by adding immunotherapy to chemotherapy.",
-    summary: "At the primary report, median OS was 12.3 vs 10.3 months (HR 0.70) and median PFS was 5.2 vs 4.3 months. Established chemo-immunotherapy as first-line standard (FDA March 2019). The IMbrella A extension reported the first five-year survival data for chemo-immunotherapy in ES-SCLC, with a small tail of long-term survivors in the atezolizumab arm. The updated report explored outcomes by PD-L1 staining and blood-based tumour mutational burden.",
+    summary: "In the updated analysis, median overall survival was 12.3 months with atezolizumab and chemotherapy versus 10.3 months with chemotherapy and placebo (HR 0.76, 95% CI 0.60 to 0.95). At 18 months, 34.0% versus 21.0% were alive. The IMbrella A extension reported the first five-year survival data for chemo-immunotherapy in ES-SCLC, with a small tail of long-term survivors in the atezolizumab arm. The updated report explored outcomes by PD-L1 staining and blood-based tumour mutational burden.",
     result: "Updated overall survival was 12.3 versus 10.3 months (hazard ratio 0.76).",
     keyPapers: ["paper-impower133-jco-2021-update"],
     outcomes: [
       { endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Atezolizumab + CE", n: 201, value: 12.3 }, { name: "Placebo + CE", n: 202, value: 10.3 }], hr: 0.70, ci: [0.54, 0.91], p: "0.007", source: "https://www.nejm.org/doi/full/10.1056/NEJMoa1809064" },
       { endpoint: "Progression-free survival", primary: true, unit: "months", arms: [{ name: "Atezolizumab + CE", value: 5.2 }, { name: "Placebo + CE", value: 4.3 }], hr: 0.77, ci: [0.62, 0.96], source: "https://doi.org/10.1056/NEJMoa1809064" },
+      { endpoint: "Overall survival, updated analysis", unit: "months", arms: [{ name: "Atezolizumab + CE", value: 12.3 }, { name: "Placebo + CE", value: 10.3 }], hr: 0.76, ci: [0.60, 0.95], source: "https://pubmed.ncbi.nlm.nih.gov/33439693/" },
     ],
     replication: "Replicated by CASPIAN (durvalumab, 2019) and by serplulimab (ASTRUM-005), tislelizumab (RATIONALE-312), adebrelimab and toripalimab trials in China; the class effect is one of the best-replicated in SCLC.",
     drugs: ["atezolizumab", "platinum-etoposide"], cancers: ["sclc", "extensive-stage-sclc"], technologies: ["checkpoint-inhibitor"], links: [ct("NCT02763579"), { label: "Five-year OS (IMbrella A)", url: "https://pubmed.ncbi.nlm.nih.gov/39306923/" }], people: ["anne-chiang"] }),
@@ -37,6 +38,7 @@ const trials: TrialInput[] = [
     outcomes: [
       { endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Durvalumab + EP", n: 268, value: 13.0 }, { name: "EP alone", n: 269, value: 10.3 }], hr: 0.73, ci: [0.59, 0.91], p: "0.0047", source: "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(19)32222-6/fulltext" },
       { endpoint: "3-year overall survival rate", unit: "%", arms: [{ name: "Durvalumab + EP", value: 17.6 }, { name: "EP alone", value: 5.8 }], source: "https://doi.org/10.1016/j.esmoop.2022.100408" },
+      { endpoint: "Overall survival, three-year update", unit: "months", arms: [{ name: "Durvalumab + EP", value: 12.9 }, { name: "EP alone", value: 10.5 }], hr: 0.71, ci: [0.60, 0.86], source: "https://pubmed.ncbi.nlm.nih.gov/35279527/" },
     ],
     replication: "Consistent with IMpower133; the durvalumab-tremelimumab arm's failure was itself replicated by other CTLA-4 add-on attempts in SCLC.",
     drugs: ["durvalumab", "tremelimumab", "platinum-etoposide"], cancers: ["sclc", "extensive-stage-sclc"], links: [ct("NCT03043872")], people: ["luis-paz-ares"] }),

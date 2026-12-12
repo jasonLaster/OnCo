@@ -32,5 +32,7 @@ export const mclShine: Situation = { ...mclEcho, performanceStatus: ["0-1"] };
 export const mclSympatico: Situation = {
   ...mclRelapse, mclPriorTargeted: ["no-btk-or-bcl2-inhibitor"], performanceStatus: ["0-1", "2"],
 };
+// The same relapsed population before any covalent BTK inhibitor, read by the single-agent options.
+export const mclBtkNaive: Situation = mclSympatico;
 export const mclPostBtk: Situation = { ...mclRelapse, mclPriorTargeted: ["covalent-btk-inhibitor", "covalent-btk-and-bcl2-inhibitors"] };
 export const mclBruinSafety: Situation = mclRelapse;

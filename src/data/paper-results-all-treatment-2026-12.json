@@ -1,0 +1,1510 @@
+{
+ "39047240": [
+  {
+   "id": "all-e1910-os",
+   "kind": "relative-effect",
+   "cohort": "all-e1910-mrdneg",
+   "population": "Adults aged thirty to seventy with BCR::ABL1-negative B-cell precursor ALL in MRD-negative remission",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "interim",
+   "followUp": {
+    "statistic": "median",
+    "value": 43,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 43 months, an advantage was observed in the blinatumomab group as compared with the chemotherapy-only group with regard to overall survival (at 3 years: 85% vs. 68%; hazard ratio for death, 0.41; 95% confidence interval [CI], 0.23 to 0.73; P = 0.002), and the 3-year relapse-free survival was 80% with blinatumomab and 64% with chemotherapy alone (hazard ratio for relapse or death, 0.53; 95% CI, 0.32 to 0.87)."
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.41,
+   "group": "Blinatumomab plus consolidation chemotherapy",
+   "referenceGroup": "Consolidation chemotherapy alone",
+   "confidenceInterval": {
+    "lower": 0.23,
+    "upper": 0.73,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.002
+   }
+  },
+  {
+   "id": "all-e1910-os-rates",
+   "kind": "landmark-rate",
+   "cohort": "all-e1910-mrdneg",
+   "population": "Adults aged thirty to seventy with BCR::ABL1-negative B-cell precursor ALL in MRD-negative remission",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 43 months, an advantage was observed in the blinatumomab group as compared with the chemotherapy-only group with regard to overall survival (at 3 years: 85% vs. 68%; hazard ratio for death, 0.41; 95% confidence interval [CI], 0.23 to 0.73; P = 0.002), and the 3-year relapse-free survival was 80% with blinatumomab and 64% with chemotherapy alone (hazard ratio for relapse or death, 0.53; 95% CI, 0.32 to 0.87)."
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Blinatumomab plus consolidation chemotherapy",
+     "percent": 85
+    },
+    {
+     "group": "Consolidation chemotherapy alone",
+     "percent": 68
+    }
+   ]
+  },
+  {
+   "id": "all-e1910-rfs",
+   "kind": "relative-effect",
+   "cohort": "all-e1910-mrdneg",
+   "population": "Adults aged thirty to seventy with BCR::ABL1-negative B-cell precursor ALL in MRD-negative remission",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 43 months, an advantage was observed in the blinatumomab group as compared with the chemotherapy-only group with regard to overall survival (at 3 years: 85% vs. 68%; hazard ratio for death, 0.41; 95% confidence interval [CI], 0.23 to 0.73; P = 0.002), and the 3-year relapse-free survival was 80% with blinatumomab and 64% with chemotherapy alone (hazard ratio for relapse or death, 0.53; 95% CI, 0.32 to 0.87)."
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.53,
+   "group": "Blinatumomab plus consolidation chemotherapy",
+   "referenceGroup": "Consolidation chemotherapy alone",
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 0.87,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "all-e1910-rfs-rates",
+   "kind": "landmark-rate",
+   "cohort": "all-e1910-mrdneg",
+   "population": "Adults aged thirty to seventy with BCR::ABL1-negative B-cell precursor ALL in MRD-negative remission",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "interim",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 43 months, an advantage was observed in the blinatumomab group as compared with the chemotherapy-only group with regard to overall survival (at 3 years: 85% vs. 68%; hazard ratio for death, 0.41; 95% confidence interval [CI], 0.23 to 0.73; P = 0.002), and the 3-year relapse-free survival was 80% with blinatumomab and 64% with chemotherapy alone (hazard ratio for relapse or death, 0.53; 95% CI, 0.32 to 0.87)."
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Blinatumomab plus consolidation chemotherapy",
+     "percent": 80
+    },
+    {
+     "group": "Consolidation chemotherapy alone",
+     "percent": 64
+    }
+   ]
+  },
+  {
+   "id": "all-e1910-neuro",
+   "kind": "reported-percentage",
+   "cohort": "all-e1910-safety",
+   "population": "Adults aged thirty to seventy with BCR::ABL1-negative B-cell precursor ALL in MRD-negative remission",
+   "endpoint": "Treatment-related neurologic or psychiatric adverse event of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "A treatment-related neurologic or psychiatric adverse event of grade 3 or higher occurred in 23% of the 111 patients who started treatment with blinatumomab, as compared with 5% of the 112 patients in the chemotherapy-only group (P<0.001).",
+    "location": "Results, adverse events"
+   },
+   "assessment": "During consolidation therapy",
+   "groups": [
+    {
+     "group": "Blinatumomab plus consolidation chemotherapy",
+     "percent": 23
+    },
+    {
+     "group": "Consolidation chemotherapy alone",
+     "percent": 5
+    }
+   ]
+  }
+ ],
+ "38722621": [
+  {
+   "id": "all-phallcon-mrdcr",
+   "kind": "observed-proportion",
+   "cohort": "all-phallcon-itt",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL given reduced-intensity chemotherapy",
+   "endpoint": "MRD-negative complete remission at the end of induction",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.002
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Of 245 patients randomized (median age, 54 years; 133 [54.3%] female), 232 (ponatinib, n = 154; imatinib, n = 78) who had p190 or p210 dominant isoforms verified by the central laboratory were analyzed for the primary end point. The MRD-negative complete remission rate (primary end point) was significantly higher with ponatinib (34.4% [53/154]) vs imatinib (16.7% [13/78]) (risk difference, 0.18 [95% CI, 0.06-0.29]; P = .002)."
+   },
+   "assessment": "At the end of cycle three",
+   "groups": [
+    {
+     "group": "Ponatinib plus reduced-intensity chemotherapy",
+     "numerator": 53,
+     "denominator": 154
+    },
+    {
+     "group": "Imatinib plus reduced-intensity chemotherapy",
+     "numerator": 13,
+     "denominator": 78
+    }
+   ]
+  },
+  {
+   "id": "all-phallcon-efs",
+   "kind": "relative-effect",
+   "cohort": "all-phallcon",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL given reduced-intensity chemotherapy",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "maturity": {
+    "note": "The prespecified number of events for statistical analysis had not occurred"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median event-free survival was not reached in the ponatinib group and was 29.0 months in the imatinib group (hazard ratio, 0.65 [95% CI, 0.39-1.10])"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.65,
+   "group": "Ponatinib plus reduced-intensity chemotherapy",
+   "referenceGroup": "Imatinib plus reduced-intensity chemotherapy",
+   "confidenceInterval": {
+    "lower": 0.39,
+    "upper": 1.1,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "all-phallcon-os",
+   "kind": "relative-effect",
+   "cohort": "all-phallcon",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL given reduced-intensity chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "maturity": {
+    "note": "The prespecified number of events for statistical analysis had not occurred"
+   },
+   "source": {
+    "section": "full-text",
+    "text": "Median overall survival was not reached in either group (hazard ratio, 0.76 [95% CI, 0.38-1.52])"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.76,
+   "group": "Ponatinib plus reduced-intensity chemotherapy",
+   "referenceGroup": "Imatinib plus reduced-intensity chemotherapy",
+   "confidenceInterval": {
+    "lower": 0.38,
+    "upper": 1.52,
+    "levelPercent": 95
+   }
+  },
+  {
+   "id": "all-phallcon-aoe",
+   "kind": "reported-percentage",
+   "cohort": "all-phallcon",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL given reduced-intensity chemotherapy",
+   "endpoint": "Arterial occlusive events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Arterial occlusive events were infrequent and comparable between groups (ponatinib, 2.5%; imatinib, 1.2%)."
+   },
+   "assessment": "Adjudicated events during the trial",
+   "groups": [
+    {
+     "group": "Ponatinib plus reduced-intensity chemotherapy",
+     "percent": 2.5
+    },
+    {
+     "group": "Imatinib plus reduced-intensity chemotherapy",
+     "percent": 1.2
+    }
+   ]
+  }
+ ],
+ "33085860": [
+  {
+   "id": "all-dalba-molresp",
+   "kind": "reported-percentage",
+   "cohort": "all-dalba",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL, with no upper age limit",
+   "endpoint": "Molecular response in the bone marrow",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "At the end of dasatinib induction therapy (day 85), 29% of the patients had a molecular response, and this percentage increased to 60% after two cycles of blinatumomab"
+   },
+   "assessment": "After two cycles of blinatumomab",
+   "groups": [
+    {
+     "group": "Dasatinib and glucocorticoids followed by blinatumomab",
+     "percent": 60
+    }
+   ]
+  },
+  {
+   "id": "all-dalba-os-early",
+   "kind": "landmark-rate",
+   "cohort": "all-dalba",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL, with no upper age limit",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 18,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 18 months, overall survival was 95% and disease-free survival was 88%"
+   },
+   "landmark": "time-not-stated",
+   "groups": [
+    {
+     "group": "Dasatinib and glucocorticoids followed by blinatumomab",
+     "percent": 95
+    }
+   ]
+  },
+  {
+   "id": "all-dalba-dfs-early",
+   "kind": "landmark-rate",
+   "cohort": "all-dalba",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL, with no upper age limit",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 18,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 18 months, overall survival was 95% and disease-free survival was 88%"
+   },
+   "landmark": "time-not-stated",
+   "groups": [
+    {
+     "group": "Dasatinib and glucocorticoids followed by blinatumomab",
+     "percent": 88
+    }
+   ]
+  }
+ ],
+ "38127722": [
+  {
+   "id": "all-dalba-os",
+   "kind": "landmark-rate",
+   "cohort": "all-dalba",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL, with no upper age limit",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 53,
+    "unit": "months"
+   },
+   "supersedes": "all-dalba-os-early",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 53 months, disease-free survival, overall survival, and event-free survival are 75.8%, 80.7%, and 74.6%, respectively."
+   },
+   "landmark": "time-not-stated",
+   "groups": [
+    {
+     "group": "Dasatinib and glucocorticoids followed by blinatumomab",
+     "percent": 80.7
+    }
+   ]
+  },
+  {
+   "id": "all-dalba-dfs",
+   "kind": "landmark-rate",
+   "cohort": "all-dalba",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL, with no upper age limit",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 53,
+    "unit": "months"
+   },
+   "supersedes": "all-dalba-dfs-early",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 53 months, disease-free survival, overall survival, and event-free survival are 75.8%, 80.7%, and 74.6%, respectively."
+   },
+   "landmark": "time-not-stated",
+   "groups": [
+    {
+     "group": "Dasatinib and glucocorticoids followed by blinatumomab",
+     "percent": 75.8
+    }
+   ]
+  },
+  {
+   "id": "all-dalba-efs",
+   "kind": "landmark-rate",
+   "cohort": "all-dalba",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL, with no upper age limit",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 53,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 53 months, disease-free survival, overall survival, and event-free survival are 75.8%, 80.7%, and 74.6%, respectively."
+   },
+   "landmark": "time-not-stated",
+   "groups": [
+    {
+     "group": "Dasatinib and glucocorticoids followed by blinatumomab",
+     "percent": 74.6
+    }
+   ]
+  }
+ ],
+ "28249141": [
+  {
+   "id": "all-tower-os",
+   "kind": "relative-effect",
+   "cohort": "all-tower",
+   "population": "Adults with heavily pretreated, relapsed or refractory, Philadelphia chromosome-negative B-cell precursor ALL",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 7.7 months in the blinatumomab group and 4.0 months in the chemotherapy group (hazard ratio for death with blinatumomab vs. chemotherapy, 0.71; 95% confidence interval [CI], 0.55 to 0.93; P=0.01)."
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.71,
+   "group": "Blinatumomab",
+   "referenceGroup": "Standard-of-care chemotherapy",
+   "confidenceInterval": {
+    "lower": 0.55,
+    "upper": 0.93,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.01
+   }
+  },
+  {
+   "id": "all-tower-os-median",
+   "kind": "median-time-to-event",
+   "cohort": "all-tower",
+   "population": "Adults with heavily pretreated, relapsed or refractory, Philadelphia chromosome-negative B-cell precursor ALL",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival was 7.7 months in the blinatumomab group and 4.0 months in the chemotherapy group (hazard ratio for death with blinatumomab vs. chemotherapy, 0.71; 95% confidence interval [CI], 0.55 to 0.93; P=0.01)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Blinatumomab",
+     "median": 7.7
+    },
+    {
+     "group": "Standard-of-care chemotherapy",
+     "median": 4.0
+    }
+   ]
+  },
+  {
+   "id": "all-tower-cr",
+   "kind": "reported-percentage",
+   "cohort": "all-tower",
+   "population": "Adults with heavily pretreated, relapsed or refractory, Philadelphia chromosome-negative B-cell precursor ALL",
+   "endpoint": "Complete remission with full haematologic recovery within twelve weeks",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "complete remission with full hematologic recovery (34% vs. 16%, P<0.001)"
+   },
+   "assessment": "Within twelve weeks of starting treatment",
+   "groups": [
+    {
+     "group": "Blinatumomab",
+     "percent": 34
+    },
+    {
+     "group": "Standard-of-care chemotherapy",
+     "percent": 16
+    }
+   ]
+  },
+  {
+   "id": "all-tower-grade3",
+   "kind": "reported-percentage",
+   "cohort": "all-tower-safety",
+   "population": "Adults with heavily pretreated, relapsed or refractory, Philadelphia chromosome-negative B-cell precursor ALL",
+   "endpoint": "Adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher were reported in 87% of the patients in the blinatumomab group and in 92% of the patients in the chemotherapy group"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Blinatumomab",
+     "percent": 87
+    },
+    {
+     "group": "Standard-of-care chemotherapy",
+     "percent": 92
+    }
+   ]
+  },
+  {
+   "id": "all-tower-crs",
+   "kind": "reported-percentage",
+   "cohort": "all-tower-safety",
+   "population": "Adults with heavily pretreated, relapsed or refractory, Philadelphia chromosome-negative B-cell precursor ALL",
+   "endpoint": "Cytokine release syndrome of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "text": "In the blinatumomab group, events of interest in the category of the cytokine release syndrome were reported as serious adverse events in 4% of the patients and as events of grade 3 or higher in 5% of the patients.",
+    "location": "Results, adverse events"
+   },
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Blinatumomab",
+     "percent": 5
+    }
+   ]
+  },
+  {
+   "id": "all-tower-neuro",
+   "kind": "stated-comparison",
+   "cohort": "all-tower-safety",
+   "population": "Adults with heavily pretreated, relapsed or refractory, Philadelphia chromosome-negative B-cell precursor ALL",
+   "endpoint": "Neurologic events of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "text": "neurologic events of grade 3 or higher occurred at a similar rate in the two groups"
+   },
+   "groups": [
+    {
+     "group": "Blinatumomab"
+    },
+    {
+     "group": "Standard-of-care chemotherapy"
+    }
+   ],
+   "direction": "Similar rates in the two groups."
+  }
+ ],
+ "27292104": [
+  {
+   "id": "all-inovate-cr",
+   "kind": "reported-percentage",
+   "cohort": "all-inovate-remission",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Complete remission including incomplete haematologic recovery",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "co-primary",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The rate of complete remission was significantly higher in the inotuzumab ozogamicin group than in the standard-therapy group (80.7% [95% confidence interval {CI}, 72.1 to 87.7] vs. 29.4% [95% CI, 21.0 to 38.8], P<0.001)."
+   },
+   "assessment": "Primary intention-to-treat analysis of remission",
+   "groups": [
+    {
+     "group": "Inotuzumab ozogamicin",
+     "percent": 80.7,
+     "confidenceInterval": {
+      "lower": 72.1,
+      "upper": 87.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard intensive chemotherapy",
+     "percent": 29.4,
+     "confidenceInterval": {
+      "lower": 21.0,
+      "upper": 38.8,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "all-inovate-mrd",
+   "kind": "reported-percentage",
+   "cohort": "all-inovate-remission",
+   "population": "Patients in the primary remission analysis who had a complete remission",
+   "endpoint": "Measurable residual disease below the threshold",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Among the patients who had complete remission, a higher percentage in the inotuzumab ozogamicin group had results below the threshold for minimal residual disease (0.01% marrow blasts) (78.4% vs. 28.1%, P<0.001)"
+   },
+   "assessment": "Among patients with a complete remission",
+   "groups": [
+    {
+     "group": "Inotuzumab ozogamicin",
+     "percent": 78.4
+    },
+    {
+     "group": "Standard intensive chemotherapy",
+     "percent": 28.1
+    }
+   ]
+  },
+  {
+   "id": "all-inovate-pfs",
+   "kind": "relative-effect",
+   "cohort": "all-inovate",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "progression-free survival was significantly longer in the inotuzumab ozogamicin group (median, 5.0 months [95% CI, 3.7 to 5.6] vs. 1.8 months [95% CI, 1.5 to 2.2]; hazard ratio, 0.45 [97.5% CI, 0.34 to 0.61]; P<0.001)"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.45,
+   "group": "Inotuzumab ozogamicin",
+   "referenceGroup": "Standard intensive chemotherapy",
+   "confidenceInterval": {
+    "lower": 0.34,
+    "upper": 0.61,
+    "levelPercent": 97.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "all-inovate-os-early",
+   "kind": "relative-effect",
+   "cohort": "all-inovate",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "co-primary",
+   "source": {
+    "section": "abstract",
+    "text": "the median overall survival was 7.7 months (95% CI, 6.0 to 9.2) versus 6.7 months (95% CI, 4.9 to 8.3), and the hazard ratio was 0.77 (97.5% CI, 0.58 to 1.03) (P=0.04)"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.77,
+   "group": "Inotuzumab ozogamicin",
+   "referenceGroup": "Standard intensive chemotherapy",
+   "confidenceInterval": {
+    "lower": 0.58,
+    "upper": 1.03,
+    "levelPercent": 97.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.04
+   }
+  },
+  {
+   "id": "all-inovate-vod-early",
+   "kind": "reported-percentage",
+   "cohort": "all-inovate-safety",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Veno-occlusive liver disease",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Veno-occlusive liver disease of any grade occurred in 15 patients (11%) who received inotuzumab ozogamicin and in 1 patient (1%) who received standard therapy."
+   },
+   "assessment": "Safety population",
+   "groups": [
+    {
+     "group": "Inotuzumab ozogamicin",
+     "percent": 11,
+     "numerator": 15
+    },
+    {
+     "group": "Standard intensive chemotherapy",
+     "percent": 1,
+     "numerator": 1
+    }
+   ]
+  }
+ ],
+ "30920645": [
+  {
+   "id": "all-inovate-os",
+   "kind": "relative-effect",
+   "cohort": "all-inovate",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "co-primary",
+   "supersedes": "all-inovate-os-early",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival (OS) was 7.7 months with InO and 6.2 months with SoC, with 2-year OS rates of 22.8% and 10.0%, respectively (overall hazard ratio, 0.75; 97.5% confidence interval [CI], 0.57-0.99; 1-sided P = .0105)."
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.75,
+   "group": "Inotuzumab ozogamicin",
+   "referenceGroup": "Standard intensive chemotherapy",
+   "confidenceInterval": {
+    "lower": 0.57,
+    "upper": 0.99,
+    "levelPercent": 97.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.0105,
+    "sidedness": "one-sided"
+   }
+  },
+  {
+   "id": "all-inovate-os-rates",
+   "kind": "landmark-rate",
+   "cohort": "all-inovate",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "abstract",
+    "text": "The median overall survival (OS) was 7.7 months with InO and 6.2 months with SoC, with 2-year OS rates of 22.8% and 10.0%, respectively (overall hazard ratio, 0.75; 97.5% confidence interval [CI], 0.57-0.99; 1-sided P = .0105)."
+   },
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Inotuzumab ozogamicin",
+     "percent": 22.8
+    },
+    {
+     "group": "Standard intensive chemotherapy",
+     "percent": 10.0
+    }
+   ]
+  },
+  {
+   "id": "all-inovate-vod",
+   "kind": "observed-proportion",
+   "cohort": "all-inovate-safety",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Veno-occlusive disease or sinusoidal obstruction syndrome",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "supersedes": "all-inovate-vod-early",
+   "source": {
+    "section": "abstract",
+    "text": "Veno-occlusive disease (VOD)/sinusoidal obstruction syndrome (SOS) was more frequent with InO (23 of 164 [14.0%] vs 3 of 143 [2.1%])."
+   },
+   "assessment": "Final report safety population",
+   "groups": [
+    {
+     "group": "Inotuzumab ozogamicin",
+     "numerator": 23,
+     "denominator": 164
+    },
+    {
+     "group": "Standard intensive chemotherapy",
+     "numerator": 3,
+     "denominator": 143
+    }
+   ]
+  },
+  {
+   "id": "all-inovate-hsct",
+   "kind": "reported-percentage",
+   "cohort": "all-inovate",
+   "population": "Adults with relapsed or refractory B-cell ALL receiving first or second salvage treatment",
+   "endpoint": "Proceeded directly to stem-cell transplant after remission",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "More InO arm patients proceeded directly to HSCT after achieving CR/CRi before any follow-up induction therapy (39.6% [95% CI, 32.1%-47.6%] vs 10.5% [6.2%-16.3%]; 1-sided P < .0001)."
+   },
+   "assessment": "Before any follow-up induction therapy",
+   "groups": [
+    {
+     "group": "Inotuzumab ozogamicin",
+     "percent": 39.6,
+     "confidenceInterval": {
+      "lower": 32.1,
+      "upper": 47.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard intensive chemotherapy",
+     "percent": 10.5
+    }
+   ]
+  }
+ ],
+ "28687420": [
+  {
+   "id": "all-inovate-vod-hsct",
+   "kind": "reported-percentage",
+   "cohort": "all-inovate-hsct",
+   "population": "Trial patients who went on to a stem-cell transplant after study treatment",
+   "endpoint": "Sinusoidal obstruction syndrome after stem-cell transplant",
+   "endpointType": "safety",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Of the 77 patients who received inotuzumab ozogamicin and proceeded to HSCT, 17 (22%) had sinusoidal obstruction syndrome; five events after follow-up HSCT were fatal. Of 32 patients who received standard care and proceeded to HSCT, one (3%) had (non-fatal) sinusoidal obstruction syndrome"
+   },
+   "assessment": "After follow-up stem-cell transplant",
+   "groups": [
+    {
+     "group": "Inotuzumab ozogamicin",
+     "percent": 22
+    },
+    {
+     "group": "Standard intensive chemotherapy",
+     "percent": 3
+    }
+   ]
+  }
+ ],
+ "34097852": [
+  {
+   "id": "all-zuma3-cr",
+   "kind": "observed-proportion",
+   "cohort": "all-zuma3",
+   "population": "Adults with relapsed or refractory B-cell precursor ALL who received brexucabtagene autoleucel",
+   "endpoint": "Complete remission including incomplete haematological recovery",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "KTE-X19 was successfully manufactured for 65 (92%) patients and administered to 55 (77%). The median age of treated patients was 40 years (IQR 28-52). At the median follow-up of 16·4 months (13·8-19·6), 39 patients (71%; 95% CI 57-82, p<0·0001) had complete remission or complete remission with incomplete haematological recovery"
+   },
+   "assessment": "Central assessment in treated patients",
+   "groups": [
+    {
+     "group": "Brexucabtagene autoleucel",
+     "numerator": 39,
+     "denominator": 55,
+     "confidenceInterval": {
+      "lower": 57,
+      "upper": 82,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "all-zuma3-os",
+   "kind": "median-time-to-event",
+   "cohort": "all-zuma3",
+   "population": "Adults with relapsed or refractory B-cell precursor ALL who received brexucabtagene autoleucel",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "median overall survival was 18·2 months (15·9-not estimable)"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Brexucabtagene autoleucel",
+     "median": 18.2,
+     "confidenceInterval": {
+      "lower": 15.9,
+      "upper": "not-estimable"
+     }
+    }
+   ]
+  },
+  {
+   "id": "all-zuma3-crs",
+   "kind": "reported-percentage",
+   "cohort": "all-zuma3",
+   "population": "Adults with relapsed or refractory B-cell precursor ALL who received brexucabtagene autoleucel",
+   "endpoint": "Cytokine release syndrome of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Cytokine release syndrome of grade 3 or higher occurred in 13 (24%) patients and neurological events of grade 3 or higher occurred in 14 (25%) patients."
+   },
+   "assessment": "Treated patients",
+   "groups": [
+    {
+     "group": "Brexucabtagene autoleucel",
+     "percent": 24,
+     "numerator": 13
+    }
+   ]
+  },
+  {
+   "id": "all-zuma3-neuro",
+   "kind": "reported-percentage",
+   "cohort": "all-zuma3",
+   "population": "Adults with relapsed or refractory B-cell precursor ALL who received brexucabtagene autoleucel",
+   "endpoint": "Neurological events of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Cytokine release syndrome of grade 3 or higher occurred in 13 (24%) patients and neurological events of grade 3 or higher occurred in 14 (25%) patients."
+   },
+   "assessment": "Treated patients",
+   "groups": [
+    {
+     "group": "Brexucabtagene autoleucel",
+     "percent": 25,
+     "numerator": 14
+    }
+   ]
+  }
+ ],
+ "42988007": [
+  {
+   "id": "all-zuma3-os-5y",
+   "kind": "landmark-rate",
+   "cohort": "all-zuma3-pooled",
+   "population": "Pooled phase one and two adults who received the pivotal dose of brexucabtagene autoleucel",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 65.7,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "As of July 23, 2024, median follow-up for survival was 65.7 months (N = 78) with a 5-year OS rate of 40%"
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Brexucabtagene autoleucel",
+     "percent": 40
+    }
+   ]
+  }
+ ],
+ "29385370": [
+  {
+   "id": "all-eliana-orr",
+   "kind": "reported-percentage",
+   "cohort": "all-eliana",
+   "population": "Children and young adults with CD19-positive relapsed or refractory B-cell ALL who received tisagenlecleucel",
+   "endpoint": "Overall remission within three months",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "For this planned analysis, 75 patients received an infusion of tisagenlecleucel and could be evaluated for efficacy. The overall remission rate within 3 months was 81%"
+   },
+   "assessment": "Within three months of infusion",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 81
+    }
+   ]
+  },
+  {
+   "id": "all-eliana-os-12m",
+   "kind": "landmark-rate",
+   "cohort": "all-eliana",
+   "population": "Children and young adults with CD19-positive relapsed or refractory B-cell ALL who received tisagenlecleucel",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "abstract",
+    "text": "The rates of event-free survival and overall survival were 73% (95% confidence interval [CI], 60 to 82) and 90% (95% CI, 81 to 95), respectively, at 6 months and 50% (95% CI, 35 to 64) and 76% (95% CI, 63 to 86) at 12 months."
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 76,
+     "confidenceInterval": {
+      "lower": 63,
+      "upper": 86,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "all-eliana-crs",
+   "kind": "reported-percentage",
+   "cohort": "all-eliana",
+   "population": "Children and young adults with CD19-positive relapsed or refractory B-cell ALL who received tisagenlecleucel",
+   "endpoint": "Cytokine release syndrome",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "The cytokine release syndrome occurred in 77% of patients, 48% of whom received tocilizumab."
+   },
+   "assessment": "Safety analysis set",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 77
+    }
+   ]
+  },
+  {
+   "id": "all-eliana-neuro",
+   "kind": "reported-percentage",
+   "cohort": "all-eliana",
+   "population": "Children and young adults with CD19-positive relapsed or refractory B-cell ALL who received tisagenlecleucel",
+   "endpoint": "Neurologic events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "text": "Neurologic events occurred in 40% of patients and were managed with supportive care, and no cerebral edema was reported."
+   },
+   "assessment": "Safety analysis set",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 40
+    }
+   ]
+  },
+  {
+   "id": "all-eliana-grade34",
+   "kind": "reported-percentage",
+   "cohort": "all-eliana",
+   "population": "Children and young adults with CD19-positive relapsed or refractory B-cell ALL who received tisagenlecleucel",
+   "endpoint": "Treatment-related adverse events of grade 3 or 4",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 adverse events that were suspected to be related to tisagenlecleucel occurred in 73% of patients."
+   },
+   "assessment": "Safety analysis set",
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 73
+    }
+   ]
+  }
+ ],
+ "36399695": [
+  {
+   "id": "all-eliana-os-3y",
+   "kind": "landmark-rate",
+   "cohort": "all-eliana-79",
+   "population": "Children and young adults with relapsed or refractory B-cell ALL infused in ELIANA, longer follow-up",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Event-free survival was 44% (95% CI, 31 to 57) and overall survival was 63% (95% CI, 51 to 73) at 3 years overall"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 63,
+     "confidenceInterval": {
+      "lower": 51,
+      "upper": 73,
+      "levelPercent": 95
+     }
+    }
+   ]
+  },
+  {
+   "id": "all-eliana-efs-3y",
+   "kind": "landmark-rate",
+   "cohort": "all-eliana-79",
+   "population": "Children and young adults with relapsed or refractory B-cell ALL infused in ELIANA, longer follow-up",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Event-free survival was 44% (95% CI, 31 to 57) and overall survival was 63% (95% CI, 51 to 73) at 3 years overall"
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 44,
+     "confidenceInterval": {
+      "lower": 31,
+      "upper": 57,
+      "levelPercent": 95
+     }
+    }
+   ]
+  }
+ ],
+ "42525896": [
+  {
+   "id": "all-eliana-os-5y",
+   "kind": "landmark-rate",
+   "cohort": "all-eliana-79",
+   "population": "Children and young adults with relapsed or refractory B-cell ALL infused in ELIANA, longer follow-up",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The estimated OS at 5 years was 55.0% and 62.4% with and without inclusion of SCT in censoring for new anticancer therapies, respectively."
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 55.0
+    }
+   ]
+  },
+  {
+   "id": "all-eliana-os-5y-uncensored",
+   "kind": "landmark-rate",
+   "cohort": "all-eliana-79",
+   "population": "Children and young adults with relapsed or refractory B-cell ALL infused in ELIANA, longer follow-up",
+   "endpoint": "Overall survival, transplants not censored",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The estimated OS at 5 years was 55.0% and 62.4% with and without inclusion of SCT in censoring for new anticancer therapies, respectively."
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Tisagenlecleucel",
+     "percent": 62.4
+    }
+   ]
+  }
+ ],
+ "42874102": [
+  {
+   "id": "all-a2820-efs",
+   "kind": "landmark-rate",
+   "cohort": "all-a2820",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 23.7,
+    "unit": "months"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 23.7 months, the estimated 24-month event-free survival was 86% in the intervention group and 67% in the control group (P<0.001)."
+   },
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Ponatinib plus blinatumomab",
+     "percent": 86
+    },
+    {
+     "group": "Imatinib plus chemotherapy",
+     "percent": 67
+    }
+   ]
+  },
+  {
+   "id": "all-a2820-mrdfree",
+   "kind": "reported-percentage",
+   "cohort": "all-a2820",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL",
+   "endpoint": "Survival with no measurable residual disease",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Survival with no measurable residual disease was 68% and 42%, respectively."
+   },
+   "assessment": "Reported with the event-free survival analysis",
+   "groups": [
+    {
+     "group": "Ponatinib plus blinatumomab",
+     "percent": 68
+    },
+    {
+     "group": "Imatinib plus chemotherapy",
+     "percent": 42
+    }
+   ]
+  },
+  {
+   "id": "all-a2820-os",
+   "kind": "reported-percentage",
+   "cohort": "all-a2820",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival was 90% in the intervention group and 85% in the control group."
+   },
+   "assessment": "At the reported follow-up",
+   "groups": [
+    {
+     "group": "Ponatinib plus blinatumomab",
+     "percent": 90
+    },
+    {
+     "group": "Imatinib plus chemotherapy",
+     "percent": 85
+    }
+   ]
+  },
+  {
+   "id": "all-a2820-sct",
+   "kind": "reported-percentage",
+   "cohort": "all-a2820",
+   "population": "Adults with newly diagnosed Philadelphia chromosome-positive ALL",
+   "endpoint": "Stem-cell transplant after a first complete haematologic response",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "As of this report, only 19% of the patients in the intervention group had undergone hematopoietic stem-cell transplantation after having had a first complete hematologic response."
+   },
+   "assessment": "As of the report",
+   "groups": [
+    {
+     "group": "Ponatinib plus blinatumomab",
+     "percent": 19
+    }
+   ]
+  }
+ ],
+ "32813610": [
+  {
+   "id": "all-aall0434-dfs",
+   "kind": "landmark-rate",
+   "cohort": "all-aall0434-nelarabine",
+   "population": "Children and young adults aged one to thirty-one with intermediate- or high-risk T-cell ALL",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.029
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The 5-year disease-free survival (DFS) rates for patients with T-ALL randomly assigned to nelarabine (n = 323) and no nelarabine (n = 336) were 88.2% ± 2.4% and 82.1% ± 2.7%, respectively (P = .029)."
+   },
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Augmented BFM chemotherapy with nelarabine",
+     "percent": 88.2
+    },
+    {
+     "group": "Augmented BFM chemotherapy without nelarabine",
+     "percent": 82.1
+    }
+   ]
+  },
+  {
+   "id": "all-aall0434-cns",
+   "kind": "reported-percentage",
+   "cohort": "all-aall0434-nelarabine",
+   "population": "Children and young adults aged one to thirty-one with intermediate- or high-risk T-cell ALL",
+   "endpoint": "Isolated or combined central nervous system relapse",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "hypothesisTest": {
+    "pValue": 0.0001
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients who received nelarabine had significantly fewer isolated and combined CNS relapses compared with patients who did not receive nelarabine (1.3% ± 0.63% v 6.9% ± 1.4%, respectively; P = .0001)."
+   },
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Augmented BFM chemotherapy with nelarabine",
+     "percent": 1.3
+    },
+    {
+     "group": "Augmented BFM chemotherapy without nelarabine",
+     "percent": 6.9
+    }
+   ]
+  },
+  {
+   "id": "all-aall0434-toxicity",
+   "kind": "stated-comparison",
+   "cohort": "all-aall0434-nelarabine",
+   "population": "Children and young adults aged one to thirty-one with intermediate- or high-risk T-cell ALL",
+   "endpoint": "Toxicity including neurotoxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "Toxicities, including neurotoxicity, were acceptable and similar between all four arms."
+   },
+   "groups": [
+    {
+     "group": "Augmented BFM chemotherapy with nelarabine"
+    },
+    {
+     "group": "Augmented BFM chemotherapy without nelarabine"
+    }
+   ],
+   "direction": "Toxicity was similar across the trial arms."
+  }
+ ],
+ "42824995": [
+  {
+   "id": "all-ukall14-efs",
+   "kind": "relative-effect",
+   "cohort": "all-ukall14",
+   "population": "Adults aged twenty-five to sixty-five with T-cell precursor ALL",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "analysis": "primary",
+   "source": {
+    "section": "abstract",
+    "text": "There was no significant difference in EFS between the treatment groups; HR 0.86 (95% CI 0.52-1.43) P = 0.57, EFS: 58.2% SOC versus 62.7% SOC + nelarabine."
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.86,
+   "group": "Standard treatment plus one course of nelarabine",
+   "referenceGroup": "Standard treatment alone",
+   "confidenceInterval": {
+    "lower": 0.52,
+    "upper": 1.43,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.57
+   }
+  },
+  {
+   "id": "all-ukall14-toxicity",
+   "kind": "stated-comparison",
+   "cohort": "all-ukall14",
+   "population": "Adults aged twenty-five to sixty-five with T-cell precursor ALL",
+   "endpoint": "Severe adverse events and non-relapse mortality",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "text": "The severe adverse events and nonrelapse mortality rates did not differ between the arms; in particular, there was no difference in grade 3-4 neurotoxicity."
+   },
+   "groups": [
+    {
+     "group": "Standard treatment plus one course of nelarabine"
+    },
+    {
+     "group": "Standard treatment alone"
+    }
+   ],
+   "direction": "Rates did not differ between the arms."
+  }
+ ]
+}

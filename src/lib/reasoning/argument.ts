@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
-import { InterventionSchema, interventionKey, type InterventionItem } from "./intervention";
+import { InterventionSchema, interventionKey, interventionKind, type InterventionItem } from "./intervention";
 import { extractStatementNumbers } from "./number-parser";
 import * as reasoner from "./reasoner";
 import {
@@ -471,6 +471,14 @@ export class ArgumentGraph {
       if (missing.length || extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(ci)}, result ${fmt(bi)}` });
       const cmpDiff = cc.filter(d => !bc.includes(d)).concat(bc.filter(d => !cc.includes(d)));
       if (cmpDiff.length) gaps.push({ key: "comparator", detail: `claim ${fmt(cc)}, result ${fmt(bc)}` });
+    } else if (claim.intervention.length) {
+      // A rate, a prognosis or a translation speaks of one regimen too. Its result may measure part of what the claim
+      // names (one of two bispecifics) or a class strategy, and its comparator does not bear on a rate; but a result
+      // whose arm gives a further drug, neither the claim's nor the trial's shared backbone, measured another regimen
+      // (ATLANTIS: lurbinectedin with doxorubicin, cited for single-agent lurbinectedin).
+      const [ci, cc, bc] = [claim.intervention, claim.comparator, b.comparator].map(keysOf);
+      const extra = b.intervention.filter(x => interventionKind(x) === "drug").map(interventionKey).filter(d => !ci.includes(d) && !cc.includes(d) && !bc.includes(d));
+      if (extra.length) gaps.push({ key: "intervention", detail: `claim ${fmt(ci)}, result ${fmt(keysOf(b.intervention))}: the result also gives ${fmt(extra)}` });
     }
     const cut = cutMisalignment(b);
     if (cut) gaps.push({ key: cut.dimension, detail: cut.detail, population: { dimension: cut.dimension, kind: "partial", claim: (claim.situation[cut.dimension] as readonly string[] | undefined) ?? "any", result: cut.bands } });

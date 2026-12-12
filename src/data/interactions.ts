@@ -67,6 +67,43 @@ const INDUCER3A4 = "Avoid strong CYP3A4 inducers (rifampicin, carbamazepine, phe
 const QT_MGMT = "Avoid other QT-prolonging drugs where possible; check ECG and correct potassium and magnesium before and during treatment.";
 
 export const agents: Agent[] = [
+  // Standalone products used in decision models. As elsewhere in this table, "moderate" is the
+  // checker's non-sensitive tier, including ADC payloads. It does not specify an AUC ratio.
+  { id: "cabazitaxel", name: "Cabazitaxel", class: "Taxane", props: { cyp3a4Substrate: "moderate" },
+    management: { cyp3a4Inhibitor: "Avoid strong CYP3A inhibitors. If one is necessary, consider reducing the cabazitaxel dose by 25%.", cyp3a4Inducer: "Rifampicin reduced cabazitaxel exposure by 17% in the interaction study." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa" },
+  { id: "dabrafenib", name: "Dabrafenib", class: "BRAF inhibitor", props: { cyp3a4Substrate: "moderate", cyp3a4Inducer: "moderate", cyp2c8Substrate: true },
+    management: { cyp3a4Inhibitor: "Avoid strong CYP3A4 inhibitors. If unavoidable, monitor closely for adverse reactions.", cyp2c8Inhibitor: "Avoid strong CYP2C8 inhibitors. If unavoidable, monitor closely for adverse reactions.", cyp3a4Inducer: "Rifampicin reduced dabrafenib exposure by 34% in the interaction study." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fee1e6b1-e1a5-4254-9f2e-a70e0f8dbdea" },
+  { id: "lurbinectedin", name: "Lurbinectedin", class: "Alkylating drug", props: { cyp3a4Substrate: "moderate" },
+    management: { cyp3a4Inhibitor: "Avoid strong or moderate CYP3A inhibitors. If the combination is necessary, reduce the lurbinectedin dose by 50%.", cyp3a4Inducer: "Avoid strong CYP3A inducers because they may reduce effectiveness." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=632bb50c-3bcb-4c85-9056-fc33410550ae" },
+  { id: "pemigatinib", name: "Pemigatinib", class: "FGFR inhibitor", props: { cyp3a4Substrate: "moderate" },
+    management: { cyp3a4Inhibitor: "Avoid strong or moderate CYP3A inhibitors. If unavoidable, reduce the dose according to the label.", cyp3a4Inducer: "Avoid strong or moderate CYP3A inducers." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9e1f2222-1d89-4e63-989c-ccebe2ab1eb4" },
+  { id: "mirvetuximab-soravtansine", name: "Mirvetuximab soravtansine", class: "FRα ADC (DM4 payload)", props: { cyp3a4Substrate: "moderate" },
+    management: { cyp3a4Inhibitor: "Strong CYP3A4 inhibitors may increase exposure to free DM4. Monitor closely for adverse reactions.", cyp3a4Inducer: "The label identifies DM4 as a substrate but gives no inducer dose adjustment." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c424b5-6ccd-48ab-9e88-1986451120e2" },
+  { id: "trastuzumab-emtansine", name: "Trastuzumab emtansine", class: "HER2 ADC (DM1 payload)", props: { cyp3a4Substrate: "moderate" },
+    management: { cyp3a4Inhibitor: "Avoid strong CYP3A4 inhibitors. Consider delaying treatment until the inhibitor clears or monitor closely if treatment cannot wait.", cyp3a4Inducer: "The label describes CYP3A4 metabolism of DM1 in vitro but gives no inducer dose adjustment." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=23f3c1f4-0fc8-4804-a9e3-04cf25dd302e" },
+  { id: "vinblastine", name: "Vinblastine", class: "Vinca alkaloid", props: { cyp3a4Substrate: "moderate" },
+    management: { cyp3a4Inhibitor: "Use caution with CYP3A inhibitors. Adverse effects may occur earlier or be more severe.", cyp3a4Inducer: "The label describes CYP3A metabolism but gives no inducer dose adjustment." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f073b58e-56d6-4c8d-a2ce-b37719402d77" },
+  { id: "relacorilant", name: "Relacorilant", class: "Glucocorticoid receptor antagonist", props: { cyp3a4Substrate: "moderate", cyp3a4Inhibitor: "strong" },
+    management: { cyp3a4Inhibitor: "Itraconazole increased steady-state relacorilant exposure 1.5-fold in the interaction study.", cyp3a4Inducer: "For relacorilant with nab-paclitaxel, avoid strong CYP3A inducers and monitor for reduced effectiveness with moderate inducers." },
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6fcebfb5-19d6-4f63-b852-999d68a13729" },
+  // Inducer-only guidance. The generic substrate rule would incorrectly warn that itraconazole
+  // raises exposure. Both labels report no meaningful effect with that inhibitor (section 12.3).
+  { id: "fruquintinib", name: "Fruquintinib", class: "VEGFR inhibitor", props: {},
+    management: { cyp3a4Inducer: "Avoid strong CYP3A inducers and, if possible, moderate inducers." },
+    pairs: [{ with: "rifampicin", severity: "major", mechanism: "Rifampicin reduced fruquintinib exposure by 65%.", management: "Avoid strong CYP3A inducers." }],
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=186d786e-dc8a-45f2-b5e1-01ac0201879f" },
+  { id: "vandetanib", name: "Vandetanib", class: "Kinase inhibitor", props: { qt: "known" },
+    management: { qt: "Do not start if QTcF exceeds 450 ms. Avoid other drugs that prolong the QT interval.", cyp3a4Inducer: "Avoid strong CYP3A4 inducers because they can lower vandetanib exposure." },
+    pairs: [{ with: "rifampicin", severity: "major", mechanism: "Rifampicin lowers vandetanib exposure.", management: "Avoid strong CYP3A4 inducers." }],
+    source: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5721cb8-4185-47b9-bbb3-1c587e558a03" },
+
   // ================= EGFR / ALK / ROS1 / RET / MET / NTRK TKIs =================
   { id: "osimertinib", name: "Osimertinib", class: "EGFR TKI", props: { cyp3a4Substrate: "moderate", qt: "known" }, management: { cyp3a4Inducer: "Avoid strong inducers; if unavoidable, increase to 160 mg daily and return to 80 mg 3 weeks after the inducer stops.", qt: QT_MGMT }, hepatic: "No adjustment for mild or moderate impairment; not studied in severe.", source: dm("osimertinib") },
   { id: "erlotinib", name: "Erlotinib", class: "EGFR TKI", props: { cyp3a4Substrate: "sensitive", cyp1a2Substrate: true, acidDependent: true, warfarin: "INR elevation and bleeding reported; monitor INR." }, management: { cyp3a4Inhibitor: "Avoid if possible; otherwise reduce in 50 mg steps for severe reactions.", cyp3a4Inducer: "Increase in 50 mg steps to a maximum of 450 mg if tolerated.", acidReducer: "Avoid PPIs. Give erlotinib 10 hours after and at least 2 hours before an H2 antagonist; separate antacids by several hours." }, food: "Take on an empty stomach (1 hour before or 2 hours after food); food raises exposure. Smoking induces CYP1A2 and lowers exposure.", hepatic: "Use with caution; interrupt or discontinue if bilirubin doubles or transaminases triple.", source: dm("erlotinib") },

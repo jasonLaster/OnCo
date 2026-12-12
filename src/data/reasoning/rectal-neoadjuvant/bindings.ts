@@ -22,6 +22,7 @@ export const bindings: ResultBindingInput[] = [
   ...bind(RAPIDO, "local-recurrence", shortCourse, "rapido-lrr"),
   ...bind(PRODIGE, "disease-free-survival", induction, "prodige23-dfs-3y", "prodige23-dfs-7y"),
   ...bind(PRODIGE, "overall-survival", induction, "prodige23-os-7y"),
+  ...bind(LOCAL, "adverse-event", sequence, "opra-grade3"),
   ...bind(LOCAL, "tme-free-survival", sequence, "opra-tme-free-3y", "opra-tme-free-5y"),
   ...bind(LOCAL, "disease-free-survival", sequence, "opra-dfs-3y", "opra-dfs-5y"),
   ...bind(OPRA_WW, "local-regrowth", sequence, "opra-regrowth"),

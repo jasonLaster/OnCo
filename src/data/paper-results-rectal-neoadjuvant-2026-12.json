@@ -216,6 +216,34 @@
    "analysisSet": "intention-to-treat"
   }
  ],
+ "37544412": [
+  {
+   "kind": "reported-percentage",
+   "id": "opra-grade3",
+   "assessment": "During total neoadjuvant therapy",
+   "cohort": "opra-itt",
+   "endpoint": "Grade 3 or worse adverse events",
+   "population": "Patients in the OPRA trial of total neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointType": "safety",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Induction chemotherapy then chemoradiation",
+     "percent": 41
+    },
+    {
+     "group": "Chemoradiation then consolidation chemotherapy",
+     "percent": 34
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Sixty-four patients (41%) treated with INCT-CRT and 57 CRT-CNCT patients (34%) experienced a grade 3+ adverse event (P = .30)."
+   }
+  }
+ ],
  "35483010": [
   {
    "kind": "landmark-rate",

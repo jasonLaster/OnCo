@@ -194,7 +194,7 @@ describe("auditTrialProseAlignment", () => {
 
   it("reads a summary that prints no replaced figure as aligned", () => {
     expect(rows.find((r) => r.trial === "keynote-522")?.status).toBe("aligned");
-    for (const r of rows) expect(r.status === "aligned" || r.status === "no-prose", r.trial).toBe(r.staleFigures.length === 0);
+    for (const r of rows) expect(r.status === "aligned" || r.status === "attributed-history" || r.status === "no-prose", r.trial).toBe(r.staleFigures.length === 0);
   });
 });
 
@@ -240,5 +240,59 @@ describe("full cohort and prose coverage", () => {
 
   it("does not report a current confidence bound as a stale point estimate", () => {
     expect(headlineFor("imbrave050").staleFigures.filter(s => s.field === "result")).toEqual([]);
+  });
+});
+
+describe("attributed history and structured estimates", () => {
+  function audit(id: string, result: string, outcomes: { endpoint: string; hr: number }[] = []) {
+    const custom: OutcomeCorpus = {
+      kind: k => corpus.kind(k),
+      get: trial => trial === id ? { kind: "trial", result, outcomes } : undefined,
+    };
+    return auditTrialProseAlignment(g, custom).find(r => r.trial === id && r.field === "result")!;
+  }
+
+  it("keeps attributed interim results out of stale warnings without excusing unqualified repetitions", () => {
+    const history = "At the 2021 interim analysis OS HR was 0.66; at final analysis OS HR was 0.79.";
+    expect(audit("clear", history)).toMatchObject({ status: "attributed-history", staleFigures: [], attributedHistory: [{ figure: 0.66 }] });
+    expect(audit("clear", history + " OS HR 0.66.").status).toBe("mixed");
+    expect(audit("clear", "OS HR 0.66 and 0.79.").status).toBe("mixed");
+  });
+
+  it("distinguishes a labelled earlier landmark from figures silently carried forward", () => {
+    expect(audit("opra", "At three years disease-free survival was 76% in both arms.")).toMatchObject({
+      status: "attributed-history", acrossLandmark: [{ figure: 76 }], staleFigures: [],
+    });
+    expect(audit("opra", "At five years disease-free survival was 76% in both arms.").status).toBe("stale");
+  });
+
+  it("reads an interval in context, even when a separate point estimate repeats its bound", () => {
+    const sentence = "OS HR 0.52 (95% CI 0.49 to 0.71).";
+    expect(audit("adaura", sentence).status).toBe("aligned");
+    expect(audit("adaura", "OS HR 0.52 (lower confidence bound 0.49).").status).toBe("aligned");
+    expect(audit("adaura", sentence + " OS HR 0.49.").status).toBe("mixed");
+  });
+
+  it("recognises dated endpoint comparisons only when the earlier source supports that time", () => {
+    const next = " Four-year failure-free survival was 82% versus 70% (HR 0.63).";
+    expect(audit("triangle", "Three-year failure-free survival HR 0.52." + next).status).toBe("attributed-history");
+    expect(audit("triangle", "Two-year failure-free survival HR 0.52." + next).status).toBe("mixed");
+    expect(audit("triangle", "At 3 years, HR 0.52." + next).status).toBe("mixed");
+  });
+
+  it.each(["alpine", "caspian", "checkmate-141", "keynote-966", "rationale-306"])(
+    "keeps both the historical and current HR for %s", id => {
+      const rows = headlineFor(id).structuredHRs;
+      expect(rows.map(r => r.status)).toEqual(["historical", "current"]);
+      expect(rows[0].head).toBe(rows[1].head);
+    },
+  );
+
+  it("reports both table cuts independently of the prose and an unknown HR as a mismatch", () => {
+    const rows = [0.49, 0.52, 0.85].map(hr => ({ endpoint: "Overall survival", hr }));
+    rows[1].endpoint = "Overall survival at 60 months median follow-up";
+    const row = audit("adaura", "OS HR 0.49.", rows);
+    expect(row.status).toBe("stale");
+    expect(row.structuredHRs?.map(r => r.status)).toEqual(["historical", "current", "mismatch"]);
   });
 });

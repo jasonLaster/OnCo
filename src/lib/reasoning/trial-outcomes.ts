@@ -89,6 +89,10 @@ export type TrialHeadline = {
   staleFigures: StaleFigure[];
   /** Every match, including equal figures in parallel cohorts and repeated fields. */
   staleMatches: StaleFigure[];
+  /** Earlier figures explicitly tied to their own analysis or time point. */
+  attributedHistory: StaleFigure[];
+  /** Table evidence by chain. A sourced historical row is legitimate beside an updated row. */
+  structuredHRs: StructuredHR[];
 };
 
 export type HeadlineOptions = { g?: ArgumentGraph; corpus?: OutcomeCorpus };
@@ -264,11 +268,67 @@ const HR_ENDPOINTS: Record<string, string> = {
 };
 const labelledHR = /\b(OS|PFS|DFS|iDFS|EFS|RFS|overall survival|progression-free survival)\s*:?\s*(?:HR|hazard ratio)\s*(?:of|was|=|:)?\s*(\d+[.·]\d+)\b/gi;
 
-function statedFor(text: string, endpoint: string) {
-  return extractStatementNumbers(text.replace(labelledHR, (match, label: string) => {
+// Mask the interval where it occurs. A distinct point estimate elsewhere in the same
+// sentence can have the same digits as a confidence limit, even for the same endpoint.
+const interval = /\b(?:\d+(?:[.·]\d+)?\s*(?:%|per\s*cent)\s*)?(?:CI|CrI|confidence interval|credible interval)\s*[:,=]?\s*[\[(]?\s*[−-]?\d+(?:[.·]\d+)?%?\s*(?:to|[-–—,])\s*[−-]?\d+(?:[.·]\d+)?%?/gi;
+const bound = /\b(?:upper|lower) (?:confidence )?(?:bound|limit)\s*(?:of|was|=|:)?\s*\d+(?:[.·]\d+)?%?/gi;
+
+function points(text: string, endpoint?: string) {
+  return extractStatementNumbers(text.replace(interval, " ").replace(bound, " ").replace(labelledHR, (match, label: string) => {
     const key = label.toLowerCase();
-    return (HR_ENDPOINTS[key] ?? key.replaceAll(" ", "-")) === endpoint ? match : " ";
+    return !endpoint || (HR_ENDPOINTS[key] ?? key.replaceAll(" ", "-")) === endpoint ? match : " ";
   }));
+}
+
+const earlierAnalysis = /\b(?:primary|initial|first|original|interim|earlier)(?: interim)? (?:analysis|report|publication|results?|data cut)\b/i;
+const timePoint = /\b(\d+(?:[.·]\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)[ -](year|month)s?\b/gi;
+const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+
+function timesInMonths(text: string, endpoint?: string) {
+  return Array.from(text.matchAll(timePoint))
+    .filter(m => !endpoint || text.slice(m.index + m[0].length).trimStart().toLowerCase().startsWith(endpoint.toLowerCase()))
+    .map(m => (Number(m[1].replace("·", ".")) || words.indexOf(m[1].toLowerCase())) * (/year/i.test(m[2]) ? 12 : 1));
+}
+
+// An HR has no landmark of its own. An earlier report can nevertheless give it beside
+// a timed endpoint. Require the same phrase in the source and clause, then a longer
+// follow-up for that endpoint in the narrative. A follow-up duration alone is insufficient.
+function timedReport(earlier: PaperResult, clause: string, text: string) {
+  if (earlier.kind !== "relative-effect" || !earlier.endpoint) return false;
+  const source = timesInMonths(earlier.source?.text ?? "", earlier.endpoint);
+  return source.some(t => timesInMonths(clause, earlier.endpoint).includes(t) &&
+    timesInMonths(text, earlier.endpoint).some(later => later > t));
+}
+
+type StructuredHR = { endpoint: string; hr: number; head: string; status: "current" | "historical" | "mismatch" };
+type OutcomeRow = { endpoint: string; hr?: number; source?: string };
+function structuredHRs(g: ArgumentGraph, cuts: HeadCut[], rows: OutcomeRow[]): StructuredHR[] {
+  const out: StructuredHR[] = [];
+  for (const { endpoint, hr, source } of rows) {
+    if (hr === undefined) continue;
+    const name = endpoint.split(/[,(:]|\s+at\s+\d/i)[0].trim().toLowerCase();
+    const key = HR_ENDPOINTS[name] ?? name.replaceAll(" ", "-");
+    const matches = cuts.filter(c => {
+      const r = clinical(g, c.resultId);
+      return r?.kind === "relative-effect" && r.measure === "hazard-ratio" &&
+        (endpointKey(g, c.resultId) === key || r.endpoint?.toLowerCase() === name);
+    });
+    // A paper can report multiple arms. Only assign an HR to an unambiguous comparison.
+    const sourced = matches.filter(c => source && (source === c.pubmedUrl || source === c.doiUrl ||
+      c.replaces?.some(e => source === "https://pubmed.ncbi.nlm.nih.gov/" + e.pmid + "/")));
+    const unqualified = name === endpoint.trim().toLowerCase();
+    const pool = sourced.length ? sourced : matches;
+    const root = pool.filter(c => c.headline);
+    const candidates = unqualified && root.length ? root : pool;
+    const exact = candidates.filter(c => [c.resultId, ...(c.replaces ?? []).map(e => e.resultId)].some(id =>
+      headlineNumbers(g.results.get(id)!.result).includes(hr)));
+    const unique = exact.length ? exact : candidates;
+    if (unique.length !== 1) continue;
+    const head = unique[0].resultId;
+    const current = headlineNumbers(g.results.get(head)!.result).includes(hr);
+    out.push({ endpoint, hr, head, status: current ? "current" : exact.length ? "historical" : "mismatch" });
+  }
+  return out;
 }
 
 /**
@@ -341,39 +401,49 @@ export function headlineFor(trialId: string, opts?: HeadlineOptions): TrialHeadl
   });
   const history = cuts.filter((c) => c.replaces).map((c) => chainOf(ix, c.resultId));
 
-  const record = ix.corpus.get(trialId) as { kind?: string } & Partial<Record<ProseField, string>> | undefined;
+  const record = ix.corpus.get(trialId) as { kind?: string; outcomes?: OutcomeRow[] } & Partial<Record<ProseField, string>> | undefined;
   const fields: TrialHeadline["fields"] = {};
   const staleMatches: StaleFigure[] = [];
+  const attributedHistory: StaleFigure[] = [];
+  const table = structuredHRs(g, cuts, record?.kind === "trial" ? record.outcomes ?? [] : []);
   for (const field of PROSE_FIELDS) {
     const text = record?.kind === "trial" && record[field];
     if (!text) continue;
     fields[field] = text;
-    const stated = extractStatementNumbers(text);
+    // Keep attribution local. A dated interim sentence cannot excuse a later unqualified repetition.
+    const clauses = text.split(/(?:[.!?]\s+|;\s*|\n+)/);
     for (const c of cuts) {
       if (!c.replaces) continue;
       const head = g.results.get(c.resultId)!.result;
       const current = headlineNumbers(head);
-      const relevant = head.kind === "relative-effect" ? statedFor(text, endpointKey(g, c.resultId)) : stated;
-      if (head.kind === "relative-effect") {
-        const interval = head.confidenceInterval ?? head.credibleInterval;
-        if (interval) current.push(interval.lower, interval.upper);
-        if (head.confidenceBound) current.push(head.confidenceBound.value);
-      }
+      const endpoint = head.kind === "relative-effect" ? endpointKey(g, c.resultId) : undefined;
+      const stated = clauses.map(clause => points(clause, endpoint));
+      const updated = stated.some(ns => ns.some(n => current.includes(n)));
       for (const e of c.replaces) {
         const earlier = g.results.get(e.resultId)!.result;
         const from = landmarkOf(earlier), to = landmarkOf(head);
         const acrossLandmark = from && to && from !== to;
         for (const n of headlineNumbers(earlier)) {
-          if (current.includes(n) || !relevant.includes(n)) continue;
-          if (staleMatches.some(x => x.field === field && x.head === c.resultId && x.figure === n)) continue;
-          staleMatches.push({ field, ...(acrossLandmark ? { acrossLandmark: true } : {}), figure: n, resultId: e.resultId, ...(e.year ? { year: e.year } : {}), head: c.resultId });
+          if (current.includes(n)) continue;
+          for (const [i, clause] of clauses.entries()) {
+            if (!stated[i].includes(n)) continue;
+            const dated = e.year && new RegExp("\\b" + e.year + "\\b").test(clause);
+            const attributed = !/\b(?:latest|updated)\b/i.test(clause) && (
+              (acrossLandmark && timesInMonths(from).some(t => timesInMonths(clause).includes(t))) ||
+              timedReport(earlier, clause, text) ||
+              (dated && (updated || earlierAnalysis.test(clause))) ||
+              (updated && earlierAnalysis.test(clause)));
+            const bucket = attributed ? attributedHistory : staleMatches;
+            if (bucket.some(x => x.field === field && x.head === c.resultId && x.figure === n)) continue;
+            bucket.push({ field, ...(acrossLandmark ? { acrossLandmark: true } : {}), figure: n, resultId: e.resultId, ...(e.year ? { year: e.year } : {}), head: c.resultId });
+          }
         }
       }
     }
   }
   const staleFigures = staleMatches.filter((s, index) => staleMatches.findIndex(other => other.figure === s.figure) === index);
   const view: TrialHeadline = { trialId, traced: all.length > 0, cuts, history, supersededInProse: !!staleFigures.length,
-    fields, ...(fields.result ? { prose: fields.result } : {}), staleFigures, staleMatches };
+    fields, ...(fields.result ? { prose: fields.result } : {}), staleFigures, staleMatches, attributedHistory, structuredHRs: table };
   ix.headlines.set(trialId, view);
   return view;
 }
@@ -394,12 +464,17 @@ export type ProseAlignment = {
    * aligned: the record prints a head cut's figure, or prints no figure a replaced cut reported.
    * stale: the record prints a figure only a replaced cut reported, and no head-cut figure.
    * mixed: the record prints a replaced cut's figure beside a head cut's (KATHERINE's iDFS 0.50 beside its OS 0.66).
+   * attributed-history: an older figure is identified by its analysis or landmark.
    * no-prose: the field is absent.
    */
-  status: "aligned" | "stale" | "mixed" | "no-prose";
+  status: "aligned" | "attributed-history" | "stale" | "mixed" | "no-prose";
   prose?: string;
   heads: Pick<HeadCut, "resultId" | "endpoint" | "figure" | "year" | "scope" | "headline">[];
   staleFigures: StaleFigure[];
+  attributedHistory?: StaleFigure[];
+  /** Different observation times, distinct from re-estimation at the same landmark. */
+  acrossLandmark?: StaleFigure[];
+  structuredHRs?: StructuredHR[];
   detail: string;
 };
 
@@ -418,15 +493,20 @@ export function auditTrialProseAlignment(g: ArgumentGraph, corpus: OutcomeCorpus
       if (legacy && field !== "result") continue;
       const prose = h.fields[field];
       const staleFigures = h.staleMatches.filter(s => s.field === field && heads.some(c => c.resultId === s.head));
-      const base = { trial, field, heads, staleFigures };
+      const attributedHistory = h.attributedHistory.filter(s => s.field === field && heads.some(c => c.resultId === s.head));
+      const acrossLandmark = [...staleFigures, ...attributedHistory].filter(s => s.acrossLandmark);
+      const structuredHRs = h.structuredHRs.filter(r => heads.some(c => c.resultId === r.head));
+      const base = { trial, field, heads, staleFigures, attributedHistory, acrossLandmark, structuredHRs };
       if (!prose) {
         out.push({ ...base, status: "no-prose", detail: `the trial record has no ${field}` });
         continue;
       }
-      const printsHead = extractStatementNumbers(prose).some(n => estimates.includes(n));
-      const status = !staleFigures.length ? "aligned" : printsHead ? "mixed" : "stale";
+      const printsHead = points(prose).some(n => estimates.includes(n));
+      const status = staleFigures.length ? (printsHead ? "mixed" : "stale")
+        : attributedHistory.length ? "attributed-history" : "aligned";
       const detail = staleFigures.length
         ? staleFigures.map(s => `prints ${s.figure} from ${s.resultId}${s.year ? ` (${s.year})` : ""}; the latest cut is ${s.head} (${heads.find(c => c.resultId === s.head)!.figure})`).join("; ")
+        : attributedHistory.length ? attributedHistory.map(s => `attributes ${s.figure} to ${s.resultId}`).join("; ")
         : "prints no figure that a later cut replaced";
       out.push({ ...base, status, prose, detail });
     }
@@ -450,7 +530,7 @@ export function conflictingHeadFigures(g: ArgumentGraph, row: ProseAlignment) {
     const head = heads[0].resultId;
     const figure = Number(m[2].replace("·", "."));
     const [expected] = headlineNumbers(g.results.get(head)!.result);
-    if (figure === expected || row.staleFigures.some(s => s.head === head && s.figure === figure)) continue;
+    if (figure === expected || [...row.staleFigures, ...(row.attributedHistory ?? [])].some(s => s.head === head && s.figure === figure)) continue;
     const latest = /\b(?:latest|updated|final)\s*$/i.test(row.prose.slice(0, m.index));
     if (latest || (figure - 1) * (expected - 1) < 0) conflicts.push({ head, figure, expected });
   }

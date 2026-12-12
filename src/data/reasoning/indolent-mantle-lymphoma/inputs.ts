@@ -9,7 +9,7 @@ const mcl = "mantle-cell-lymphoma-decision";
 
 export const inputs: ModelInputInput[] = [
   input(fl, "gallium-pfs", "Final progression-free survival hazard ratio for obinutuzumab versus rituximab", 0.77),
-  input(fl, "relevance-pfs", "Progression-free survival hazard ratio for lenalidomide with rituximab versus rituximab with chemotherapy", 1.03),
+  input(fl, "relevance-pfs", "Final registry progression-free survival hazard ratio for lenalidomide with rituximab versus rituximab with chemotherapy", 0.92),
   input(fl, "augment-pfs", "Independently reviewed progression-free survival hazard ratio in the pooled indolent lymphoma population", 0.46),
   input(mcl, "triangle-ai-i", "Failure-free survival hazard ratio for adding transplant to the ibrutinib-containing regimen", 0.86),
   input(mcl, "echo-pfs", "Progression-free survival hazard ratio for adding acalabrutinib to bendamustine and rituximab", 0.73),

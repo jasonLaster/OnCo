@@ -60,6 +60,8 @@ const dimensions = [
   "chlSetting", "chlAge", "chlPetAfterAbvd", "chlPriorCheckpoint", "chlPriorBv",
   "thyroidHistology", "thyroidSurgery", "dtcPathT", "dtcNodes", "raiRefractory", "thyroidPriorTki", "mtcRetStatus", "thyroidDiseaseCourse",
   "netSetting", "netPrimary", "netGrade", "netKi67", "netSstr", "netFunctional", "netPriorOctreotide", "netCabinetPrior", "netPriorPrrt",
+  "mesoSetting", "mesoHistology", "mesoSurgicalFitness", "mesoBevacizumab", "mesoCheckpointHistory",
+  "allSetting", "allLineage", "allPhStatus", "allMrd", "allAge",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

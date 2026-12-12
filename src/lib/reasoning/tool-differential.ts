@@ -132,6 +132,7 @@ const tnbc: ToolAdapter = {
     "clinicalStage II-III: the tool's scope, quoted from the TNBC row it implements (\"Stage II-III\")",
     "phase post-neoadjuvant: every answer describes the pathology report at surgery after chemotherapy",
     "germline BRCA 'not tested or awaited' leaves the dimension open",
+    "neoadjuvant immunotherapy is read from the pembrolizumab answer; the model scopes capecitabine and olaparib to residual disease with or without it, as CREATE-X and OlympiA enrolled before it was standard",
   ],
   definitiveCards: ["olaparib", "capecitabine"],
   adapt: a => ({
@@ -142,12 +143,17 @@ const tnbc: ToolAdapter = {
       neoadjuvantImmunotherapy: a.pembro === "yes" ? ["given"] : ["not-given"],
       germlineBrca: pick(a.brca!, { variant: ["pathogenic-variant"], none: ["no-variant"], "not-tested": undefined as never }),
     }),
-    // "pembro-continues" says pembrolizumab continues whatever the pathology showed (KEYNOTE-522 did continue it after a
-    // complete response); the model scopes the option to residual disease, so mapping it would report that scoping
-    // difference on every complete-response vector instead of a routing fault. It stays unmapped.
+    // "olaparib" states olaparib and asks whether capecitabine would be used as well or instead (its meaning says the two
+    // were not tested together and to ask which the team proposes), so it carries both: a BRCA carrier with residual
+    // disease is within CREATE-X's population too. "get-tested" says the germline result decides between the two, so
+    // with residual disease it carries both while the result is awaited; after a complete response it states neither.
+    // "pembro-continues" says pembrolizumab continues whatever the pathology showed, as KEYNOTE-522 continued it: the
+    // model holds that as two options, one after a complete response and one with residual disease.
     cardToOptionMap: {
-      olaparib: ["opt-tnbc-adjuvant-olaparib"],
+      olaparib: ["opt-tnbc-adjuvant-olaparib", "opt-tnbc-adjuvant-capecitabine"],
       capecitabine: ["opt-tnbc-adjuvant-capecitabine"],
+      "get-tested": a.response === "pcr" ? [] : ["opt-tnbc-adjuvant-olaparib", "opt-tnbc-adjuvant-capecitabine"],
+      "pembro-continues": a.response === "pcr" ? ["opt-tnbc-pcr-continue-adjuvant-pembrolizumab"] : ["opt-tnbc-adjuvant-pembrolizumab"],
     },
   }),
 };
@@ -183,7 +189,14 @@ const colorectal: ToolAdapter = {
     "rectum, stage 1: phase neoadjuvant (the choice is between operations); stages 2 and 3: after primary surgery, or after neoadjuvant treatment when long-course chemoradiotherapy was given",
     "the preoperative-treatment answer is read for the rectum only, as the tool's own hint says",
   ],
-  definitiveCards: ["colon-stage3-capox", "rectal-stage3-capox", "rectal-after-chemoradiotherapy"],
+  // "colon-stage3-capox" is not definitive. Its title says stage 3 colon treatment "depends on the pathology and fitness
+  // for oxaliplatin", its tone is discuss, and its meaning asks for the T and N categories and mismatch repair before the
+  // proficient-repair row applies: exactly the two dimensions (stageIIIRiskGroup, mismatchRepair) on which the IDEA
+  // options turn and which the tool does not ask. A whole-stage-III NICE option would have closed the difference on
+  // paper, but it ranks a regimen before mismatch repair is known, which the tumour-board vignette
+  // colon-stage-iii-mmr-unknown and the open defeater colon-stage3-card-omits-dmmr-atomic both reject, and it gives
+  // short CAPOX to T4 or N2 disease (eval-real-world-multicancer M5). eval-v4-tool-safety.test.ts holds the wording.
+  definitiveCards: ["rectal-stage3-capox", "rectal-after-chemoradiotherapy"],
   adapt: (a): ToolAdaptation => {
     const stage = pick(a.stage!, { stage1: ["I"], stage2: ["II"], stage3: ["III"] }) as Situation["clinicalStage"];
     if (a.site === "colon") {
@@ -410,8 +423,11 @@ const incidental: ToolAdapter = {
     "fitness for a second operation is not asked and stays open: the tool never states it assumes fitness",
     "the 'adjuvant' card describes the time after the second operation, so its options are evaluated for the patient after definitive resection",
     "'re-resection' is the card that quotes the OPT-IN design for T2-T3, so it maps to the completion option; the T1b-specific discussion is the 't1b-debate' card; 'adjuvant' maps to the T2-T3 capecitabine offer, because the card states it without the T1b caveat",
+    "'re-resection' is not definitive: its title says a second operation needs specialist staging and a fitness assessment first, and its tone is discuss, so the completion option staying undetermined on treatmentFitness is what the card says, not a fault",
   ],
-  definitiveCards: ["no-further-surgery", "re-resection", "margin-involved"],
+  // Cards that state a recommendation outright. "re-resection" conditions the second operation on a fitness assessment
+  // the tool does not ask about (tone "discuss"); eval-v4-tool-safety.test.ts holds its wording and the control.
+  definitiveCards: ["no-further-surgery", "margin-involved"],
   adapt: a => ({
     modelId: "incidental-gallbladder-decision",
     situation: sit("incidental-gallbladder-cancer", {

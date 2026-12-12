@@ -5,8 +5,8 @@ import { graph } from "@/lib/graph";
 import { parsePubMedNotices } from "../../../scripts/recheck/pubmed";
 import { runFreshnessRatchet } from "../../../scripts/reasoning/check-freshness-ratchet";
 import { ArgumentGraph, ClaimSchema, ResultBindingSchema, type Claim, type CitedResult, type Defeater } from "./argument";
-import { auditContradictions, CATEGORIES } from "./contradictions";
-import { DecisionModelSchema } from "./decision";
+import { auditContradictions, CATEGORIES, CLAIM_PAIR_CLASSES } from "./contradictions";
+import { DecisionModelSchema, type DecisionModel } from "./decision";
 import type { Situation } from "./situation";
 import { auditTrialProseAlignment, type OutcomeCorpus } from "./trial-outcomes";
 
@@ -30,12 +30,15 @@ function record(id: string, authority: RegulatoryRecord["authority"], summary = 
   return { id, identifier: id, status: "active-label", authority, summary, affectedClaims: [id], affectedToolCards: [],
     url: "https://example.org", checkedOn: "2000-01-01", note: "Synthetic" };
 }
-function fixture(claims: Claim[], defeaters: Defeater[] = []) {
+/** Per-claim overrides of its result: the PMID it is read from, an interval, a subgroup, an estimate. */
+type Over = { pmid?: string; estimate?: number; confidenceInterval?: { lower: number; upper: number }; subgroup?: unknown };
+function fixture(claims: Claim[], defeaters: Defeater[] = [], over: Record<string, Over> = {}) {
   const results = new Map<string, CitedResult>();
   const bindings = claims.map(c => {
+    const { pmid = c.id, ...rest } = over[c.id] ?? {};
     const result = { kind: "relative-effect", measure: "hazard-ratio", estimate: c.id === "a" ? 0.7 : 1.2,
-      endpoint: "Overall survival", cohort: c.id, group: "Treatment", referenceGroup: "Control" };
-    results.set(c.id, { pmid: c.id, result: result as CitedResult["result"] });
+      endpoint: "Overall survival", cohort: c.id, group: "Treatment", referenceGroup: "Control", ...rest };
+    results.set(c.id, { pmid, result: result as CitedResult["result"] });
     return ResultBindingSchema.parse({ result: c.id, endpoint: c.outcome!.endpoint, population: c.situation,
       intervention: c.intervention, comparator: c.comparator });
   });
@@ -82,6 +85,9 @@ describe("cross-graph review candidates", () => {
     expect(run(["us", "eu"])).toMatchObject([{ category: "regulatory-scope-gap", classification: "cross-jurisdiction",
       authority: "EMA", branch: 1, dimensions: [{ dimension: "gastricCps" }] }]);
     expect(run(["eu"])).toMatchObject([{ classification: "unannotated" }]);
+    // A guideline in force limits the option as a label does (NICE NG122 and the like).
+    records[0].status = "guidance";
+    expect(run(["eu"])).toMatchObject([{ classification: "unannotated", authority: "EMA" }]);
     records[0].status = "superseded";
     expect(run(["eu"])).toEqual([]);
   });
@@ -103,7 +109,7 @@ describe("cross-graph review candidates", () => {
     const c = claim("a");
     c.kind = "rate";
     c.evidence[0].inference = "single-arm";
-    const run = (ds: Defeater[]) => auditContradictions(fixture([c], ds), [], [], empty).findings;
+    const run = (ds: Defeater[]) => auditContradictions(fixture([c], ds), [model(population, ["a"])], [], empty).findings;
     expect(run([])).toMatchObject([{ category: "single-arm-overgrading", claim: "a" }]);
     for (const status of ["open", "residual"] as const) {
       expect(run([{ id: "method", kind: "undermining", status, target: { result: "a" },
@@ -134,6 +140,80 @@ describe("cross-graph review candidates", () => {
   });
 });
 
+describe("contradiction engine P4 (Wave 14A)", () => {
+  const ci = (lower: number, upper: number) => ({ confidenceInterval: { lower, upper } });
+  const pairs = (g: ArgumentGraph) => auditContradictions(g, [], [], empty).findings.filter(f => f.category === "claim-vs-claim");
+
+  it("counts an undercutting defeater resting on the other claim or result as acknowledgment", () => {
+    const [a, b] = [claim("a"), claim("b")];
+    expect(pairs(fixture([a, b]))).toHaveLength(1);
+    for (const basis of [{ claim: "b" }, { result: "b" }]) {
+      const d: Defeater = { id: "other-regimen", target: { claim: "a" }, kind: "undercutting", status: "residual", statement: "Example", basis };
+      expect(pairs(fixture([a, b], [d])), JSON.stringify(basis)).toEqual([]);
+    }
+    // An undermining defeater (a method concern) does not answer the other claim.
+    const m: Defeater = { id: "method", target: { claim: "a" }, kind: "undermining", status: "open", statement: "Example", basis: { claim: "b" } };
+    expect(pairs(fixture([a, b], [m]))).toHaveLength(1);
+  });
+
+  it("separates a subgroup of one trial, and two null intervals, from an opposition", () => {
+    const [a, b] = [claim("a"), claim("b", { ...population, clinicalStage: ["IV"] })];
+    expect(pairs(fixture([a, b]))).toMatchObject([{ classification: "opposed" }]);
+    // One trial's people: the overall result and a stage IV subgroup of it.
+    expect(pairs(fixture([a, b], [], { b: { pmid: "a" } }))).toMatchObject([{ classification: "subgroup-of-parent" }]);
+    expect(pairs(fixture([a, claim("b")], [], { b: { pmid: "a", subgroup: { basis: "baseline", prespecified: true } } })))
+      .toMatchObject([{ classification: "subgroup-of-parent" }]);
+    // Two intervals that each hold no effect: the points disagree on nothing either trial showed.
+    expect(pairs(fixture([a, b], [], { a: ci(0.4, 1.3), b: ci(0.9, 1.6) }))).toMatchObject([{ classification: "both-null", left: { spansNull: true }, right: { spansNull: true } }]);
+    // One interval that excludes it is an opposition.
+    expect(pairs(fixture([a, b], [], { a: ci(0.55, 0.9), b: ci(0.9, 1.6) }))).toMatchObject([{ classification: "opposed" }]);
+    const audit = auditContradictions(fixture([a, b], [], { a: ci(0.4, 1.3), b: ci(0.9, 1.6) }), [], [], empty);
+    expect(audit.pairs).toEqual({ opposed: 0, "subgroup-of-parent": 0, "both-null": 1 });
+  });
+
+  it("reads a guideline's recommendations, quoted one subgroup at a time, as covering the branch together", () => {
+    const low: Situation = { ...population, gastricCps: ["1-to-4"] };
+    const high: Situation = { ...population, gastricCps: ["5-to-9", "10-or-more"] };
+    const wide: Situation = { ...population, gastricCps: ["1-to-4", "5-to-9", "10-or-more"] };
+    const g = fixture([claim("low", low), claim("high", high)]);
+    const guideline = (status: RegulatoryRecord["status"]): RegulatoryRecord => ({ ...record("ng", "NICE", "Indicated by group"), status, affectedClaims: ["low", "high"] });
+    const gaps = (cited: string[], status: RegulatoryRecord["status"]) => auditContradictions(g, [model(wide, cited)], [guideline(status)], empty)
+      .findings.filter(f => f.category === "regulatory-scope-gap").map(f => f.category === "regulatory-scope-gap" && f.claim);
+    expect(gaps(["low", "high"], "guidance")).toEqual([]);
+    // One part alone leaves the rest of the branch uncovered.
+    expect(gaps(["low"], "guidance")).toEqual(["low"]);
+    // A label is one indication, not parts of one: each cited claim is read on its own.
+    expect(gaps(["low", "high"], "active-label")).toEqual(["low", "high"]);
+  });
+
+  it("flags a single-arm claim only where an option argues for it", () => {
+    const c = claim("a");
+    c.kind = "rate";
+    c.evidence[0].inference = "single-arm";
+    const g = fixture([c]);
+    const single = (models: DecisionModel[]) => auditContradictions(g, models, [], empty).findings.filter(f => f.category === "single-arm-overgrading");
+    expect(single([model(population, ["a"])])).toMatchObject([{ claim: "a" }]);
+    expect(single([model(population, [], ["a"])])).toEqual([]);
+    expect(single([DecisionModelSchema.parse({ id: "model", title: "Example", situation: population,
+      options: [{ id: "option", label: "Example", appliesTo: population, argumentsFor: [], argumentsAgainst: [], uncertainties: ["a"] }] })])).toEqual([]);
+    expect(single([])).toEqual([]);
+  });
+
+  it("accepts a no-control defeater already stated on a sibling from the same trial", () => {
+    const [a, b] = [claim("a"), claim("b")];
+    for (const c of [a, b]) { c.kind = "rate"; c.evidence[0].inference = "single-arm"; }
+    const sibling = (statement: string): Defeater => ({ id: "broader-cohort", target: { claim: "b" }, kind: "undercutting", status: "residual",
+      statement, basis: { result: "b" } });
+    const single = (d: Defeater, over: Record<string, Over>) => auditContradictions(fixture([a, b], [d], over), [model(population, ["a", "b"])], [], empty)
+      .findings.filter(f => f.category === "single-arm-overgrading").map(f => f.claim);
+    const noControl = sibling("The broader response cohort includes this subgroup and provides no independent control.");
+    expect(single(noControl, { b: { pmid: "a" } })).toEqual([]);
+    // Another trial's caveat, or a caveat about something else, does not speak for this claim.
+    expect(single(noControl, {})).toEqual(["a"]);
+    expect(single(sibling("The cohort was small."), { b: { pmid: "a" } })).toEqual(["a"]);
+  });
+});
+
 describe("corpus invariants", () => {
   const g = argumentGraph();
   const audit = auditContradictions(g, decisionModels, REGULATORY_RECORDS, graph());
@@ -152,6 +232,17 @@ describe("corpus invariants", () => {
 
   it("has zero decision options using one claim on both sides", () => {
     expect(audit.findings.filter(f => f.category === "dual-side-claim")).toEqual([]);
+  });
+
+  it("classifies every claim pair, and flags single-arm grades only on claims argued for", () => {
+    const pairs = audit.findings.filter(f => f.category === "claim-vs-claim");
+    expect(Object.keys(audit.pairs)).toEqual([...CLAIM_PAIR_CLASSES]);
+    expect(Object.values(audit.pairs).reduce((a, b) => a + b, 0)).toBe(pairs.length);
+    for (const f of pairs) if (f.classification === "subgroup-of-parent") expect(g.sameProvenance(f.left.result, f.right.result)).toBe(true);
+    const argued = new Set(decisionModels.flatMap(m => m.options.flatMap(o => o.argumentsFor.map(a => a.claim))));
+    for (const f of audit.findings) if (f.category === "single-arm-overgrading") expect(argued.has(f.claim), f.claim).toBe(true);
+    // A guideline in force is read: NICE guidance records reach the scope audit.
+    expect(REGULATORY_RECORDS.some(r => r.status === "guidance")).toBe(true);
   });
 });
 

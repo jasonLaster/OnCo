@@ -1,7 +1,7 @@
 import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { arms } from "./bindings";
 import { iml } from "./cohorts";
-import { flAugment, flAxi, flFirst, flLater, flMosun, follicular, mantle, mclEcho, mclPostBtk, mclShine, mclSympatico, mclTriangle } from "./situations";
+import { flAugment, flAxi, flFirst, flLater, flMosun, follicular, mantle, mclBtkNaive, mclEcho, mclPostBtk, mclShine, mclSympatico, mclTriangle } from "./situations";
 
 const reason = (claim: string, summary: string) => ({ claim: iml(claim), summary });
 const flComparison = [iml("fl-no-car-t-bispecific-comparison")];
@@ -80,7 +80,7 @@ export const decisions: DecisionModelInput[] = [
         argumentsFor: [reason("triangle-ai-i", "Adding transplant did not establish superior failure-free survival."),
           reason("triangle-i-a-os", "Survival was longer than with the transplant regimen without ibrutinib."),
           reason("triangle-ai-i-infections", "Severe infections during maintenance or follow-up were less frequent without transplant.")],
-        argumentsAgainst: [reason("ibrutinib-us-withdrawal", "US approval for mantle cell lymphoma was withdrawn.")],
+        argumentsAgainst: [reason("ibrutinib-us-withdrawal", "The company withdrew its US approval for previously treated mantle cell lymphoma.")],
       },
       {
         id: triangleWith, label: "Ibrutinib with intensive immunochemotherapy, autologous transplant and maintenance",
@@ -88,7 +88,7 @@ export const decisions: DecisionModelInput[] = [
         argumentsFor: [reason("triangle-ai-a", "Adding ibrutinib to the transplant regimen improved failure-free survival.")],
         argumentsAgainst: [reason("triangle-ai-i", "Adding transplant to the ibrutinib regimen did not establish superior failure-free survival."),
           reason("triangle-ai-i-haem", "Severe blood-related harms were more frequent when transplant was added."),
-          reason("ibrutinib-us-withdrawal", "US approval for mantle cell lymphoma was withdrawn.")],
+          reason("ibrutinib-us-withdrawal", "The company withdrew its US approval for previously treated mantle cell lymphoma.")],
       },
       {
         id: triangleControl, label: "Intensive immunochemotherapy and autologous transplant without ibrutinib",
@@ -114,7 +114,7 @@ export const decisions: DecisionModelInput[] = [
         argumentsFor: [reason("shine-pfs", "Longer time without progression than with bendamustine and rituximab with placebo.")],
         argumentsAgainst: [reason("shine-survival-limit", "The trial did not show longer survival."),
           reason("shine-high-grade", "High-grade adverse events were more frequent."),
-          reason("ibrutinib-us-withdrawal", "US approval for mantle cell lymphoma was withdrawn.")],
+          reason("ibrutinib-us-withdrawal", "The company withdrew its US approval for previously treated mantle cell lymphoma.")],
       },
       {
         id: "mcl-ibrutinib-venetoclax", label: "Ibrutinib with venetoclax for relapsed disease",
@@ -122,7 +122,27 @@ export const decisions: DecisionModelInput[] = [
         argumentsFor: [reason("sympatico-pfs", "Time without progression was longer than with ibrutinib alone in the trial.")],
         argumentsAgainst: [reason("sympatico-os", "The trial did not establish longer survival."),
           reason("sympatico-neutropenia", "Severe neutropenia was more frequent."),
-          reason("ibrutinib-us-withdrawal", "US approval for mantle cell lymphoma was withdrawn.")],
+          reason("ibrutinib-us-withdrawal", "The company withdrew its US approval for previously treated mantle cell lymphoma.")],
+      },
+      {
+        id: "mcl-acalabrutinib", label: "Acalabrutinib alone for relapsed disease",
+        appliesTo: mclBtkNaive, intervention: ["acalabrutinib"],
+        argumentsFor: [reason("mcl-acalabrutinib-response", "Most patients responded in a single-arm trial.")],
+        argumentsAgainst: [reason("mcl-acalabrutinib-safety", "Severe low blood counts and pneumonia occurred.")],
+      },
+      {
+        id: "mcl-zanubrutinib", label: "Zanubrutinib alone for relapsed disease",
+        appliesTo: mclBtkNaive, intervention: ["zanubrutinib"],
+        argumentsFor: [reason("mcl-zanubrutinib-response", "Most patients responded in a single-arm trial.")],
+        argumentsAgainst: [reason("mcl-zanubrutinib-safety", "Severe low blood counts and lung infections occurred.")],
+      },
+      {
+        id: "mcl-ibrutinib", label: "Ibrutinib alone for relapsed disease",
+        appliesTo: mclBtkNaive, intervention: ["ibrutinib"],
+        argumentsFor: [reason("mcl-ibrutinib-pfs", "Time without progression was longer than with temsirolimus in a randomised trial."),
+          reason("mcl-ibrutinib-safety", "Severe treatment side effects were less frequent than with temsirolimus.")],
+        argumentsAgainst: [reason("sympatico-pfs", "Time without progression was shorter than when venetoclax was added."),
+          reason("ibrutinib-us-withdrawal", "The company withdrew its US approval for previously treated mantle cell lymphoma.")],
       },
       {
         id: "mcl-brexu-cel", label: "Brexucabtagene autoleucel after a covalent BTK inhibitor",

@@ -66,9 +66,11 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: surgeryOption, label: "Secondary cytoreductive surgery before chemotherapy for platinum-sensitive relapse",
       appliesTo: sensitive, intervention: arms.surgery.intervention,
-      argumentsFor: [reason("desktop3-os", "Longer survival in people selected by a positive AGO score.")],
+      argumentsFor: [reason("desktop3-os", "Longer survival in people selected by a positive AGO score."),
+        reason("soc1-pfs", "A further randomised trial found longer time without progression.")],
       argumentsAgainst: [reason("gog213-surgery-os", "A second randomised trial showed no survival benefit."),
-        reason("surgery-conflict", "The two trials reached opposite results.")],
+        reason("soc1-os", "The further trial's interim survival result did not show a difference."),
+        reason("surgery-conflict", "The trials disagree on survival.")],
     },
     {
       id: parp, label: "PARP inhibitor maintenance after platinum response in PARP inhibitor-naive disease",

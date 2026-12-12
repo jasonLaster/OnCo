@@ -90,4 +90,26 @@ describe("Follicular and mantle cell lymphoma trial reasoning", () => {
     });
     expect(g.claims.get("iml-mcl-no-post-btk-sequence")?.searches[0].ongoingTrials).toContain("NCT06553872");
   });
+
+  it("offers covalent BTK inhibitors alone only before a covalent BTK inhibitor, with the missing comparisons open", () => {
+    const naive = evaluateDecision(g, mcl, mclSympatico);
+    const after = evaluateDecision(g, mcl, mclPostBtk);
+    for (const id of ["mcl-acalabrutinib", "mcl-zanubrutinib", "mcl-ibrutinib"]) {
+      expect(naive.find(o => o.id === id)?.eligibility, id).toBe("applies");
+      expect(after.find(o => o.id === id)?.eligibility, id).toBe("ineligible");
+    }
+    for (const id of ["iml-mcl-acalabrutinib-response", "iml-mcl-zanubrutinib-response",
+      "iml-zuma5-fl-lymphoma-pfs", "iml-mosun-pfs", "iml-zuma2-os"]) {
+      expect(g.defeatersOn(id), id).toEqual(expect.arrayContaining([expect.objectContaining({ status: "open" })]));
+    }
+  });
+
+  it("states the final RELEVANCE estimate beside the six-year one and names who asked for the withdrawal", () => {
+    const relevance = g.claims.get("iml-relevance-pfs")!;
+    expect(relevance.statement).toContain("1.03 in the six-year report and 0.92 in the final registry analysis");
+    const input = g.inputs.find(i => i.id === "iml-input-relevance-pfs")!;
+    expect(input.values).toEqual([0.92]);
+    expect(g.inputStanding(input).unsourcedValues).toEqual([]);
+    expect(g.claims.get("iml-ibrutinib-us-withdrawal")?.statement).toContain("Pharmacyclics voluntarily asked");
+  });
 });

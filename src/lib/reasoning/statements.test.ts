@@ -398,9 +398,9 @@ describe("probe 10: the regulatory chain", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
       "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01",
-      "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16", "fda-jemperli-label-2026-10-19",
-      "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26",
-      "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18", "fda-votrient-label-2026-11-20",
+      "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16", "fda-jemperli-label-2026-10-19",
+      "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-methotrexate-injection-label-2026-10-29",
+      "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
       "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
@@ -426,6 +426,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-adcetris-label-2025-11-11:published:certain", "fda-sandostatin-lar-label-2025-12-22:published:certain", "ema-adcetris-epar:published:certain",
       "fda-halaven-label-2025-11-07:published:certain", "ema-libtayo-epar:published:certain",
       "fda-retifanlimab-scac-2025-05-15:published:certain", "fda-tasigna-label-2025-12-16:published:certain",
+      "ema-voranigo-epar:published:certain", "fda-gleostine-label-2025-09-25:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

@@ -111,6 +111,24 @@ export const DIMENSIONS = {
   stageIIRisk: ["high-risk", "low-risk"],
   /** Mismatch repair status of the tumour; deficient repair and high microsatellite instability are read as one, as each source defines it. */
   mismatchRepair: ["deficient", "proficient"],
+  // Primary location uses PARADIGM's split. An unreported side or biomarker stays unset.
+  primarySide: ["left", "right"],
+  rasStatus: ["wild-type", "kras-g12c", "other-mutant"],
+  // brafV600 alone cannot distinguish V600E from another V600 substitution, or exclude non-V600 variants.
+  brafStatus: ["wild-type", "v600e", "other-mutant"],
+  her2Status: ["amplified", "not-amplified"],
+  priorCrcLines: ["one", "two", "three-or-more"],
+  // MOUNTAINEER also required anti-VEGF therapy and, for dMMR, checkpoint inhibition unless contraindicated.
+  crcMountaineerPrior: ["meets", "outside"],
+  // RAISE required progression during or within six months of first-line bevacizumab, oxaliplatin and a fluoropyrimidine.
+  crcRaiseProgression: ["meets", "outside"],
+  crcTripletFitness: ["meets-tribe2", "outside"],
+  priorRafMekEgfr: ["none", "given"],
+  priorKrasG12c: ["none", "given"],
+  // Progression or intolerance after fluoropyrimidine, oxaliplatin and irinotecan.
+  crcChemoRefractory: ["yes", "no"],
+  // FRESCO-2 required prior standard therapies and progression or intolerance on either salvage agent.
+  crcSalvage: ["neither", "after-trifluridine-tipiracil", "after-regorafenib", "after-both"],
   // Rectal trial criteria overlap. Meeting one set does not imply meeting or failing either of the others.
   rectalRapidoRisk: ["high-on-mri", "other"],
   rectalProdige23: ["eligible", "outside-criteria"],
@@ -511,6 +529,18 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   stageIIIRiskGroup: { cancers: COLORECTAL },
   stageIIRisk: { cancers: COLORECTAL },
   mismatchRepair: { cancers: "all" },
+  primarySide: { cancers: COLORECTAL },
+  rasStatus: { cancers: COLORECTAL },
+  brafStatus: { cancers: COLORECTAL },
+  her2Status: { cancers: COLORECTAL },
+  priorCrcLines: { cancers: COLORECTAL },
+  crcMountaineerPrior: { cancers: COLORECTAL },
+  crcRaiseProgression: { cancers: COLORECTAL },
+  crcTripletFitness: { cancers: COLORECTAL },
+  priorRafMekEgfr: { cancers: COLORECTAL },
+  priorKrasG12c: { cancers: COLORECTAL },
+  crcChemoRefractory: { cancers: COLORECTAL },
+  crcSalvage: { cancers: COLORECTAL },
   rectalRapidoRisk: { cancers: COLORECTAL },
   rectalProdige23: { cancers: COLORECTAL },
   rectalProspect: { cancers: COLORECTAL },
@@ -633,7 +663,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   biliaryHer2: { cancers: ["biliary-tract-cancer"] },
   priorIdhInhibitor: { cancers: ["cholangiocarcinoma"] },
   priorSelectiveFgfrInhibitor: { cancers: ["cholangiocarcinoma"] },
-  priorHer2Targeted: { cancers: ["biliary-tract-cancer"] },
+  priorHer2Targeted: { cancers: ["biliary-tract-cancer", "colorectal"] },
   renalFunction: { cancers: "all", reservedReason: SAFETY_RESERVED },
   cardiacFunction: { cancers: "all", reservedReason: SAFETY_RESERVED },
   baselineNeuropathy: { cancers: "all", reservedReason: SAFETY_RESERVED },

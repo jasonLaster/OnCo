@@ -1,0 +1,795 @@
+{
+  "33264544": [
+    {
+      "id": "mcrc-kn-pfs",
+      "cohort": "mcrc-kn",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-177, untreated MSI-H or dMMR metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy with or without targeted therapy",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0002
+      },
+      "hazards": "non-proportional",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the second interim analysis, after a median follow-up (from randomization to data cutoff) of 32.4 months (range, 24.0 to 48.3), pembrolizumab was superior to chemotherapy with respect to progression-free survival (median, 16.5 vs. 8.2 months; hazard ratio, 0.60; 95% confidence interval [CI], 0.45 to 0.80; P = 0.0002)."
+      }
+    },
+    {
+      "id": "mcrc-kn-pfs-mean",
+      "cohort": "mcrc-kn",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-177, untreated MSI-H or dMMR metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "restricted-mean-time",
+      "timeOrigin": "randomization",
+      "restriction": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "mean": 13.7
+        },
+        {
+          "group": "Chemotherapy with or without targeted therapy",
+          "mean": 10.8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The estimated restricted mean survival after 24 months of follow-up was 13.7 months (range, 12.0 to 15.4) as compared with 10.8 months (range, 9.4 to 12.2)."
+      }
+    }
+  ],
+  "39631622": [
+    {
+      "id": "mcrc-kn-os",
+      "cohort": "mcrc-kn",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-177, untreated MSI-H or dMMR metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy with or without targeted therapy",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.99
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "supersedes": "mcrc-kn-os-final",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS was 77.5 months with pembrolizumab versus 36.7 months with chemotherapy (hazard ratio, 0.73; 95% confidence interval 0.53-0.99); 5-year OS rates were 54.8% versus 44.2%."
+      }
+    },
+    {
+      "id": "mcrc-kn-five-year",
+      "cohort": "mcrc-kn",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-177, untreated MSI-H or dMMR metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 54.8
+        },
+        {
+          "group": "Chemotherapy with or without targeted therapy",
+          "percent": 44.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "5-year OS rates were 54.8% versus 44.2%."
+      }
+    },
+    {
+      "id": "mcrc-kn-switch",
+      "cohort": "mcrc-kn-control",
+      "endpoint": "Subsequent treatment received",
+      "population": "KEYNOTE-177 chemotherapy arm",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Protocol crossover or subsequent checkpoint inhibition off protocol",
+      "groups": [
+        {
+          "group": "Assigned chemotherapy",
+          "percent": 62
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Fifty-seven (37.0%) patients assigned to chemotherapy crossed over to pembrolizumab per protocol; 39 (25.3%) received a programmed cell death protein 1/programmed death-ligand 1 [PD-(L)1] inhibitor off protocol (effective crossover rate, 62%)."
+      }
+    }
+  ],
+  "39602630": [
+    {
+      "id": "mcrc-cm-first-pfs",
+      "cohort": "mcrc-cm-first",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 8HW, centrally confirmed MSI-H or dMMR, first line",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "analysis": "interim",
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 72,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 64,
+            "upper": 79
+          }
+        },
+        {
+          "group": "Chemotherapy with or without targeted therapy",
+          "percent": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 25
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 31.5,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 31.5 months (range, 6.1 to 48.4), progression-free survival outcomes (the primary analysis) were significantly better with nivolumab plus ipilimumab than with chemotherapy (P<0.001 for the between-group difference in progression-free survival, calculated with the use of a two-sided stratified log-rank test); 24-month progression-free survival was 72% (95% confidence interval [CI], 64 to 79) with nivolumab plus ipilimumab as compared with 14% (95% CI, 6 to 25) with chemotherapy."
+      }
+    },
+    {
+      "id": "mcrc-cm-first-safety",
+      "cohort": "mcrc-cm-first-treated",
+      "endpoint": "Treatment-related adverse events",
+      "population": "CheckMate 8HW first-line comparison, treated patients",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 23
+        },
+        {
+          "group": "Chemotherapy with or without targeted therapy",
+          "percent": 48
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 treatment-related adverse events occurred in 23% of the patients in the nivolumab-plus-ipilimumab group and in 48% of the patients in the chemotherapy group."
+      }
+    }
+  ],
+  "39874977": [
+    {
+      "id": "mcrc-cm-all-pfs",
+      "cohort": "mcrc-cm-all",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 8HW, centrally confirmed MSI-H or dMMR across treatment lines",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Nivolumab",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "hypothesisTest": {
+        "pValue": 0.0003
+      },
+      "reader": "central",
+      "followUp": {
+        "statistic": "median",
+        "value": 47,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the data cutoff on Aug 28, 2024, median follow-up (from randomisation to data cutoff) was 47·0 months (IQR 38·4 to 53·2). Nivolumab plus ipilimumab treatment showed significant and clinically meaningful improvement in progression-free survival versus nivolumab (hazard ratio 0·62, 95% CI 0·48-0·81; p=0·0003)."
+      }
+    },
+    {
+      "id": "mcrc-cm-all-safety",
+      "cohort": "mcrc-cm-treated",
+      "endpoint": "Treatment-related adverse events",
+      "population": "CheckMate 8HW immunotherapy arms, treated across lines",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 22
+        },
+        {
+          "group": "Nivolumab",
+          "percent": 14
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events of any grade occurred in 285 (81%) of 352 patients receiving nivolumab plus ipilimumab and in 249 (71%) of 351 patients receiving nivolumab; grade 3 or 4 treatment-related adverse events occurred in 78 (22%) and 50 (14%) patients, respectively."
+      }
+    }
+  ],
+  "37071094": [
+    {
+      "id": "mcrc-paradigm-safety",
+      "cohort": "mcrc-paradigm-treated",
+      "endpoint": "Adverse events",
+      "population": "PARADIGM safety population, both sides",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Panitumumab plus modified FOLFOX",
+          "percent": 71.8
+        },
+        {
+          "group": "Bevacizumab plus modified FOLFOX",
+          "percent": 64.9
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "Grade 3 or higher adverse events were reported in 71.8% of participants (290/404) in the panitumumab group and 64.9% (264/407) in the bevacizumab group"
+      }
+    }
+  ],
+  "28407110": [
+    {
+      "id": "mcrc-side-interaction",
+      "cohort": "mcrc-pooled",
+      "endpoint": "Overall survival",
+      "population": "RAS wild-type metastatic colorectal cancer with known primary side across six trials",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy with EGFR antibody versus chemotherapy with or without bevacizumab",
+      "modifier": "Primary tumour side",
+      "strata": [
+        "Left",
+        "Right"
+      ],
+      "analysis": "post-hoc",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In terms of a predictive effect, a significant benefit for chemotherapy plus EGFR antibody therapy was observed in patients with left-sided tumours [HRs = 0.75 (0.67-0.84) and 0.78 (0.70-0.87) for OS and PFS, respectively] compared with no significant benefit for those with right-sided tumours [HRs = 1.12 (0.87-1.45) and 1.12 (0.87-1.44) for OS and PFS, respectively; P value for interaction <0.001 and 0.002, respectively]."
+      }
+    }
+  ],
+  "32164906": [
+    {
+      "id": "mcrc-tribe-pfs",
+      "cohort": "mcrc-tribe",
+      "endpoint": "Progression-free survival 2",
+      "population": "TRIBE2, untreated unresectable metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FOLFOXIRI plus bevacizumab with reintroduction",
+      "referenceGroup": "Modified FOLFOX then FOLFIRI, both with bevacizumab",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.88
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0005
+      },
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "From randomisation to progression on treatment after first progression or death",
+      "followUp": {
+        "statistic": "median",
+        "value": 35.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At data cut-off (July 30, 2019) median follow-up was 35·9 months (IQR 30·1-41·4). Median progression-free survival 2 was 19·2 months (95% CI 17·3-21·4) in the experimental group and 16·4 months (15·1-17·5) in the control group (hazard ratio [HR] 0·74, 95% CI 0·63-0·88; p=0·0005)."
+      }
+    },
+    {
+      "id": "mcrc-tribe-safety",
+      "cohort": "mcrc-tribe",
+      "endpoint": "Diarrhoea adverse events",
+      "population": "TRIBE2, untreated unresectable metastatic colorectal cancer",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "First-line treatment",
+      "groups": [
+        {
+          "group": "FOLFOXIRI plus bevacizumab with reintroduction",
+          "percent": 17
+        },
+        {
+          "group": "Modified FOLFOX then FOLFIRI, both with bevacizumab",
+          "percent": 5
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "abstract",
+        "text": "During the first-line treatment, the most frequent of all-cause grade 3-4 events were diarrhoea (57 [17%] vs 18 [5%]), neutropenia (168 [50%] vs 71 [21%]), and arterial hypertension (25 [7%] vs 35 [10%]) in the experimental group compared with the control group."
+      }
+    }
+  ],
+  "25877855": [
+    {
+      "id": "mcrc-raise-os",
+      "cohort": "mcrc-raise",
+      "endpoint": "Overall survival",
+      "population": "RAISE, metastatic disease progressing during or within six months of first-line bevacizumab, oxaliplatin and a fluoropyrimidine",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ramucirumab plus FOLFIRI",
+      "referenceGroup": "Placebo plus FOLFIRI",
+      "estimate": 0.844,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 0.976
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0219
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 13·3 months (95% CI 12·4-14·5) for patients in the ramucirumab group versus 11·7 months (10·8-12·7) for the placebo group (hazard ratio 0·844 95% CI 0·730-0·976; log-rank p=0·0219)."
+      }
+    },
+    {
+      "id": "mcrc-raise-safety",
+      "cohort": "mcrc-raise-treated",
+      "endpoint": "Neutropenia adverse events",
+      "population": "RAISE, metastatic disease progressing during or within six months of first-line bevacizumab, oxaliplatin and a fluoropyrimidine",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ramucirumab plus FOLFIRI",
+          "percent": 38
+        },
+        {
+          "group": "Placebo plus FOLFIRI",
+          "percent": 23
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or worse adverse events seen in more than 5% of patients were neutropenia (203 [38%] of 529 patients in the ramucirumab group vs 123 [23%] of 528 in the placebo group"
+      }
+    }
+  ],
+  "40444708": [
+    {
+      "id": "mcrc-breakwater-safety",
+      "cohort": "mcrc-breakwater-treated",
+      "endpoint": "Adverse events",
+      "population": "BREAKWATER safety population, combination with chemotherapy and standard care",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Encorafenib plus cetuximab and modified FOLFOX",
+          "percent": 81.5
+        },
+        {
+          "group": "Standard care",
+          "percent": 66.8
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "Grade 3/4 adverse events occurred in 42.5%, 81.5%, and 66.8% of patients, respectively"
+      }
+    }
+  ],
+  "37870968": [
+    {
+      "id": "mcrc-code-pfs",
+      "cohort": "mcrc-code",
+      "endpoint": "Progression-free survival",
+      "population": "CodeBreaK 300, chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sotorasib 960 mg plus panitumumab",
+      "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.006
+      },
+      "reader": "central",
+      "source": {
+        "section": "abstract",
+        "text": "The hazard ratio for disease progression or death in the 960-mg sotorasib-panitumumab group as compared with the standard-care group was 0.49 (95% CI, 0.30 to 0.80; P = 0.006)"
+      }
+    },
+    {
+      "id": "mcrc-code-safety",
+      "cohort": "mcrc-code-treated",
+      "endpoint": "Treatment-related adverse events",
+      "population": "CodeBreaK 300, chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "percent": 35.8
+        },
+        {
+          "group": "Sotorasib 240 mg plus panitumumab",
+          "percent": 30.2
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "percent": 43.1
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related adverse events of grade 3 or higher occurred in 35.8%, 30.2%, and 43.1% of patients, respectively."
+      }
+    }
+  ],
+  "37142372": [
+    {
+      "id": "mcrc-mount-safety",
+      "cohort": "mcrc-mount-treated",
+      "endpoint": "Hypertension adverse events",
+      "population": "MOUNTAINEER, treated combination cohorts A and B",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab",
+          "percent": 7
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In cohorts A and B, the most common adverse event was diarrhoea (55 [64%] of 86), the most common grade 3 or worse adverse event was hypertension (six [7%] of 86)"
+      }
+    },
+    {
+      "id": "mcrc-mount-initial",
+      "cohort": "mcrc-mount",
+      "endpoint": "Confirmed objective response",
+      "population": "MOUNTAINEER, HER2-positive RAS wild-type, combination cohorts A and B",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Blinded independent central review at primary analysis",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab",
+          "percent": 38.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 27.7,
+            "upper": 49.3
+          }
+        }
+      ],
+      "analysis": "primary",
+      "reader": "central",
+      "source": {
+        "section": "abstract",
+        "text": "As of data cutoff (March 28, 2022), in 84 patients from cohorts A and B in the full analysis set, the confirmed objective response rate per BICR was 38·1% (95% CI 27·7-49·3; three patients had a complete response and 29 had a partial response)."
+      }
+    }
+  ],
+  "41526345": [
+    {
+      "id": "mcrc-mount-stop",
+      "cohort": "mcrc-mount-treated",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "population": "MOUNTAINEER, treated combination cohorts A and B",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab",
+          "percent": 5.8
+        }
+      ],
+      "endpointType": "safety",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "Five patients (5.8%) discontinued tucatinib due to an AE"
+      }
+    },
+    {
+      "id": "mcrc-mount-orr",
+      "cohort": "mcrc-mount",
+      "endpoint": "Confirmed objective response",
+      "population": "MOUNTAINEER, HER2-positive RAS wild-type, combination cohorts A and B",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Blinded independent central review at final analysis",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab",
+          "percent": 39.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28.8,
+            "upper": 50.5
+          }
+        }
+      ],
+      "analysis": "primary",
+      "reader": "central",
+      "supersedes": "mcrc-mount-initial",
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "Among the patients who were HER2+ in Cohorts A + B (n = 84) who received tucatinib plus trastuzumab, the cORR by BICR was 39.3% (95% confidence interval [CI]: 28.8−50.5%)"
+      }
+    },
+    {
+      "id": "mcrc-mount-os",
+      "cohort": "mcrc-mount",
+      "endpoint": "Overall survival",
+      "population": "MOUNTAINEER, HER2-positive RAS wild-type, combination cohorts A and B",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tucatinib plus trastuzumab",
+          "median": 23.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.7,
+            "upper": 28.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "Median PFS by BICR was 8.1 months (95% CI: 4.2−10.2), and median OS was 23.9 months (95% CI: 18.7−28.3)"
+      }
+    }
+  ],
+  "37133585": [
+    {
+      "id": "mcrc-sunlight-os",
+      "cohort": "mcrc-sunlight",
+      "endpoint": "Overall survival",
+      "population": "SUNLIGHT, refractory disease after at most two chemotherapy regimens",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Trifluridine-tipiracil plus bevacizumab",
+      "referenceGroup": "Trifluridine-tipiracil",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.77
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was 10.8 months in the combination group and 7.5 months in the FTD-TPI group (hazard ratio for death, 0.61; 95% confidence interval [CI], 0.49 to 0.77; P<0.001)."
+      }
+    },
+    {
+      "id": "mcrc-sunlight-pfs",
+      "cohort": "mcrc-sunlight",
+      "endpoint": "Progression-free survival",
+      "population": "SUNLIGHT, refractory disease after at most two chemotherapy regimens",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Trifluridine-tipiracil plus bevacizumab",
+      "referenceGroup": "Trifluridine-tipiracil",
+      "estimate": 0.44,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.54
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median progression-free survival was 5.6 months in the combination group and 2.4 months in the FTD-TPI group (hazard ratio for disease progression or death, 0.44; 95% CI, 0.36 to 0.54; P<0.001)."
+      }
+    }
+  ],
+  "37331369": [
+    {
+      "id": "mcrc-fresco-os",
+      "cohort": "mcrc-fresco",
+      "endpoint": "Overall survival",
+      "population": "FRESCO-2, refractory disease after trifluridine-tipiracil or regorafenib or both",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Fruquintinib plus supportive care",
+      "referenceGroup": "Placebo plus supportive care",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 7·4 months (95% CI 6·7-8·2) in the fruquintinib group versus 4·8 months (4·0-5·8) in the placebo group (hazard ratio 0·66, 95% CI 0·55-0·80; p<0·0001)."
+      }
+    },
+    {
+      "id": "mcrc-fresco-safety",
+      "cohort": "mcrc-fresco-treated",
+      "endpoint": "Adverse events",
+      "population": "FRESCO-2, refractory disease after trifluridine-tipiracil or regorafenib or both",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Fruquintinib plus supportive care",
+          "percent": 63
+        },
+        {
+          "group": "Placebo plus supportive care",
+          "percent": 50
+        }
+      ],
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or worse adverse events occurred in 286 (63%) of 456 patients who received fruquintinib and 116 (50%) of 230 who received placebo"
+      }
+    }
+  ]
+}

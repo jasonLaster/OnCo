@@ -10,7 +10,8 @@ import lung from "./paper-results-lung.json";
 import ovarianMaintenance from "./paper-results-ovarian-maintenance-2026-12.json";
 import ovarian from "./paper-results-ovarian-2026-12.json";
 import prostate from "./prostate-paper-results.json";
-import colorectal from "./paper-results-colorectal.json";
+import { colorectal } from "./reasoning/metastatic-colorectal/legacy";
+import metastaticColorectal from "./paper-results-metastatic-colorectal-2026-12.json";
 import tnbcResidual from "./paper-results-tnbc-residual-2026-12.json";
 import metastaticHer2 from "./paper-results-metastatic-her2-2026-12.json";
 import her2Residual from "./paper-results-her2-residual-2026-12.json";
@@ -55,7 +56,7 @@ import cll from "./paper-results-cll-2026-12.json";
  * Later batches keep their own files; when two slices extract distinct results from a shared foundational paper
  * (e.g. a pan-subtype pooled cohort), their arrays are merged here while duplicate result ids remain forbidden.
  */
-const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, biliaryTract, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8, ingestionBackfillWave9HemeGynae, hnscc, wave10hBreastResults, wave11iBreastResults, oesophageal, cll, wave11c];
+const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, biliaryTract, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8, ingestionBackfillWave9HemeGynae, hnscc, wave10hBreastResults, wave11iBreastResults, oesophageal, cll, wave11c, metastaticColorectal];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

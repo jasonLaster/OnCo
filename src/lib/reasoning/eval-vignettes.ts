@@ -59,6 +59,9 @@ const biliary = "biliary-tract-treatment-decision";
 const pancreas = "pancreatic-first-decision";
 const hnscc = "hnscc-treatment-decision";
 const hnFirst: Situation = { cancer: "recurrent-metastatic-hnscc", phase: ["metastatic-first-line"], hnsccPlatinumStatus: ["not-refractory"] };
+const mcrc = "metastatic-colorectal-decision";
+const crcFirst: Situation = { cancer: "colorectal", phase: ["metastatic-first-line"] };
+const wildCrc: Situation = { ...crcFirst, mismatchRepair: ["proficient"], rasStatus: ["wild-type"], brafStatus: ["wild-type"] };
 const cllModel = "cll-treatment-decision";
 
 const residual: Situation = {
@@ -123,6 +126,9 @@ const adjuvantTargeted = "opt-mel-adjuvant-dabrafenib-trametinib";
 const daro = "mprost-triplet-darolutamide", abi = "mprost-triplet-abiraterone", card = "mprost-cabazitaxel";
 
 const missing: Case[] = [
+  ["mcrc-pending", "Which first-line decisions wait for mismatch repair and RAS results?",
+    single(mcrc, { ...crcFirst, checkpointEligibility: ["eligible"], primarySide: ["left"], brafStatus: ["wild-type"] },
+      { unknown: { "mcrc-pembrolizumab": ["mismatchRepair"], "mcrc-panitumumab": ["mismatchRepair", "rasStatus"] } })],
   ["db05-nodes", "Stage II after dual blockade, nodal pathology pending",
     single(her2, residual, { unknown: { [tdxd]: ["residualNodes"] }, applies: [tdm1] })],
   ["emerald-esr1", "After ribociclib and letrozole, ESR1 testing pending", {
@@ -173,6 +179,9 @@ const missing: Case[] = [
 ];
 
 const boundaries: Case[] = [
+  ["mcrc-side", "How does the side of a RAS and BRAF wild-type primary change the antibody comparison?",
+    single(mcrc, { ...wildCrc, primarySide: ["left"] }, { applies: ["mcrc-panitumumab"], excludes: ["mcrc-bevacizumab"] }),
+    single(mcrc, { ...wildCrc, primarySide: ["right"] }, { applies: ["mcrc-bevacizumab"], excludes: ["mcrc-panitumumab"] })],
   ["gyn-cervical-cps", "Does a pending or negative combined positive score support pembrolizumab for recurrent cervical cancer?",
     { model: "gyn-cervical-decision", visits: [
       { patient: { cancer: "recurrent-metastatic-cervical-cancer", phase: ["metastatic-first-line"] },
@@ -274,6 +283,9 @@ const boundaries: Case[] = [
 ];
 
 const comparisons: Case[] = [
+  ["mcrc-deficient", "Does the nivolumab comparison rank dual therapy against pembrolizumab?",
+    single(mcrc, { ...crcFirst, mismatchRepair: ["deficient"], checkpointEligibility: ["eligible"] },
+      { pair: ["mcrc-pembrolizumab", "mcrc-nivo-ipi"], uncertainty: ["mcrc-nivo-ipi", "mcrc-no-direct-io"], excludes: ["mcrc-panitumumab"] })],
   ["gyn-first-line", "Can first-line immunotherapy regimens be ranked for untreated advanced endometrial cancer with deficient repair?",
     single("gyn-endometrial-decision", {
       cancer: "advanced-recurrent-endometrial-cancer", phase: ["metastatic-first-line"], endometrialHistory: ["untreated"], mismatchRepair: ["deficient"],
@@ -383,6 +395,10 @@ const endocrineCourse = (middle: string): Episode => ({
 });
 
 const sequencing: Case[] = [
+  ["mcrc-braf-sequence", "Does the later-line doublet trial cover progression after first-line encorafenib and cetuximab?",
+    single(mcrc, { ...wildCrc, brafStatus: ["v600e"] }, { applies: ["mcrc-breakwater"], excludes: ["mcrc-beacon"] }),
+    single(mcrc, { cancer: "colorectal", phase: ["metastatic-later-line"], brafStatus: ["v600e"], priorCrcLines: ["one"], priorRafMekEgfr: ["given"] },
+      { excludes: ["mcrc-beacon", "mcrc-breakwater"] })],
   ["extended-adc", "T-DM1 followed by extended neratinib carries a class warning and an evidence gap", {
     model: her2, visits: [choice(nodePositive, tdm1), choice(extended, neratinib)],
     warnings: [[neratinib, "requires-prior-class", "trastuzumab-emtansine"], [neratinib, "uncertainty", "her2-no-rct-neratinib-after-adc"]],

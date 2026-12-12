@@ -370,6 +370,16 @@ export const DIMENSIONS = {
   hnsccCisplatinFitness: ["eligible", "ineligible"],
   /** De-ESCALaTE enrolled only never-smokers or lifetime smokers under 10 pack-years; RTOG 1016 split at 10 and enrolled both. */
   hnsccSmokingRisk: ["under-10-pack-years", "10-or-more-pack-years"],
+
+  oesophagealHistology: ["adenocarcinoma", "squamous", "other"],
+  /** CheckMate 577 required chemoradiation before surgery and residual cancer despite clear margins. */
+  oesophagealPretreatment: ["chemoradiation", "chemotherapy", "none"],
+  oesophagealMargins: ["r0", "involved"],
+  oesophagealPathology: ["residual", "complete-response"],
+  /** The combined positive score includes immune cells. Tumour-cell staining has its own scale. */
+  oesophagealCps: ["below-1", "1-to-9", "10-or-more"],
+  /** Tumour area positivity, a separate assay used for tislelizumab. */
+  oesophagealTap: ["below-5", "5-or-more"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -458,7 +468,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   neoadjuvantHer2Therapy: { cancers: BREAST },
   adjuvantHer2Therapy: { cancers: BREAST },
   driverAlteration: { cancers: LUNG },
-  pdl1TumourCells: { cancers: [...LUNG, ...UROTHELIAL, ...HEAD_NECK] },
+  pdl1TumourCells: { cancers: [...LUNG, ...UROTHELIAL, ...HEAD_NECK, "esophageal"] },
   lungStage: { cancers: LUNG },
   stagingEdition: { cancers: "all" },
   adjuvantChemotherapy: { cancers: "all" },
@@ -503,7 +513,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   bccExcision: { cancers: BCC },
   prostateCpg: { cancers: PROSTATE },
   radicalTreatment: { cancers: PROSTATE },
-  resectability: { cancers: ["pancreatic", "biliary-tract-cancer", "gastric"] },
+  resectability: { cancers: ["pancreatic", "biliary-tract-cancer", "gastric", "esophageal"] },
   performanceStatus: { cancers: "all" },
   treatmentFitness: { cancers: "all" },
   obstructiveJaundice: { cancers: ["pancreatic", "biliary-tract-cancer"] },
@@ -603,6 +613,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   hnsccPathway: { cancers: HEAD_NECK },
   hnsccCisplatinFitness: { cancers: HEAD_NECK },
   hnsccSmokingRisk: { cancers: HEAD_NECK },
+  oesophagealHistology: { cancers: ["esophageal"] },
+  oesophagealPretreatment: { cancers: ["esophageal"] },
+  oesophagealMargins: { cancers: ["esophageal"] },
+  oesophagealPathology: { cancers: ["esophageal"] },
+  oesophagealCps: { cancers: ["esophageal"] },
+  oesophagealTap: { cancers: ["esophageal"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

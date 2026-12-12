@@ -450,8 +450,7 @@ export async function runEvalV10(g: ArgumentGraph = argumentGraph()) {
     check(`${f.model}/${f.option} #${f.branch} ${f.claim} ${f.record}`, f.classification !== "unannotated")));
   probe("C", "v10-single-arm-overgrading", [check(`${single.length} single-arm overgrades ${single.map(f => f.claim).join(", ")}`, !single.length)]);
   probe("C", "v10-phase3-envelope-coverage", coverage(g));
-  probe("C", "v10-residual-gaps-strict", residual(g),
-    "Earlier frontiers still have unresolved checks in v6 longitudinal and Breast Real-World strict suites.");
+  probe("C", "v10-residual-gaps-strict", residual(g));
 
   probe("D", "v10-assay-pdl1-named", pdl1Checks(g),
     "PERSEE's published protocol and methods specify local PD-L1 testing without naming a single clone (3 results).");

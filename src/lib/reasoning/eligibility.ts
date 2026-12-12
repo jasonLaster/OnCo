@@ -103,7 +103,7 @@ const dimensions = [
   "platinumResponse", "firstLineBevacizumab", "ovarianGrade", "ovarianSurgery", "gallbladderT",
   "cysticDuctMargin", "gallbladderOperation", "gallbladderInvasion", "esr1Mutation", "pi3kAktPten",
   "her2LowStatus", "gallbladderSpill", "pdl1Cps", "checkpointEligibility", "her2Expression",
-  "nsclcHistology", "mgmtMethylation", "gbmAgeGroup", "gbmSetting", "cnsMetastasisStatus",
+  "nsclcHistology", "lorlatinibProgression", "mgmtMethylation", "gbmAgeGroup", "gbmSetting", "cnsMetastasisStatus",
   "prostateDiseaseState", "metastaticVolume", "mhspcPresentation", "latitudeRisk", "priorArpi",
   "priorTaxane", "arpiProgression", "psmaPet", "hrrAlteration",
   "platinumFitness", "urothelialPathology", "urothelialNac", "urothelialMargins",

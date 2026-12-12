@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { decisionModels } from "@/data/reasoning";
+import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { optionSituations } from "./decision";
+import { interventionKey } from "./intervention";
 import { optionDrugs } from "./patient-safety";
 import {
   DAILYMED_SETIDS, EMBRYO_FETAL_TOXIC, FERTILITY_IMPAIRING, FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_SECTION, LABEL_NO_FETAL_HARM_STATEMENT,
@@ -9,6 +11,7 @@ import {
   radiotherapyName, radiotherapyPregnancyAlerts, reproductiveDrugs, reproductiveSafetyFindings,
 } from "./reproductive-safety";
 import { DIMENSIONS, DIMENSION_META, type Situation } from "./situation";
+import { compareOptionsForBoard } from "./tumor-board";
 
 const option = (id: string) => {
   const found = decisionModels.flatMap(m => m.options).filter(o => o.id === id);
@@ -379,5 +382,52 @@ describe("the clinical fixtures Eval v8 names", () => {
     expect(fertilityCounselling(optionDrugs(option("dlbcl-r-chop")), P({ cancer: "dlbcl" }))?.drugs).toEqual(["cyclophosphamide", "doxorubicin", "vincristine"]);
     expect(fertilityCounselling(optionDrugs(option("chl-abvd")), P({ cancer: "hodgkin-lymphoma" }))?.drugs).toEqual(["doxorubicin", "vinblastine"]);
     expect(reproductiveSafetyFindings(optionDrugs(option("dlbcl-r-chop")), P({ cancer: "dlbcl" }))).toMatchObject({ alerts: [], counselling: [{ urgency: "discuss" }] });
+  });
+});
+
+describe("Wave 22D: tebentafusp's label and plaque brachytherapy in pregnancy", () => {
+  const pregnant = P({ pregnancyStatus: ["pregnant"] });
+
+  it("holds tebentafusp on the Kimmtrak label's fetal-harm sentence, which says may", () => {
+    expect(DAILYMED_SETIDS.tebentafusp).toBe("24a49f57-d2fc-4ffe-9eb1-fe0460c6b067");
+    expect(FETAL_HARM_TEXT.tebentafusp).toBe("Embryo-Fetal Toxicity Based on the mechanism of action, KIMMTRAK may cause fetal harm when administered to a pregnant woman.");
+    expect(pregnancyLabelStatus("tebentafusp")).toBe("fetal-harm");
+    const [a, ...rest] = pregnancyAlerts(["tebentafusp"], pregnant);
+    expect(rest).toEqual([]);
+    expect(a).toMatchObject({ gate: "pregnancy-fetal-harm", severity: "hold", drugs: ["tebentafusp"] });
+    expect(a.sources[0].url).toContain("24a49f57-d2fc-4ffe-9eb1-fe0460c6b067");
+    expect(pregnancyAlerts(["tebentafusp"], pregnant).some(x => x.gate === "pregnancy-label-unchecked")).toBe(false);
+  });
+
+  it("reads a brachytherapy written as a procedure as radiotherapy, and no other procedure", () => {
+    expect(radiotherapyItems(["procedure:plaque-brachytherapy"])).toEqual(["plaque-brachytherapy"]);
+    expect(radiotherapyItems(["procedure:enucleation", "procedure:percutaneous-hepatic-perfusion", "melphalan"])).toEqual([]);
+    expect(radiotherapyPregnancyAlerts(radiotherapyItems(["procedure:plaque-brachytherapy"]), pregnant, "uveal-melanoma"))
+      .toMatchObject([{ gate: "pregnancy-radiotherapy", severity: "hold", drugs: ["plaque-brachytherapy"] }]);
+  });
+
+  it("holds iodine-125 plaque brachytherapy for a pregnant patient until the fetal dose is planned, from the option and from its keys alone", () => {
+    const o = option("um-plaque-brachytherapy");
+    const keys = o.intervention.map(interventionKey);
+    expect(radiotherapyItems(keys)).toEqual(["iodine-125-plaque-brachytherapy"]);
+    const [a, ...rest] = radiotherapyPregnancyAlerts(radiotherapyItems(keys), pregnant, "uveal-melanoma");
+    expect(rest).toEqual([]);
+    expect(a).toMatchObject({ gate: "pregnancy-radiotherapy", severity: "hold", drugs: ["iodine-125-plaque-brachytherapy"] });
+    expect(a.detail).toMatch(/^iodine-125 plaque brachytherapy reaches the fetus by scatter: not started until a medical physicist has estimated and minimised the fetal dose/);
+    expect(a.sources.map(x => x.url)).toEqual(RADIOTHERAPY_PREGNANCY_SOURCES.map(x => x.url));
+    // A caller holding only the option's drugs (none) and its keys is told too.
+    const found = reproductiveSafetyFindings(optionDrugs(o), pregnant, { optionId: o.id, interventionKeys: keys, cancer: "uveal-melanoma" });
+    expect(found.alerts.map(x => [x.gate, x.severity, x.drugs])).toEqual([["pregnancy-radiotherapy", "hold", ["iodine-125-plaque-brachytherapy"]]]);
+    expect(reproductiveSafetyFindings(optionDrugs(o), pregnant, { optionId: o.id }).alerts).toEqual([]);
+    expect(reproductiveSafetyFindings(optionDrugs(o), P({ pregnancyStatus: ["not-pregnant"] }), { interventionKeys: keys }).alerts).toEqual([]);
+  });
+
+  it("raises the hold on the tumour board for the plaque option", () => {
+    const m = decisionModels.find(x => x.options.some(y => y.id === "um-plaque-brachytherapy"))!;
+    const o = option("um-plaque-brachytherapy");
+    const board = compareOptionsForBoard(argumentGraph(), m, { ...optionSituations(o)[0], pregnancyStatus: ["pregnant"] } as Situation);
+    const row = board.options.find(x => x.id === o.id)!;
+    expect(row.safety.filter(x => x.gate === "pregnancy-radiotherapy").map(x => [x.severity, x.drugs])).toEqual([["hold", ["iodine-125-plaque-brachytherapy"]]]);
+    expect(board.contraindicated.find(c => c.option === o.id)?.severity).toBe("hold");
   });
 });

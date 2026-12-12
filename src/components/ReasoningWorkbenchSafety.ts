@@ -13,7 +13,10 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * the radiotherapy-in-pregnancy gate (reproductive-safety.ts `radiotherapyPregnancyAlerts`, Wave 21C), which reads the
  * option's radiotherapy rather than its drugs. Gates on facts the profile filter does not offer (liver function, DPYD,
  * QT, hepatitis B, CYP3A4, fitness) are engine-only, so vorasidenib's hepatotoxicity gate and the fitness lists
- * (`CYTOTOXIC`) have nothing to mirror here.
+ * (`CYTOTOXIC`) have nothing to mirror here. Wave 22D: the HEPZATO KIT gates read an option's procedure
+ * (`procedure:percutaneous-hepatic-perfusion`) beside its melphalan, so the gates here receive the intervention keys
+ * too; its gates on heart function, anticoagulation and bleeding risk are mirrored, and those on liver function,
+ * varices and brain metastases are engine-only. So is ibrutinib's hepatic dosing gate.
  *
  * It imports only the eligibility mirror, which imports nothing (src/lib/client-bundle.test.ts).
  */
@@ -24,7 +27,9 @@ export type SafetyGateLiteId =
   | "bleomycin-renal" | "ifosfamide-renal" | "mitomycin-renal"
   | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
   | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked"
-  | "cyp2d6-tamoxifen" | "bleeding-anticoagulation" | "bleeding-high-risk" | "pregnancy-radiotherapy";
+  | "cyp2d6-tamoxifen" | "bleeding-anticoagulation" | "bleeding-high-risk" | "pregnancy-radiotherapy"
+  // Wave 22D.
+  | "hepatic-perfusion-cardiac" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding" | "bleeding-anticoagulation-prophylactic";
 
 /** patient-safety.ts `REGIMEN_COMPONENTS`. */
 export const REGIMEN_COMPONENTS_LITE: { readonly [regimen: string]: readonly string[] } = {
@@ -80,7 +85,7 @@ export const DRUG_LISTS_LITE = {
     "mirvetuximab-soravtansine", "pembrolizumab", "nivolumab", "ipilimumab", "atezolizumab", "durvalumab", "rituximab",
     "daratumumab", "imatinib", "avapritinib", "ponatinib", "hydroxyurea", "ropeginterferon-alfa-2b", "ripretinib",
     "procarbazine", "fluorouracil-topical", "dasatinib", "nilotinib", "bosutinib", "asciminib", "toripalimab",
-    "tislelizumab", "retifanlimab", "vorasidenib", "busulfan", "melphalan", "dactinomycin",
+    "tislelizumab", "retifanlimab", "vorasidenib", "busulfan", "melphalan", "dactinomycin", "tebentafusp",
   ],
   noFetalHarmStatement: [
     "fedratinib", "momelotinib", "pacritinib", "ruxolitinib", "mitomycin", "methyl-aminolevulinate",
@@ -93,7 +98,24 @@ export const DRUG_LISTS_LITE = {
     "ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib", "pacritinib", "bevacizumab", "ramucirumab", "cabozantinib", "regorafenib",
     "lenvatinib", "sunitinib", "axitinib", "pazopanib", "vandetanib", "fruquintinib", "ponatinib", "dasatinib", "trastuzumab-emtansine", "avapritinib",
   ],
+  /** patient-safety.ts `BTK_INHIBITORS`: the prophylactic anticoagulation gate's drugs (Wave 22D). */
+  btk: ["ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib"],
+  /** patient-safety.ts `HEPATIC_DELIVERY_PROCEDURES`: melphalan given with the HEPZATO KIT (Wave 22D). */
+  hepaticDeliveryProcedures: ["percutaneous-hepatic-perfusion"],
 } as const;
+
+/** patient-safety.ts `optionProcedures`: the procedures an option gives, by its intervention keys. */
+export function proceduresLite(keys: readonly string[]): string[] {
+  return [...new Set(keys.flatMap((k) => {
+    const m = /^procedure:([^()]+)/.exec(k);
+    return m ? [m[1]] : [];
+  }))];
+}
+/** patient-safety.ts `hepaticDelivery`: melphalan by percutaneous hepatic perfusion. */
+const hepaticDeliveryLite = (drugs: readonly string[], keys: readonly string[] = []) =>
+  drugs.includes("melphalan") && proceduresLite(keys).some((p) => (DRUG_LISTS_LITE.hepaticDeliveryProcedures as readonly string[]).includes(p));
+/** patient-safety.ts `HEPZATO_BASIS`, word for word. */
+const HEPZATO_BASIS_LITE = "Melphalan given into the liver by percutaneous hepatic perfusion is the HEPZATO KIT, whose US label (DailyMed, setid 4f83c8f7-4cc0-4219-88d5-7cfddce91198, read 2026-12-12) carries a boxed warning: \"Severe peri-procedural complications including hemorrhage, hepatocellular injury, and thromboembolic events may occur via hepatic intra-arterial administration of HEPZATO.\" It contraindicates the kit (section 4) in patients with \"Active intracranial metastases or brain lesions with a propensity to bleed\"; \"Liver failure, portal hypertension, or known varices at risk for bleeding\"; \"Uncorrectable coagulopathy\"; and \"Inability to safely undergo general anesthesia, including active cardiac conditions including, but not limited to, unstable coronary syndromes (unstable or severe angina or myocardial infarction), worsening or new-onset congestive heart failure, significant arrhythmias, or severe valvular disease\". Under Peri-Procedural Complications (5.1) it says: \"Administration of HEPZATO requires general anesthesia and extracorporeal bypass of circulation which may cause life threatening or fatal adverse effects.\"; \"Due to the risk of bleeding, do not use in patients with uncorrectable coagulopathies\"; and \"Discontinue anticoagulation with warfarin or other oral anticoagulants prior to the procedure; resume when hemostasis has been restored after the procedure, provided no bleeding complications have been observed.\" A stated fact that meets one of these contraindications rules the procedure out; one that may meet it holds the procedure until the interventional, anaesthetic and treating teams have reviewed it.";
 
 /** reproductive-safety.ts `RADIOTHERAPY_WORDS`, `PELVIC_RADIOTHERAPY_IDS` and `PELVIC_RADIOTHERAPY_CANCERS` (Wave 21C). */
 export const RADIOTHERAPY_LITE = {
@@ -105,7 +127,7 @@ export const RADIOTHERAPY_LITE = {
 /** reproductive-safety.ts `radiotherapyItems`: the radiotherapy an option gives, by its intervention keys. */
 export function radiotherapyItemsLite(keys: readonly string[]): string[] {
   return [...new Set(keys.flatMap((k) => {
-    const m = /^(radiotherapy|strategy):([^()]+)/.exec(k);
+    const m = /^(radiotherapy|strategy|procedure):([^()]+)/.exec(k);
     if (!m) return [];
     return m[1] === "radiotherapy" || m[2].split("-").some((w) => (RADIOTHERAPY_LITE.words as readonly string[]).includes(w)) ? [m[2]] : [];
   }))];
@@ -120,8 +142,8 @@ type GateLite = {
   id: SafetyGateLiteId;
   dimension: string;
   when: readonly string[];
-  /** `values`: the person's stated values on the dimension, each among `when`. */
-  match: (drugs: readonly string[], values?: readonly string[]) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
+  /** `values`: the person's stated values on the dimension, each among `when`. `keys`: the option's intervention keys. */
+  match: (drugs: readonly string[], values?: readonly string[], keys?: readonly string[]) => { drugs: string[]; severity: SafetySeverityLite } | undefined;
   /** patient-safety.ts `SAFETY_GATES[].basis`, word for word. */
   basis: string;
 };
@@ -203,6 +225,11 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
     id: "ild-labelled", dimension: "priorIld", when: ["history-of-ild"], match: hit(DRUG_LISTS_LITE.ildLabelled, "warning"),
     basis: "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.",
   },
+  {
+    id: "hepatic-perfusion-cardiac", dimension: "cardiacFunction", when: ["lvef-reduced"],
+    match: (drugs, _values, keys) => (hepaticDeliveryLite(drugs, keys) ? { drugs: ["melphalan"], severity: "hold" } : undefined),
+    basis: HEPZATO_BASIS_LITE,
+  },
 ];
 
 // These checks consider every drug across all allowed backbones. A contraindication takes precedence over a
@@ -224,7 +251,10 @@ function pregnancyGate(drug: string, option: string) {
 
 type ExpandedGate = Pick<GateLite, "id" | "dimension" | "when" | "basis"> & {
   severity: SafetySeverityLite;
-  matches: (drug: string, option: string) => boolean;
+  /** `keys`: the option's intervention keys, for a gate that reads its procedure (Wave 22D). */
+  matches: (drug: string, option: string, keys: readonly string[]) => boolean;
+  /** A stated value that leaves the gate to another: a treatment dose is the therapeutic gate's, not the prophylactic one's. */
+  unless?: readonly string[];
 };
 const pregnancy = (id: NonNullable<ReturnType<typeof pregnancyGate>>, severity: SafetySeverityLite, basis: string): ExpandedGate => ({
   id, dimension: "pregnancyStatus", when: ["pregnant"], severity, basis,
@@ -249,6 +279,22 @@ const expandedGates: readonly ExpandedGate[] = [
   {
     id: "bleeding-high-risk", dimension: "bleedingRisk", when: ["high"], severity: "warning", matches: bleedingHighRisk,
     basis: "The drug label warns about bleeding. A high risk of bleeding calls for review with the treating team.",
+  },
+  // Wave 22D: a prophylactic dose with a BTK inhibitor, and the HEPZATO KIT's anticoagulation and bleeding gates.
+  {
+    id: "bleeding-anticoagulation-prophylactic", dimension: "anticoagulation", when: ["prophylactic"], unless: ["therapeutic"], severity: "warning",
+    matches: drug => DRUG_LISTS_LITE.btk.some(d => d === drug),
+    basis: "The BTK inhibitor labels warn that anticoagulants add to the bleeding risk, and do not limit that to a treatment dose. The treating team should review a preventive dose too.",
+  },
+  {
+    id: "hepatic-perfusion-anticoagulation", dimension: "anticoagulation", when: ["therapeutic"], severity: "hold",
+    matches: (drug, _option, keys) => hepaticDeliveryLite([drug], keys),
+    basis: "The melphalan hepatic delivery kit's label says to stop warfarin or other oral anticoagulants before the procedure. The team reviews the anticoagulant first.",
+  },
+  {
+    id: "hepatic-perfusion-bleeding", dimension: "bleedingRisk", when: ["high"], severity: "hold",
+    matches: (drug, _option, keys) => hepaticDeliveryLite([drug], keys),
+    basis: "The melphalan hepatic delivery kit's label rules it out with uncorrectable coagulopathy and warns of bleeding during the procedure. The team assesses the bleeding risk first.",
   },
 ];
 
@@ -289,8 +335,8 @@ export const SAFETY_TOGGLES: readonly SafetyToggle[] = [
     values: [{ value: "none", label: "None" }, { value: "weak-inhibitor", label: "Weak" }, { value: "moderate-inhibitor", label: "Moderate" }, { value: "strong-inhibitor", label: "Strong" }],
   },
   {
-    dimension: "anticoagulation", label: "Blood thinners", hint: "A treatment dose of an anticoagulant.",
-    values: [{ value: "therapeutic", label: "Taking a treatment dose" }],
+    dimension: "anticoagulation", label: "Blood thinners", hint: "A preventive or a treatment dose of an anticoagulant.",
+    values: [{ value: "prophylactic", label: "Taking a preventive dose" }, { value: "therapeutic", label: "Taking a treatment dose" }],
   },
   {
     dimension: "bleedingRisk", label: "Bleeding risk", hint: "As assessed by the treating team.",
@@ -337,7 +383,7 @@ export function safetyRegimensLite(o: Pick<SafetyOptionLite, "intervention" | "c
  */
 function backboneMatchLite(gate: GateLite, o: SafetyOptionLite, values: readonly string[]): { drugs: string[]; severity: SafetySeverityLite } | undefined {
   if (!o.coAdministered?.length) return undefined;
-  const found = [...new Set(safetyRegimensLite(o).flatMap((r) => gate.match(r, values)?.drugs ?? []))];
+  const found = [...new Set(safetyRegimensLite(o).flatMap((r) => gate.match(r, values, o.intervention)?.drugs ?? []))];
   return found.length ? { drugs: found, severity: "warning" } : undefined;
 }
 
@@ -358,11 +404,11 @@ export function safetyTogglesFor(options: readonly SafetyOptionLite[], situation
       // These explicit safety facts can precede their inclusion in the eligibility mirror's dimension list.
       if (situation[t.dimension] || branches.some(bs => bs.some(b => b[t.dimension]))) return false;
       if (t.dimension === "pregnancyStatus" && options.some(o => radiotherapyItemsLite(o.intervention).length)) return true;
-      return options.some(o => safetyRegimensLite(o).some(r => r.some(d => expanded.some(g => g.matches(d, o.id)))));
+      return options.some(o => safetyRegimensLite(o).some(r => r.some(d => expanded.some(g => g.matches(d, o.id, o.intervention)))));
     }
     if (readsDimension(branches, situation, t.dimension, situation.cancer, parents, t.values[0].value)) return false;
     const gates = SAFETY_GATES_LITE.filter((g) => g.dimension === t.dimension);
-    return options.some((o) => safetyRegimensLite(o).some((drugs) => gates.some((g) => g.match(drugs))));
+    return options.some((o) => safetyRegimensLite(o).some((drugs) => gates.some((g) => g.match(drugs, undefined, o.intervention))));
   });
 }
 
@@ -378,7 +424,7 @@ export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation
   const out: SafetyAlertLite[] = [];
   const active = expandedGates.filter(gate => {
     const values = patient[gate.dimension];
-    return Array.isArray(values) && values.some(v => gate.when.includes(v));
+    return Array.isArray(values) && values.some(v => gate.when.includes(v)) && !values.some(v => gate.unless?.includes(v));
   });
   const pregnant = Array.isArray(patient.pregnancyStatus) && patient.pregnancyStatus.some(v => v === "pregnant");
   for (const o of options) {
@@ -392,7 +438,7 @@ export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation
       if (!Array.isArray(values) || !values.length || !values.every((v) => gate.when.includes(v))) continue;
       if (readsDimension([branches], undefined, gate.dimension, patient.cancer, parents, String(values[0]))) continue;
       const stated = values.map(String);
-      const m = (drugs.length ? gate.match(drugs, stated) : undefined) ?? backboneMatchLite(gate, o, stated);
+      const m = (drugs.length ? gate.match(drugs, stated, o.intervention) : undefined) ?? backboneMatchLite(gate, o, stated);
       if (!m) continue;
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
       out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis: gate.basis });
@@ -400,7 +446,7 @@ export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation
     if (active.length) {
       const expanded = o.coAdministered?.length ? [...new Set(safetyRegimensLite(o).flat())] : drugs;
       for (const gate of active) {
-        const found = expanded.filter(d => gate.matches(d, o.id));
+        const found = expanded.filter(d => gate.matches(d, o.id, o.intervention));
         if (found.length) out.push({ option: o.id, gate: gate.id, severity: gate.severity, dimension: gate.dimension, drugs: found, deferredToModel: false, basis: gate.basis });
       }
     }

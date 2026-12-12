@@ -247,8 +247,10 @@ export const ANTI_CD38: readonly string[] = ["daratumumab", "isatuximab"];
  * the BTK inhibitors and pacritinib. Each label's words are quoted in `BLEEDING_LABEL_QUOTES`.
  */
 export const BLEEDING_LABELLED: readonly string[] = [...BTK_INHIBITORS, "pacritinib"];
+/** What each BTK inhibitor label says of bleeding and of anticoagulants or antithrombotic agents (DailyMed, read 2026-12-12). */
+export const BTK_BLEEDING_LABEL_QUOTES = "Imbruvica (ibrutinib, 5.1): \"Fatal bleeding events have occurred in patients who received IMBRUVICA.\" and \"Use of either anticoagulant or antiplatelet agents concomitantly with IMBRUVICA increases the risk of major hemorrhage.\" Calquence (acalabrutinib, 5.2): \"Fatal and serious hemorrhagic events have occurred in patients treated with CALQUENCE.\" and \"Use of antithrombotic agents concomitantly with CALQUENCE may further increase the risk of hemorrhage.\" Brukinsa (zanubrutinib, 5.1): \"Fatal and serious hemorrhage has occurred in patients with hematological malignancies treated with BRUKINSA.\" and \"Coadministration of BRUKINSA with antiplatelet or anticoagulant medications may further increase the risk of hemorrhage.\" Jaypirca (pirtobrutinib, 5.2): \"Fatal and serious hemorrhage has occurred with JAYPIRCA.\" and \"Consider the risks and benefits of antithrombotic agents when co-administered with JAYPIRCA.\"";
 /** What each label says of bleeding and of anticoagulants or antithrombotic agents (DailyMed, read 2026-12-12). */
-export const BLEEDING_LABEL_QUOTES = "Imbruvica (ibrutinib, 5.1): \"Fatal bleeding events have occurred in patients who received IMBRUVICA.\" and \"Use of either anticoagulant or antiplatelet agents concomitantly with IMBRUVICA increases the risk of major hemorrhage.\" Calquence (acalabrutinib, 5.2): \"Fatal and serious hemorrhagic events have occurred in patients treated with CALQUENCE.\" and \"Use of antithrombotic agents concomitantly with CALQUENCE may further increase the risk of hemorrhage.\" Brukinsa (zanubrutinib, 5.1): \"Fatal and serious hemorrhage has occurred in patients with hematological malignancies treated with BRUKINSA.\" and \"Coadministration of BRUKINSA with antiplatelet or anticoagulant medications may further increase the risk of hemorrhage.\" Jaypirca (pirtobrutinib, 5.2): \"Fatal and serious hemorrhage has occurred with JAYPIRCA.\" and \"Consider the risks and benefits of antithrombotic agents when co-administered with JAYPIRCA.\" Vonjo (pacritinib, 5.1): \"Grade ≥3 bleeding events (defined as requiring transfusion or invasive intervention) occurred in 15% of patients treated with VONJO compared to 7% of patients treated on the control arm.\" and \"Avoid use of VONJO in patients with active bleeding and hold VONJO 7 days prior to any planned surgical or invasive procedures.\" The Vonjo label does not name anticoagulants.";
+export const BLEEDING_LABEL_QUOTES = `${BTK_BLEEDING_LABEL_QUOTES} Vonjo (pacritinib, 5.1): "Grade ≥3 bleeding events (defined as requiring transfusion or invasive intervention) occurred in 15% of patients treated with VONJO compared to 7% of patients treated on the control arm." and "Avoid use of VONJO in patients with active bleeding and hold VONJO 7 days prior to any planned surgical or invasive procedures." The Vonjo label does not name anticoagulants.`;
 export const BLEEDING_ANTICOAGULATION_BASIS = `The US labels of the BTK inhibitors and pacritinib warn of serious and fatal haemorrhage, and the BTK inhibitor labels say anticoagulant or antithrombotic agents add to the bleeding risk (DailyMed, read 2026-12-12). ${BLEEDING_LABEL_QUOTES} With therapeutic anticoagulation, the need for the anticoagulant and the bleeding risk are reviewed with the treating team and a pharmacist before starting, and the patient is monitored for bleeding.`;
 /**
  * Drugs whose US label warns, under Warnings and Precautions, of severe or fatal haemorrhage, beyond `BLEEDING_LABELLED`
@@ -350,7 +352,12 @@ export type SafetyGateId =
   // Anticoagulation and a high bleeding risk before a drug whose label warns of serious bleeding (Wave 19B).
   | "bleeding-anticoagulation" | "bleeding-high-risk"
   // Mitomycin's serum creatinine limit and vorasidenib's hepatotoxicity warning (Wave 21C).
-  | "mitomycin-renal" | "vorasidenib-hepatic";
+  | "mitomycin-renal" | "vorasidenib-hepatic"
+  // Ibrutinib's hepatic dosing, the HEPZATO KIT's contraindications, and prophylactic anticoagulation with a BTK
+  // inhibitor (Wave 22D).
+  | "ibrutinib-hepatic" | "bleeding-anticoagulation-prophylactic"
+  | "hepatic-perfusion-liver" | "hepatic-perfusion-varices" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding"
+  | "hepatic-perfusion-cardiac" | "hepatic-perfusion-cns";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -423,6 +430,8 @@ type GateSetting = {
   topical?: readonly string[];
   /** The decision option id, for route-specific labels such as topical fluorouracil (`ROUTE_LABELS`). */
   optionId?: string;
+  /** The procedures the option gives (`optionProcedures`): melphalan by percutaneous hepatic perfusion (Wave 22D). */
+  procedures?: readonly string[];
 };
 
 /** Of `found`, the drugs the option may replace with another of its alternatives outside `barred`, and that alternative. */
@@ -469,6 +478,31 @@ export const MITOMYCIN_RENAL_BASIS = "The US mitomycin label (Mitomycin for Inje
 // DailyMed, 2026-12-12 (Voranigo, setid 31405fee-55b7-4857-987e-2724ee76be84): 5.1 Hepatotoxicity and 8.7 Hepatic
 // Impairment. The label sets no hepatic threshold for starting; severe impairment was not studied.
 export const VORASIDENIB_HEPATIC_BASIS = "The US vorasidenib label (Voranigo; DailyMed, setid 31405fee-55b7-4857-987e-2724ee76be84, read 2026-12-12) warns (5.1): \"VORANIGO can cause hepatic transaminase elevations, which can lead to hepatic failure, hepatic necrosis, and autoimmune hepatitis.\" It says: \"Monitor liver laboratory tests (AST, ALT, GGT, total bilirubin and alkaline phosphatase) prior to the start of VORANIGO, every 2 weeks during the first 2 months of treatment, then monthly for the first 2 years of treatment, and as clinically indicated, with more frequent testing in patients who develop transaminase elevations.\" Under Hepatic Impairment (8.7) it recommends no dose adjustment for mild or moderate (Child-Pugh A or B) impairment and says \"The pharmacokinetics and safety of vorasidenib in patients with severe hepatic impairment (Child‑Pugh Class C) have not been studied.\" With liver function already impaired, the liver tests and the monitoring plan are reviewed before starting.";
+// DailyMed, 2026-12-12 (Imbruvica, setid 0dfd0279-ff17-4ea9-89be-9803c71bab44): 2.4 Dosage Modifications for Use in
+// Hepatic Impairment and 8.6 Hepatic Impairment, for adults with B-cell malignancies.
+export const IBRUTINIB_HEPATIC_BASIS = "The US ibrutinib label (Imbruvica; DailyMed, setid 0dfd0279-ff17-4ea9-89be-9803c71bab44, read 2026-12-12) says, for adults with B-cell malignancies (8.6): \"Avoid use of IMBRUVICA in patients with severe hepatic impairment (Child-Pugh class C).\" and \"Reduce the recommended dose when administering IMBRUVICA to patients with mild or moderate hepatic impairment (Child-Pugh class A and B).\" Its dosage section (2.4) says: \"The recommended dosage is 140 mg daily for patients with mild hepatic impairment (Child-Pugh class A).\" and \"The recommended dosage is 70 mg daily for patients with moderate hepatic impairment (Child-Pugh class B).\" It asks to \"Monitor patients more frequently for adverse reactions of IMBRUVICA\". With severe hepatic impairment ibrutinib is not started; with lesser impairment the Child-Pugh class is confirmed and the dose set from it before starting.";
+
+/**
+ * Procedures by which melphalan is given into the liver with the HEPZATO KIT, by corpus procedure id. Isolated hepatic
+ * perfusion (SCANDIUM) is an open operation that does not use the kit, so the kit's label does not speak for it.
+ */
+export const HEPATIC_DELIVERY_PROCEDURES: readonly string[] = ["percutaneous-hepatic-perfusion"];
+/** The procedures an option gives, by the ids of its `procedure:` intervention keys, without qualifiers. */
+export function optionProcedures(o: Pick<DecisionOption, "intervention">): string[] {
+  return [...new Set(o.intervention.map(interventionKey).flatMap(k => {
+    const m = /^procedure:([^()]+)/.exec(k);
+    return m ? [m[1]] : [];
+  }))];
+}
+/** The option gives melphalan by percutaneous hepatic perfusion (the HEPZATO KIT), read from its drugs and procedures. */
+const hepaticDelivery = (drugs: readonly string[], setting?: GateSetting): boolean =>
+  drugs.includes("melphalan") && !!setting?.procedures?.some(p => HEPATIC_DELIVERY_PROCEDURES.includes(p));
+// DailyMed, 2026-12-12 (HEPZATO KIT, setid 4f83c8f7-4cc0-4219-88d5-7cfddce91198): boxed warning, 4 CONTRAINDICATIONS and
+// 5.1 Peri-Procedural Complications. Each quotation is the label's.
+export const HEPZATO_BASIS = "Melphalan given into the liver by percutaneous hepatic perfusion is the HEPZATO KIT, whose US label (DailyMed, setid 4f83c8f7-4cc0-4219-88d5-7cfddce91198, read 2026-12-12) carries a boxed warning: \"Severe peri-procedural complications including hemorrhage, hepatocellular injury, and thromboembolic events may occur via hepatic intra-arterial administration of HEPZATO.\" It contraindicates the kit (section 4) in patients with \"Active intracranial metastases or brain lesions with a propensity to bleed\"; \"Liver failure, portal hypertension, or known varices at risk for bleeding\"; \"Uncorrectable coagulopathy\"; and \"Inability to safely undergo general anesthesia, including active cardiac conditions including, but not limited to, unstable coronary syndromes (unstable or severe angina or myocardial infarction), worsening or new-onset congestive heart failure, significant arrhythmias, or severe valvular disease\". Under Peri-Procedural Complications (5.1) it says: \"Administration of HEPZATO requires general anesthesia and extracorporeal bypass of circulation which may cause life threatening or fatal adverse effects.\"; \"Due to the risk of bleeding, do not use in patients with uncorrectable coagulopathies\"; and \"Discontinue anticoagulation with warfarin or other oral anticoagulants prior to the procedure; resume when hemostasis has been restored after the procedure, provided no bleeding complications have been observed.\" A stated fact that meets one of these contraindications rules the procedure out; one that may meet it holds the procedure until the interventional, anaesthetic and treating teams have reviewed it.";
+/** Prophylactic anticoagulation with a BTK inhibitor: the BTK inhibitor labels name anticoagulants without a dose. */
+export const BLEEDING_PROPHYLACTIC_BASIS = `The US labels of the BTK inhibitors warn of serious and fatal haemorrhage and say anticoagulant or antithrombotic agents add to the bleeding risk, without limiting that to a treatment dose (DailyMed, read 2026-12-12). ${BTK_BLEEDING_LABEL_QUOTES} With a prophylactic dose of an anticoagulant, the added bleeding risk is reviewed with the treating team before starting, and the patient is monitored for bleeding. A warning, not a hold.`;
+
 const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
 
 /**
@@ -622,6 +656,67 @@ export const SAFETY_GATES: readonly DrugGate[] = [
       };
     },
     basis: VORASIDENIB_HEPATIC_BASIS,
+  },
+  {
+    // Ibrutinib's own hepatic dosing (Wave 22D). A contraindication-kind gate, so the fitness gates above do not silence it.
+    id: "ibrutinib-hepatic", kind: "contraindication", dimension: "hepaticFunction", when: ["moderately-impaired", "severely-impaired"], systemicOnly: true,
+    match: (drugs, setting) => {
+      if (!drugs.includes("ibrutinib")) return undefined;
+      return setting?.values?.every(v => v === "severely-impaired") ?? true
+        ? { drugs: ["ibrutinib"], severity: "hold", note: "the label says to avoid ibrutinib in severe (Child-Pugh C) hepatic impairment: not started until the hepatic impairment has been reviewed" }
+        : { drugs: ["ibrutinib"], severity: "warning", note: "the label reduces the dose in mild or moderate hepatic impairment, to 140 mg daily in Child-Pugh A and 70 mg daily in Child-Pugh B, and says to avoid it in severe (Child-Pugh C) impairment: confirm the Child-Pugh class and set the dose before starting" };
+    },
+    basis: IBRUTINIB_HEPATIC_BASIS,
+  },
+  // Melphalan by percutaneous hepatic perfusion: the HEPZATO KIT label's contraindications (Wave 22D). One gate per
+  // dimension, each with its own id, so that none silences another and the browser mirror pairs them by id.
+  {
+    id: "hepatic-perfusion-liver", kind: "contraindication", dimension: "hepaticFunction", when: ["severely-impaired"],
+    match: (drugs, setting) => (hepaticDelivery(drugs, setting)
+      ? { drugs: ["melphalan"], severity: "hold", note: "the HEPZATO KIT label contraindicates percutaneous hepatic perfusion in liver failure or portal hypertension: not started until the liver function has been reviewed" }
+      : undefined),
+    basis: HEPZATO_BASIS,
+  },
+  {
+    id: "hepatic-perfusion-varices", kind: "contraindication", dimension: "varicesBleedingRisk", when: ["unscreened", "untreated-high-risk-or-recent-bleed"],
+    match: (drugs, setting) => {
+      if (!hepaticDelivery(drugs, setting)) return undefined;
+      return setting?.values?.every(v => v === "untreated-high-risk-or-recent-bleed") ?? true
+        ? { drugs: ["melphalan"], severity: "contraindicated", note: "the HEPZATO KIT label contraindicates percutaneous hepatic perfusion with known varices at risk for bleeding" }
+        : { drugs: ["melphalan"], severity: "hold", note: "the HEPZATO KIT label contraindicates percutaneous hepatic perfusion with known varices at risk for bleeding: not started until varices have been assessed" };
+    },
+    basis: HEPZATO_BASIS,
+  },
+  {
+    id: "hepatic-perfusion-anticoagulation", kind: "contraindication", dimension: "anticoagulation", when: ["none", "prophylactic", "therapeutic"],
+    match: (drugs, setting) => (hepaticDelivery(drugs, setting) && (!setting?.values || setting.values.includes("therapeutic"))
+      ? { drugs: ["melphalan"], severity: "hold", note: "the HEPZATO KIT label says to stop warfarin or other oral anticoagulants before the procedure, which carries a boxed warning of haemorrhage: not started until the anticoagulant has been reviewed with the treating team" }
+      : undefined),
+    basis: HEPZATO_BASIS,
+  },
+  {
+    id: "hepatic-perfusion-bleeding", kind: "contraindication", dimension: "bleedingRisk", when: ["standard", "high"],
+    match: (drugs, setting) => (hepaticDelivery(drugs, setting) && (!setting?.values || setting.values.includes("high"))
+      ? { drugs: ["melphalan"], severity: "hold", note: "the HEPZATO KIT label contraindicates percutaneous hepatic perfusion with uncorrectable coagulopathy and warns of peri-procedural haemorrhage: not started until the bleeding risk has been assessed and any coagulopathy corrected" }
+      : undefined),
+    basis: HEPZATO_BASIS,
+  },
+  {
+    id: "hepatic-perfusion-cardiac", kind: "contraindication", dimension: "cardiacFunction", when: ["lvef-reduced"],
+    match: (drugs, setting) => (hepaticDelivery(drugs, setting)
+      ? { drugs: ["melphalan"], severity: "hold", note: "percutaneous hepatic perfusion needs general anaesthesia, and the HEPZATO KIT label contraindicates it where that cannot be given safely, including worsening or new-onset heart failure: not started until a cardiac and anaesthetic review" }
+      : undefined),
+    basis: HEPZATO_BASIS,
+  },
+  {
+    id: "hepatic-perfusion-cns", kind: "contraindication", dimension: "cnsMetastasisStatus", when: ["active-untreated", "active-progressing", "leptomeningeal"],
+    match: (drugs, setting) => {
+      if (!hepaticDelivery(drugs, setting)) return undefined;
+      return setting?.values?.every(v => v === "active-untreated" || v === "active-progressing") ?? true
+        ? { drugs: ["melphalan"], severity: "contraindicated", note: "the HEPZATO KIT label contraindicates percutaneous hepatic perfusion with active intracranial metastases" }
+        : { drugs: ["melphalan"], severity: "hold", note: "the HEPZATO KIT label contraindicates percutaneous hepatic perfusion with active intracranial metastases or brain lesions with a propensity to bleed: not started until the intracranial disease has been reviewed" };
+    },
+    basis: HEPZATO_BASIS,
   },
   {
     id: "varices-bleeding", kind: "contraindication", dimension: "varicesBleedingRisk", when: ["unscreened", "untreated-high-risk-or-recent-bleed"],
@@ -778,6 +873,18 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     id: "bleeding-anticoagulation", kind: "contraindication", dimension: "anticoagulation", when: ["none", "prophylactic", "therapeutic"],
     match: (drugs, setting) => (setting?.values && !setting.values.includes("therapeutic") ? undefined : hit(BLEEDING_LABELLED, "warning")(drugs)),
     basis: BLEEDING_ANTICOAGULATION_BASIS,
+  },
+  {
+    // A prophylactic dose with a BTK inhibitor (Wave 22D); a treatment dose is the gate above's. Not pacritinib, whose
+    // label does not name anticoagulants.
+    id: "bleeding-anticoagulation-prophylactic", kind: "contraindication", dimension: "anticoagulation", when: ["none", "prophylactic", "therapeutic"],
+    match: (drugs, setting) => {
+      const values = setting?.values ?? ["prophylactic"];
+      if (!values.includes("prophylactic") || values.includes("therapeutic")) return undefined;
+      const found = among(BTK_INHIBITORS)(drugs);
+      return found.length ? { drugs: found, severity: "warning", note: "the BTK inhibitor labels say anticoagulant or antithrombotic agents add to the risk of serious bleeding, and do not limit that to a treatment dose: review the anticoagulant with the treating team and monitor for bleeding" } : undefined;
+    },
+    basis: BLEEDING_PROPHYLACTIC_BASIS,
   },
   {
     id: "bleeding-high-risk", kind: "contraindication", dimension: "bleedingRisk", when: ["standard", "high"],
@@ -1033,7 +1140,10 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
   const reads = cached(o, parents, () => optionReads(o, parents));
   const modelReads = cached(model, parents, () => readDimensions(model, parents));
   const drugs = optionDrugs(o);
-  const setting: GateSetting = { cancer: patient.cancer ?? model.situation.cancer, parents, alternatives: strategyAlternatives(o.intervention), topical: topicalDrugs(o), optionId: o.id };
+  const setting: GateSetting = {
+    cancer: patient.cancer ?? model.situation.cancer, parents, alternatives: strategyAlternatives(o.intervention), topical: topicalDrugs(o), optionId: o.id,
+    procedures: optionProcedures(o),
+  };
   const backbones = o.coAdministered?.length ? safetyRegimens(o) : [];
 
   if (open && (drugs.length || backbones.length)) {

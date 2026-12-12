@@ -59,6 +59,7 @@ const biliary = "biliary-tract-treatment-decision";
 const pancreas = "pancreatic-first-decision";
 const hnscc = "hnscc-treatment-decision";
 const hnFirst: Situation = { cancer: "recurrent-metastatic-hnscc", phase: ["metastatic-first-line"], hnsccPlatinumStatus: ["not-refractory"] };
+const cllModel = "cll-treatment-decision";
 
 const residual: Situation = {
   cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["II"], phase: ["post-neoadjuvant"],
@@ -356,6 +357,12 @@ const comparisons: Case[] = [
   ["hnscc-mono-vs-combo", "KEYNOTE-048 never randomised pembrolizumab alone against pembrolizumab with chemotherapy in a score of 20 or more",
     single(hnscc, { ...hnFirst, hnsccCps: ["20-or-more"] },
       { pair: ["hn-pembrolizumab-alone", "hn-pembrolizumab-chemotherapy"], uncertainty: ["hn-pembrolizumab-alone", "hn-no-mono-vs-combo"] })],
+  ["cll-zanubrutinib-vs-acalabrutinib", "No trial randomised zanubrutinib against acalabrutinib in relapsed chronic lymphocytic leukaemia, though each was compared with ibrutinib",
+    single(cllModel, { cancer: "cll", cllLine: ["relapsed-refractory"], cllPriorTargeted: ["targeted-therapy-naive"] },
+      { pair: ["cll-zanubrutinib-relapsed", "cll-acalabrutinib-relapsed"], uncertainty: ["cll-zanubrutinib-relapsed", "cll-no-zanubrutinib-vs-acalabrutinib"] })],
+  ["cll-zanubrutinib-vs-ibrutinib", "ALPINE randomised zanubrutinib against ibrutinib directly in relapsed chronic lymphocytic leukaemia",
+    single(cllModel, { cancer: "cll", cllLine: ["relapsed-refractory"], cllPriorTargeted: ["targeted-therapy-naive"] },
+      { pair: ["cll-zanubrutinib-relapsed", "cll-ibrutinib-relapsed", "cll-alpine-pfs"] })],
   ["soft-text-direct", "SOFT and TEXT compare exemestane versus tamoxifen with ovarian suppression directly in premenopausal HR-positive disease",
     single("breast-survivorship-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["adjuvant-after-primary-surgery"],
       receptorStatus: ["hr-positive-her2-negative"], hormoneReceptor: ["positive"], menopausalStatus: ["premenopausal"] },
@@ -412,6 +419,14 @@ const sequencing: Case[] = [
     single(hnscc, { ...hnFirst, hnsccCps: ["below-1"] },
       { applies: ["hn-pembrolizumab-chemotherapy", "hn-cetuximab-chemotherapy"],
         excludes: ["hn-pembrolizumab-alone", "hn-nivolumab-after-platinum", "hn-pembrolizumab-after-platinum", "hn-radiotherapy-cisplatin"] })],
+  ["cll-after-covalent-btk", "Relapsed chronic lymphocytic leukaemia after a covalent BTK inhibitor and no venetoclax fits venetoclax with rituximab and excludes the BTK inhibitors tested only in BTK-naive disease",
+    single(cllModel, { cancer: "cll", cllLine: ["relapsed-refractory"], cllPriorTargeted: ["btk-inhibitor-exposed"] },
+      { applies: ["cll-venetoclax-rituximab", "cll-pirtobrutinib-venetoclax-rituximab"],
+        excludes: ["cll-zanubrutinib-relapsed", "cll-acalabrutinib-relapsed", "cll-ibrutinib-relapsed", "cll-venetoclax-obinutuzumab", "cll-zanubrutinib-first-line"] })],
+  ["cll-tp53-older-first-line", "An older first-line patient with a TP53 deletion keeps venetoclax with obinutuzumab and the BTK inhibitors, and drops the regimens built for fit patients without a TP53 aberration",
+    single(cllModel, { cancer: "cll", cllLine: ["first-line"], cllFitness: ["older-or-comorbid"], cllTp53Status: ["del17p-or-tp53-mutated"] },
+      { applies: ["cll-venetoclax-obinutuzumab", "cll-acalabrutinib-obinutuzumab", "cll-zanubrutinib-first-line", "cll-ibrutinib-venetoclax"],
+        excludes: ["cll-chemoimmunotherapy", "cll-venetoclax-obinutuzumab-ibrutinib", "cll-ibrutinib-venetoclax-mrd-guided"] })],
   ["protect-low", "CPG 1 with curative options, ProtecT monitoring and mortality limitations",
     single(prostate, { ...local, prostateCpg: ["1"] }, { applies: ["opt-prostate-surveillance"], excludes: ["opt-prostate-ebrt-high"],
       open: [["opt-prostate-surveillance", "prostate-cpg1-unsuitable"]],

@@ -138,6 +138,7 @@ import hnsccPapers from "../src/data/spikes/hnscc-papers";
 import orphanLinksWave10 from "../src/data/spikes/orphan-links-wave10";
 import wave10hBreastPapers from "../src/data/spikes/ingestion-backfill-wave10-breast-papers";
 import oesophagealPapers from "../src/data/spikes/oesophageal-papers";
+import cllPapers from "../src/data/spikes/cll-papers";
 
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
@@ -166,6 +167,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "hnscc-papers": hnsccPapers,
   "orphan-links-wave10": orphanLinksWave10,
   "oesophageal-papers": oesophagealPapers,
+  "cll-papers": cllPapers,
 };
 
 /** Spike files that are not spikes (the registry itself, and gap-cancers which exports plain entities). */

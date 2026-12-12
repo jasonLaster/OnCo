@@ -409,7 +409,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
       "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
       "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30",
-      "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "fda-vykoura-label-2026-12-09",
+      "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
     expect(replay.transitions[1]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });
@@ -429,9 +429,27 @@ describe("probe 10: the regulatory chain", () => {
     expect(us.status).toBe("active-label");
     expect(derivedImpact(registry, paxene)).toMatchObject({ claims: ["ks-reg-eu-paxene-withdrawn"], cards: [] });
     expect(derivedImpact(registry, us)).toMatchObject({
-      claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel"],
+      claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel", "tet-reg-us-paclitaxel"],
       cards: ["kaposi-sarcoma-decision#ks-art-paclitaxel"],
     });
+  });
+
+  it("keeps thymic checkpoint safety, biomarker indications and NICE scope separately traceable", () => {
+    const sources = [
+      ["fda-keytruda-label-2026-10-16", ["us-pembrolizumab-immune", "us-pembrolizumab-msi-h", "us-pembrolizumab-tmb-h"]],
+      ["ema-keytruda-epar", ["eu-pembrolizumab-msi-h"]],
+      ["ema-keytruda-product-information", ["eu-pembrolizumab-immune"]],
+      ["nice-ta914-2023-09-20", ["nice-pembrolizumab-msi-h"]],
+    ] as const;
+    for (const [id, claims] of sources) {
+      const impact = derivedImpact(registry, byId.get(id)!);
+      expect(impact.claims.filter(c => c.startsWith("tet-")), id).toEqual(claims.map(c => "tet-reg-" + c));
+      expect(impact.cards.some(c => c.startsWith("thymic-tumours-decision#"))).toBe(false);
+    }
+    for (const region of ["us", "eu"]) {
+      const warning = registry.claimsById.get(`tet-reg-${region}-pembrolizumab-immune`)!;
+      expect(warning.evidence.some(e => /myocarditis.*myasthenia gravis/i.test(e.quote?.text ?? ""))).toBe(true);
+    }
   });
 
   it("replays the PCNSL approval and label separately without attributing either to an ibrutinib card", () => {

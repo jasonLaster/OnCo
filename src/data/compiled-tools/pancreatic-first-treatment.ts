@@ -2,8 +2,18 @@ import { pancreaticFirstTreatmentTool as reference } from "@/data/decision-tools
 import { pancreaticFirst } from "@/data/reasoning/pancreatic-first";
 import type { CompileConfig, CompiledAnswer, QuoteRef } from "@/lib/reasoning/decision-compiler";
 
-// Shadow only. A scan describes the decision now. Cards about what could follow surgery
-// or progression are companions, so they cannot imply that either has already happened.
+/**
+ * THE PANCREATIC FIRST-TREATMENT AID, COMPILED FROM THE ARGUMENT GRAPH.
+ *
+ * Served at /tools/pancreatic-first-treatment/ in place of the hand-written aid in
+ * src/data/decision-tools/pancreatic-first-treatment.ts, which stays as the reference this compile was proved equal to
+ * (src/data/decision-tools/pancreatic-first-treatment.test.ts): the same cards in the same order with the same statuses
+ * on all 24 combinations of answers, on the server and in the browser. Every quote is a graph line with its own source;
+ * the hand-written passages the graph does not hold word for word are pinned in decision-compiler-batch2-more.test.ts.
+ *
+ * A scan describes the decision now. Cards about what could follow surgery or progression are companions, so they
+ * cannot imply that either has already happened.
+ */
 const answers: Record<string, Record<string, CompiledAnswer["set"]>> = {
   stage: {
     resectable: { resectability: ["resectable"], phase: ["neoadjuvant"] },
@@ -33,7 +43,7 @@ const operable = ["resectable", "borderline"];
 const canCombine = ["fit", "less-fit"];
 
 export const pancreaticFirstTreatmentCompiledConfig: CompileConfig = {
-  status: "shadow", toolId: reference.id, cancerId: reference.cancerId, entityIds: reference.entityIds,
+  status: "served", toolId: reference.id, cancerId: reference.cancerId, entityIds: reference.entityIds,
   title: reference.title, short: reference.short, lede: reference.lede, icon: reference.icon, guideline: reference.guideline,
   toolQuestions: reference.questions, notes: reference.notes, links: reference.links, asOf: reference.asOf,
   questions: reference.inputs.map(i => ({
@@ -58,7 +68,7 @@ export const pancreaticFirstTreatmentCompiledConfig: CompileConfig = {
     { ...card("metastatic-less-fit", "nice-less-fit", ["nice-less-fit", 1]), option: "panc-met-nab", branches: [1] },
     { ...card("metastatic-not-fit", "nice-single", "palliative"), option: "panc-met-single" },
     { ...card("unresectable-jaundice-stent", "drain-advanced", "drain-time", ["drain-time", 1]), option: "panc-biliary", branches: [2] },
-    { ...card("second-line", "second-line", ["second-line", 1], ["second-line", 2]), companion: { stage: ["metastatic"], fitness: canCombine } },
+    { ...card("second-line", "second-line", ["second-line", 1], ["second-line", 2], ["second-line", 3]), companion: { stage: ["metastatic"], fitness: canCombine } },
     { ...card("supportive-throughout", "support", ["support", 1], ["support", 3], ["support", 2]), option: "panc-supportive" },
     { ...card("team", "team", ["team", 1]), companion: {} },
   ],

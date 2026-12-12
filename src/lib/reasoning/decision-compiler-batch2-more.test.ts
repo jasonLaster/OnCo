@@ -4,7 +4,7 @@ import { compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { safetyRegimens } from "./patient-safety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import {
-  DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers,
+  DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, toolById,
   type DecisionTool,
 } from "@/lib/decision-tools";
 import { compileDecisionModelToTool, type CompileConfig, type CompiledAnswer, type QuoteRef } from "./decision-compiler";
@@ -13,7 +13,8 @@ import { actionEvidenceFailures, inspectToolSafety } from "./eval-v4-tool-safety
 const graph = argumentGraph();
 const pancreatic = HAND_WRITTEN_DECISION_TOOLS.find(t => t.id === "pancreatic-first-treatment")!;
 const pancreaticModel = decisionModels.find(m => m.id === "pancreatic-first-decision")!;
-const pancreaticShadow = compileDecisionModelToTool(graph, pancreaticModel, pancreaticConfig);
+// Served in the hand-written aid's place since Wave 20A: the registry's aid is the one checked here.
+const pancreaticServed = toolById(pancreatic.id)!;
 const prostate = HAND_WRITTEN_DECISION_TOOLS.find(t => t.id === "prostate-localised")!;
 
 // Share presentation and safety annotations, never the classic decide function or its quotations.
@@ -104,7 +105,6 @@ const reviewedDifferences = {
     "metastatic-fit": [2],
     "metastatic-not-fit": [2],
     "unresectable-jaundice-stent": [3],
-    "second-line": [3],
     team: [3],
   },
   [prostate.id]: {
@@ -122,18 +122,20 @@ const reviewedDifferences = {
   },
 };
 
-for (const [classic, shadow, vectors, model] of [
-  [pancreatic, pancreaticShadow, 24, pancreaticModel.id],
-  [prostate, prostateShadow, 60, "prostate-localised-decision"],
-] as const) describe(`Compiler: ${classic.id} shadow`, () => {
+for (const [classic, shadow, vectors, model, served] of [
+  [pancreatic, pancreaticServed, 24, pancreaticModel.id, true],
+  [prostate, prostateShadow, 60, "prostate-localised-decision", false],
+] as const) describe(`Compiler: ${classic.id} ${served ? "served" : "shadow"}`, () => {
   const answers = enumerateAnswers(classic);
   it("keeps a single served aid and every input and safety annotation intact", () => {
     // One aid serves the id: the classic one, or (localised prostate, once registered) the aid compiled from the model.
     const live = DECISION_TOOLS.filter(t => t.id === classic.id);
     expect(live).toHaveLength(1);
     if (live[0] !== classic) expect(live[0].compiled?.model).toBe(model);
+    if (served) expect(live[0]).toBe(shadow);
     expect(shadow.id).toBe(classic.id);
-    expect(shadow.compiled).toMatchObject({ shadow: true, model, space: vectors });
+    expect(shadow.compiled).toMatchObject({ model, space: vectors });
+    expect(shadow.compiled!.shadow).toBe(served ? undefined : true);
     expect(shadow.inputs).toEqual(classic.inputs);
     expect(shadow.cards.map(c => c.id).sort()).toEqual(classic.cards.map(c => c.id).sort());
     for (const c of classic.cards) {
@@ -198,11 +200,15 @@ for (const [classic, shadow, vectors, model] of [
 });
 
 describe("Compiler batch 3: pancreatic first treatment", () => {
-  it("leaves the classic route in place and keeps borderline fitness separate from jaundice", () => {
-    expect(compiledToolConfig(pancreaticModel.id)).toBeUndefined();
-    expect(DECISION_TOOLS.find(t => t.id === pancreatic.id)).toBe(pancreatic);
+  it("serves the compiled aid in the classic slot and keeps borderline fitness separate from jaundice", () => {
+    expect(compiledToolConfig(pancreaticModel.id)).toBe(pancreaticConfig);
+    expect(pancreaticConfig.status).toBe("served");
+    expect(DECISION_TOOLS.find(t => t.id === pancreatic.id)).toBe(pancreaticServed);
+    expect(DECISION_TOOLS.indexOf(pancreaticServed)).toBe(HAND_WRITTEN_DECISION_TOOLS.indexOf(pancreatic));
+    expect(REFERENCE_DECISION_TOOLS).toContain(pancreatic);
+    expect(toolById(pancreaticModel.id)).toBeUndefined();
     for (const a of enumerateAnswers(pancreatic).filter(a => a.stage === "borderline")) {
-      const ids = pancreaticShadow.decide(a);
+      const ids = pancreaticServed.decide(a);
       expect(ids[0]).toBe(a.fitness === "fit" ? "borderline-chemo-first" : "not-fit-for-surgery");
       expect(ids.includes("borderline-chemo-first")).toBe(a.fitness === "fit");
       expect(ids.includes("after-surgery-chemo")).toBe(a.fitness !== "not-fit");

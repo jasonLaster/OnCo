@@ -1,6 +1,7 @@
 import type { CompileConfig } from "@/lib/reasoning/decision-compiler";
 import { bccLowRiskTreatmentCompiledConfig } from "./bcc-low-risk-treatment";
 import { gallbladderPolypConfig } from "./gallbladder-polyp";
+import { pancreaticFirstTreatmentCompiledConfig } from "./pancreatic-first-treatment";
 import { prostateLocalisedCompiledConfig } from "./prostate-localised";
 
 /**
@@ -12,5 +13,6 @@ import { prostateLocalisedCompiledConfig } from "./prostate-localised";
 export const COMPILED_TOOL_CONFIGS: Record<string, CompileConfig> = {
   "bcc-treatment-decision": bccLowRiskTreatmentCompiledConfig,
   "gallbladder-polyp-decision": gallbladderPolypConfig,
+  "pancreatic-first-decision": pancreaticFirstTreatmentCompiledConfig,
   "prostate-localised-decision": prostateLocalisedCompiledConfig,
 };

@@ -205,10 +205,10 @@ const RECORDS: RegulatoryRecordInput[] = [
     summary: "CSG8, improving outcomes for people with skin tumours including melanoma: the document is titled \"2010 partial update\" in its URL.",
     affectedClaims: ["bcc-community"], affectedToolCards: [] },
   // ---- NICE technology appraisals --------------------------------------------------------------------------------
-  { id: "nice-ta440-2017-04", authority: "NICE", identifier: "TA440", status: "not-recommended", effectiveDate: "2017-04", checkedOn: "2026-09-24",
+  { id: "nice-ta440-2017-04", authority: "NICE", identifier: "TA440", status: "not-recommended", effectiveDate: "2017-04", checkedOn: "2026-12-12",
     url: "https://www.nice.org.uk/guidance/ta440/chapter/1-Recommendations",
     summary: "TA440: pegylated liposomal irinotecan with 5-fluorouracil and leucovorin is not recommended for metastatic pancreatic adenocarcinoma that has progressed after gemcitabine-based therapy (label: April 2017).",
-    affectedClaims: [], affectedToolCards: ["pancreatic-first-treatment#second-line"] },
+    affectedClaims: ["panc-second-line"], affectedToolCards: ["pancreatic-first-treatment#second-line"] },
   { id: "nice-ta476-2017-09", authority: "NICE", identifier: "TA476", status: "optimized", effectiveDate: "2017-09", checkedOn: "2026-12-11",
     url: "https://www.nice.org.uk/guidance/ta476/chapter/1-Recommendations",
     summary: "TA476: nab-paclitaxel with gemcitabine is recommended for untreated metastatic pancreatic adenocarcinoma only if other combination chemotherapies are unsuitable and the company provides the discount agreed in the patient access scheme (label: September 2017).",

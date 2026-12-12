@@ -160,7 +160,7 @@ const RAW: Record<string, TrialOutcomeIn> = {
     enrolled: 557,
     outcomes: [
       { endpoint: "Progression-free survival, HR+ cohort (BICR)", primary: true, unit: "months", arms: [{ name: "Trastuzumab deruxtecan", n: 331, value: 10.1 }, { name: "Chemotherapy (TPC)", n: 163, value: 5.4 }], hr: 0.51, ci: [0.40, 0.64], p: "<0.001", source: nejm("NEJMoa2203690") },
-      { endpoint: "Overall survival, all patients", unit: "months", arms: [{ name: "Trastuzumab deruxtecan", n: 373, value: 23.4 }, { name: "Chemotherapy (TPC)", n: 184, value: 16.8 }], hr: 0.64, ci: [0.49, 0.84], p: "0.001", source: nejm("NEJMoa2203690") },
+      { endpoint: "Overall survival, all patients at 32 months of median follow-up", unit: "months", arms: [{ name: "Trastuzumab deruxtecan", n: 373, value: 22.9 }, { name: "Chemotherapy (TPC)", n: 184, value: 16.8 }], hr: 0.69, ci: [0.55, 0.86], source: "https://doi.org/10.1038/s41591-025-03981-4" },
       { endpoint: "Progression-free survival, HR-negative (TNBC) cohort", unit: "months", arms: [{ name: "Trastuzumab deruxtecan", n: 40, value: 8.5 }, { name: "Chemotherapy (TPC)", n: 18, value: 2.9 }], hr: 0.46, ci: [0.24, 0.89], note: "Exploratory cohort", source: nejm("NEJMoa2203690") },
     ],
     replication: "Confirmed and extended by DESTINY-Breast06 (HER2-low and ultralow, chemotherapy-naive) with a near-identical PFS hazard ratio.",
@@ -428,7 +428,7 @@ const RAW: Record<string, TrialOutcomeIn> = {
     enrolled: 921,
     outcomes: [
       { endpoint: "KEYNOTE-024: overall survival at 5 years, PD-L1 ≥50%", primary: true, unit: "%", arms: [{ name: "Pembrolizumab", n: 154, value: 31.9 }, { name: "Chemotherapy", n: 151, value: 16.3 }], hr: 0.62, ci: [0.48, 0.81], source: "https://ascopubs.org/doi/10.1200/JCO.21.00174" },
-      { endpoint: "KEYNOTE-189: overall survival, non-squamous", primary: true, unit: "months", arms: [{ name: "Pembrolizumab + chemotherapy", n: 410, value: 22.0 }, { name: "Placebo + chemotherapy", n: 206, value: 10.6 }], hr: 0.60, ci: [0.50, 0.72], source: "https://ascopubs.org/doi/10.1200/JCO.22.00975" },
+      { endpoint: "KEYNOTE-189: overall survival at 5 years, non-squamous", primary: true, unit: "%", arms: [{ name: "Pembrolizumab + chemotherapy", n: 410, value: 19.4 }, { name: "Placebo + chemotherapy", n: 206, value: 11.3 }], hr: 0.60, ci: [0.50, 0.72], source: "https://ascopubs.org/doi/10.1200/JCO.22.01989" },
     ],
     replication: "Replicated by KEYNOTE-042 (PD-L1 ≥1%), KEYNOTE-407 (squamous), IMpower150, and CheckMate 227/9LA; the most replicated result in lung immunotherapy.",
   },
@@ -452,7 +452,7 @@ const RAW: Record<string, TrialOutcomeIn> = {
   },
   "tropion-lung05": {
     enrolled: 137,
-    outcomes: [{ endpoint: "Objective response rate (BICR)", primary: true, unit: "%", arms: [{ name: "Datopotamab deruxtecan, all", n: 137, value: 35.8 }, { name: "EGFR-mutant subgroup", n: 78, value: 43.6 }], source: "https://ascopubs.org/doi/10.1200/JCO.24.00821" }],
+    outcomes: [{ endpoint: "Objective response rate (BICR)", primary: true, unit: "%", arms: [{ name: "Datopotamab deruxtecan, all", n: 137, value: 35.8 }, { name: "EGFR-mutant subgroup", n: 78, value: 43.6 }], source: "https://ascopubs.org/doi/10.1200/JCO-24-01349" }],
     replication: "Single-arm phase 2 that supported the EGFR-mutant NSCLC approval; TROPION-Lung15 (randomised) will be the confirmatory trial.",
   },
   "krystal-12": {

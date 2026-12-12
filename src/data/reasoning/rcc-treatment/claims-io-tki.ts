@@ -56,6 +56,9 @@ export const ioTkiClaims: ClaimInput[] = [
     evidence: [
       { result: "cm9er-os-hr-itt-2026", direction: "supports", inference: "randomized-comparison", applicability: {} },
       { result: "cm9er-os-60m-itt-2026", direction: "supports", inference: "randomized-comparison", applicability: {}, overlapNote: SAME_TRIAL },
+      { result: "cm9er-os-hr-fav-2024", direction: "disputes", inference: "randomized-subgroup",
+        applicability: { subgroup: NO_PRESPEC },
+        overlapNote: "The earlier report included these favourable-risk patients in the overall estimate. Their interval includes benefit and harm." },
       { result: "cm9er-os-hr-itt-2021", direction: "supports", inference: "randomized-comparison",
         applicability: { superseded: "Cited for the 18.1-month starting point only; later reports supersede it." }, overlapNote: SAME_TRIAL },
     ],

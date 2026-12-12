@@ -1,6 +1,6 @@
 import type { EntityInput, PaperInput, RoadmapInput, TrialInput } from "@/lib/schema";
 import type { Spike, SpikeSupplement } from "./index";
-import { CX, REGISTRY_ID_TRIALS } from "./lymphoma-evidence-shared";
+import { CX, REGISTRY_ID_TRIALS, ct, doi } from "./lymphoma-evidence-shared";
 import { lymphomaLandmarkTrials } from "./lymphoma-evidence-trials";
 import { lymphomaRecruitingTrials } from "./lymphoma-evidence-trials-recruiting";
 import { lymphomaFoundationPapers } from "./lymphoma-evidence-papers-foundations";
@@ -29,8 +29,26 @@ import { LYMPHOMA_IDEAS, lymphomaIdeas, lymphomaRoadmap } from "./lymphoma-evide
  */
 
 export const lymphomaEvidencePapers: PaperInput[] = [...lymphomaFoundationPapers, ...lymphomaTrialPapers];
-export const lymphomaEvidenceTrials: TrialInput[] = [...lymphomaLandmarkTrials, ...lymphomaRecruitingTrials];
 const ROADMAP: RoadmapInput["id"] = lymphomaRoadmap.id;
+
+// The breast cancer study called PHOENIX has a different registry number and its own record.
+const phoenixDlbcl: TrialInput = {
+  kind: "trial", id: "phoenix-dlbcl", name: "PHOENIX (ibrutinib in diffuse large B-cell lymphoma)",
+  nct: "NCT01855750", phase: "3", status: "negative", sponsor: "Janssen Research & Development, LLC",
+  started: "2013-09-03", startedType: "actual", yearReported: 2019, enrolled: 838, asOf: "2026-12-11",
+  setting: "Previously untreated non-germinal centre B-cell diffuse large B-cell lymphoma",
+  tldr: "Overall, adding ibrutinib to standard treatment did not help people live longer without events such as the lymphoma getting worse.",
+  summary: "The trial randomly assigned 838 people to receive ibrutinib or placebo alongside R-CHOP. Neither the whole group nor the activated B-cell subgroup showed an improvement in event-free survival. Outcomes differed by age. People aged 60 or older had more serious side effects with ibrutinib and fewer completed six cycles of R-CHOP.",
+  result: "Event-free survival hazard ratio 0.934 overall and 0.949 in the activated B-cell subgroup.",
+  outcomes: [{ endpoint: "Event-free survival", primary: true,
+    arms: [{ name: "Ibrutinib with R-CHOP", n: 419 }, { name: "Placebo with R-CHOP", n: 419 }],
+    hr: 0.934, source: "https://doi.org/10.1200/JCO.18.02403" }],
+  cancers: [CX.dlbcl, CX.nhl], drugs: ["ibrutinib", "rituximab", "cyclophosphamide", "doxorubicin", "vincristine", "prednisone"],
+  targets: ["btk", "cd20"], terms: ["r-chop"], related: [ROADMAP, "arched"],
+  keyPapers: ["paper-phoenix-ibrutinib-r-chop-non-gcb-dlbcl-jco-2019"],
+  links: [ct("NCT01855750"), doi("10.1200/JCO.18.02403", "Younes et al., Journal of Clinical Oncology 2019")],
+};
+export const lymphomaEvidenceTrials: TrialInput[] = [...lymphomaLandmarkTrials, phoenixDlbcl, ...lymphomaRecruitingTrials];
 
 /**
  * Records other files own that this facet read and attached. Three kinds.
@@ -84,7 +102,6 @@ const backlinkSupplements: SpikeSupplement[] = [
   { id: "ielsg32", related: [ROADMAP, "ielsg43", "prima-cns"] } satisfies { id: string } & Partial<TrialInput>,
   { id: "ielsg43", related: [ROADMAP, "ielsg32", "prima-cns"] } satisfies { id: string } & Partial<TrialInput>,
   { id: "epcore-nhl-1", related: [ROADMAP, "polargo", "starglo"] } satisfies { id: string } & Partial<TrialInput>,
-  { id: "phoenix", related: [ROADMAP, "arched", "paper-phoenix-ibrutinib-r-chop-non-gcb-dlbcl-jco-2019"], keyPapers: ["paper-phoenix-ibrutinib-r-chop-non-gcb-dlbcl-jco-2019"] } satisfies { id: string } & Partial<TrialInput>,
 
   // --- 3. Papers the corpus holds, given the cancer links and the roadmap ---
   { id: "paper-alizadeh-nature", cancers: [CX.dlbcl, CX.nhl], related: [ROADMAP, "paper-rosenwald-molecular-profiling-dlbcl-nejm-2002", "paper-hans-immunohistochemistry-cell-of-origin-dlbcl-blood-2004"] } satisfies { id: string } & Partial<PaperInput>,

@@ -112,10 +112,16 @@ const metastaticTnbc: SliceAddition = {
 /* KEYNOTE-522 Asia subgroup (PMID 37966841). Joins the TNBC residual-disease slice, which holds KEYNOTE-522. */
 const asiaPopulation: Situation = { ...STAGE_II_III_TNBC };
 const kn = bind(asiaPopulation, "event-free-survival", pembro, "placebo");
-const NO_ALPHA = "No alpha was assigned to the subgroup of patients enrolled in Asia; the authors call its results descriptive only.";
 const ASIA = "Patients enrolled in Korea, Japan, Taiwan and Singapore: a geographic subgroup of the global trial.";
 const INTERIM = "Interim analysis 4, with a median follow-up of about 40 months; median event-free survival was not reached in either group.";
 
+// Residual burden is measured after treatment across the global trial. These
+// estimates limit extrapolation and do not test for a geographic interaction.
+const residualBurden = {
+  subgroup: "The authors grouped patients by the amount of cancer left at surgery.",
+  "post-randomization": "Follow-up began at randomisation, before surgery. Treatment itself can change which group a patient enters.",
+  analysis: "This was an exploratory analysis of the global trial.",
+};
 const tnbcResidual: SliceAddition = {
   cohorts: [
     { id: "keynote-522-asia", description: "KEYNOTE-522 patients enrolled in East and Southeast Asia: 136 pembrolizumab plus chemotherapy and 80 placebo plus chemotherapy, in Korea, Japan, Taiwan and Singapore", n: 216, containedIn: "keynote-522-itt", trial: "keynote-522" },
@@ -146,33 +152,37 @@ const tnbcResidual: SliceAddition = {
     {
       id: "pembrolizumab-asia-pcr", kind: "effect", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "pathologic-complete-response" },
       statement: "Among KEYNOTE-522 patients enrolled in Asia, pathologic complete response was 58.7% with pembrolizumab plus chemotherapy and 40.0% with placebo plus chemotherapy, a difference of 18.7 percentage points (95% CI 0.7 to 35.4).",
-      evidence: [{ result: "kn522-asia-pcr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, analysis: NO_ALPHA, immature: "Pathologic complete response was assessed at the first interim analysis, in the first 602 patients; 125 of the Asia patients were in it." } }],
+      evidence: [{ result: "kn522-asia-pcr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: "Pathologic complete response was assessed at the first interim analysis, in the first 602 patients; 125 of the Asia patients were in it." } }],
     },
     {
       id: "pembrolizumab-asia-pcr-pdl1", kind: "effect", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "pathologic-complete-response" },
       statement: "In the Asia subgroup of KEYNOTE-522 the authors report a benefit on pathologic complete response regardless of PD-L1 status, stating it without a test of interaction.",
-      evidence: [{ result: "kn522-asia-pcr-pdl1-consistency", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, analysis: NO_ALPHA } }],
+      evidence: [{ result: "kn522-asia-pcr-pdl1-consistency", direction: "supports", inference: "randomized-subgroup", applicability: {} }],
     },
     {
       id: "pembrolizumab-asia-efs", kind: "effect", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "event-free-survival" },
       statement: "Among KEYNOTE-522 patients enrolled in Asia, event-free survival favoured pembrolizumab (hazard ratio 0.35, 95% CI 0.17 to 0.71; 36-month rate 91.2% versus 77.2%), in a descriptive subgroup.",
       evidence: [
-        { result: "kn522-asia-efs-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, analysis: NO_ALPHA, immature: INTERIM } },
-        { result: "kn522-asia-efs-36m", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA, analysis: NO_ALPHA, immature: INTERIM },
+        { result: "kn522-asia-efs-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: INTERIM } },
+        { result: "kn522-asia-efs-36m", direction: "supports", inference: "rate-description", applicability: { subgroup: ASIA, immature: INTERIM },
           overlapNote: "The landmark rates behind the same hazard ratio; cited for the absolute difference." },
+        ...["keynote-522-efs-hr-rcb0", "keynote-522-efs-hr-rcb1", "keynote-522-efs-hr-rcb3"].map(result => ({
+          result, direction: "disputes" as const, inference: "randomized-subgroup" as const, applicability: residualBurden,
+          overlapNote: "The global trial includes the Asian sites. Each interval includes no difference. None estimates the effect in Asia separately.",
+        })),
       ],
     },
     {
       id: "pembrolizumab-asia-os", kind: "effect", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "overall-survival" },
       statement: "In the same Asia subgroup, the interim overall survival hazard ratio for pembrolizumab was 0.24 (95% CI 0.09 to 0.62), from 6 deaths of 136 patients against 14 of 80.",
-      evidence: [{ result: "kn522-asia-os-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, analysis: NO_ALPHA, immature: INTERIM } }],
+      evidence: [{ result: "kn522-asia-os-hr", direction: "supports", inference: "randomized-subgroup", applicability: { subgroup: ASIA, immature: INTERIM } }],
     },
     {
       id: "pembrolizumab-asia-safety", kind: "safety", situation: STAGE_II_III_TNBC, intervention: pembro, outcome: { endpoint: "adverse-event" },
       statement: "In the Asia subgroup, grade 3 or 4 treatment-related adverse events occurred in 80.1% given pembrolizumab with chemotherapy and 81.0% given placebo with chemotherapy, and grade 3 or 4 immune-mediated events and infusion reactions in 12.5% against 1.3%.",
       evidence: [
-        { result: "kn522-asia-grade3-4-trae", direction: "supports", inference: "randomized-comparison", applicability: { subgroup: ASIA } },
-        { result: "kn522-asia-immune-mediated-grade3-4", direction: "supports", inference: "randomized-comparison", applicability: { subgroup: ASIA },
+        { result: "kn522-asia-grade3-4-trae", direction: "supports", inference: "randomized-comparison", applicability: {} },
+        { result: "kn522-asia-immune-mediated-grade3-4", direction: "supports", inference: "randomized-comparison", applicability: {},
           overlapNote: "The same patients, the immune-mediated subset of adverse events." },
       ],
     },
@@ -198,7 +208,16 @@ const tnbcResidual: SliceAddition = {
       id: "geparsixto-carboplatin-dfs", kind: "effect", situation: TN_NEOADJUVANT, intervention: ["carboplatin"], outcome: { endpoint: "disease-free-survival" },
       regimen: "carboplatin-added-to-paclitaxel-and-liposomal-doxorubicin",
       statement: "In GeparSixto, adding carboplatin to neoadjuvant paclitaxel plus liposomal doxorubicin improved disease-free survival in triple-negative breast cancer (hazard ratio 0.56, 95% CI 0.34 to 0.93).",
-      evidence: [{ result: "geparsixto-dfs-hr-tnbc", direction: "supports", inference: "randomized-comparison", applicability: {} }],
+      evidence: [
+        { result: "geparsixto-dfs-hr-tnbc", direction: "supports", inference: "randomized-comparison", applicability: {} },
+        ...["geparsixto-dfs-hr-hrd", "geparsixto-dfs-hr-hrd-nondeficient"].map(result => ({
+          result, direction: "disputes" as const, inference: "randomized-subgroup" as const,
+          applicability: {
+            subgroup: "Only patients whose tumours could be tested for DNA repair deficiency contributed to this analysis.",
+          },
+          overlapNote: "These two groups divide the tested patients from the same trial by tumour DNA repair status. Both intervals include no difference.",
+        })),
+      ],
     },
     {
       id: "geparsixto-carboplatin-os", kind: "effect", situation: TN_NEOADJUVANT, intervention: ["carboplatin"], outcome: { endpoint: "overall-survival" },

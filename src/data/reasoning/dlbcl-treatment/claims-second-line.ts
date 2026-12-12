@@ -36,8 +36,8 @@ export const secondLineClaims: ClaimInput[] = [
     statement: "For transplant candidates with primary refractory or early relapsed disease, lisocabtagene maraleucel lengthened event-free survival against salvage chemoimmunotherapy then transplant: median 29.5 against 2.4 months at the long-term analysis (hazard ratio 0.375, 95% CI 0.259 to 0.542), after 0.356 at the primary analysis and 0.35 at the interim analysis.",
     outcome: { endpoint: "event-free-survival", timeOrigin: "randomization" },
     evidence: [
-      { result: "transform-efs-hr-3y-2025", direction: "supports", inference: "randomized-comparison", applicability: { analysis: "The 3-year report states its results descriptively." } },
-      { result: "transform-efs-median-3y-2025", direction: "supports", inference: "randomized-comparison", overlapNote: "Median event-free survival from the same 3-year cut.", applicability: { analysis: "The 3-year report states its results descriptively." } },
+      { result: "transform-efs-hr-3y-2025", direction: "supports", inference: "randomized-comparison", applicability: {} },
+      { result: "transform-efs-median-3y-2025", direction: "supports", inference: "randomized-comparison", overlapNote: "Median event-free survival from the same 3-year cut.", applicability: {} },
       { result: "transform-efs-hr-primary-2023", direction: "supports", inference: "randomized-comparison", overlapNote: "The earlier primary-analysis cut of the same patients.", applicability: { superseded: "Replaced by the 3-year follow-up." } },
       { result: "transform-efs-hr-interim-2022", direction: "supports", inference: "randomized-comparison", overlapNote: "The earliest, interim cut of the same patients.", applicability: { immature: "An interim analysis, replaced by the primary and 3-year cuts.", superseded: "Replaced by the primary analysis and the 3-year follow-up." } },
     ],
@@ -79,7 +79,7 @@ export const secondLineClaims: ClaimInput[] = [
       { result: "zuma7-efs-hr-itt-2022", direction: "supports", inference: "randomized-comparison",
         applicability: { intervention: "Tests axicabtagene ciloleucel alone; one of three products weighed in this class-level claim." } },
       { result: "transform-efs-hr-3y-2025", direction: "supports", inference: "randomized-comparison",
-        applicability: { intervention: "Tests lisocabtagene maraleucel alone; one of three products weighed in this class-level claim.", analysis: "The 3-year report states its results descriptively." } },
+        applicability: { intervention: "Tests lisocabtagene maraleucel alone; one of three products weighed in this class-level claim." } },
       { result: "belinda-efs-hr-itt-2022", direction: "disputes", inference: "randomized-comparison",
         applicability: { intervention: "Tests tisagenlecleucel alone; disputes a class-wide effect." } },
     ],
@@ -97,7 +97,7 @@ export const secondLineClaims: ClaimInput[] = [
     evidence: [
       { result: "zuma7-crs-grade3plus-2022", direction: "supports", inference: "rate-description", applicability: { intervention: "Reports axicabtagene ciloleucel only; the claim also states lisocabtagene maraleucel's rates." } },
       { result: "zuma7-neuro-grade3plus-2022", direction: "supports", inference: "rate-description", overlapNote: "Neurologic events among the same axicabtagene ciloleucel patients.", applicability: { intervention: "Reports axicabtagene ciloleucel only." } },
-      { result: "transform-crs-grade3-2022", direction: "supports", inference: "rate-description", applicability: { intervention: "Reports lisocabtagene maraleucel only.", superseded: "The 3-year report states safety was consistent with this earlier cut and prints no new rates." } },
+      { result: "transform-crs-grade3-2022", direction: "supports", inference: "rate-description", applicability: { intervention: "Reports lisocabtagene maraleucel only." } },
       { result: "transform-neuro-grade3-2022", direction: "supports", inference: "rate-description", overlapNote: "Neurological events among the same lisocabtagene maraleucel patients.", applicability: { intervention: "Reports lisocabtagene maraleucel only." } },
     ],
   },

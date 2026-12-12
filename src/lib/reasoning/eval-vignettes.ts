@@ -53,6 +53,8 @@ const advancedMel = "melanoma-io-decision";
 const prostate = "prostate-localised-decision";
 const mProstate = "metastatic-prostate-decision";
 const ovarian = "ovarian-maintenance-decision";
+const ovarianRecurrentModel = "ovarian-recurrent-decision";
+const resistantOvarian: Situation = { cancer: "platinum-resistant-ovarian-cancer", ovarianGrade: ["high-grade"], priorBevacizumab: ["not-given"] };
 const gbm = "glioblastoma-1l-decision";
 const incidental = "incidental-gallbladder-decision";
 const biliary = "biliary-tract-treatment-decision";
@@ -160,6 +162,9 @@ const missing: Case[] = [
     single(ovarian, responder, { unknown: { "ovarian-olaparib": ["germlineBrca", "tumourBrca"], "ovarian-niraparib": ["hrdStatus"] }, excludes: ["ovarian-combination"] })],
   ["paola-hrd", "Bevacizumab given, either tumour BRCA or HRD could qualify",
     single(ovarian, { ...responder, firstLineBevacizumab: ["given"] }, { unknown: { "ovarian-combination": ["hrdStatus", "tumourBrca"] }, applies: ["ovarian-bevacizumab"] })],
+  ["ovrec-fra-pending", "Platinum-resistant high-grade disease, folate receptor alpha result not reported",
+    single(ovarianRecurrentModel, resistantOvarian,
+      { unknown: { "ovrec-mirvetuximab-soravtansine": ["folateReceptorAlpha"] }, applies: ["ovrec-bevacizumab-with-chemotherapy"], excludes: ["ovrec-relacorilant-nab-paclitaxel"] })],
   ["polyp-morphology", "First asymptomatic polyp at most 5 mm, risk factors unrecorded",
     single("gallbladder-polyp-decision", {
       cancer: "gallbladder", polypSizeBand: ["le5"], polypGrowth: ["first"], polypSymptoms: ["absent-or-explained"], polypSurgery: ["fit-undecided"],
@@ -196,6 +201,11 @@ const boundaries: Case[] = [
   ["mcrc-side", "How does the side of a RAS and BRAF wild-type primary change the antibody comparison?",
     single(mcrc, { ...wildCrc, primarySide: ["left"] }, { applies: ["mcrc-panitumumab"], excludes: ["mcrc-bevacizumab"] }),
     single(mcrc, { ...wildCrc, primarySide: ["right"] }, { applies: ["mcrc-bevacizumab"], excludes: ["mcrc-panitumumab"] })],
+  ["ovrec-fra-boundary", "How does folate receptor alpha expression change the choice in platinum-resistant ovarian cancer?",
+    single(ovarianRecurrentModel, { ...resistantOvarian, folateReceptorAlpha: ["high"] },
+      { applies: ["ovrec-mirvetuximab-soravtansine", "ovrec-bevacizumab-with-chemotherapy"], excludes: ["ovrec-relacorilant-nab-paclitaxel"] }),
+    single(ovarianRecurrentModel, { ...resistantOvarian, folateReceptorAlpha: ["not-high"] },
+      { applies: ["ovrec-bevacizumab-with-chemotherapy"], excludes: ["ovrec-mirvetuximab-soravtansine"] })],
   ["sclc-adriatic-after-crt", "Limited-stage disease without progression after concurrent chemoradiotherapy",
     single(sclcModel, { cancer: "limited-stage-sclc", sclcTreatmentPoint: ["after-concurrent-chemoradiotherapy"],
       platinumResponse: ["stable"], performanceStatus: ["0-1"] },

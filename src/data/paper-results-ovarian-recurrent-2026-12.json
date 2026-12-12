@@ -1,0 +1,1687 @@
+{
+  "24637997": [
+    {
+      "id": "ovrec-aurelia-pfs-hr",
+      "cohort": "ovrec-aurelia",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-resistant ovarian cancer progressing within 6 months of platinum, at most two prior regimens, all randomised (AURELIA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "unstratified log-rank"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The PFS hazard ratio (HR) after PFS events in 301 of 361 patients was 0.48 (95% CI, 0.38 to 0.60; unstratified log-rank P < .001)."
+      }
+    },
+    {
+      "id": "ovrec-aurelia-pfs-median",
+      "cohort": "ovrec-aurelia",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-resistant ovarian cancer progressing within 6 months of platinum, at most two prior regimens, all randomised (AURELIA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Chemotherapy alone",
+          "median": 3.4
+        },
+        {
+          "group": "Bevacizumab plus chemotherapy",
+          "median": 6.7
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median PFS was 3.4 months with chemotherapy alone versus 6.7 months with bevacizumab-containing therapy."
+      }
+    },
+    {
+      "id": "ovrec-aurelia-orr",
+      "cohort": "ovrec-aurelia",
+      "endpoint": "Objective response by RECIST",
+      "population": "Platinum-resistant ovarian cancer progressing within 6 months of platinum, at most two prior regimens, all randomised (AURELIA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Chemotherapy alone",
+          "percent": 11.8
+        },
+        {
+          "group": "Bevacizumab plus chemotherapy",
+          "percent": 27.3
+        }
+      ],
+      "assessment": "RECIST",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "RECIST ORR was 11.8% versus 27.3%, respectively (P = .001)."
+      }
+    },
+    {
+      "id": "ovrec-aurelia-os-hr",
+      "cohort": "ovrec-aurelia",
+      "endpoint": "Overall survival",
+      "population": "Platinum-resistant ovarian cancer progressing within 6 months of platinum, at most two prior regimens, all randomised (AURELIA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.08
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The OS HR was 0.85 (95% CI, 0.66 to 1.08; P < .174; median OS, 13.3 v 16.6 months, respectively)."
+      }
+    },
+    {
+      "id": "ovrec-aurelia-os-median",
+      "cohort": "ovrec-aurelia",
+      "endpoint": "Overall survival",
+      "population": "Platinum-resistant ovarian cancer progressing within 6 months of platinum, at most two prior regimens, all randomised (AURELIA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Chemotherapy alone",
+          "median": 13.3
+        },
+        {
+          "group": "Bevacizumab plus chemotherapy",
+          "median": 16.6
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The OS HR was 0.85 (95% CI, 0.66 to 1.08; P < .174; median OS, 13.3 v 16.6 months, respectively)."
+      }
+    },
+    {
+      "id": "ovrec-aurelia-gi-perforation",
+      "cohort": "ovrec-aurelia-bev",
+      "endpoint": "Gastrointestinal perforation",
+      "population": "AURELIA patients treated with bevacizumab",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Bevacizumab plus chemotherapy",
+          "percent": 2.2
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "GI perforation occurred in 2.2% of bevacizumab-treated patients."
+      }
+    }
+  ],
+  "22529265": [
+    {
+      "id": "ovrec-oceans-pfs-hr",
+      "cohort": "ovrec-oceans",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, recurrence at least 6 months after first-line platinum, all randomised (OCEANS)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Gemcitabine and carboplatin plus bevacizumab",
+      "referenceGroup": "Gemcitabine and carboplatin plus placebo",
+      "estimate": 0.484,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.388,
+        "upper": 0.605
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "log-rank"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "PFS for the BV arm was superior to that for the PL arm (hazard ratio [HR], 0.484; 95% CI, 0.388 to 0.605; log-rank P < .0001); median PFS was 12.4 v 8.4 months, respectively."
+      }
+    },
+    {
+      "id": "ovrec-oceans-pfs-median",
+      "cohort": "ovrec-oceans",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, recurrence at least 6 months after first-line platinum, all randomised (OCEANS)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gemcitabine and carboplatin plus bevacizumab",
+          "median": 12.4
+        },
+        {
+          "group": "Gemcitabine and carboplatin plus placebo",
+          "median": 8.4
+        }
+      ],
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "PFS for the BV arm was superior to that for the PL arm (hazard ratio [HR], 0.484; 95% CI, 0.388 to 0.605; log-rank P < .0001); median PFS was 12.4 v 8.4 months, respectively."
+      }
+    },
+    {
+      "id": "ovrec-oceans-orr",
+      "cohort": "ovrec-oceans",
+      "endpoint": "Objective response rate",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, recurrence at least 6 months after first-line platinum, all randomised (OCEANS)",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Gemcitabine and carboplatin plus bevacizumab",
+          "percent": 78.5
+        },
+        {
+          "group": "Gemcitabine and carboplatin plus placebo",
+          "percent": 57.4
+        }
+      ],
+      "assessment": "RECIST",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The objective response rate (78.5% v 57.4%; P < .0001) and DOR (10.4 v 7.4 months; HR, 0.534; 95% CI, 0.408 to 0.698) were significantly improved with the addition of BV."
+      }
+    }
+  ],
+  "26271155": [
+    {
+      "id": "ovrec-oceans-os-hr",
+      "cohort": "ovrec-oceans",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, recurrence at least 6 months after first-line platinum, all randomised (OCEANS)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Gemcitabine and carboplatin plus bevacizumab",
+      "referenceGroup": "Gemcitabine and carboplatin plus placebo",
+      "estimate": 0.95,
+      "hypothesisTest": {
+        "pValue": 0.65,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Consistent with interim analyses, median OS was comparable between arms (GC+bevacizumab: 33.6months; GC+PL: 32.9months; hazard ratio=0.95; log-rank p=0.65), and was consistent across all examined patient subgroups."
+      }
+    },
+    {
+      "id": "ovrec-oceans-os-median",
+      "cohort": "ovrec-oceans",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, recurrence at least 6 months after first-line platinum, all randomised (OCEANS)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gemcitabine and carboplatin plus bevacizumab",
+          "median": 33.6
+        },
+        {
+          "group": "Gemcitabine and carboplatin plus placebo",
+          "median": 32.9
+        }
+      ],
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Consistent with interim analyses, median OS was comparable between arms (GC+bevacizumab: 33.6months; GC+PL: 32.9months; hazard ratio=0.95; log-rank p=0.65), and was consistent across all examined patient subgroups."
+      }
+    }
+  ],
+  "28438473": [
+    {
+      "id": "ovrec-gog213-bev-os-hr",
+      "cohort": "ovrec-gog213-bev",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, platinum-free for at least 6 months, bevacizumab objective (GOG-0213)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy plus bevacizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.829,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.683,
+        "upper": 1.005
+      },
+      "hypothesisTest": {
+        "pValue": 0.056,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Based on pretreatment stratification data, median overall survival in the chemotherapy plus bevacizumab group was 42·2 months (95% CI 37·7-46·2) versus 37·3 months (32·6-39·7) in the chemotherapy group (hazard ratio [HR] 0·829; 95% CI 0·683-1·005; p=0·056)."
+      }
+    },
+    {
+      "id": "ovrec-gog213-bev-os-median",
+      "cohort": "ovrec-gog213-bev",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, platinum-free for at least 6 months, bevacizumab objective (GOG-0213)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Chemotherapy plus bevacizumab",
+          "median": 42.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 37.7,
+            "upper": 46.2
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 37.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32.6,
+            "upper": 39.7
+          }
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Based on pretreatment stratification data, median overall survival in the chemotherapy plus bevacizumab group was 42·2 months (95% CI 37·7-46·2) versus 37·3 months (32·6-39·7) in the chemotherapy group (hazard ratio [HR] 0·829; 95% CI 0·683-1·005; p=0·056)."
+      }
+    },
+    {
+      "id": "ovrec-gog213-bev-os-audited",
+      "cohort": "ovrec-gog213-bev",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer, platinum-free for at least 6 months, bevacizumab objective (GOG-0213)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy plus bevacizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.823,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 0.996
+      },
+      "hypothesisTest": {
+        "pValue": 0.0447,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "source": {
+        "section": "abstract",
+        "text": "We identified incorrect treatment-free interval stratification data for 45 (7%) patients (equally balanced between treatment groups); a sensitivity analysis of overall survival based on the audited treatment-free interval stratification data gave an adjusted HR of 0·823 (95% CI 0·680-0·996; p=0·0447)."
+      }
+    },
+    {
+      "id": "ovrec-gog213-bev-hypertension",
+      "cohort": "ovrec-gog213-bev-safety",
+      "endpoint": "Grade 3 or worse hypertension",
+      "population": "GOG-0213 patients who initiated treatment",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Chemotherapy plus bevacizumab",
+          "percent": 12,
+          "numerator": 39
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 1
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "In the safety population (all patients who initiated treatment), 317 (96%) of 325 patients in the chemotherapy plus bevacizumab group had at least one grade 3 or worse adverse event compared with 282 (86%) of 332 in the chemotherapy group; the most frequently reported of these in the chemotherapy plus bevacizumab group compared with the chemotherapy group were hypertension (39 [12%] vs two [1%]), fatigue (27 [8%] vs eight [2%]), and proteinuria (27 [8%] vs none)."
+      }
+    }
+  ],
+  "31722153": [
+    {
+      "id": "ovrec-gog213-surgery-os-hr",
+      "cohort": "ovrec-gog213-surgery",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer after one previous therapy with resectable disease, surgery objective (GOG-0213)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Secondary cytoreduction then chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 1.29,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.97,
+        "upper": 1.72
+      },
+      "hypothesisTest": {
+        "pValue": 0.08,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The hazard ratio for death (surgery vs. no surgery) was 1.29 (95% confidence interval [CI], 0.97 to 1.72; P = 0.08), which corresponded to a median overall survival of 50.6 months and 64.7 months, respectively."
+      }
+    },
+    {
+      "id": "ovrec-gog213-surgery-os-median",
+      "cohort": "ovrec-gog213-surgery",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent epithelial ovarian, primary peritoneal or fallopian tube cancer after one previous therapy with resectable disease, surgery objective (GOG-0213)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Secondary cytoreduction then chemotherapy",
+          "median": 50.6
+        },
+        {
+          "group": "Chemotherapy alone",
+          "median": 64.7
+        }
+      ],
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The hazard ratio for death (surgery vs. no surgery) was 1.29 (95% confidence interval [CI], 0.97 to 1.72; P = 0.08), which corresponded to a median overall survival of 50.6 months and 64.7 months, respectively."
+      }
+    }
+  ],
+  "34874631": [
+    {
+      "id": "ovrec-desktop3-os-hr",
+      "cohort": "ovrec-desktop3",
+      "endpoint": "Overall survival",
+      "population": "First relapse after a platinum-free interval of 6 months or more with a positive AGO score, all randomised (DESKTOP III)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Secondary cytoreduction then chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was 53.7 months in the surgery group and 46.0 months in the no-surgery group (hazard ratio for death, 0.75; 95% confidence interval, 0.59 to 0.96; P = 0.02)."
+      }
+    },
+    {
+      "id": "ovrec-desktop3-os-median",
+      "cohort": "ovrec-desktop3",
+      "endpoint": "Overall survival",
+      "population": "First relapse after a platinum-free interval of 6 months or more with a positive AGO score, all randomised (DESKTOP III)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Secondary cytoreduction then chemotherapy",
+          "median": 53.7
+        },
+        {
+          "group": "Chemotherapy alone",
+          "median": 46.0
+        }
+      ],
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival was 53.7 months in the surgery group and 46.0 months in the no-surgery group (hazard ratio for death, 0.75; 95% confidence interval, 0.59 to 0.96; P = 0.02)."
+      }
+    }
+  ],
+  "28754483": [
+    {
+      "id": "ovrec-solo2-pfs-hr",
+      "cohort": "ovrec-solo2",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive relapsed high-grade serous or endometrioid ovarian cancer with a BRCA1/2 mutation, at least two prior platinum regimens, all randomised (SOLO2)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.41
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Investigator-assessed median progression-free survival was significantly longer with olaparib (19·1 months [95% CI 16·3-25·7]) than with placebo (5·5 months [5·2-5·8]; hazard ratio [HR] 0·30 [95% CI 0·22-0·41], p<0·0001)."
+      }
+    },
+    {
+      "id": "ovrec-solo2-pfs-median",
+      "cohort": "ovrec-solo2",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive relapsed high-grade serous or endometrioid ovarian cancer with a BRCA1/2 mutation, at least two prior platinum regimens, all randomised (SOLO2)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 19.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.3,
+            "upper": 25.7
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.2,
+            "upper": 5.8
+          }
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Investigator-assessed median progression-free survival was significantly longer with olaparib (19·1 months [95% CI 16·3-25·7]) than with placebo (5·5 months [5·2-5·8]; hazard ratio [HR] 0·30 [95% CI 0·22-0·41], p<0·0001)."
+      }
+    }
+  ],
+  "33743851": [
+    {
+      "id": "ovrec-solo2-os-hr",
+      "cohort": "ovrec-solo2",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive relapsed high-grade serous or endometrioid ovarian cancer with a BRCA1/2 mutation, at least two prior platinum regimens, all randomised (SOLO2)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.0
+      },
+      "hypothesisTest": {
+        "pValue": 0.054,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 51·7 months (95% CI 41·5-59·1) with olaparib and 38·8 months (31·4-48·6) with placebo (hazard ratio 0·74 [95% CI 0·54-1·00]; p=0·054), unadjusted for the 38% of patients in the placebo group who received subsequent PARP inhibitor therapy."
+      }
+    },
+    {
+      "id": "ovrec-solo2-os-median",
+      "cohort": "ovrec-solo2",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive relapsed high-grade serous or endometrioid ovarian cancer with a BRCA1/2 mutation, at least two prior platinum regimens, all randomised (SOLO2)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 51.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 41.5,
+            "upper": 59.1
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 38.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 31.4,
+            "upper": 48.6
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 51·7 months (95% CI 41·5-59·1) with olaparib and 38·8 months (31·4-48·6) with placebo (hazard ratio 0·74 [95% CI 0·54-1·00]; p=0·054), unadjusted for the 38% of patients in the placebo group who received subsequent PARP inhibitor therapy."
+      }
+    },
+    {
+      "id": "ovrec-solo2-subsequent-parp",
+      "cohort": "ovrec-solo2",
+      "endpoint": "Subsequent PARP inhibitor therapy in the placebo group",
+      "population": "Platinum-sensitive relapsed high-grade serous or endometrioid ovarian cancer with a BRCA1/2 mutation, at least two prior platinum regimens, all randomised (SOLO2)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Placebo",
+          "percent": 38
+        }
+      ],
+      "assessment": "After progression on study treatment",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 51·7 months (95% CI 41·5-59·1) with olaparib and 38·8 months (31·4-48·6) with placebo (hazard ratio 0·74 [95% CI 0·54-1·00]; p=0·054), unadjusted for the 38% of patients in the placebo group who received subsequent PARP inhibitor therapy."
+      }
+    },
+    {
+      "id": "ovrec-solo2-anaemia",
+      "cohort": "ovrec-solo2-safety",
+      "endpoint": "Grade 3 or worse anaemia",
+      "population": "SOLO2 patients who received at least one treatment dose",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 21,
+          "numerator": 41,
+          "denominator": 195
+        },
+        {
+          "group": "Placebo",
+          "percent": 2,
+          "denominator": 99
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3 or worse treatment-emergent adverse event was anaemia (which occurred in 41 [21%] of 195 patients in the olaparib group and two [2%] of 99 patients in the placebo group)."
+      }
+    },
+    {
+      "id": "ovrec-solo2-fatal-mds-aml",
+      "cohort": "ovrec-solo2-safety",
+      "endpoint": "Treatment-emergent adverse events with a fatal outcome, olaparib",
+      "population": "SOLO2 patients who received olaparib",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "percent": 4,
+          "denominator": 195
+        }
+      ],
+      "assessment": "During treatment and follow-up",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-emergent adverse events with a fatal outcome occurred in eight (4%) of the 195 patients receiving olaparib, six of which were judged to be treatment-related (attributed to myelodysplastic syndrome [n=3] and acute myeloid leukaemia [n=3])."
+      }
+    }
+  ],
+  "28916367": [
+    {
+      "id": "ovrec-ariel3-pfs-brca-hr",
+      "cohort": "ovrec-ariel3-brca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive high-grade serous or endometrioid ovarian, peritoneal or fallopian tube carcinoma in response to platinum after at least two regimens, no prior PARP inhibitor (ARIEL3), BRCA-mutant carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Rucaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.23,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 0.34
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival in patients with a BRCA-mutant carcinoma was 16·6 months (95% CI 13·4-22·9; 130 [35%] patients) in the rucaparib group versus 5·4 months (3·4-6·7; 66 [35%] patients) in the placebo group (hazard ratio 0·23 [95% CI 0·16-0·34]; p<0·0001)."
+      }
+    },
+    {
+      "id": "ovrec-ariel3-pfs-brca-median",
+      "cohort": "ovrec-ariel3-brca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive high-grade serous or endometrioid ovarian, peritoneal or fallopian tube carcinoma in response to platinum after at least two regimens, no prior PARP inhibitor (ARIEL3), BRCA-mutant carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Rucaparib",
+          "median": 16.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.4,
+            "upper": 22.9
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 5.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.4,
+            "upper": 6.7
+          }
+        }
+      ],
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median progression-free survival in patients with a BRCA-mutant carcinoma was 16·6 months (95% CI 13·4-22·9; 130 [35%] patients) in the rucaparib group versus 5·4 months (3·4-6·7; 66 [35%] patients) in the placebo group (hazard ratio 0·23 [95% CI 0·16-0·34]; p<0·0001)."
+      }
+    },
+    {
+      "id": "ovrec-ariel3-pfs-hrd-hr",
+      "cohort": "ovrec-ariel3-hrd",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive high-grade serous or endometrioid ovarian, peritoneal or fallopian tube carcinoma in response to platinum after at least two regimens, no prior PARP inhibitor (ARIEL3), homologous recombination deficient carcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Rucaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.32,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 0.42
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In patients with a homologous recombination deficient carcinoma (236 [63%] vs 118 [62%]), it was 13·6 months (10·9-16·2) versus 5·4 months (5·1-5·6; 0·32 [0·24-0·42]; p<0·0001)."
+      }
+    },
+    {
+      "id": "ovrec-ariel3-pfs-itt-hr",
+      "cohort": "ovrec-ariel3",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive high-grade serous or endometrioid ovarian, peritoneal or fallopian tube carcinoma in response to platinum after at least two regimens, no prior PARP inhibitor (ARIEL3)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Rucaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.36,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.45
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat population, it was 10·8 months (8·3-11·4) versus 5·4 months (5·3-5·5; 0·36 [0·30-0·45]; p<0·0001)."
+      }
+    },
+    {
+      "id": "ovrec-ariel3-pfs-itt-median",
+      "cohort": "ovrec-ariel3",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive high-grade serous or endometrioid ovarian, peritoneal or fallopian tube carcinoma in response to platinum after at least two regimens, no prior PARP inhibitor (ARIEL3)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Rucaparib",
+          "median": 10.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.3,
+            "upper": 11.4
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 5.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 5.5
+          }
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat population, it was 10·8 months (8·3-11·4) versus 5·4 months (5·3-5·5; 0·36 [0·30-0·45]; p<0·0001)."
+      }
+    },
+    {
+      "id": "ovrec-ariel3-grade3",
+      "cohort": "ovrec-ariel3-safety",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "population": "ARIEL3 safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Rucaparib",
+          "numerator": 209,
+          "denominator": 372
+        },
+        {
+          "group": "Placebo",
+          "numerator": 28,
+          "denominator": 189
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-emergent adverse events of grade 3 or higher in the safety population (372 [99%] patients in the rucaparib group vs 189 [100%] in the placebo group) were reported in 209 (56%) patients in the rucaparib group versus 28 (15%) in the placebo group, the most common of which were anaemia or decreased haemoglobin concentration (70 [19%] vs one [1%]) and increased alanine or aspartate aminotransferase concentration (39 [10%] vs none)."
+      }
+    }
+  ],
+  "27717299": [
+    {
+      "id": "ovrec-nova-pfs-gbrca-hr",
+      "cohort": "ovrec-nova-gbrca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive recurrent ovarian cancer after a response to platinum (ENGOT-OV16/NOVA), germline BRCA mutation cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Niraparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.27,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.17,
+        "upper": 0.41
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Patients in the niraparib group had a significantly longer median duration of progression-free survival than did those in the placebo group, including 21.0 vs. 5.5 months in the gBRCA cohort (hazard ratio, 0.27; 95% confidence interval [CI], 0.17 to 0.41), as compared with 12.9 months vs. 3.8 months in the non-gBRCA cohort for patients who had tumors with homologous recombination deficiency (HRD) (hazard ratio, 0.38; 95% CI, 0.24 to 0.59) and 9.3 months vs. 3.9 months in the overall non-gBRCA cohort (hazard ratio, 0.45; 95% CI, 0.34 to 0.61; P<0.001 for all three comparisons)."
+      }
+    },
+    {
+      "id": "ovrec-nova-pfs-nongbrca-hr",
+      "cohort": "ovrec-nova-nongbrca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive recurrent ovarian cancer after a response to platinum (ENGOT-OV16/NOVA), overall non-germline-BRCA cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Niraparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.61
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Patients in the niraparib group had a significantly longer median duration of progression-free survival than did those in the placebo group, including 21.0 vs. 5.5 months in the gBRCA cohort (hazard ratio, 0.27; 95% confidence interval [CI], 0.17 to 0.41), as compared with 12.9 months vs. 3.8 months in the non-gBRCA cohort for patients who had tumors with homologous recombination deficiency (HRD) (hazard ratio, 0.38; 95% CI, 0.24 to 0.59) and 9.3 months vs. 3.9 months in the overall non-gBRCA cohort (hazard ratio, 0.45; 95% CI, 0.34 to 0.61; P<0.001 for all three comparisons)."
+      }
+    }
+  ],
+  "40139026": [
+    {
+      "id": "ovrec-nova-os-gbrca-hr",
+      "cohort": "ovrec-nova-gbrca",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent ovarian cancer after a response to platinum (ENGOT-OV16/NOVA), germline BRCA mutation cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Niraparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.2
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS with niraparib and placebo was 40.9 and 38.1 months, respectively, in the gBRCA-mutated cohort (hazard ratio [HR], 0.85; 95% confidence interval [CI], 0.61-1.20) and 31.0 and 34.8 months, respectively, in the non-gBRCA-mutated cohort (HR, 1.06; 95% CI, 0.81-1.37)."
+      }
+    },
+    {
+      "id": "ovrec-nova-os-nongbrca-hr",
+      "cohort": "ovrec-nova-nongbrca",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent ovarian cancer after a response to platinum (ENGOT-OV16/NOVA), non-germline-BRCA cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Niraparib",
+      "referenceGroup": "Placebo",
+      "estimate": 1.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 1.37
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS with niraparib and placebo was 40.9 and 38.1 months, respectively, in the gBRCA-mutated cohort (hazard ratio [HR], 0.85; 95% confidence interval [CI], 0.61-1.20) and 31.0 and 34.8 months, respectively, in the non-gBRCA-mutated cohort (HR, 1.06; 95% CI, 0.81-1.37)."
+      }
+    },
+    {
+      "id": "ovrec-nova-os-nongbrca-median",
+      "cohort": "ovrec-nova-nongbrca",
+      "endpoint": "Overall survival",
+      "population": "Platinum-sensitive recurrent ovarian cancer after a response to platinum (ENGOT-OV16/NOVA), non-germline-BRCA cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Niraparib",
+          "median": 31.0
+        },
+        {
+          "group": "Placebo",
+          "median": 34.8
+        }
+      ],
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median OS with niraparib and placebo was 40.9 and 38.1 months, respectively, in the gBRCA-mutated cohort (hazard ratio [HR], 0.85; 95% confidence interval [CI], 0.61-1.20) and 31.0 and 34.8 months, respectively, in the non-gBRCA-mutated cohort (HR, 1.06; 95% CI, 0.81-1.37)."
+      }
+    }
+  ],
+  "37797734": [
+    {
+      "id": "ovrec-oreo-pfs-brca-hr",
+      "cohort": "ovrec-oreo-brca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive relapsed ovarian cancer in response to platinum after one prior PARP inhibitor and at least two lines of platinum chemotherapy (OReO/ENGOT-ov38), BRCA-mutated cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.87
+      },
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the BRCA-mutated cohort, the median PFS was 4.3 months with olaparib versus 2.8 months with placebo [hazard ratio (HR) 0.57; 95% confidence interval (CI) 0.37-0.87; P = 0.022]; 1-year PFS rates were 19% versus 0% (Kaplan-Meier estimates)."
+      }
+    },
+    {
+      "id": "ovrec-oreo-pfs-brca-median",
+      "cohort": "ovrec-oreo-brca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive relapsed ovarian cancer in response to platinum after one prior PARP inhibitor and at least two lines of platinum chemotherapy (OReO/ENGOT-ov38), BRCA-mutated cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 4.3
+        },
+        {
+          "group": "Placebo",
+          "median": 2.8
+        }
+      ],
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the BRCA-mutated cohort, the median PFS was 4.3 months with olaparib versus 2.8 months with placebo [hazard ratio (HR) 0.57; 95% confidence interval (CI) 0.37-0.87; P = 0.022]; 1-year PFS rates were 19% versus 0% (Kaplan-Meier estimates)."
+      }
+    },
+    {
+      "id": "ovrec-oreo-pfs-nonbrca-hr",
+      "cohort": "ovrec-oreo-nonbrca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive relapsed ovarian cancer in response to platinum after one prior PARP inhibitor and at least two lines of platinum chemotherapy (OReO/ENGOT-ov38), non-BRCA-mutated cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.71
+      },
+      "hypothesisTest": {
+        "pValue": 0.0023,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the non-BRCA-mutated cohort, median PFS was 5.3 months for olaparib versus 2.8 months for placebo (HR 0.43; 95% CI 0.26-0.71; P = 0.0023); 1-year PFS rates were 14% versus 0% (Kaplan-Meier estimates)."
+      }
+    },
+    {
+      "id": "ovrec-oreo-pfs-nonbrca-median",
+      "cohort": "ovrec-oreo-nonbrca",
+      "endpoint": "Progression-free survival",
+      "population": "Platinum-sensitive relapsed ovarian cancer in response to platinum after one prior PARP inhibitor and at least two lines of platinum chemotherapy (OReO/ENGOT-ov38), non-BRCA-mutated cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 5.3
+        },
+        {
+          "group": "Placebo",
+          "median": 2.8
+        }
+      ],
+      "analysis": "primary",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the non-BRCA-mutated cohort, median PFS was 5.3 months for olaparib versus 2.8 months for placebo (HR 0.43; 95% CI 0.26-0.71; P = 0.0023); 1-year PFS rates were 14% versus 0% (Kaplan-Meier estimates)."
+      }
+    }
+  ],
+  "35298906": [
+    {
+      "id": "ovrec-ariel4-pfs-hr",
+      "cohort": "ovrec-ariel4",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed BRCA1 or BRCA2-mutated ovarian carcinoma after at least two prior chemotherapy regimens, all randomised (ARIEL4)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Rucaparib",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.86
+      },
+      "hypothesisTest": {
+        "pValue": 0.0017,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat population (233 in the rucaparib group; 116 in the chemotherapy group), median progression-free survival was 7·4 months (95% CI 6·7-7·9) in the rucaparib group versus 5·7 months (5·5-6·7) in the chemotherapy group (HR 0·67 [95% CI 0·52-0·86]; p=0·0017)."
+      }
+    },
+    {
+      "id": "ovrec-ariel4-pfs-median",
+      "cohort": "ovrec-ariel4",
+      "endpoint": "Progression-free survival",
+      "population": "Relapsed BRCA1 or BRCA2-mutated ovarian carcinoma after at least two prior chemotherapy regimens, all randomised (ARIEL4)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Rucaparib",
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.7,
+            "upper": 7.9
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 5.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": 6.7
+          }
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat population (233 in the rucaparib group; 116 in the chemotherapy group), median progression-free survival was 7·4 months (95% CI 6·7-7·9) in the rucaparib group versus 5·7 months (5·5-6·7) in the chemotherapy group (HR 0·67 [95% CI 0·52-0·86]; p=0·0017)."
+      }
+    }
+  ],
+  "39914419": [
+    {
+      "id": "ovrec-ariel4-os-hr",
+      "cohort": "ovrec-ariel4",
+      "endpoint": "Overall survival",
+      "population": "Relapsed BRCA1 or BRCA2-mutated ovarian carcinoma after at least two prior chemotherapy regimens, all randomised (ARIEL4)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Rucaparib",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 1.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.0,
+        "upper": 1.7
+      },
+      "hypothesisTest": {
+        "pValue": 0.047,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 19·4 months (95% CI 15·2-23·6) in the rucaparib group versus 25·4 months (21·4-27·6) in the chemotherapy group (hazard ratio 1·3 [95% CI 1·0-1·7], p=0·047)."
+      }
+    },
+    {
+      "id": "ovrec-ariel4-os-median",
+      "cohort": "ovrec-ariel4",
+      "endpoint": "Overall survival",
+      "population": "Relapsed BRCA1 or BRCA2-mutated ovarian carcinoma after at least two prior chemotherapy regimens, all randomised (ARIEL4)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Rucaparib",
+          "median": 19.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.2,
+            "upper": 23.6
+          }
+        },
+        {
+          "group": "Chemotherapy",
+          "median": 25.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.4,
+            "upper": 27.6
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 19·4 months (95% CI 15·2-23·6) in the rucaparib group versus 25·4 months (21·4-27·6) in the chemotherapy group (hazard ratio 1·3 [95% CI 1·0-1·7], p=0·047)."
+      }
+    },
+    {
+      "id": "ovrec-ariel4-crossover",
+      "cohort": "ovrec-ariel4",
+      "endpoint": "Crossover to rucaparib",
+      "population": "ARIEL4 patients randomised to chemotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Chemotherapy",
+          "numerator": 80,
+          "denominator": 116
+        }
+      ],
+      "assessment": "After progression on chemotherapy",
+      "source": {
+        "section": "abstract",
+        "text": "In the chemotherapy group, 80 (69%) of 116 patients crossed over to receive rucaparib."
+      }
+    }
+  ],
+  "40473448": [
+    {
+      "id": "ovrec-rosella-pfs-hr",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Progression-free survival by blinded independent central review",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Relacorilant plus nab-paclitaxel",
+      "referenceGroup": "Nab-paclitaxel",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.0076,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Patients receiving relacorilant plus nab-paclitaxel had a statistically significant improvement in progression-free survival assessed by blinded independent central review compared with those receiving nab-paclitaxel monotherapy (hazard ratio 0·70 [95% CI 0·54-0·91]; median 6·54 months [95% CI 5·55-7·43] vs 5·52 months [3·94-5·88]; stratified log-rank p=0·0076)."
+      }
+    },
+    {
+      "id": "ovrec-rosella-pfs-median",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Progression-free survival by blinded independent central review",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Relacorilant plus nab-paclitaxel",
+          "median": 6.54,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.55,
+            "upper": 7.43
+          }
+        },
+        {
+          "group": "Nab-paclitaxel",
+          "median": 5.52,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.94,
+            "upper": 5.88
+          }
+        }
+      ],
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "Patients receiving relacorilant plus nab-paclitaxel had a statistically significant improvement in progression-free survival assessed by blinded independent central review compared with those receiving nab-paclitaxel monotherapy (hazard ratio 0·70 [95% CI 0·54-0·91]; median 6·54 months [95% CI 5·55-7·43] vs 5·52 months [3·94-5·88]; stratified log-rank p=0·0076)."
+      }
+    },
+    {
+      "id": "ovrec-rosella-os-interim-hr",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Overall survival",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Relacorilant plus nab-paclitaxel",
+      "referenceGroup": "Nab-paclitaxel",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.92
+      },
+      "hypothesisTest": {
+        "pValue": 0.0121,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "abstract",
+        "text": "At the planned interim analysis, there was a clinically meaningful difference in overall survival with the addition of relacorilant to nab-paclitaxel (0·69 [95% CI 0·52-0·92]; 15·97 months [95% CI 13·47-not reached] vs 11·50 months [10·02-13·57]; log-rank p=0·0121)."
+      }
+    },
+    {
+      "id": "ovrec-rosella-os-interim-median",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Overall survival",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Relacorilant plus nab-paclitaxel",
+          "median": 15.97,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.47,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Nab-paclitaxel",
+          "median": 11.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.02,
+            "upper": 13.57
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At the planned interim analysis, there was a clinically meaningful difference in overall survival with the addition of relacorilant to nab-paclitaxel (0·69 [95% CI 0·52-0·92]; 15·97 months [95% CI 13·47-not reached] vs 11·50 months [10·02-13·57]; log-rank p=0·0121)."
+      }
+    }
+  ],
+  "41974149": [
+    {
+      "id": "ovrec-rosella-os-final-hr",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Overall survival",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Relacorilant plus nab-paclitaxel",
+      "referenceGroup": "Nab-paclitaxel",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "supersedes": "ovrec-rosella-os-interim-hr",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 24·8 months (95% CI 23·6-25·7), the addition of relacorilant to nab-paclitaxel resulted in a statistically and clinically significant improvement in overall survival compared with nab-paclitaxel monotherapy (hazard ratio for death 0·65 [95% CI 0·51-0·83]; p=0·0004); 18-month overall survival was 46% and 27%, respectively."
+      }
+    },
+    {
+      "id": "ovrec-rosella-os-final-18m",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Overall survival at 18 months",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Relacorilant plus nab-paclitaxel",
+          "percent": 46
+        },
+        {
+          "group": "Nab-paclitaxel",
+          "percent": 27
+        }
+      ],
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 24·8 months (95% CI 23·6-25·7), the addition of relacorilant to nab-paclitaxel resulted in a statistically and clinically significant improvement in overall survival compared with nab-paclitaxel monotherapy (hazard ratio for death 0·65 [95% CI 0·51-0·83]; p=0·0004); 18-month overall survival was 46% and 27%, respectively."
+      }
+    },
+    {
+      "id": "ovrec-rosella-os-final-median",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Overall survival",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Relacorilant plus nab-paclitaxel",
+          "median": 16.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.0,
+            "upper": 18.3
+          }
+        },
+        {
+          "group": "Nab-paclitaxel",
+          "median": 11.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.0,
+            "upper": 13.8
+          }
+        }
+      ],
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "supersedes": "ovrec-rosella-os-interim-median",
+      "source": {
+        "section": "abstract",
+        "text": "The median overall survival in the relacorilant combination group was extended by 4·1 months compared with the nab-paclitaxel monotherapy group (16·0 [95% CI 13·0-18·3] vs 11·9 months [10·0-13·8])."
+      }
+    },
+    {
+      "id": "ovrec-rosella-prior-parp",
+      "cohort": "ovrec-rosella",
+      "endpoint": "Previous PARP inhibitor",
+      "population": "Platinum-resistant epithelial ovarian, primary peritoneal or fallopian tube cancer after one to three lines including bevacizumab, all randomised (ROSELLA)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "All randomised",
+          "percent": 61,
+          "numerator": 234
+        }
+      ],
+      "assessment": "At study entry",
+      "source": {
+        "section": "abstract",
+        "text": "All patients had received bevacizumab; 167 (44%) had received three previous lines of therapy, and 234 (61%) had received a poly(ADP-ribose) polymerase inhibitor."
+      }
+    },
+    {
+      "id": "ovrec-rosella-neutropenia",
+      "cohort": "ovrec-rosella-safety",
+      "endpoint": "Neutropenia, any grade",
+      "population": "ROSELLA patients who received relacorilant plus nab-paclitaxel",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Relacorilant plus nab-paclitaxel",
+          "percent": 64,
+          "numerator": 121
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Neutropenia (121 [64%]), anaemia (115 [61%]), fatigue (101 [54%]), and nausea (82 [44%]) were the most common adverse events in the relacorilant combination group."
+      }
+    }
+  ],
+  "38055253": [
+    {
+      "id": "ovrec-mirasol-grade3",
+      "cohort": "ovrec-mirasol-safety",
+      "endpoint": "Adverse events of grade 3 or higher",
+      "population": "MIRASOL safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Mirvetuximab soravtansine",
+          "percent": 41.7
+        },
+        {
+          "group": "Investigator's choice chemotherapy",
+          "percent": 54.1
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "During the treatment period, fewer adverse events of grade 3 or higher occurred with MIRV than with chemotherapy (41.7% vs. 54.1%), as did serious adverse events of any grade (23.9% vs. 32.9%) and events leading to discontinuation (9.2% vs. 15.9%)."
+      }
+    }
+  ],
+  "37870536": [
+    {
+      "id": "ovrec-dpt02-ild",
+      "cohort": "ovrec-dpt02-all",
+      "endpoint": "Adjudicated drug-related interstitial lung disease",
+      "population": "DESTINY-PanTumor02, seven tumour cohorts including ovarian, all treated",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "percent": 10.5
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Grade ≥3 drug-related adverse events were observed in 40.8% of patients; 10.5% experienced adjudicated drug-related interstitial lung disease (ILD), with three deaths."
+      }
+    }
+  ],
+  "42135959": [
+    {
+      "id": "ovrec-dpt02-ovarian-orr",
+      "cohort": "ovrec-dpt02-ovarian",
+      "endpoint": "Investigator-assessed confirmed objective response",
+      "population": "DESTINY-PanTumor02 ovarian cohort, HER2 IHC 3+ or 2+, pretreated",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "numerator": 18,
+          "denominator": 40,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.3,
+            "upper": 61.5
+          }
+        }
+      ],
+      "assessment": "Investigator-assessed, confirmed",
+      "source": {
+        "section": "abstract",
+        "text": "INV confirmed ORRs (n/N [95% confidence interval]) in the endometrial, cervical, and ovarian cancer cohorts were 57.5% (23/40 [40.9-73.0]), 50.0% (20/40 [33.8-66.2]), and 45.0% (18/40 [29.3-61.5]), respectively, and by ICR were 57.5% (23/40 [40.9-73.0]), 37.5% (15/40 [22.7-54.2]), and 42.5% (17/40 [27.0-59.1]), respectively."
+      }
+    },
+    {
+      "id": "ovrec-dpt02-ovarian-ihc3-orr",
+      "cohort": "ovrec-dpt02-ovarian-ihc3",
+      "endpoint": "Investigator-assessed confirmed objective response, HER2 IHC 3+ by central testing",
+      "population": "DESTINY-PanTumor02 ovarian cohort, HER2 IHC 3+ by central testing",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "numerator": 7,
+          "denominator": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.8,
+            "upper": 89.1
+          }
+        }
+      ],
+      "assessment": "Investigator-assessed, confirmed",
+      "source": {
+        "section": "full-text",
+        "location": "Results, antitumour activity by HER2 IHC",
+        "text": "For the HER2 IHC 3+ (central testing) subgroups, confirmed ORRs (n/N [95% CI]) of 84.6% (11/13 [54.6–98.1]) for endometrial, 75.0% (6/8 [34.9–96.8]) for cervical, and 63.6% (7/11 [30.8–89.1]) for ovarian tumors were observed by INV; by ICR, confirmed ORRs (n/N [95% CI]) were 76.9% (10/13 [46.2–95.0]), 62.5% (5/8 [24.5–91.5]), and 72.7% (8/11 [39.0–94.0]), respectively."
+      }
+    },
+    {
+      "id": "ovrec-dpt02-gyn-ild",
+      "cohort": "ovrec-dpt02-gyn",
+      "endpoint": "Adjudicated interstitial lung disease or pneumonitis",
+      "population": "DESTINY-PanTumor02 endometrial, cervical and ovarian cohorts combined, all treated",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "percent": 10.8,
+          "numerator": 13
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Adjudicated interstitial lung disease/pneumonitis occurred in 13 patients (10.8%; Grade 1, n=4; Grade 2, n=8; Grade 5, n=1)."
+      }
+    }
+  ]
+}

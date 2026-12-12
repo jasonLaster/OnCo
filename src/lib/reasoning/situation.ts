@@ -445,6 +445,15 @@ export const DIMENSIONS = {
   // Limited- and extensive-stage SCLC are already separate child cancers. These values separate treatment decisions.
   sclcTreatmentPoint: ["initial-local-treatment", "after-concurrent-chemoradiotherapy", "after-atezolizumab-induction"],
   sclcPriorLines: ["one", "two-or-more"],
+  // Recurrent ovarian cancer. Platinum sensitivity is the child cancer. Leave an untested or inconclusive assay open.
+  /** FOLR1 immunohistochemistry. MIRASOL and SORAYA both required at least 75% of viable tumour cells at 2+ staining intensity or stronger. */
+  folateReceptorAlpha: ["high", "not-high"],
+  /** HER2 immunohistochemistry on the ovarian tumour. DESTINY-PanTumor02 enrolled IHC 3+ and IHC 2+ and reported them separately. */
+  ovarianHer2: ["ihc-3-plus", "ihc-2-plus", "ihc-1-plus-or-0"],
+  /** A PARP inhibitor at any earlier point. SOLO2, ARIEL3 and NOVA excluded it, and OReO required it. */
+  priorParpInhibitor: ["exposed", "naive"],
+  /** Bevacizumab at any earlier point. SORAYA and ROSELLA required it, and MIRASOL allowed it. */
+  priorBevacizumab: ["given", "not-given"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -720,6 +729,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   amlTransplantCandidate: { cancers: AML },
   sclcTreatmentPoint: { cancers: ["sclc"] },
   sclcPriorLines: { cancers: ["sclc"] },
+  folateReceptorAlpha: { cancers: OVARIAN },
+  ovarianHer2: { cancers: OVARIAN },
+  priorParpInhibitor: { cancers: OVARIAN },
+  priorBevacizumab: { cancers: OVARIAN },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

@@ -60,6 +60,24 @@ describe("Wave 16 enrolment envelopes", () => {
     }
   });
 
+  it("preserves published enrolment alongside the rechecked thoracic protocols", () => {
+    const g = envelopeGraph(argumentGraph());
+    for (const id of ["flaura-itt", "flaura2-itt", "alex-itt", "sclc-caspian-all"]) {
+      const original = enrolmentEnvelopesWave15.find(r => r.cohortId === id)!;
+      const current = g.cohorts.get(id)!.envelope!;
+      expect(current.enrolled, id).toEqual(original.enrolled);
+      for (const source of original.sources.filter(s => s.supports.includes("enrolled.cnsPercent"))) {
+        expect(current.sources.some(s => s.text === source.text), id).toBe(true);
+      }
+    }
+    expect(rowFor("persee-itt").renalMinCrCl).toBeUndefined();
+    expect(rowFor("meso-kn").lvefMin).toBeUndefined();
+    for (const id of ["siii-dose", "meso-kn"]) {
+      const renal = evaluateEnrolmentEnvelope(g, id, {}, { creatinineClearanceMlMin: 40 });
+      expect(renal.findings.find(f => f.criterion === "renal")?.fit, id).toBe("unknown");
+    }
+  });
+
   it("preserves strict InterAACT and GETUG 13 clearance limits and the inclusive EURAMOS-1 limit", () => {
     const g = envelopeGraph(argumentGraph());
     const renal = (id: string, creatinineClearanceMlMin: number) =>

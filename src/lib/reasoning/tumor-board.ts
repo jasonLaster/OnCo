@@ -528,7 +528,17 @@ function wave15Envelope(r: Wave16Envelope): BoardEnvelope {
   };
 }
 
-const WAVE15_ENVELOPES: ReadonlyMap<string, BoardEnvelope> = new Map([...enrolmentEnvelopesWave15, ...enrolmentEnvelopesWave16].map(r => [r.cohortId, wave15Envelope(r)]));
+// A protocol refresh can share a cohort with Wave 15. Preserve published enrolment
+// observations and their citations when only the registry criteria were refreshed.
+const WAVE15_ENVELOPES: ReadonlyMap<string, BoardEnvelope> = new Map([
+  ...enrolmentEnvelopesWave15.map(r => [r.cohortId, wave15Envelope(r)] as const),
+  ...enrolmentEnvelopesWave16.map(r => {
+    const previous = enrolmentEnvelopesWave15.find(p => p.cohortId === r.cohortId && p.nctId === r.nctId);
+    if (!previous || Object.keys(r.enrolled).length) return [r.cohortId, wave15Envelope(r)] as const;
+    const observations = previous.sources.filter(s => s.supports.some(key => key.startsWith("enrolled.")));
+    return [r.cohortId, wave15Envelope({ ...r, enrolled: previous.enrolled, sources: [...r.sources, ...observations] })] as const;
+  }),
+]);
 const envelopeGraphs = new WeakMap<ArgumentGraph, EnvelopeGraph>();
 
 /** The graph's cohorts with the Wave 15 envelopes attached where a cohort declares none of its own. */

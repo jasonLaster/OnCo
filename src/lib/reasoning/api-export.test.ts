@@ -9,6 +9,8 @@ import { gradeClaim } from "./reasoner";
 import { DIMENSION_META, DIMENSION_NAMES, type Situation } from "./situation";
 import { replayRegulatoryAsOf } from "./statements";
 import { API_TIERS, buildReasoningApi, exportTimeline, mergeOpenQuestions, reasoningApiFiles, REASONING_API_BASE, type ApiDecision, type ApiOpenQuestion } from "./api-export";
+import { corpusLineageContext } from "./lineage-export";
+import { claimProofRoots, computeGraphSha256 } from "./proof";
 
 const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 120_000);
 
@@ -50,6 +52,15 @@ describe("reasoning API export", () => {
       for (const p of c.premises) expect(g.claims.has(p)).toBe(true);
     }
   });
+
+  it("names the graph it was built from and the root over every claim's proof bundle", () => {
+    expect(api.index.proof).toEqual({ graphSha256: computeGraphSha256(g), claimsMerkleRoot: claimProofRoots(g, corpusLineageContext(g)).merkleRoot, claims: g.claims.size });
+    expect(api.claims.proof).toEqual(api.index.proof);
+    expect(api.index.proof!.graphSha256).toMatch(/^[0-9a-f]{64}$/);
+    // A build over a graph handed in (a probe's edit) leaves it out unless asked, and computes it for that graph when asked.
+    expect(buildReasoningApi(g, { audits: false, openQuestions: false }).index.proof).toBeUndefined();
+    expect(buildReasoningApi(g, { audits: false, openQuestions: false, proofs: true }).claims.proof).toEqual(api.index.proof);
+  }, SLOW_MS);
 
   it("keeps the claim index lean: about half a kilobyte a claim", () => {
     // The index is fetched whole by the workbench and the WebMCP tools. It grows with the corpus (a slice adds 20 to

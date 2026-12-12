@@ -11,7 +11,7 @@ import {
   GRADE_TIERS, gradeClaim, type ClaimGrade, type ClosureGap, type CrossTrialStaleness, type GradeTier, type OptionComparison,
   type OptionPair, type ResolutionTarget, type SupersessionAudit,
 } from "./reasoner";
-import { describeSituation, situationBranches, type Situation } from "./situation";
+import { cancerAncestors, describeSituation, situationBranches, type Situation } from "./situation";
 
 /**
  * THE REASONING API: one pure builder for the static files under /api/v1/reasoning/.
@@ -60,6 +60,14 @@ export type ApiClaim = {
   citedPmids: string[];
   ongoingTrials: string[];
   premises: string[];
+  /**
+   * True when the claim has supporting results and every one of them is an earlier data cut whose later cut the claim
+   * does not cite: the claim rests only on figures a newer cut has replaced. Absent otherwise, so that the claim file,
+   * which every page of a client fetches, does not carry two empty fields on every row.
+   */
+  supersededOnly?: true;
+  /** Each earlier cut the claim cites whose latest cut it does not: `earlier` is the cited result, `latest` the head of its chain. Absent when there is none. */
+  supersededByCuts?: { earlier: string; latest: string }[];
 };
 
 export type ApiArgument = {
@@ -77,6 +85,12 @@ export type ApiOption = {
   label: string;
   /** One line per eligibility branch (`describeSituation`); several lines are alternatives. */
   appliesTo: string[];
+  /**
+   * The same branches as `appliesTo`, typed: each is a conjunction of dimension values, and the option applies to a
+   * person inside any one. A client that holds a person's situation evaluates the option itself with
+   * `evaluateEligibilityLite(branches, person)` (src/lib/reasoning/eligibility.ts), with no server and no schema library.
+   */
+  branches: Situation[];
   intervention: string[];
   requiresPrior: string[];
   conflictsWith: string[];
@@ -116,6 +130,12 @@ export type ApiDecision = {
   cancer: string;
   situation: Situation;
   situationText: string;
+  /**
+   * The corpus's cancer hierarchy as it bears on this model: child to parent, for every cancer under or above a cancer the
+   * model's situation or option branches name. `evaluateEligibilityLite(option.branches, person, cancerParents)` needs it
+   * to read "colon cancer" as inside "colorectal"; the file holds it so the client needs nothing else.
+   */
+  cancerParents: Record<string, string>;
   /** What the options were compared for: the decision's own situation, never a person's. */
   evaluatedAt: "decision-situation";
   options: ApiOption[];
@@ -145,6 +165,8 @@ export type ApiIndex = {
   openQuestions: ApiOpenQuestion[];
   /** The same ranking within each cancer a decision model is about, up to 25 each, so a cancer's questions are not cut by the corpus-wide top 25. */
   openQuestionsByCancer: Record<string, ApiOpenQuestion[]>;
+  /** How many open questions each cancer has in all, before the lists above are cut to 25. */
+  openQuestionCountsByCancer: Record<string, number>;
   files: { index: string; claims: string; audits: string; decision: string };
   attribution: string;
   disclaimer: string;
@@ -193,6 +215,32 @@ function openDefeatersOf(g: ArgumentGraph, id: string): string[] {
   return [...new Set([id, ...g.premisesOf(id)].flatMap(c => g.defeatersOn(c).filter(d => d.status === "open").map(d => d.id)))];
 }
 
+/** The latest cut of a result's chain, stopping on a cycle. */
+function latestCut(g: ArgumentGraph, rid: string): string {
+  const seen = new Set([rid]);
+  let cur = rid;
+  for (let next = g.supersededBy(cur); next && !seen.has(next); next = g.supersededBy(cur)) { seen.add(next); cur = next; }
+  return cur;
+}
+
+/** The earlier cuts a claim cites whose latest cut it does not, and whether those are all the claim's support rests on. */
+function supersededCuts(g: ArgumentGraph, c: Claim): Pick<ApiClaim, "supersededOnly" | "supersededByCuts"> {
+  const cited = new Set(c.evidence.flatMap(l => (l.result ? [l.result] : [])));
+  const stale = (rid: string) => {
+    if (!g.supersededBy(rid)) return undefined;
+    const latest = latestCut(g, rid);
+    return cited.has(latest) ? undefined : { earlier: rid, latest };
+  };
+  const rows = new Map<string, { earlier: string; latest: string }>();
+  for (const l of c.evidence) if (l.result) { const s = stale(l.result); if (s) rows.set(l.result, s); }
+  const supporting = [...new Set(c.evidence.filter(l => l.direction === "supports" && l.result && g.results.has(l.result)).map(l => l.result!))];
+  if (!rows.size) return {};
+  return {
+    ...(supporting.length > 0 && supporting.every(rid => rows.has(rid)) ? { supersededOnly: true as const } : {}),
+    supersededByCuts: [...rows.values()].sort((a, b) => a.earlier.localeCompare(b.earlier)),
+  };
+}
+
 function exportClaim(g: ArgumentGraph, c: Claim, slice: string): ApiClaim {
   const grade = gradeClaim(g, c.id);
   const pmids = c.evidence.flatMap(l => (l.result && g.results.get(l.result) ? [g.results.get(l.result)!.pmid] : []));
@@ -200,6 +248,7 @@ function exportClaim(g: ArgumentGraph, c: Claim, slice: string): ApiClaim {
     id: c.id, slice, cancer: c.situation.cancer, kind: c.kind, statement: c.statement, tier: grade.tier,
     downgrades: downgrades(grade), openDefeaters: openDefeatersOf(g, c.id), citedPmids: [...new Set(pmids)],
     ongoingTrials: [...new Set(c.searches.flatMap(s => s.ongoingTrials ?? []))], premises: c.premises,
+    ...supersededCuts(g, c),
   };
 }
 
@@ -252,7 +301,23 @@ export function mergeOpenQuestions(rows: ApiOpenQuestion[]): ApiOpenQuestion[] {
   return [...merged.values()].sort(sortQuestions);
 }
 
-function exportDecision(g: ArgumentGraph, m: DecisionModel, slice: string): ApiDecision {
+/** The child-to-parent links of every cancer at or below, and every ancestor of, a cancer a model's situation or option branches name. */
+function decisionCancerParents(g: ArgumentGraph, m: DecisionModel): Record<string, string> {
+  const named = new Set([m.situation.cancer, ...m.options.flatMap(o => situationBranches(o.appliesTo).map(b => b.cancer))]);
+  const out: Record<string, string> = {};
+  for (const [child, parent] of g.cancerParents) if ([child, ...cancerAncestors(child, g.cancerParents)].some(c => named.has(c))) out[child] = parent;
+  for (const c of named) {
+    for (let cur: string | undefined = c; cur;) {
+      const up = g.cancerParents.get(cur);
+      if (!up || out[cur] === up) break;
+      out[cur] = up;
+      cur = up;
+    }
+  }
+  return Object.fromEntries(Object.entries(out).sort(([a], [b]) => a.localeCompare(b)));
+}
+
+function exportDecision(g: ArgumentGraph, m: DecisionModel, slice: string, withQuestions = true): ApiDecision {
   const cmp = g.compareOptions(m, m.situation);
   const byId = new Map(m.options.map(o => [o.id, o]));
   const tiers = emptyTiers();
@@ -264,6 +329,7 @@ function exportDecision(g: ArgumentGraph, m: DecisionModel, slice: string): ApiD
     return {
       id: o.id, label: o.label,
       appliesTo: situationBranches(src.appliesTo).map(b => describeSituation(b)),
+      branches: situationBranches(src.appliesTo),
       intervention: src.intervention.map(interventionKey), requiresPrior: src.requiresPrior, conflictsWith: src.conflictsWith,
       eligibility: o.eligibility, missingDimensions: o.missingDimensions, verdict: o.verdict,
       strongestFor: o.strongestFor, strongestAgainst: o.strongestAgainst, independentCohorts: o.independentCohorts,
@@ -277,8 +343,8 @@ function exportDecision(g: ArgumentGraph, m: DecisionModel, slice: string): ApiD
   });
   return {
     version: REASONING_API_VERSION, id: m.id, title: m.title, slice, cancer: m.situation.cancer, situation: m.situation,
-    situationText: describeSituation(m.situation), evaluatedAt: "decision-situation",
-    options, ranking: cmp.ranking, pairs: cmp.pairs, openQuestions: modelQuestions(g, m).sort(sortQuestions), tiers,
+    situationText: describeSituation(m.situation), cancerParents: decisionCancerParents(g, m), evaluatedAt: "decision-situation",
+    options, ranking: cmp.ranking, pairs: cmp.pairs, openQuestions: withQuestions ? modelQuestions(g, m).sort(sortQuestions) : [], tiers,
     attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER,
   };
 }
@@ -317,10 +383,39 @@ function exportEval(): ApiEvalSummary {
 
 let cached: ReasoningApi | undefined;
 
-/** Every file of the reasoning API, as objects. Built once per process: the graph, the grades and the eval are fixed for a build. */
-export function buildReasoningApi(): ReasoningApi {
-  if (cached) return cached;
-  const g = argumentGraph();
+/** What the eval field says of a graph that was handed in: the benchmark is run on the real graph only. */
+const EVAL_NOT_RUN: ApiEvalSummary = { version: "not-run", compositePct: 0, assertionPct: 0, checks: 0, passed: 0, axes: [] };
+
+const EMPTY_AUDITS = (): ApiAudits => ({
+  version: REASONING_API_VERSION,
+  citeClosure: { count: 0, rows: [] },
+  coverageGaps: { claims: 0, cells: 0, rows: [] },
+  trialFreshness: { count: 0, staleFigures: 0, missingHeadPaper: 0, rows: [] },
+  supersession: { edges: 0, heads: [], cycles: [], branches: [], cohortMismatches: [], unnotedCitations: [], landmarkMismatches: [] },
+  crossTrial: { count: 0, rows: [] },
+  patterns: { drugsAudited: 0, absencesAudited: 0, cardsAudited: 0, gaps: 0, byPattern: { "adjuvant-drug-evidence": 0, "absence-bridge": 0, "decision-card-integrity": 0 }, rows: [] },
+  attribution: EXPORT_LICENCE,
+});
+
+/** What `buildReasoningApi` builds and what it skips. All three are on unless a caller that only reads the claim and decision files turns them off. */
+export type ReasoningApiOptions = {
+  /** The eval summary to print. With a graph handed in it is not run: this, or "not-run". */
+  eval?: ApiEvalSummary;
+  /** Build audits.json. Off, it is the right shape and empty. */
+  audits?: boolean;
+  /** Rank each decision's open questions, which is the slowest part of a build. Off, the lists are empty. */
+  openQuestions?: boolean;
+};
+
+/**
+ * Every file of the reasoning API, as objects. With no argument it is built once per process over the real graph: the
+ * graph, the grades and the eval are fixed for a build. Given a graph (an edited copy, a probe's mutation) it is built
+ * fresh and never cached, and the eval is not run on it: `eval` is `options.eval` or says "not-run", which also keeps
+ * the eval's own probes from calling the eval.
+ */
+export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOptions = {}): ReasoningApi {
+  if (!graph && cached) return cached;
+  const g = graph ?? argumentGraph();
   const sliceOf = claimSlices();
   const modelSlice = modelSlices();
 
@@ -328,8 +423,11 @@ export function buildReasoningApi(): ReasoningApi {
   const tiers = emptyTiers();
   for (const c of claimRows) tiers[c.tier]++;
 
-  const decisions = decisionModels.map(m => exportDecision(g, m, modelSlice.get(m.id) ?? "unassigned"));
+  const decisions = decisionModels.map(m => exportDecision(g, m, modelSlice.get(m.id) ?? "unassigned", options.openQuestions !== false));
   const allQuestions = mergeOpenQuestions(decisions.flatMap(d => d.openQuestions));
+
+  const cancerQuestions = [...new Set(decisions.map(d => d.cancer))].sort().map(cancer =>
+    [cancer, mergeOpenQuestions(decisions.filter(d => d.cancer === cancer).flatMap(d => d.openQuestions))] as const);
 
   const slices: ApiSliceSummary[] = SLICES.map(([id, data]) => {
     const rows = claimRows.filter(c => c.slice === id);
@@ -346,27 +444,28 @@ export function buildReasoningApi(): ReasoningApi {
     },
     tiers,
     slices,
-    eval: exportEval(),
+    eval: graph ? (options.eval ?? EVAL_NOT_RUN) : exportEval(),
     decisions: decisions.map(d => ({
       id: d.id, title: d.title, slice: d.slice, cancer: d.cancer, options: d.options.length,
       headToHead: d.pairs.filter(p => p.relation === "head-to-head").length, incomparable: d.pairs.filter(p => p.relation === "incomparable").length,
       openQuestions: d.openQuestions.length, url: decisionFile(d.id),
     })),
     openQuestions: allQuestions.slice(0, TOP_OPEN_QUESTIONS),
-    openQuestionsByCancer: Object.fromEntries([...new Set(decisions.map(d => d.cancer))].sort().map(cancer =>
-      [cancer, mergeOpenQuestions(decisions.filter(d => d.cancer === cancer).flatMap(d => d.openQuestions)).slice(0, TOP_OPEN_QUESTIONS)])),
+    openQuestionsByCancer: Object.fromEntries(cancerQuestions.map(([cancer, rows]) => [cancer, rows.slice(0, TOP_OPEN_QUESTIONS)])),
+    openQuestionCountsByCancer: Object.fromEntries(cancerQuestions.map(([cancer, rows]) => [cancer, rows.length])),
     files: { index: `${REASONING_API_BASE}/index.json`, claims: `${REASONING_API_BASE}/claims.json`, audits: `${REASONING_API_BASE}/audits.json`, decision: `${REASONING_API_BASE}/decisions/{id}.json` },
     attribution: EXPORT_LICENCE,
     disclaimer: REASONING_DISCLAIMER,
   };
 
-  cached = {
+  const api: ReasoningApi = {
     index,
     claims: { version: REASONING_API_VERSION, count: claimRows.length, claims: claimRows, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER },
-    audits: exportAudits(g),
+    audits: options.audits === false ? EMPTY_AUDITS() : exportAudits(g),
     decisions,
   };
-  return cached;
+  if (!graph) cached = api;
+  return api;
 }
 
 /** The files to write, by path under public/api/v1/reasoning/. */

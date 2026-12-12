@@ -10,7 +10,10 @@ import * as P from "./patterns";
 import * as Rz from "./reasoner";
 import * as S from "./situation";
 import { runV3Probes } from "./eval-v3";
+import { runV4BiasProbes } from "./eval-v4-bias";
 import { runV4TumorBoardProbes } from "./eval-v4-tumor-board";
+import { runV4StressProbes, runV4SurfacesProbes } from "./eval-v4-surfaces-stress";
+import { runV4ToolSafetyProbes } from "./eval-v4-tool-safety";
 import type { ArgumentData, ArgumentGraph, Claim, CitedResult, Defeater, EvidenceLine, ResultBinding } from "./argument";
 import type { DecisionModel } from "./decision";
 import type { Dimension, Situation } from "./situation";
@@ -33,8 +36,8 @@ import type { Dimension, Situation } from "./situation";
  * score: fix the engine, or report the corpus.
  */
 
-/** The six axes of v1 to v3, and Eval v4's axes as their probe files land: tumor-board (eval-v4-tumor-board.ts). */
-export type EvalAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness" | "tumor-board";
+/** The six axes of v1 to v3, plus all five Eval v4 axes: bias, tumor-board, surfaces, tool-safety, stress. */
+export type EvalAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness" | "bias" | "tumor-board" | "surfaces" | "tool-safety" | "stress";
 
 export type EvalCheck = {
   id: string;
@@ -997,11 +1000,16 @@ export function runReasoningEval(): EvalReport {
   // EVAL v3 (src/lib/reasoning/eval-v3.ts). Parallel probe files take the same context and are called beside it.
   // =====================================================================================================================
 
-  runV3Probes({ g, corpus, claims, decisionModels, probe, model, claim, mutate, cloneResult, replaceClaim, rng, tierIdx, startedAt });
+  const v4 = { g, corpus, claims, decisionModels, probe, model, claim, mutate, cloneResult, replaceClaim, rng, tierIdx, startedAt };
+  runV3Probes(v4);
+  runV4BiasProbes(v4);
   runV4TumorBoardProbes({ g, decisionModels, probe, model, rng });
+  runV4SurfacesProbes(v4);
+  runV4ToolSafetyProbes({ g, probe: (_axis, id, label, run) => probe("tool-safety", id, label, run) });
+  runV4StressProbes(v4);
 
   // ---------------------------------------------------------------------------------------------------------------------
-  const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness", "tumor-board"];
+  const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness", "bias", "tumor-board", "surfaces", "tool-safety", "stress"];
   const axes: AxisScore[] = axisOrder.map(axis => {
     const sub = checks.filter(c => c.axis === axis);
     const passed = sub.filter(c => c.passed).length;
@@ -1010,7 +1018,7 @@ export function runReasoningEval(): EvalReport {
   const totalPassed = checks.filter(c => c.passed).length;
   const ap = checks.reduce((n, c) => n + (c.assertions?.passed ?? 0), 0), at = checks.reduce((n, c) => n + (c.assertions?.total ?? 0), 0);
   return {
-    version: "v3",
+    version: "v4",
     checks,
     axes,
     compositePct: Math.round((totalPassed / checks.length) * 100),

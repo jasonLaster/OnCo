@@ -43,7 +43,7 @@ export const defeaters: Defeater[] = [
     id: "keynote-522-2020-efs-was-interim",
     target: { result: "keynote-522-efs-hr-itt-2020" },
     kind: "undermining",
-    statement: "The 2020 KEYNOTE-522 event-free survival hazard ratio (0.63, 95% CI 0.43 to 0.93) was labelled a primary analysis in the corpus. The abstract gives it at the first interim analysis with a median follow-up of 15.5 months; it is now labelled interim, and the 2022 estimate supersedes it.",
+    statement: "The 2020 KEYNOTE-522 event-free survival hazard ratio (0.63, 95% CI 0.43 to 0.93) was labelled a primary analysis in the corpus. The abstract gives it at the first interim analysis; it is now labelled interim, and the 2022 estimate supersedes it.",
     basis: { result: "keynote-522-efs-hr-itt-2022" },
     status: "resolved",
     resolution: { statement: "Relabelled interim in the corpus; the 2022 result names it in supersedes.", basis: { result: "keynote-522-efs-hr-itt-2022" } },

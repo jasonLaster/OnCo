@@ -43,7 +43,7 @@ import type { Dimension, Situation, SituationOrUnion } from "./situation";
  * Probe ids are unique across files; the axes are eval.ts's six.
  */
 
-export type ProbeAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness";
+export type ProbeAxis = "adversarial" | "decisions" | "patterns" | "inputs" | "reasoning" | "freshness" | "surfaces" | "stress";
 
 /** What a probe records: sub-assertions and notes. The same shape as eval.ts's ledger. */
 export type ProbeLedger = { check(ok: boolean, what: string): boolean; note(s: string): void };

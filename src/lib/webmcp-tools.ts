@@ -54,6 +54,70 @@ const page = (search = "") => new URL(`/reasoning/${search}`, window.location.or
 const pubmed = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
 const reasoningNote = "Certainty tiers (GRADE) say how sure the evidence is, not how large a benefit is. Options are compared at the decision's own situation; an undetermined option turns on a detail of the person's situation that the model leaves open.";
 
+/** A claim that cites an earlier data cut says so, and names the newer one: the figures it prints may have been replaced. */
+function supersessionNote(c: ApiClaims["claims"][number]): { supersession?: string } {
+  const cuts = c.supersededByCuts ?? [];
+  if (!cuts.length) return {};
+  const named = cuts.map((x) => `${x.earlier} (a later cut is ${x.latest})`).join("; ");
+  return { supersession: c.supersededOnly ? `Every supporting result of this claim is an earlier data cut: ${named}.` : `This claim cites earlier data cuts whose latest cut it does not cite: ${named}.` };
+}
+
+type PageUrl = (search?: string) => string;
+type ClaimRow = ApiClaims["claims"][number];
+
+/** The answer to a decision lookup by id: the model, or `found: false` with the ids that exist. Pure, so a probe can call it with no network. */
+export function decisionReply(d: ApiDecision | null, index: ApiIndex | null, id: string, url: PageUrl = page) {
+  if (!d) return { found: false, id, error: "No decision model has this id; use one of available.", available: index?.decisions.map((x) => x.id) ?? [] };
+  return { found: true, ...d, note: reasoningNote, url: url(`?decision=${encodeURIComponent(id)}`) };
+}
+
+/** The answer to a claim lookup: one claim by id, or a filtered list. A claim that cites an earlier data cut says what the newer cut is. */
+export function claimReply(file: ApiClaims, input: z.infer<typeof claimInput>, url: PageUrl = page) {
+  const { id, query, cancer, tier, openDefeaters, limit } = input;
+  const withLinks = (c: ClaimRow) => ({ ...c, pubmed: c.citedPmids.map(pubmed), trials: c.ongoingTrials.map((n) => `https://clinicaltrials.gov/study/${n}`) });
+  if (id) {
+    const c = file.claims.find((x) => x.id === id);
+    return c ? { found: true, claim: withLinks(c), note: reasoningNote, ...supersessionNote(c) } : { found: false, id, error: "No claim has this id; search by keywords or cancer." };
+  }
+  const terms = (query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = file.claims.filter((c) =>
+    (!cancer || c.cancer === cancer)
+    && (!tier || c.tier === tier)
+    && (openDefeaters === undefined || (c.openDefeaters.length > 0) === openDefeaters)
+    && terms.every((t) => `${c.id} ${c.statement}`.toLowerCase().includes(t)));
+  return { total: hits.length, claims: hits.slice(0, limit).map(withLinks), note: reasoningNote, url: url() };
+}
+
+/**
+ * The open questions, corpus-wide or for one cancer. A cancer is looked up as an own property of the index: "constructor"
+ * and "toString" are not cancers and never reach a prototype's function. `total` is the whole count, not the length of
+ * the list, which the index cuts to 25.
+ */
+export function openQuestionsReply(index: ApiIndex, input: z.infer<typeof questionsInput>, url: PageUrl = page) {
+  const { cancer, limit } = input;
+  const cancers = Object.keys(index.openQuestionsByCancer);
+  if (cancer && !Object.hasOwn(index.openQuestionsByCancer, cancer)) {
+    return { found: false, cancer, error: "No decision model in OnCo is about this cancer id; use one of cancers.", questions: [], total: 0, cancers };
+  }
+  const list = cancer ? index.openQuestionsByCancer[cancer]! : index.openQuestions;
+  const total = cancer ? (Object.hasOwn(index.openQuestionCountsByCancer ?? {}, cancer) ? index.openQuestionCountsByCancer[cancer]! : list.length) : index.counts.openQuestions;
+  return {
+    questions: list.slice(0, limit),
+    total,
+    cancers,
+    note: "Option ids are <decision>/<option>. unblocksOptions are options for which this is the last open question.",
+    url: url("#open-questions"),
+  };
+}
+
+/** What a tool says when its arguments do not parse: a typed answer, never a run. */
+export function invalidArguments(error: z.ZodError) {
+  return { isError: true, found: false, error: "Invalid arguments", issues: error.issues.map(({ path, message }) => ({ path, message })), attribution: EXPORT_LICENCE, disclaimer };
+}
+
+/** The input schemas of the reasoning tools, for callers that check a hostile input without running a tool. */
+export const REASONING_INPUTS = { decision: decisionInput, claim: claimInput, questions: questionsInput } as const;
+
 const disclaimer = "OnCo is an orientation tool, not medical advice. Records may be incomplete or out of date; verify claims at their linked primary sources.";
 
 function tool<T>(name: string, description: string, schema: z.ZodType<T>, run: (input: T) => Promise<unknown>): WebMCPTool {
@@ -63,7 +127,8 @@ function tool<T>(name: string, description: string, schema: z.ZodType<T>, run: (
     annotations: { readOnlyHint: true, untrustedContentHint: true },
     async execute(input) {
       const parsed = schema.safeParse(input);
-      if (!parsed.success) return { isError: true, error: "Invalid arguments", issues: parsed.error.issues.map(({ path, message }) => ({ path, message })), attribution: EXPORT_LICENCE, disclaimer };
+      // Anything the schema refuses (an id with a slash, "__proto__", a string of thousands of characters) is answered, never run.
+      if (!parsed.success) return invalidArguments(parsed.error);
       try {
         return { data: await run(parsed.data), attribution: EXPORT_LICENCE, disclaimer };
       } catch {
@@ -88,7 +153,7 @@ export function createWebMCPTools(): WebMCPTool[] {
     }),
     tool("onco_get_entity", "Read a public OnCo record using an exact ID from onco_search. Returns the full dated record, primary-source links and connected records. Verify facts at source; not medical advice.", entityInput, async ({ id }) => {
       const response = await fetch(`/api/v1/entities/${id}.json`);
-      if (response.status === 404) return { found: false, id };
+      if (response.status === 404) return { found: false, id, error: "No record has this id; use onco_search for an exact id." };
       if (!response.ok) throw new Error("Record unavailable");
       const record = await response.json();
       return { found: true, ...record, url: new URL(record.route, window.location.origin).href };
@@ -96,11 +161,7 @@ export function createWebMCPTools(): WebMCPTool[] {
     tool("onco_reason_decision", "Read one of OnCo's structured clinical decision models by ID, or list the models (optionally for one cancer). A model returns every option with its eligibility, GRADE certainty for and against with the itemized downgrade ledger, head-to-head versus incomparable option pairs, conflicts, prerequisites, open uncertainties and ongoing NCT trials. Not personalised medical advice.", decisionInput, async ({ id, cancer }) => {
       if (id) {
         const d = await reasoningFile<ApiDecision>(`decisions/${id}.json`);
-        if (!d) {
-          const index = await reasoningFile<ApiIndex>("index.json");
-          return { found: false, id, available: index?.decisions.map((x) => x.id) ?? [] };
-        }
-        return { found: true, ...d, note: reasoningNote, url: page(`?decision=${encodeURIComponent(id)}`) };
+        return decisionReply(d, d ? null : await reasoningFile<ApiIndex>("index.json"), id);
       }
       const index = await reasoningFile<ApiIndex>("index.json");
       if (!index) throw new Error("Reasoning index unavailable");
@@ -108,33 +169,15 @@ export function createWebMCPTools(): WebMCPTool[] {
         .map((d) => ({ ...d, url: page(`?decision=${encodeURIComponent(d.id)}`) }));
       return { models, cancers: [...new Set(index.decisions.map((d) => d.cancer))].sort(), note: reasoningNote, url: page() };
     }),
-    tool("onco_grade_claim", "Look up OnCo's structured evidence claims by exact claim ID, keywords, cancer, certainty tier or open-defeater status. Each claim returns its deterministic GRADE tier (high, moderate, low, very-low, or untested for absence and quoted claims), the itemized downgrade ledger, open defeaters, premises, primary PubMed IDs and ongoing NCT trials. Not personalised medical advice.", claimInput, async ({ id, query, cancer, tier, openDefeaters, limit }) => {
+    tool("onco_grade_claim", "Look up OnCo's structured evidence claims by exact claim ID, keywords, cancer, certainty tier or open-defeater status. Each claim returns its deterministic GRADE tier (high, moderate, low, very-low, or untested for absence and quoted claims), the itemized downgrade ledger, open defeaters, premises, primary PubMed IDs and ongoing NCT trials, and, where it rests on an earlier data cut, the newer cut that replaces it. Not personalised medical advice.", claimInput, async (input) => {
       const file = await reasoningFile<ApiClaims>("claims.json");
       if (!file) throw new Error("Claims unavailable");
-      const withLinks = (c: ApiClaims["claims"][number]) => ({ ...c, pubmed: c.citedPmids.map(pubmed), trials: c.ongoingTrials.map((n) => `https://clinicaltrials.gov/study/${n}`) });
-      if (id) {
-        const c = file.claims.find((x) => x.id === id);
-        return c ? { found: true, claim: withLinks(c), note: reasoningNote } : { found: false, id };
-      }
-      const terms = (query ?? "").toLowerCase().split(/\s+/).filter(Boolean);
-      const hits = file.claims.filter((c) =>
-        (!cancer || c.cancer === cancer)
-        && (!tier || c.tier === tier)
-        && (openDefeaters === undefined || (c.openDefeaters.length > 0) === openDefeaters)
-        && terms.every((t) => `${c.id} ${c.statement}`.toLowerCase().includes(t)));
-      return { total: hits.length, claims: hits.slice(0, limit).map(withLinks), note: reasoningNote, url: page() };
+      return claimReply(file, input);
     }),
-    tool("onco_open_questions", "List the open clinical questions in OnCo's argument graph ranked by value of information: open defeaters and ongoing NCT trials ordered by how many decision options, claims and model inputs an answer would move. Optionally filter by cancer. The ranking counts what an answer would move; it does not predict the answer. Not medical advice.", questionsInput, async ({ cancer, limit }) => {
+    tool("onco_open_questions", "List the open clinical questions in OnCo's argument graph ranked by value of information: open defeaters and ongoing NCT trials ordered by how many decision options, claims and model inputs an answer would move. Optionally filter by cancer. The ranking counts what an answer would move; it does not predict the answer. Not medical advice.", questionsInput, async (input) => {
       const index = await reasoningFile<ApiIndex>("index.json");
       if (!index) throw new Error("Reasoning index unavailable");
-      const list = cancer ? index.openQuestionsByCancer[cancer] ?? [] : index.openQuestions;
-      return {
-        questions: list.slice(0, limit),
-        total: cancer ? list.length : index.counts.openQuestions,
-        cancers: Object.keys(index.openQuestionsByCancer),
-        note: "Option ids are <decision>/<option>. unblocksOptions are options for which this is the last open question.",
-        url: page("#open-questions"),
-      };
+      return openQuestionsReply(index, input);
     }),
   ];
 }

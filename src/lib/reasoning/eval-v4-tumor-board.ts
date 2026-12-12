@@ -257,7 +257,7 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
 
   // ===================================================================================================================
   probe("tumor-board", "v4-tb-missing-test-minimal", "The tests named for an undetermined option are complete and each is necessary: brute-force oracle over single-value fillings", L => {
-    const CAP = 4096;
+    const CAP = 32768;
     let evaluations = 0, dims = 0, incomplete = 0, unnecessary = 0, valueInert = 0, capped = 0, mirror = 0;
     for (const m of decisionModels) {
       for (const { patient } of sweepPatients(m)) {

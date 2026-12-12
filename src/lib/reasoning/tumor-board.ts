@@ -198,11 +198,13 @@ export type RechallengeWarning = {
   detail: string;
 };
 
-/** Claims with results that give `later` to people the claim's situation says already had `earlier`. */
+const PRIOR_EXPOSURE_DIM = /^(?:prior|neoadjuvant|adjuvant|firstLine|urothelialNac|urothelialFirstLine)/;
+
+/** Claims with results that give `later` to people whose prior-treatment situation dimension already names `earlier`. */
 function measuredAfter(g: ArgumentGraph, earlier: string, later: string): string[] {
   return [...g.claims.values()].filter(c => c.kind !== "absence" && c.evidence.some(l => l.result)
     && interventionDrugs(c.intervention).includes(later)
-    && DIMENSION_NAMES.some(d => (c.situation[d] as readonly string[] | undefined)?.includes(earlier))).map(c => c.id);
+    && DIMENSION_NAMES.some(d => PRIOR_EXPOSURE_DIM.test(d) && (c.situation[d] as readonly string[] | undefined)?.includes(earlier))).map(c => c.id);
 }
 
 /**

@@ -45,7 +45,7 @@ const dimensions = [
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */
 const EXHAUSTIVE_DOMAIN_SIZE: Record<string, number> = {
   axillaryNodes: 3,
-  ageBand: 4,
+  ageBand: 2,
   polypSizeBand: 3,
   gbmAgeGroup: 2,
 };

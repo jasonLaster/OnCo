@@ -99,7 +99,7 @@ const metastaticTnbc: SliceAddition = {
     {
       id: "mtnbc-ascent-final-trop2-post-hoc", kind: "undercutting", status: "residual",
       target: { claim: "mtnbc-ascent-final-trop2" }, basis: { result: "ascent-final-os-trop2-interaction" },
-      statement: "The Trop-2 analyses were post hoc and not powered, tissue was archival, and Trop-2 staining was available for about 60% of patients. A P value just above the usual threshold from such an analysis neither shows nor rules out a difference in benefit by Trop-2 level.",
+      statement: "The Trop-2 analyses were post hoc and not powered, tissue was archival, and Trop-2 staining was available for only a subset of patients. A P value just above the usual threshold from such an analysis neither shows nor rules out a difference in benefit by Trop-2 level.",
     },
     {
       id: "mtnbc-keynote-355-enrichment-untested", kind: "undercutting", status: "residual",
@@ -227,7 +227,7 @@ const tnbcResidual: SliceAddition = {
     {
       id: "ispy2-pembrolizumab-small-adaptive", kind: "undercutting", status: "residual",
       target: { claim: "ispy2-pembrolizumab-pcr-tnbc" }, basis: { result: "ispy2-pembro-pcr-triple-negative" },
-      statement: "The figures are model estimates from a phase 2 platform trial in which only 29 patients with triple-negative disease received pembrolizumab. They show that pembrolizumab was likely to succeed in a phase 3 trial, which KEYNOTE-522 later tested; they do not measure its size of effect.",
+      statement: "The figures are model estimates from a small adaptively randomized phase 2 platform trial. They show that pembrolizumab was likely to succeed in a phase 3 trial, which KEYNOTE-522 later tested; they do not measure its size of effect.",
     },
     {
       id: "geparsixto-hrd-exploratory", kind: "undercutting", status: "residual",

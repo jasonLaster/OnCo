@@ -429,7 +429,7 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
 
 export type PlanIssue = {
   option: string;
-  kind: "unknown-option" | "ineligible" | "eligibility-undetermined" | "requires-prior" | "requires-prior-class" | "conflict"
+  kind: "unknown-option" | "empty-plan" | "missing-patient" | "duplicate-option" | "ineligible" | "eligibility-undetermined" | "requires-prior" | "requires-prior-class" | "conflict"
     | "open-defeater" | "uncertainty" | "untested-combination" | "combination-safety-evidence"
     | "atomic-criteria" | "requires-prior-line" | "excluded-by-prior-line" | "cross-resistance";
   /** errors make the plan invalid; warnings are doubts the plan carries with it. */
@@ -475,11 +475,39 @@ function namesAsGiven(claim: Claim, drug: string, universe: Set<string>): boolea
 }
 
 /**
- * A prerequisite drug satisfied by a drug that carries it: an antibody-drug conjugate or a combination named for the
- * drug (`trastuzumab-emtansine` carries trastuzumab; `gemcitabine-nab-paclitaxel` carries gemcitabine). Satisfied this
- * way, the prerequisite is met in substance but not as the trial defined it, and the plan says so.
+ * What a corpus drug id that names a product made of other drugs gives, by id. An antibody-drug conjugate carries its
+ * antibody, a fixed combination carries each of its drugs, and an albumin-bound formulation carries the drug it binds.
+ * Written out rather than read from the id: "relatlimab-nivolumab" is made of nivolumab although it does not begin with
+ * it, and an id that begins with another is not thereby made of it. Components are followed through other entries
+ * (`gemcitabine-nab-paclitaxel` carries `paclitaxel` by way of `nab-paclitaxel`). A drug in no entry carries nothing.
  */
-const carries = (given: string, required: string) => given.startsWith(`${required}-`);
+export const DRUG_COMPONENTS: { readonly [drug: string]: readonly string[] } = {
+  "trastuzumab-deruxtecan": ["trastuzumab"],
+  "trastuzumab-emtansine": ["trastuzumab"],
+  "gemcitabine-nab-paclitaxel": ["gemcitabine", "nab-paclitaxel"],
+  "nab-paclitaxel": ["paclitaxel"],
+  "relatlimab-nivolumab": ["relatlimab", "nivolumab"],
+  // The glioma-setting record of bevacizumab: the same drug, held under its own id for its own evidence.
+  "bevacizumab-glioma": ["bevacizumab"],
+};
+
+/** Every drug a drug id is made of, nearest first, not the drug itself. Empty for an id the registry does not list. */
+export function drugComponents(drug: string): string[] {
+  const out: string[] = [];
+  const visit = (d: string) => {
+    if (!Object.hasOwn(DRUG_COMPONENTS, d)) return;
+    for (const c of DRUG_COMPONENTS[d]!) if (c !== drug && !out.includes(c)) { out.push(c); visit(c); }
+  };
+  visit(drug);
+  return out;
+}
+
+/**
+ * A prerequisite drug satisfied by a drug that carries it: an antibody-drug conjugate or a combination made of the
+ * drug (`trastuzumab-emtansine` carries trastuzumab; `relatlimab-nivolumab` carries nivolumab). Satisfied this way, the
+ * prerequisite is met in substance but not as the trial defined it, and the plan says so.
+ */
+export const carries = (given: string, required: string) => given !== required && drugComponents(given).includes(required);
 
 /**
  * Check a plan: the options chosen, in the order given, for a patient who has already had `priorDrugs`.
@@ -493,7 +521,17 @@ const carries = (given: string, required: string) => given.startsWith(`${require
  * no conflict are carried as warnings: they do not forbid the plan, they are what the plan is choosing to accept.
  */
 export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = [], context: EvaluationContext = {}): { valid: boolean; issues: PlanIssue[]; combinationWarnings: CombinationWarning[] } {
-  const steps: readonly Situation[] = Array.isArray(patient) ? patient : [patient as Situation];
+  // A plan that cannot be read is an error to report, never a crash: it has no steps, no patient, or ids that are not text.
+  const ids: string[] = Array.isArray(selectedOptionIds) ? selectedOptionIds.map(x => (typeof x === "string" ? x : String(x))) : [];
+  const given0: string[] = Array.isArray(priorDrugs) ? priorDrugs.filter((x): x is string => typeof x === "string") : [];
+  const planError = (kind: "empty-plan" | "missing-patient", detail: string) => ({ valid: false, issues: [{ option: "", kind, severity: "error" as const, detail }], combinationWarnings: [] as CombinationWarning[] });
+  if (!context || typeof context !== "object") context = {};
+  if (!ids.length) return planError("empty-plan", "the plan has no steps: choose at least one option of the decision");
+  const rawSteps: unknown[] = Array.isArray(patient) ? [...patient] : [patient];
+  const steps = rawSteps.filter((p): p is Situation => typeof p === "object" && p !== null && !Array.isArray(p) && typeof (p as Situation).cancer === "string");
+  if (!steps.length || steps.length !== rawSteps.length) return planError("missing-patient", "the plan names no patient situation (a situation needs a cancer) for every step");
+  selectedOptionIds = ids;
+  priorDrugs = given0;
   const stepPatient = (i: number) => steps[Math.min(i, steps.length - 1)];
   const byId = new Map(model.options.map(o => [o.id, o]));
   // Earlier steps of the plan are prior lines of the later ones, with an outcome nobody knows yet: they meet a rule
@@ -509,7 +547,8 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
   selectedOptionIds.forEach((id, i) => {
     const opt = byId.get(id);
     const ev = evaluationAt(i).get(id);
-    if (!opt || !ev) { issues.push({ option: id, kind: "unknown-option", severity: "error", detail: `${model.id} has no option ${id}` }); return; }
+    if (!opt || !ev) { issues.push({ option: id, kind: "unknown-option", severity: "error", detail: `${model.id} has no option ${JSON.stringify(id.slice(0, 80))}` }); return; }
+    if (selectedOptionIds.indexOf(id) < i) issues.push({ option: id, kind: "duplicate-option", severity: "error", detail: `${id} is chosen twice in the plan; a step names an option once` });
     if (ev.situationEligibility === "ineligible") {
       issues.push({ option: id, kind: "ineligible", severity: "error", detail: `patient is outside every branch of appliesTo: ${ev.eligibilityGaps.map(x => `${x.dimension} (${x.kind})`).join(", ") || "no branch"}` });
     } else if (ev.eligibility === "undetermined" && ev.situationEligibility === "undetermined") {

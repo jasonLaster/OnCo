@@ -127,6 +127,7 @@ const dimensions = [
   "anticoagulation", "bleedingRisk",
   "boneSarcomaSetting", "osteosarcomaResponse", "osteosarcomaMtpGroup", "boneSarcomaAge",
   "idhgGrade", "idhgPriorTherapy", "idhgTumourRemaining", "idhgTreatmentNeed", "idhgRisk",
+  "umSetting", "umTumourSize", "umHlaA0201", "umLiverSpread", "umLiverInvolvement", "umPriorTherapy",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

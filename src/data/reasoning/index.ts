@@ -34,6 +34,7 @@ import { analScc } from "./anal-scc";
 import { testicularGct } from "./testicular-gct";
 import { boneSarcoma } from "./bone-sarcoma";
 import { idhMutantGlioma } from "./idh-mutant-glioma";
+import { uvealMelanoma } from "./uveal-melanoma";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
@@ -131,6 +132,7 @@ const rawSlices = [
   ["testicular-gct", testicularGct],
   ["bone-sarcoma", boneSarcoma],
   ["idh-mutant-glioma", idhMutantGlioma],
+  ["uveal-melanoma", uvealMelanoma],
 ] as const;
 
 /**

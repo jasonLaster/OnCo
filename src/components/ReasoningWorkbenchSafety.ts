@@ -8,8 +8,8 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * inhibitor is possible) and checks them against each option's drugs with the safety gates of
  * src/lib/reasoning/patient-safety.ts. That module reaches the engine and the schema, so it cannot ship to the browser.
  * This file mirrors the drug gates the profile filter offers, and nothing else: the dimensions and their values, the
- * drug lists, the regimen expansions, the severities and the bases. ReasoningWorkbenchSafety.test.ts holds every one of
- * them to the engine's copy and checks that the alerts match `contraindicationAlertsFor` on every decision model.
+ * drug lists, the regimen expansions and the severities. ReasoningWorkbenchSafety.test.ts compares the original gates
+ * with `contraindicationAlertsFor` and checks the expanded regimens against the pregnancy label lists.
  *
  * It imports only the eligibility mirror, which imports nothing (src/lib/client-bundle.test.ts).
  */
@@ -17,7 +17,9 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
-  | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled";
+  | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
+  | "pregnancy-contraindicated" | "pregnancy-fetal-harm" | "pregnancy-label-no-statement" | "pregnancy-label-unchecked"
+  | "cyp2d6-tamoxifen" | "bleeding-anticoagulation" | "bleeding-high-risk";
 
 /** patient-safety.ts `REGIMEN_COMPONENTS`. */
 export const REGIMEN_COMPONENTS_LITE: { readonly [regimen: string]: readonly string[] } = {
@@ -53,6 +55,32 @@ export const DRUG_LISTS_LITE = {
   neurotoxic: ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin", "polatuzumab-vedotin"],
   ildAdcs: ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"],
   ildLabelled: ["osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine"],
+  // Label ids only. The test checks the lists against reproductive-safety.ts without bundling label text.
+  pregnancyContraindicated: [
+    "lenalidomide", "pomalidomide", "thalidomide", "letrozole", "fluorouracil-topical",
+  ],
+  fetalHarm: [
+    "cyclophosphamide", "doxorubicin", "vincristine", "epirubicin", "docetaxel", "paclitaxel", "nab-paclitaxel",
+    "carboplatin", "cisplatin", "oxaliplatin", "capecitabine", "fluorouracil", "gemcitabine", "irinotecan", "etoposide",
+    "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin", "cabazitaxel", "bleomycin", "vinblastine",
+    "bendamustine", "fludarabine", "azacitidine", "trifluridine-tipiracil", "lurbinectedin", "topotecan",
+    "liposomal-irinotecan", "cpx-351", "lenalidomide", "pomalidomide", "thalidomide", "olaparib", "niraparib",
+    "rucaparib", "talazoparib", "tamoxifen", "letrozole", "anastrozole", "exemestane", "fulvestrant", "elacestrant",
+    "palbociclib", "ribociclib", "abemaciclib", "osimertinib", "alectinib", "lorlatinib", "crizotinib", "lenvatinib",
+    "sunitinib", "cabozantinib", "axitinib", "sorafenib", "gefitinib", "selpercatinib", "dabrafenib", "trametinib",
+    "encorafenib", "ibrutinib", "acalabrutinib", "zanubrutinib", "venetoclax", "quizartinib", "gilteritinib",
+    "midostaurin", "capivasertib", "alpelisib", "neratinib", "tucatinib", "ivosidenib", "everolimus", "fruquintinib",
+    "regorafenib", "trastuzumab-deruxtecan", "trastuzumab-emtansine", "sacituzumab-govitecan", "datopotamab-deruxtecan",
+    "trastuzumab", "pertuzumab", "bevacizumab", "enfortumab-vedotin", "polatuzumab-vedotin", "brentuximab-vedotin",
+    "mirvetuximab-soravtansine", "pembrolizumab", "nivolumab", "ipilimumab", "atezolizumab", "durvalumab", "rituximab",
+    "daratumumab", "imatinib", "avapritinib", "ponatinib", "hydroxyurea", "ropeginterferon-alfa-2b", "ripretinib",
+    "procarbazine", "fluorouracil-topical", "dasatinib", "nilotinib", "bosutinib", "asciminib", "toripalimab",
+    "tislelizumab",
+  ],
+  noFetalHarmStatement: [
+    "fedratinib", "momelotinib", "pacritinib", "ruxolitinib",
+  ],
+  bleeding: ["ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib", "pacritinib"],
 } as const;
 
 type GateLite = {
@@ -126,10 +154,51 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
   },
 ];
 
-/** A safety fact the profile filter can set: the dimension, its values in plain words (situation.ts `DIMENSIONS`). */
+// These checks consider every drug across all allowed backbones. A contraindication takes precedence over a
+// fetal-harm statement for that drug only. Keep the intervention id in the alert even when the route changes.
+const contraindicated = new Set<string>(DRUG_LISTS_LITE.pregnancyContraindicated);
+const fetalHarm = new Set<string>(DRUG_LISTS_LITE.fetalHarm);
+const noStatement = new Set<string>(DRUG_LISTS_LITE.noFetalHarmStatement);
+function pregnancyGate(drug: string, option: string) {
+  if (contraindicated.has(drug) || (option === "bcc-fluorouracil" && drug === "fluorouracil")) return "pregnancy-contraindicated";
+  if (fetalHarm.has(drug)) return "pregnancy-fetal-harm";
+  if (noStatement.has(drug)) return "pregnancy-label-no-statement";
+  return "pregnancy-label-unchecked";
+}
+
+type ExpandedGate = Pick<GateLite, "id" | "dimension" | "when" | "basis"> & {
+  severity: SafetySeverityLite;
+  matches: (drug: string, option: string) => boolean;
+};
+const pregnancy = (id: ReturnType<typeof pregnancyGate>, severity: SafetySeverityLite, basis: string): ExpandedGate => ({
+  id, dimension: "pregnancyStatus", when: ["pregnant"], severity, basis,
+  matches: (drug, option) => pregnancyGate(drug, option) === id,
+});
+const bleeding = (drug: string) => DRUG_LISTS_LITE.bleeding.some(d => d === drug);
+const expandedGates: readonly ExpandedGate[] = [
+  pregnancy("pregnancy-contraindicated", "contraindicated", "The US prescribing information lists pregnancy as a contraindication for this treatment."),
+  pregnancy("pregnancy-fetal-harm", "hold", "The US prescribing information warns of possible harm to the fetus. The oncology and obstetric teams need to review treatment before it starts."),
+  pregnancy("pregnancy-label-no-statement", "warning", "The label reviewed here lacks a specific fetal harm statement. Pregnancy risks still need specialist review."),
+  pregnancy("pregnancy-label-unchecked", "hold", "The pregnancy information for this treatment has yet to be checked. Hold treatment until the team reviews it."),
+  {
+    id: "cyp2d6-tamoxifen", dimension: "cyp2d6Comedication", when: ["strong-inhibitor", "moderate-inhibitor"],
+    severity: "warning", matches: drug => drug === "tamoxifen",
+    basis: "Strong or moderate CYP2D6 inhibitors can lower levels of endoxifen, an active form of tamoxifen. CPIC advises avoiding prolonged overlap. Review the medicines with the treating team.",
+  },
+  {
+    id: "bleeding-anticoagulation", dimension: "anticoagulation", when: ["therapeutic"], severity: "warning", matches: bleeding,
+    basis: "The drug label warns about bleeding. The treating team should review the risk with treatment-dose anticoagulation.",
+  },
+  {
+    id: "bleeding-high-risk", dimension: "bleedingRisk", when: ["high"], severity: "warning", matches: bleeding,
+    basis: "The drug label warns about bleeding. A high risk of bleeding calls for review with the treating team.",
+  },
+];
+
+/** A safety fact the profile filter can set: the dimension and its values in plain words. */
 export type SafetyToggle = { dimension: string; label: string; hint: string; values: { value: string; label: string }[] };
 
-export const SAFETY_TOGGLES: readonly SafetyToggle[] = [
+export const STANDARD_SAFETY_TOGGLES: readonly SafetyToggle[] = [
   {
     dimension: "checkpointEligibility", label: "Could a checkpoint inhibitor be given?", hint: "Immunotherapy such as pembrolizumab or nivolumab.",
     values: [{ value: "eligible", label: "Yes" }, { value: "ineligible", label: "No, it is ruled out" }],
@@ -149,6 +218,26 @@ export const SAFETY_TOGGLES: readonly SafetyToggle[] = [
   {
     dimension: "priorIld", label: "Lung inflammation before (ILD or pneumonitis)", hint: "Non-infectious, including from a drug.",
     values: [{ value: "none", label: "None" }, { value: "history-of-ild", label: "Yes, a history of it" }],
+  },
+];
+
+export const SAFETY_TOGGLES: readonly SafetyToggle[] = [
+  ...STANDARD_SAFETY_TOGGLES,
+  {
+    dimension: "pregnancyStatus", label: "Pregnancy", hint: "Current pregnancy status.",
+    values: [{ value: "not-pregnant", label: "Not pregnant" }, { value: "pregnant", label: "Pregnant" }],
+  },
+  {
+    dimension: "cyp2d6Comedication", label: "Other medicines that inhibit CYP2D6", hint: "A pharmacist can check how strongly a medicine blocks this enzyme.",
+    values: [{ value: "none", label: "None" }, { value: "weak-inhibitor", label: "Weak" }, { value: "moderate-inhibitor", label: "Moderate" }, { value: "strong-inhibitor", label: "Strong" }],
+  },
+  {
+    dimension: "anticoagulation", label: "Blood thinners", hint: "A treatment dose of an anticoagulant.",
+    values: [{ value: "therapeutic", label: "Taking a treatment dose" }],
+  },
+  {
+    dimension: "bleedingRisk", label: "Bleeding risk", hint: "As assessed by the treating team.",
+    values: [{ value: "high", label: "High" }],
   },
 ];
 
@@ -207,6 +296,12 @@ function readsDimension(branches: readonly (readonly Lite[])[], situation: Lite 
 export function safetyTogglesFor(options: readonly SafetyOptionLite[], situation: Lite, parents: ReadonlyMap<string, string>): SafetyToggle[] {
   const branches = options.map((o) => o.branches as unknown as Lite[]);
   return SAFETY_TOGGLES.filter((t) => {
+    const expanded = expandedGates.filter(g => g.dimension === t.dimension);
+    if (expanded.length) {
+      // These explicit safety facts can precede their inclusion in the eligibility mirror's dimension list.
+      if (situation[t.dimension] || branches.some(bs => bs.some(b => b[t.dimension]))) return false;
+      return options.some(o => safetyRegimensLite(o).some(r => r.some(d => expanded.some(g => g.matches(d, o.id)))));
+    }
     if (readsDimension(branches, situation, t.dimension, situation.cancer, parents, t.values[0].value)) return false;
     const gates = SAFETY_GATES_LITE.filter((g) => g.dimension === t.dimension);
     return options.some((o) => safetyRegimensLite(o).some((drugs) => gates.some((g) => g.match(drugs))));
@@ -223,6 +318,10 @@ export type SafetyAlertLite = { option: string; gate: SafetyGateLiteId; severity
 export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation: Lite, patient: Patient, parents: ReadonlyMap<string, string>): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
   const out: SafetyAlertLite[] = [];
+  const active = expandedGates.filter(gate => {
+    const values = patient[gate.dimension];
+    return Array.isArray(values) && values.some(v => gate.when.includes(v));
+  });
   for (const o of options) {
     const drugs = optionDrugsLite(o.intervention);
     if (!drugs.length && !o.coAdministered?.length) continue;
@@ -237,6 +336,13 @@ export function safetyAlertsLite(options: readonly SafetyOptionLite[], situation
       if (!m) continue;
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
       out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis: gate.basis });
+    }
+    if (active.length) {
+      const expanded = o.coAdministered?.length ? [...new Set(safetyRegimensLite(o).flat())] : drugs;
+      for (const gate of active) {
+        const found = expanded.filter(d => gate.matches(d, o.id));
+        if (found.length) out.push({ option: o.id, gate: gate.id, severity: gate.severity, dimension: gate.dimension, drugs: found, deferredToModel: false, basis: gate.basis });
+      }
     }
   }
   return out;

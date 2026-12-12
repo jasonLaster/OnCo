@@ -485,10 +485,10 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const top = pool.length ? pool[0].score : 0;
   const claims = pool.filter((s) => s.score >= top - 3).slice(0, CARD_CLAIMS).map((s) => s.c);
 
-  // A comparison no claim speaks to directly still shows what each side rests on, from its own trials, in the
-  // comparison's setting. A comparison with nothing at all to show is dropped rather than shown empty.
+  // A comparison no claim speaks to directly (or only an absence claim states no RCT exists) still shows what each side
+  // rests on, from its own trials, in the comparison's setting. A comparison with nothing at all to show is dropped.
   let optionClaims: ReasoningClaim[] = [];
-  if (comparisons.length && !claims.length) {
+  if (comparisons.length && (!claims.length || claims.every((c) => c.kind === "absence"))) {
     const c0 = comparisons[0];
     const sameSetting = (c: ReasoningClaim) => c.cancer === c0.cancer && receptorOk(c.receptor) && phaseOk(c.phase) && strataOk(c)
       && (!c.phase || !c0.phase || c.phase.some((v) => c0.phase!.includes(v)));
@@ -523,7 +523,8 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     matched: { drugs: shown, trials: T, cancers: C },
     names,
     claims,
-    questions: claims.flatMap((c) => c.openQuestions).filter((id, i, a) => a.indexOf(id) === i && !claims.some((c) => c.id === id)).slice(0, 2).map((id) => p.byId.get(id)).filter((c): c is ReasoningClaim => !!c),
+    questions: claims.flatMap((c) => c.openQuestions).filter((id, i, a) => a.indexOf(id) === i && !claims.some((c) => c.id === id))
+      .map((id) => p.byId.get(id)).filter((c): c is ReasoningClaim => !!c && phaseOk(c.phase) && strataOk(c) && receptorOk(c.receptor)).slice(0, 2),
     ...(comparisons.length ? { comparison: comparisons[0] } : {}),
     ...(optionClaims.length && comparisons.length ? { optionClaims } : {}),
     ...(comparisons.length > 1 ? { otherComparisons: comparisons.slice(1, 1 + CARD_SETTINGS) } : {}),

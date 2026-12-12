@@ -783,7 +783,9 @@
    "hypothesisTest": {
     "pValue": 0.0018,
     "sidedness": "one-sided"
-   }
+   },
+   "id": "calgb-40603-pcr-breast-carboplatin",
+   "cohort": "calgb-40603-itt"
   },
   {
    "kind": "reported-percentage",
@@ -833,7 +835,9 @@
    "hypothesisTest": {
     "pValue": 0.0029,
     "sidedness": "one-sided"
-   }
+   },
+   "id": "calgb-40603-pcr-breast-axilla-carboplatin",
+   "cohort": "calgb-40603-itt"
   }
  ],
  "26863315": [
@@ -7340,7 +7344,9 @@
    "source": {
     "section": "abstract",
     "text": "168 [53%] of 316 patients vs 49 [31%] of 158, p<0·0001"
-   }
+   },
+   "id": "brightness-pcr-carbo-veliparib-vs-paclitaxel",
+   "cohort": "brightness-itt"
   },
   {
    "kind": "observed-proportion",
@@ -7368,7 +7374,9 @@
    "source": {
     "section": "abstract",
     "text": "168 [53%] of 316 patients vs 49 [31%] of 158, p<0·0001), but not compared with patients receiving paclitaxel plus carboplatin (92 [58%] of 160 patients, p=0·36"
-   }
+   },
+   "id": "brightness-pcr-carbo-veliparib-vs-carboplatin",
+   "cohort": "brightness-itt"
   },
   {
    "kind": "observed-proportion",
@@ -7390,7 +7398,9 @@
    "source": {
     "section": "abstract",
     "text": "grade 3 or 4 events overall were neutropenia (352 [56%] of 628 patients)"
-   }
+   },
+   "id": "brightness-grade34-neutropenia",
+   "cohort": "brightness-safety"
   },
   {
    "kind": "observed-proportion",
@@ -14818,7 +14828,10 @@
    "analysis": "secondary",
    "hypothesisTest": {
     "pValue": 0.006
-   }
+   },
+   "id": "bre12-158-ddfs-hr-ctdna",
+   "cohort": "bre12-158-ctdna-survival",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "landmark-rate",
@@ -14843,7 +14856,10 @@
     "section": "abstract",
     "text": "At 24 months, DDFS probability was 56% for ctDNA-positive patients compared with 81% for ctDNA-negative patients"
    },
-   "analysis": "secondary"
+   "analysis": "secondary",
+   "id": "bre12-158-ddfs-24m-ctdna",
+   "cohort": "bre12-158-ctdna-survival",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -14866,7 +14882,10 @@
    "analysis": "secondary",
    "hypothesisTest": {
     "pValue": 0.009
-   }
+   },
+   "id": "bre12-158-dfs-hr-ctdna",
+   "cohort": "bre12-158-ctdna-survival",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -14889,7 +14908,10 @@
    "analysis": "secondary",
    "hypothesisTest": {
     "pValue": 0.002
-   }
+   },
+   "id": "bre12-158-os-hr-ctdna",
+   "cohort": "bre12-158-ctdna-survival",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -22476,7 +22498,10 @@
    "hypothesisTest": {
     "pValue": 0.02,
     "relation": "equal"
-   }
+   },
+   "id": "brightness-efs-hr-carbo-veliparib-vs-paclitaxel",
+   "cohort": "brightness-itt",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -22500,7 +22525,10 @@
    "hypothesisTest": {
     "pValue": 0.62,
     "relation": "equal"
-   }
+   },
+   "id": "brightness-efs-hr-carbo-veliparib-vs-carboplatin",
+   "cohort": "brightness-itt",
+   "timeOrigin": "not-stated"
   },
   {
    "kind": "relative-effect",
@@ -22524,7 +22552,10 @@
    "hypothesisTest": {
     "pValue": 0.02,
     "relation": "equal"
-   }
+   },
+   "id": "brightness-efs-hr-carboplatin-vs-paclitaxel-posthoc",
+   "cohort": "brightness-itt",
+   "timeOrigin": "not-stated"
   }
  ],
  "35139274": [
@@ -31786,7 +31817,9 @@
    },
    "context": {
     "text": "At the time of the NeoPACT study design, pCR or EFS outcomes from other neoadjuvant chemoimmunotherapy studies were not yet available; thus, an arbitrary 15% absolute improvement in pCR (50% to 65%) over the historic chemotherapy control was set. The pCR improvement (compared with historical control) in our study was 8% and technically did not reach the 15% targeted effect size."
-   }
+   },
+   "id": "neopact-pcr-rate",
+   "cohort": "neopact-pcr-evaluable"
   },
   {
    "kind": "reported-percentage",
@@ -31874,7 +31907,10 @@
    },
    "context": {
     "text": "At a median follow-up of 27.4 months"
-   }
+   },
+   "id": "neopact-efs-3y-itt",
+   "cohort": "neopact-eligible",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "landmark-rate",
@@ -31919,7 +31955,10 @@
    },
    "context": {
     "text": "At a median follow-up of 27.4 months"
-   }
+   },
+   "id": "neopact-efs-3y-by-response",
+   "cohort": "neopact-eligible",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "relative-effect",
@@ -32173,7 +32212,9 @@
      "denominator": 115
     }
    ],
-   "analysisSet": "safety"
+   "analysisSet": "safety",
+   "id": "neopact-grade3-trae",
+   "cohort": "neopact-eligible"
   },
   {
    "kind": "reported-percentage",
@@ -32194,7 +32235,9 @@
      "percent": 3.5
     }
    ],
-   "analysisSet": "safety"
+   "analysisSet": "safety",
+   "id": "neopact-grade3-immune-adverse-events",
+   "cohort": "neopact-eligible"
   },
   {
    "kind": "model-discrimination",
@@ -32415,7 +32458,10 @@
    },
    "context": {
     "text": "At a median follow-up of 27.4 months"
-   }
+   },
+   "id": "neopact-os-3y-itt",
+   "cohort": "neopact-eligible",
+   "timeOrigin": "diagnosis"
   },
   {
    "kind": "landmark-rate",

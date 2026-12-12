@@ -1,6 +1,8 @@
 import type { ClaimInput, Cohort, Defeater, ModelInputInput, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { bindings } from "./bindings";
+import { perioperativeBindings } from "./bindings-perioperative";
+import { perioperativeDefeaters } from "./defeaters-perioperative";
 import { claims } from "./claims";
 import { cohorts } from "./cohorts";
 import { decisions } from "./decision";
@@ -26,8 +28,8 @@ export const tnbcResidual: {
   claims,
   inputs,
   decisions,
-  defeaters,
-  bindings,
+  defeaters: [...defeaters, ...perioperativeDefeaters],
+  bindings: [...bindings, ...perioperativeBindings],
   cohorts,
   /** The cards of the decision tool for triple-negative disease after chemotherapy, and the claims each rests on. */
   consumers: [

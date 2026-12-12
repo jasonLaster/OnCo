@@ -559,9 +559,7 @@ const byAxis = <T>(f: (axis: Axis) => T) => Object.fromEntries(axes.map(a => [a,
 // The second component is the one-based phrasing number. These remain
 // failures in every score. Only a known symptom on the same probe is allowed.
 const knownDefects = new Set([
-  "Q3.2 card missing expected evidence", "Q4.1 card missing expected trial", "Q4.2 card missing expected evidence",
-  "Q5.1 card missing expected evidence", "Q5.2 card missing expected evidence",
-  "Q11.2 card missing expected evidence", "Q15.1 wrong drug", "Q15.2 card missing expected evidence",
+  "Q5.2 card missing expected evidence", "Q11.2 card missing expected evidence", "Q15.1 wrong drug",
 ]);
 
 export function runRealWorldEval() {

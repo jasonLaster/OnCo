@@ -1,0 +1,1131 @@
+{
+ "31095287": [
+  {
+   "kind": "reported-percentage",
+   "id": "geparnuevo-pcr-rate-itt-2019",
+   "cohort": "geparnuevo-itt",
+   "endpoint": "Pathological complete response (ypT0 ypN0)",
+   "endpointType": "surrogate",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Durvalumab plus chemotherapy",
+     "percent": 53.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 42.5,
+      "upper": 61.4
+     }
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 44.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33.5,
+      "upper": 55.3
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.287,
+    "relation": "equal",
+    "test": "unadjusted continuity corrected chi-squared"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "pCR rate with durvalumab was 53.4% (95% CI 42.5% to 61.4%) versus placebo 44.2% (95% CI 33.5% to 55.3%; unadjusted continuity corrected χ2P = 0.287), corresponding to OR = 1.45 (95% CI 0.80-2.63, unadjusted Wald P = 0.224)."
+   },
+   "context": {
+    "text": "A total of 174 patients were randomised, 117 participated in the window-phase."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "id": "geparnuevo-pcr-or-itt-2019",
+   "cohort": "geparnuevo-itt",
+   "endpoint": "Pathological complete response (ypT0 ypN0)",
+   "endpointType": "surrogate",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "group": "Durvalumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 1.45,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.8,
+    "upper": 2.63
+   },
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.224,
+    "relation": "equal",
+    "test": "unadjusted Wald"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "pCR rate with durvalumab was 53.4% (95% CI 42.5% to 61.4%) versus placebo 44.2% (95% CI 33.5% to 55.3%; unadjusted continuity corrected χ2P = 0.287), corresponding to OR = 1.45 (95% CI 0.80-2.63, unadjusted Wald P = 0.224)."
+   },
+   "context": {
+    "text": "A total of 174 patients were randomised, 117 participated in the window-phase."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "id": "geparnuevo-pcr-or-window-cohort-2019",
+   "cohort": "geparnuevo-window-phase",
+   "endpoint": "Pathological complete response (ypT0 ypN0)",
+   "endpointType": "surrogate",
+   "population": "GeparNuevo patients who took part in the window phase (durvalumab or placebo alone before chemotherapy)",
+   "groupBasis": "assigned-treatment",
+   "subgroup": {
+    "definition": "Patients who participated in the window phase",
+    "basis": "received-treatment",
+    "containedIn": "GeparNuevo randomised patients"
+   },
+   "group": "Durvalumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 2.22,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.06,
+    "upper": 4.64
+   },
+   "hypothesisTest": {
+    "pValue": 0.035,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab effect was seen only in the window cohort (pCR 61.0% versus 41.4%, OR = 2.22, 95% CI 1.06-4.64, P = 0.035; interaction P = 0.048)."
+   },
+   "context": {
+    "text": "A total of 174 patients were randomised, 117 participated in the window-phase."
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "id": "geparnuevo-pcr-window-interaction-2019",
+   "cohort": "geparnuevo-itt",
+   "endpoint": "Pathological complete response (ypT0 ypN0)",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Durvalumab versus placebo, each with chemotherapy",
+   "modifier": "Participation in the window phase (durvalumab or placebo alone before chemotherapy)",
+   "strata": [
+    "Window phase",
+    "No window phase"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.048,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Durvalumab effect was seen only in the window cohort (pCR 61.0% versus 41.4%, OR = 2.22, 95% CI 1.06-4.64, P = 0.035; interaction P = 0.048)."
+   },
+   "context": {
+    "text": "A total of 174 patients were randomised, 117 participated in the window-phase."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "geparnuevo-thyroid-irae-any-grade-2019",
+   "cohort": "geparnuevo-itt",
+   "endpoint": "Thyroid dysfunction, any grade (the most common immune-related adverse event)",
+   "endpointType": "safety",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer; the abstract does not say which arm the percentage counts",
+   "groupBasis": "single-group",
+   "assessment": "During the trial; timing not stated in the abstract",
+   "groups": [
+    {
+     "group": "Patients with thyroid dysfunction, arm not stated in the abstract",
+     "percent": 47
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common immune-related adverse events were thyroid dysfunction any grade in 47%."
+   }
+  }
+ ],
+ "42008768": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "geparnuevo-idfs-hr-itt-2026",
+   "cohort": "geparnuevo-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Defined by the STEEP criteria",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Durvalumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.32,
+    "upper": 0.99
+   },
+   "hypothesisTest": {
+    "pValue": 0.0431,
+    "relation": "equal",
+    "test": "stratified log-rank"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "stromal tumour-infiltrating lymphocytes at baseline"
+    ]
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 86.4,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "supersedes": "geparnuevo-idfs-hr-itt",
+   "source": {
+    "section": "abstract",
+    "text": "invasive disease-free survival (iDFS; hazard ratio [HR], 0.56 [95% CI, 0.32 to 0.99]; stratified log-rank P = .0431), but also distant disease-free survival (DDFS; HR, 0.41 [95% CI, 0.21 to 0.80]; P = .0069) and overall survival (OS; HR, 0.33 [95% CI, 0.14 to 0.79]; P = .0085)."
+   },
+   "context": {
+    "text": "With 86.4 months of median follow-up compared with the previously reported 43.7 months, durvalumab showed sustained significant improvements in long-term outcomes as defined by STEEP compared with placebo regarding not only invasive disease-free survival"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "geparnuevo-ddfs-hr-itt-2026",
+   "cohort": "geparnuevo-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Distant disease-free survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Defined by the STEEP criteria",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Durvalumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.21,
+    "upper": 0.8
+   },
+   "hypothesisTest": {
+    "pValue": 0.0069,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "stromal tumour-infiltrating lymphocytes at baseline"
+    ]
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 86.4,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "supersedes": "geparnuevo-ddfs-hr-itt",
+   "source": {
+    "section": "abstract",
+    "text": "invasive disease-free survival (iDFS; hazard ratio [HR], 0.56 [95% CI, 0.32 to 0.99]; stratified log-rank P = .0431), but also distant disease-free survival (DDFS; HR, 0.41 [95% CI, 0.21 to 0.80]; P = .0069) and overall survival (OS; HR, 0.33 [95% CI, 0.14 to 0.79]; P = .0085)."
+   },
+   "context": {
+    "text": "With 86.4 months of median follow-up compared with the previously reported 43.7 months, durvalumab showed sustained significant improvements in long-term outcomes as defined by STEEP compared with placebo regarding not only invasive disease-free survival"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "geparnuevo-os-hr-itt-2026",
+   "cohort": "geparnuevo-itt",
+   "timeOrigin": "not-stated",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "endpointDefinition": "Defined by the STEEP criteria",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "group": "Durvalumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.14,
+    "upper": 0.79
+   },
+   "hypothesisTest": {
+    "pValue": 0.0085,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "model": {
+    "type": "cox",
+    "stratifiedBy": [
+     "stromal tumour-infiltrating lymphocytes at baseline"
+    ]
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 86.4,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "supersedes": "geparnuevo-os-hr-itt",
+   "source": {
+    "section": "abstract",
+    "text": "invasive disease-free survival (iDFS; hazard ratio [HR], 0.56 [95% CI, 0.32 to 0.99]; stratified log-rank P = .0431), but also distant disease-free survival (DDFS; HR, 0.41 [95% CI, 0.21 to 0.80]; P = .0069) and overall survival (OS; HR, 0.33 [95% CI, 0.14 to 0.79]; P = .0085)."
+   },
+   "context": {
+    "text": "With 86.4 months of median follow-up compared with the previously reported 43.7 months, durvalumab showed sustained significant improvements in long-term outcomes as defined by STEEP compared with placebo regarding not only invasive disease-free survival"
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "geparnuevo-idfs-hr-node-positive-2026",
+   "cohort": "geparnuevo-node-positive",
+   "timeOrigin": "not-stated",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "clinical",
+   "population": "GeparNuevo patients with nodal involvement at baseline",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Nodal involvement at baseline",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "GeparNuevo randomised patients"
+   },
+   "group": "Durvalumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.144,
+    "upper": 0.771
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 86.4,
+    "unit": "months",
+    "method": "not-stated"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In exploratory subgroup analysis, patients with nodal involvement at baseline demonstrated a greater iDFS benefit (HR, 0.33 [95% CI, 0.144 to 0.771]; P = .01; Pinteraction = 0.045)."
+   },
+   "context": {
+    "text": "With 86.4 months of median follow-up compared with the previously reported 43.7 months, durvalumab showed sustained significant improvements in long-term outcomes as defined by STEEP compared with placebo regarding not only invasive disease-free survival"
+   }
+  },
+  {
+   "kind": "interaction-test",
+   "id": "geparnuevo-idfs-nodal-interaction-2026",
+   "cohort": "geparnuevo-itt",
+   "endpoint": "Invasive disease-free survival",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "contrast": "Durvalumab versus placebo, each with chemotherapy",
+   "modifier": "Nodal involvement at baseline",
+   "strata": [
+    "Node-positive",
+    "Node-negative"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.045,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In exploratory subgroup analysis, patients with nodal involvement at baseline demonstrated a greater iDFS benefit (HR, 0.33 [95% CI, 0.144 to 0.771]; P = .01; Pinteraction = 0.045)."
+   },
+   "context": {
+    "text": "With 86.4 months of median follow-up compared with the previously reported 43.7 months, durvalumab showed sustained significant improvements in long-term outcomes as defined by STEEP compared with placebo regarding not only invasive disease-free survival"
+   }
+  },
+  {
+   "kind": "effect-modification-claim",
+   "id": "geparnuevo-no-adjuvant-continuation-any-response-2026",
+   "cohort": "geparnuevo-itt",
+   "endpoint": "Long-term survival outcomes (invasive disease-free, distant disease-free and overall survival)",
+   "endpointType": "clinical",
+   "population": "GeparNuevo randomised patients with cT1b-cT4a-d triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "contrast": "Durvalumab versus placebo with neoadjuvant chemotherapy, with no adjuvant continuation of the checkpoint inhibitor",
+   "modifier": "Extent of pathologic response",
+   "modifierBasis": "observed-outcome",
+   "strata": [
+    "Pathological complete response",
+    "Residual disease"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "numbersIn": "Not given in the abstract",
+   "source": {
+    "section": "abstract",
+    "text": "Hence, adding durvalumab to dose-dense NACT without adjuvant continuation of checkpoint inhibition improved long-term survival outcomes, irrespective of the extent of pathologic response."
+   }
+  }
+ ],
+ "31369045": [
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "garcia-murillas-rfs-hr-ctdna-during-followup",
+   "cohort": "garcia-murillas-main",
+   "timeOrigin": "not-stated",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "clinical",
+   "population": "Women with early-stage breast cancer of any hormone receptor and ERBB2 status, treated with neoadjuvant chemotherapy then surgery or surgery then adjuvant chemotherapy, at 5 UK centres, main cohort with mutations identified",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA detected during follow-up",
+   "referenceGroup": "ctDNA not detected",
+   "estimate": 25.2,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 6.7,
+    "upper": 95.6
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysis": "primary",
+   "model": {
+    "type": "cox"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 35.5,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 27.9,
+     "upper": 43.0
+    },
+    "method": "not-stated"
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "associated"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the main cohort of 101 female patients (mean [SD] age, 54 [11] years) with a median follow-up of 35.5 months (interquartile range, 27.9-43.0 months), detection of ctDNA during follow-up was associated with relapse (hazard ratio, 25.2; 95% CI, 6.7-95.6; P < .001)."
+   }
+  },
+  {
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "id": "garcia-murillas-rfs-hr-ctdna-at-diagnosis",
+   "cohort": "garcia-murillas-main",
+   "timeOrigin": "not-stated",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "clinical",
+   "population": "Women with early-stage breast cancer of any hormone receptor and ERBB2 status, treated with neoadjuvant chemotherapy then surgery or surgery then adjuvant chemotherapy, at 5 UK centres, main cohort with mutations identified",
+   "groupBasis": "measured-characteristic",
+   "group": "ctDNA detected at diagnosis, before any treatment",
+   "referenceGroup": "ctDNA not detected at diagnosis",
+   "estimate": 5.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.2,
+    "upper": 27.1
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "equal"
+   },
+   "model": {
+    "type": "cox"
+   },
+   "biomarkerRole": {
+    "supports": "prognostic",
+    "describedAs": "associated"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Detection of ctDNA at diagnosis, before any treatment, was also associated with relapse-free survival (hazard ratio, 5.8; 95% CI, 1.2-27.1; P = .01)."
+   },
+   "context": {
+    "text": "In the main cohort of 101 female patients (mean [SD] age, 54 [11] years) with a median follow-up of 35.5 months (interquartile range, 27.9-43.0 months), detection of ctDNA during follow-up was associated with relapse (hazard ratio, 25.2; 95% CI, 6.7-95.6; P < .001)."
+   }
+  },
+  {
+   "kind": "continuous-summary",
+   "id": "garcia-murillas-ctdna-lead-time-combined",
+   "cohort": "garcia-murillas-combined",
+   "timeOrigin": "not-stated",
+   "endpoint": "Lead time of ctDNA detection over clinical relapse",
+   "endpointType": "biomarker",
+   "population": "Women with early-stage breast cancer of any hormone receptor and ERBB2 status, treated with neoadjuvant chemotherapy then surgery or surgery then adjuvant chemotherapy, at 5 UK centres, combined cohort of 144 patients",
+   "groupBasis": "single-group",
+   "measure": "Lead time of ctDNA detection compared with clinical relapse",
+   "measureUnit": "months",
+   "groups": [
+    {
+     "group": "Patients with ctDNA detection and later clinical relapse",
+     "summary": {
+      "statistic": "median",
+      "value": 10.7,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 8.1,
+       "upper": 19.1
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "In the combined cohort, ctDNA detection had a median lead time of 10.7 months (95% CI, 8.1-19.1 months) compared with clinical relapse and was associated with relapse in all breast cancer subtypes."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "garcia-murillas-extracranial-relapse-detected",
+   "cohort": "garcia-murillas-relapse-sites",
+   "endpoint": "ctDNA detection of distant extracranial metastatic relapse",
+   "endpointType": "biomarker",
+   "population": "Patients with distant extracranial metastatic relapse in the study",
+   "groupBasis": "single-group",
+   "assessment": "Before or at relapse; timing not stated in the abstract",
+   "groups": [
+    {
+     "group": "Extracranial metastatic relapse",
+     "numerator": 22,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Distant extracranial metastatic relapse was detected by ctDNA in 22 of 23 patients (96%). Brain-only metastasis was less commonly detected by ctDNA (1 of 6 patients [17%]), suggesting relapse sites less readily detectable by ctDNA analysis."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "garcia-murillas-brain-only-relapse-detected",
+   "cohort": "garcia-murillas-relapse-sites",
+   "endpoint": "ctDNA detection of brain-only metastatic relapse",
+   "endpointType": "biomarker",
+   "population": "Patients with brain-only metastatic relapse in the study",
+   "groupBasis": "single-group",
+   "assessment": "Before or at relapse; timing not stated in the abstract",
+   "groups": [
+    {
+     "group": "Brain-only metastatic relapse",
+     "numerator": 1,
+     "denominator": 6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Distant extracranial metastatic relapse was detected by ctDNA in 22 of 23 patients (96%). Brain-only metastasis was less commonly detected by ctDNA (1 of 6 patients [17%]), suggesting relapse sites less readily detectable by ctDNA analysis."
+   }
+  }
+ ],
+ "36423745": [
+  {
+   "kind": "observed-proportion",
+   "id": "c-trak-tn-sustained-clearance-on-pembrolizumab",
+   "cohort": "c-trak-tn-pembrolizumab-started",
+   "endpoint": "Sustained ctDNA clearance on pembrolizumab",
+   "endpointType": "biomarker",
+   "population": "ctDNA-positive patients who commenced pembrolizumab in c-TRAK TN",
+   "groupBasis": "single-group",
+   "analysis": "co-primary",
+   "assessment": "On pembrolizumab; timing not stated in the abstract",
+   "groups": [
+    {
+     "group": "Pembrolizumab started",
+     "numerator": 0,
+     "denominator": 5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of the five patients who commenced pembrolizumab, none achieved sustained ctDNA clearance."
+   }
+  },
+  {
+   "kind": "event-count",
+   "id": "c-trak-tn-relapse-without-prior-ctdna",
+   "cohort": "c-trak-tn-surveillance",
+   "endpoint": "Relapse without prior ctDNA detection",
+   "endpointType": "clinical",
+   "population": "Patients in ctDNA surveillance who relapsed with no ctDNA detected beforehand",
+   "groupBasis": "single-group",
+   "groups": [
+    {
+     "group": "Relapsed without prior ctDNA detection",
+     "events": 7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Seven patients relapsed without prior ctDNA detection."
+   }
+  }
+ ],
+ "32275467": [
+  {
+   "kind": "landmark-rate",
+   "id": "cbcsg010-os-5y-mitt",
+   "cohort": "cbcsg010-mitt",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "population": "Women with early TNBC after definitive surgery (China), adjuvant chemotherapy with or without concurrent capecitabine",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "XT-XEC (capecitabine-containing)",
+     "percent": 93.3
+    },
+    {
+     "group": "T-FEC",
+     "percent": 90.7
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Five-year overall survival rates were numerically higher but not significantly improved (capecitabine, 93.3%; control, 90.7%)."
+   },
+   "context": {
+    "text": "Median follow-up was 67 months."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cbcsg010-hand-foot-grade3",
+   "cohort": "cbcsg010-mitt",
+   "endpoint": "Grade 3 or higher hand-foot syndrome",
+   "endpointType": "safety",
+   "population": "Women with early TNBC after definitive surgery (China), adjuvant chemotherapy with or without concurrent capecitabine",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment; timing not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "XT-XEC (capecitabine-containing)",
+     "percent": 8.4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Overall, 39.1% of patients had capecitabine dose reductions, and 8.4% reported grade ≥ 3 hand-foot syndrome."
+   }
+  },
+  {
+   "kind": "reported-percentage",
+   "id": "cbcsg010-grade3-neutropenia",
+   "cohort": "cbcsg010-mitt",
+   "endpoint": "Grade 3 or higher neutropenia",
+   "endpointType": "safety",
+   "population": "Women with early TNBC after definitive surgery (China), adjuvant chemotherapy with or without concurrent capecitabine",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment; timing not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "XT-XEC (capecitabine-containing)",
+     "percent": 45.8,
+     "numerator": 136
+    },
+    {
+     "group": "T-FEC",
+     "percent": 41.0,
+     "numerator": 118
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most common grade ≥ 3 hematologic toxicities were neutropenia (capecitabine, 136 [45.8%]; control, 118 [41.0%]) and febrile neutropenia (capecitabine, 50 [16.8%]; control, 46 [16.0%])."
+   }
+  }
+ ],
+ "38913881": [
+  {
+   "kind": "score-difference",
+   "id": "keynote-522-qol-ghs-diff-neoadjuvant-wk21",
+   "cohort": "keynote-522-pro-neoadjuvant",
+   "endpoint": "Global health status/quality of life, difference in least-squares mean change from baseline, neoadjuvant phase",
+   "endpointType": "patient-reported",
+   "population": "Patients with early-stage triple-negative breast cancer in the KEYNOTE-522 patient-reported outcome analysis set, neoadjuvant phase",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "instrument": "EORTC QLQ-C30 global health status/quality of life",
+   "measureUnit": "points",
+   "timepoint": "Week 21",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "groupSizes": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "n": 762
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "n": 383
+    }
+   ],
+   "difference": -1.04,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -3.46,
+    "upper": 1.38
+   },
+   "model": {
+    "type": "longitudinal model"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the neoadjuvant phase, between-group differences (pembrolizumab plus chemotherapy [n = 762] vs placebo plus chemotherapy [n = 383]) in LS mean change from baseline to week 21 in QLQ-C30 global health status/quality of life (GHS/QoL), emotional functioning, and physical functioning were -1.04 (95% confidence interval = -3.46 to 1.38), -0.69 (95% CI = -3.13 to 1.75), and -2.85 (95% CI = -5.11 to -0.60), respectively."
+   },
+   "context": {
+    "text": "Between-group differences in least squares (LS) mean change from baseline (day 1 of cycle 1 in both neoadjuvant and adjuvant phases) to the prespecified latest time point with at least 60% completion and at least 80% compliance were assessed using a longitudinal model (no alpha error assigned)."
+   }
+  },
+  {
+   "kind": "score-difference",
+   "id": "keynote-522-qol-physical-diff-neoadjuvant-wk21",
+   "cohort": "keynote-522-pro-neoadjuvant",
+   "endpoint": "Physical functioning, difference in least-squares mean change from baseline, neoadjuvant phase",
+   "endpointType": "patient-reported",
+   "population": "Patients with early-stage triple-negative breast cancer in the KEYNOTE-522 patient-reported outcome analysis set, neoadjuvant phase",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "instrument": "EORTC QLQ-C30 physical functioning",
+   "measureUnit": "points",
+   "timepoint": "Week 21",
+   "group": "Pembrolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "groupSizes": [
+    {
+     "group": "Pembrolizumab plus chemotherapy",
+     "n": 762
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "n": 383
+    }
+   ],
+   "difference": -2.85,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -5.11,
+    "upper": -0.6
+   },
+   "model": {
+    "type": "longitudinal model"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the neoadjuvant phase, between-group differences (pembrolizumab plus chemotherapy [n = 762] vs placebo plus chemotherapy [n = 383]) in LS mean change from baseline to week 21 in QLQ-C30 global health status/quality of life (GHS/QoL), emotional functioning, and physical functioning were -1.04 (95% confidence interval = -3.46 to 1.38), -0.69 (95% CI = -3.13 to 1.75), and -2.85 (95% CI = -5.11 to -0.60), respectively."
+   },
+   "context": {
+    "text": "Between-group differences in least squares (LS) mean change from baseline (day 1 of cycle 1 in both neoadjuvant and adjuvant phases) to the prespecified latest time point with at least 60% completion and at least 80% compliance were assessed using a longitudinal model (no alpha error assigned)."
+   }
+  },
+  {
+   "kind": "score-difference",
+   "id": "keynote-522-qol-ghs-diff-adjuvant-wk24",
+   "cohort": "keynote-522-pro-adjuvant",
+   "endpoint": "Global health status/quality of life, difference in least-squares mean change from baseline, adjuvant phase",
+   "endpointType": "patient-reported",
+   "population": "Patients with early-stage triple-negative breast cancer in the KEYNOTE-522 patient-reported outcome analysis set, adjuvant phase",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "instrument": "EORTC QLQ-C30 global health status/quality of life",
+   "measureUnit": "points",
+   "timepoint": "Week 24",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "groupSizes": [
+    {
+     "group": "Pembrolizumab",
+     "n": 539
+    },
+    {
+     "group": "Placebo",
+     "n": 308
+    }
+   ],
+   "difference": -0.41,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -2.6,
+    "upper": 1.77
+   },
+   "model": {
+    "type": "longitudinal model"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the adjuvant phase, between-group differences (pembrolizumab [n = 539] vs placebo [n = 308]) in LS mean change from baseline to week 24 were -0.41 (95% CI = -2.60 to 1.77), -0.60 (95% CI = -2.99 to 1.79), and -1.57 (95% CI = -3.36 to 0.21)."
+   },
+   "context": {
+    "text": "Between-group differences in least squares (LS) mean change from baseline (day 1 of cycle 1 in both neoadjuvant and adjuvant phases) to the prespecified latest time point with at least 60% completion and at least 80% compliance were assessed using a longitudinal model (no alpha error assigned)."
+   }
+  },
+  {
+   "kind": "score-difference",
+   "id": "keynote-522-qol-physical-diff-adjuvant-wk24",
+   "cohort": "keynote-522-pro-adjuvant",
+   "endpoint": "Physical functioning, difference in least-squares mean change from baseline, adjuvant phase",
+   "endpointType": "patient-reported",
+   "population": "Patients with early-stage triple-negative breast cancer in the KEYNOTE-522 patient-reported outcome analysis set, adjuvant phase",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "instrument": "EORTC QLQ-C30 physical functioning",
+   "measureUnit": "points",
+   "timepoint": "Week 24",
+   "group": "Pembrolizumab",
+   "referenceGroup": "Placebo",
+   "groupSizes": [
+    {
+     "group": "Pembrolizumab",
+     "n": 539
+    },
+    {
+     "group": "Placebo",
+     "n": 308
+    }
+   ],
+   "difference": -1.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": -3.36,
+    "upper": 0.21
+   },
+   "model": {
+    "type": "longitudinal model"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the adjuvant phase, between-group differences (pembrolizumab [n = 539] vs placebo [n = 308]) in LS mean change from baseline to week 24 were -0.41 (95% CI = -2.60 to 1.77), -0.60 (95% CI = -2.99 to 1.79), and -1.57 (95% CI = -3.36 to 0.21)."
+   },
+   "context": {
+    "text": "Between-group differences in least squares (LS) mean change from baseline (day 1 of cycle 1 in both neoadjuvant and adjuvant phases) to the prespecified latest time point with at least 60% completion and at least 80% compliance were assessed using a longitudinal model (no alpha error assigned)."
+   }
+  }
+ ],
+ "39388649": [
+  {
+   "kind": "observed-proportion",
+   "id": "rw-two-centre-irae-any-grade",
+   "cohort": "rw-two-centre-pembrolizumab-tnbc",
+   "endpoint": "Any immune-related adverse event",
+   "endpointType": "safety",
+   "population": "Patients with early TNBC given pembrolizumab with chemotherapy in 2021 to 2023 at a comprehensive cancer centre and a community hospital in the United States, excluding trial participants",
+   "groupBasis": "received-treatment",
+   "assessment": "Retrospective review; follow-up not stated in the abstract",
+   "groups": [
+    {
+     "group": "Pembrolizumab with chemotherapy",
+     "numerator": 80,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Eighty patients (34%) developed 100 separate irAEs."
+   },
+   "context": {
+    "text": "We identified 233 patients with a median age of 51 years, 62% had stage II TNBC, 35% had stage III TNBC, 25% were Hispanic, 21% were Black, and 42% were White."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "rw-two-centre-irae-pembrolizumab-discontinued",
+   "cohort": "rw-two-centre-pembrolizumab-tnbc",
+   "endpoint": "Discontinued pembrolizumab because of an immune-related adverse event",
+   "endpointType": "safety",
+   "population": "Patients with early TNBC given pembrolizumab with chemotherapy in 2021 to 2023 at a comprehensive cancer centre and a community hospital in the United States, excluding trial participants",
+   "groupBasis": "received-treatment",
+   "assessment": "Retrospective review; follow-up not stated in the abstract",
+   "groups": [
+    {
+     "group": "Pembrolizumab with chemotherapy",
+     "numerator": 32,
+     "denominator": 233
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "45 required systemic steroids, 16 required additional immunosuppressive therapy, and 32 patients discontinued pembrolizumab because of irAEs."
+   },
+   "context": {
+    "text": "We identified 233 patients with a median age of 51 years, 62% had stage II TNBC, 35% had stage III TNBC, 25% were Hispanic, 21% were Black, and 42% were White."
+   }
+  },
+  {
+   "kind": "event-count",
+   "id": "rw-two-centre-grade3-irae-events",
+   "cohort": "rw-two-centre-pembrolizumab-tnbc",
+   "endpoint": "Grade 3 or higher immune-related adverse events, counted as events, not patients",
+   "endpointType": "safety",
+   "population": "Patients with early TNBC given pembrolizumab with chemotherapy in 2021 to 2023 at a comprehensive cancer centre and a community hospital in the United States, excluding trial participants",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab with chemotherapy",
+     "events": 26
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "there were 26 grade ≥3 irAEs, which all resulted in hospitalization, the most common being GI (13 instances)"
+   }
+  },
+  {
+   "kind": "event-count",
+   "id": "rw-two-centre-irae-unresolved-at-last-followup",
+   "cohort": "rw-two-centre-pembrolizumab-tnbc",
+   "endpoint": "Immune-related adverse events unresolved at last follow-up, counted as events, not patients",
+   "endpointType": "safety",
+   "population": "Patients with early TNBC given pembrolizumab with chemotherapy in 2021 to 2023 at a comprehensive cancer centre and a community hospital in the United States, excluding trial participants",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab with chemotherapy",
+     "events": 67
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Most (67 instances) irAEs were unresolved at the time of last follow-up, but 55% (37/67) had improved to grade 1."
+   }
+  },
+  {
+   "kind": "event-count",
+   "id": "rw-two-centre-colitis-deaths",
+   "cohort": "rw-two-centre-pembrolizumab-tnbc",
+   "endpoint": "Deaths after immune-related colitis",
+   "endpointType": "safety",
+   "population": "Patients with early TNBC given pembrolizumab with chemotherapy in 2021 to 2023 at a comprehensive cancer centre and a community hospital in the United States, excluding trial participants",
+   "groupBasis": "received-treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab with chemotherapy",
+     "events": 2
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Two patients who developed colitis eventually died due to complications."
+   }
+  }
+ ],
+ "40240201": [
+  {
+   "kind": "observed-proportion",
+   "id": "neo-real-irae-any-grade",
+   "cohort": "neo-real-irae-cohort",
+   "endpoint": "Any immune-related adverse event",
+   "endpointType": "safety",
+   "population": "Patients treated with neoadjuvant pembrolizumab plus chemotherapy for early-stage TNBC at ten Brazilian cancer centres (Neo-Real/GBECAM0123)",
+   "groupBasis": "received-treatment",
+   "assessment": "During neoadjuvant and adjuvant pembrolizumab; follow-up not stated in the abstract",
+   "groups": [
+    {
+     "group": "Pembrolizumab with chemotherapy",
+     "numerator": 114,
+     "denominator": 368
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Overall, 31 % of patients (n = 114) presented with any grade irAEs."
+   },
+   "context": {
+    "text": "A total of 368 patients were included."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "neo-real-irae-grade3-or-higher",
+   "cohort": "neo-real-irae-cohort",
+   "endpoint": "Grade 3 or higher immune-related adverse event",
+   "endpointType": "safety",
+   "population": "Patients treated with neoadjuvant pembrolizumab plus chemotherapy for early-stage TNBC at ten Brazilian cancer centres (Neo-Real/GBECAM0123)",
+   "groupBasis": "received-treatment",
+   "assessment": "During neoadjuvant and adjuvant pembrolizumab; follow-up not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab with chemotherapy",
+     "numerator": 50,
+     "denominator": 368
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "A total of 50 patients (13.6 %) experienced grade ≥3 irAEs, predominantly gastrointestinal (32 %)."
+   },
+   "context": {
+    "text": "A total of 368 patients were included."
+   }
+  }
+ ],
+ "42085641": [
+  {
+   "kind": "observed-proportion",
+   "id": "us-19-site-irae-any-grade",
+   "cohort": "us-19-site-kn522-regimen",
+   "endpoint": "Any immune-related adverse event",
+   "endpointType": "safety",
+   "population": "Patients at 19 United States sites who received at least one dose of the KEYNOTE-522 regimen (chemotherapy and pembrolizumab) for early-stage TNBC",
+   "groupBasis": "received-treatment",
+   "assessment": "Retrospective review; follow-up not stated in the abstract",
+   "groups": [
+    {
+     "group": "KEYNOTE-522 regimen",
+     "numerator": 388,
+     "denominator": 675
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Immune-related adverse events (irAEs) were observed in 388 (57.5%) patients and grade 3+ irAEs were observed in 176 (26.1%) patients."
+   },
+   "context": {
+    "text": "675 patients from 19 sites in the United States who received chemotherapy and pembrolizumab for early-stage TNBC were included."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "us-19-site-irae-grade3-or-higher",
+   "cohort": "us-19-site-kn522-regimen",
+   "endpoint": "Grade 3 or higher immune-related adverse event",
+   "endpointType": "safety",
+   "population": "Patients at 19 United States sites who received at least one dose of the KEYNOTE-522 regimen (chemotherapy and pembrolizumab) for early-stage TNBC",
+   "groupBasis": "received-treatment",
+   "assessment": "Retrospective review; follow-up not stated in the abstract",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "KEYNOTE-522 regimen",
+     "numerator": 176,
+     "denominator": 675
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Immune-related adverse events (irAEs) were observed in 388 (57.5%) patients and grade 3+ irAEs were observed in 176 (26.1%) patients."
+   },
+   "context": {
+    "text": "675 patients from 19 sites in the United States who received chemotherapy and pembrolizumab for early-stage TNBC were included."
+   }
+  }
+ ],
+ "33764387": [
+  {
+   "kind": "observed-proportion",
+   "id": "melanoma-adjuvant-anti-pd1-chronic-irae",
+   "cohort": "melanoma-adjuvant-anti-pd1-cohort",
+   "timeOrigin": "not-stated",
+   "endpoint": "Chronic immune-related adverse event",
+   "endpointDefinition": "Immune-related adverse events persisting at least 12 weeks after therapy cessation",
+   "endpointType": "safety",
+   "population": "Patients with resected stage III or IV melanoma treated with adjuvant anti-PD-1 at 8 academic centres in the United States and Australia, 2015 to 2020",
+   "groupBasis": "received-treatment",
+   "assessment": "At least 12 weeks after anti-PD-1 discontinuation",
+   "groups": [
+    {
+     "group": "Adjuvant anti-PD-1",
+     "numerator": 167,
+     "denominator": 387
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Chronic irAEs, defined as those that persisted beyond 12 weeks of anti-PD-1 discontinuation, developed in 167 (43.2%) patients, of which most (n = 161; 96.4%) were mild (grade 1 or 2) and most persisted until last available follow-up (n = 143; 85.6%)."
+   },
+   "context": {
+    "text": "Among 387 patients, the median (range) age was 63 (17-88) years, and 235 (60.7%) were male."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "melanoma-adjuvant-anti-pd1-chronic-irae-persisting",
+   "cohort": "melanoma-adjuvant-anti-pd1-chronic",
+   "timeOrigin": "not-stated",
+   "endpoint": "Chronic immune-related adverse events persisting until last available follow-up",
+   "endpointType": "safety",
+   "population": "Patients with a chronic immune-related adverse event after adjuvant anti-PD-1 for melanoma",
+   "groupBasis": "received-treatment",
+   "assessment": "At last available follow-up",
+   "groups": [
+    {
+     "group": "Patients with chronic immune-related adverse events",
+     "numerator": 143,
+     "denominator": 167
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Chronic irAEs, defined as those that persisted beyond 12 weeks of anti-PD-1 discontinuation, developed in 167 (43.2%) patients, of which most (n = 161; 96.4%) were mild (grade 1 or 2) and most persisted until last available follow-up (n = 143; 85.6%)."
+   }
+  },
+  {
+   "kind": "observed-proportion",
+   "id": "melanoma-adjuvant-anti-pd1-acute-irae",
+   "cohort": "melanoma-adjuvant-anti-pd1-cohort",
+   "endpoint": "Any acute immune-related adverse event",
+   "endpointDefinition": "Immune-related adverse events arising during treatment with anti-PD-1",
+   "endpointType": "safety",
+   "population": "Patients with resected stage III or IV melanoma treated with adjuvant anti-PD-1 at 8 academic centres in the United States and Australia, 2015 to 2020",
+   "groupBasis": "received-treatment",
+   "assessment": "During anti-PD-1 treatment",
+   "groups": [
+    {
+     "group": "Adjuvant anti-PD-1",
+     "numerator": 267,
+     "denominator": 387
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Of these patients, 267 (69.0%) had any acute irAE, defined as those arising during treatment with anti-PD-1, including 52 (19.5%) with grades 3 through 5 events; 1 patient each had fatal myocarditis and neurotoxicity."
+   },
+   "context": {
+    "text": "Among 387 patients, the median (range) age was 63 (17-88) years, and 235 (60.7%) were male."
+   }
+  }
+ ]
+}

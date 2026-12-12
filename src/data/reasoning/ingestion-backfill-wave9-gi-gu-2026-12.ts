@@ -64,13 +64,16 @@ pacific(os, "In the exploratory PACIFIC follow-up, estimated five-year overall s
 pacific(pfs, "In the exploratory PACIFIC follow-up, estimated five-year progression-free survival was 33.1% with durvalumab and 19.0% with placebo.",
   ["pfs-hr", "pfs-median", "pfs-5y"], { applicability: pacificNotes });
 
-const pacificEarlier = {
-  ...description, applicability: { superseded: "The five-year PACIFIC update reports a later estimate for the same cohort." },
+// Keep the earlier PACIFIC cuts bound so the 3-cut supersession chains stay typed without creating standalone
+// claims that rest solely on superseded data cuts.
+const pacificComparison: Comparison = {
+  intervention: ["durvalumab"], comparator: [], comparatorKind: "placebo", regimen: "consolidation-after-concurrent-chemoradiotherapy",
 };
-pacific(pfs, "The primary PACIFIC progression analysis found longer progression-free survival with durvalumab than placebo.",
-  ["pfs-primary", "pfs-intermediate"], pacificEarlier);
-pacific(os, "The primary PACIFIC overall survival analysis favored durvalumab over placebo.",
-  ["os-primary"], pacificEarlier);
+wave9hBackfill["nsclc-resected"].bindings.push(
+  { result: prefix("pacific", "pfs-primary"), endpoint: pfs, population: unresectable, ...pacificComparison },
+  { result: prefix("pacific", "pfs-intermediate"), endpoint: pfs, population: unresectable, ...pacificComparison },
+  { result: prefix("pacific", "os-primary"), endpoint: os, population: unresectable, ...pacificComparison },
+);
 
 const laura = readout("nsclc-resected", "laura", { ...unresectable, driverAlteration: ["egfr-sensitizing"] }, {
   intervention: ["osimertinib"], comparator: [], comparatorKind: "placebo", regimen: "consolidation-after-chemoradiotherapy",

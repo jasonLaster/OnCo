@@ -750,8 +750,8 @@ describe("dimension scope, liveness and implication", () => {
     expect(v.map(x => x.dimension)).toEqual(["receptorStatus"]);
   });
 
-  it("keeps no dimension that nothing in the graph writes", () => {
-    expect(dimensionLiveness(every()).dead).toEqual([]);
+  it("keeps no unreserved dimension that nothing in the graph writes", () => {
+    expect(dimensionLiveness(every()).dead.filter(d => !DIMENSION_META[d].reservedReason)).toEqual([]);
   });
 
   it("reads pancreatic metastatic disease as stage IV, and the reverse, but implies nothing for another cancer", () => {

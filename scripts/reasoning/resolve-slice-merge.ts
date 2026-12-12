@@ -1775,7 +1775,7 @@ export function checkRegistries(rootDir: string = resolve(dirname(fileURLToPath(
         problems.push(`src/data/paper-results.ts: duplicate identifier "${dup}" in batches array`);
       }
       const batchSet = new Set(batchIds);
-      const afterBatches = paperResultsSrc.slice(batchesDecl.closeIdx + 1);
+      const afterBatches = paperResultsSrc.slice(batchesDecl.end);
       for (const [file, binding] of importedFiles) {
         const customMerged = new RegExp(`Object\\.entries\\(\\s*${binding}\\s*\\)`).test(afterBatches);
         if (customMerged && !batchSet.has(binding)) {

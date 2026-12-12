@@ -34,8 +34,12 @@ export const tnbcResidual: {
   /** The cards of the decision tool for triple-negative disease after chemotherapy, and the claims each rests on. */
   consumers: [
     { tool: "tnbc-after-chemotherapy", card: "capecitabine", claims: ["capecitabine-dfs-residual-tnbc-without-io", "capecitabine-os-residual-tnbc-without-io", "capecitabine-effect-carries-over-after-io", "capecitabine-plus-pembrolizumab-toxicity", "capecitabine-hand-foot-syndrome-create-x", "capecitabine-benefit-non-basal", "capecitabine-association-by-lvi-rcb3-risk"] },
-    { tool: "tnbc-after-chemotherapy", card: "olaparib", claims: ["olaparib-idfs-gbrca-residual-without-io", "olaparib-os-gbrca-residual-without-io", "olaparib-effect-carries-over-after-io"] },
-    { tool: "tnbc-after-chemotherapy", card: "pembro-continues", claims: ["no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io", "pembrolizumab-efs-rcb2", "pembrolizumab-no-signal-rcb3", "pembrolizumab-os-5y-whole-trial"] },
+    { tool: "tnbc-after-chemotherapy", card: "olaparib", claims: ["olaparib-idfs-gbrca-residual-without-io", "olaparib-os-gbrca-residual-without-io", "olaparib-effect-carries-over-after-io", "tnbc-ta886-olaparib"] },
+    { tool: "tnbc-after-chemotherapy", card: "pembro-continues", claims: ["no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io", "pembrolizumab-efs-rcb2", "pembrolizumab-no-signal-rcb3", "pembrolizumab-os-5y-whole-trial", "tnbc-ta851-pembrolizumab"] },
+    { tool: "tnbc-after-chemotherapy", card: "no-pembro", claims: ["tnbc-ta851-pembrolizumab"] },
+    { tool: "tnbc-after-chemotherapy", card: "pcr-brca", claims: ["tnbc-ta886-olaparib"] },
+    { tool: "tnbc-after-chemotherapy", card: "get-tested", claims: ["tnbc-ng101-brca-testing", "tnbc-ta886-olaparib"] },
+    { tool: "tnbc-after-chemotherapy", card: "follow-up", claims: ["tnbc-ng101-follow-up"] },
     { tool: "tnbc-after-chemotherapy", card: "rcb-class", claims: ["residual-after-io-prognosis", "rcb-separates-outcome-without-io", "rcb-still-prognostic-after-io"] },
   ],
 };

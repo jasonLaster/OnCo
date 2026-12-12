@@ -87,10 +87,11 @@ export const DIMENSIONS = {
    * 22C3 tumour proportion score); a claim that names a band says whose.
    */
   pdl1TumourCells: ["below-1", "1-to-49", "50-or-more"],
-  /** Definitive platinum chemoradiotherapy. Consolidation requires no progression during or after treatment. */
-  nsclcCrt: ["planning-concurrent", "after-concurrent-stable", "after-sequential-stable", "progressed"],
-  /** Lung cancer stage group at resection, in the edition `stagingEdition` names. IIIB here is T3-4 N2 (eighth edition). */
-  lungStage: ["IA", "IB", "II", "IIIA", "IIIB"],
+  /** Before treatment, radiotherapy-only means combined treatment declined or unsuitable AND radical radiation suitable.
+   * Neither means both are unsuitable. Consolidation still requires no progression during or after treatment. */
+  nsclcCrt: ["planning-concurrent", "after-concurrent-stable", "after-sequential-stable", "progressed", "suitable", "radiotherapy-only", "neither"],
+  /** Use the edition the report names. Keep the resection trials' unsplit II separate from the local aid's IIA and IIB. */
+  lungStage: ["IA", "IB", "II", "IIIA", "IIIB", "IIA", "IIB"],
   /** The AJCC/UICC edition a stage was assigned in: the same label holds different people in the seventh and eighth. */
   stagingEdition: ["ajcc-7", "ajcc-8"],
   /** Platinum-based adjuvant chemotherapy after resection, before the treatment the statement is about. */
@@ -653,6 +654,10 @@ export const DIMENSIONS = {
   umLiverInvolvement: ["half-or-less", "more-than-half"],
   /** Treatment already given for spread disease. */
   umPriorTherapy: ["untreated", "previously-treated"],
+  /** The early lung aid asks about declining any operation. Considering one includes being undecided. */
+  lungSurgeryStance: ["considering", "decline"],
+  /** Reduced includes a low predicted postoperative result. It does not by itself rule out surgery. */
+  lungFunctionAssessment: ["normal", "reduced", "not-tested"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1058,6 +1063,8 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   umLiverSpread: { cancers: ["uveal-melanoma"] },
   umLiverInvolvement: { cancers: ["uveal-melanoma"] },
   umPriorTherapy: { cancers: ["uveal-melanoma"] },
+  lungSurgeryStance: { cancers: ["nsclc"] },
+  lungFunctionAssessment: { cancers: ["nsclc"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

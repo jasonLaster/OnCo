@@ -1,0 +1,76 @@
+import type { DecisionModelInput } from "@/lib/reasoning/decision";
+import type { Situation } from "@/lib/reasoning/situation";
+
+const local: Situation = { cancer: "nsclc", lungStage: ["IA", "IB", "IIA", "IIB", "II", "IIIA", "IIIB"] };
+const early: Situation = { ...local, lungStage: ["IA", "IB", "IIA"] };
+const considering: Situation = { ...early, resectability: ["resectable"], lungSurgeryStance: ["considering"] };
+
+// The aid groups IIB with operable stage III. For either group, declining surgery and a tumour
+// that cannot be removed are separate routes. The aid does not ask about tolerance of combined
+// treatment. Leave that open until the team assesses it, independently of the spirometry answer.
+const withoutSurgery = (lungStage: Situation["lungStage"], nsclcCrt: Situation["nsclcCrt"]): Situation[] => [
+  { ...local, lungStage, nsclcCrt, resectability: ["locally-advanced"] },
+  { ...local, lungStage, nsclcCrt, lungSurgeryStance: ["decline"] },
+];
+
+const reason = (claim: string, summary: string) => ({ claim, summary });
+
+export const decisions: DecisionModelInput[] = [{
+  id: "nsclc-early-local-decision",
+  title: "Surgery and radiotherapy aimed at curing non-small-cell lung cancer",
+  situation: local,
+  options: [
+    {
+      id: "nsclc-early-lobectomy", label: "Remove the affected lobe of the lung (lobectomy)",
+      appliesTo: { ...considering, lungFunctionAssessment: ["normal"] },
+      intervention: [{ kind: "procedure", id: "lobectomy" }],
+      argumentsFor: [reason("nsclc-ng122-lobectomy", "NICE offers lobectomy when you are well enough and treatment aimed at cure is suitable.")],
+      argumentsAgainst: [reason("nsclc-ng122-operative-risk", "Ask about your risk of dying from the operation before deciding.")],
+    },
+    {
+      id: "nsclc-early-sublobar-or-sabr", label: "Discuss a smaller operation or stereotactic radiotherapy (SABR) if lobectomy is unsuitable or declined",
+      appliesTo: { ...considering, lungFunctionAssessment: ["reduced"] },
+      intervention: [{ kind: "strategy", id: "sublobar-resection-or-sabr" }],
+      argumentsFor: [reason("nsclc-ng122-sublobar-or-sabr", "NICE offers both choices if lobectomy is ruled out or declined. It is uncertain which is better.")],
+      argumentsAgainst: [reason("nsclc-ng122-lung-function-thresholds", "A low predicted result alone does not rule out surgery. Discuss the risk of breathlessness.")],
+    },
+    {
+      id: "nsclc-early-sabr-declining-surgery", label: "Stereotactic ablative radiotherapy (SABR) if you decline any operation",
+      appliesTo: { ...early, lungSurgeryStance: ["decline"] },
+      intervention: [{ kind: "radiotherapy", id: "sabr" }],
+      argumentsFor: [reason("nsclc-ng122-sabr", "NICE offers SABR when you decline surgery, with other radiation schedules if SABR is unsuitable.")],
+      argumentsAgainst: [reason("nsclc-ng122-lung-assessment", "The radiation team still needs to check your breathing and other medical conditions.")],
+    },
+    {
+      id: "nsclc-early-radical-crt", label: "Consider chemoradiotherapy aimed at cure",
+      appliesTo: withoutSurgery(["IIB", "IIIA", "IIIB"], ["suitable", "planning-concurrent"]),
+      intervention: [{ kind: "strategy", id: "definitive-chemoradiotherapy" }],
+      // Safety screening uses the concurrent platinum alternatives documented in the PACIFIC-2
+      // protocol (see siii-early in nsclc-stage3/decision.ts). NG122 1.6.16 does not choose a regimen.
+      coAdministered: [["cisplatin", "etoposide"], ["carboplatin", "paclitaxel"], ["pemetrexed", "cisplatin"], ["pemetrexed", "carboplatin"]],
+      argumentsFor: [reason("nsclc-ng122-chemoradiotherapy", "NICE asks teams to consider combined treatment if surgery is unsuitable or declined.")],
+      argumentsAgainst: [reason("nsclc-ng122-chemoradiotherapy", "Weigh the possible survival benefit against the extra side effects of combining treatments.")],
+      conflictsWith: ["nsclc-early-radical-rt"],
+    },
+    {
+      id: "nsclc-early-radical-rt", label: "Consider radical radiotherapy alone",
+      appliesTo: withoutSurgery(["IIIA", "IIIB"], ["radiotherapy-only"]),
+      intervention: [{ kind: "radiotherapy", id: "thoracic-radiotherapy" }],
+      argumentsFor: [
+        reason("nsclc-ng122-radical-rt", "For stage IIIA or IIIB, this may be an option if you decline combined treatment or cannot tolerate it."),
+        reason("nsclc-ng122-radiotherapy-schedules", "Ask how the available schedules would affect the number of visits."),
+      ],
+      argumentsAgainst: [reason("nsclc-ng122-lung-assessment", "A thoracic oncologist needs to assess whether radical radiotherapy itself is suitable.")],
+      conflictsWith: ["nsclc-early-radical-crt"],
+    },
+    {
+      id: "nsclc-early-lung-function-tests", label: "Review lung function and staging before treatment",
+      appliesTo: local, intervention: [{ kind: "strategy", id: "curative-treatment-assessment" }],
+      argumentsFor: [
+        reason("nsclc-ng122-lung-assessment", "Check spirometry and how well gas moves from the lungs into the blood before treatment aimed at cure."),
+        reason("nsclc-ng122-pet-ct", "NICE calls for an offer of a PET-CT scan before treatment."),
+        reason("nsclc-ng122-thoracic-team", "If several treatments may be combined, both a thoracic surgeon and a thoracic oncologist should assess you."),
+      ],
+    },
+  ],
+}];

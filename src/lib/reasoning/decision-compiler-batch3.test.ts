@@ -32,14 +32,10 @@ import { TOOL_ADAPTERS, diffToolAgainst } from "./tool-differential";
  *  - FOLDED (breast surgery, 2 quotes): the same words, set differently. The reference prints Macmillan's bulleted
  *    reasons for a mastectomy as one sentence with commas, and turns its en dash before "this is called multicentric
  *    breast cancer" into a comma; it ends the EBCTCG sentence at "year 10" with a full stop of its own.
- *  - REGULATORY (TNBC, 8 quotes): NICE TA851 1.1, TA886 1.1 and NG101 1.3.6, 1.15.1 and 1.15.4. The graph holds none
- *    of these sentences: a NICE line on a claim has to be listed in its record in src/data/reasoning/regulatory.ts,
- *    which Wave 20B does not edit. The words were read on the live pages on 12 December 2026 and are unchanged.
+ *  - TNBC now quotes all eight NICE passages verbatim from TA851, TA886 and NG101.
  *  - SELF ROW (TNBC, 2 quotes): OnCo's own NCCN-derived standard-of-care row, which the graph holds as no evidence.
  *  - SOURCE (TNBC, 1 quote): Breast Cancer Now no longer prints the sentence the reference quotes on testing after
  *    triple-negative disease under 60; the compiled card quotes the page's list as it reads on 12 December 2026.
- *  - SUBSTITUTE (TNBC, 1 quote): with TA851 not yet on the graph, the card for no neoadjuvant pembrolizumab quotes the
- *    KEYNOTE-522 design sentence (pembrolizumab from before surgery) so that it quotes something.
  */
 
 const g = argumentGraph();
@@ -105,17 +101,13 @@ const CASES: Case[] = [
     name: "TNBC after chemotherapy", reference: tnbcReference, config: tnbcConfig, modelId: "tnbc-residual-adjuvant-decision", vectors: 24,
     consumers: tnbcResidual.consumers,
     slots: {
-      olaparib: ["regulatory", 1, 2, "self-row"],
+      olaparib: [1, 2, 3, "self-row"],
       capecitabine: [1, 2, "self-row"],
-      "get-tested": ["regulatory", "source", "regulatory"],
-      "pcr-brca": [1, "regulatory"],
-      "pembro-continues": ["regulatory", 1, 2],
-      "no-pembro": ["regulatory"],
-      "follow-up": ["regulatory", "regulatory"],
+      "get-tested": [1, "source", 3],
     },
     folded: {},
-    substitutes: { "no-pembro": [1] },
-    quoteGaps: ["olaparib", "capecitabine", "get-tested", "pcr-brca", "pembro-continues", "no-pembro", "follow-up"],
+    substitutes: {},
+    quoteGaps: ["olaparib", "capecitabine", "get-tested"],
   },
 ];
 
@@ -284,12 +276,12 @@ for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, in shadow
 });
 
 describe("Wave 20B: what the compiled TNBC aid still lacks to be served", () => {
-  it("quotes 16 passages for the reference's 25: 14 word for word, 1 from the changed page and 1 stand-in; 10 wait on the graph", () => {
+  it("quotes 22 of 25 passages verbatim and one from the updated charity page, omitting the two OnCo rows", () => {
     const aid = compile(tnbcConfig, "tnbc-residual-adjuvant-decision");
     const ref = tnbcReference.cards.reduce((n, c) => n + c.quotes.length, 0);
     const got = aid.cards.reduce((n, c) => n + c.quotes.length, 0);
     const exact = tnbcReference.cards.reduce((n, c) => n + c.quotes.filter((q) => aid.cards.find((x) => x.id === c.id)!.quotes.some((x) => x.text === q.text && x.source.url === q.source.url)).length, 0);
-    expect({ ref, got, exact }).toEqual({ ref: 25, got: 16, exact: 14 });
+    expect({ ref, got, exact }).toEqual({ ref: 25, got: 23, exact: 22 });
   });
 
   it("quotes every one of the 38 breast surgery passages: 36 word for word and 2 folded", () => {

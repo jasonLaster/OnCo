@@ -422,16 +422,31 @@
       "groups": [
         {
           "group": "Autologous transplant",
-          "percent": 73
+          "percent": 73,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 58,
+            "upper": 83
+          }
         },
         {
           "group": "Etoposide and cytarabine",
-          "percent": 51
+          "percent": 51,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36,
+            "upper": 63
+          }
         }
       ],
       "analysis": "primary",
       "hypothesisTest": {
         "pValue": 0.02
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results",
+        "text": "By 2 years, the estimated PFS rates were 73% (95% CI, 58-83) vs 51% (95% CI, 36-63) in the myeloablative and nonmyeloablative arms, respectively."
       }
     },
     {
@@ -453,17 +468,33 @@
       "groups": [
         {
           "group": "Autologous transplant",
-          "percent": 86
+          "percent": 86,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 69,
+            "upper": 94
+          }
         },
         {
           "group": "Etoposide and cytarabine",
-          "percent": 71
+          "percent": 71,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 52,
+            "upper": 83
+          }
         }
       ],
       "analysis": "secondary",
       "hypothesisTest": {
         "pValue": 0.21
-      }
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results",
+        "text": "Of these 70 patients (36 completing myeloablative consolidation and 34 completing nonmyeloablative consolidation), there was a nonsignificant trend for longer PFS in the myeloablative arm than the nonmyeloablative arm (HR, 0.58; 95% CI, 0.25-1.36; P = .21), with estimated 2-year PFS rates after the start of consolidation of 86% (95% CI, 69-94) vs 71% (95% CI, 52-83), respectively (Figure 3B)."
+      },
+      "endpointDefinition": "From the start of consolidation among those who completed it"
     }
   ],
   "41189315": [

@@ -74,7 +74,16 @@
           "group": "Ibrutinib",
           "percent": 25.3
         }
-      ]
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 44.4,
+        "unit": "months"
+      },
+      "context": {
+        "location": "DISCUSSION",
+        "text": "VGPR + CR rate was chosen as the primary end point for this study because of the prolonged responses and infrequent PFS/OS events expected and because response rates and depth of response are associated with PFS and time to next treatment in patients with WM."
+      }
     },
     {
       "id": "wm-aspen-wild-deep",
@@ -279,7 +288,19 @@
         "final": true
       },
       "context": {
-        "text": "Here, we present the final analysis from iNNOVATE."
+        "location": "RESULTS > PFS",
+        "text": "At the final analysis, median PFS was significantly longer in the ibrutinib-rituximab arm (median not reached; 95% CI, 58 to not evaluable [NE]) compared with the placebo-rituximab arm (median 20 months; 95% CI, 13 to 28) (Fig 1A), indicating a 75% reduction in risk of disease progression or death with ibrutinib-rituximab (HR, 0.25; 95% CI, 0.15 to 0.42; P < .0001). Survival benefits per standard Kaplan-Meier methodology were similar at timepoints of clinical significance relative to the median 50-month (range, 0.5-63 months) follow-up:"
+      },
+      "analysis": "primary",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.15,
+        "upper": 0.42
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 50,
+        "unit": "months"
       }
     }
   ],

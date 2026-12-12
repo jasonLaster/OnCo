@@ -30,6 +30,10 @@ const expected = [
   "peace1-itt", "psmafore-itt", "profound-cohort-a", "vision-itt", "uro-niagara", "uro-cm274", "uro-ev",
   "uro-javelin", "kn564-itt", "nadina-itt", "keynote-054-itt", "combi-ad-itt", "checkmate-067-itt",
   "dreamseq-itt", "relativity-047-itt", "hn-k048", "hn-cm141", "thy-select", "thy-libretto531",
+  "cll-cll14", "cll-cll13", "cll-glow", "cll-elevate-tn", "cll-sequoia-all", "cll-alpine", "cll-elevate-rr", "cll-murano",
+  "mm-perseus", "mm-imroz", "mm-cepheus", "mm-cartitude", "mm-karmma", "dreamm-8-itt", "mm-maia",
+  "chl-swog", "chl-hd21", "chl-echelon", "chl-keynote", "iml-triangle", "iml-shine", "iml-sympatico",
+  "iml-gallium", "iml-augment", "belinda-itt", "pcnsl-ielsg43",
   "aml-viale-a", "aml-agile", "aml-ratify", "aml-quazar", "aml-admiral",
   "all-e1910", "all-phallcon", "all-tower", "all-inovate", "mpn-comfort-1-itt",
   "mpn-simplify-1-itt", "mpn-momentum-itt", "mpn-response-itt", "cml-enestnd", "cml-ascembl",
@@ -316,6 +320,18 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(rowFor("cml-ascembl").qtcFMaxMs).toEqual({ male: 450, female: 460, exclusive: true });
   });
 
+  it("keeps conditional lymphoid criteria separate from universal thresholds", () => {
+    expect(rowFor("cll-elevate-tn").ageMin).toBeUndefined();
+    expect(rowFor("pcnsl-ielsg43").ecogMax).toBeUndefined();
+    expect(rowFor("mm-cartitude").renalMinCrCl).toBeUndefined();
+    expect(rowFor("chl-swog").renalMinCrCl).toBeUndefined();
+    for (const id of ["chl-swog", "mm-perseus", "iml-gallium"]) expect(rowFor(id).lvefMin).toBeUndefined();
+    expect(rowFor("mm-karmma")).toMatchObject({ renalMinCrCl: 45, lvefMin: 45 });
+    expect(rowFor("belinda-itt")).toMatchObject({
+      cns: "treated-stable-only", qtcFMaxMs: { male: 450, female: 460, exclusive: true },
+    });
+  });
+
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
@@ -326,6 +342,8 @@ describe("Wave 16 enrolment envelopes", () => {
       "prospect-itt", "mcrc-kn", "mcrc-cm", "hcc-himalaya", "hcc-cm9dw", "gge-cm", "gge-k859", "oes-key",
       "protect-itt", "chaarted-itt", "arasens-itt", "peace1-itt", "uro-ev", "uro-javelin",
       "checkmate-067-itt", "relativity-047-itt", "hn-k048", "hn-cm141", "thy-select",
+      "cll-cll13", "mm-perseus", "mm-imroz", "mm-cepheus", "mm-cartitude", "dreamm-8-itt", "mm-maia",
+      "chl-hd21", "pcnsl-ielsg43",
       "aml-viale-a", "aml-ratify", "aml-admiral", "all-e1910", "all-phallcon", "all-inovate",
       "mpn-comfort-1-itt", "mpn-simplify-1-itt", "mpn-momentum-itt", "mpn-response-itt", "cml-enestnd",
       "gbm-stupp", "gbm-perry", "gbm-ef", "gist-invictus", "net-clarinet", "ks-a5264-itt", "ks-a5263-etoposide",

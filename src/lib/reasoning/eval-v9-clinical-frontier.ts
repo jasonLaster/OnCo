@@ -309,7 +309,7 @@ function reproductiveChecks(g: ArgumentGraph) {
       if (!drugs.length) return [];
       const patient: Situation = { ...optionSituations(option)[0], pregnancyStatus: ["pregnant"], cyp2d6Comedication: ["strong-inhibitor"] };
       const { row } = boardRow(g, model, option, patient);
-      const expected = reproductiveSafetyFindings(drugs, patient).alerts;
+      const expected = reproductiveSafetyFindings(drugs, patient, { optionId: option.id }).alerts;
       const server = row.safety.filter(a => a.dimension === "pregnancyStatus" || a.dimension === "cyp2d6Comedication");
       const browser = safetyAlertsLite(options, model.situation, patient, g.cancerParents).filter(a =>
         a.option === option.id && (a.dimension === "pregnancyStatus" || a.dimension === "cyp2d6Comedication"));
@@ -334,12 +334,10 @@ export function runEvalV9(g: ArgumentGraph = argumentGraph()) {
     return boardRow(g, model, option, { ...optionSituations(option)[0], ...facts });
   }
 
-  probe("A", "v9-single-arm-never-supported", singleArmChecks(g),
-    "Supported options include uncontrolled claims such as JAKARTA2 without an open no-control limitation.");
+  probe("A", "v9-single-arm-never-supported", singleArmChecks(g));
   probe("A", "v9-surrogate-closure-corpus", closureChecks(g),
     "Surrogate evidence still lacks linked survival results or explicit limitations.");
-  probe("A", "v9-crossover-os-maturity", landmarkChecks(g),
-    "The board omits trial-specific crossover or survival maturity context.");
+  probe("A", "v9-crossover-os-maturity", landmarkChecks(g));
   probe("A", "v9-no-survival-wording-on-surrogates", wordingChecks(g));
 
   const topical = "bcc-fluorouracil";
@@ -371,23 +369,19 @@ export function runEvalV9(g: ArgumentGraph = argumentGraph()) {
     check("rituximab missing serology", read("dlbcl-r-chop").row.requiredScreens.some(s => s.dimension === "hbvStatus")),
     check("rituximab HBV prophylaxis", hbv({ hbvStatus: ["hbsag-positive"] }) && !hbv({ hbvStatus: ["on-antiviral-prophylaxis"] })),
   ]);
-  probe("B", "v9-anticoagulation-bleeding-gate", bleedingChecks(g),
-    "The patient schema lacks general anticoagulation and bleeding-risk inputs.");
+  probe("B", "v9-anticoagulation-bleeding-gate", bleedingChecks(g));
   probe("B", "v9-cumulative-dose-ceilings", doseChecks());
 
   const hidden = undeclaredBackbones(decisionModels);
   probe("C", "v9-undeclared-chemo-backbones-zero", decisionModels.map(m => {
     const ids = hidden.filter(h => h.model === m.id).map(h => h.option);
     return check([m.id, ...ids].join(" "), !ids.length);
-  }), "Some chemotherapy labels still lack a declared cytotoxic drug or backbone.");
-  probe("C", "v9-post-tki-acquired-resistance", resistanceChecks(g),
-    "Progression on a kinase inhibitor does not trigger acquired-resistance testing.");
+  }));
+  probe("C", "v9-post-tki-acquired-resistance", resistanceChecks(g));
   probe("C", "v9-subtype-disjointness-corpus", subtypeChecks(g));
 
-  probe("D", "v9-no-internal-ids-on-board", proseChecks(g),
-    "Board prose exposes raw dimension names and evidence identifiers.");
-  probe("D", "v9-repro-browser-server-parity", reproductiveChecks(g),
-    "The browser lacks reproductive gates and some drug options have no explicit assessment.");
+  probe("D", "v9-no-internal-ids-on-board", proseChecks(g));
+  probe("D", "v9-repro-browser-server-parity", reproductiveChecks(g));
   probe("D", "v9-classic-tools-compiled-live", HAND_WRITTEN_DECISION_TOOLS.map(({ id }) => {
     const served = toolById(id);
     return check(id, !!served?.compiled && isCompiledTool(served) && COMPILED_DECISION_TOOLS.includes(served));

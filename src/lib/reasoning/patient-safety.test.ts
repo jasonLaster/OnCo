@@ -984,13 +984,13 @@ describe("Wave 16A: hidden chemotherapy backbones (coAdministered)", () => {
 
   it("declares the backbones of the options whose drug list omitted the trial's chemotherapy, as corpus drugs", () => {
     expect(declared.map(x => x.o.id).sort()).toEqual([
-      "all-blina-consolidation", "all-chemo-consolidation", "all-imatinib-chemo", "all-nelarabine-young", "all-no-nelarabine-young", "all-ponatinib-chemo",
-      "fl-obinutuzumab-chemo", "fl-rituximab-chemo", "gyn-cervical-pembrolizumab",
+      "all-blina-consolidation", "all-chemo-consolidation", "all-chemo-relapse", "all-imatinib-chemo", "all-nelarabine-adult", "all-nelarabine-young", "all-no-nelarabine-young", "all-ponatinib-chemo",
+      "bsurv-goserelin", "fl-obinutuzumab-chemo", "fl-rituximab-chemo", "gyn-cervical-pembrolizumab", "hcc-tace-durva", "hcc-tace-durva-bev",
       "mcl-triangle-ibrutinib-no-transplant", "mcl-triangle-ibrutinib-transplant", "mcl-triangle-transplant-control",
-      "mcrc-doublet-bev", "meso-durvalumab", "meso-pembro-epi", "meso-pembro-non",
-      "mtnbc-pembro-chemo", "oes-tisle", "opt-nsclc-durvalumab", "opt-nsclc-nivolumab", "opt-nsclc-pembrolizumab",
-      "ovrec-bevacizumab-with-chemotherapy", "ovrec-bevacizumab-with-platinum",
-      "sclc-durvalumab-induction", "sclc-investigator-choice-chemotherapy", "siii-early",
+      "mcrc-doublet-bev", "mcrc-post-raf-chemo", "meso-durvalumab", "meso-no-surgery", "meso-pembro-epi", "meso-pembro-non", "meso-surgery",
+      "mtnbc-pembro-chemo", "oes-tisle", "opt-colon-dynamic", "opt-nsclc-durvalumab", "opt-nsclc-nivolumab", "opt-nsclc-pembrolizumab",
+      "ovrec-bevacizumab-with-chemotherapy", "ovrec-bevacizumab-with-platinum", "ovrec-secondary-cytoreductive-surgery", "panc-local-combination",
+      "rectal-after-crt", "rectal-standard", "sclc-durvalumab-induction", "sclc-investigator-choice-chemotherapy", "siii-early",
     ]);
     const corpus = graph();
     const unknown = declared.flatMap(({ o }) => o.coAdministered!.flat().filter(d => corpus.get(d)?.kind !== "drug").map(d => `${o.id}: ${d}`));

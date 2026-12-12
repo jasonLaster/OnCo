@@ -51,7 +51,7 @@ export const DRUG_LISTS_LITE = {
   checkpoint: ["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "avelumab", "cemiplimab", "dostarlimab", "ipilimumab", "tremelimumab", "relatlimab", "tislelizumab", "sugemalimab", "retifanlimab", "camrelizumab", "toripalimab", "sintilimab"],
   anthracyclines: ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin"],
   her2Directed: ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "zanidatamab"],
-  lvefLabelled: ["trametinib", "ripretinib"],
+  lvefLabelled: ["trametinib", "ripretinib", "ponatinib"],
   neurotoxic: ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin", "polatuzumab-vedotin"],
   ildAdcs: ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"],
   ildLabelled: ["osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine"],
@@ -134,7 +134,7 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
   },
   {
     id: "cardiac-lvef-labelled", dimension: "cardiacFunction", when: ["lvef-reduced"], match: hit(DRUG_LISTS_LITE.lvefLabelled, "warning"),
-    basis: "The trametinib and ripretinib labels ask for the ejection fraction before the first dose and withhold or stop the drug when it falls (Mekinist: \"Assess LVEF by echocardiogram or multigated acquisition (MUGA) scan before initiation of MEKINIST as a single agent or with dabrafenib\"; Qinlock: \"Assess ejection fraction by echocardiogram or MUGA scan prior to initiating QINLOCK\"; DailyMed, read 2026-12-12). Neither sets a starting threshold. With the fraction already reduced, the board flags it for a cardiac review before starting.",
+    basis: "The trametinib and ripretinib labels ask for the ejection fraction before the first dose and withhold or stop the drug when it falls (Mekinist: \"Assess LVEF by echocardiogram or multigated acquisition (MUGA) scan before initiation of MEKINIST as a single agent or with dabrafenib\"; Qinlock: \"Assess ejection fraction by echocardiogram or MUGA scan prior to initiating QINLOCK\"; DailyMed, read 2026-12-12). Neither sets a starting threshold. With the fraction already reduced, the board flags it for a cardiac review before starting. The ponatinib label carries a boxed warning of heart failure and arterial occlusive events (Iclusig; DailyMed, setid 16d804b6-4957-43ee-b18c-3b36ec37c5ac, read 2026-12-12): \"Heart failure, including fatalities, occurred in ICLUSIG-treated patients. Monitor for heart failure and manage patients as clinically indicated. Interrupt or discontinue ICLUSIG for new or worsening heart failure\"; \"Arterial occlusive events (AOEs), including fatalities, have occurred in ICLUSIG-treated patients.\" It sets no ejection fraction below which treatment is not started. With the fraction already reduced, the board flags it for a cardiac review before starting.",
   },
   {
     id: "neuropathy", dimension: "baselineNeuropathy", when: ["grade-2-or-higher"], match: hit(DRUG_LISTS_LITE.neurotoxic, "warning"),

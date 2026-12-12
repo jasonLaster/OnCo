@@ -3,6 +3,7 @@ import amlMdsPapers from "@/data/spikes/aml-mds-papers";
 import analSccPapers from "@/data/spikes/anal-scc-papers";
 import bccTreatmentPapers from "@/data/spikes/bcc-treatment-papers";
 import biliaryTractPapers from "@/data/spikes/biliary-tract-papers";
+import boneSarcomaPapers from "@/data/spikes/bone-sarcoma-papers";
 import breastAxillaRtPapers from "@/data/spikes/breast-axilla-rt-papers";
 import breastRadiotherapyPapers from "@/data/spikes/breast-radiotherapy-papers";
 import breastSurgeryPapers from "@/data/spikes/breast-surgery-papers";
@@ -24,6 +25,7 @@ import her2ResidualAdjuvantPapers from "@/data/spikes/her2-residual-adjuvant-pap
 import hnsccPapers from "@/data/spikes/hnscc-papers";
 import hodgkinLymphomaPapers from "@/data/spikes/hodgkin-lymphoma-papers";
 import hrPositiveCdk46AdjuvantPapers from "@/data/spikes/hr-positive-cdk46-adjuvant-papers";
+import idhMutantGliomaPapers from "@/data/spikes/idh-mutant-glioma-papers";
 import incidentalGallbladderPapers from "@/data/spikes/incidental-gallbladder-papers";
 import indolentMantleLymphomaPapers from "@/data/spikes/indolent-mantle-lymphoma-papers";
 import ingestionBackfillWave10BreastPapers from "@/data/spikes/ingestion-backfill-wave10-breast-papers";
@@ -74,6 +76,7 @@ const RECORDS = [
   analSccPapers.entities,
   bccTreatmentPapers.entities,
   biliaryTractPapers.entities,
+  boneSarcomaPapers.entities,
   breastAxillaRtPapers.entities,
   breastRadiotherapyPapers.entities,
   breastSurgeryPapers.entities,
@@ -95,6 +98,7 @@ const RECORDS = [
   hnsccPapers.entities,
   hodgkinLymphomaPapers.entities,
   hrPositiveCdk46AdjuvantPapers.entities,
+  idhMutantGliomaPapers.entities,
   incidentalGallbladderPapers.entities,
   indolentMantleLymphomaPapers.entities,
   ingestionBackfillWave10BreastPapers.entities,
@@ -133,7 +137,7 @@ const RECORDS = [
   urothelialTreatmentPapers.entities,
 ];
 
-export const EVIDENCE_PAPER_FILES = 62;
+export const EVIDENCE_PAPER_FILES = 64;
 
 /** Added to a search document's tags; one word that no question contains. */
 export const EVIDENCE_PAPER_TAG = "slicepaper";

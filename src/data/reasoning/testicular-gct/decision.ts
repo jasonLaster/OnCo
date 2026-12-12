@@ -62,9 +62,7 @@ export const decisions: DecisionModelInput[] = [{
       id: tgctId("bep-three-cycles"), label: "Three cycles of BEP for good-prognosis metastatic disease",
       appliesTo: s.goodBleomycin, intervention: bep, conflictsWith: [tgctId("ep-four-cycles")],
       argumentsFor: [reason("dewit-pfs-2y", "Three cycles were as good as four."),
-        reason("dewit-quality-of-life", "Quality of life was better than with four cycles."),
-        reason("igcccg-ns-good-os", "Modern survival figures for good-prognosis non-seminoma."),
-        reason("igcccg-sem-good-os", "Modern survival figures for good-prognosis seminoma.")],
+        reason("dewit-quality-of-life", "Quality of life was better than with four cycles.")],
       argumentsAgainst: [lung],
     },
     {

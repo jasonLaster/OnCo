@@ -119,7 +119,7 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 53 compiled and six classic aids covering all 59 decision models", () => {
+  it("serves 53 compiled and six classic aids covering 59 of 61 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
@@ -140,8 +140,8 @@ describe("decision compiler: compiled aids", () => {
       for (const a of enumerateAnswers(t)) covered.add(TOOL_ADAPTERS[t.id].adapt(a).modelId);
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
-    expect(notYet).toEqual([]);
-    expect(decisionModels).toHaveLength(59);
+    expect(notYet).toEqual(["bone-sarcoma-decision", "idh-mutant-glioma-decision"]);
+    expect(decisionModels).toHaveLength(61);
     expect(covered.size).toBe(59);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;

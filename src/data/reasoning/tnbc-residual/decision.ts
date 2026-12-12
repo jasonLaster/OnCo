@@ -106,7 +106,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "ctdna-prognosis-bre12-158", summary: "Detection after surgery was associated with a higher risk of distant recurrence or death." },
         ],
         argumentsAgainst: [
-          { claim: "ctdna-triggered-pembrolizumab-c-trak-tn", summary: "In c-TRAK TN many patients already had metastases on imaging at detection. The trial could not establish a survival benefit from acting on the blood test." },
+          { claim: "ctdna-triggered-pembrolizumab-c-trak-tn", summary: "In c-TRAK TN many patients already had metastases on imaging at detection. The trial did not establish clinical benefit from acting on the blood test." },
         ],
         uncertainties: ["wave10h-tnbc-positive-ctdna-survival-search"],
       },

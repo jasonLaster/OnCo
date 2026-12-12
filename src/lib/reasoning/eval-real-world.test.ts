@@ -67,7 +67,7 @@ describe("Real-world clinical questions", () => {
       expect(r.passed).toBe(r.score === 1);
     }
     expect(report.score).toBe(report.results.reduce((sum, r) => sum + r.score, 0) / 15);
-    expect(report.score).toBeGreaterThanOrEqual(0.75);
+    expect(report.score).toBeGreaterThanOrEqual(0.92);
     expect(report.strictPassRate).toBe(report.results.filter(r => r.passed).length / 15);
     expect(report.newDefects).toEqual([]);
   });

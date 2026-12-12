@@ -421,35 +421,8 @@ limit(
   "residual",
 );
 
-// NCT05973864 — CAPPA nonrandomized phase 2 combination absence claim (Q1)
-tnbc.claims.push({
-  id: "wave11i-cappa-capecitabine-pembrolizumab-absence",
-  kind: "absence",
-  situation: RESIDUAL_AFTER_IO,
-  intervention: ["capecitabine"],
-  comparator: ["pembrolizumab"],
-  outcome: { endpoint: "invasive-disease-free-survival" },
-  statement: "No completed prospective study has reported postoperative capecitabine combined with continued pembrolizumab against pembrolizumab alone for residual triple-negative breast cancer after neoadjuvant chemo-immunotherapy; the nonrandomized CAPPA trial (NCT05973864) is recruiting against an external pembrolizumab cohort.",
-  searches: [
-    {
-      registry: "clinicaltrials.gov",
-      on: ON,
-      query: "condition: triple negative breast cancer; intervention: capecitabine AND pembrolizumab; terms: residual disease; any allocation",
-      url: "https://clinicaltrials.gov/api/v2/studies?query.cond=triple%20negative%20breast%20cancer&query.intr=capecitabine%20AND%20pembrolizumab&query.term=residual%20disease&pageSize=100",
-      found: 17,
-      ongoingTrials: ["NCT05973864"],
-      reading: "UNICANCER's open-label nonrandomized phase 2 CAPPA study (NCT05973864, UC-BCG-2211, recruiting, actual start March 2025, estimated primary completion August 2028, target 220 participants) assigns patients with residual triple-negative breast cancer after neoadjuvant pembrolizumab plus chemotherapy to 8 cycles of postoperative capecitabine alongside 9 cycles of pembrolizumab and compares 2-year invasive disease-free survival with an ambispective external standard-of-care pembrolizumab cohort; no results have been posted.",
-    },
-    {
-      registry: "pubmed",
-      on: ON,
-      query: "(CAPPA[tiab] OR NCT05973864) AND capecitabine[tiab] AND pembrolizumab[tiab]",
-      url: "https://pubmed.ncbi.nlm.nih.gov/?term=(CAPPA%5Btiab%5D%20OR%20NCT05973864)%20AND%20capecitabine%5Btiab%5D%20AND%20pembrolizumab%5Btiab%5D",
-      found: 0,
-      reading: "No published clinical efficacy or safety report from CAPPA (NCT05973864) was found on PubMed.",
-    },
-  ],
-});
+// NCT05973864 (CAPPA) is recorded directly on the existing canonical absence claim
+// `no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab` in `tnbc-residual/claims-absence.ts`.
 
 /* -------------------------------------------------------------------------
  * 2. mastectomy-type additions (Q7, Q8)

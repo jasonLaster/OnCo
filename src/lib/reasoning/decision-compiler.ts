@@ -3,8 +3,7 @@ import type {
   ToolQuote, ToolSource,
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
-import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption } from "./decision";
-import type { MissingDimension } from "./eligibility";
+import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption, type MissingDimension } from "./decision";
 import { projectClaim } from "./projection";
 import { compareOptions } from "./reasoner";
 import { TIER_LABEL, domainLabel, tierRank } from "./reasoning-labels";

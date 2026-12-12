@@ -92,7 +92,7 @@ describe("Eval v5 public multicancer questions", () => {
     }
     expect(report.leaks).toEqual([]);
     expect(report.score).toBe(axes.reduce((s, a) => s + report.scores[a]!, 0) / axes.length);
-    expect(report.score).toBeGreaterThanOrEqual(0.84);
+    expect(report.score).toBeGreaterThanOrEqual(0.95);
     expect(report.strictPassRate).toBe(report.results.filter(r => r.passed).length / 17);
   });
 

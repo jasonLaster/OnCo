@@ -278,7 +278,8 @@ describe("unread facts", () => {
     const m = model("tnbc-residual-adjuvant-decision");
     const bad = tumorBoard(g, m, P({ cancer: "breast-cancer", pathologicResponse: ["pcr"], residualNodes: ["ypn-positive"], checkpointEligibility: ["ineligible"] }));
     expect(bad.rejected).toBe(true);
-    expect(bad.unreadFacts.map(f => f.dimension)).toEqual(["residualNodes", "checkpointEligibility"]);
+    // `residualNodes` is read by `opt-tnbc-adjuvant-capecitabine`; `checkpointEligibility` remains unread.
+    expect(bad.unreadFacts.map(f => f.dimension)).toEqual(["checkpointEligibility"]);
   });
 
   it("agrees with the browser mirror on every model, for every dimension and for random people", () => {

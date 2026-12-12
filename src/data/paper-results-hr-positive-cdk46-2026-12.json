@@ -379,7 +379,8 @@
    "source": {
     "section": "abstract",
     "text": "The addition of abemaciclib to ET resulted in higher incidence of grade ≥3 AEs (49.7% versus 16.3% with ET alone), predominantly laboratory cytopenias [e.g. neutropenia (19.6%)] without clinical complications."
-   }
+   },
+   "supersedes": "tbg-monarche-grade3"
   },
   {
    "kind": "reported-percentage",
@@ -528,7 +529,8 @@
    },
    "context": {
     "text": "This was a prespecified overall survival interim analysis planned to occur 2 years after the primary outcome analysis for invasive disease-free survival."
-   }
+   },
+   "supersedes": "tbg-monarche-deaths"
   },
   {
    "kind": "observed-proportion",
@@ -1128,7 +1130,7 @@
    "measure": "hazard-ratio",
    "id": "natalee-idfs-hr-itt-4y",
    "cohort": "natalee-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Invasive disease-free survival",
    "endpointType": "clinical",
    "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
@@ -1155,13 +1157,14 @@
    },
    "context": {
     "text": "Among 5101 patients included in the analysis (median [range] age, 52 [24-90] years; 5081 [99.6%] female), the median follow-up for iDFS was 44.2 months (range, 0-63 months)."
-   }
+   },
+   "endpointDefinition": "The primary efficacy variable of the trial is iDFS, defined as the time from the date of randomization to the date of the first event of local invasive breast recurrence, regional invasive recurrence, distant recurrence, death (any cause), contralateral invasive BC, or second primary non-breast invasive cancer (excluding basal and squamous cell carcinomas of the skin)."
   },
   {
    "kind": "landmark-rate",
    "id": "natalee-idfs-3y-itt-4y-cut",
    "cohort": "natalee-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Invasive disease-free survival",
    "endpointType": "clinical",
    "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
@@ -1188,13 +1191,17 @@
    "supersedes": "natalee-idfs-3y-itt-final",
    "difference": {
     "percentagePoints": 2.7
+   },
+   "context": {
+    "location": "Supplement 1, protocol section 8.4.1",
+    "text": "The primary efficacy variable of the trial is iDFS, defined as the time from the date of randomization to the date of the first event of local invasive breast recurrence, regional invasive recurrence, distant recurrence, death (any cause), contralateral invasive BC, or second primary non-breast invasive cancer (excluding basal and squamous cell carcinomas of the skin)."
    }
   },
   {
    "kind": "landmark-rate",
    "id": "natalee-idfs-4y-itt",
    "cohort": "natalee-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Invasive disease-free survival",
    "endpointType": "clinical",
    "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
@@ -1220,6 +1227,10 @@
    "analysis": "exploratory",
    "difference": {
     "percentagePoints": 4.9
+   },
+   "context": {
+    "location": "Supplement 1, protocol section 8.4.1",
+    "text": "The primary efficacy variable of the trial is iDFS, defined as the time from the date of randomization to the date of the first event of local invasive breast recurrence, regional invasive recurrence, distant recurrence, death (any cause), contralateral invasive BC, or second primary non-breast invasive cancer (excluding basal and squamous cell carcinomas of the skin)."
    }
   },
   {
@@ -1227,7 +1238,7 @@
    "measure": "hazard-ratio",
    "id": "natalee-os-hr-itt-4y",
    "cohort": "natalee-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
    "population": "Patients with hormone receptor-positive, HER2-negative early breast cancer of anatomic stage IIA (N1, or N0 with high-risk features), IIB or III",
@@ -1249,6 +1260,10 @@
    "maturity": {
     "final": false,
     "note": "Described as immature by the authors"
+   },
+   "context": {
+    "location": "Supplement 1, protocol section 8.5.1.3",
+    "text": "OS is defined as the time from date of randomization to date of death due to any cause."
    }
   }
  ],
@@ -2013,7 +2028,7 @@
    "measure": "hazard-ratio",
    "id": "penelope-b-idfs-hr-premenopausal",
    "cohort": "penelope-b-premenopausal",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Invasive disease-free survival",
    "endpointType": "clinical",
    "population": "Premenopausal women in PENELOPE-B",
@@ -2042,14 +2057,15 @@
    },
    "context": {
     "text": "Overall, 616 of 1250 randomized patients were premenopausal; of these, 30.0% were <40 years of age, 47.4% had four or more metastatic lymph nodes, and 58.2% had a CPS-EG score ≥3."
-   }
+   },
+   "endpointDefinition": "iDFS was defined as the time in months between randomization and first event including ipsilateral invasive in-breast or locoregional recurrence, invasive contralateral BC, distant recurrence, second primary invasive (non-breast) cancer or death of any cause."
   },
   {
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "id": "penelope-b-idfs-hr-premenopausal-tamoxifen-ofs",
    "cohort": "penelope-b-premenopausal-tamoxifen-ofs",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Invasive disease-free survival",
    "endpointType": "clinical",
    "population": "Premenopausal women in PENELOPE-B given tamoxifen with ovarian function suppression",
@@ -2074,6 +2090,12 @@
     "definition": "Tamoxifen plus ovarian function suppression as the endocrine therapy given (not randomized)",
     "basis": "received-treatment",
     "containedIn": "PENELOPE-B premenopausal women"
+   },
+   "endpointDefinition": "iDFS was defined as the time in months between randomization and first event including ipsilateral invasive in-breast or locoregional recurrence, invasive contralateral BC, distant recurrence, second primary invasive (non-breast) cancer or death of any cause.",
+   "sourceConflict": {
+    "text": "A numerically favorable 3-year iDFS was observed for patients receiving palbociclib compared to placebo in addition to tamoxifen + OFS (83.0% versus 74.1%, hazard ratio = 0.52, 95% CI 0.27-1.02, P = 0.053; Figure 2).",
+    "location": "Full text, Results, Efficacy, PMC11190462",
+    "note": "The text gives P = 0.053 for the same estimate as the abstract. Neither value is the interaction test."
    }
   }
  ]

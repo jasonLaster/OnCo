@@ -265,7 +265,7 @@
       "population": "FAST-Forward main trial, invasive pT1–3 pN0–1 M0 after conservation or mastectomy. The initial analysis included 4096 participants and the update included 4087 with consent for data use.",
       "groupBasis": "assigned-treatment",
       "kind": "landmark-rate",
-      "timeOrigin": "not-stated",
+      "timeOrigin": "randomization",
       "landmark": {
         "value": 5,
         "unit": "years"
@@ -286,7 +286,8 @@
         "percentagePoints": -0.7,
         "confidenceInterval": {
           "lower": -1.3,
-          "upper": 0.3
+          "upper": 0.3,
+          "levelPercent": 95
         }
       },
       "source": {
@@ -294,7 +295,17 @@
         "text": "5-year incidence of ipsilateral breast tumour relapse after 40 Gy was 2·1% (1·4 to 3·1); estimated absolute differences versus 40 Gy in 15 fractions were -0·3% (-1·0 to 0·9) for 27 Gy in five fractions (probability of incorrectly accepting an inferior five-fraction schedule: p=0·0022 vs 40 Gy in 15 fractions) and -0·7% (-1·3 to 0·3) for 26 Gy in five fractions (p=0·00019 vs 40 Gy in 15 fractions)."
       },
       "context": {
-        "text": "26 Gy in five fractions over 1 week is non-inferior to the standard of 40 Gy in 15 fractions over 3 weeks for local tumour control, and is as safe in terms of normal tissue effects up to 5 years for patients prescribed adjuvant local radiotherapy after primary surgery for early-stage breast cancer."
+        "location": "Results, non-inferiority test. Appendix, protocol statistical methods for follow-up from randomisation",
+        "text": "A test against the critical HR greater than 1·81 confirmed the result, with a p value of 0·0022 for 27 Gy and 0·00019 for 26 Gy compared with 40 Gy."
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.00019,
+        "relation": "equal",
+        "testType": "non-inferiority",
+        "margin": 1.81,
+        "marginScale": "hazard-ratio"
       }
     }
   ],

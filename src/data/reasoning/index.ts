@@ -71,6 +71,7 @@ import { gastricGejTreatment } from "./gastric-gej-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
 import { hccTreatment } from "./hcc-treatment";
 import { surrogateClosureBackfill } from "./surrogate-closure-backfill-2026-12";
+import { wave24TbgBackfill } from "./ingestion-backfill-wave24-tbg-2026-12";
 import { breastGynaeBackfill } from "./ingestion-backfill-breast-gynae-2026-12";
 import { guMelHnsccBackfill } from "./ingestion-backfill-gu-mel-hnscc-2026-12";
 import { wave24HemeBackfill } from "./ingestion-backfill-wave24-heme-2026-12";
@@ -166,6 +167,7 @@ const rawSlices = [
 function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters: Readonly<SliceAddition["defeaters"]>; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
   const adds = [
     ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name], wave10hBreastBackfill[name], wave11iBreastBackfill[name],
+    wave24TbgBackfill[name],
     breastGynaeBackfill[name], giBackfill[name], ingestionBackfillThoracic[name], guMelHnsccBackfill[name], myeloidCnsSarcomaBackfill[name], hemeLymphoidBackfill[name],
     wave24GiBackfill[name], wave24HemeBackfill[name], wave24CsrBackfill[name],
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));

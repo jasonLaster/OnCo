@@ -1,0 +1,743 @@
+{
+  "32580883": [
+    {
+      "id": "tbg-fast-os-26",
+      "cohort": "brt-fast",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival (all-cause mortality)",
+      "endpointType": "clinical",
+      "population": "FAST-Forward after breast conservation or mastectomy, five-year report",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "26 Gy in five fractions",
+      "referenceGroup": "40 Gy in 15 fractions",
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.28
+      },
+      "hypothesisTest": {
+        "pValue": 0.78,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71.5,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, follow-up across all three schedules",
+        "text": "After a median follow-up of 71·5 months (IQR 71·3 to 71·7), ipsilateral breast tumour relapse was recorded in 79 patients (31 in the 40 Gy group, 27 in the 27 Gy group, and 21 in the 26 Gy group);"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2, All-cause mortality, 26 Gy versus 40 Gy. Appendix Figure A2a, years from randomisation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7262592/",
+        "text": "26 Gy (n=1368) 90 (6·6%) 5·6% (4·5 to 7·0) 0·96 (0·72 to 1·28); 0·78 −0·2% (−1·5 to 1·5)"
+      }
+    },
+    {
+      "id": "tbg-fast-os-27",
+      "cohort": "brt-fast",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival (all-cause mortality)",
+      "endpointType": "clinical",
+      "population": "FAST-Forward after breast conservation or mastectomy, five-year report",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "measure": "hazard-ratio",
+      "group": "27 Gy in five fractions",
+      "referenceGroup": "40 Gy in 15 fractions",
+      "estimate": 1.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.48
+      },
+      "hypothesisTest": {
+        "pValue": 0.42,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "two-sided"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 71.5,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, follow-up across all three schedules",
+        "text": "After a median follow-up of 71·5 months (IQR 71·3 to 71·7), ipsilateral breast tumour relapse was recorded in 79 patients (31 in the 40 Gy group, 27 in the 27 Gy group, and 21 in the 26 Gy group);"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2, All-cause mortality, 27 Gy versus 40 Gy. Appendix Figure A2a, years from randomisation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7262592/",
+        "text": "27 Gy (n=1367) 105 (7·7%) 6·9% (5·7 to 8·4) 1·12 (0·85 to 1·48); 0·42 0·6% (−0·8 to 2·5)"
+      }
+    },
+    {
+      "id": "tbg-fast-oedema-26",
+      "cohort": "tbg-fast-assessed",
+      "kind": "relative-effect",
+      "endpoint": "Moderate or marked breast or chest wall oedema",
+      "endpointType": "safety",
+      "population": "FAST-Forward participants with at least one annual clinical assessment",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "measure": "odds-ratio",
+      "group": "26 Gy in five fractions",
+      "referenceGroup": "40 Gy in 15 fractions",
+      "estimate": 1.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.03,
+        "upper": 2.09
+      },
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal",
+        "test": "Wald"
+      },
+      "context": {
+        "location": "Table 4, column headings",
+        "text": "Number of moderate or marked events/total number of assessments over follow-up Odds ratio for schedule (95% CI) p value for comparison with 40 Gy p value for comparison between 27 Gy and 26 Gy Odds ratio for years of follow-up (95% CI); p value"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, breast or chest wall oedema, 26 Gy versus 40 Gy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7262592/",
+        "text": "26 Gy 155/6318 (2·4%) 1·47 (1·03–2·09) 0·032 0·0097 .."
+      }
+    },
+    {
+      "id": "tbg-fast-oedema-27",
+      "cohort": "tbg-fast-assessed",
+      "kind": "relative-effect",
+      "endpoint": "Moderate or marked breast or chest wall oedema",
+      "endpointType": "safety",
+      "population": "FAST-Forward participants with at least one annual clinical assessment",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "measure": "odds-ratio",
+      "group": "27 Gy in five fractions",
+      "referenceGroup": "40 Gy in 15 fractions",
+      "estimate": 2.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.57,
+        "upper": 3.03
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Wald"
+      },
+      "context": {
+        "location": "Table 4, column headings",
+        "text": "Number of moderate or marked events/total number of assessments over follow-up Odds ratio for schedule (95% CI) p value for comparison with 40 Gy p value for comparison between 27 Gy and 26 Gy Odds ratio for years of follow-up (95% CI); p value"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 4, breast or chest wall oedema, 27 Gy versus 40 Gy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7262592/",
+        "text": "27 Gy 217/6287 (3·4%) 2·18 (1·57–3·03) <0·0001 .. .."
+      }
+    }
+  ],
+  "32954927": [
+    {
+      "id": "tbg-monarche-grade3",
+      "cohort": "monarche-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "population": "monarchE participants who started study treatment",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "At the first published efficacy report",
+      "groups": [
+        {
+          "group": "Abemaciclib plus endocrine therapy",
+          "percent": 45.9
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 12.9
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7768339/",
+        "text": "Grade ≥ 3 AEs occurred in 45.9% of patients in the abemaciclib arm and 12.9% of patients in the control arm."
+      }
+    },
+    {
+      "id": "tbg-monarche-fatal",
+      "cohort": "monarche-safety",
+      "kind": "event-count",
+      "endpoint": "Deaths due to adverse events on treatment or within 30 days of discontinuation",
+      "endpointType": "safety",
+      "population": "monarchE participants who started study treatment",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Abemaciclib plus endocrine therapy",
+          "events": 11
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "events": 7
+        }
+      ],
+      "context": {
+        "location": "Results, Safety population",
+        "text": "A total of 5,591 patients (2,791 in the abemaciclib arm and 2,800 in the control arm) were included in the safety analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7768339/",
+        "text": "Deaths on study treatment or within 30 days of discontinuation were balanced between the arms, with 14 (0.5%) in each arm. In the abemaciclib arm, 11 were due to AEs (two, diarrhea and pneumonitis, considered possibly related to study treatment by the investigator) versus seven as a result of AEs in the control arm."
+      }
+    },
+    {
+      "id": "tbg-monarche-deaths",
+      "cohort": "monarche-itt",
+      "kind": "reported-percentage",
+      "endpoint": "Overall survival, deaths at interim analysis",
+      "endpointType": "clinical",
+      "population": "All randomized monarchE participants",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "not-stated",
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "Overall survival was immature at this analysis."
+      },
+      "assessment": "At the second efficacy interim analysis",
+      "groups": [
+        {
+          "group": "Abemaciclib plus endocrine therapy",
+          "percent": 1.4,
+          "numerator": 39
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 1.3,
+          "numerator": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, Efficacy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7768339/",
+        "text": "OS data were immature, with 39 (1.4%) deaths observed in the abemaciclib arm and 37 (1.3%) observed in the control arm. The study will continue to a final analysis of OS."
+      }
+    }
+  ],
+  "36720083": [
+    {
+      "id": "tbg-adaura-grade3",
+      "cohort": "tbg-adaura-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "population": "ADAURA safety population after resection of EGFR-mutated stage IB to IIIA non-small cell lung cancer",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "At the final disease-free survival analysis",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "percent": 23
+        },
+        {
+          "group": "Placebo",
+          "percent": 14
+        }
+      ],
+      "context": {
+        "location": "Results, Safety",
+        "text": "The safety analysis set included 680 patients (osimertinib: n = 337; placebo: n = 343)."
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/",
+        "text": "Incidence of Common Terminology Criteria for Adverse Events (version 4) grade ≥ 3 AEs were 23% in the osimertinib group and 14% in the placebo group;"
+      }
+    },
+    {
+      "id": "tbg-adaura-stop",
+      "cohort": "tbg-adaura-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation of study drug because of adverse events",
+      "endpointType": "safety",
+      "population": "ADAURA safety population after resection of EGFR-mutated stage IB to IIIA non-small cell lung cancer",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "At the final disease-free survival analysis",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "percent": 13
+        },
+        {
+          "group": "Placebo",
+          "percent": 3
+        }
+      ],
+      "context": {
+        "location": "Results, Safety",
+        "text": "The safety analysis set included 680 patients (osimertinib: n = 337; placebo: n = 343)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/",
+        "text": "Dose interruptions, dose reductions, and discontinuations of study drug because of AEs were 27%, 12%, and 13% in the osimertinib group and 13%, 1%, and 3% in the placebo group."
+      }
+    },
+    {
+      "id": "tbg-adaura-fatal",
+      "cohort": "tbg-adaura-safety",
+      "kind": "event-count",
+      "endpoint": "Fatal adverse events",
+      "endpointType": "safety",
+      "population": "ADAURA safety population after resection of EGFR-mutated stage IB to IIIA non-small cell lung cancer",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "events": 1
+        },
+        {
+          "group": "Placebo",
+          "events": 2
+        }
+      ],
+      "context": {
+        "location": "Results, Safety",
+        "text": "The safety analysis set included 680 patients (osimertinib: n = 337; placebo: n = 343)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/",
+        "text": "One fatal AE was reported in the osimertinib group; two fatal AEs were reported in the placebo group; none were considered to be causally related to study drug."
+      }
+    },
+    {
+      "id": "tbg-adaura-ild",
+      "cohort": "tbg-adaura-safety",
+      "kind": "observed-proportion",
+      "endpoint": "Interstitial lung disease, grouped term",
+      "endpointType": "safety",
+      "population": "ADAURA safety population after resection of EGFR-mutated stage IB to IIIA non-small cell lung cancer",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "At the final disease-free survival analysis",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "numerator": 11,
+          "denominator": 337
+        },
+        {
+          "group": "Placebo",
+          "numerator": 0,
+          "denominator": 343
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "The safety analysis set included 680 patients (osimertinib: n = 337; placebo: n = 343)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/",
+        "text": "Interstitial lung disease (grouped term) was reported in 11 (3%) and zero patients in the osimertinib and placebo groups, respectively; all AEs were grades 1 or 2 and none were fatal."
+      }
+    },
+    {
+      "id": "tbg-adaura-chemo",
+      "cohort": "adaura-itt",
+      "kind": "effect-modification-claim",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "ADAURA, all randomized participants with resected EGFR-mutated stage IB to IIIA disease",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "contrast": "Osimertinib versus placebo",
+      "modifier": "Prior adjuvant chemotherapy",
+      "modifierBasis": "received-treatment",
+      "strata": [
+        "Yes",
+        "No"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Figure 2",
+      "context": {
+        "location": "Figure 1A and 1B, horizontal axis",
+        "text": "Time Since Random Assignment (months)"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, DFS by subgroup, Figure 2. Figure 1A and 1B give the DFS clock for this analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/",
+        "text": "DFS benefit with osimertinib in the overall population was consistent across all predefined subgroups (Fig 2) including patients who did and did not receive prior adjuvant chemotherapy, by age (<65 years/≥65 years), race (Asian/non-Asian), smoking history (yes/no), and disease stage (IB/II/IIIA [AJCC/UICC, seventh edition]; see Data Supplement for Kaplan-Meier curves for stages IB, II, and IIIA)."
+      }
+    }
+  ],
+  "38838498": [
+    {
+      "id": "tbg-penelope-grade34",
+      "cohort": "tbg-penelope-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "population": "Premenopausal participants in the PENELOPE-B safety analysis",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Palbociclib plus endocrine therapy",
+          "percent": 81.1,
+          "numerator": 244,
+          "denominator": 301
+        },
+        {
+          "group": "Placebo plus endocrine therapy",
+          "percent": 18.5,
+          "numerator": 58,
+          "denominator": 314
+        }
+      ],
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "AE Grade PalbociclibN = 301 n (valid %) PlaceboN = 314 n (valid %) OverallN = 615 n (valid %) P value"
+      },
+      "hypothesisTest": {
+        "test": "Fisher's exact",
+        "sidedness": "two-sided",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3, patients with grade 3/4 AE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190462/",
+        "text": "Patients with grade 3/4 AE 3-4 244 (81.1) 58 (18.5) 302 (49.1) <0.001"
+      }
+    },
+    {
+      "id": "tbg-penelope-neutropenia",
+      "cohort": "tbg-penelope-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "population": "Premenopausal participants in the PENELOPE-B safety analysis",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Palbociclib plus endocrine therapy",
+          "percent": 72.4,
+          "numerator": 218,
+          "denominator": 301
+        },
+        {
+          "group": "Placebo plus endocrine therapy",
+          "percent": 1.6,
+          "numerator": 5,
+          "denominator": 314
+        }
+      ],
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "AE Grade PalbociclibN = 301 n (valid %) PlaceboN = 314 n (valid %) OverallN = 615 n (valid %) P value"
+      },
+      "hypothesisTest": {
+        "test": "Fisher's exact",
+        "sidedness": "two-sided",
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3, neutropenia, grade 3-4",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190462/",
+        "text": "3-4 218 (72.4) 5 (1.6) 223 (36.3) <0.001"
+      }
+    },
+    {
+      "id": "tbg-penelope-nonhaem",
+      "cohort": "tbg-penelope-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 non-haematological adverse events",
+      "endpointType": "safety",
+      "population": "Premenopausal participants in the PENELOPE-B safety analysis",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "Palbociclib plus endocrine therapy",
+          "percent": 18.9,
+          "numerator": 57,
+          "denominator": 301
+        },
+        {
+          "group": "Placebo plus endocrine therapy",
+          "percent": 16.6,
+          "numerator": 52,
+          "denominator": 314
+        }
+      ],
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "AE Grade PalbociclibN = 301 n (valid %) PlaceboN = 314 n (valid %) OverallN = 615 n (valid %) P value"
+      },
+      "hypothesisTest": {
+        "test": "Fisher's exact",
+        "sidedness": "two-sided",
+        "pValue": 0.461,
+        "relation": "equal"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 3, non-hematologic grade 3/4 AE",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190462/",
+        "text": "Patients with non-hematologic grade 3/4 AE 3-4 57 (18.9) 52 (16.6) 109 (17.7) 0.461"
+      }
+    },
+    {
+      "id": "tbg-penelope-interaction",
+      "cohort": "penelope-b-premenopausal",
+      "kind": "interaction-test",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "population": "Premenopausal participants in PENELOPE-B analysed by endocrine therapy",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "contrast": "Palbociclib versus placebo with endocrine therapy",
+      "modifier": "Type of endocrine therapy",
+      "strata": [
+        "Tamoxifen alone",
+        "Tamoxifen with ovarian suppression",
+        "Aromatase inhibitor with ovarian suppression"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.124,
+        "relation": "equal",
+        "test": "Cox model with treatment by subgroup interaction",
+        "sidedness": "two-sided"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "subgroup": {
+        "definition": "Type of endocrine therapy",
+        "basis": "received-treatment"
+      },
+      "context": {
+        "location": "Patients and methods, statistical analysis",
+        "text": "To test interaction between subgroups and treatment, Cox models including subgroup variable, treatment and their interaction were used."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Efficacy, after Figure 1",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11190462/",
+        "text": "A test for interaction between type of ET and study treatment arm was not significant (P = 0.124)."
+      }
+    }
+  ],
+  "40996773": [
+    {
+      "id": "tbg-natalee-qt",
+      "cohort": "natalee-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher QT interval prolongation",
+      "endpointType": "safety",
+      "population": "Treated patients in the NATALEE safety population",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "At the exploratory four-year analysis",
+      "groups": [
+        {
+          "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+          "percent": 1,
+          "numerator": 25,
+          "denominator": 2526
+        },
+        {
+          "group": "Nonsteroidal aromatase inhibitor alone",
+          "percent": 0.7,
+          "numerator": 17,
+          "denominator": 2441
+        }
+      ],
+      "context": {
+        "location": "Table 2, safety denominators",
+        "text": "Ribociclib + NSAI (n = 2526) NSAI only (n = 2441)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12464853/",
+        "text": "Grade 3 or higher QT interval prolongation events were rare (25 patients [1.0%] with ribociclib plus NSAI vs 17 patients [0.7%] with NSAI alone)."
+      }
+    },
+    {
+      "id": "tbg-natalee-serious",
+      "cohort": "natalee-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "Treated patients in the NATALEE safety population",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "At the exploratory four-year analysis",
+      "groups": [
+        {
+          "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+          "percent": 14.8,
+          "numerator": 375,
+          "denominator": 2526
+        },
+        {
+          "group": "Nonsteroidal aromatase inhibitor alone",
+          "percent": 10.9,
+          "numerator": 267,
+          "denominator": 2441
+        }
+      ],
+      "context": {
+        "location": "Table 2, safety denominators",
+        "text": "Ribociclib + NSAI (n = 2526) NSAI only (n = 2441)"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Safety",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12464853/",
+        "text": "Serious AEs occurred in 375 patients (14.8%) in the ribociclib plus NSAI arm vs 267 patients (10.9%) in the NSAI alone arm."
+      }
+    },
+    {
+      "id": "tbg-natalee-fatal",
+      "cohort": "natalee-safety",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 5 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "population": "Treated patients in the NATALEE safety population",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "assessment": "At the exploratory four-year analysis",
+      "groups": [
+        {
+          "group": "Ribociclib plus a nonsteroidal aromatase inhibitor",
+          "percent": 0.4,
+          "numerator": 11,
+          "denominator": 2526
+        },
+        {
+          "group": "Nonsteroidal aromatase inhibitor alone",
+          "percent": 0.2,
+          "numerator": 4,
+          "denominator": 2441
+        }
+      ],
+      "context": {
+        "location": "Table 2, treatment arms and grade columns",
+        "text": "Ribociclib + NSAI (n = 2526) NSAI only (n = 2441) All grades Grade 3 Grade 4 Grade 5 All grades Grade 3 Grade 4 Grade 5"
+      },
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 2, treatment-emergent adverse event, grade 5 columns",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12464853/",
+        "text": "Treatment-emergent adverse event 2478 (98.1) 1471 (58.2) 140 (5.5) 11 (0.4) 2155 (88.3) 437 (17.9) 40 (1.6) 4 (0.2)"
+      }
+    },
+    {
+      "id": "tbg-natalee-nodes",
+      "cohort": "natalee-itt",
+      "kind": "effect-modification-claim",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "population": "NATALEE randomized population with stage II or III breast cancer",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "contrast": "Ribociclib plus a nonsteroidal aromatase inhibitor versus the aromatase inhibitor alone",
+      "modifier": "Nodal status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Node-negative",
+        "Node-positive"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "numbersIn": "Supplement 2, eTable 2",
+      "context": {
+        "location": "Supplement 1, protocol section 8.4.1",
+        "text": "The primary efficacy variable of the trial is iDFS, defined as the time from the date of randomization to the date of the first event of local invasive breast recurrence, regional invasive recurrence, distant recurrence, death (any cause), contralateral invasive BC, or second primary non-breast invasive cancer (excluding basal and squamous cell carcinomas of the skin)."
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results, Efficacy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12464853/",
+        "text": "An absolute iDFS benefit at 4 years was seen regardless of stage or nodal status (eFigure 1 and eTable 2 in Supplement 2)."
+      }
+    }
+  ]
+}

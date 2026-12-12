@@ -458,3 +458,106 @@ describe("safety in the engine", () => {
     expect(row("metastatic-nsclc-1l-decision", negative, "opt-mnsclc-pembrolizumab", { atoms: { plasmaDriver: "negative", tissueDriver: "negative" } }).eligibility).toBe("applies");
   });
 });
+
+describe("universal clinical safety gates (Wave 11A)", () => {
+  const WAVE_11A = ["hepaticFunction", "varicesBleedingRisk", "dpydStatus", "ugt1a1Genotype", "baselineQtc", "hbvStatus", "immuneHistory", "cyp3a4Comedication"] as const;
+  const inside = (modelId: string, optionId: string) => optionSituations(model(modelId).options.find(o => o.id === optionId)!)[0];
+  /** The gate's alert on an option with the fact stated, and none with it left open. */
+  function fires(modelId: string, optionId: string, fact: Record<string, string[]>, gate: string, patient: Situation = inside(modelId, optionId)) {
+    const m = model(modelId);
+    const alert = contraindicationAlertsFor(g, m, P({ ...patient, ...fact })).find(a => a.option === optionId && a.gate === gate);
+    expect(alert, `${gate} on ${optionId}`).toBeDefined();
+    expect(contraindicationAlertsFor(g, m, patient).filter(a => a.option === optionId && a.gate === gate)).toEqual([]);
+    return alert!;
+  }
+
+  it("are typed, scoped to every cancer, reserved with a reason, read by a gate and by no option", () => {
+    const dead = dimensionLiveness(decisionModels.flatMap(m => m.options.map(o => o.appliesTo))).dead;
+    for (const d of WAVE_11A) {
+      expect(DIMENSION_META[d].cancers).toBe("all");
+      expect(DIMENSION_META[d].reservedReason).toBeTruthy();
+      expect(SAFETY_DIMENSIONS).toContain(d);
+      expect(dead).toContain(d);
+    }
+  });
+
+  it("hepatic function: a hold on an intensive regimen when severely impaired, a caution when moderately", () => {
+    expect(fires("metastatic-prostate-decision", "mprost-triplet-darolutamide", { hepaticFunction: ["severely-impaired"] }, "hepatic-function").severity).toBe("hold");
+    expect(fires("metastatic-prostate-decision", "mprost-triplet-darolutamide", { hepaticFunction: ["moderately-impaired"] }, "hepatic-function").severity).toBe("warning");
+    expect(contraindicationAlertsFor(g, model("metastatic-prostate-decision"), P({ ...inside("metastatic-prostate-decision", "mprost-triplet-darolutamide"), hepaticFunction: ["adequate"] }))
+      .filter(a => a.gate === "hepatic-function")).toEqual([]);
+  });
+
+  it("varices: holds bevacizumab when varices are unscreened or untreated, never when screened", () => {
+    const patient = Object.fromEntries(Object.entries(inside("hcc-treatment-decision", "hcc-atezo-bev")).filter(([k]) => k !== "hccVarices")) as Situation;
+    const a = fires("hcc-treatment-decision", "hcc-atezo-bev", { varicesBleedingRisk: ["unscreened"] }, "varices-bleeding", patient);
+    expect(a.severity).toBe("hold");
+    expect(a.drugs).toEqual(["bevacizumab"]);
+    expect(contraindicationAlertsFor(g, model("hcc-treatment-decision"), P({ ...patient, varicesBleedingRisk: ["screened-and-managed"] })).filter(x => x.gate === "varices-bleeding")).toEqual([]);
+  });
+
+  it("DPYD: contraindicates a fluoropyrimidine for a poor metaboliser and cautions for an intermediate one", () => {
+    const poor = fires("colon-adjuvant-decision", "opt-colon-capox-3m", { dpydStatus: ["poor-metaboliser"] }, "dpyd-deficiency");
+    expect(poor.severity).toBe("contraindicated");
+    expect(poor.drugs).toEqual(["capecitabine"]);
+    expect(fires("colon-adjuvant-decision", "opt-colon-capox-3m", { dpydStatus: ["intermediate-metaboliser"] }, "dpyd-deficiency").severity).toBe("warning");
+    // A regimen id expands into its drugs: nivolumab with FOLFOX or CAPOX in gastric cancer.
+    expect(fires("gastric-gej-treatment-decision", "gge-nivolumab", { dpydStatus: ["poor-metaboliser"] }, "dpyd-deficiency").drugs).toEqual(expect.arrayContaining(["fluorouracil", "capecitabine"]));
+  });
+
+  it("UGT1A1*28 homozygosity: a caution on the SN-38 conjugate", () => {
+    const a = fires("metastatic-hrpos-sequencing-decision", "mhrpos-sg-after-ribociclib", { ugt1a1Genotype: ["homozygous-28"] }, "ugt1a1-homozygous");
+    expect(a.severity).toBe("warning");
+    expect(a.drugs).toEqual(["sacituzumab-govitecan"]);
+  });
+
+  it("QT: holds ribociclib over 480 ms and cautions on osimertinib", () => {
+    expect(fires("hr-positive-cdk46-adjuvant-decision", "opt-hrpos-ribociclib", { baselineQtc: ["qtc-over-480"] }, "qt-prolongation").severity).toBe("hold");
+    expect(fires("nsclc-resected-adjuvant-decision", "opt-nsclc-osimertinib", { baselineQtc: ["qtc-over-480"] }, "qt-prolongation").severity).toBe("warning");
+    expect(contraindicationAlertsFor(g, model("hr-positive-cdk46-adjuvant-decision"), P({ ...inside("hr-positive-cdk46-adjuvant-decision", "opt-hrpos-abemaciclib"), baselineQtc: ["qtc-over-480"] }))
+      .filter(a => a.option === "opt-hrpos-abemaciclib" && a.gate === "qt-prolongation")).toEqual([]);
+  });
+
+  it("hepatitis B: holds an anti-CD20 antibody with current or resolved infection, cautions on chemotherapy with the surface antigen", () => {
+    expect(fires("dlbcl-treatment-decision", "dlbcl-pola-r-chp", { hbvStatus: ["resolved-anti-hbc-positive"] }, "hbv-reactivation").severity).toBe("hold");
+    expect(fires("dlbcl-treatment-decision", "dlbcl-pola-r-chp", { hbvStatus: ["hbsag-positive"] }, "hbv-reactivation").drugs).toEqual(["rituximab"]);
+    const chemo = fires("biliary-tract-treatment-decision", "btc-gemcis", { hbvStatus: ["hbsag-positive"] }, "hbv-reactivation");
+    expect(chemo.severity).toBe("warning");
+    expect(contraindicationAlertsFor(g, model("dlbcl-treatment-decision"), P({ ...inside("dlbcl-treatment-decision", "dlbcl-pola-r-chp"), hbvStatus: ["on-antiviral-prophylaxis"] }))
+      .filter(a => a.gate === "hbv-reactivation")).toEqual([]);
+  });
+
+  it("transplant or autoimmune disease: holds a checkpoint inhibitor", () => {
+    const a = fires("melanoma-io-decision", "opt-mel-first-nivo-relatlimab", { immuneHistory: ["solid-organ-transplant"] }, "transplant-autoimmune");
+    expect(a.severity).toBe("hold");
+    expect(a.drugs).toEqual(expect.arrayContaining(["nivolumab", "relatlimab"]));
+    expect(fires("gyn-cervical-decision", "gyn-cervical-pembrolizumab", { immuneHistory: ["active-autoimmune-disease"] }, "transplant-autoimmune").severity).toBe("hold");
+  });
+
+  it("CYP3A4: contraindicates lorlatinib with a strong inducer, holds venetoclax with a strong inhibitor, cautions otherwise", () => {
+    expect(fires("metastatic-nsclc-1l-decision", "opt-mnsclc-lorlatinib", { cyp3a4Comedication: ["strong-inducer"] }, "drug-interaction-cyp3a4").severity).toBe("contraindicated");
+    expect(fires("cll-treatment-decision", "cll-venetoclax-obinutuzumab", { cyp3a4Comedication: ["strong-inhibitor"] }, "drug-interaction-cyp3a4").severity).toBe("hold");
+    expect(fires("metastatic-nsclc-1l-decision", "opt-mnsclc-lorlatinib", { cyp3a4Comedication: ["strong-inhibitor"] }, "drug-interaction-cyp3a4").severity).toBe("warning");
+  });
+
+  it("never fires on a fact left unmeasured, on any option of any model", () => {
+    const ids = new Set(["hepatic-function", "varices-bleeding", "dpyd-deficiency", "ugt1a1-homozygous", "qt-prolongation", "hbv-reactivation", "transplant-autoimmune", "drug-interaction-cyp3a4"]);
+    for (const m of decisionModels) for (const o of m.options) {
+      const alerts = contraindicationAlertsFor(g, m, optionSituations(o)[0]);
+      expect(alerts.filter(a => ids.has(a.gate)), `${m.id}/${o.id}`).toEqual([]);
+    }
+  }, SLOW_MS);
+
+  it("leaves eligibility, engine and browser alike, unchanged by any of them", () => {
+    const facts = { hepaticFunction: ["severely-impaired"], varicesBleedingRisk: ["unscreened"], dpydStatus: ["poor-metaboliser"], ugt1a1Genotype: ["homozygous-28"], baselineQtc: ["qtc-over-480"], hbvStatus: ["hbsag-positive"], immuneHistory: ["solid-organ-transplant"], cyp3a4Comedication: ["strong-inducer"] };
+    for (const m of decisionModels) {
+      for (const o of m.options) {
+        const branch = optionSituations(o)[0];
+        const withFacts = { ...branch, ...facts } as Situation;
+        const engine = evaluateDecision(g, m, withFacts).map(({ eligibility, missingDimensions }) => ({ eligibility, missingDimensions }));
+        expect(engine).toEqual(evaluateDecision(g, m, branch).map(({ eligibility, missingDimensions }) => ({ eligibility, missingDimensions })));
+        expect(m.options.map(x => evaluateEligibilityLite(optionSituations(x), withFacts, g.cancerParents))).toEqual(engine);
+      }
+    }
+  }, SLOW_MS);
+});

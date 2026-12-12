@@ -85,6 +85,13 @@ export const optionSituations = (o: DecisionOption): Situation[] => situationBra
 
 export type Eligibility = "applies" | "ineligible" | "undetermined";
 
+/**
+ * What an undetermined option turns on: a dimension of the schema, or `cancer` when the patient's cancer is stated only
+ * at a level above the one the option's evidence enrolled (biliary tract cancer, for a trial of cholangiocarcinoma and
+ * gallbladder cancer). `cancer` is listed first; it is decided by naming the subtype.
+ */
+export type MissingDimension = Dimension | "cancer";
+
 export type OptionEvaluation = {
   id: string;
   label: string;
@@ -97,7 +104,7 @@ export type OptionEvaluation = {
    */
   eligibility: Eligibility;
   /** The dimensions whose values would decide an undetermined option, across its undetermined branches. */
-  missingDimensions: Dimension[];
+  missingDimensions: MissingDimension[];
   /**
    * What else decided eligibility, beyond the situation: an atomic criterion or a prior-line rule that was met, failed
    * or could not be judged. Empty for an option that states neither.
@@ -125,7 +132,28 @@ export type OptionEvaluation = {
  * OR stage III at diagnosis, so a stage II patient whose nodes are not yet known is neither eligible nor ineligible,
  * and the answer turns on `residualNodes` alone.
  */
-export function eligibilityOf(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: Dimension[] } {
+export function eligibilityOf(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: MissingDimension[] } {
+  const own = sameCancerEligibility(patient, appliesTo, cancerParents);
+  if (own.eligibility === "applies") return own;
+  // A patient stated at a parent cancer (biliary tract cancer) is not outside a branch written for one of its subtypes
+  // (cholangiocarcinoma): the subtype is not yet known. Each subtype a branch names is tried in the patient's place; if
+  // any is not ruled out by what else the patient states, the option is undetermined and turns on `cancer`, with
+  // whatever the subtype's own branches still leave open. A cancer outside the patient's family stays ineligible.
+  const subtypes = subtypeCancers(patient.cancer, appliesTo, cancerParents);
+  const narrowed = subtypes.map(cancer => sameCancerEligibility({ ...patient, cancer }, appliesTo, cancerParents)).filter(r => r.eligibility !== "ineligible");
+  if (!narrowed.length) return own;
+  const open = new Set<Dimension>([...own.missingDimensions, ...narrowed.flatMap(r => r.missingDimensions)] as Dimension[]);
+  return { eligibility: "undetermined", missingDimensions: ["cancer", ...DIMENSION_NAMES.filter(d => open.has(d))] };
+}
+
+/** The cancers a branch is written on that lie strictly below the patient's, in branch order, each once. */
+export function subtypeCancers(cancer: string, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): string[] {
+  return [...new Set(situationBranches(appliesTo as Situation | Situation[]).map(b => b.cancer))]
+    .filter(c => cancerRelation(c, cancer, cancerParents) === "broader");
+}
+
+/** `eligibilityOf` for the patient's cancer as stated: a branch on a subtype of it is outside, as for any other cancer. */
+function sameCancerEligibility(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: Dimension[] } {
   const raw = branchEligibility(patient, appliesTo, cancerParents);
   return raw.missingDimensions.length < 2 ? raw : { eligibility: raw.eligibility, missingDimensions: minimalMissingDimensions(appliesTo, patient, cancerParents, raw.missingDimensions) };
 }

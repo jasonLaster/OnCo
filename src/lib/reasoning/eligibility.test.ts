@@ -26,7 +26,10 @@ describe("browser eligibility", () => {
     expect(evaluateEligibilityLite([{ ...rule, phase: ["adjuvant-after-primary-surgery"], clinicalStage: ["I"] }, rule], patient, parents))
       .toEqual({ eligibility: "undetermined", missingDimensions: ["clinicalStage"] });
     expect(evaluateEligibilityLite([rule, { cancer: "parent" }], patient, parents).eligibility).toBe("applies");
-    expect(evaluateEligibilityLite([patient], rule, parents).eligibility).toBe("ineligible");
+    // A person stated at a parent cancer is not outside a branch on its subtype: the subtype decides (Wave 11A).
+    expect(evaluateEligibilityLite([patient], rule, parents)).toEqual({ eligibility: "undetermined", missingDimensions: ["cancer", "clinicalStage"] });
+    expect(evaluateEligibilityLite([patient], { ...rule, clinicalStage: ["I"] }, parents).eligibility).toBe("ineligible");
+    expect(evaluateEligibilityLite([patient], { ...rule, cancer: "elsewhere" }, parents).eligibility).toBe("ineligible");
   });
 
   it("matches every option on every branch and each single-dimension omission", () => {

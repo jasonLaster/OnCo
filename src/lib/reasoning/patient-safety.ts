@@ -100,6 +100,28 @@ export const CYTOTOXIC: readonly string[] = [
   "etoposide", "cytarabine", "temozolomide", "lomustine",
 ];
 
+/** Fluoropyrimidines: fluorouracil and its oral prodrugs, which DPD inactivates. */
+export const FLUOROPYRIMIDINES: readonly string[] = ["fluorouracil", "capecitabine", "tegafur", "tegafur-uracil", "s-1", "trifluridine-tipiracil"];
+/** Drugs whose active metabolite (SN-38) UGT1A1 clears: irinotecan and the conjugate that carries it. */
+export const SN38_DRUGS: readonly string[] = ["irinotecan", "liposomal-irinotecan", "sacituzumab-govitecan"];
+/** Antibodies and other drugs that block VEGF signalling, with a labelled bleeding risk. */
+export const ANTI_VEGF: readonly string[] = ["bevacizumab", "bevacizumab-glioma", "ramucirumab", "aflibercept"];
+/** Drugs whose label sets a baseline QTc below which treatment is not started. */
+export const QT_START_THRESHOLD: readonly string[] = ["ribociclib", "vandetanib"];
+/** Other drugs with a labelled QT-prolonging effect that is monitored rather than a bar to starting. */
+export const QT_MONITORED: readonly string[] = ["osimertinib", "lapatinib", "vemurafenib", "encorafenib", "arsenic-trioxide", "crizotinib", "sunitinib", "pazopanib", "lenvatinib", "mobocertinib"];
+/** Anti-CD20 antibodies, which carry a boxed warning for hepatitis B reactivation. */
+export const ANTI_CD20: readonly string[] = ["rituximab", "obinutuzumab", "ofatumumab"];
+/**
+ * Oral targeted drugs cleared mainly by CYP3A4, whose labels adjust or avoid a strong inhibitor or inducer. A list of
+ * corpus ids, not a pharmacology: a drug not here is not thereby free of interactions.
+ */
+export const CYP3A4_SUBSTRATES: readonly string[] = [
+  "venetoclax", "olaparib", "ibrutinib", "acalabrutinib", "zanubrutinib", "osimertinib", "lorlatinib", "alectinib", "brigatinib", "crizotinib",
+  "ribociclib", "palbociclib", "abemaciclib", "capivasertib", "lapatinib", "neratinib", "tucatinib", "cabozantinib", "axitinib", "sunitinib",
+  "pazopanib", "regorafenib", "ivosidenib", "pemigatinib", "futibatinib", "everolimus", "imatinib", "dasatinib", "nilotinib", "selpercatinib",
+];
+
 /** Drugs that modulate another rather than treat the cancer; not counted as an agent of a regimen. */
 const MODULATORS = ["leucovorin"];
 
@@ -125,7 +147,10 @@ export type SafetySeverity = "contraindicated" | "hold" | "warning";
 export type SafetyGateId =
   | "checkpoint-ineligible" | "cisplatin-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan" | "ild-checkpoint"
   | "fitness-not-fit" | "fitness-less-fit" | "performance-status-3-4" | "performance-status-2"
-  | "plasma-ctdna-negative" | "pdl1-assay";
+  | "plasma-ctdna-negative" | "pdl1-assay"
+  // Universal clinical safety gates (Wave 11A).
+  | "hepatic-function" | "varices-bleeding" | "dpyd-deficiency" | "ugt1a1-homozygous" | "qt-prolongation" | "hbv-reactivation"
+  | "transplant-autoimmune" | "drug-interaction-cyp3a4";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -236,6 +261,85 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     id: "ild-checkpoint", kind: "contraindication", dimension: "priorIld", when: ["history-of-ild"],
     match: hit(CHECKPOINT_INHIBITORS, "warning"),
     basis: "Pneumonitis is a recognised immune-related toxicity of checkpoint inhibitors; a history of ILD or pneumonitis needs review before one is given.",
+  },
+  // Universal clinical safety gates (Wave 11A). Each acts only on a value the patient states, and on named drugs.
+  {
+    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["severely-impaired"], match: severeFitness,
+    basis: "The trials behind these options enrolled people with adequate liver function. With severe hepatic impairment (Child-Pugh C, or bilirubin well above the upper limit of normal) the evidence does not cover this patient, many anticancer drugs are cleared by the liver, and an intensive regimen is not started before a hepatology and dosing review.",
+  },
+  {
+    id: "hepatic-function", kind: "unverified-fitness", dimension: "hepaticFunction", when: ["moderately-impaired", "severely-impaired"], match: reducedFitness,
+    basis: "The trials behind these options enrolled people with adequate liver function. With hepatic impairment the evidence may not cover this patient, and the labels of many cytotoxic and targeted drugs reduce or withhold the dose; dosing needs review before starting.",
+  },
+  {
+    id: "varices-bleeding", kind: "contraindication", dimension: "varicesBleedingRisk", when: ["unscreened", "untreated-high-risk-or-recent-bleed"],
+    match: hit(ANTI_VEGF, "hold"),
+    basis: "Bleeding, including variceal bleeding, is a labelled risk of drugs that block VEGF. IMbrave150, the trial behind atezolizumab with bevacizumab in liver cancer, required an upper endoscopy and treatment of varices at bleeding risk before enrolment. Varices not yet assessed, or at high risk and untreated, are assessed and managed before such a drug is started.",
+  },
+  {
+    id: "dpyd-deficiency", kind: "contraindication", dimension: "dpydStatus", when: ["poor-metaboliser"],
+    match: hit(FLUOROPYRIMIDINES, "contraindicated"),
+    basis: "Dihydropyrimidine dehydrogenase (DPD) inactivates fluorouracil and capecitabine. With complete DPD deficiency the drugs accumulate and can cause severe or fatal toxicity, and the European Medicines Agency contraindicates them.",
+  },
+  {
+    id: "dpyd-deficiency", kind: "contraindication", dimension: "dpydStatus", when: ["intermediate-metaboliser"],
+    match: hit(FLUOROPYRIMIDINES, "warning"),
+    basis: "Dihydropyrimidine dehydrogenase (DPD) inactivates fluorouracil and capecitabine. With partial DPD deficiency, pharmacogenetic guidelines (CPIC) and the European Medicines Agency advise a reduced starting dose, increased if tolerated; the trials' doses assume normal DPD activity.",
+  },
+  {
+    id: "ugt1a1-homozygous", kind: "contraindication", dimension: "ugt1a1Genotype", when: ["homozygous-28"],
+    match: hit(SN38_DRUGS, "warning"),
+    basis: "UGT1A1 clears SN-38, the active metabolite of irinotecan and the payload of sacituzumab govitecan. People homozygous for UGT1A1*28 have more severe neutropenia and diarrhoea; the irinotecan label advises a reduced starting dose and the sacituzumab govitecan label close monitoring.",
+  },
+  {
+    id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
+    match: hit(QT_START_THRESHOLD, "hold"),
+    basis: "Ribociclib and vandetanib prolong the QT interval, and their labels set a baseline corrected QT, below 480 ms, above which they are not started. Electrolytes and other QT-prolonging medicines are reviewed and the ECG repeated before either is considered.",
+  },
+  {
+    id: "qt-prolongation", kind: "contraindication", dimension: "baselineQtc", when: ["qtc-over-480"],
+    match: hit(QT_MONITORED, "warning"),
+    basis: "These drugs carry a labelled QT-prolonging effect. With a corrected QT already above 480 ms, electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting.",
+  },
+  {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive", "resolved-anti-hbc-positive"],
+    match: hit(ANTI_CD20, "hold"),
+    basis: "Anti-CD20 antibodies carry a boxed warning for hepatitis B reactivation, which can cause fulminant hepatitis, in people with current or resolved infection. Antiviral prophylaxis is started before the antibody, and the liver monitored; without it, the antibody is not started.",
+  },
+  {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", when: ["hbsag-positive"],
+    match: drugs => {
+      const found = drugs.filter(d => CYTOTOXIC.includes(d) || CHECKPOINT_INHIBITORS.includes(d));
+      return found.length && !drugs.some(d => ANTI_CD20.includes(d)) ? { drugs: found, severity: "warning" } : undefined;
+    },
+    basis: "Hepatitis B can reactivate during chemotherapy and immunotherapy in a person with the surface antigen. Antiviral prophylaxis and liver monitoring are arranged before systemic treatment starts.",
+  },
+  {
+    id: "transplant-autoimmune", kind: "contraindication", dimension: "immuneHistory", when: ["solid-organ-transplant", "active-autoimmune-disease"],
+    match: hit(CHECKPOINT_INHIBITORS, "hold"),
+    basis: "Checkpoint inhibitors can provoke rejection of a transplanted organ and flares of autoimmune disease, and their registration trials excluded people with a solid-organ transplant or active autoimmune disease needing systemic treatment. The evidence does not cover this patient; a checkpoint inhibitor is not started without a transplant or specialist review.",
+  },
+  {
+    id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inducer"],
+    match: drugs => {
+      const found = drugs.filter(d => CYP3A4_SUBSTRATES.includes(d));
+      if (!found.length) return undefined;
+      return found.includes("lorlatinib")
+        ? { drugs: found, severity: "contraindicated", note: "the lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity" }
+        : { drugs: found, severity: "warning" };
+    },
+    basis: "A strong CYP3A4 inducer lowers the exposure of drugs cleared by CYP3A4, so the dose the trials tested may not reach the effect they measured. Their labels avoid the combination or adjust the dose; a pharmacist reviews the medicines before starting.",
+  },
+  {
+    id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"],
+    match: drugs => {
+      const found = drugs.filter(d => CYP3A4_SUBSTRATES.includes(d));
+      if (!found.length) return undefined;
+      return found.includes("venetoclax")
+        ? { drugs: found, severity: "hold", note: "the venetoclax label contraindicates a strong CYP3A inhibitor during dose ramp-up in CLL, for tumour lysis" }
+        : { drugs: found, severity: "warning" };
+    },
+    basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4, and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting.",
   },
   { id: "fitness-not-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["not-fit"], match: severeFitness, basis: FITNESS_BASIS },
   { id: "fitness-less-fit", kind: "unverified-fitness", dimension: "treatmentFitness", when: ["less-fit", "not-fit"], match: reducedFitness, basis: FITNESS_BASIS },

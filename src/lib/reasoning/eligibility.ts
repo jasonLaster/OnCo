@@ -47,6 +47,7 @@ const dimensions = [
   "biliaryProgression", "priorBiliaryLines", "idh1Mutation", "fgfr2Alteration",
   "biliaryHer2", "priorIdhInhibitor", "priorSelectiveFgfrInhibitor", "priorHer2Targeted",
   "renalFunction", "cardiacFunction", "baselineNeuropathy", "priorIld", "specimenSource", "pdl1Assay",
+  "hepaticFunction", "varicesBleedingRisk", "dpydStatus", "ugt1a1Genotype", "baselineQtc", "hbvStatus", "immuneHistory", "cyp3a4Comedication",
   "hnsccCps", "hnsccPlatinumStatus", "hnsccPathway", "hnsccCisplatinFitness", "hnsccSmokingRisk",
   "oesophagealHistology", "oesophagealPretreatment", "oesophagealMargins", "oesophagealPathology", "oesophagealCps", "oesophagealTap",
   "cllLine", "cllFitness", "cllTp53Status", "cllIghvStatus", "cllPriorTargeted",
@@ -102,8 +103,26 @@ function normalizeLite(s: SituationLite, parents?: ReadonlyMap<string, string>):
   return out;
 }
 
-/** Mirror eligibilityOf. Each branch is a conjunction. One complete branch settles the union. */
+/**
+ * Mirror eligibilityOf. Each branch is a conjunction. One complete branch settles the union. A patient stated at a
+ * parent cancer is undetermined, turning on `cancer`, for a branch written on one of its subtypes that nothing else the
+ * patient states rules out.
+ */
 export function evaluateEligibilityLite(
+  optionBranches: readonly SituationLite[],
+  patient: SituationLite,
+  cancerParents?: ReadonlyMap<string, string>,
+): EligibilityLite {
+  const own = sameCancerEligibilityLite(optionBranches, patient, cancerParents);
+  if (own.eligibility === "applies") return own;
+  const subtypes = [...new Set(optionBranches.map(b => b.cancer))].filter(c => c !== patient.cancer && hasAncestor(c, patient.cancer, cancerParents));
+  const narrowed = subtypes.map(cancer => sameCancerEligibilityLite(optionBranches, { ...patient, cancer }, cancerParents)).filter(r => r.eligibility !== "ineligible");
+  if (!narrowed.length) return own;
+  const open = new Set([...own.missingDimensions, ...narrowed.flatMap(r => r.missingDimensions)]);
+  return { eligibility: "undetermined", missingDimensions: ["cancer", ...dimensions.filter(d => open.has(d))] };
+}
+
+function sameCancerEligibilityLite(
   optionBranches: readonly SituationLite[],
   patient: SituationLite,
   cancerParents?: ReadonlyMap<string, string>,

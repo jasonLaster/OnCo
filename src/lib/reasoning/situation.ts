@@ -359,6 +359,26 @@ export const DIMENSIONS = {
   /** The PD-L1 immunohistochemistry assay behind a PD-L1 result. The assays are not interchangeable at every cut-point. */
   pdl1Assay: ["22c3", "28-8", "sp142", "sp263"],
 
+  // Universal clinical safety dimensions (Wave 11A). Like the block above, facts about the patient read by the safety
+  // gates of patient-safety.ts and by no trial population yet. A gate acts only on a value the patient states: a fact
+  // left open is never read as normal, nor as a contraindication.
+  /** Liver function: Child-Pugh class, or bilirubin and transaminases against the upper limit of normal. */
+  hepaticFunction: ["adequate", "moderately-impaired", "severely-impaired"],
+  /** Oesophageal or gastric varices and bleeding risk, before an anti-VEGF drug. */
+  varicesBleedingRisk: ["screened-and-managed", "unscreened", "untreated-high-risk-or-recent-bleed"],
+  /** Dihydropyrimidine dehydrogenase (DPD) status from DPYD genotype or phenotype, before a fluoropyrimidine. */
+  dpydStatus: ["normal-metaboliser", "intermediate-metaboliser", "poor-metaboliser"],
+  /** UGT1A1 genotype, before irinotecan or sacituzumab govitecan. */
+  ugt1a1Genotype: ["not-homozygous-28", "homozygous-28"],
+  /** The corrected QT interval on a baseline ECG. */
+  baselineQtc: ["qtc-480-or-below", "qtc-over-480"],
+  /** Hepatitis B serology: surface antigen, or core antibody with the surface antigen negative (resolved infection). */
+  hbvStatus: ["not-infected", "hbsag-positive", "resolved-anti-hbc-positive", "on-antiviral-prophylaxis"],
+  /** A solid-organ transplant, or active autoimmune disease needing systemic treatment, before a checkpoint inhibitor. */
+  immuneHistory: ["none", "solid-organ-transplant", "active-autoimmune-disease"],
+  /** A strong CYP3A4 inhibitor or inducer among the medicines the patient takes. */
+  cyp3a4Comedication: ["none", "strong-inhibitor", "strong-inducer"],
+
   // Head and neck squamous cell carcinoma. KEYNOTE-048 cuts the PD-L1 combined positive score at 1 and 20,
   // KEYNOTE-689 at 1 and 10. Four bands let each trial's population be written as a union of them.
   hnsccCps: ["below-1", "1-to-9", "10-to-19", "20-or-more"],
@@ -620,6 +640,15 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   priorIld: { cancers: "all", reservedReason: SAFETY_RESERVED },
   specimenSource: { cancers: "all", reservedReason: SAFETY_RESERVED },
   pdl1Assay: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  // Universal clinical safety dimensions (Wave 11A): read by patient-safety.ts gates only, so reserved.
+  hepaticFunction: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  varicesBleedingRisk: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  dpydStatus: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  ugt1a1Genotype: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  baselineQtc: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  hbvStatus: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  immuneHistory: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  cyp3a4Comedication: { cancers: "all", reservedReason: SAFETY_RESERVED },
   hnsccCps: { cancers: HEAD_NECK },
   hnsccPlatinumStatus: { cancers: HEAD_NECK },
   hnsccPathway: { cancers: HEAD_NECK },

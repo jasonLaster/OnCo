@@ -350,10 +350,15 @@ function decisionCancerParents(g: ArgumentGraph, m: DecisionModel): Record<strin
   const named = new Set([m.situation.cancer, ...m.options.flatMap(o => situationBranches(o.appliesTo).map(b => b.cancer))]);
   const out: Record<string, string> = {};
   for (const [child, parent] of g.cancerParents) if ([child, ...cancerAncestors(child, g.cancerParents)].some(c => named.has(c))) out[child] = parent;
+  // Every ancestor, to the root: the descendant pass above already links a named cancer to its parent, so the walk
+  // cannot stop at the first link it finds set. A patient stated at an ancestor (biliary tract cancer, above
+  // incidental gallbladder cancer) is read against a subtype's branches only if the file holds the whole chain.
   for (const c of named) {
-    for (let cur: string | undefined = c; cur;) {
+    const seen = new Set<string>();
+    for (let cur: string | undefined = c; cur && !seen.has(cur);) {
+      seen.add(cur);
       const up = g.cancerParents.get(cur);
-      if (!up || out[cur] === up) break;
+      if (!up) break;
       out[cur] = up;
       cur = up;
     }

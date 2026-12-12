@@ -1,5 +1,5 @@
 import type { ArgumentGraph } from "./argument";
-import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation, type PriorLine } from "./decision";
+import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import { contraindicationAlertsFor, excludedOptions, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact } from "./patient-safety";
 import { GRADE_TIERS, compareOptions, type GradeTier, type OptionComparison } from "./reasoner";
@@ -280,7 +280,7 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
 /** An option the evidence leaves open or pending, excluded by a patient fact; `verdict` is still the evidence's. */
 export type BoardContraindicated = ContraindicatedOption & { verdict: BoardVerdict };
 
-export type BoardPending = { option: string; missing: Dimension[]; missingPrior: string[]; missingCriteria: string[] };
+export type BoardPending = { option: string; missing: MissingDimension[]; missingPrior: string[]; missingCriteria: string[] };
 
 export type BoardComparison = {
   model: string;
@@ -293,7 +293,7 @@ export type BoardComparison = {
    */
   headToHead: { a: string; b: string; claims: string[] }[];
   pending: BoardPending[];
-  nextTests: { dimension: Dimension; resolves: string[] }[];
+  nextTests: { dimension: MissingDimension; resolves: string[] }[];
   coverage: "full" | "partial" | "none";
   conflicts: SituationConflict[];
   /** True when `conflicts` is not empty: the situation cannot exist, so nothing was ranked or left pending. */
@@ -439,10 +439,10 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
       .concat(o.criteria.filter(c => c.kind === "requires-prior-line" && c.eligibility === "undetermined").map(c => c.detail)),
     missingCriteria: o.criteria.filter(c => c.kind !== "requires-prior-line" && c.eligibility === "undetermined").map(c => c.detail),
   }));
-  const resolves = new Map<Dimension, string[]>();
+  const resolves = new Map<MissingDimension, string[]>();
   for (const p of pending) for (const d of p.missing) (resolves.get(d) ?? resolves.set(d, []).get(d)!).push(p.option);
   const nextTests = [...resolves].map(([dimension, ids]) => ({ dimension, resolves: ids.sort(byId) }))
-    .sort((a, b) => b.resolves.length - a.resolves.length || DIMENSION_NAMES.indexOf(a.dimension) - DIMENSION_NAMES.indexOf(b.dimension));
+    .sort((a, b) => b.resolves.length - a.resolves.length || DIMENSION_NAMES.indexOf(a.dimension as Dimension) - DIMENSION_NAMES.indexOf(b.dimension as Dimension));
 
   const openOrPending = new Set([...available.map(o => o.id), ...pending.map(p => p.option)]);
   return {

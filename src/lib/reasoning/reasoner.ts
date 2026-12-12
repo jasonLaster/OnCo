@@ -1,9 +1,9 @@
 import type { PaperResult } from "@/lib/paper-result";
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
-import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation } from "./decision";
+import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
 import { assayResolvedPatient, planSafetyIssues } from "./patient-safety";
-import { DIMENSION_NAMES, cancerRelation, dimensionRelation, within, type Dimension, type DimensionGap, type Situation } from "./situation";
+import { DIMENSION_NAMES, cancerRelation, dimensionRelation, normalizeSituation, within, type Dimension, type DimensionGap, type Situation } from "./situation";
 
 /**
  * THE SEMI-FORMAL REASONER.
@@ -303,7 +303,7 @@ export type OptionComparison = {
   label: string;
   applies: boolean;
   eligibility: OptionEvaluation["eligibility"];
-  missingDimensions: Dimension[];
+  missingDimensions: MissingDimension[];
   eligibilityGaps: DimensionGap[];
   for: GradedArgument[];
   against: GradedArgument[];
@@ -339,9 +339,28 @@ export type OptionComparison = {
  * Whether two options can be weighed against each other at all, for this patient. head-to-head: an effect claim either
  * option cites compares one's interventions with the other's, in people the patient is not excluded from.
  * incomparable: no such claim; any ordering of the two would be a cross-trial comparison, which is not evidence of a
- * difference between treatments.
+ * difference between treatments. `crossSetting`: the two options are written for different settings of the disease
+ * (`SETTING_DIMENSIONS`: adjuvant after resection against first-line unresectable treatment), so no one person chooses
+ * between them, and a trial that compared their interventions in one setting does not make them rivals in the other.
  */
-export type OptionPair = { a: string; b: string; relation: "head-to-head" | "incomparable"; claims: string[] };
+export type OptionPair = { a: string; b: string; relation: "head-to-head" | "incomparable"; claims: string[]; crossSetting?: true };
+
+/**
+ * Dimensions that place a person in a setting or line of the disease: when to treat, not whom. Two options whose every
+ * pair of branches names disjoint values on one of these are for different moments of the disease.
+ */
+export const SETTING_DIMENSIONS: readonly Dimension[] = [
+  "phase", "hccSetting", "gbmSetting", "myelomaSetting", "dlbclLine", "cllLine", "prostateDiseaseState", "resectability",
+];
+
+/** Whether every branch of one option and every branch of the other name disjoint values on a setting dimension. */
+export function crossSetting(a: DecisionOption, b: DecisionOption, cancerParents?: ReadonlyMap<string, string>): boolean {
+  const as = optionSituations(a).map(s => normalizeSituation(s, cancerParents)), bs = optionSituations(b).map(s => normalizeSituation(s, cancerParents));
+  return as.every(x => bs.every(y => SETTING_DIMENSIONS.some(d => {
+    const vx = x[d] as readonly string[] | undefined, vy = y[d] as readonly string[] | undefined;
+    return Boolean(vx?.length && vy?.length && !vx.some(v => vy.includes(v)));
+  })));
+}
 
 const strongest = (args: GradedArgument[]): GradeTier =>
   args.reduce<GradeTier>((best, a) => (tierIndex(a.tier) < tierIndex(best) ? a.tier : best), "untested");
@@ -403,6 +422,13 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
   const pairs: OptionPair[] = [];
   for (let i = 0; i < model.options.length; i++) {
     for (let j = i + 1; j < model.options.length; j++) {
+      // Options for different settings of the disease are never rivals: IMbrave050 compared atezolizumab with
+      // bevacizumab against surveillance after resection, which does not rank first-line atezolizumab with bevacizumab
+      // against adjuvant surveillance for anyone.
+      if (crossSetting(model.options[i], model.options[j], g.cancerParents)) {
+        pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: "incomparable", claims: [], crossSetting: true });
+        continue;
+      }
       const claims = headToHead(g, model.options[i], model.options[j], patient);
       pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: claims.length ? "head-to-head" : "incomparable", claims });
     }
@@ -457,6 +483,13 @@ function drugUniverse(g: ArgumentGraph): Set<string> {
   for (const b of g.bindings.values()) for (const d of interventionDrugs([...b.intervention, ...b.comparator])) out.add(d);
   return out;
 }
+
+/**
+ * What an intervention item gives, for matching a safety claim to a plan: a drug by its corpus id (as
+ * `interventionDrugs` reads it, whatever qualifier an option adds), any other kind by `interventionKey`
+ * (`radiotherapy:whole-breast`), so a drug given with radiotherapy is matched as two drugs are.
+ */
+const givenKey = (x: InterventionItem): string => (typeof x === "string" ? x : x.kind === "drug" ? x.id : interventionKey(x));
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -595,12 +628,21 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
       for (let j = i + 1; j < chosen.length; j++) {
         const [a, b] = [chosen[i], chosen[j]];
         if (conflict(a, b)) continue;
+        // An absence claim is read for drugs, by name in its prose; a safety claim by what it gave, typed: a drug given
+        // with radiotherapy is measured together as surely as two drugs are.
         const da = interventionDrugs(byId.get(a)!.intervention), db = interventionDrugs(byId.get(b)!.intervention);
         const onlyA = da.filter(x => !db.includes(x)), onlyB = db.filter(x => !da.includes(x));
-        if (!onlyA.length || !onlyB.length) continue;
+        const ka = byId.get(a)!.intervention.map(givenKey), kb = byId.get(b)!.intervention.map(givenKey);
+        const onlyKeyA = ka.filter(x => !kb.includes(x)), onlyKeyB = kb.filter(x => !ka.includes(x));
         const both = (c: Claim) => onlyA.some(x => namesAsGiven(c, x, universe)) && onlyB.some(x => namesAsGiven(c, x, universe));
-        const absent = claims.filter(c => c.kind === "absence" && both(c)).map(c => c.id);
-        const safety = claims.filter(c => c.kind === "safety" && interventionDrugs(c.intervention).some(x => onlyA.includes(x)) && interventionDrugs(c.intervention).some(x => onlyB.includes(x))).map(c => c.id);
+        const absent = onlyA.length && onlyB.length ? claims.filter(c => c.kind === "absence" && both(c)).map(c => c.id) : [];
+        const safety = onlyKeyA.length && onlyKeyB.length
+          ? claims.filter(c => {
+            if (c.kind !== "safety") return false;
+            const given = c.intervention.map(givenKey);
+            return given.some(x => onlyKeyA.includes(x)) && given.some(x => onlyKeyB.includes(x));
+          }).map(c => c.id)
+          : [];
         if (absent.length) combinationWarnings.push({ kind: "untested-combination", options: [a, b], claims: absent, detail: `${a} with or after ${b}: ${absent.join(", ")} records that no trial has tested it` });
         if (safety.length) combinationWarnings.push({ kind: "combination-safety-evidence", options: [a, b], claims: safety, detail: `${a} with ${b}: harms measured together in ${safety.join(", ")}` });
       }

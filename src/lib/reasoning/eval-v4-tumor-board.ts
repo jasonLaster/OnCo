@@ -81,9 +81,22 @@ function renameModel(m: DecisionModel, map: ReadonlyMap<string, string>): Decisi
 }
 
 /** One value per dimension, from the patient's own listed values or the whole schema domain. */
-function oracleCombos(p: Patient, dims: readonly Dimension[], cap: number): Record<string, string[]>[] | undefined {
-  let combos: Record<string, string[]>[] = [{}];
+function oracleCombos(p: Patient, dims: readonly D.MissingDimension[], cap: number, parents?: ReadonlyMap<string, string>, branchCancers: readonly string[] = []): Record<string, string | string[]>[] | undefined {
+  let combos: Record<string, string | string[]>[] = [{}];
   for (const d of dims) {
+    // `cancer` is decided by naming a subtype. Its single values are the subtypes the option's branches name, below the
+    // patient's cancer, and one most specific cancer outside all of them, which stands for every subtype the option is
+    // not written for (each is outside every branch alike). An intermediate cancer (oropharyngeal, above HPV-positive
+    // oropharyngeal) is not a single value: it is a parent again, and naming it leaves the subtype open.
+    if (d === "cancer") {
+      const below = [...(parents?.keys() ?? [])].filter(c => S.cancerAncestors(c, parents).includes(p.cancer));
+      const named = [...new Set(branchCancers)].filter(c => below.includes(c)).sort();
+      const outside = below.filter(c => !below.some(x => parents?.get(x) === c))
+        .filter(c => !named.some(n => c === n || S.cancerAncestors(c, parents).includes(n))).sort().slice(0, 1);
+      combos = combos.flatMap(c => [...named, ...outside].map(v => ({ ...c, cancer: v })));
+      if (combos.length > cap) return undefined;
+      continue;
+    }
     const vals = (p[d] as readonly string[] | undefined) ?? (S.DIMENSIONS[d] as readonly string[]);
     combos = combos.flatMap(c => vals.map(v => ({ ...c, [d]: [v] })));
     if (combos.length > cap) return undefined;
@@ -276,13 +289,14 @@ export function runV4TumorBoardProbes(ctx: TumorBoardProbeContext): void {
             const pend = b.pending.find(x => x.option === o.id);
             if (pend) L.check(sameSet(pend.missing, md), `${m.id}/${o.id}: board names ${pend.missing}, engine ${md}`);
           }
-          const all = oracleCombos(patient, md, CAP);
+          const cancers = branches.map(x => x.cancer);
+          const all = oracleCombos(patient, md, CAP, g.cancerParents, cancers);
           if (!all) { capped++; continue; }
           const outs = all.map(c => situational({ ...patient, ...c } as Patient));
           if (outs.includes("undetermined")) { incomplete++; L.check(false, `${m.id}/${o.id} ${key(patient)}: still undetermined after ${md} are answered`); }
           for (const d of md) {
             dims++;
-            const rest = oracleCombos(patient, md.filter(x => x !== d), CAP) ?? [];
+            const rest = oracleCombos(patient, md.filter(x => x !== d), CAP, g.cancerParents, cancers) ?? [];
             if (!rest.some(c => situational({ ...patient, ...c } as Patient) === "undetermined")) {
               unnecessary++;
               L.check(false, `${m.id}/${o.id} ${key(patient)}: ${d} of ${md} is never needed`);

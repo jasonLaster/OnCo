@@ -17,8 +17,8 @@ export const rectalNeoadjuvantPapers: PaperInput[] = [
     whatItMeans: "The advantage in disease-free survival persisted, and the longer follow-up also showed a difference in overall survival.",
     caveats: ["Overall survival was a secondary endpoint.", "Both groups had planned postoperative chemotherapy. The trial cannot tell us whether it can be omitted."],
     links: [doi("10.1016/j.annonc.2024.06.019", "Ann Oncol 2024"), pubmed("38986769"), { ...pubmed("33862000"), label: "Primary report" }],
-    cancers: [CRC, "rectal-cancer"], trials: ["prodige-23"], drugs: ["folfirinox"], technologies: ["radiotherapy"],
-    terms: ["total-neoadjuvant-therapy", "chemoradiation"], related: ["paper-conroy-prodige-23-neoadjuvant-folfirinox-rectal-lancet-oncol-2021"],
+    cancers: [CRC, "rectal-cancer"], trials: ["prodige-23"], drugs: ["folfirinox"],
+    terms: ["total-neoadjuvant-therapy", "chemoradiation", "radiotherapy"], related: ["paper-conroy-prodige-23-neoadjuvant-folfirinox-rectal-lancet-oncol-2021"],
     tags: ["colorectal-evidence", "reasoning-pilot"],
   },
 ];

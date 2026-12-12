@@ -600,10 +600,15 @@ export function runV3Probes(ctx: ProbeContext): void {
   // 10. calibration-and-scale
   // ===================================================================================================================
   probe("freshness", "calibration-and-scale", "Slices enumerate from the decision models; a landmark is part of the estimand; a superseded-only input says so; BCC creams owe no OS trial; the run fits its budget", L => {
-    // (a) Slices.
+    // (a) Slices: every registered entry in namedSlices and reasoningSlices is covered and owns >=1 decision model.
+    const named = Data.namedSlices as readonly (readonly [string, { readonly claims: readonly unknown[]; readonly decisions?: readonly { id: string }[] }])[] | undefined;
     const registry = Data.reasoningSlices as readonly { slice: string; decisionIds: readonly string[] }[] | undefined;
-    L.check(Array.isArray(registry) && registry.length >= 13, `reasoningSlices: ${registry?.length}`);
-    if (registry) {
+    L.check(Array.isArray(named) && named.length >= 33, `namedSlices: ${named?.length}`);
+    L.check(Array.isArray(registry) && registry.length === (named?.length ?? -1), `reasoningSlices: ${registry?.length} vs namedSlices: ${named?.length}`);
+    if (named && registry) {
+      L.check(named.every(([name], i) => registry[i]?.slice === name), "namedSlices and reasoningSlices order diverged");
+      const emptySlices = named.filter(([, s]) => !s.claims.length || !(s.decisions?.length)).map(([name]) => name);
+      L.check(emptySlices.length === 0, `slices without claims or decisions: ${emptySlices.join(", ")}`);
       const owners = decisionModels.map(m => registry.filter(r => r.decisionIds.includes(m.id)).length);
       L.check(owners.every(n => n === 1), `${owners.filter(n => n !== 1).length} decision models not owned by exactly one slice`);
     }

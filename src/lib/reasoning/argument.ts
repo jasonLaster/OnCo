@@ -40,6 +40,8 @@ export const ENDPOINTS = [
   "cns-recurrence",
   // Nodal sampling accuracy, specific sites of relapse and the B-51 composite have different denominators.
   "false-negative-rate", "axillary-recurrence", "locoregional-recurrence", "invasive-breast-cancer-recurrence-free-interval",
+  // Local events in the retained nipple are a subset of local recurrences; contralateral primaries and reconstruction harms are distinct.
+  "nipple-areola-recurrence", "contralateral-breast-cancer", "reconstruction-complication",
   // Added for colon cancer (src/data/reasoning/colon-adjuvant): time to recurrence censors deaths without recurrence,
   // which the older-patient analyses use to separate cancer from competing deaths; treatment-received is the share of
   // patients given a treatment, the outcome a ctDNA-guided strategy is meant to change.
@@ -132,6 +134,8 @@ export const cohortParents = (c: Cohort | undefined): string[] =>
  */
 export const INFERENCES = [
   "randomized-comparison", "randomized-subgroup", "single-arm", "observational-comparison", "prognostic-association",
+  // Selected surgical series and syntheses of nonrandomised studies start low even for a reported rate.
+  "observational-rate", "systematic-review",
   "cross-trial", "surrogate", "rate-description", "guideline", "regulatory",
 ] as const;
 
@@ -1059,15 +1063,17 @@ export const ENDPOINT_FAMILY: Record<Endpoint, string> = {
   "event-free-survival": "event", "invasive-disease-free-survival": "event", "disease-free-survival": "event", "distant-disease-free-survival": "event",
   "recurrence-free-survival": "event", "progression-free-survival": "event", "radiographic-progression-free-survival": "event", "local-recurrence": "event",
   "cns-recurrence": "event", "time-to-recurrence": "event", "distant-metastasis": "event", "clinical-progression": "event",
+  "axillary-recurrence": "event", "locoregional-recurrence": "event", "invasive-breast-cancer-recurrence-free-interval": "event",
+  "nipple-areola-recurrence": "event", "contralateral-breast-cancer": "event",
   "biochemical-or-clinical-failure": "event", "disease-related-treatment-failure": "event", "tme-free-survival": "event", "local-regrowth": "event",
   "local-treatment-failure": "event", "local-treatment-success": "event", "second-primary": "event", "port-site-metastasis": "event",
   "pathologic-complete-response": "response", "major-pathologic-response": "response", "complete-response": "response", "objective-response": "response",
   "complete-response-or-better": "response", "stringent-complete-response": "response", "mrd-negativity": "response", "mrd-negative-complete-response": "response",
   "clinical-complete-response": "response", "psa-response": "response", "ctdna-detection": "response",
-  "adverse-event": "harm", "treatment-discontinuation": "harm",
+  "adverse-event": "harm", "treatment-discontinuation": "harm", "reconstruction-complication": "harm",
   "urinary-incontinence": "function", "erectile-function": "function", "faecal-leakage": "function", "cosmetic-outcome": "function", "persistent-symptoms": "function",
   "treatment-received": "care", "time-to-treatment": "care",
-  "gallbladder-cancer-detection": "detection", "polyp-malignancy": "detection", "polyp-growth": "detection", "polyp-size": "detection",
+  "gallbladder-cancer-detection": "detection", "polyp-malignancy": "detection", "polyp-growth": "detection", "polyp-size": "detection", "false-negative-rate": "detection",
 };
 export const endpointFamily = (e: string | undefined): string | undefined => (e ? ENDPOINT_FAMILY[e as Endpoint] : undefined);
 

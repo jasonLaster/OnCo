@@ -9,6 +9,7 @@ import {
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
 import { breastAxillaNodalRt } from "./breast-axilla-nodal-rt";
 import { breastSurgery } from "./breast-surgery";
+import { mastectomyType } from "./mastectomy-type";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
 import { metastaticNsclc } from "./metastatic-nsclc";
@@ -63,6 +64,7 @@ const rawSlices = [
   ["dlbcl-treatment", dlbclTreatment],
   ["urothelial-treatment", urothelialTreatment],
   ["myeloma-treatment", myelomaTreatment],
+  ["mastectomy-type", mastectomyType],
 ] as const;
 
 /**

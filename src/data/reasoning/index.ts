@@ -39,6 +39,7 @@ import { tCellLymphoma } from "./t-cell-lymphoma";
 import { uvealMelanoma } from "./uveal-melanoma";
 import { pcnslTreatment } from "./pcnsl-treatment";
 import { adrenocorticalCarcinoma } from "./adrenocortical-carcinoma";
+import { kaposiSarcoma } from "./kaposi-sarcoma-treatment";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
@@ -144,6 +145,7 @@ const rawSlices = [
   ["t-cell-lymphoma", tCellLymphoma],
   ["adrenocortical-carcinoma", adrenocorticalCarcinoma],
   ["pcnsl-treatment", pcnslTreatment],
+  ["kaposi-sarcoma-treatment", kaposiSarcoma],
 ] as const;
 
 /**

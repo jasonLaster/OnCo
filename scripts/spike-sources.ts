@@ -25,6 +25,7 @@ import tCellLymphomaPapers from "../src/data/spikes/t-cell-lymphoma-papers";
 import uvealMelanomaPapers from "../src/data/spikes/uveal-melanoma-papers";
 import pcnslTreatmentPapers from "../src/data/spikes/pcnsl-treatment-papers";
 import adrenocorticalCarcinomaPapers from "../src/data/spikes/adrenocortical-carcinoma-papers";
+import kaposiSarcomaPapers from "../src/data/spikes/kaposi-sarcoma-papers";
 import type { Spike } from "../src/data/spikes";
 import nsclc from "../src/data/spikes/nsclc";
 import prostate from "../src/data/spikes/prostate";
@@ -202,6 +203,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "uveal-melanoma-papers": uvealMelanomaPapers,
   "pcnsl-treatment-papers": pcnslTreatmentPapers,
   "adrenocortical-carcinoma-papers": adrenocorticalCarcinomaPapers,
+  "kaposi-sarcoma-papers": kaposiSarcomaPapers,
   "hcc-papers": hccPapers,
   "breast-survivorship-papers": breastSurvivorshipPapers,
   "ingestion-backfill-wave9-heme-gynae-papers": ingestionBackfillWave9HemePapers,

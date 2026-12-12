@@ -435,6 +435,7 @@ describe("probe 10: the regulatory chain", () => {
       "ema-voranigo-epar:published:certain", "fda-gleostine-label-2025-09-25:published:certain",
       "fda-rituxan-label-2025-01-06:published:certain", "nice-ta1027-2025-01-09:published:certain", "fda-dacarbazine-label-2025-09-22:published:certain",
       "fda-beleodaq-label-2025-04-07:published:certain",
+      "fda-pomalyst-label-2025-02-26:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

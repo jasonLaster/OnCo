@@ -36,6 +36,7 @@ const dimensions = [
   "dlbclLine", "dlbclIpi", "dlbclRelapseTiming", "transplantEligibility", "dlbclCellOfOrigin", "priorCarT",
   "myelomaSetting", "myelomaTransplant", "myelomaAge", "myelomaFrailty", "priorMyelomaLines",
   "lenalidomideRefractory", "myelomaExposure", "lastRegimenRefractory", "priorBcma",
+  "menopausalStatus", "fertilityGoal", "surveillanceContext",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

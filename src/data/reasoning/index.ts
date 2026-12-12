@@ -8,6 +8,7 @@ import {
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
 import { breastSurgery } from "./breast-surgery";
+import { breastSurvivorship } from "./breast-survivorship";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
 import { metastaticNsclc } from "./metastatic-nsclc";
@@ -47,6 +48,7 @@ export const namedSlices = [
   ["colon-adjuvant", { ...colonAdjuvant, inputs: colonAdjuvant.inputs.map(resolveRectalCard) }],
   ["rectal-neoadjuvant", rectalNeoadjuvant],
   ["breast-surgery", breastSurgery],
+  ["breast-survivorship", breastSurvivorship],
   ["bcc-treatment", bccTreatment],
   ["prostate-localised", prostateLocalised],
   ["metastatic-prostate", metastaticProstate],

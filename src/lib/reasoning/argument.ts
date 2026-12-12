@@ -62,6 +62,9 @@ export const ENDPOINTS = [
   "time-to-treatment",
   // Myeloma response depth and measurable residual disease have different denominators and criteria.
   "complete-response-or-better", "stringent-complete-response", "mrd-negativity", "mrd-negative-complete-response",
+  // Ovarian recovery, conception and birth are separate outcomes. Imaging performance cannot stand in for survival.
+  "premature-ovarian-insufficiency", "menstrual-resumption", "pregnancy-rate", "live-birth", "breast-cancer-free-interval",
+  "breast-cancer-detection", "breast-imaging-sensitivity", "breast-biopsy",
 ] as const;
 export type Endpoint = (typeof ENDPOINTS)[number];
 

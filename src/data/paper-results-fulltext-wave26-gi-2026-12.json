@@ -1,0 +1,4644 @@
+{
+ "34516759": [
+  {
+   "id": "mcrc-focus4n-pfs-hr",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "hazards": "proportional",
+   "endpointDefinition": "The primary FOCUS4-N outcome was PFS, defined as time from random assignment to either disease progression (according to RECIST criteria) or death from any cause.",
+   "maturity": {
+    "eventsPlanned": 635,
+    "note": "Recruitment closed early, in April 2020, at 254 of a planned 644 patients"
+   },
+   "context": {
+    "location": "Methods, Sample size calculation",
+    "text": "A total of 644 patients (635 events) would provide 80% power of detecting a hazard ratio (HR) of 0.8 at the two-sided 5% significance level."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Primary Outcome: PFS",
+    "text": "There were 122 of 127 PFS events in the AM arm and 117 of 127 in the capecitabine arm. The median PFS in the capecitabine arm was 3.88 months (95% CI, 3.65 to 4.37) and 1.87 months (95% CI, 1.81 to 2.14) in the AM arm. Unadjusted and adjusted HRs were 0.44 (95% CI, 0.33 to 0.57), P < .0001 and 0.40 (95% CI, 0.21 to 0.75), P < .0001, respectively. Figure 2 shows Kaplan-Meier curves. Per-protocol analyses demonstrated very similar findings; unadjusted and adjusted HRs were 0.42 (95% CI, 0.32 to 0.55), P < .0001 and 0.38 (95% CI, 0.28 to 0.51), P < .0001, respectively. There was no evidence to suggest deviation from the proportional hazards assumption (P = .084)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Maintenance capecitabine",
+   "referenceGroup": "Active monitoring",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.21,
+    "upper": 0.75
+   }
+  },
+  {
+   "id": "mcrc-focus4n-pfs-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Primary Outcome: PFS",
+    "text": "There were 122 of 127 PFS events in the AM arm and 117 of 127 in the capecitabine arm. The median PFS in the capecitabine arm was 3.88 months (95% CI, 3.65 to 4.37) and 1.87 months (95% CI, 1.81 to 2.14) in the AM arm. Unadjusted and adjusted HRs were 0.44 (95% CI, 0.33 to 0.57), P < .0001 and 0.40 (95% CI, 0.21 to 0.75), P < .0001, respectively. Figure 2 shows Kaplan-Meier curves. Per-protocol analyses demonstrated very similar findings; unadjusted and adjusted HRs were 0.42 (95% CI, 0.32 to 0.55), P < .0001 and 0.38 (95% CI, 0.28 to 0.51), P < .0001, respectively. There was no evidence to suggest deviation from the proportional hazards assumption (P = .084)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "median": 3.88,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.65,
+      "upper": 4.37
+     }
+    },
+    {
+     "group": "Active monitoring",
+     "median": 1.87,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.81,
+      "upper": 2.14
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-pfs-pp",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "cohort": "focus4n-pp",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "adjustment": "adjusted",
+   "analysis": "secondary",
+   "analysisSet": "per-protocol",
+   "analysisMethod": "per-protocol",
+   "timeOrigin": "randomization",
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "The primary analysis was performed according to intention-to-treat with a secondary per-protocol analysis defined by patients who completed at least one cycle of trial treatment (≥ 28 days)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Primary Outcome: PFS",
+    "text": "There were 122 of 127 PFS events in the AM arm and 117 of 127 in the capecitabine arm. The median PFS in the capecitabine arm was 3.88 months (95% CI, 3.65 to 4.37) and 1.87 months (95% CI, 1.81 to 2.14) in the AM arm. Unadjusted and adjusted HRs were 0.44 (95% CI, 0.33 to 0.57), P < .0001 and 0.40 (95% CI, 0.21 to 0.75), P < .0001, respectively. Figure 2 shows Kaplan-Meier curves. Per-protocol analyses demonstrated very similar findings; unadjusted and adjusted HRs were 0.42 (95% CI, 0.32 to 0.55), P < .0001 and 0.38 (95% CI, 0.28 to 0.51), P < .0001, respectively. There was no evidence to suggest deviation from the proportional hazards assumption (P = .084)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Maintenance capecitabine",
+   "referenceGroup": "Active monitoring",
+   "estimate": 0.38,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 0.51
+   }
+  },
+  {
+   "id": "mcrc-focus4n-os-hr",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.66,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "hazards": "proportional",
+   "endpointDefinition": "OS was a secondary outcome, defined as time from random assignment to death from any cause",
+   "maturity": {
+    "note": "99 of 127 patients had died on capecitabine and 90 of 127 on active monitoring"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, OS",
+    "text": "There were 90 of 127 deaths in the AM arm and 99 of 127 deaths in the capecitabine arm. The median time to death was 15.2 months (95% CI, 12.1 to 18.5) in the AM arm versus 14.8 months (95% CI, 23.7 to 18.6) in the capecitabine arm, with no survival difference between the arms; unadjusted and adjusted HRs were 1.00 (95% CI, 0.75 to 1.33), P = .98 and 0.93 (95% CI, 0.69 to 1.27), P = .66, respectively. Kaplan-Meier curves are presented in Figure 3. There was no evidence to suggest deviation from the proportional hazards assumption (P = .58)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Maintenance capecitabine",
+   "referenceGroup": "Active monitoring",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.27
+   }
+  },
+  {
+   "id": "mcrc-focus4n-os-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "sourceConflict": {
+    "location": "Results, OS",
+    "text": "The median time to death was 15.2 months (95% CI, 12.1 to 18.5) in the AM arm versus 14.8 months (95% CI, 23.7 to 18.6) in the capecitabine arm",
+    "note": "The printed interval for capecitabine starts above its estimate, so it is a misprint and is not recorded."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, OS",
+    "text": "There were 90 of 127 deaths in the AM arm and 99 of 127 deaths in the capecitabine arm. The median time to death was 15.2 months (95% CI, 12.1 to 18.5) in the AM arm versus 14.8 months (95% CI, 23.7 to 18.6) in the capecitabine arm, with no survival difference between the arms; unadjusted and adjusted HRs were 1.00 (95% CI, 0.75 to 1.33), P = .98 and 0.93 (95% CI, 0.69 to 1.27), P = .66, respectively. Kaplan-Meier curves are presented in Figure 3. There was no evidence to suggest deviation from the proportional hazards assumption (P = .58)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "median": 14.8
+    },
+    {
+     "group": "Active monitoring",
+     "median": 15.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.1,
+      "upper": 18.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-pfs-interaction-site",
+   "kind": "interaction-test",
+   "endpoint": "Progression-free survival",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.13,
+    "relation": "equal"
+   },
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Subgroup Analyses",
+    "text": "Preplanned subgroup analysis for PFS (Fig 4A) suggested better PFS with a maintenance strategy in left-sided tumors (HR 0.38 v 0.56 for right-sided, interaction P = .13), and a similar observation was seen with OS (HR 0.82 for left-sided v 1.37 for right-sided, interaction P = .076; Fig 4B)."
+   },
+   "contrast": "Maintenance capecitabine versus active monitoring",
+   "modifier": "Primary tumour side (left versus right)",
+   "strata": [
+    "Left",
+    "Right"
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-os-interaction-site",
+   "kind": "interaction-test",
+   "endpoint": "Overall survival",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.076,
+    "relation": "equal"
+   },
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Subgroup Analyses",
+    "text": "Preplanned subgroup analysis for PFS (Fig 4A) suggested better PFS with a maintenance strategy in left-sided tumors (HR 0.38 v 0.56 for right-sided, interaction P = .13), and a similar observation was seen with OS (HR 0.82 for left-sided v 1.37 for right-sided, interaction P = .076; Fig 4B)."
+   },
+   "contrast": "Maintenance capecitabine versus active monitoring",
+   "modifier": "Primary tumour side (left versus right)",
+   "strata": [
+    "Left",
+    "Right"
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-os-interaction-response",
+   "kind": "interaction-test",
+   "endpoint": "Overall survival",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   },
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Subgroup Analyses",
+    "text": "For OS, the only other notable subgroup effect was that those with stable disease at random assignment appeared to benefit from maintenance capecitabine, whereas those with partial response did not (OS HR 0.63 and 1.42, respectively, interaction P = .005; Fig 4B)."
+   },
+   "contrast": "Maintenance capecitabine versus active monitoring",
+   "modifier": "Response at randomisation (stable disease versus partial response)",
+   "strata": [
+    "Stable disease",
+    "Partial response"
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-fatigue-g2",
+   "kind": "reported-percentage",
+   "endpoint": "Fatigue, grade 2 or worse",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Worst toxicity per patient during the trial, NCI CTCAE version 3.0",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "context": {
+    "location": "Methods, Trial Procedures",
+    "text": "Toxicities and symptoms were assessed locally every 4 weeks from random assignment or start of treatment using NCI CTCAE (version 3.0)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Abstract, Results",
+    "text": "Compliance with treatment was good, and toxicity from capecitabine versus AM was as expected with grade ≥ 2 fatigue (25% v 12%), diarrhea (23% v 13%), and hand-foot syndrome (26% v 3%)."
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 25
+    },
+    {
+     "group": "Active monitoring",
+     "percent": 12
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-diarrhoea-g2",
+   "kind": "reported-percentage",
+   "endpoint": "Diarrhoea, grade 2 or worse",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Worst toxicity per patient during the trial, NCI CTCAE version 3.0",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "context": {
+    "location": "Methods, Trial Procedures",
+    "text": "Toxicities and symptoms were assessed locally every 4 weeks from random assignment or start of treatment using NCI CTCAE (version 3.0)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Abstract, Results",
+    "text": "Compliance with treatment was good, and toxicity from capecitabine versus AM was as expected with grade ≥ 2 fatigue (25% v 12%), diarrhea (23% v 13%), and hand-foot syndrome (26% v 3%)."
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 23
+    },
+    {
+     "group": "Active monitoring",
+     "percent": 13
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-hfs-g2",
+   "kind": "reported-percentage",
+   "endpoint": "Hand-foot syndrome, grade 2 or worse",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Worst toxicity per patient during the trial, NCI CTCAE version 3.0",
+   "adverseEventGrade": {
+    "minimum": 2
+   },
+   "context": {
+    "location": "Methods, Trial Procedures",
+    "text": "Toxicities and symptoms were assessed locally every 4 weeks from random assignment or start of treatment using NCI CTCAE (version 3.0)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "abstract",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Abstract, Results",
+    "text": "Compliance with treatment was good, and toxicity from capecitabine versus AM was as expected with grade ≥ 2 fatigue (25% v 12%), diarrhea (23% v 13%), and hand-foot syndrome (26% v 3%)."
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 26
+    },
+    {
+     "group": "Active monitoring",
+     "percent": 3
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-diarrhoea-none",
+   "kind": "reported-percentage",
+   "endpoint": "No diarrhoea of any grade",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Grade 0 as the worst toxicity reported per patient",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Toxicity",
+    "text": "Incidence of grade zero as the worst toxicity reported per patient is therefore instructive and is as follows for AM and capecitabine maintenance, respectively: nausea 74% versus 67%, diarrhea 72% versus 46%, stomatitis 90% versus 77%, dry skin 83% versus 77%, PPE 87% versus 44%, and anemia 69% versus 54%"
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 46
+    },
+    {
+     "group": "Active monitoring",
+     "percent": 72
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-ppe-none",
+   "kind": "reported-percentage",
+   "endpoint": "No hand-foot syndrome of any grade",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Grade 0 as the worst toxicity reported per patient",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Toxicity",
+    "text": "Incidence of grade zero as the worst toxicity reported per patient is therefore instructive and is as follows for AM and capecitabine maintenance, respectively: nausea 74% versus 67%, diarrhea 72% versus 46%, stomatitis 90% versus 77%, dry skin 83% versus 77%, PPE 87% versus 44%, and anemia 69% versus 54%"
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 44
+    },
+    {
+     "group": "Active monitoring",
+     "percent": 87
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-cycle-delay",
+   "kind": "reported-percentage",
+   "endpoint": "At least one capecitabine cycle delayed",
+   "cohort": "focus4n-capecitabine",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "single-group",
+   "assessment": "During the trial",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Toxicity",
+    "text": "During the trial, 51% of patients who received capecitabine had at least one cycle delayed, 37% had a dose reduction, and 34% missed at least one dose (within a cycle). Fifty percent of capecitabine patients commenced at least four cycles, and 25% commenced at least eight cycles."
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 51
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-dose-reduction",
+   "kind": "reported-percentage",
+   "endpoint": "Capecitabine dose reduction",
+   "cohort": "focus4n-capecitabine",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "single-group",
+   "assessment": "During the trial",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Toxicity",
+    "text": "During the trial, 51% of patients who received capecitabine had at least one cycle delayed, 37% had a dose reduction, and 34% missed at least one dose (within a cycle). Fifty percent of capecitabine patients commenced at least four cycles, and 25% commenced at least eight cycles."
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 37
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-missed-dose",
+   "kind": "reported-percentage",
+   "endpoint": "At least one capecitabine dose missed",
+   "cohort": "focus4n-capecitabine",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "single-group",
+   "assessment": "During the trial",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, Toxicity",
+    "text": "During the trial, 51% of patients who received capecitabine had at least one cycle delayed, 37% had a dose reduction, and 34% missed at least one dose (within a cycle). Fifty percent of capecitabine patients commenced at least four cycles, and 25% commenced at least eight cycles."
+   },
+   "groups": [
+    {
+     "group": "Maintenance capecitabine",
+     "percent": 34
+    }
+   ]
+  },
+  {
+   "id": "mcrc-focus4n-qol-pain",
+   "kind": "comparison-test",
+   "endpoint": "EQ-5D pain and discomfort",
+   "cohort": "focus4n-itt",
+   "population": "Metastatic colorectal cancer stable or responding after 16 weeks of first-line therapy",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EQ-5D",
+    "domain": "pain and discomfort"
+   },
+   "hypothesisTest": {
+    "pValue": 0.11,
+    "relation": "equal"
+   },
+   "context": {
+    "location": "Results, QoL",
+    "text": "EQ-5D forms were completed in 93% (AM) and 90% (capecitabine) at baseline"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8601309/",
+    "location": "Results, QoL",
+    "text": "There was a suggestion that pain and discomfort might have been experienced less within the capecitabine maintenance arm (P = .11, Fig 6)."
+   },
+   "groups": [
+    "Maintenance capecitabine",
+    "Active monitoring"
+   ]
+  }
+ ],
+ "35442766": [
+  {
+   "id": "oes-r302-os-hr",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "equal",
+    "sidedness": "one-sided",
+    "test": "stratified log-rank",
+    "prespecifiedAlpha": 0.025
+   },
+   "adjustment": "adjusted",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "eventsObserved": 410,
+    "eventsPlanned": 400,
+    "final": true,
+    "note": "Final analysis, data cutoff December 1, 2020"
+   },
+   "context": {
+    "location": "Abstract and Statistical Analyses",
+    "text": "At final analysis, conducted after 410 death events occurred Approximately 400 death events were required to provide a power of 82% at a one-sided significance level of 0.025 to detect superiority of tislelizumab over chemotherapy."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "At final analysis, a total of 197 (77.0%) versus 213 (83.2%) deaths occurred in the tislelizumab and chemotherapy arms, respectively. OS was significantly improved in the tislelizumab arm versus the chemotherapy arm (median 8.6 months [95% CI, 7.5 to 10.4] v 6.3 months [95% CI, 5.3 to 7.0]; HR for death 0.70, 95% CI, 0.57 to 0.85; one-sided P = .0001; Fig 2)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab",
+   "referenceGroup": "Investigator-chosen chemotherapy",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.85
+   }
+  },
+  {
+   "id": "oes-r302-os-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "At final analysis, a total of 197 (77.0%) versus 213 (83.2%) deaths occurred in the tislelizumab and chemotherapy arms, respectively. OS was significantly improved in the tislelizumab arm versus the chemotherapy arm (median 8.6 months [95% CI, 7.5 to 10.4] v 6.3 months [95% CI, 5.3 to 7.0]; HR for death 0.70, 95% CI, 0.57 to 0.85; one-sided P = .0001; Fig 2)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "median": 8.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.5,
+      "upper": 10.4
+     }
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "median": 6.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.3,
+      "upper": 7.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-os-12m",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "The 12-month OS rate was 37.4% (95% CI, 31.4 to 43.4) versus 23.7% (95% CI, 18.5 to 29.3) in the tislelizumab and chemotherapy arms, respectively."
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 37.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31.4,
+      "upper": 43.4
+     }
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 23.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.5,
+      "upper": 29.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-subsequent-pd1",
+   "kind": "reported-percentage",
+   "endpoint": "Subsequent anti-PD-1 or anti-PD-L1 therapy",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After discontinuation of study treatment",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "In total, 11 patients (4.3%) versus 55 patients (21.5%) in the tislelizumab and chemotherapy arms, respectively, had received anti–PD-1 or anti–PD-L1 therapy after discontinuation of study treatment"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 4.3,
+     "numerator": 11
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 21.5,
+     "numerator": 55
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-os-adjusted-pdl1",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "adjustment": "adjusted",
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Discussion",
+    "text": "Although the OS benefit appeared to be enriched in patients with PD-L1 TAP ≥ 10% in RATIONALE-302, post hoc analysis of OS with the adjustment for PD-L1 expression status confirmed the OS benefit in all randomly assigned patients (HR, 0.70; 95% CI, 0.57 to 0.87)"
+   },
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab",
+   "referenceGroup": "Investigator-chosen chemotherapy",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.57,
+    "upper": 0.87
+   }
+  },
+  {
+   "id": "oes-r302-os-tap10",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "r302-tap10",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy; PD-L1 tumour area positivity 10% or more (VENTANA SP263)",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.0006,
+    "relation": "equal",
+    "sidedness": "one-sided",
+    "test": "stratified log-rank"
+   },
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "PD-L1 tumour area positivity score of 10% or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "context": {
+    "location": "Methods, Assessments and Statistical Analyses",
+    "text": "PD-L1 expression was centrally assessed using the analytically validated VENTANA PD-L1 (SP263) assay with tumor area positivity (TAP) score"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "In patients with TAP ≥ 10%, tislelizumab significantly improved OS versus chemotherapy (median 10.3 months; 95% CI, 8.5 to 16.1 v 6.8 months; 95% CI, 4.1 to 8.3; HR 0.54; 95% CI, 0.36 to 0.79; one-sided P = .0006; Fig 2, Data Supplement)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab",
+   "referenceGroup": "Investigator-chosen chemotherapy",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.36,
+    "upper": 0.79
+   }
+  },
+  {
+   "id": "oes-r302-os-tap10-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "cohort": "r302-tap10",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy; PD-L1 tumour area positivity 10% or more (VENTANA SP263)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "PD-L1 tumour area positivity score of 10% or more",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "In patients with TAP ≥ 10%, tislelizumab significantly improved OS versus chemotherapy (median 10.3 months; 95% CI, 8.5 to 16.1 v 6.8 months; 95% CI, 4.1 to 8.3; HR 0.54; 95% CI, 0.36 to 0.79; one-sided P = .0006; Fig 2, Data Supplement)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "median": 10.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.5,
+      "upper": 16.1
+     }
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "median": 6.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 8.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-os-tap-low",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "r302-tap-low",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy; PD-L1 tumour area positivity below 10% (VENTANA SP263)",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "PD-L1 tumour area positivity score below 10%",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "context": {
+    "location": "Methods, Assessments and Statistical Analyses",
+    "text": "PD-L1 expression was centrally assessed using the analytically validated VENTANA PD-L1 (SP263) assay with tumor area positivity (TAP) score"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "Survival benefits with tislelizumab versus chemotherapy were also observed in patients with TAP < 10% (HR, 0.82; 95% CI, 0.62 to 1.09) and TAP unknown (HR, 0.67; 95% CI, 0.41 to 1.12; Fig 2, Data Supplement)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab",
+   "referenceGroup": "Investigator-chosen chemotherapy",
+   "estimate": 0.82,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.62,
+    "upper": 1.09
+   }
+  },
+  {
+   "id": "oes-r302-os-tap-unknown",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "r302-tap-unknown",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy; PD-L1 status unknown",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "PD-L1 status unknown",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "Survival benefits with tislelizumab versus chemotherapy were also observed in patients with TAP < 10% (HR, 0.82; 95% CI, 0.62 to 1.09) and TAP unknown (HR, 0.67; 95% CI, 0.41 to 1.12; Fig 2, Data Supplement)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab",
+   "referenceGroup": "Investigator-chosen chemotherapy",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 1.12
+   }
+  },
+  {
+   "id": "oes-r302-os-interaction-pdl1",
+   "kind": "interaction-test",
+   "endpoint": "Overall survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.21,
+    "relation": "equal"
+   },
+   "analysis": "post-hoc",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "The post hoc interaction analysis between treatment group and baseline PD-L1 expression status showed the P value was .21, indicating no significant interaction of treatment effect by PD-L1 status (P value ≥ .15)."
+   },
+   "contrast": "Tislelizumab versus investigator-chosen chemotherapy",
+   "modifier": "Baseline PD-L1 expression status",
+   "strata": [
+    "Tumour area positivity 10% or more",
+    "Tumour area positivity below 10%"
+   ]
+  },
+  {
+   "id": "oes-r302-pfs-hr",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "adjustment": "adjusted",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "endpointDefinition": "Assessed by the investigator per RECIST version 1.1",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "A total of 223 (87.1%) versus 180 (70.3%) patients had disease progression or died at data cutoff in the tislelizumab and chemotherapy arms, respectively. Median PFS was 1.6 months (95% CI, 1.4 to 2.7) versus 2.1 months (95% CI, 1.5 to 2.7) in the tislelizumab and chemotherapy arms, respectively (HR, 0.83; 95% CI, 0.67 to 1.01; Fig 4)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Tislelizumab",
+   "referenceGroup": "Investigator-chosen chemotherapy",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 1.01
+   }
+  },
+  {
+   "id": "oes-r302-pfs-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "note": "223 progression or death events on tislelizumab and 180 on chemotherapy at data cutoff"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "A total of 223 (87.1%) versus 180 (70.3%) patients had disease progression or died at data cutoff in the tislelizumab and chemotherapy arms, respectively. Median PFS was 1.6 months (95% CI, 1.4 to 2.7) versus 2.1 months (95% CI, 1.5 to 2.7) in the tislelizumab and chemotherapy arms, respectively (HR, 0.83; 95% CI, 0.67 to 1.01; Fig 4)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "median": 1.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.4,
+      "upper": 2.7
+     }
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "median": 2.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.5,
+      "upper": 2.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-pfs-6m",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "The estimated PFS rates in the tislelizumab versus chemotherapy arms were 21.7% versus 14.9% at 6 months and 12.7% versus 1.9% at 12 months"
+   },
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 21.7
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 14.9
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-pfs-12m",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "The estimated PFS rates in the tislelizumab versus chemotherapy arms were 21.7% versus 14.9% at 6 months and 12.7% versus 1.9% at 12 months"
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 12.7
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 1.9
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-orr",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Investigator assessed, RECIST version 1.1",
+   "endpointType": "surrogate",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "were randomly assigned to receive tislelizumab (n = 256)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "A total of 52 patients (20.3% [95% CI, 15.6 to 25.8]) in the tislelizumab arm versus 25 patients (9.8% [95% CI, 6.4 to 14.1]) in the chemotherapy arm achieved an objective response"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 20.3,
+     "numerator": 52,
+     "denominator": 256,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.6,
+      "upper": 25.8
+     }
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 9.8,
+     "numerator": 25,
+     "denominator": 256,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.4,
+      "upper": 14.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-cr",
+   "kind": "reported-percentage",
+   "endpoint": "Complete response",
+   "cohort": "r302-itt",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Investigator assessed, RECIST version 1.1",
+   "endpointType": "surrogate",
+   "analysisSet": "intention-to-treat",
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "were randomly assigned to receive tislelizumab (n = 256)"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Efficacy",
+    "text": "Moreover, 5 (2.0%) patients versus 1 (0.4%) patient had a complete response in the tislelizumab and chemotherapy arms, respectively."
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 2.0,
+     "numerator": 5,
+     "denominator": 256
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 0.4,
+     "numerator": 1,
+     "denominator": 256
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-trae-any",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events, any grade",
+   "cohort": "r302-safety",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, NCI CTCAE version 4.03",
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "Of these, 255 patients in the tislelizumab arm and 240 patients in the chemotherapy arm received at least one dose of assigned treatment (Fig 1)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Safety and Tolerability",
+    "text": "Fewer patients experienced treatment-related AEs (TRAEs) with tislelizumab versus chemotherapy (73.3% v 93.8%; Table 3)."
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 73.3
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 93.8
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-trae-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events, grade 3 or worse",
+   "cohort": "r302-safety",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, NCI CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "Of these, 255 patients in the tislelizumab arm and 240 patients in the chemotherapy arm received at least one dose of assigned treatment (Fig 1)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Safety and Tolerability",
+    "text": "Fewer patients had ≥ grade 3 TRAEs with tislelizumab versus chemotherapy (18.8% v 55.8%). The incidence of serious TRAEs was 14.1% versus 19.6% with tislelizumab versus chemotherapy, respectively. Fewer patients discontinued tislelizumab versus chemotherapy (6.7% v 13.8%) because of a TRAE"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 18.8
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 55.8
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-trae-serious",
+   "kind": "reported-percentage",
+   "endpoint": "Serious treatment-related adverse events",
+   "cohort": "r302-safety",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, NCI CTCAE version 4.03",
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "Of these, 255 patients in the tislelizumab arm and 240 patients in the chemotherapy arm received at least one dose of assigned treatment (Fig 1)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Safety and Tolerability",
+    "text": "Fewer patients had ≥ grade 3 TRAEs with tislelizumab versus chemotherapy (18.8% v 55.8%). The incidence of serious TRAEs was 14.1% versus 19.6% with tislelizumab versus chemotherapy, respectively. Fewer patients discontinued tislelizumab versus chemotherapy (6.7% v 13.8%) because of a TRAE"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 14.1
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 19.6
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-trae-stop",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment discontinuation due to treatment-related adverse events",
+   "cohort": "r302-safety",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, NCI CTCAE version 4.03",
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "Of these, 255 patients in the tislelizumab arm and 240 patients in the chemotherapy arm received at least one dose of assigned treatment (Fig 1)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Safety and Tolerability",
+    "text": "Fewer patients had ≥ grade 3 TRAEs with tislelizumab versus chemotherapy (18.8% v 55.8%). The incidence of serious TRAEs was 14.1% versus 19.6% with tislelizumab versus chemotherapy, respectively. Fewer patients discontinued tislelizumab versus chemotherapy (6.7% v 13.8%) because of a TRAE"
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 6.7
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 13.8
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-trae-anaemia",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related anaemia, any grade",
+   "cohort": "r302-safety",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, NCI CTCAE version 4.03",
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "Of these, 255 patients in the tislelizumab arm and 240 patients in the chemotherapy arm received at least one dose of assigned treatment (Fig 1)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Safety and Tolerability",
+    "text": "The most common TRAEs with tislelizumab were increased aspartate aminotransferase (11.4%), anemia (11.0%), and hypothyroidism (10.2%). The most common TRAEs with chemotherapy were decreased white blood cell count (40.8%), decreased neutrophil count (39.2%), and anemia (34.6%)."
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 11.0
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 34.6
+    }
+   ]
+  },
+  {
+   "id": "oes-r302-trae-death",
+   "kind": "reported-percentage",
+   "endpoint": "Deaths attributed to treatment-related adverse events",
+   "cohort": "r302-safety",
+   "population": "Advanced or metastatic oesophageal squamous cell carcinoma that progressed after first-line systemic therapy",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Attributed to treatment-related adverse events",
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "Of these, 255 patients in the tislelizumab arm and 240 patients in the chemotherapy arm received at least one dose of assigned treatment (Fig 1)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9462531/",
+    "location": "Results, Safety and Tolerability",
+    "text": "Deaths attributed to TRAEs were reported for 5 (2.0%) patients in the tislelizumab arm versus 7 (2.9%) patients in the chemotherapy arm."
+   },
+   "groups": [
+    {
+     "group": "Tislelizumab",
+     "percent": 2.0,
+     "numerator": 5
+    },
+    {
+     "group": "Investigator-chosen chemotherapy",
+     "percent": 2.9,
+     "numerator": 7
+    }
+   ]
+  }
+ ],
+ "42675036": [
+  {
+   "id": "mcrc-anchor-pfs-hr",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.87,
+    "relation": "equal",
+    "testType": "non-inferiority",
+    "margin": 1.09,
+    "marginScale": "hazard-ratio",
+    "sidedness": "one-sided",
+    "prespecifiedAlpha": 0.025
+   },
+   "adjustment": "adjusted",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "median",
+    "value": 25.1,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 23.8,
+     "upper": 26.3
+    }
+   },
+   "maturity": {
+    "eventsPlanned": 524,
+    "note": "270 of 373 and 257 of 375 patients had progressed or died at the February 2, 2025 cutoff"
+   },
+   "endpointDefinition": "Randomization to progression per RECIST 1.1 or death, assessed by an independent review committee",
+   "context": {
+    "location": "Methods, Statistical analysis; Abstract",
+    "text": "If the upper bound of the 95% CI for the HR was <1.09, noninferiority for the primary endpoint would be concluded. To conclude, noninferiority with 81.2% power (one-sided α = 0.025), at least 698 patients (349 per group) were needed for 1:1 randomization to obtain 524 events. As of February 2, 2025, the median follow-up was 25.1 months (95% confidence interval [CI] 23.8–26.3)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "The independent review committee (IRC)-assessed median PFS was 11.0 months (95% CI 9.8–11.2) with anlotinib plus CapeOX versus 11.0 months (9.7–11.2) with bevacizumab plus CapeOX (stratified hazard ratio [HR], 1.00; 95% CI 0.84–1.18; p = 0.87; Fig. 2a)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Anlotinib plus CapeOX",
+   "referenceGroup": "Bevacizumab plus CapeOX",
+   "estimate": 1.0,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.84,
+    "upper": 1.18
+   }
+  },
+  {
+   "id": "mcrc-anchor-pfs-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "The independent review committee (IRC)-assessed median PFS was 11.0 months (95% CI 9.8–11.2) with anlotinib plus CapeOX versus 11.0 months (9.7–11.2) with bevacizumab plus CapeOX (stratified hazard ratio [HR], 1.00; 95% CI 0.84–1.18; p = 0.87; Fig. 2a)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "median": 11.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.8,
+      "upper": 11.2
+     }
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "median": 11.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.7,
+      "upper": 11.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-pfs-inv-hr",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival, investigator assessed",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.77,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpointDefinition": "Assessed by the investigators",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "Investigator-assessed PFS was consistent with that assessed by IRC (11.1 months [95% CI 10.8–12.0] vs 11.1 months [10.6–12.2]; stratified HR, 0.97; 95% CI 0.83–1.15; p = 0.77; Fig. 2b)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Anlotinib plus CapeOX",
+   "referenceGroup": "Bevacizumab plus CapeOX",
+   "estimate": 0.97,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.83,
+    "upper": 1.15
+   }
+  },
+  {
+   "id": "mcrc-anchor-pfs-inv-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival, investigator assessed",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "Investigator-assessed PFS was consistent with that assessed by IRC (11.1 months [95% CI 10.8–12.0] vs 11.1 months [10.6–12.2]; stratified HR, 0.97; 95% CI 0.83–1.15; p = 0.77; Fig. 2b)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "median": 11.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.8,
+      "upper": 12.0
+     }
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "median": 11.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.6,
+      "upper": 12.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-pfs-adj-chemo-hr",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "cohort": "anchor-adjuvant",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded; prior adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "adjustment": "adjusted",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Prior adjuvant chemotherapy",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "Among patients with prior adjuvant chemotherapy, the median PFS was 10.0 months (95% CI 8.3-12.3) versus 9.7 months (8.3-12.4) per IRC assessment (stratified HR, 1.03; 95% CI 0.69-1.53)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Anlotinib plus CapeOX",
+   "referenceGroup": "Bevacizumab plus CapeOX",
+   "estimate": 1.03,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.69,
+    "upper": 1.53
+   }
+  },
+  {
+   "id": "mcrc-anchor-pfs-adj-chemo-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "cohort": "anchor-adjuvant",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded; prior adjuvant chemotherapy",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Prior adjuvant chemotherapy",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "Among patients with prior adjuvant chemotherapy, the median PFS was 10.0 months (95% CI 8.3-12.3) versus 9.7 months (8.3-12.4) per IRC assessment (stratified HR, 1.03; 95% CI 0.69-1.53)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "median": 10.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.3,
+      "upper": 12.3
+     }
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "median": 9.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.3,
+      "upper": 12.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-pfs-left-hr",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "cohort": "anchor-left",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded; left-sided primary tumour",
+   "groupBasis": "assigned-treatment",
+   "adjustment": "adjusted",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Left-sided primary tumour",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "Among patients with left-sided tumors, median PFS was similar between the anlotinib (11.1 months [95% CI 10.0–11.2]) and bevacizumab (11.0 months [9.7–11.1]) groups by IRC assessment (stratified HR, 1.01; 95% CI 0.84–1.21)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Anlotinib plus CapeOX",
+   "referenceGroup": "Bevacizumab plus CapeOX",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.84,
+    "upper": 1.21
+   }
+  },
+  {
+   "id": "mcrc-anchor-pfs-left-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "cohort": "anchor-left",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded; left-sided primary tumour",
+   "groupBasis": "assigned-treatment",
+   "analysis": "exploratory",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Left-sided primary tumour",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "Among patients with left-sided tumors, median PFS was similar between the anlotinib (11.1 months [95% CI 10.0–11.2]) and bevacizumab (11.0 months [9.7–11.1]) groups by IRC assessment (stratified HR, 1.01; 95% CI 0.84–1.21)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "median": 11.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.0,
+      "upper": 11.2
+     }
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "median": 11.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.7,
+      "upper": 11.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-maint-hr",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival from maintenance",
+   "cohort": "anchor-maintenance",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded; maintenance phase",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.88,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Patients who completed induction and received maintenance treatment",
+    "basis": "received-treatment",
+    "prespecified": false,
+    "formedAt": "after-randomization"
+   },
+   "context": {
+    "location": "Results, Patient characteristics; Methods",
+    "text": "In this trial, 555 (74.2%; 286 in the anlotinib group vs 269 in the bevacizumab group) of 748 patients completed induction treatment and received maintenance treatment. Analyses of PFS from maintenance treatment, which was defined as the period between maintenance treatment and disease progression or death from any cause, were post hoc and estimated using the Kaplan‒Meier method."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "During the maintenance phase, median PFS was similar with anlotinib plus capecitabine and bevacizumab plus capecitabine, both by IRC assessment (7.1 months [95% CI 5.6–7.9] vs 6.9 months [5.5–8.0]; stratified HR, 0.99; 95% CI 0.81–1.21; p = 0.88; Fig. 2c) and investigator assessment (7.9 months [95% CI 6.2–8.3] vs 7.3 months [5.7–8.1]; stratified HR, 0.99; 95% CI [0.82–1.20]; p = 0.94; Fig. 2d)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Anlotinib plus capecitabine",
+   "referenceGroup": "Bevacizumab plus capecitabine",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.21
+   }
+  },
+  {
+   "id": "mcrc-anchor-maint-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival from maintenance",
+   "cohort": "anchor-maintenance",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded; maintenance phase",
+   "groupBasis": "assigned-treatment",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Patients who completed induction and received maintenance treatment",
+    "basis": "received-treatment",
+    "prespecified": false,
+    "formedAt": "after-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "During the maintenance phase, median PFS was similar with anlotinib plus capecitabine and bevacizumab plus capecitabine, both by IRC assessment (7.1 months [95% CI 5.6–7.9] vs 6.9 months [5.5–8.0]; stratified HR, 0.99; 95% CI 0.81–1.21; p = 0.88; Fig. 2c) and investigator assessment (7.9 months [95% CI 6.2–8.3] vs 7.3 months [5.7–8.1]; stratified HR, 0.99; 95% CI [0.82–1.20]; p = 0.94; Fig. 2d)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Anlotinib plus capecitabine",
+     "median": 7.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 7.9
+     }
+    },
+    {
+     "group": "Bevacizumab plus capecitabine",
+     "median": 6.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.5,
+      "upper": 8.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-orr",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Independent review committee",
+   "endpointType": "surrogate",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.95,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "The objective response rate (ORR; 61.9% [95% CI 56.8–66.9] vs 62.1% [57.0–67.1]; p = 0.95)"
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 61.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 56.8,
+      "upper": 66.9
+     }
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 62.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 57.0,
+      "upper": 67.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-hepatectomy",
+   "kind": "reported-percentage",
+   "endpoint": "Hepatectomy for liver metastases",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After study treatment",
+   "analysisSet": "intention-to-treat",
+   "hypothesisTest": {
+    "pValue": 0.53,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Efficacy",
+    "text": "Fourteen (3.8% [95% CI 2.1–6.2]) of 373 patients in the anlotinib group underwent hepatectomy for liver metastases compared with 11 (2.9% [1.5–5.2]) of 375 patients in the bevacizumab group (p = 0.53)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 3.8,
+     "numerator": 14,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 2.9,
+     "numerator": 11,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-trae-any",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events, any grade",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "Overall, 99.7% (372/373) of patients in the anlotinib group versus 99.2% (372/375) of patients in the bevacizumab group reported at least one AE of any cause, with 366 (98.1%) versus 367 (97.9%) reporting treatment-related AEs (TRAEs; Table 2; Supplementary Tables 7 and 8)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 98.1,
+     "numerator": 366,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 97.9,
+     "numerator": 367,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-trae-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events, grade 3 or worse",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "The incidence of grade ≥3 TRAEs was higher in the anlotinib group (242 [64.9%]) than in the bevacizumab group (168 [44.8%])."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 64.9,
+     "numerator": 242,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 44.8,
+     "numerator": 168,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-neutrophils-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Neutrophil count decreased, treatment-related, grade 3 or worse",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "The frequently reported grade ≥3 TRAEs were decreased neutrophil count (74 [19.8%] vs 38 [10.1%]), decreased platelet count (50 [13.4%] vs 31 [8.3%]), hypertension (43 [11.5%] 24 [6.4%]), and hypertriglyceridemia (41 [11.0%] vs 11 [2.9%]; Table 2; Supplementary Table 9)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 19.8,
+     "numerator": 74,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 10.1,
+     "numerator": 38,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-platelets-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Platelet count decreased, treatment-related, grade 3 or worse",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "The frequently reported grade ≥3 TRAEs were decreased neutrophil count (74 [19.8%] vs 38 [10.1%]), decreased platelet count (50 [13.4%] vs 31 [8.3%]), hypertension (43 [11.5%] 24 [6.4%]), and hypertriglyceridemia (41 [11.0%] vs 11 [2.9%]; Table 2; Supplementary Table 9)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 13.4,
+     "numerator": 50,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 8.3,
+     "numerator": 31,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-hypertension-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Hypertension, treatment-related, grade 3 or worse",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "The frequently reported grade ≥3 TRAEs were decreased neutrophil count (74 [19.8%] vs 38 [10.1%]), decreased platelet count (50 [13.4%] vs 31 [8.3%]), hypertension (43 [11.5%] 24 [6.4%]), and hypertriglyceridemia (41 [11.0%] vs 11 [2.9%]; Table 2; Supplementary Table 9)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 11.5,
+     "numerator": 43,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 6.4,
+     "numerator": 24,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-triglycerides-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Hypertriglyceridaemia, treatment-related, grade 3 or worse",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "The frequently reported grade ≥3 TRAEs were decreased neutrophil count (74 [19.8%] vs 38 [10.1%]), decreased platelet count (50 [13.4%] vs 31 [8.3%]), hypertension (43 [11.5%] 24 [6.4%]), and hypertriglyceridemia (41 [11.0%] vs 11 [2.9%]; Table 2; Supplementary Table 9)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 11.0,
+     "numerator": 41,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 2.9,
+     "numerator": 11,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-diarrhoea-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Diarrhoea, treatment-related, grade 3",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "context": {
+    "location": "Table 2 column headings; Abstract",
+    "text": "Anlotinib plus CapeOX (n = 373) Bevacizumab plus CapeOX (n = 375) graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Table 2, TRAEs in the safety analysis population",
+    "text": "Grade 1–2 Grade 3 Grade 4 Grade 5 Grade 1–2 Grade 3 Grade 4 Grade 5 Diarrhea 107 (28.7) 16 (4.3) 0 0 75 (20.0) 13 (3.5) 0 0"
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 4.3,
+     "numerator": 16,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 3.5,
+     "numerator": 13,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-ppe-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Palmar-plantar erythrodysaesthesia, treatment-related, grade 3",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "context": {
+    "location": "Table 2 column headings; Abstract",
+    "text": "Anlotinib plus CapeOX (n = 373) Bevacizumab plus CapeOX (n = 375) graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Table 2, TRAEs in the safety analysis population",
+    "text": "Grade 1–2 Grade 3 Grade 4 Grade 5 Grade 1–2 Grade 3 Grade 4 Grade 5 Palmar-plantar erythrodysesthesia syndrome 83 (22.3) 20 (5.4) 0 0 92 (24.5) 30 (8.0) 1 (0.3) 0"
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 5.4,
+     "numerator": 20,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 8.0,
+     "numerator": 30,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-serious-ae",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During the whole trial",
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "During the whole trial, serious AEs were observed in 37.5% (140/373) of patients in the anlotinib group and 32.5% (122/375) of patients in the bevacizumab group (Supplementary Table 10), of which 89 (23.9%) versus 64 (17.1%) were considered treatment-related."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 37.5,
+     "numerator": 140,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 32.5,
+     "numerator": 122,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-serious-trae",
+   "kind": "reported-percentage",
+   "endpoint": "Serious treatment-related adverse events",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "During the whole trial, serious AEs were observed in 37.5% (140/373) of patients in the anlotinib group and 32.5% (122/375) of patients in the bevacizumab group (Supplementary Table 10), of which 89 (23.9%) versus 64 (17.1%) were considered treatment-related."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 23.9,
+     "numerator": 89,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 17.1,
+     "numerator": 64,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-serious-platelets",
+   "kind": "reported-percentage",
+   "endpoint": "Serious treatment-related platelet count decrease",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "The most frequently observed serious TRAEs (Supplementary Table 11) were decreased platelet count (24 [6.4%] vs 15 [4.0%]), ileus (11 [2.9%] vs 6 [1.6%]), and abnormal liver function (6 [1.6%] vs 4 [1.1%])."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 6.4,
+     "numerator": 24,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 4.0,
+     "numerator": 15,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-serious-ileus",
+   "kind": "reported-percentage",
+   "endpoint": "Serious treatment-related ileus",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "The most frequently observed serious TRAEs (Supplementary Table 11) were decreased platelet count (24 [6.4%] vs 15 [4.0%]), ileus (11 [2.9%] vs 6 [1.6%]), and abnormal liver function (6 [1.6%] vs 4 [1.1%])."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 2.9,
+     "numerator": 11,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 1.6,
+     "numerator": 6,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-dose-reduction",
+   "kind": "reported-percentage",
+   "endpoint": "Dose reduction due to adverse events",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During the whole trial",
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "Additionally, dose reduction and treatment discontinuation due to AEs occurred in 306 (177 [47.5%] vs 129 [34.4%]) and 64 (30 [8.0%] vs 34 [9.1%]) patients, respectively (Supplementary Tables 7 and 12)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 47.5,
+     "numerator": 177,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 34.4,
+     "numerator": 129,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-ae-stop",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment discontinuation due to adverse events",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During the whole trial",
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "sourceConflict": {
+    "location": "Results, Patient characteristics",
+    "text": "Reasons for treatment discontinuation mainly included disease progression (269 [72.1%] vs 271 [72.3%]), voluntary withdrawal (32 [8.6%] vs 34 [9.1%]), death (16 [4.3%] vs 17 [4.5%]), and adverse events (AEs; 10 [2.7%] vs 10 [2.7%]).",
+    "note": "The disposition paragraph gives 10 patients (2.7%) per group with adverse events as the reason treatment ended; the safety paragraph counts discontinuation of any study drug differently. Both are kept as printed."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "Additionally, dose reduction and treatment discontinuation due to AEs occurred in 306 (177 [47.5%] vs 129 [34.4%]) and 64 (30 [8.0%] vs 34 [9.1%]) patients, respectively (Supplementary Tables 7 and 12)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 8.0,
+     "numerator": 30,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 9.1,
+     "numerator": 34,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-trae-death",
+   "kind": "reported-percentage",
+   "endpoint": "Deaths due to treatment-related adverse events",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "context": {
+    "location": "Methods, Procedures; Abstract",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0). 373 patients were assigned to the anlotinib group and 375 to the bevacizumab group."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "Deaths due to TRAEs were reported in 6 (1.6%) of 373 patients in the anlotinib group compared with 4 (1.1%) of 375 patients in the bevacizumab group (Supplementary Table 13)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "percent": 1.6,
+     "numerator": 6,
+     "denominator": 373
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "percent": 1.1,
+     "numerator": 4,
+     "denominator": 375
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-maint-trae-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events in maintenance, grade 3 or worse",
+   "cohort": "anchor-maintenance",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded; maintenance phase",
+   "groupBasis": "received-treatment",
+   "assessment": "Treatment-related adverse events, CTCAE version 5.0",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "graded according to the Common Terminology Criteria for Adverse Events version 5.0 (CTCAE 5.0)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Safety",
+    "text": "During the maintenance phase, TRAEs of any grade occurred in 82.2% (235/286) of patients in the anlotinib group versus 83.3% (224/269) of patients in the bevacizumab group; of these, 26.6% (76/286) versus 26.8% (72/269) were grade ≥3 (Supplementary Tables 7 and 14)."
+   },
+   "groups": [
+    {
+     "group": "Anlotinib plus capecitabine",
+     "percent": 26.6,
+     "numerator": 76,
+     "denominator": 286
+    },
+    {
+     "group": "Bevacizumab plus capecitabine",
+     "percent": 26.8,
+     "numerator": 72,
+     "denominator": 269
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-qol-ghs",
+   "kind": "continuous-summary",
+   "endpoint": "Change in EORTC QLQ-C30 global health status",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "global health status",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Health-related quality of life",
+    "text": "From baseline to the end of cycle 18, the least squares mean (LSM) change remained stable, with 4.5 (95% CI 1.7–7.4) versus 5.3 (2.4–8.2) in EORTC QLQ-C30 GHS scores and 1.2 (−1.7 to 4.1) versus 1.6 (−1.3 to 4.5) in EQ-5D VAS scores (Fig. 4); no clinically meaningful decline (≥10 points for EORTC QLQ-C30 GHS and ≥7 points for EQ-5D VAS scores) was observed in either treatment group."
+   },
+   "measure": "Least squares mean change from baseline",
+   "measureUnit": "points",
+   "timepoint": "End of cycle 18",
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "summary": {
+      "statistic": "mean",
+      "value": 4.5,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 1.7,
+       "upper": 7.4
+      }
+     }
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "summary": {
+      "statistic": "mean",
+      "value": 5.3,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": 2.4,
+       "upper": 8.2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mcrc-anchor-qol-vas",
+   "kind": "continuous-summary",
+   "endpoint": "Change in EQ-5D visual analogue scale",
+   "cohort": "anchor-itt",
+   "population": "Unresectable RAS and BRAF wild-type metastatic colorectal cancer, first-line, MSI-high and dMMR excluded",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EQ-5D",
+    "domain": "visual analogue scale",
+    "higherIsBetter": true,
+    "meaningfulChange": {
+     "points": 7,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13530150/",
+    "location": "Results, Health-related quality of life",
+    "text": "From baseline to the end of cycle 18, the least squares mean (LSM) change remained stable, with 4.5 (95% CI 1.7–7.4) versus 5.3 (2.4–8.2) in EORTC QLQ-C30 GHS scores and 1.2 (−1.7 to 4.1) versus 1.6 (−1.3 to 4.5) in EQ-5D VAS scores (Fig. 4); no clinically meaningful decline (≥10 points for EORTC QLQ-C30 GHS and ≥7 points for EQ-5D VAS scores) was observed in either treatment group."
+   },
+   "measure": "Least squares mean change from baseline",
+   "measureUnit": "points",
+   "timepoint": "End of cycle 18",
+   "groups": [
+    {
+     "group": "Anlotinib plus CapeOX",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.2,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -1.7,
+       "upper": 4.1
+      }
+     }
+    },
+    {
+     "group": "Bevacizumab plus CapeOX",
+     "summary": {
+      "statistic": "mean",
+      "value": 1.6,
+      "spread": {
+       "type": "confidence-interval",
+       "lower": -1.3,
+       "upper": 4.5
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "33798493": [
+  {
+   "id": "btc-abc06-os-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "median",
+    "value": 21.7,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 17.2,
+     "upper": 30.8
+    }
+   },
+   "maturity": {
+    "eventsObserved": 150,
+    "final": true,
+    "note": "Database extraction April 3, 2020"
+   },
+   "context": {
+    "location": "Results",
+    "text": "At data cutoff, the median follow-up was 21·7 months (IQR 17·2–30·8)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, overall survival",
+    "text": "By data cutoff, 150 patients had died: 74 in the ASC alone group and 76 in the ASC plus FOLFOX group. Median overall survival was 6·2 months (95% CI 5·4–7·6) in the ASC plus FOLFOX group versus 5·3 months (4·1–5·8) in the ASC alone group (adjusted HR 0·69 [95% CI 0·50–0·97], p=0·031; figure 2). The overall survival rate in the ASC alone group was 35·5% (95% CI 25·2–46·0) at 6 months and 11·4% (5·6–19·5) at 12 months, compared with 50·6% (39·3–60·9) at 6 months and 25·9% (17·0–35·8) at 12 months in the ASC plus FOLFOX group. No evidence was identified against the key proportional hazards assumption (proportional hazards assumption test p=0·65)."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "median": 6.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.4,
+      "upper": 7.6
+     }
+    },
+    {
+     "group": "Active symptom control alone",
+     "median": 5.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 5.8
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-os-6m",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, overall survival",
+    "text": "By data cutoff, 150 patients had died: 74 in the ASC alone group and 76 in the ASC plus FOLFOX group. Median overall survival was 6·2 months (95% CI 5·4–7·6) in the ASC plus FOLFOX group versus 5·3 months (4·1–5·8) in the ASC alone group (adjusted HR 0·69 [95% CI 0·50–0·97], p=0·031; figure 2). The overall survival rate in the ASC alone group was 35·5% (95% CI 25·2–46·0) at 6 months and 11·4% (5·6–19·5) at 12 months, compared with 50·6% (39·3–60·9) at 6 months and 25·9% (17·0–35·8) at 12 months in the ASC plus FOLFOX group. No evidence was identified against the key proportional hazards assumption (proportional hazards assumption test p=0·65)."
+   },
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 50.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39.3,
+      "upper": 60.9
+     }
+    },
+    {
+     "group": "Active symptom control alone",
+     "percent": 35.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 25.2,
+      "upper": 46.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-os-12m",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, overall survival",
+    "text": "By data cutoff, 150 patients had died: 74 in the ASC alone group and 76 in the ASC plus FOLFOX group. Median overall survival was 6·2 months (95% CI 5·4–7·6) in the ASC plus FOLFOX group versus 5·3 months (4·1–5·8) in the ASC alone group (adjusted HR 0·69 [95% CI 0·50–0·97], p=0·031; figure 2). The overall survival rate in the ASC alone group was 35·5% (95% CI 25·2–46·0) at 6 months and 11·4% (5·6–19·5) at 12 months, compared with 50·6% (39·3–60·9) at 6 months and 25·9% (17·0–35·8) at 12 months in the ASC plus FOLFOX group. No evidence was identified against the key proportional hazards assumption (proportional hazards assumption test p=0·65)."
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 25.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.0,
+      "upper": 35.8
+     }
+    },
+    {
+     "group": "Active symptom control alone",
+     "percent": 11.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 19.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-os-sensitivity",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "hypothesisTest": {
+    "pValue": 0.022,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "analysis": "post-hoc",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, post-hoc sensitivity analysis",
+    "text": "A post-hoc sensitivity analysis for overall survival using the categories provided by local investigators at the time of randomisation confirmed the beneficial effect of FOLFOX plus ASC versus ASC alone on overall survival (adjusted HR 0·68, 95% CI 0·49–0·95; p=0·022; appendix p 3)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Active symptom control plus FOLFOX",
+   "referenceGroup": "Active symptom control alone",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 0.95
+   }
+  },
+  {
+   "id": "btc-abc06-prognosis-platinum",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival by stratification factor",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "measured-characteristic",
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Analysis of the primary endpoint (overall survival) was done with multivariable Cox regression adjusted for the stratification factors (platinum sensitivity, serum albumin concentration, and disease stage); HRs for each stratification factor are also provided, adjusted by the other stratification factors and treatment group."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, multivariable analysis",
+    "text": "The other factors included in the multivariable analyses for overall survival were platinum sensitivity (adjusted HR 0·71, 0·49–1·00; p=0·050), high albumin at baseline (0·54, 0·37–0·78; p=0·0010), and metastatic disease (1·33, 0·85–2·09; p=0·21)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Platinum sensitive",
+   "referenceGroup": "Platinum refractory or resistant",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 1.0
+   }
+  },
+  {
+   "id": "btc-abc06-prognosis-albumin",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival by stratification factor",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "measured-characteristic",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Analysis of the primary endpoint (overall survival) was done with multivariable Cox regression adjusted for the stratification factors (platinum sensitivity, serum albumin concentration, and disease stage); HRs for each stratification factor are also provided, adjusted by the other stratification factors and treatment group."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, multivariable analysis",
+    "text": "The other factors included in the multivariable analyses for overall survival were platinum sensitivity (adjusted HR 0·71, 0·49–1·00; p=0·050), high albumin at baseline (0·54, 0·37–0·78; p=0·0010), and metastatic disease (1·33, 0·85–2·09; p=0·21)."
+   },
+   "measure": "hazard-ratio",
+   "group": "High albumin at baseline",
+   "referenceGroup": "Low albumin at baseline",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.78
+   }
+  },
+  {
+   "id": "btc-abc06-prognosis-stage",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival by stratification factor",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "measured-characteristic",
+   "hypothesisTest": {
+    "pValue": 0.21,
+    "relation": "equal"
+   },
+   "adjustment": "adjusted",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "Analysis of the primary endpoint (overall survival) was done with multivariable Cox regression adjusted for the stratification factors (platinum sensitivity, serum albumin concentration, and disease stage); HRs for each stratification factor are also provided, adjusted by the other stratification factors and treatment group."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, multivariable analysis",
+    "text": "The other factors included in the multivariable analyses for overall survival were platinum sensitivity (adjusted HR 0·71, 0·49–1·00; p=0·050), high albumin at baseline (0·54, 0·37–0·78; p=0·0010), and metastatic disease (1·33, 0·85–2·09; p=0·21)."
+   },
+   "measure": "hazard-ratio",
+   "group": "Metastatic disease",
+   "referenceGroup": "Locally advanced disease",
+   "estimate": 1.33,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 2.09
+   }
+  },
+  {
+   "id": "btc-abc06-folfox-pfs-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "timeOrigin": "randomization",
+   "maturity": {
+    "note": "78 of 81 patients had progressed or died"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, progression-free survival",
+    "text": "78 (96%) of 81 patients assigned to ASC plus FOLFOX had disease progression or had died at the time of data analysis. Median progression-free survival was 4·0 months (95% CI 3·2–5·0; appendix p 4). The progression-free survival rate was 66·7% (95% CI 55·3–75·8) at 3 months, 32·1% (22·3–42·3) at 6 months, and 8·6% (3·8–16·0) at 12 months."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "median": 4.0,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.2,
+      "upper": 5.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-pfs-6m",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, progression-free survival",
+    "text": "78 (96%) of 81 patients assigned to ASC plus FOLFOX had disease progression or had died at the time of data analysis. Median progression-free survival was 4·0 months (95% CI 3·2–5·0; appendix p 4). The progression-free survival rate was 66·7% (95% CI 55·3–75·8) at 3 months, 32·1% (22·3–42·3) at 6 months, and 8·6% (3·8–16·0) at 12 months."
+   },
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 32.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 22.3,
+      "upper": 42.3
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-pfs-12m",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, progression-free survival",
+    "text": "78 (96%) of 81 patients assigned to ASC plus FOLFOX had disease progression or had died at the time of data analysis. Median progression-free survival was 4·0 months (95% CI 3·2–5·0; appendix p 4). The progression-free survival rate was 66·7% (95% CI 55·3–75·8) at 3 months, 32·1% (22·3–42·3) at 6 months, and 8·6% (3·8–16·0) at 12 months."
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 8.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.8,
+      "upper": 16.0
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-orr",
+   "kind": "observed-proportion",
+   "endpoint": "Objective response",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "Investigator assessed, RECIST version 1.1",
+   "endpointType": "surrogate",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, radiological response",
+    "text": "Objective response was observed in four (5%) of 81 patients in the ASC plus FOLFOX group: one (1%) patient had a complete response and three (4%) patients had a partial response."
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "numerator": 4,
+     "denominator": 81
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-completed",
+   "kind": "observed-proportion",
+   "endpoint": "Completed all 12 cycles of FOLFOX",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "Up to 12 cycles",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, treatment exposure",
+    "text": "46 (61%) of 75 patients required at least one component of FOLFOX chemotherapy to be dose reduced or omitted on one or more cycles. 13 (16%) of 81 patients completed all 12 cycles of FOLFOX."
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "numerator": 13,
+     "denominator": 81
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-dose-reduced",
+   "kind": "observed-proportion",
+   "endpoint": "FOLFOX component dose reduced or omitted",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "One or more cycles",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, treatment exposure",
+    "text": "46 (61%) of 75 patients required at least one component of FOLFOX chemotherapy to be dose reduced or omitted on one or more cycles. 13 (16%) of 81 patients completed all 12 cycles of FOLFOX."
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "numerator": 46,
+     "denominator": 75
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-stop-toxicity",
+   "kind": "observed-proportion",
+   "endpoint": "Early discontinuation of FOLFOX for intolerable toxicity",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "Reason for early discontinuation",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "75 (93%) of 81 patients in the ASC plus FOLFOX group received at least one cycle of FOLFOX, with six patients receiving no chemotherapy for various reasons (some not reported). The median number of FOLFOX cycles received was five (IQR 2–6)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, treatment exposure",
+    "text": "The main reasons for early discontinuation included radiological disease progression (24 patients), clinical disease progression (13 patients), intolerable toxicity (ten patients), intercurrent illness (five patients), patient decision (five patients), investigator decision (five patients), or other unspecified reason (three patients)."
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "numerator": 10,
+     "denominator": 75
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-fatal",
+   "kind": "observed-proportion",
+   "endpoint": "Chemotherapy-related deaths",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "Chemotherapy-related, CTCAE version 4.03",
+   "context": {
+    "location": "Methods, Procedures; Results",
+    "text": "Adverse events were collected at every clinic visit and were classified according to the Common Terminology Criteria for Adverse Events version 4.03 162 patients from 20 sites in the UK were randomly assigned to ASC alone (n=81) or ASC plus FOLFOX (n=81; figure 1)."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, adverse events",
+    "text": "Three chemotherapy-related deaths (one each due to infection, acute kidney injury, and febrile neutropenia) were reported in the ASC plus FOLFOX group."
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "numerator": 3,
+     "denominator": 81
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-neutropenia-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Chemotherapy-related neutropenia, grade 3 to 5",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "Chemotherapy-related, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Adverse events were collected at every clinic visit and were classified according to the Common Terminology Criteria for Adverse Events version 4.03"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, adverse events",
+    "text": "The most frequently reported grade 3–5 chemotherapy-related adverse events were neutropenia (ten [12%] patients), fatigue or lethargy (nine [11%] patients), and infection (eight [10%] patients"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 12,
+     "numerator": 10
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-fatigue-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Chemotherapy-related fatigue or lethargy, grade 3 to 5",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "Chemotherapy-related, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Adverse events were collected at every clinic visit and were classified according to the Common Terminology Criteria for Adverse Events version 4.03"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, adverse events",
+    "text": "The most frequently reported grade 3–5 chemotherapy-related adverse events were neutropenia (ten [12%] patients), fatigue or lethargy (nine [11%] patients), and infection (eight [10%] patients"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 11,
+     "numerator": 9
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-folfox-infection-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Chemotherapy-related infection, grade 3 to 5",
+   "cohort": "btc-abc06-folfox",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "single-group",
+   "assessment": "Chemotherapy-related, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Adverse events were collected at every clinic visit and were classified according to the Common Terminology Criteria for Adverse Events version 4.03"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, adverse events",
+    "text": "The most frequently reported grade 3–5 chemotherapy-related adverse events were neutropenia (ten [12%] patients), fatigue or lethargy (nine [11%] patients), and infection (eight [10%] patients"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 10,
+     "numerator": 8
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-fatigue-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Fatigue or lethargy, grade 3, regardless of causality",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Regardless of causality, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "context": {
+    "location": "Table 2 column headings and footnote",
+    "text": "All events (regardless of causality) | Chemotherapy-related events (ASC plus FOLFOX; n=81) ASC alone (n=81) ASC plus FOLFOX (n=81) All percentages are calculated by intention to treat."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Table 2, grade 3 columns by group",
+    "text": "Grade 1–2 Grade 3 Grade 4 Grade 5 Fatigue or lethargy 47 (58%) 58 (72%) 47 (58%) 6 (7%) 15 (19%) 9 (11%) 0 0 0 0 0 0"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 19,
+     "numerator": 15,
+     "denominator": 81
+    },
+    {
+     "group": "Active symptom control alone",
+     "percent": 7,
+     "numerator": 6,
+     "denominator": 81
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-neutropenia-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Neutropenia, grade 3, regardless of causality",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Regardless of causality, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "context": {
+    "location": "Table 2 column headings and footnote",
+    "text": "All events (regardless of causality) | Chemotherapy-related events (ASC plus FOLFOX; n=81) ASC alone (n=81) ASC plus FOLFOX (n=81) All percentages are calculated by intention to treat."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Table 2, grade 3 columns by group",
+    "text": "Grade 1–2 Grade 3 Grade 4 Grade 5 Neutropenia 0 13 (16%) 12 (15%) 1 (1%) 8 (10%) 8 (10%) 0 2 (2%) 2 (2%) 0 0 0"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 10,
+     "numerator": 8,
+     "denominator": 81
+    },
+    {
+     "group": "Active symptom control alone",
+     "percent": 1,
+     "numerator": 1,
+     "denominator": 81
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-infection-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Infection, not liver or biliary, grade 3, regardless of causality",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Regardless of causality, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "context": {
+    "location": "Table 2 column headings and footnote",
+    "text": "All events (regardless of causality) | Chemotherapy-related events (ASC plus FOLFOX; n=81) ASC alone (n=81) ASC plus FOLFOX (n=81) All percentages are calculated by intention to treat."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Table 2, grade 3 columns by group",
+    "text": "Grade 1–2 Grade 3 Grade 4 Grade 5 Infection† 17 (21%) 19 (23%) 10 (12%) 3 (4%) 12 (15%) 6 (7%) 0 2 (2%) 1 (1%) 2 (2%) 1 (1%) 1 (1%)"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 15,
+     "numerator": 12,
+     "denominator": 81
+    },
+    {
+     "group": "Active symptom control alone",
+     "percent": 4,
+     "numerator": 3,
+     "denominator": 81
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-biliary-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Biliary event, grade 3, regardless of causality",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Regardless of causality, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "context": {
+    "location": "Table 2 column headings and footnote",
+    "text": "All events (regardless of causality) | Chemotherapy-related events (ASC plus FOLFOX; n=81) ASC alone (n=81) ASC plus FOLFOX (n=81) All percentages are calculated by intention to treat."
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Table 2, grade 3 columns by group",
+    "text": "Grade 1–2 Grade 3 Grade 4 Grade 5 Biliary event‡ 2 (2%) 2 (2%) 1 (1%) 13 (16%) 13 (16%) 2 (2%) 2 (2%) 2 (2%) 0 2 (2%) 1 (1%) 0"
+   },
+   "groups": [
+    {
+     "group": "Active symptom control plus FOLFOX",
+     "percent": 16,
+     "numerator": 13,
+     "denominator": 81
+    },
+    {
+     "group": "Active symptom control alone",
+     "percent": 16,
+     "numerator": 13,
+     "denominator": 81
+    }
+   ]
+  },
+  {
+   "id": "btc-abc06-control-off-protocol-chemo",
+   "kind": "observed-proportion",
+   "endpoint": "Off-protocol chemotherapy in the control group",
+   "cohort": "btc-abc06",
+   "population": "Advanced biliary tract cancer that progressed on first-line cisplatin and gemcitabine, ECOG performance status 0 or 1",
+   "groupBasis": "assigned-treatment",
+   "assessment": "After randomisation",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8082275/",
+    "location": "Results, subsequent treatment",
+    "text": "Eight (10%) of 81 patients assigned to ASC only received off-protocol chemotherapy."
+   },
+   "groups": [
+    {
+     "group": "Active symptom control alone",
+     "numerator": 8,
+     "denominator": 81
+    }
+   ]
+  }
+ ],
+ "34554208": [
+  {
+   "id": "btc-claridhy-os-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "maturity": {
+    "eventsObserved": 150,
+    "final": true,
+    "note": "Final overall survival analysis, data cutoff May 31, 2020"
+   },
+   "context": {
+    "location": "Methods, Outcomes",
+    "text": "Overall survival, defined as the time from date of randomization to the date of death due to any cause"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Efficacy",
+    "text": "Based on 150 OS events (100 for ivosidenib [79%] and 50 for placebo [82%]), the median OS was 10.3 months (95% CI, 7.8-12.4 months) with ivosidenib and 7.5 months (95% CI, 4.8-11.1 months) with placebo (HR, 0.79 [95% CI, 0.56-1.12]; 1-sided P = .09) (Figure 2A).31"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "median": 10.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.8,
+      "upper": 12.4
+     }
+    },
+    {
+     "group": "Placebo",
+     "median": 7.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.8,
+      "upper": 11.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-rpsft-placebo-median",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "analysisMethod": "rpsft",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Efficacy",
+    "text": "The RPSFT-adjusted median OS, based on bootstrapping, was 5.1 months (95% CI, 3.5-11.4 months) with placebo (HR, 0.49 [95% CI, 0.25-1.24]). Following the additional ad hoc sensitivity analysis without bootstrapping, the median OS was 5.1 months (95% CI, 3.8-7.6 months) with placebo (HR, 0.49 [95% CI, 0.34-0.70])."
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Placebo, adjusted for crossover",
+     "median": 5.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.5,
+      "upper": 11.4
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-rpsft-nobootstrap",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "analysisMethod": "rpsft",
+   "analysis": "post-hoc",
+   "timeOrigin": "randomization",
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Due to this issue, an additional ad hoc sensitivity analysis was performed to calculate confidence intervals using RPSFT analysis without bootstrapping."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Efficacy",
+    "text": "The RPSFT-adjusted median OS, based on bootstrapping, was 5.1 months (95% CI, 3.5-11.4 months) with placebo (HR, 0.49 [95% CI, 0.25-1.24]). Following the additional ad hoc sensitivity analysis without bootstrapping, the median OS was 5.1 months (95% CI, 3.8-7.6 months) with placebo (HR, 0.49 [95% CI, 0.34-0.70])."
+   },
+   "measure": "hazard-ratio",
+   "group": "Ivosidenib",
+   "referenceGroup": "Placebo, adjusted for crossover without bootstrapping",
+   "estimate": 0.49,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.34,
+    "upper": 0.7
+   }
+  },
+  {
+   "id": "btc-claridhy-os-12m",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Efficacy",
+    "text": "The 12-month survival rate was 43% (95% CI, 34%-51%) for the ivosidenib group vs 36% (95% CI, 24%-48%) for the placebo group."
+   },
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 43,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34,
+      "upper": 51
+     }
+    },
+    {
+     "group": "Placebo",
+     "percent": 36,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 24,
+      "upper": 48
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-crossover",
+   "kind": "reported-percentage",
+   "endpoint": "Crossover from placebo to ivosidenib",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "As of May 31, 2020",
+   "context": {
+    "location": "Results, Patients",
+    "text": "had been randomly assigned to receive ivosidenib (n = 126; 82 women [65%]; median age, 61 years [range, 33-80 years]) or placebo (n = 61;"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Patients",
+    "text": "As of the data cutoff date, 43 patients (70%) originally randomly assigned to receive placebo had crossed over to receive open-label ivosidenib."
+   },
+   "groups": [
+    {
+     "group": "Placebo",
+     "percent": 70,
+     "numerator": 43
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-treatment-duration",
+   "kind": "continuous-summary",
+   "endpoint": "Treatment duration",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Efficacy",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59) (Figure 2B and C)."
+   },
+   "measure": "Time on study treatment",
+   "measureUnit": "months",
+   "timepoint": "Data cutoff May 31, 2020",
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "n": 123,
+     "summary": {
+      "statistic": "median",
+      "value": 2.8,
+      "spread": {
+       "type": "range",
+       "lower": 0.1,
+       "upper": 34.4
+      }
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 59,
+     "summary": {
+      "statistic": "median",
+      "value": 1.6,
+      "spread": {
+       "type": "range",
+       "lower": 0,
+       "upper": 6.9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-ascites-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Ascites, grade 3 or worse",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "The most common grade 3 or higher TEAE reported in both treatment groups was ascites (11 patients [9%] who received ivosidenib and 4 patients [7%] who received placebo) (eTable 2 in Supplement 2). Other most common grade 3 or higher TEAEs (≥5%) with ivosidenib vs placebo were anemia (8 patients [7%] vs 0 patients), increased blood bilirubin level (7 patients [6%] vs 1 patient [2%]), and hyponatremia (7 patients [6%] vs 6 patients [10%])."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 9,
+     "numerator": 11,
+     "denominator": 123
+    },
+    {
+     "group": "Placebo",
+     "percent": 7,
+     "numerator": 4,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-anaemia-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Anaemia, grade 3 or worse",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "The most common grade 3 or higher TEAE reported in both treatment groups was ascites (11 patients [9%] who received ivosidenib and 4 patients [7%] who received placebo) (eTable 2 in Supplement 2). Other most common grade 3 or higher TEAEs (≥5%) with ivosidenib vs placebo were anemia (8 patients [7%] vs 0 patients), increased blood bilirubin level (7 patients [6%] vs 1 patient [2%]), and hyponatremia (7 patients [6%] vs 6 patients [10%])."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 7,
+     "numerator": 8,
+     "denominator": 123
+    },
+    {
+     "group": "Placebo",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-bilirubin-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Blood bilirubin increased, grade 3 or worse",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "The most common grade 3 or higher TEAE reported in both treatment groups was ascites (11 patients [9%] who received ivosidenib and 4 patients [7%] who received placebo) (eTable 2 in Supplement 2). Other most common grade 3 or higher TEAEs (≥5%) with ivosidenib vs placebo were anemia (8 patients [7%] vs 0 patients), increased blood bilirubin level (7 patients [6%] vs 1 patient [2%]), and hyponatremia (7 patients [6%] vs 6 patients [10%])."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 6,
+     "numerator": 7,
+     "denominator": 123
+    },
+    {
+     "group": "Placebo",
+     "percent": 2,
+     "numerator": 1,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-hyponatraemia-g3",
+   "kind": "reported-percentage",
+   "endpoint": "Hyponatraemia, grade 3 or worse",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "The most common grade 3 or higher TEAE reported in both treatment groups was ascites (11 patients [9%] who received ivosidenib and 4 patients [7%] who received placebo) (eTable 2 in Supplement 2). Other most common grade 3 or higher TEAEs (≥5%) with ivosidenib vs placebo were anemia (8 patients [7%] vs 0 patients), increased blood bilirubin level (7 patients [6%] vs 1 patient [2%]), and hyponatremia (7 patients [6%] vs 6 patients [10%])."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 6,
+     "numerator": 7,
+     "denominator": 123
+    },
+    {
+     "group": "Placebo",
+     "percent": 10,
+     "numerator": 6,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-nausea-any",
+   "kind": "reported-percentage",
+   "endpoint": "Nausea, any grade",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "The most common all-grade TEAE in both treatment groups before crossover was nausea (51 of 123 patients [42%] who received ivosidenib and 17 of 59 patients [29%] who received placebo) (eTable 1 in Supplement 2)."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 42,
+     "numerator": 51,
+     "denominator": 123
+    },
+    {
+     "group": "Placebo",
+     "percent": 29,
+     "numerator": 17,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-death-teae",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events leading to death",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "received-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "Six patients (5%) receiving ivosidenib experienced a TEAE leading to death, none of which were assessed by the investigator as being associated with treatment, and were considered to be complications associated with the underlying disease or comorbid conditions."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 5,
+     "numerator": 6,
+     "denominator": 123
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-serious-ivosidenib",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events on ivosidenib",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "received-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "Serious TEAEs were reported for 42 patients (34%) receiving ivosidenib and were considered associated with treatment for 3 patients (2%)"
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 34,
+     "numerator": 42,
+     "denominator": 123
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-serious-placebo",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events on placebo",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "received-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "Serious TEAEs were reported for 14 patients (24%) receiving placebo; none were associated with treatment."
+   },
+   "groups": [
+    {
+     "group": "Placebo",
+     "percent": 24,
+     "numerator": 14,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-qt",
+   "kind": "reported-percentage",
+   "endpoint": "Prolonged QT interval",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "Prolonged QT interval on electrocardiogram, a TEAE of special interest, was reported for 12 patients (10%) receiving ivosidenib and 2 patients (3%) receiving placebo."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 10,
+     "numerator": 12,
+     "denominator": 123
+    },
+    {
+     "group": "Placebo",
+     "percent": 3,
+     "numerator": 2,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-discontinuation",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment discontinuation due to adverse events",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "Treatment-emergent adverse events leading to study drug discontinuation occurred for 9 patients (7%) in the ivosidenib group vs 5 patients (8%) in the placebo group."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 7,
+     "numerator": 9,
+     "denominator": 123
+    },
+    {
+     "group": "Placebo",
+     "percent": 8,
+     "numerator": 5,
+     "denominator": 59
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-dose-reduction",
+   "kind": "reported-percentage",
+   "endpoint": "Dose reduction due to adverse events",
+   "cohort": "btc-claridhy-final-treated",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "received-treatment",
+   "assessment": "Treatment-emergent adverse events before crossover, CTCAE version 4.03",
+   "context": {
+    "location": "Results, treatment exposure",
+    "text": "The median treatment duration was 2.8 months (range, 0.1-34.4 months) for the ivosidenib group (n = 123) and 1.6 months (range, 0-6.9 months) for the placebo group (n = 59)"
+   },
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Safety",
+    "text": "Treatment-emergent adverse events requiring a dose reduction and interruption were uncommon, with 5 patients (4%) in the ivosidenib group requiring a dose reduction vs none in the placebo group."
+   },
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "percent": 4,
+     "numerator": 5,
+     "denominator": 123
+    }
+   ]
+  },
+  {
+   "id": "btc-claridhy-qol-physical-c2",
+   "kind": "continuous-summary",
+   "endpoint": "Change in physical functioning",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "physical functioning",
+    "higherIsBetter": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Quality of Life",
+    "text": "At day 1 of cycle 2, the least-squares mean (SE) change from baseline was –2.4 (1.8) for ivosidenib vs –13.3 (3.0) for placebo, with a least-squares mean difference in change from baseline for ivosidenib vs placebo of 11.0 (95% CI, 4.2-17.7; 2-sided P = .002) (eTable 4 in Supplement 2)."
+   },
+   "measure": "Least squares mean change from baseline",
+   "measureUnit": "points",
+   "timepoint": "Cycle 2 day 1",
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "summary": {
+      "statistic": "mean",
+      "value": -2.4,
+      "spread": {
+       "type": "sem",
+       "value": 1.8
+      }
+     }
+    },
+    {
+     "group": "Placebo",
+     "summary": {
+      "statistic": "mean",
+      "value": -13.3,
+      "spread": {
+       "type": "sem",
+       "value": 3.0
+      }
+     }
+    }
+   ],
+   "difference": {
+    "value": 11.0,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 4.2,
+     "upper": 17.7
+    }
+   }
+  },
+  {
+   "id": "btc-claridhy-qol-physical-c3",
+   "kind": "continuous-summary",
+   "endpoint": "Change in physical functioning",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "physical functioning",
+    "higherIsBetter": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Quality of Life",
+    "text": "At day 1 of cycle 3, the least-squares mean (SE) change from baseline was –0.2 (1.9) for ivosidenib vs –12.6 (3.9) for placebo, with a least-squares mean difference in change from baseline for ivosidenib vs placebo of 12.3 (95% CI, 3.9-20.8; 2-sided P = .004) (eTable 5 in Supplement 2)."
+   },
+   "measure": "Least squares mean change from baseline",
+   "measureUnit": "points",
+   "timepoint": "Cycle 3 day 1",
+   "groups": [
+    {
+     "group": "Ivosidenib",
+     "summary": {
+      "statistic": "mean",
+      "value": -0.2,
+      "spread": {
+       "type": "sem",
+       "value": 1.9
+      }
+     }
+    },
+    {
+     "group": "Placebo",
+     "summary": {
+      "statistic": "mean",
+      "value": -12.6,
+      "spread": {
+       "type": "sem",
+       "value": 3.9
+      }
+     }
+    }
+   ],
+   "difference": {
+    "value": 12.3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 3.9,
+     "upper": 20.8
+    }
+   }
+  },
+  {
+   "id": "btc-claridhy-qol-pain-c2",
+   "kind": "continuous-summary",
+   "endpoint": "Change in pain",
+   "cohort": "btc-claridhy",
+   "population": "Previously treated advanced cholangiocarcinoma with an IDH1 mutation",
+   "groupBasis": "assigned-treatment",
+   "endpointType": "patient-reported",
+   "patientReported": {
+    "instrument": "EORTC QLQ-C30",
+    "domain": "pain",
+    "higherIsBetter": false
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8461552/",
+    "location": "Results, Quality of Life",
+    "text": "Ivosidenib was favored on the QLQ-C30 pain subscale (where a higher score denotes worse symptoms) at day 1 of cycle 2 (least-squares mean difference in change from baseline for ivosidenib vs placebo, –10.4 [95% CI, –20.2 to –0.5]; 2-sided P = .04)."
+   },
+   "measure": "Least squares mean difference in change from baseline",
+   "measureUnit": "points",
+   "timepoint": "Cycle 2 day 1",
+   "difference": {
+    "value": -10.4,
+    "comparison": "Ivosidenib versus placebo",
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": -20.2,
+     "upper": -0.5
+    }
+   }
+  }
+ ],
+ "31513248": [
+  {
+   "id": "colon-achieve-dfs-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-mitt",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "endpointDefinition": "Randomization to relapse or death from any cause; second colorectal cancers count as events",
+   "followUp": {
+    "statistic": "median",
+    "value": 39,
+    "unit": "months"
+   },
+   "maturity": {
+    "eventsObserved": 291,
+    "note": "148 events with 6 months of treatment and 143 with 3 months"
+   },
+   "context": {
+    "location": "Methods, Outcomes; Results",
+    "text": "The primary efficacy endpoint was disease-free survival (DFS) in accordance with the requirements of the IDEA Collaboration study, and was defined as the time from randomization to relapse or death from any cause, whichever occurred first. Median follow-up period was 39 months."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "At the time of analysis, 291 events had been observed (148 in the 6-month arm and 143 in the 3-month arm). The 3-year DFS for patients in the 3-month arm was 79.5% (95% CI, 76.2%-82.4%), and in the 6-month arm it was 77.9% (95% CI, 74.4%-80.9%), yielding an HR of 0.95 (95% CI, 0.76-1.20) (Figure 2)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of mFOLFOX6 or CAPOX",
+   "referenceGroup": "6 months of mFOLFOX6 or CAPOX",
+   "estimate": 0.95,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.2
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-3y",
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-mitt",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "At the time of analysis, 291 events had been observed (148 in the 6-month arm and 143 in the 3-month arm). The 3-year DFS for patients in the 3-month arm was 79.5% (95% CI, 76.2%-82.4%), and in the 6-month arm it was 77.9% (95% CI, 74.4%-80.9%), yielding an HR of 0.95 (95% CI, 0.76-1.20) (Figure 2)."
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of mFOLFOX6 or CAPOX",
+     "percent": 79.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 76.2,
+      "upper": 82.4
+     }
+    },
+    {
+     "group": "6 months of mFOLFOX6 or CAPOX",
+     "percent": 77.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 74.4,
+      "upper": 80.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-dfs-low-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-low-risk",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; low risk (T1-3 N1)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Low-risk disease, T1-3 and N1",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS rates according to risk group showed that for patients with low-risk disease (TNM classifications T1-3 and N1), the 3-year DFS rate was 90.5% (95% CI, 87.0%-93.1%) for 3 months of treatment and 87.3% (95% CI, 83.3%-90.5%) for 6 months of treatment (HR, 0.81; 95% CI, 0.53-1.24).For patients with high-risk disease (TNM classifications T4 or N2), DFS rates were 65.4% (95% CI, 59.6%-70.7%) for 3 months of treatment and 66.5% (95% CI, 60.6%-71.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.81-1.40) (eFigure 1 in Supplement 1)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of mFOLFOX6 or CAPOX",
+   "referenceGroup": "6 months of mFOLFOX6 or CAPOX",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 1.24
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-low-3y",
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-low-risk",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; low risk (T1-3 N1)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Low-risk disease, T1-3 and N1",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS rates according to risk group showed that for patients with low-risk disease (TNM classifications T1-3 and N1), the 3-year DFS rate was 90.5% (95% CI, 87.0%-93.1%) for 3 months of treatment and 87.3% (95% CI, 83.3%-90.5%) for 6 months of treatment (HR, 0.81; 95% CI, 0.53-1.24).For patients with high-risk disease (TNM classifications T4 or N2), DFS rates were 65.4% (95% CI, 59.6%-70.7%) for 3 months of treatment and 66.5% (95% CI, 60.6%-71.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.81-1.40) (eFigure 1 in Supplement 1)."
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of mFOLFOX6 or CAPOX",
+     "percent": 90.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 87.0,
+      "upper": 93.1
+     }
+    },
+    {
+     "group": "6 months of mFOLFOX6 or CAPOX",
+     "percent": 87.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 83.3,
+      "upper": 90.5
+     }
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-dfs-high-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-high-risk",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; high risk (T4 or N2)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "High-risk disease, T4 or N2",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS rates according to risk group showed that for patients with low-risk disease (TNM classifications T1-3 and N1), the 3-year DFS rate was 90.5% (95% CI, 87.0%-93.1%) for 3 months of treatment and 87.3% (95% CI, 83.3%-90.5%) for 6 months of treatment (HR, 0.81; 95% CI, 0.53-1.24).For patients with high-risk disease (TNM classifications T4 or N2), DFS rates were 65.4% (95% CI, 59.6%-70.7%) for 3 months of treatment and 66.5% (95% CI, 60.6%-71.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.81-1.40) (eFigure 1 in Supplement 1)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of mFOLFOX6 or CAPOX",
+   "referenceGroup": "6 months of mFOLFOX6 or CAPOX",
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.81,
+    "upper": 1.4
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-high-3y",
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-high-risk",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; high risk (T4 or N2)",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "High-risk disease, T4 or N2",
+    "basis": "measured-characteristic",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS rates according to risk group showed that for patients with low-risk disease (TNM classifications T1-3 and N1), the 3-year DFS rate was 90.5% (95% CI, 87.0%-93.1%) for 3 months of treatment and 87.3% (95% CI, 83.3%-90.5%) for 6 months of treatment (HR, 0.81; 95% CI, 0.53-1.24).For patients with high-risk disease (TNM classifications T4 or N2), DFS rates were 65.4% (95% CI, 59.6%-70.7%) for 3 months of treatment and 66.5% (95% CI, 60.6%-71.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.81-1.40) (eFigure 1 in Supplement 1)."
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of mFOLFOX6 or CAPOX",
+     "percent": 65.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 59.6,
+      "upper": 70.7
+     }
+    },
+    {
+     "group": "6 months of mFOLFOX6 or CAPOX",
+     "percent": 66.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 60.6,
+      "upper": 71.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-dfs-folfox-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-folfox",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; mFOLFOX6",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Treated with mFOLFOX6, chosen by the treating physician",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of DFS according to regimen showed a 3-year DFS rate of 73.9% (95% CI, 66.4%-80.0%) for 3 months of mFOLFOX6 treatment vs 72.3% (95% CI, 64.5%-78.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.71-1.60), and a 3-year DFS rate of 81.4% (95% CI, 77.6%-84.6%) for 3 months of CAPOX treatment vs 79.7% (95% CI, 75.8%-83.1%) for 6 months of CAPOX treatment (HR, 0.90; 95% CI, 0.68-1.20) (eFigure 2 in Supplement 1)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of mFOLFOX6",
+   "referenceGroup": "6 months of mFOLFOX6",
+   "estimate": 1.07,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.71,
+    "upper": 1.6
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-folfox-3y",
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-folfox",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; mFOLFOX6",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Treated with mFOLFOX6, chosen by the treating physician",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of DFS according to regimen showed a 3-year DFS rate of 73.9% (95% CI, 66.4%-80.0%) for 3 months of mFOLFOX6 treatment vs 72.3% (95% CI, 64.5%-78.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.71-1.60), and a 3-year DFS rate of 81.4% (95% CI, 77.6%-84.6%) for 3 months of CAPOX treatment vs 79.7% (95% CI, 75.8%-83.1%) for 6 months of CAPOX treatment (HR, 0.90; 95% CI, 0.68-1.20) (eFigure 2 in Supplement 1)."
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of mFOLFOX6",
+     "percent": 73.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 66.4,
+      "upper": 80.0
+     }
+    },
+    {
+     "group": "6 months of mFOLFOX6",
+     "percent": 72.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 64.5,
+      "upper": 78.7
+     }
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-dfs-capox-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-capox",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Treated with CAPOX, chosen by the treating physician",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of DFS according to regimen showed a 3-year DFS rate of 73.9% (95% CI, 66.4%-80.0%) for 3 months of mFOLFOX6 treatment vs 72.3% (95% CI, 64.5%-78.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.71-1.60), and a 3-year DFS rate of 81.4% (95% CI, 77.6%-84.6%) for 3 months of CAPOX treatment vs 79.7% (95% CI, 75.8%-83.1%) for 6 months of CAPOX treatment (HR, 0.90; 95% CI, 0.68-1.20) (eFigure 2 in Supplement 1)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of CAPOX",
+   "referenceGroup": "6 months of CAPOX",
+   "estimate": 0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.68,
+    "upper": 1.2
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-capox-3y",
+   "kind": "landmark-rate",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-capox",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "subgroup": {
+    "definition": "Treated with CAPOX, chosen by the treating physician",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of DFS according to regimen showed a 3-year DFS rate of 73.9% (95% CI, 66.4%-80.0%) for 3 months of mFOLFOX6 treatment vs 72.3% (95% CI, 64.5%-78.7%) for 6 months of treatment (HR, 1.07; 95% CI, 0.71-1.60), and a 3-year DFS rate of 81.4% (95% CI, 77.6%-84.6%) for 3 months of CAPOX treatment vs 79.7% (95% CI, 75.8%-83.1%) for 6 months of CAPOX treatment (HR, 0.90; 95% CI, 0.68-1.20) (eFigure 2 in Supplement 1)."
+   },
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "3 months of CAPOX",
+     "percent": 81.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 77.6,
+      "upper": 84.6
+     }
+    },
+    {
+     "group": "6 months of CAPOX",
+     "percent": 79.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 75.8,
+      "upper": 83.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-dfs-folfox-low-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-folfox-low",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; low-risk, mFOLFOX6",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Low-risk disease treated with mFOLFOX6",
+    "basis": "received-treatment",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS according to both patient risk group (T stage and N stage) and regimen showed 3 months of mFOLFOX6 treatment to have worse outcomes than 6 months of mFOLFOX6 treatment in patients with low-risk (T1-3 and N1) disease (HR, 1.24; 95% CI, 0.59-2.6), but 3 months of CAPOX therapy to be better than 6 months of CAPOX therapy in patients with low-risk disease (HR, 0.64; 95% CI, 0.38-1.08) (Figure 3). For patients with high-risk (T4 or N2) disease, the HRs were 1.09 (95% CI, 0.67-1.78) and 1.06 (95% CI, 0.76-1.48) for mFOLFOX6 and CAPOX therapies, respectively (Figure 3)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of mFOLFOX6",
+   "referenceGroup": "6 months of mFOLFOX6",
+   "estimate": 1.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.59,
+    "upper": 2.6
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-capox-low-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-capox-low",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; low-risk, CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Low-risk disease treated with CAPOX",
+    "basis": "received-treatment",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS according to both patient risk group (T stage and N stage) and regimen showed 3 months of mFOLFOX6 treatment to have worse outcomes than 6 months of mFOLFOX6 treatment in patients with low-risk (T1-3 and N1) disease (HR, 1.24; 95% CI, 0.59-2.6), but 3 months of CAPOX therapy to be better than 6 months of CAPOX therapy in patients with low-risk disease (HR, 0.64; 95% CI, 0.38-1.08) (Figure 3). For patients with high-risk (T4 or N2) disease, the HRs were 1.09 (95% CI, 0.67-1.78) and 1.06 (95% CI, 0.76-1.48) for mFOLFOX6 and CAPOX therapies, respectively (Figure 3)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of CAPOX",
+   "referenceGroup": "6 months of CAPOX",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 1.08
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-folfox-high-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-folfox-high",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; high-risk, mFOLFOX6",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "High-risk disease treated with mFOLFOX6",
+    "basis": "received-treatment",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS according to both patient risk group (T stage and N stage) and regimen showed 3 months of mFOLFOX6 treatment to have worse outcomes than 6 months of mFOLFOX6 treatment in patients with low-risk (T1-3 and N1) disease (HR, 1.24; 95% CI, 0.59-2.6), but 3 months of CAPOX therapy to be better than 6 months of CAPOX therapy in patients with low-risk disease (HR, 0.64; 95% CI, 0.38-1.08) (Figure 3). For patients with high-risk (T4 or N2) disease, the HRs were 1.09 (95% CI, 0.67-1.78) and 1.06 (95% CI, 0.76-1.48) for mFOLFOX6 and CAPOX therapies, respectively (Figure 3)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of mFOLFOX6",
+   "referenceGroup": "6 months of mFOLFOX6",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.67,
+    "upper": 1.78
+   }
+  },
+  {
+   "id": "colon-achieve-dfs-capox-high-hr",
+   "kind": "relative-effect",
+   "endpoint": "Disease-free survival",
+   "cohort": "achieve-capox-high",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; high-risk, CAPOX",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "High-risk disease treated with CAPOX",
+    "basis": "received-treatment",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, disease-free survival",
+    "text": "Analysis of 3-year DFS according to both patient risk group (T stage and N stage) and regimen showed 3 months of mFOLFOX6 treatment to have worse outcomes than 6 months of mFOLFOX6 treatment in patients with low-risk (T1-3 and N1) disease (HR, 1.24; 95% CI, 0.59-2.6), but 3 months of CAPOX therapy to be better than 6 months of CAPOX therapy in patients with low-risk disease (HR, 0.64; 95% CI, 0.38-1.08) (Figure 3). For patients with high-risk (T4 or N2) disease, the HRs were 1.09 (95% CI, 0.67-1.78) and 1.06 (95% CI, 0.76-1.48) for mFOLFOX6 and CAPOX therapies, respectively (Figure 3)."
+   },
+   "measure": "hazard-ratio",
+   "group": "3 months of CAPOX",
+   "referenceGroup": "6 months of CAPOX",
+   "estimate": 1.06,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.48
+   }
+  },
+  {
+   "id": "colon-achieve-psn-acute-g2",
+   "kind": "observed-proportion",
+   "endpoint": "Peripheral sensory neuropathy during treatment, grade 2",
+   "cohort": "achieve-mitt",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment, CTCAE version 4.0",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Evaluation of adverse events was performed in accordance with the Common Terminology Criteria for Adverse Events Version 4.0"
+   },
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, neuropathy",
+    "text": "During treatment, 13% (84/650) and 0.9% (6/650) of patients in the 3-month arm experienced grade 2 or 3 PSN, respectively, compared with 30% (195/641) and 6% (38/641) of patients in the 6-month arm (Table 2)."
+   },
+   "groups": [
+    {
+     "group": "3 months of mFOLFOX6 or CAPOX",
+     "numerator": 84,
+     "denominator": 650
+    },
+    {
+     "group": "6 months of mFOLFOX6 or CAPOX",
+     "numerator": 195,
+     "denominator": 641
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-psn-acute-g3",
+   "kind": "observed-proportion",
+   "endpoint": "Peripheral sensory neuropathy during treatment, grade 3",
+   "cohort": "achieve-mitt",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment, CTCAE version 4.0",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Evaluation of adverse events was performed in accordance with the Common Terminology Criteria for Adverse Events Version 4.0"
+   },
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, neuropathy",
+    "text": "During treatment, 13% (84/650) and 0.9% (6/650) of patients in the 3-month arm experienced grade 2 or 3 PSN, respectively, compared with 30% (195/641) and 6% (38/641) of patients in the 6-month arm (Table 2)."
+   },
+   "groups": [
+    {
+     "group": "3 months of mFOLFOX6 or CAPOX",
+     "numerator": 6,
+     "denominator": 650
+    },
+    {
+     "group": "6 months of mFOLFOX6 or CAPOX",
+     "numerator": 38,
+     "denominator": 641
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-psn-3y-capox",
+   "kind": "reported-percentage",
+   "endpoint": "Peripheral sensory neuropathy of any grade lasting three years, CAPOX",
+   "cohort": "achieve-capox",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; CAPOX",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Three years after the start of treatment",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "sourceConflict": {
+    "location": "Abstract, Results",
+    "text": "Incidence of PSN lasting for 3 years was significantly lower for patients treated with CAPOX than for patients treated with mFOLFOX6 in both the 3-month (7.9% vs 15.7%; P = .04) and 6-month arms (21.0% vs 34.1%; P = .02).",
+    "note": "The abstract gives one decimal place and the full text rounds to whole percentages."
+   },
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, neuropathy",
+    "text": "The rate of any grade PSN lasting for 3 years in the 3- vs 6-month treatment arm was 8% vs 21% for CAPOX (P < .001) and 16% vs 34% for mFOLFOX6 (P < .001). Notably, the occurrence of PSN lasting for 3 years was significantly lower for the CAPOX regimen than for the FOLFOX regimen in both the 3-month (8% vs 16%; P = .04) and 6-month (21% vs 34%; P = .02) treatment groups."
+   },
+   "groups": [
+    {
+     "group": "3 months of CAPOX",
+     "percent": 8
+    },
+    {
+     "group": "6 months of CAPOX",
+     "percent": 21
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-psn-3y-folfox",
+   "kind": "reported-percentage",
+   "endpoint": "Peripheral sensory neuropathy of any grade lasting three years, mFOLFOX6",
+   "cohort": "achieve-folfox",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE; mFOLFOX6",
+   "groupBasis": "assigned-treatment",
+   "assessment": "Three years after the start of treatment",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "sourceConflict": {
+    "location": "Abstract, Results",
+    "text": "Incidence of PSN lasting for 3 years was significantly lower for patients treated with CAPOX than for patients treated with mFOLFOX6 in both the 3-month (7.9% vs 15.7%; P = .04) and 6-month arms (21.0% vs 34.1%; P = .02).",
+    "note": "The abstract gives one decimal place and the full text rounds to whole percentages."
+   },
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, neuropathy",
+    "text": "The rate of any grade PSN lasting for 3 years in the 3- vs 6-month treatment arm was 8% vs 21% for CAPOX (P < .001) and 16% vs 34% for mFOLFOX6 (P < .001). Notably, the occurrence of PSN lasting for 3 years was significantly lower for the CAPOX regimen than for the FOLFOX regimen in both the 3-month (8% vs 16%; P = .04) and 6-month (21% vs 34%; P = .02) treatment groups."
+   },
+   "groups": [
+    {
+     "group": "3 months of mFOLFOX6",
+     "percent": 16
+    },
+    {
+     "group": "6 months of mFOLFOX6",
+     "percent": 34
+    }
+   ]
+  },
+  {
+   "id": "colon-achieve-hfs-g2",
+   "kind": "reported-percentage",
+   "endpoint": "Hand-foot syndrome during treatment, grade 2",
+   "cohort": "achieve-mitt",
+   "population": "Resected stage III colon cancer, Japanese patients treated in ACHIEVE",
+   "groupBasis": "assigned-treatment",
+   "assessment": "During treatment, CTCAE version 4.0",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Evaluation of adverse events was performed in accordance with the Common Terminology Criteria for Adverse Events Version 4.0"
+   },
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6743062/",
+    "location": "Results, hand-foot syndrome",
+    "text": "During treatment, 9% vs 5% and 2% vs less than 1% of patients in the 6- or 3-month treatment arms, respectively, experienced grade 2 or 3 HFS (eTable 1 in Supplement 1)."
+   },
+   "groups": [
+    {
+     "group": "6 months of mFOLFOX6 or CAPOX",
+     "percent": 9
+    },
+    {
+     "group": "3 months of mFOLFOX6 or CAPOX",
+     "percent": 5
+    }
+   ]
+  }
+ ]
+}

@@ -640,6 +640,19 @@ export const DIMENSIONS = {
   wmSetting: ["asymptomatic-observation", "symptomatic-first-line", "relapsed-before-covalent-btk", "relapsed-after-covalent-btk"],
   /** An untested tumour has no value here. ASPEN randomised the L265P group only. */
   wmMyd88: ["l265p", "wild-type", "other-mutation"],
+  // Uveal melanoma (src/data/reasoning/uveal-melanoma).
+  /** Whether the tumour is confined to the eye or has spread. */
+  umSetting: ["primary-localised", "metastatic"],
+  /** COMS size class. Medium is 2.5 to 10 mm in height and no more than 16 mm across; the slice cites no trial of the others. */
+  umTumourSize: ["small", "medium", "large"],
+  /** HLA-A*02:01 on tissue typing, which tebentafusp requires. */
+  umHlaA0201: ["positive", "negative"],
+  /** Where spread disease is. "liver-predominant" allows limited disease elsewhere, as FOCUS and CHOPIN did. */
+  umLiverSpread: ["liver-only", "liver-predominant", "widespread-outside-liver"],
+  /** How much of the liver the metastases replace; the liver-directed trials excluded more than half. */
+  umLiverInvolvement: ["half-or-less", "more-than-half"],
+  /** Treatment already given for spread disease. */
+  umPriorTherapy: ["untreated", "previously-treated"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1039,6 +1052,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   idhgRisk: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
   wmSetting: { cancers: ["waldenstrom"] },
   wmMyd88: { cancers: ["waldenstrom"] },
+  umSetting: { cancers: ["uveal-melanoma"] },
+  umTumourSize: { cancers: ["uveal-melanoma"] },
+  umHlaA0201: { cancers: ["uveal-melanoma"] },
+  umLiverSpread: { cancers: ["uveal-melanoma"] },
+  umLiverInvolvement: { cancers: ["uveal-melanoma"] },
+  umPriorTherapy: { cancers: ["uveal-melanoma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

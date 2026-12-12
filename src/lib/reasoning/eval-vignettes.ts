@@ -1035,6 +1035,41 @@ boundaries.push(
     })],
 );
 
+// Uveal melanoma. Its options never cross into cutaneous melanoma, and tebentafusp turns on the HLA type.
+const umModel = "uveal-melanoma-decision";
+const um = (...keys: string[]) => keys.map(k => `um-${k}`);
+const umEye = um("plaque-brachytherapy", "enucleation");
+const umLiver = um("isolated-perfusion", "perfusion-ipilimumab-nivolumab", "perfusion-alone", "perfusion-after-treatment");
+const umA02 = um("tebentafusp", "tebentafusp-later", "investigators-choice");
+const umSpread: Omit<Situation, "cancer"> = {
+  umSetting: ["metastatic"], umPriorTherapy: ["untreated"], performanceStatus: ["0-1"],
+  umLiverSpread: ["liver-only"], umLiverInvolvement: ["half-or-less"],
+};
+
+boundaries.push(
+  ["um-medium-choroidal", "A medium-sized choroidal melanoma that has not spread: radiation plaque or removal of the eye?",
+    single(umModel, { cancer: "uveal-melanoma", umSetting: ["primary-localised"], umTumourSize: ["medium"] },
+      { pair: ["um-plaque-brachytherapy", "um-enucleation", "um-coms-5y-os"], excludes: [...umA02, ...umLiver, ...um("nivolumab-ipilimumab")] })],
+  ["um-a02-positive-first-line", "Untreated HLA-A*02:01-positive spread uveal melanoma: tebentafusp or the investigator's choice?",
+    single(umModel, { cancer: "uveal-melanoma", umHlaA0201: ["positive"], ...umSpread },
+      { pair: ["um-tebentafusp", "um-investigators-choice", "um-202-os"],
+        excludes: [...umEye, ...um("tebentafusp-later", "nivolumab-ipilimumab")] })],
+  ["um-a02-negative", "Untreated HLA-A*02:01-negative uveal melanoma spread to the liver: what remains without tebentafusp?",
+    single(umModel, { cancer: "uveal-melanoma", umHlaA0201: ["negative"], ...umSpread },
+      { applies: um("isolated-perfusion", "perfusion-ipilimumab-nivolumab", "perfusion-alone", "nivolumab-ipilimumab"),
+        excludes: [...umA02, ...umEye, ...um("perfusion-after-treatment")],
+        open: [["um-nivolumab-ipilimumab", "um-gem-os-no-control"]] }),
+    single(umModel, { cancer: "uveal-melanoma", umSetting: ["metastatic"], umHlaA0201: ["negative"], umPriorTherapy: ["previously-treated"],
+      umLiverSpread: ["liver-predominant"], umLiverInvolvement: ["half-or-less"] },
+      { applies: um("perfusion-after-treatment"), excludes: [...umA02, ...um("isolated-perfusion", "nivolumab-ipilimumab")],
+        open: [["um-perfusion-after-treatment", "um-focus-orr-no-control"]] })],
+);
+missing.push(
+  ["um-hla-unknown", "Spread uveal melanoma with no HLA result yet: is tebentafusp an option?",
+    single(umModel, { cancer: "uveal-melanoma", ...umSpread },
+      { unknown: { "um-tebentafusp": ["umHlaA0201"], "um-investigators-choice": ["umHlaA0201"] }, excludes: umEye })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

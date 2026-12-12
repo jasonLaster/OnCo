@@ -21,6 +21,7 @@ import testicularGctPapers from "../src/data/spikes/testicular-gct-papers";
 import boneSarcomaPapers from "../src/data/spikes/bone-sarcoma-papers";
 import idhMutantGliomaPapers from "../src/data/spikes/idh-mutant-glioma-papers";
 import waldenstromTreatmentPapers from "../src/data/spikes/waldenstrom-treatment-papers";
+import uvealMelanomaPapers from "../src/data/spikes/uveal-melanoma-papers";
 import type { Spike } from "../src/data/spikes";
 import nsclc from "../src/data/spikes/nsclc";
 import prostate from "../src/data/spikes/prostate";
@@ -194,6 +195,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "bone-sarcoma-papers": boneSarcomaPapers,
   "idh-mutant-glioma-papers": idhMutantGliomaPapers,
   "waldenstrom-treatment-papers": waldenstromTreatmentPapers,
+  "uveal-melanoma-papers": uvealMelanomaPapers,
   "hcc-papers": hccPapers,
   "breast-survivorship-papers": breastSurvivorshipPapers,
   "ingestion-backfill-wave9-heme-gynae-papers": ingestionBackfillWave9HemePapers,

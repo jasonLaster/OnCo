@@ -1,4 +1,5 @@
 import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
+import { ddiWarnings, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
 import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 
 /**
@@ -19,12 +20,14 @@ import { evaluateEligibilityLite, unreadDimensionsLite } from "@/lib/reasoning/e
  * too; its gates on heart function, anticoagulation and bleeding risk are mirrored, and those on liver function,
  * varices and brain metastases are engine-only.
  *
- * The eligibility and organ mirrors do not import the corpus (src/lib/client-bundle.test.ts).
+ * In-plan CYP3A4, stated interaction and organ/blood-count warnings use ReasoningWorkbenchSafetyDdi and
+ * ReasoningWorkbenchSafetyOrgan. None of these mirrors imports the corpus (src/lib/client-bundle.test.ts).
  */
 
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
   | OrganGate
+  | DdiGate
   | "checkpoint-ineligible" | "cisplatin-renal" | "capecitabine-renal" | "pemetrexed-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan"
   | "bleomycin-renal" | "ifosfamide-renal" | "mitomycin-renal"
   | "ild-checkpoint" | "ild-labelled" | "cardiac-lvef-labelled"
@@ -471,6 +474,7 @@ export function safetyAlertsLite(
         dimension: "pregnancyStatus", drugs: fields, deferredToModel: false, basis: RADIOTHERAPY_PREGNANCY_BASIS_LITE,
       });
     }
+    out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], patient));
   }
   return out;
 }

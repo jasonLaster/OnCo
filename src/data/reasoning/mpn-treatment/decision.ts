@@ -35,6 +35,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("simplify1-symptoms", "Eased symptoms more often than momelotinib.")],
       argumentsAgainst: [reason("rux-cytopenias", "Can lower platelets, red cells and white cells."),
         reason("comfort2-survival", "The survival difference was uncertain. Crossover from best available therapy to ruxolitinib made the long-term comparison harder to interpret."),
+        reason("comfort2-rpsft-5y", "The crossover-adjusted survival estimate still allowed no difference."),
         reason("comfort1-zoster", "More shingles than on placebo."),
         reason("rux-skin-cancer", "Risk of skin cancer; regular skin checks are advised."),
         reason("simplify1-transfusion", "Fewer people were free of transfusions than on momelotinib.")],

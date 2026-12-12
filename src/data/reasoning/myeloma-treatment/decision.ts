@@ -30,7 +30,10 @@ const firstLine: DecisionOptionInput[] = [
       { claim: "mm-cepheus-pfs", summary: "Progression was delayed in a mixed population including people who deferred transplant." },
       { claim: "mm-cepheus-response", summary: "More complete responses with no detectable residual disease." },
     ],
-    argumentsAgainst: [{ claim: "mm-cepheus-harms", summary: "Severe neutropenia was more frequent." }],
+    argumentsAgainst: [
+      { claim: "mm-cepheus-os", summary: "Overall survival remained uncertain during ongoing follow-up." },
+      { claim: "mm-cepheus-harms", summary: "Severe neutropenia was more frequent." },
+    ],
     uncertainties: ["mm-no-quadruplet-comparison"],
   },
   {

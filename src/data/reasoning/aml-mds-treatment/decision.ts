@@ -47,6 +47,7 @@ export const decisions: DecisionModelInput[] = [{
       ],
       argumentsAgainst: [
         reason("viale-c-os", "The planned primary survival analysis was not statistically significant."),
+        reason("viale-c-os-risk-2021", "Subgroup survival direction across cytogenetic risk groups was reported without an interaction test."),
         reason("viale-c-safety", "Neutropenia was more frequent than with low-dose cytarabine alone."),
       ],
       conflictsWith: alternatives("aml-venetoclax-low-dose-cytarabine", ...unfitGroup),

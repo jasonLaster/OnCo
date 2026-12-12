@@ -10,6 +10,12 @@ function doubt(id: string, claim: string, status: "open" | "residual", statement
 const from = (result: string): Basis => ({ result: "mpn-" + result });
 
 export const defeaters: Defeater[] = [
+  doubt("comfort-durability", "comfort-spleen", "residual",
+    "The follow-up on how long spleen shrinkage lasted included only people who responded to ruxolitinib. It cannot compare duration with placebo.",
+    from("comfort1-svr-durability-48w")),
+  doubt("comfort2-crossover", "comfort2-survival", "residual", "Switching to ruxolitinib complicates the long-term survival comparison.",
+    { quote: { ...pubmed("COMFORT-II long-term follow-up", "27211272"),
+      text: "patients randomized to BAT could crossover to ruxolitinib upon protocol-defined disease progression or after the primary end point, confounding long-term comparisons." } }),
   doubt("comfort-crossover", "comfort-survival", "residual", "People in the control groups could switch to ruxolitinib, so long-term survival is not a clean randomised comparison.",
     { quote: { ...pubmed("COMFORT-I and -II pooled analysis", "28962635"), text: "All continuing patients in the control groups crossed over to ruxolitinib by the 3-year follow-up." } }),
   doubt("manifest-symptoms", "manifest-spleen", "residual", "A smaller spleen did not come with a clear extra gain in symptoms, and longer survival has not been shown.",

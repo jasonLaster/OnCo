@@ -13,6 +13,7 @@ export const haematocrit45to50 = { kind: "strategy", id: "haematocrit-target-45-
 type Arms = { intervention: InterventionItem[]; comparator: InterventionItem[] };
 export const arms = {
   comfort1: { intervention: ["ruxolitinib"], comparator: [] },
+  comfortResponders: { intervention: ["ruxolitinib"], comparator: [] },
   comfort2: { intervention: ["ruxolitinib"], comparator: [bestAvailable] },
   pooled: { intervention: ["ruxolitinib"], comparator: [placeboOrBest] },
   manifest: { intervention: ["pelabresib", "ruxolitinib"], comparator: ["ruxolitinib"] },
@@ -40,7 +41,7 @@ export const stop = "treatment-discontinuation";
 export const phlebotomy = "treatment-received";
 
 const comparatorKinds: Partial<Record<keyof typeof arms, ResultBindingInput["comparatorKind"]>> = {
-  comfort1: "placebo", manifest: "placebo", momentumOpen: "none", jakarta: "placebo", jakarta2: "none", jakartaSafety: "none", verify: "placebo",
+  comfort1: "placebo", comfortResponders: "none", manifest: "placebo", momentumOpen: "none", jakarta: "placebo", jakarta2: "none", jakartaSafety: "none", verify: "placebo",
 };
 
 function bind(arm: keyof typeof arms, population: Situation, endpoint: Endpoint, ...ids: string[]): ResultBindingInput[] {
@@ -49,7 +50,8 @@ function bind(arm: keyof typeof arms, population: Situation, endpoint: Endpoint,
 }
 
 export const bindings: ResultBindingInput[] = [
-  ...bind("comfort1", comfort1, response35, "comfort1-svr35-24w", "comfort1-svr-durability-48w"),
+  ...bind("comfort1", comfort1, response35, "comfort1-svr35-24w"),
+  ...bind("comfortResponders", comfort1, response35, "comfort1-svr-durability-48w"),
   ...bind("comfort1", comfort1, symptoms, "comfort1-tss50-24w"),
   ...bind("comfort1", comfort1, os, "comfort1-os-primary", "comfort1-os-5y"),
   ...bind("comfort1", comfort1, stop, "comfort1-ae-discontinuation"),

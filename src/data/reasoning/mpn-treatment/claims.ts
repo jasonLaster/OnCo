@@ -41,7 +41,7 @@ export const claims: ClaimInput[] = [
   // Ruxolitinib in myelofibrosis
   claim("comfort-spleen", "effect", ["comfort1", comfort1], response35,
     "Ruxolitinib shrank the spleen by at least 35% at week 24 in 41.9% of people, against 0.7% on placebo.",
-    [line("comfort1-svr35-24w"), line("comfort1-svr-durability-48w", {}, "How long the response lasted in the people who had one.")]),
+    [line("comfort1-svr35-24w")]),
   claim("comfort-symptoms", "effect", ["comfort1", comfort1], symptoms,
     "Symptom scores at least halved at week 24 in 45.9% of people on ruxolitinib, against 5.3% on placebo.",
     [line("comfort1-tss50-24w")]),

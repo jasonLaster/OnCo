@@ -340,6 +340,10 @@
    "groupBasis": "assigned-treatment",
    "timeOrigin": "not-stated",
    "analysis": "co-primary",
+   "context": {
+    "location": "Abstract, treatment schedule",
+    "text": "patients with newly diagnosed CML were randomly assigned in a 1:1 ratio to receive either asciminib (80 mg once daily) or an investigator-selected TKI"
+   },
    "source": {
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38820078/",
@@ -694,6 +698,10 @@
    "groupBasis": "single-group",
    "timeOrigin": "not-stated",
    "analysis": "secondary",
+   "context": {
+    "location": "Abstract, treatment schedule",
+    "text": "asciminib monotherapy 200 mg twice daily in 48 heavily pretreated patients with T315I-mutated chronic-phase chronic myeloid leukemia"
+   },
    "source": {
     "section": "abstract",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38755421/",
@@ -706,6 +714,33 @@
     {
      "group": "Asciminib",
      "percent": 48.9
+    }
+   ]
+  },
+  {
+   "id": "cml-asciminib-t315i-prior-ponatinib",
+   "cohort": "cml-asciminib-evaluable",
+   "population": "Previously treated chronic-phase CML with T315I",
+   "endpoint": "Major molecular response",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38755421/",
+    "text": "Of 45 evaluable patients, 48.9% achieved a major molecular response (MMR, BCR::ABL1IS ≤0.1%), including 34.6% and 68.4% of ponatinib-pretreated and -naive patients, respectively."
+   },
+   "analysisSet": "evaluable",
+   "kind": "reported-percentage",
+   "assessment": "During follow-up on asciminib, by prior ponatinib exposure",
+   "groups": [
+    {
+     "group": "Previously received ponatinib",
+     "percent": 34.6
+    },
+    {
+     "group": "No prior ponatinib",
+     "percent": 68.4
     }
    ]
   }

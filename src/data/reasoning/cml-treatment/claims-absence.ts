@@ -4,9 +4,9 @@ import { id } from "./cohorts";
 import * as s from "./situations";
 
 const on = "2026-12-12";
-function registry(interventions: string, found: number, reading: string) {
+function registry(interventions: string, found: number, reading: string, filter = "AREA[DesignAllocation]RANDOMIZED") {
   const params = new URLSearchParams({ "query.cond": "CML", "query.intr": interventions,
-    "filter.advanced": "AREA[DesignAllocation]RANDOMIZED", pageSize: "100", countTotal: "true" });
+    "filter.advanced": filter, pageSize: "100", countTotal: "true" });
   return { registry: "clinicaltrials.gov" as const, on, found, reading,
     query: decodeURIComponent(params.toString().replaceAll("+", " ")), url: "https://clinicaltrials.gov/api/v2/studies?" + params };
 }
@@ -15,6 +15,30 @@ function pubmed(query: string, found: number, reading: string) {
 }
 
 export const absenceClaims: ClaimInput[] = [
+  {
+    id: id("no-first-line-t315i"), kind: "absence", situation: { ...s.first, cmlMutation: ["t315i"] },
+    intervention: [{ kind: "strategy", id: "first-line-tki" }],
+    statement: "If T315I is already present at diagnosis, the searches found no randomised comparison establishing which first-line inhibitor to use. Review the mutation with a CML specialist before choosing treatment.",
+    searches: [
+      registry("imatinib OR dasatinib OR nilotinib OR bosutinib OR asciminib", 1,
+        "The asciminib study required prior treatment for participants with T315I.",
+        "AREA[DesignAllocation]RANDOMIZED AND AREA[ConditionSearch]T315I"),
+      pubmed('(CML[tiab] OR "chronic myeloid leukemia"[tiab]) AND T315I[tiab] AND ("newly diagnosed"[tiab] OR frontline[tiab] OR first-line[tiab]) AND randomized controlled trial[pt]', 3,
+        "Two papers examined mutations emerging during treatment. The other described single-arm evidence for asciminib in T315I."),
+    ],
+  },
+  {
+    id: id("no-second-line-after-one-tki"), kind: "absence",
+    situation: s.secondNonT315i,
+    intervention: arms.ascembl.intervention, comparator: arms.ascembl.comparator,
+    statement: "For chronic-phase CML without T315I after resistance or intolerance to just one inhibitor, these searches found no direct randomised second-line comparison of asciminib with bosutinib.",
+    searches: [
+      registry("asciminib AND bosutinib", 2,
+        "ASC4FIRST enrolled newly diagnosed patients. ASCEMBL required at least two previous inhibitors."),
+      pubmed("asciminib[tiab] AND bosutinib[tiab] AND ASCEMBL[tiab] AND randomized controlled trial[pt]", 7,
+        "The ASCEMBL reports concern patients treated with at least two previous inhibitors. They cannot resolve this choice after just one."),
+    ],
+  },
   {
     id: id("no-t315i-head-to-head"), kind: "absence", situation: s.t315i,
     intervention: arms.asciminib.intervention, comparator: arms.optic.intervention,

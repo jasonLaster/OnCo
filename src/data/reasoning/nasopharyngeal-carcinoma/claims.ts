@@ -59,7 +59,7 @@ export const claims: ClaimInput[] = [
     "randomized-comparison", imprecise, "r309-os-median"),
   safety("r309-imae", "Immune-mediated adverse events occurred in 53.4% with tislelizumab and 37.7% with placebo."),
 
-  claim("kn122-os-hr", "After platinum chemotherapy, pembrolizumab did not lengthen survival significantly compared with single-drug chemotherapy; the medians were 17.2 and 15.3 months.",
+  claim("kn122-os-hr", "After platinum chemotherapy, pembrolizumab did not lengthen survival significantly compared with the investigator’s choice of capecitabine, gemcitabine or docetaxel. The medians were 17.2 and 15.3 months.",
     "randomized-comparison", imprecise, "kn122-os-median"),
   safety("kn122-trae", "Treatment-related adverse events of grade 3 to 5 occurred in 10.3% with pembrolizumab and 43.8% with chemotherapy."),
 

@@ -30,7 +30,9 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [reason("wave9h-pacific-os-hr-claim", "Survival improved versus placebo in the overall trial."),
         reason("wave9h-pacific-pfs-hr-claim", "Progression or death occurred later."),
         reason("nsclc-ng122-durvalumab-after-chemoradiotherapy", "NICE requires tumour staining at or above its threshold.")],
-      argumentsAgainst: [lung],
+      argumentsAgainst: [lung,
+        reason("siii-egfr-os", "The small EGFR-mutant subgroup had no clear survival benefit. Check the driver result before applying the overall finding."),
+        reason("siii-low-os", "Below the NICE tumour staining threshold, the survival benefit was uncertain.")],
     },
     {
       id: "siii-low", label: "Durvalumab after concurrent chemoradiotherapy below the European tumour staining threshold",

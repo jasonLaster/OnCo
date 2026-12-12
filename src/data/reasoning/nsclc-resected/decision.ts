@@ -43,7 +43,7 @@ export const decisions: DecisionModelInput[] = [
         appliesTo: EGFR_RESECTED,
         intervention: ["osimertinib"],
         argumentsFor: [
-          { claim: "nsclc-osimertinib-os-egfr", summary: "ADAURA showed longer overall survival than placebo at the planned final analysis." },
+          { claim: "nsclc-osimertinib-os-egfr", summary: "Overall survival data were immature in the first ADAURA report. The planned final analysis showed longer survival with osimertinib than with placebo." },
           { claim: "nsclc-osimertinib-os-egfr-stage-ii-iiia", summary: "Survival also improved in the stage II to IIIA population within ADAURA." },
           { claim: "nsclc-osimertinib-dfs-after-chemotherapy", summary: "Disease-free survival also improved in patients who had already received chemotherapy." },
         ],

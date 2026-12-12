@@ -14,7 +14,7 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: cps1, intervention: arms.mono.intervention,
       argumentsFor: [
         reason("k048-mono-cps20", "Longer survival than cetuximab with chemotherapy when the score was 20 or more."),
-        reason("k048-mono-cps1", "Longer survival than cetuximab with chemotherapy when the score was 1 or more."),
+        reason("k048-mono-cps1", "With a score of 1 or more, the survival advantage over cetuximab with chemotherapy appeared at the second interim analysis and persisted at five years."),
         reason("k048-safety", "Fewer severe adverse events of any cause than either chemotherapy regimen."),
         reason("us-label-first-line", "The US label allows it when the score is 1 or more."),
         reason("eu-label-first-line", "The EU authorisation allows it only when the score is 1 or more."),

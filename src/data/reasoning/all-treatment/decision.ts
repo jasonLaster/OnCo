@@ -23,6 +23,22 @@ const postInduction = ["methotrexate", "cyclophosphamide", "cytarabine", "mercap
   "dexamethasone", "doxorubicin", "thioguanine", "prednisone"];
 const aall0434Backbones = [postInduction, [...postInduction, "leucovorin"]];
 
+// TOWER (NCT02013167, control arm) allowed FLAG with or without an anthracycline,
+// high-dose cytarabine, methotrexate combinations and clofarabine. The optional partners
+// varied by centre. Keep the named examples separate. INO-VATE (NCT01564784) also
+// allowed FLAG, high-dose cytarabine or cytarabine with mitoxantrone.
+const salvageBackbones = [
+  ["fludarabine", "cytarabine"], ["fludarabine", "cytarabine", "idarubicin"],
+  ["cytarabine"], ["cytarabine", "mitoxantrone"], ["cytarabine", "asparaginase"], ["cytarabine", "etoposide"],
+  ["methotrexate", "asparaginase"], ["methotrexate", "etoposide"], ["clofarabine"],
+];
+// UKALL14 (NCT01085617, T2): nelarabine followed both induction phases.
+// Those continuing to consolidation and maintenance also received etoposide and prednisolone
+// (the active metabolite listed on the prednisone record). Pegaspargase maps to asparaginase.
+const ukallInduction = ["daunorubicin", "vincristine", "dexamethasone", "asparaginase", "methotrexate",
+  "cyclophosphamide", "cytarabine", "mercaptopurine"];
+const ukallBackbones = [ukallInduction, [...ukallInduction, "etoposide", "prednisone"]];
+
 export const decisions: DecisionModelInput[] = [{
   id: "all-treatment-decision", title: "Treatment evidence for acute lymphoblastic leukaemia", situation: s.leukaemia,
   options: [
@@ -47,7 +63,8 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: s.phFirst, intervention: arms.phallcon.intervention, uncertainties: phNoDirect,
       coAdministered: phallconBackbone,
       argumentsFor: [reason("phallcon-mrdcr", "More remissions with no measurable disease than with imatinib.")],
-      argumentsAgainst: [reason("phallcon-aoe", "Blocked arteries are a known caution. They were infrequent in a trial without people who had serious heart disease.")],
+      argumentsAgainst: [reason("phallcon-os", "The trial did not establish an overall survival advantage over imatinib."),
+        reason("phallcon-aoe", "Blocked arteries are a known caution. They were infrequent in a trial without people who had serious heart disease.")],
     },
     {
       id: "all-imatinib-chemo", label: "Imatinib with reduced-intensity chemotherapy",
@@ -84,6 +101,7 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "all-chemo-relapse", label: "Intensive salvage chemotherapy for relapsed or refractory disease",
       appliesTo: s.relapsedPhNegative, intervention: arms.tower.comparator,
+      coAdministered: salvageBackbones,
       argumentsAgainst: [
         reason("tower-os", "Survival was shorter than with blinatumomab."),
         reason("inovate-cr", "Fewer complete remissions than with inotuzumab ozogamicin."),
@@ -146,8 +164,9 @@ export const decisions: DecisionModelInput[] = [{
       ],
     },
     {
-      id: "all-nelarabine-adult", label: "One course of nelarabine added to frontline therapy in adults",
+      id: "all-nelarabine-adult", label: "One course of nelarabine after induction chemotherapy in adults with T-cell ALL",
       appliesTo: s.tAdult, intervention: arms.ukall14.intervention,
+      coAdministered: ukallBackbones,
       argumentsAgainst: [reason("ukall14-efs", "No significant gain in event-free survival was shown.")],
     },
   ],

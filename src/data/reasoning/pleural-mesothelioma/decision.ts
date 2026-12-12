@@ -10,6 +10,10 @@ const uncertainties = [comparisonGap.id];
 // IND.227 (PubMed 37931632, Methods) and PrE0505 (ClinicalTrials.gov NCT02899195, durvalumab arm).
 // Both give pemetrexed (already named). PrE0505 permits carboplatin substitution for renal impairment or toxicity.
 const platinumChoices = [["cisplatin"], ["carboplatin"]];
+// MARS 2 (PMID 38740044, Procedures) used local standard care, e.g. platinum plus pemetrexed,
+// in a course split by randomisation. Model the platinum alternatives for safety as in the
+// ASCO substitution recommendation in this slice, without assuming that everyone received cisplatin.
+const marsBackbones = platinumChoices.map(platinum => [...platinum, "pemetrexed"]);
 const choice = reason("first-line-choice", "The two immunotherapy approaches have no direct comparison. Cell type and side effects matter when choosing between them.");
 const chemotherapyLimits = [
   reason("cm-os", "In people with performance status 0 or 1, nivolumab and ipilimumab improved survival over platinum and pemetrexed."),
@@ -76,6 +80,7 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: meso("surgery"), label: "Add pleurectomy decortication, usually extended, after initial chemotherapy",
       appliesTo: mars, intervention: arms.mars.intervention, conflictsWith: [meso("no-surgery")],
+      coAdministered: marsBackbones,
       argumentsAgainst: [reason("mars-os", "Even in people fit for surgery, survival was worse with the operation."),
         reason("mars-interaction", "The excess risk of death with surgery was larger outside the pure epithelioid group."),
         reason("mars-early", "Among people who underwent surgery, 9% died within 90 days."),
@@ -85,7 +90,9 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: meso("no-surgery"), label: "Discuss continuing chemotherapy without radical surgery",
       appliesTo: afterInduction, intervention: arms.mars.comparator, conflictsWith: [meso("surgery")],
+      coAdministered: marsBackbones,
       argumentsFor: [reason("mars-os", "Among people fit for surgery, survival favoured chemotherapy alone. The trial did not study people too unwell for the operation."),
+        reason("mars-interaction", "Surgery carried a larger excess risk of death in people whose tumours were not purely epithelioid."),
         reason("mars-qol", "In that same trial, people reported better quality of life without the operation.")],
     },
     {
@@ -101,6 +108,8 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: beatEpi, intervention: arms.beat.intervention,
       argumentsFor: [reason("beat-pfs", "The full trial showed a delay in progression or death.")],
       argumentsAgainst: [reason("beat-os", "Longer survival was not established overall."),
+        reason("beat-interaction", "The survival effect differed by cell type."),
+        reason("beat-non", "The favourable survival result was in non-epithelioid disease and cannot be assumed here."),
         reason("beat-epi", "There was no clear survival benefit in this subgroup.")],
     },
     {

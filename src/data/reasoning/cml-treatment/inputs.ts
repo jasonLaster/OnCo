@@ -15,6 +15,7 @@ export const inputs = [
   rates("pace-aoe", "Cumulative arterial occlusive events in chronic-phase PACE participants (%)", 31),
   rates("optic-response", "Response at twelve months in descending order of ponatinib starting dose (%)", 44.1, 29, 23.1),
   rates("asciminib-t315i", "Major molecular response among evaluable patients with T315I on asciminib (%)", 48.9),
+  rates("asciminib-t315i-prior-ponatinib", "Major molecular response on asciminib for T315I with and without prior ponatinib (%)", 34.6, 68.4),
   rates("stim1-remission", "Molecular recurrence-free survival five years after stopping imatinib (%)", 38),
   rates("euro-ski-36m", "Maintaining major molecular response three years after stopping a kinase inhibitor (%)", 46),
 ];

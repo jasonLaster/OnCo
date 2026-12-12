@@ -16,6 +16,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("hd10-regimens", "The shorter course with lower-dose radiation was as effective as four cycles and thirty gray."),
         reason("hd10-toxicity", "The shorter course caused fewer acute side effects."),
         reason("hd10-cycles", "Across radiation doses, the two chemotherapy durations gave similar freedom from treatment failure."),
+        reason("hd10-os", "Overall survival did not differ significantly between the shorter and longer chemotherapy courses."),
         reason("hd10-dose", "Across chemotherapy durations, higher-dose radiation showed no significant advantage."),
       ],
     },
@@ -62,7 +63,8 @@ export const decisions: DecisionModelInput[] = [{
         reason("swog-neuropathy", "Fewer people developed sensory nerve problems."),
         reason("swog-stop", "Fewer people stopped all treatment early."),
       ],
-      argumentsAgainst: [reason("swog-neutropenia", "Severe falls in neutrophil counts were more common.")],
+      argumentsAgainst: [reason("swog-os", "Two-year overall survival was high in both groups, with little difference between them."),
+        reason("swog-neutropenia", "Severe falls in neutrophil counts were more common.")],
     },
     {
       id: "chl-brecadd", label: "PET-guided BrECADD", appliesTo: s.hd21, intervention: arms.hd21.intervention,
@@ -71,6 +73,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("hd21-pfs", "Better progression-free survival than with escalated BEACOPP."),
         reason("hd21-morbidity", "Fewer people experienced treatment-related complications."),
       ],
+      argumentsAgainst: [reason("hd21-os", "Four-year overall survival was similar with BrECADD and escalated BEACOPP.")],
     },
     {
       id: "chl-beacopp", label: "PET-guided escalated BEACOPP", appliesTo: s.hd21, intervention: arms.hd21.comparator,
@@ -94,6 +97,7 @@ export const decisions: DecisionModelInput[] = [{
       id: "chl-drop-bleomycin", label: "Continue with AVD after a negative PET following two cycles of ABVD",
       appliesTo: s.rathl, intervention: arms.rathl.comparator,
       argumentsFor: [
+        reason("rathl-os", "Three-year overall survival was similar whether bleomycin was stopped or continued."),
         reason("rathl-lung", "Dropping bleomycin reduced severe breathing and lung complications."),
         reason("rathl-pfs", "The original analysis narrowly missed its non-inferiority margin. Longer follow-up met it."),
       ],

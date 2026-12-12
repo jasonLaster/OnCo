@@ -45,7 +45,7 @@ export const defeaters: Defeater[] = [
   },
   {
     id: "bsurg-z0011-analysis", target: { claim: "bsurg-z0011" }, kind: "undermining", status: "residual",
-    statement: "The corpus trial outcomes list the randomised arm sizes of 446 and 445. The full report gives smaller intent-to-treat groups. The structured rates here carry no randomised arm denominators.",
+    statement: "The Z0011 record lists the randomised arm sizes. The report analysed smaller groups of 436 and 420 patients by intention to treat. The structured rates here carry no randomised arm denominators.",
     basis: { quote: { label: "Z0011, JAMA, Statistical Analysis", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5672806/", checkedOn: "2026-12-11",
       text: "Analyses were performed on the intent-to-treat sample (436 patients in the SLND alone group and 420 patients in the ALND group) as well as on the patients who actually received treatment." } },
   },

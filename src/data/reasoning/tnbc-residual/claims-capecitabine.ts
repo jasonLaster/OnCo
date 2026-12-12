@@ -1,4 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
+import { BREAST_RT } from "../breast-radiotherapy/situations";
 import { RESIDUAL_AFTER_IO, RESIDUAL_WITHOUT_IO } from "./situations";
 
 /**
@@ -131,10 +132,10 @@ export const capecitabineClaims: ClaimInput[] = [
   },
   {
     id: "capecitabine-with-radiotherapy",
-    statement: "Capecitabine given during radiotherapy for residual triple-negative disease caused grade 3 dermatitis in 8 of 95 patients in a Turkish multicentre cohort, and a Korean cohort found disease-free survival no worse with concurrent than with sequential use (4-year 74.6% against 63.7%).",
+    statement: "In a Turkish cohort with residual triple-negative disease, 8 of 95 patients had grade 3 dermatitis during capecitabine and radiotherapy. A Korean cohort reported 4-year disease-free survival of 74.6% with concurrent and 63.7% with sequential treatment.",
     kind: "safety",
     situation: RESIDUAL_AFTER_IO,
-    intervention: ["capecitabine"],
+    intervention: ["capecitabine", BREAST_RT],
     evidence: [
       { result: "trod-0624-dermatitis-grade-3", direction: "supports", inference: "rate-description",
         applicability: { neoadjuvantImmunotherapy: "The cohort excluded patients on concurrent pembrolizumab; the result does not record neoadjuvant pembrolizumab.", clinicalStage: "Not restricted in the result." } },

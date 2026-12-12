@@ -54,6 +54,22 @@ export const perioperativeDefeaters: Defeater[] = [
     status: "residual",
   },
   {
+    id: "neopact-survival-comparison",
+    target: { claim: "neopact-anthracycline-free" },
+    kind: "undercutting",
+    statement: "Response in a single group cannot establish whether omitting the anthracycline preserves event-free survival compared with the standard regimen.",
+    basis: { result: "neopact-efs-3y-itt" },
+    status: "open",
+  },
+  {
+    id: "bre12-sample-selection",
+    target: { claim: "ctdna-prognosis-bre12-158" },
+    kind: "undermining",
+    statement: "The analysis required an evaluable blood sample and follow-up. Patients with those data may differ from the rest of the trial population.",
+    basis: { result: "bre12-158-ddfs-hr-ctdna" },
+    status: "residual",
+  },
+  {
     id: "bre12-prognostic-not-predictive",
     target: { claim: "ctdna-prognosis-bre12-158" },
     kind: "undercutting",
@@ -67,6 +83,14 @@ export const perioperativeDefeaters: Defeater[] = [
     kind: "undercutting",
     statement: "A lead time shows no survival gain; subtypes were mixed.",
     basis: { result: "garcia-murillas-ctdna-lead-time-combined" },
+    status: "residual",
+  },
+  {
+    id: "c-trak-staging",
+    target: { claim: "ctdna-triggered-pembrolizumab-c-trak-tn" },
+    kind: "undercutting",
+    statement: "Most patients assigned to intervention already had metastases on scans at detection. That group cannot establish the effect of treating molecular relapse alone.",
+    basis: { result: "c-trak-tn-metastases-at-ctdna-detection-intervention" },
     status: "residual",
   },
   {

@@ -378,10 +378,10 @@ const CONFIGS: Record<string, CompileConfig> = {
     questions: [
       { id: "path", label: "Treatment order, and the lymph nodes at the operation", hint: "The nodes as the pathology report describes them.", icon: "clock", options: [
         { value: "neoadjuvant-before-surgery", label: "Chemotherapy first, operation not done yet", set: { phase: ["post-neoadjuvant"] } },
-        { value: "ypn0", label: "Chemotherapy first, no cancer in the nodes removed", set: { phase: ["post-neoadjuvant"], postNeoadjuvantPathNodes: ["ypN0"] } },
+        { value: "ypn0", label: "Chemotherapy first, no cancer in the nodes removed", set: { phase: ["post-neoadjuvant"], postNeoadjuvantPathNodes: ["ypN0"], residualNodes: ["ypn0"] } },
         { value: "ypn-itc", label: "Chemotherapy first, isolated tumour cells only", set: { phase: ["post-neoadjuvant"], postNeoadjuvantPathNodes: ["ypN-itc"] } },
-        { value: "ypn-micro", label: "Chemotherapy first, micrometastases (0.2 to 2 mm)", set: { phase: ["post-neoadjuvant"], postNeoadjuvantPathNodes: ["ypN-micro"] } },
-        { value: "ypn-macro", label: "Chemotherapy first, macrometastases (more than 2 mm)", set: { phase: ["post-neoadjuvant"], postNeoadjuvantPathNodes: ["ypN-macro"] } },
+        { value: "ypn-micro", label: "Chemotherapy first, micrometastases (0.2 to 2 mm)", set: { phase: ["post-neoadjuvant"], postNeoadjuvantPathNodes: ["ypN-micro"], residualNodes: ["ypn-positive"] } },
+        { value: "ypn-macro", label: "Chemotherapy first, macrometastases (more than 2 mm)", set: { phase: ["post-neoadjuvant"], postNeoadjuvantPathNodes: ["ypN-macro"], residualNodes: ["ypn-positive"] } },
         { value: "primary-none", label: "Operation first, no nodes with cancer", set: { phase: ["adjuvant-after-primary-surgery"], axillaryNodes: ["none"] } },
         { value: "primary-1-3", label: "Operation first, one to three nodes with cancer", set: { phase: ["adjuvant-after-primary-surgery"], axillaryNodes: ["1-3"] } },
         { value: "primary-4plus", label: "Operation first, four or more nodes with cancer", set: { phase: ["adjuvant-after-primary-surgery"], axillaryNodes: ["4-or-more"] } },

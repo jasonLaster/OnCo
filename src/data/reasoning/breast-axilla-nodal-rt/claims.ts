@@ -24,9 +24,9 @@ function practice(id: string, situation: Situation, statement: string, source: t
 
 export const claims: ClaimInput[] = [
   finding("z1071", "rate", "rate-description",
-    "In Z1071, sentinel surgery missed 12.6% of residual nodal disease among initially cN1 patients with at least two sentinel nodes examined."),
+    "In Z1071, the false-negative rate for sentinel surgery was 12.6% among initially cN1 patients with at least two sentinel nodes examined."),
   finding("sentina", "rate", "rate-description",
-    "In SENTINA arm C, sentinel biopsy missed 32 of 226 cases with residual disease despite a clinical nodal response (14.2%)."),
+    "In SENTINA arm C, the false-negative rate for sentinel biopsy after a clinical nodal response was 14.2% (32 of 226 patients with residual nodal disease)."),
   finding("clip", "rate", "rate-description",
     "In the paired analysis, adding assessment of the clipped node to sentinel surgery reduced the observed false-negative rate from 10.1% to 1.4%."),
   finding("tad", "rate", "rate-description",

@@ -1,5 +1,6 @@
 import type { DecisionModelInput } from "@/lib/reasoning/decision";
-import { PCR_AFTER_IO, RESIDUAL_AFTER_IO, RESIDUAL_AFTER_IO_BRCA } from "./situations";
+import { BREAST_RT } from "../breast-radiotherapy/situations";
+import { PCR_AFTER_IO, RESIDUAL_AFTER_IO, RESIDUAL_AFTER_IO_BRCA, STAGE_II_III_TNBC } from "./situations";
 
 /**
  * Structured decision model for residual triple-negative breast cancer after neoadjuvant chemotherapy plus
@@ -16,7 +17,7 @@ export const decisions: DecisionModelInput[] = [
         id: "opt-tnbc-adjuvant-pembrolizumab",
         label: "Continue adjuvant pembrolizumab (KEYNOTE-522 schedule)",
         appliesTo: RESIDUAL_AFTER_IO,
-        intervention: ["pembrolizumab"],
+        intervention: ["pembrolizumab"], conflictsWith: ["opt-tnbc-residual-stop-pembrolizumab"],
         argumentsFor: [
           { claim: "pembrolizumab-efs-rcb2", summary: "KEYNOTE-522 exploratory EFS advantage in RCB-II residual disease." },
           { claim: "kn522-quality-of-life", summary: "KEYNOTE-522 patient-reported outcomes: small adjuvant-phase differences, and no alpha assigned." },
@@ -31,7 +32,20 @@ export const decisions: DecisionModelInput[] = [
       {
         id: "opt-tnbc-adjuvant-capecitabine",
         label: "Add adjuvant capecitabine",
-        appliesTo: RESIDUAL_AFTER_IO,
+        // These strata inform the discussion. Subtyping and nodal status are optional,
+        // and none of the strata establishes a predictive treatment interaction.
+        appliesTo: [
+          { ...RESIDUAL_AFTER_IO, intrinsicSubtype: ["basal"] },
+          { ...RESIDUAL_AFTER_IO, intrinsicSubtype: ["non-basal"] },
+          { ...RESIDUAL_AFTER_IO, residualNodes: ["ypn0"] },
+          { ...RESIDUAL_AFTER_IO, residualNodes: ["ypn-positive"] },
+          { ...RESIDUAL_AFTER_IO, pathologicResponse: ["rcb-i"] },
+          { ...RESIDUAL_AFTER_IO, pathologicResponse: ["rcb-ii"] },
+          { ...RESIDUAL_AFTER_IO, pathologicResponse: ["rcb-iii"] },
+          { ...RESIDUAL_AFTER_IO, pathologicResponse: ["residual-class-not-stated"] },
+          // The decision aid can report RCB-II or III together without a subtype or node result.
+          RESIDUAL_AFTER_IO,
+        ],
         intervention: ["capecitabine"],
         argumentsFor: [
           { claim: "capecitabine-dfs-residual-tnbc-without-io", summary: "CREATE-X and meta-analysis DFS benefit in chemo-only residual TNBC." },
@@ -43,7 +57,8 @@ export const decisions: DecisionModelInput[] = [
         argumentsAgainst: [
           { claim: "capecitabine-toxicity-cbcsg010", summary: "CBCSG010: grade 3 or higher hand-foot syndrome and neutropenia with capecitabine given alongside chemotherapy." },
           { claim: "capecitabine-plus-pembrolizumab-toxicity", summary: "Combined toxicity of concurrent capecitabine and pembrolizumab." },
-          { claim: "capecitabine-benefit-non-basal", summary: "Subgroup conflict over basal vs non-basal capecitabine benefit." },
+          { claim: "capecitabine-benefit-non-basal", summary: "Studies disagree on whether basal subtype predicts benefit." },
+          { claim: "capecitabine-association-by-lvi-rcb3-risk", summary: "An observational study grouped patients by residual burden and lymphovascular invasion. It cannot establish who benefits after immunotherapy." },
         ],
         uncertainties: ["no-reported-rct-capecitabine-after-neoadjuvant-pembrolizumab"],
       },
@@ -65,6 +80,49 @@ export const decisions: DecisionModelInput[] = [
           "no-rct-olaparib-with-pembrolizumab",
           "no-rct-olaparib-after-neoadjuvant-io",
         ],
+      },
+      {
+        id: "opt-tnbc-adjuvant-radiotherapy",
+        label: "Review the timing of postoperative radiotherapy if indicated by surgery and nodal findings",
+        appliesTo: RESIDUAL_AFTER_IO,
+        intervention: [BREAST_RT],
+        argumentsFor: [
+          { claim: "bsurg-whole", summary: "Whole-breast irradiation is usual after breast conservation with clear margins." },
+          { claim: "axrt-high-pmrt", summary: "After mastectomy, initial locally advanced disease or residual nodal metastases support irradiation." },
+        ],
+        argumentsAgainst: [
+          { claim: "brt-pembro", summary: "A retrospective series observed more mild dermatitis with concurrent pembrolizumab than with radiotherapy alone." },
+          { claim: "capecitabine-with-radiotherapy", summary: "Severe dermatitis occurred with concurrent capecitabine. The cohorts cannot establish the better schedule." },
+          { claim: "olaparib-with-radiotherapy-skin", summary: "Adding olaparib increased severe dermatitis in a trial in inflammatory breast cancer. Its rates may differ in other settings." },
+        ],
+        uncertainties: ["brt-no-randomized-timing-pembrolizumab", "brt-no-randomized-timing-capecitabine", "brt-no-randomized-timing-olaparib"],
+      },
+      {
+        id: "opt-tnbc-ctdna-detected",
+        label: "Review surveillance and research on ctDNA-guided treatment escalation after detection",
+        appliesTo: { ...RESIDUAL_AFTER_IO, ctdna: ["detected"] },
+        intervention: [{ kind: "strategy", id: "ctdna-guided-escalation" }],
+        argumentsFor: [
+          { claim: "ctdna-prognosis-bre12-158", summary: "Detection after surgery was associated with a higher risk of distant recurrence or death." },
+        ],
+        argumentsAgainst: [
+          { claim: "ctdna-triggered-pembrolizumab-c-trak-tn", summary: "In c-TRAK TN many patients already had metastases on imaging at detection. The trial could not establish a survival benefit from acting on the blood test." },
+        ],
+        uncertainties: ["wave10h-tnbc-positive-ctdna-survival-search"],
+      },
+      {
+        id: "opt-tnbc-residual-stop-pembrolizumab",
+        label: "Discuss whether to stop pembrolizumab after surgery for toxicity despite residual disease",
+        appliesTo: RESIDUAL_AFTER_IO,
+        intervention: [{ kind: "strategy", id: "stop-adjuvant-pembrolizumab" }],
+        conflictsWith: ["opt-tnbc-adjuvant-pembrolizumab"],
+        argumentsFor: [
+          { claim: "irae-rates-real-world", summary: "Immune side effects can arise during postoperative treatment." },
+        ],
+        argumentsAgainst: [
+          { claim: "pembrolizumab-os-5y-whole-trial", summary: "The regimen that improved overall survival included postoperative treatment. The trial did not test stopping at surgery." },
+        ],
+        uncertainties: ["no-reported-rct-adjuvant-pembrolizumab-in-residual-disease-after-io"],
       },
       {
         id: "opt-tnbc-pcr-continue-adjuvant-pembrolizumab",
@@ -94,6 +152,41 @@ export const decisions: DecisionModelInput[] = [
           { claim: "pembrolizumab-os-5y-whole-trial", summary: "The whole-trial survival benefit was seen with the adjuvant phase included; it was not separated from the neoadjuvant phase." },
         ],
         uncertainties: ["no-rct-stopping-pembrolizumab-after-pcr"],
+      },
+    ],
+  },
+  {
+    id: "tnbc-neoadjuvant-backbone-decision",
+    title: "Chemotherapy with pembrolizumab before surgery for stage II or III triple-negative breast cancer",
+    situation: STAGE_II_III_TNBC,
+    options: [
+      {
+        id: "opt-tnbc-neoadjuvant-anthracycline",
+        label: "Pembrolizumab with paclitaxel and carboplatin followed by doxorubicin and cyclophosphamide",
+        appliesTo: STAGE_II_III_TNBC,
+        intervention: ["pembrolizumab", "paclitaxel", "carboplatin", "doxorubicin", "cyclophosphamide"],
+        conflictsWith: ["opt-tnbc-neoadjuvant-neopact"],
+        argumentsFor: [
+          { claim: "pembrolizumab-os-5y-whole-trial", summary: "KEYNOTE-522 showed a survival benefit for adding pembrolizumab before and after surgery." },
+          { claim: "carboplatin-raises-pcr", summary: "BrighTNess supports a higher complete response rate with carboplatin in a regimen without immunotherapy." },
+        ],
+        argumentsAgainst: [
+          { claim: "carboplatin-efs-brightness", summary: "The event-free survival comparison for carboplatin alone in BrighTNess was post hoc." },
+        ],
+      },
+      {
+        id: "opt-tnbc-neoadjuvant-neopact",
+        label: "Discuss anthracycline-sparing docetaxel and carboplatin with pembrolizumab",
+        appliesTo: STAGE_II_III_TNBC,
+        intervention: ["pembrolizumab", "docetaxel", "carboplatin"],
+        conflictsWith: ["opt-tnbc-neoadjuvant-anthracycline"],
+        argumentsFor: [
+          { claim: "neopact-anthracycline-free", summary: "NeoPACT observed complete responses with this regimen." },
+        ],
+        argumentsAgainst: [
+          { claim: "neopact-anthracycline-free", summary: "NeoPACT had no comparison group. Whether omitting the anthracycline preserves survival remains uncertain." },
+        ],
+        uncertainties: ["no-rct-anthracycline-free-pembrolizumab"],
       },
     ],
   },

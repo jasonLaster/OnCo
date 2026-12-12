@@ -24,7 +24,12 @@ export const LUMINA: Situation = {
   ...PRIME, clinicalStage: ["I"], receptorStatus: ["hr-positive-her2-negative"], histologicGrade: ["1", "2"],
 };
 export const OLDER: Situation = { ...PRIME, clinicalStage: ["I"], ageBand: ["70-or-older"] };
-export const PEMBRO: Situation = {
+// The combination identifies the exposure. A timing decision also requires a planned overlap.
+export const BREAST_RT = { kind: "radiotherapy", id: "postoperative-breast-radiotherapy" } as const;
+export const AFTER_PEMBRO: Situation = {
   ...POSTOP, phase: ["post-neoadjuvant"], receptorStatus: ["triple-negative"], clinicalStage: ["II", "III"],
-  neoadjuvantImmunotherapy: ["given"], concurrentSystemicRt: ["pembrolizumab"],
+  neoadjuvantImmunotherapy: ["given"],
+};
+export const PEMBRO: Situation = {
+  ...AFTER_PEMBRO, concurrentSystemicRt: ["pembrolizumab"],
 };

@@ -26,7 +26,7 @@ export const defeaters: Defeater[] = [
     id: "create-x-subgroup-rates-have-no-time-point",
     target: { result: "create-x-os-rate-tnbc" },
     kind: "undermining",
-    statement: "The capecitabine card of the decision tool for triple-negative disease after chemotherapy reads CREATE-X's triple-negative survival rates as 79 rather than 70 of 100 alive at 5 years. The sentence it quotes gives the rates (78.8% against 70.3%) without a time point, and the extraction of the paper found none for this subgroup. The card should drop the time point or cite where the paper gives one.",
+    statement: "The quoted CREATE-X sentence reports overall survival of 78.8% versus 70.3% in the triple-negative subgroup without specifying when survival was assessed. Assigning a time point to these rates would require a separate source.",
     basis: { quote: { label: "CREATE-X, N Engl J Med 2017 (PMID 28564564), abstract", url: "https://pubmed.ncbi.nlm.nih.gov/28564564/", text: "Among patients with triple-negative disease, the rate of disease-free survival was 69.8% in the capecitabine group versus 56.1% in the control group (hazard ratio for recurrence, second cancer, or death, 0.58; 95% CI, 0.39 to 0.87), and the overall survival rate was 78.8% versus 70.3% (hazard ratio for death, 0.52; 95% CI, 0.30 to 0.90).", checkedOn: "2026-12-11" } },
     status: "open",
   },

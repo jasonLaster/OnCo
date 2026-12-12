@@ -1,4 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
+import { BREAST_RT } from "../breast-radiotherapy/situations";
 import { RESIDUAL_AFTER_IO_BRCA, RESIDUAL_WITHOUT_IO_BRCA } from "./situations";
 
 /**
@@ -67,7 +68,7 @@ export const olaparibClaims: ClaimInput[] = [
     statement: "Olaparib given during radiotherapy raised grade 3 radiation dermatitis in SWOG S1706 (18 of 73 against 4 of 73, in inflammatory breast cancer), while a dose-finding trial in residual triple-negative disease saw it in 2 of 24.",
     kind: "safety",
     situation: RESIDUAL_AFTER_IO_BRCA,
-    intervention: ["olaparib"],
+    intervention: ["olaparib", BREAST_RT],
     evidence: [
       { result: "s1706-grade-3-radiation-dermatitis", direction: "supports", inference: "randomized-comparison",
         applicability: { receptorStatus: "Inflammatory breast cancer of any subtype; 18 and 21 patients per arm were triple-negative.",

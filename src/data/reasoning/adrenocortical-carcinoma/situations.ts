@@ -10,6 +10,8 @@ export const acc: Situation = { cancer: "adrenocortical" };
 export const resected: Situation = { ...acc, accSetting: ["resected"] };
 /** ADIUVO enrolled complete resection (R0), stage I to III, Ki-67 of 10% or less. */
 export const lowRisk: Situation = { ...resected, accResectionMargin: ["r0"], accKi67: ["10-or-less"] };
+// An explicitly indeterminate margin (Rx) does not establish complete removal or microscopic involvement.
+export const uncertainMargin: Situation = { ...resected, accResectionMargin: ["rx"] };
 export const highKi67: Situation = { ...resected, accKi67: ["over-10"] };
 /** The ESE-ENSAT guideline's three markers of high risk: any one of them is enough. */
 export const highRisk: Situation[] = [highKi67, { ...resected, accResectionMargin: ["r1"] }, { ...resected, accStage: ["iii"] }];

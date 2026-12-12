@@ -33,7 +33,7 @@ export const decisions: DecisionModelInput[] = [{
       conflictsWith: ["panc-chemoradiation"],
     },
     {
-      id: "panc-chemoradiation", label: "Discuss a trial of preoperative gemcitabine chemoradiotherapy", appliesTo: goodPS(fit(OPERABLE)), intervention: gem,
+      id: "panc-chemoradiation", label: "Discuss a trial of preoperative gemcitabine chemoradiotherapy", appliesTo: goodPS(fit(OPERABLE)), intervention: [...gem, { kind: "radiotherapy", id: "pancreatic-radiotherapy" }],
       argumentsFor: [argument("panc-preopanc", "The Dutch trial found a long-term survival benefit across both scan classes.")],
       argumentsAgainst: [argument("panc-preopanc-harm", "Serious adverse events were common in both arms.")],
       conflictsWith: ["panc-surgery-first", "panc-perioperative", "panc-borderline-first"],

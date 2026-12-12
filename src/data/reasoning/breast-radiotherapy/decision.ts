@@ -1,6 +1,6 @@
 import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { RESIDUAL_AFTER_IO, RESIDUAL_AFTER_IO_BRCA } from "../tnbc-residual/situations";
-import { CONVENTIONAL, INTEGRATED, NODAL, OMIT, PEMBRO, PMRT, POSTOP, RECONSTRUCTION, WBI } from "./situations";
+import { BREAST_RT, CONVENTIONAL, INTEGRATED, NODAL, OMIT, PEMBRO, PMRT, POSTOP, RECONSTRUCTION, WBI } from "./situations";
 
 const heart = { claim: "brt-heart", summary: "Review the planned heart dose and baseline coronary risk." };
 const moderate = ["moderate-hypofractionated-15f"] as const;
@@ -25,18 +25,21 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "nodal-15f", label: "Discuss 40 Gy in 15 treatments including regional nodes",
+      intervention: [{ kind: "radiotherapy", id: "regional-nodal-irradiation" }],
       appliesTo: { ...NODAL, breastRtSchedule: [...moderate] },
       argumentsFor: [{ claim: "brt-hypog", summary: "HypoG-01 met its non-inferiority criterion for arm swelling." }],
       argumentsAgainst: [heart], conflictsWith: ["omit-rt"],
     },
     {
       id: "pmrt-15f", label: "Review the high-risk chest wall and nodal trial after mastectomy",
+      intervention: [{ kind: "radiotherapy", id: "chest-wall-and-regional-nodal-irradiation" }],
       appliesTo: { ...PMRT, breastRtSchedule: [...moderate], postMastectomyRisk: ["macro-or-involved-margin", "node-negative-t3-t4-clear"] },
       argumentsFor: [{ claim: "brt-pmrt", summary: "Check for T3–4 disease or at least four positive nodes. This trial used 43.5 Gy." }],
       argumentsAgainst: [heart], conflictsWith: ["pmrt-reconstruction", "implant-15f"],
     },
     {
       id: "implant-15f", label: "Discuss 40 Gy in 15 chest wall treatments after implant reconstruction without nodal irradiation",
+      intervention: [{ kind: "radiotherapy", id: "chest-wall-irradiation" }],
       appliesTo: { ...PMRT, breastReconstruction: ["implant"], breastRtSchedule: [...moderate] },
       argumentsFor: [{ claim: "bsurg-implant", summary: "NICE lists an implant as a reason to consider the three-week course." }],
       argumentsAgainst: [{ claim: "brt-fabrec", summary: "The immediate implant trial studied a different schedule of 16 treatments." }, heart],
@@ -44,6 +47,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "pmrt-reconstruction", label: "Review the separate 16-fraction evidence after reconstruction",
+      intervention: [{ kind: "radiotherapy", id: "postmastectomy-radiotherapy" }],
       appliesTo: RECONSTRUCTION,
       argumentsFor: [{ claim: "brt-charm", summary: "RT CHARM included implant and autologous reconstruction." }],
       argumentsAgainst: [heart], conflictsWith: ["pmrt-15f", "implant-15f"],
@@ -76,19 +80,19 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "concurrent-pembrolizumab", label: "Review pembrolizumab during postoperative radiotherapy",
-      appliesTo: PEMBRO, intervention: ["pembrolizumab"], uncertainties: ["brt-no-randomized-timing-pembrolizumab"],
+      appliesTo: PEMBRO, intervention: ["pembrolizumab", BREAST_RT], uncertainties: ["brt-no-randomized-timing-pembrolizumab"],
       argumentsAgainst: [{ claim: "brt-pembro", summary: "A retrospective series found more mild dermatitis. Late safety remains uncertain." },
         { claim: "brt-pembrolizumab-timing", summary: "The comparison group received radiotherapy alone." }],
     },
     {
       id: "concurrent-capecitabine", label: "Review capecitabine timing after residual triple-negative disease",
-      appliesTo: { ...RESIDUAL_AFTER_IO, concurrentSystemicRt: ["capecitabine"] }, intervention: ["capecitabine"], uncertainties: ["brt-no-randomized-timing-capecitabine"],
+      appliesTo: { ...RESIDUAL_AFTER_IO, concurrentSystemicRt: ["capecitabine"] }, intervention: ["capecitabine", BREAST_RT], uncertainties: ["brt-no-randomized-timing-capecitabine"],
       argumentsAgainst: [{ claim: "capecitabine-with-radiotherapy", summary: "The cohorts recorded severe skin reactions." },
         { claim: "brt-capecitabine-timing", summary: "The retrospective timing comparison cannot establish a survival benefit." }],
     },
     {
       id: "concurrent-olaparib", label: "Review the risks of overlapping olaparib and radiotherapy",
-      appliesTo: { ...RESIDUAL_AFTER_IO_BRCA, concurrentSystemicRt: ["olaparib"] }, intervention: ["olaparib"], uncertainties: ["brt-no-randomized-timing-olaparib"],
+      appliesTo: { ...RESIDUAL_AFTER_IO_BRCA, concurrentSystemicRt: ["olaparib"] }, intervention: ["olaparib", BREAST_RT], uncertainties: ["brt-no-randomized-timing-olaparib"],
       argumentsAgainst: [{ claim: "olaparib-with-radiotherapy-skin", summary: "A randomized inflammatory breast cancer trial found more severe dermatitis when olaparib was added." },
         { claim: "brt-olaparib-timing", summary: "The dose-finding study cannot settle the timing question." }],
     },

@@ -10,7 +10,7 @@ function comparison(population: Situation, intervention: InterventionItem[], com
 }
 
 const surgery: InterventionItem = { kind: "procedure", id: "retroperitoneal-resection" };
-const radiation: InterventionItem = { kind: "radiotherapy", id: "preoperative-radiotherapy" };
+const radiation: InterventionItem = { kind: "radiotherapy", id: "retroperitoneal-radiotherapy" };
 export const arms = {
   // The experimental arm was a policy assigning different regimens by histology.
   isg: comparison(s.local, [{ kind: "strategy", id: "histology-tailored-chemotherapy" }], ["epirubicin", "ifosfamide"]),

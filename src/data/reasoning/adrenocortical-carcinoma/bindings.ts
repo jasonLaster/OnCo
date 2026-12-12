@@ -15,6 +15,10 @@ const observed = (intervention: InterventionItem[]): Arm => ({ intervention, com
 
 export const arms = {
   adjuvant: observed(["mitotane"]),
+  // ADIUVO assigned active surveillance after R0 resection with Ki-67 ≤10% (PMID 37619579).
+  // The retrospective controls simply received no adjuvant treatment (PMIDs 17554118, 28324035,
+  // 30991359). Keep their recurrence and survival outcomes together, separate from the trial arm.
+  retrospective: { intervention: ["mitotane"], comparator: [{ kind: "observation" as const, id: "no-adjuvant-treatment" }], comparatorKind: "observation" as const },
   mitotaneAlone: none(["mitotane"]),
   firmact: { intervention: edpMitotane, comparator: streptozocinMitotane, comparatorKind: "active" as const },
   galacctic: { intervention: ["linsitinib"], comparator: [], comparatorKind: "placebo" as const },
@@ -34,9 +38,9 @@ export const bindings = [
   ...bind("adjuvant", s.lowRisk, "recurrence-free-survival", "adiuvo-rfs-hr", "adiuvo-rfs-5y"),
   ...bind("adjuvant", s.lowRisk, "overall-survival", "adiuvo-os-5y"),
   ...bind("mitotaneAlone", s.lowRisk, "treatment-discontinuation", "adiuvo-discontinued"),
-  ...bind("adjuvant", s.completelyResected, "recurrence-free-survival", "terzolo-hr-italy", "terzolo-hr-germany", "terzolo-rfs",
+  ...bind("retrospective", s.completelyResected, "recurrence-free-survival", "terzolo-hr-italy", "terzolo-hr-germany", "terzolo-rfs",
     "berruti-rfs-italy", "berruti-rfs-germany", "calabrese-recurrence"),
-  ...bind("adjuvant", s.completelyResected, "overall-survival", "berruti-os-italy", "berruti-os-germany", "calabrese-os",
+  ...bind("retrospective", s.completelyResected, "overall-survival", "berruti-os-italy", "berruti-os-germany", "calabrese-os",
     "calabrese-os-ki67", "calabrese-os-stage-iii"),
   ...bind("firmact", s.advanced, "progression-free-survival", "firmact-pfs-hr", "firmact-pfs"),
   ...bind("firmact", s.advanced, "objective-response", "firmact-orr"),

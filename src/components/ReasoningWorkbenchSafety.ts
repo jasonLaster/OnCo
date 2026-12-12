@@ -67,9 +67,11 @@ export const DRUG_LISTS_LITE = {
   ildLabelled: ["osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine", "bleomycin"],
   // Label ids only. The test checks the lists against reproductive-safety.ts without bundling label text.
   pregnancyContraindicated: [
+    "bexarotene", "radioiodine",
     "lenalidomide", "pomalidomide", "thalidomide", "letrozole", "fluorouracil-topical",
   ],
   fetalHarm: [
+    "bexarotene", "methotrexate", "radioiodine", "lutetium-dotatate",
     "cyclophosphamide", "doxorubicin", "vincristine", "epirubicin", "docetaxel", "paclitaxel", "nab-paclitaxel",
     "carboplatin", "cisplatin", "oxaliplatin", "capecitabine", "fluorouracil", "gemcitabine", "irinotecan", "etoposide",
     "cytarabine", "temozolomide", "lomustine", "daunorubicin", "idarubicin", "cabazitaxel", "bleomycin", "ifosfamide", "vinblastine",
@@ -119,7 +121,7 @@ const HEPZATO_BASIS_LITE = "Melphalan given into the liver by percutaneous hepat
 
 /** reproductive-safety.ts `RADIOTHERAPY_WORDS`, `PELVIC_RADIOTHERAPY_IDS` and `PELVIC_RADIOTHERAPY_CANCERS` (Wave 21C). */
 export const RADIOTHERAPY_LITE = {
-  words: ["radiotherapy", "chemoradiotherapy", "irradiation", "brachytherapy"],
+  words: ["radiotherapy", "chemoradiotherapy", "irradiation", "brachytherapy", "sabr", "sbrt", "radiation", "chemoradiation"],
   pelvicIds: ["external-beam-and-brachytherapy"],
   pelvicCancers: ["anal"],
 } as const;
@@ -136,7 +138,8 @@ export function radiotherapyItemsLite(keys: readonly string[]): string[] {
 const pelvicLite = (id: string, cancer?: string) =>
   id.split("-").some((w) => w === "pelvic" || w === "pelvis") || (RADIOTHERAPY_LITE.pelvicIds as readonly string[]).includes(id)
   || (cancer !== undefined && (RADIOTHERAPY_LITE.pelvicCancers as readonly string[]).includes(cancer));
-const RADIOTHERAPY_PREGNANCY_BASIS_LITE = "Radiotherapy to the pelvis cannot be given in pregnancy without severe or lethal harm to the fetus (ICRP Publication 84). Radiotherapy elsewhere is not started until a medical physicist has estimated the fetal dose and the radiation oncology and obstetric teams have reviewed the plan.";
+const abdominalLite = (id: string): boolean => id === "pancreatic-radiotherapy" || id === "retroperitoneal-radiotherapy";
+const RADIOTHERAPY_PREGNANCY_BASIS_LITE = "Radiotherapy to the pelvis cannot be given in pregnancy without severe or lethal harm to the fetus (ICRP Publication 84). As a precaution this board also rules out pancreatic and retroperitoneal fields because safe distance from the fetus cannot be assumed. Other radiotherapy is not started until a medical physicist has estimated the fetal dose and the radiation oncology and obstetric teams have reviewed the plan.";
 
 type GateLite = {
   id: SafetyGateLiteId;
@@ -433,7 +436,7 @@ export function safetyAlertsLite(
     const values = patient[gate.dimension];
     return Array.isArray(values) && values.some(v => gate.when.includes(v)) && !values.some(v => gate.unless?.includes(v));
   });
-  const pregnant = Array.isArray(patient.pregnancyStatus) && patient.pregnancyStatus.some(v => v === "pregnant");
+  const pregnant = Array.isArray(patient.pregnancyStatus) && patient.pregnancyStatus.length > 0 && patient.pregnancyStatus.every(v => v === "pregnant");
   for (const o of options) {
     const drugs = optionDrugsLite(o.intervention);
     const fields = radiotherapyItemsLite(o.intervention);
@@ -460,7 +463,7 @@ export function safetyAlertsLite(
     if (pregnant && fields.length) {
       const cancer = typeof situation.cancer === "string" ? situation.cancer : undefined;
       out.push({
-        option: o.id, gate: "pregnancy-radiotherapy", severity: fields.some((f) => pelvicLite(f, cancer)) ? "contraindicated" : "hold",
+        option: o.id, gate: "pregnancy-radiotherapy", severity: fields.some((f) => pelvicLite(f, cancer) || abdominalLite(f)) ? "contraindicated" : "hold",
         dimension: "pregnancyStatus", drugs: fields, deferredToModel: false, basis: RADIOTHERAPY_PREGNANCY_BASIS_LITE,
       });
     }

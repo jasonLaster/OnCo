@@ -5,6 +5,12 @@ import * as s from "./situations";
 
 const arg = (key: string, summary: string) => ({ claim: id(key), summary });
 
+const chopReasons = [
+  arg("reg-nice-ptcl-chop", "NICE advises considering CHOP as first treatment for peripheral T-cell lymphoma."),
+  arg("ro-platelets", "In Ro-CHOP, fewer people had very low platelets with CHOP alone."),
+  arg("act-infection", "In ACT-2 at ages 61 to 80, fewer people had severe infections with CHOP alone."),
+];
+
 export const decisions: DecisionModelInput[] = [{
   id: "t-cell-lymphoma-decision", title: "Systemic peripheral and cutaneous T-cell lymphomas",
   situation: { cancer: s.ptcl },
@@ -13,14 +19,18 @@ export const decisions: DecisionModelInput[] = [{
       id: id("bv-chp"), label: "Brentuximab vedotin with CHP for untreated CD30-positive peripheral T-cell lymphoma",
       appliesTo: s.echelon, intervention: arms.echelon.intervention,
       argumentsFor: [
-        arg("echelon-pfs", "Brentuximab vedotin with CHP delayed progression or death."),
+        arg("echelon-pfs", "Brentuximab vedotin with CHP delayed progression or death overall. Most participants had systemic anaplastic large cell lymphoma. The benefit for other types is less certain."),
         arg("echelon-os", "More people were alive at five years in the exploratory follow-up."),
       ],
     },
     {
       id: id("chop"), label: "CHOP in the first-line CD30-positive comparison",
-      appliesTo: s.echelon, intervention: chop,
-      argumentsAgainst: [arg("echelon-pfs", "Progression or death came sooner."), arg("echelon-os", "Fewer people were alive at five years.")],
+      appliesTo: s.echelon, intervention: chop, argumentsFor: chopReasons,
+      argumentsAgainst: [arg("echelon-pfs", "Progression or death came sooner overall in the CD30-positive trial. This result may differ by lymphoma type."), arg("echelon-os", "Fewer people were alive at five years overall.")],
+    },
+    {
+      id: id("chop-cd30-negative"), label: "CHOP as first treatment for CD30-negative peripheral T-cell lymphoma",
+      appliesTo: s.cd30Negative, intervention: chop, argumentsFor: chopReasons,
     },
     {
       id: id("ro-chop"), label: "Adding romidepsin to first-line CHOP",
@@ -67,6 +77,7 @@ export const decisions: DecisionModelInput[] = [{
       id: id("romidepsin"), label: "Romidepsin alone in the historical study of previously treated peripheral T-cell lymphoma",
       appliesTo: s.relapse, intervention: arms.romidepsin.intervention,
       argumentsFor: [arg("romidepsin-orr", "A quarter responded in a study without a comparison group.")],
+      argumentsAgainst: [arg("reg-fda-romidepsin-ptcl-withdrawn", "The FDA lists the US approval for previously treated peripheral T-cell lymphoma as withdrawn on 30 July 2021.")],
     },
     {
       id: id("belinostat"), label: "Belinostat alone after prior treatment",

@@ -30,16 +30,20 @@ export const decisions: DecisionModelInput[] = [{
         reason("adiuvo-discontinued", "Everyone who took it had side effects and some stopped."), adrenal, levels, interactions],
     },
     {
+      id: accId("margin-review"), label: "Review the uncertain surgical margin with the specialist team",
+      appliesTo: s.uncertainMargin, intervention: [{ kind: "strategy", id: "expert-pathology-review" }],
+      argumentsFor: [reason("ese-margin-review", "Ask whether the tumour was completely removed before applying evidence from people with clear margins.")],
+    },
+    {
       id: accId("mitotane-high-risk"), label: "Mitotane after surgery when the risk of return is high",
       appliesTo: s.highRisk, intervention: ["mitotane"], uncertainties: [highRiskGap.id],
       argumentsFor: [reason("ese-adjuvant-high-risk", "The European guideline suggests it for high-risk disease."),
-        reason("terzolo-hr-italy", "Fewer and later recurrences in a retrospective series."),
+        reason("terzolo-hr-italy", "After complete removal, a retrospective series found fewer and later recurrences. It cannot establish the benefit if the margin is involved or uncertain."),
         reason("berruti-rfs-italy", "The delay in recurrence held with longer follow-up of that series."),
-        reason("calabrese-recurrence", "A second hospital series also saw fewer recurrences."),
+        reason("calabrese-recurrence", "A second hospital series also saw fewer recurrences after complete removal."),
         reason("calabrese-os-ki67", "An exploratory look saw a lower risk of death with a raised Ki-67 or in stage III.")],
       argumentsAgainst: [reason("berruti-os-italy", "The survival findings were not consistent between comparison groups."),
         reason("calabrese-os", "Overall survival was not significantly different at one hospital."),
-        reason("adiuvo-os-5y", "A stage III tumour with a low Ki-67 also fits the randomised trial, which found no significant survival difference."),
         adrenal, levels, interactions],
     },
     {
@@ -87,7 +91,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("henning-toxicity", "Some people had serious side effects."), adrenal],
     },
     {
-      id: accId("nivolumab"), label: "Nivolumab for advanced disease after earlier treatment",
+      id: accId("nivolumab"), label: "Nivolumab after earlier treatment (limited activity in a small study)",
       appliesTo: s.treated, intervention: ["nivolumab"], uncertainties: [salvageGap.id],
       argumentsFor: [],
       argumentsAgainst: [reason("nivo-mpfs", "The cancer progressed quickly for most in a very small trial.")],

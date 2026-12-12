@@ -177,6 +177,8 @@ export const lungEarlyStageCompiledConfig: CompileConfig = {
   cards: LUNG_EARLY_STAGE_CARDS,
   listOrder: reference.cards.map((c) => c.id),
   uncarded: [
+    { option: "nsclc-stage-ii-surgery", branches: [0], reason: "The aid groups IIB with operable stage III and covers surgery there through the perioperative treatment and joint assessment cards." },
+    { option: "nsclc-stage-ii-rt-review", branches: [0, 1], reason: "The aid does not separate stage II from III or establish that only radiotherapy is suitable. Its radical radiotherapy card quotes the stage III guidance." },
     { option: "nsclc-early-radical-crt", branches: [0], reason: "When the cancer cannot be removed, the card for chemoradiotherapy then durvalumab quotes NICE's chemoradiotherapy recommendation, read from the stage 3 model." },
     ...["opt-nsclc-osimertinib", "opt-nsclc-alectinib", "opt-nsclc-atezolizumab-pdl1-50", "opt-nsclc-atezolizumab-pdl1-1", "opt-nsclc-nivolumab", "opt-nsclc-cisplatin"].map((option) => ({ option, branches: [0], reason: RESECTION_UNCARDED })),
     ...["siii-review-pathway", "siii-review-egfr", "siii-low", "siii-laura", "siii-early", "siii-standard", "siii-high", "siii-sequential", "siii-gem", "siii-alk"].map((option) => ({ option, branches: [0], reason: STAGE3_UNCARDED })),

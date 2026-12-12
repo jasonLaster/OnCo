@@ -5,6 +5,7 @@ const argument = (claim: string, summary: string) => ({ claim, summary });
 const strategies: DecisionOptionInput[] = [
   {
     id: "rectal-standard", label: "Preoperative radiation or chemoradiotherapy, then surgery if resectable", appliesTo: LOCAL,
+    intervention: [{ kind: "radiotherapy", id: "pelvic-radiotherapy" }],
     // Concurrent drugs only for chemoradiotherapy. See the RAPIDO and PROSPECT comparators in bindings.ts.
     coAdministered: [["capecitabine"], ["fluorouracil"]],
     argumentsFor: [argument("rectal-preoperative-offer", "NICE describes the conventional local treatment options.")],
@@ -12,7 +13,7 @@ const strategies: DecisionOptionInput[] = [
   },
   {
     id: "rectal-short-course", label: "Short-course radiation, then CAPOX or FOLFOX before surgery", appliesTo: RAPIDO,
-    intervention: ["capox", "folfox"],
+    intervention: [{ kind: "radiotherapy", id: "pelvic-radiotherapy" }, "capox", "folfox"],
     argumentsFor: [argument("rectal-rapido-failure", "Fewer disease-related failures with this sequence in RAPIDO.")],
     argumentsAgainst: [
       argument("rectal-rapido-safety", "Severe diarrhoea was more frequent before surgery."),
@@ -23,7 +24,7 @@ const strategies: DecisionOptionInput[] = [
   },
   {
     id: "rectal-induction", label: "Induction mFOLFIRINOX, chemoradiotherapy, surgery and adjuvant chemotherapy", appliesTo: PRODIGE,
-    intervention: ["folfirinox"],
+    intervention: [{ kind: "radiotherapy", id: "pelvic-radiotherapy" }, "folfirinox"],
     argumentsFor: [
       argument("rectal-prodige-dfs", "Disease-free survival favoured induction with shorter postoperative treatment."),
       argument("rectal-prodige-os", "The longer follow-up also favoured induction for overall survival."),
@@ -33,7 +34,7 @@ const strategies: DecisionOptionInput[] = [
   },
   {
     id: "rectal-opra-induction", label: "FOLFOX or CAPOX before chemoradiotherapy, then reassess", appliesTo: LOCAL,
-    intervention: ["folfox", "capox"],
+    intervention: [{ kind: "radiotherapy", id: "pelvic-radiotherapy" }, "folfox", "capox"],
     argumentsFor: [argument("rectal-opra-dfs", "OPRA found similar disease-free survival estimates with either order.")],
     argumentsAgainst: [
       argument("rectal-opra-preservation", "Fewer patients avoided rectal excision than with consolidation."),
@@ -42,7 +43,7 @@ const strategies: DecisionOptionInput[] = [
   },
   {
     id: "rectal-consolidation", label: "Chemoradiotherapy, then consolidation FOLFOX or CAPOX and reassessment", appliesTo: LOCAL,
-    intervention: ["folfox", "capox"],
+    intervention: [{ kind: "radiotherapy", id: "pelvic-radiotherapy" }, "folfox", "capox"],
     argumentsFor: [argument("rectal-opra-preservation", "More patients avoided total mesorectal excision in OPRA.")],
     argumentsAgainst: [
       argument("rectal-opra-dfs", "The preservation advantage did not establish a survival advantage."),
@@ -51,7 +52,7 @@ const strategies: DecisionOptionInput[] = [
   },
   {
     id: "rectal-selective", label: "FOLFOX with chemoradiotherapy for inadequate shrinkage or intolerance before surgery", appliesTo: PROSPECT,
-    intervention: ["folfox"],
+    intervention: [{ kind: "radiotherapy", id: "pelvic-radiotherapy" }, "folfox"],
     argumentsFor: [argument("rectal-prospect-dfs", "The upper confidence limit met the noninferiority criterion in selected surgical candidates.")],
     argumentsAgainst: [argument("rectal-prospect-radiation", "Some patients still received chemoradiotherapy before or after surgery.")],
   },

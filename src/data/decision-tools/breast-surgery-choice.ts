@@ -257,7 +257,7 @@ const cards: ToolCard[] = [
       { text: "Inform people having breast cancer treatment about their risk of developing lymphoedema after treatment. Before treatment starts, give them information in a suitable format to take away and refer to.", source: NG101 },
       { text: "Our findings suggest that more than one in five women who survive breast cancer will develop arm lymphoedema.", source: DISIPIO },
     ],
-    meaning: "Lymphoedema is decided by what happens to the armpit rather than to the breast, it is lifelong once it starts, and nearly everything that reduces it is arranged in the first month: the smallest armpit operation the cancer allows, radiotherapy instead of clearance where that is an option, a baseline measurement of the arm, the early signs explained, and a route to a lymphoedema service that does not depend on you finding it. NICE requires the information before treatment starts. If nobody has given it to you, ask.",
+    meaning: "Before treatment starts, NICE says your team should give you information about lymphoedema to take home. Ask how to measure your arm, what early signs of swelling to watch for and who to contact if you notice a change.",
     questions: ["Will someone measure my arm before surgery, and where is the measurement recorded?", "Who do I contact if I notice swelling, and how quickly will I be seen?"],
     links: [LINKS.lymphoedema, LINKS.sentinel, LINKS.clearance],
   },

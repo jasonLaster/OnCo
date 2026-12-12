@@ -1245,13 +1245,22 @@
     }
    ],
    "source": {
-    "section": "abstract",
-    "text": "The 2-year OS for those starting on arm A was 71.8% (95% CI, 62.5 to 79.1) and arm B 51.5% (95% CI, 41.7 to 60.4; log-rank P = .010)."
+    "location": "RESULTS, Efficacy",
+    "text": "The 2-year OS rate was 71.8% (95% CI, 62.5 to 79.1) for patients who started on nivolumab/ipilimumab and 51.5% (95% CI, 41.7 to 60.4) for those who started on dabrafenib/trametinib (P = .010, log-rank).",
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839305/"
    },
    "analysis": "primary",
    "hypothesisTest": {
     "pValue": 0.01,
     "test": "log-rank"
+   },
+   "maturity": {
+    "note": "Accrual stopped at the fourth interim analysis. The log-rank result uses the survival curves, separate from the protocol landmark test."
+   },
+   "context": {
+    "location": "RESULTS, Efficacy",
+    "text": "At the time of the 4th DSMC interim analysis, 176 patients had 2-year follow-up data (arm A = 87; arm B = 89; 59% information) and there were 74 deaths (arm A/C = 32; arm B/D = 42). The protocol-specified comparison of 2-year OS rates by the Mantel-Haenszel chi-square test did not cross the efficacy boundary (P = .163); however, 2-year OS rates from a Kaplan-Meier analysis indicated a significant difference and crossed the O'Brien Fleming boundary at 59% information time."
    }
   },
   {
@@ -1259,18 +1268,22 @@
    "cohort": "dreamseq-progressed",
    "kind": "reported-percentage",
    "endpoint": "Crossover to the second regimen",
-   "population": "DREAMseq patients with documented disease progression on the first regimen.",
+   "population": "DREAMseq patients with progression for whom crossover data were submitted.",
    "groupBasis": "single-group",
    "assessment": "At progression on the first regimen",
    "groups": [
     {
      "group": "Both sequences",
-     "percent": 52
+     "percent": 52,
+     "numerator": 60,
+     "denominator": 115
     }
    ],
    "source": {
-    "section": "abstract",
-    "text": "Crossover occurred in 52% of patients with documented disease progression."
+    "location": "RESULTS, Feasibility of Crossover",
+    "text": "Data were submitted on 115 of 145 patients who had experienced disease progression. Of these, 60 (52%) had registered to step 2: 21 of 44 (48%) from arm A and 39 of 71 (55%) from arm B.",
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839305/"
    },
    "context": {
     "text": "A total of 265 patients were enrolled, with 73 going onto step 2 (27 in arm C and 46 in arm D)."
@@ -1283,7 +1296,7 @@
    "endpoint": "Grade 3 or higher treatment-related adverse events",
    "population": "DREAMseq: treatment-naive BRAF V600-mutant metastatic melanoma, randomized to nivolumab plus ipilimumab or dabrafenib plus trametinib first, with the other at progression.",
    "groupBasis": "assigned-strategy",
-   "assessment": "Step 1 (arms A and B) and step 2 (arms C and D)",
+   "assessment": "Step 1 (arms A and B)",
    "groups": [
     {
      "group": "Nivolumab/ipilimumab first (arm A)",
@@ -1295,9 +1308,10 @@
     }
    ],
    "source": {
+    "location": "RESULTS, Safety",
+    "text": "The incidence of grade ≥ 3 treatment-related adverse events was 59.5% in arm A, 53.1% in arm B, 53.8% in arm C, and 50.0% in arm D (Table 4). Toxicity profiles were as previously reported for the specific regimens.1,18 The differences in grade ≥ 3 treatment-related AEs in arm A versus B (step 1) and C versus D (step 2) were not significant, although numerically more grade 4 toxicities were seen in arm A.",
     "section": "full-text",
-    "text": "The incidence of grade ≥ 3 treatment-related adverse events was 59.5% in arm A, 53.1% in arm B, 53.8% in arm C, and 50.0% in arm D (Table 4 ).",
-    "location": "Results, Safety (PMC9839305)"
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839305/"
    },
    "endpointType": "safety",
    "adverseEventGrade": {

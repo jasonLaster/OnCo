@@ -20,6 +20,10 @@ const expected = [
   "bone-sarcoma-euramos", "bone-sarcoma-vtc", "idhg-indigo-itt", "idhg-catnon-itt",
   "wm-aspen-mutated", "wm-innovate", "wm-stil", "um-202", "um-scandium", "um-focus",
   "tcl-echelon", "tcl-ro", "tcl-alcanza-enrolled", "tcl-mavoric", "acc-firmact-itt", "acc-adiuvo-itt",
+  "protect-itt", "pivot-itt", "arches-itt", "titan-itt", "chaarted-itt", "arasens-itt", "latitude-itt",
+  "peace1-itt", "psmafore-itt", "profound-cohort-a", "vision-itt", "uro-niagara", "uro-cm274", "uro-ev",
+  "uro-javelin", "kn564-itt", "nadina-itt", "keynote-054-itt", "combi-ad-itt", "checkmate-067-itt",
+  "dreamseq-itt", "relativity-047-itt", "hn-k048", "hn-cm141", "thy-select", "thy-libretto531",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -222,12 +226,31 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(qt(optic)).toMatchObject({ section: "inclusion", text: expect.stringContaining("<=450 milliseconds (ms) in males or <=470 ms in females") });
   });
 
+  it("preserves alternative renal routes, the strict DREAMseq cardiac limit and registry age bounds", () => {
+    const g = envelopeGraph(argumentGraph());
+    const renal = (id: string, creatinineClearanceMlMin: number) =>
+      evaluateEnrolmentEnvelope(g, id, {}, { creatinineClearanceMlMin }).findings.find(f => f.criterion === "renal")?.fit;
+    for (const [id, floor] of [["peace1-itt", 60], ["vision-itt", 50], ["dreamseq-itt", 40]] as const) {
+      expect([renal(id, floor - 1), renal(id, floor)], id).toEqual(["unknown", "inside"]);
+    }
+    expect([renal("chaarted-itt", 29), renal("chaarted-itt", 30)]).toEqual(["outside", "inside"]);
+    expect(renal("psmafore-itt", 40)).toBe("not-stated");
+    expect([45, 46].map(lvefPercent => evaluateEnrolmentEnvelope(g, "dreamseq-itt", {}, { lvefPercent })
+      .findings.find(f => f.criterion === "cardiac")?.fit)).toEqual(["outside", "inside"]);
+    expect(rowFor("protect-itt")).toMatchObject({ ageMin: 50, ageMax: 69 });
+    expect(rowFor("pivot-itt").ageMin).toBeUndefined();
+    expect(rowFor("pivot-itt").ageMax).toBe(75);
+    expect(rowFor("thy-libretto531").notes?.ageMin).toContain("local authorities");
+  });
+
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
       "npc-jup-itt", "npc-cap-itt", "cml-optic", "anal-scc-podium", "tgct-getug13-randomised",
       "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt", "wm-aspen-mutated", "wm-stil",
       "tcl-alcanza-enrolled", "acc-firmact-itt",
+      "protect-itt", "chaarted-itt", "arasens-itt", "peace1-itt", "uro-ev", "uro-javelin",
+      "checkmate-067-itt", "relativity-047-itt", "hn-k048", "hn-cm141", "thy-select",
     ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);

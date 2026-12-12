@@ -418,7 +418,14 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
       }
     }
     L.check(bad === 0, `${bad} surrogate-closure rows that are not an uncited survival claim on the same comparison`);
-    // Compliant options: a surrogate argument whose survival claim the option already cites. Removing it opens a gap.
+    // Compliant options: a surrogate argument whose population-compatible survival claim the option already cites.
+    // Checking situation overlap matches surrogateClosure: removing a survival claim from a disjoint subgroup
+    // (for example medullary thyroid OS cited beside differentiated thyroid PFS, or squamous OS beside adenocarcinoma
+    // PFS) is not a missing survival gap for the eligible population.
+    const samePopulation = (o: DecisionOption, c: Claim, sc: Claim) => S.situationBranches(o.appliesTo).some(branch => {
+      const shared = Rz.meetSituations(branch, c.situation, g.cancerParents);
+      return Boolean(shared && Rz.meetSituations(shared, sc.situation, g.cancerParents));
+    });
     const compliant: { m: DecisionModel; o: DecisionOption; os: string; surrogate: string }[] = [];
     for (const m of decisionModels) for (const o of m.options) {
       const cited = [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim);
@@ -427,7 +434,7 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
         if (!c || c.kind !== "effect" || !c.outcome || HARD.has(c.outcome.endpoint) || !c.intervention.length) continue;
         for (const s of cited) {
           const sc = g.claims.get(s);
-          if (sc && sc.kind === "effect" && sc.outcome && HARD.has(sc.outcome.endpoint) && sc.evidence.some(l => l.result) && key(sc.intervention) === key(c.intervention) && key(sc.comparator) === key(c.comparator)) compliant.push({ m, o, os: s, surrogate: c.id });
+          if (sc && sc.kind === "effect" && sc.outcome && HARD.has(sc.outcome.endpoint) && sc.evidence.some(l => l.result) && key(sc.intervention) === key(c.intervention) && key(sc.comparator) === key(c.comparator) && samePopulation(o, c, sc)) compliant.push({ m, o, os: s, surrogate: c.id });
         }
       }
     }

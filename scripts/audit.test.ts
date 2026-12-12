@@ -185,7 +185,7 @@ describe("a positive trial whose hazard ratio is above 1", () => {
     const primaries = (id: string) => ((g.must(id) as { outcomes: Array<{ endpoint: string; primary?: boolean }> }).outcomes ?? []).filter((o) => o.primary).map((o) => o.endpoint);
     expect(primaries("eortc-22881-boost").join(" ")).toMatch(/ipsilateral breast tumour recurrence/);
     expect(primaries("eortc-22881-boost").join(" "), "overall survival was not what the boost was tested on").not.toMatch(/Overall survival/);
-    expect(primaries("sequoia")).toEqual(["Progression-free survival (cohort 1)"]);
+    expect(primaries("sequoia")).toEqual(["Progression-free survival (cohort 1), five-year update"]);
   });
 
   it("keeps a published ratio as published and names its direction instead", () => {

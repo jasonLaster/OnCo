@@ -152,7 +152,7 @@ describe("lineage: the audit", () => {
     expect(audit.options.models).toBe(decisionModels.length);
     expect(audit.options.total).toBe(decisionModels.reduce((n, m) => n + m.options.length, 0));
     expect(audit.inputs.total).toBe(g.inputs.length);
-    expect(audit.toolCards.tools).toBe(34);
+    expect(audit.toolCards.tools).toBe(DECISION_TOOLS.length);
     expect(audit.toolCards.total).toBe(DECISION_TOOLS.reduce((n, t) => n + t.cards.length, 0));
   });
 

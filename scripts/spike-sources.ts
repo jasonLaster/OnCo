@@ -128,8 +128,11 @@ import dipgTreatment from "../src/data/spikes/dipg-treatment";
 import metastaticHer2Papers from "../src/data/spikes/metastatic-her2-papers";
 import her2ResidualAdjuvantPapers from "../src/data/spikes/her2-residual-adjuvant-papers";
 
+import wave9hPapers from "../src/data/spikes/ingestion-backfill-wave9-gi-gu-papers";
+
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
+  "ingestion-backfill-wave9-gi-gu-papers": wave9hPapers,
   "dipg-evidence": dipgEvidence,
   "dipg-molecular": dipgMolecular,
   "lymphoma-uk": lymphomaUk, "dipg-geography": dipgGeography, "dipg-wiring": dipgWiring, "lymphoma-geography": lymphomaGeography, "lymphoma-evidence-entities": lymphomaEvidenceEntities,

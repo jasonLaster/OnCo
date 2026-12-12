@@ -31,6 +31,7 @@ import dlbcl from "./paper-results-dlbcl-2026-12.json";
 import urothelialTreatment from "./paper-results-urothelial-2026-12.json";
 import myelomaTreatment from "./paper-results-myeloma-2026-12.json";
 import ingestionBackfill from "./paper-results-backfill-2026-12.json";
+import wave9hBackfill from "./paper-results-backfill-wave9-gi-gu-2026-12.json";
 import mastectomyType from "./paper-results-mastectomy-type-2026-12.json";
 import breastRadiotherapy from "./paper-results-breast-radiotherapy-2026-12.json";
 import breastSurvivorship from "./paper-results-breast-survivorship-2026-12.json";
@@ -46,6 +47,46 @@ const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {
     byPmid[pmid] = byPmid[pmid] ? [...byPmid[pmid], ...results] : [...results];
+  }
+}
+
+// Where Wave 9H cites an already extracted result, attach graph metadata to that row. The full-text
+// extraction retains its source and any extra detail that an abstract does not carry.
+const wave9hLegacyRows: Readonly<Record<string, { index: number; startsWith: string }>> = {
+  "wave9h-pacific-os-hr": { index: 0, startsWith: "Updated OS was consistent" },
+  "wave9h-pacific-os-median": { index: 1, startsWith: "Median OS was 47.5" },
+  "wave9h-pacific-os-5y": { index: 2, startsWith: "Estimated 5-year rates" },
+  "wave9h-pacific-pfs-hr": { index: 3, startsWith: "Updated PFS was consistent" },
+  "wave9h-pacific-pfs-median": { index: 4, startsWith: "Median PFS was 16.9" },
+  "wave9h-pacific-pfs-5y": { index: 5, startsWith: "Estimated 5-year rates" },
+  "wave9h-stellar-dfs-3y": { index: 0, startsWith: "Three-year DFS was" },
+  "wave9h-stellar-dfs-hr": { index: 1, startsWith: "The HR for DFS between the two groups" },
+  "wave9h-stellar-os-3y": { index: 2, startsWith: "Three-year OS was" },
+  "wave9h-stellar-acute-grade3": { index: 8, startsWith: "The prevalence of acute grade III-V toxicities" },
+  "wave9h-splash-rpfs-median": { index: 21, startsWith: "The median (95% CI) rPFS was" },
+  "wave9h-splash-psa50": { index: 23, startsWith: "A PSA decline of ≥50%" },
+  "wave9h-splash-orr": { index: 24, startsWith: "Ten participants had evaluable disease" },
+};
+for (const [pmid, results] of Object.entries(wave9hBackfill)) {
+  const merged = (byPmid[pmid] ??= []);
+  for (const result of results) {
+    const match = wave9hLegacyRows[result.id];
+    if (!match) {
+      merged.push(result);
+      continue;
+    }
+    const existing = PaperResultSchema.parse(merged[match.index]);
+    if (existing.kind !== result.kind || !("endpoint" in existing) || existing.endpoint !== result.endpoint
+        || !existing.source.text.startsWith(match.startsWith) || existing.id) {
+      throw new Error(`Wave 9H could not match legacy result ${pmid} for ${result.id}`);
+    }
+    merged[match.index] = {
+      ...existing,
+      id: result.id,
+      cohort: result.cohort,
+      ...("timeOrigin" in result && { timeOrigin: result.timeOrigin }),
+      ...("supersedes" in result && { supersedes: result.supersedes }),
+    };
   }
 }
 

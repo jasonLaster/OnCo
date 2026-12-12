@@ -1,0 +1,1984 @@
+{
+  "35108059": [
+    {
+      "id": "wave9h-pacific-os-hr",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.72,
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.2,
+        "unit": "months",
+        "method": "all-patients"
+      },
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.59,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of January 11, 2021 (median follow-up, 34.2 months [all patients]; 61.6 months [censored patients]), updated OS (stratified HR, 0.72; 95% CI, 0.59 to 0.89; median, 47.5 v 29.1 months) and PFS (stratified HR, 0.55; 95% CI, 0.45 to 0.68; median, 16.9 v 5.6 months) remained consistent with the primary analyses."
+      },
+      "supersedes": "wave9h-pacific-os-primary"
+    },
+    {
+      "id": "wave9h-pacific-os-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "median": 47.5
+        },
+        {
+          "group": "Placebo",
+          "median": 29.1
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "estimator": "kaplan-meier",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "As of January 11, 2021 (median follow-up, 34.2 months [all patients]; 61.6 months [censored patients]), updated OS (stratified HR, 0.72; 95% CI, 0.59 to 0.89; median, 47.5 v 29.1 months) and PFS (stratified HR, 0.55; 95% CI, 0.45 to 0.68; median, 16.9 v 5.6 months) remained consistent with the primary analyses."
+      }
+    },
+    {
+      "id": "wave9h-pacific-os-5y",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 42.9,
+          "confidenceInterval": {
+            "lower": 38.2,
+            "upper": 47.4,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 33.4,
+          "confidenceInterval": {
+            "lower": 27.3,
+            "upper": 39.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "Estimated 5-year rates (95% CI) for durvalumab and placebo were 42.9% (38.2 to 47.4) versus 33.4% (27.3 to 39.6) for OS and 33.1% (28.0 to 38.2) versus 19.0% (13.6 to 25.2) for PFS."
+      }
+    },
+    {
+      "id": "wave9h-pacific-pfs-hr",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.55,
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.2,
+        "unit": "months",
+        "method": "all-patients"
+      },
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 0.68,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "As of January 11, 2021 (median follow-up, 34.2 months [all patients]; 61.6 months [censored patients]), updated OS (stratified HR, 0.72; 95% CI, 0.59 to 0.89; median, 47.5 v 29.1 months) and PFS (stratified HR, 0.55; 95% CI, 0.45 to 0.68; median, 16.9 v 5.6 months) remained consistent with the primary analyses."
+      },
+      "supersedes": "wave9h-pacific-pfs-intermediate"
+    },
+    {
+      "id": "wave9h-pacific-pfs-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "median": 16.9
+        },
+        {
+          "group": "Placebo",
+          "median": 5.6
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "estimator": "kaplan-meier",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "As of January 11, 2021 (median follow-up, 34.2 months [all patients]; 61.6 months [censored patients]), updated OS (stratified HR, 0.72; 95% CI, 0.59 to 0.89; median, 47.5 v 29.1 months) and PFS (stratified HR, 0.55; 95% CI, 0.45 to 0.68; median, 16.9 v 5.6 months) remained consistent with the primary analyses."
+      }
+    },
+    {
+      "id": "wave9h-pacific-pfs-5y",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 33.1,
+          "confidenceInterval": {
+            "lower": 28,
+            "upper": 38.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 19,
+          "confidenceInterval": {
+            "lower": 13.6,
+            "upper": 25.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "Estimated 5-year rates (95% CI) for durvalumab and placebo were 42.9% (38.2 to 47.4) versus 33.4% (27.3 to 39.6) for OS and 33.1% (28.0 to 38.2) versus 19.0% (13.6 to 25.2) for PFS."
+      }
+    }
+  ],
+  "28885881": [
+    {
+      "id": "wave9h-pacific-pfs-primary",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.52,
+      "analysis": "co-primary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 0.65,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "stratified hazard ratio for disease progression or death, 0.52; 95% CI, 0.42 to 0.65; P<0.001"
+      }
+    }
+  ],
+  "30280658": [
+    {
+      "id": "wave9h-pacific-os-primary",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.68,
+      "analysis": "co-primary",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0025,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 0.997,
+        "levelPercent": 99.73
+      },
+      "source": {
+        "section": "abstract",
+        "text": "stratified hazard ratio for death, 0.68; 99.73% CI, 0.47 to 0.997; P=0.0025"
+      }
+    },
+    {
+      "id": "wave9h-pacific-pfs-intermediate",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "cohort": "wave9h-pacific-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.51,
+      "timeOrigin": "randomization",
+      "supersedes": "wave9h-pacific-pfs-primary",
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.41,
+        "upper": 0.63,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "stratified hazard ratio for disease progression or death, 0.51; 95% CI, 0.41 to 0.63"
+      }
+    }
+  ],
+  "38828946": [
+    {
+      "id": "wave9h-laura-pfs-hr",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III EGFR-mutated NSCLC without progression during or after chemoradiotherapy",
+      "cohort": "wave9h-laura-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.16,
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "lower": 0.1,
+        "upper": 0.24,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "the median progression-free survival was 39.1 months with osimertinib versus 5.6 months with placebo, with a hazard ratio for disease progression or death of 0.16 (95% confidence interval [CI], 0.10 to 0.24; P<0.001)."
+      }
+    },
+    {
+      "id": "wave9h-laura-pfs-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III EGFR-mutated NSCLC without progression during or after chemoradiotherapy",
+      "cohort": "wave9h-laura-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "median": 39.1
+        },
+        {
+          "group": "Placebo",
+          "median": 5.6
+        }
+      ],
+      "unit": "months",
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "the median progression-free survival was 39.1 months with osimertinib versus 5.6 months with placebo, with a hazard ratio for disease progression or death of 0.16 (95% confidence interval [CI], 0.10 to 0.24; P<0.001)."
+      }
+    },
+    {
+      "id": "wave9h-laura-pfs-12m",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "population": "Unresectable stage III EGFR-mutated NSCLC without progression during or after chemoradiotherapy",
+      "cohort": "wave9h-laura-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "percent": 74,
+          "confidenceInterval": {
+            "lower": 65,
+            "upper": 80,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 22,
+          "confidenceInterval": {
+            "lower": 13,
+            "upper": 32,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "The percentage of patients who were alive and progression free at 12 months was 74% (95% CI, 65 to 80) with osimertinib and 22% (95% CI, 13 to 32) with placebo."
+      }
+    },
+    {
+      "id": "wave9h-laura-os-hr",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Unresectable stage III EGFR-mutated NSCLC without progression during or after chemoradiotherapy",
+      "cohort": "wave9h-laura-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Osimertinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.81,
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "Only 20% mature at the interim analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.53,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 1.56,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Interim overall survival data (maturity, 20%) showed 36-month overall survival among 84% of patients with osimertinib (95% CI, 75 to 89) and 74% with placebo (95% CI, 57 to 85), with a hazard ratio for death of 0.81 (95% CI, 0.42 to 1.56; P = 0.53)."
+      }
+    },
+    {
+      "id": "wave9h-laura-os-36m",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Unresectable stage III EGFR-mutated NSCLC without progression during or after chemoradiotherapy",
+      "cohort": "wave9h-laura-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "percent": 84,
+          "confidenceInterval": {
+            "lower": 75,
+            "upper": 89,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 74,
+          "confidenceInterval": {
+            "lower": 57,
+            "upper": 85,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "Only 20% mature at the interim analysis."
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Interim overall survival data (maturity, 20%) showed 36-month overall survival among 84% of patients with osimertinib (95% CI, 75 to 89) and 74% with placebo (95% CI, 57 to 85), with a hazard ratio for death of 0.81 (95% CI, 0.42 to 1.56; P = 0.53)."
+      }
+    },
+    {
+      "id": "wave9h-laura-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "Unresectable stage III EGFR-mutated NSCLC without progression during or after chemoradiotherapy",
+      "cohort": "wave9h-laura-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "percent": 35
+        },
+        {
+          "group": "Placebo",
+          "percent": 12
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of adverse events of grade 3 or higher was 35% in the osimertinib group and 12% in the placebo group; radiation pneumonitis (majority grade, 1 to 2) was reported in 48% and 38%, respectively."
+      }
+    },
+    {
+      "id": "wave9h-laura-pneumonitis",
+      "kind": "reported-percentage",
+      "endpoint": "Radiation pneumonitis",
+      "population": "Unresectable stage III EGFR-mutated NSCLC without progression during or after chemoradiotherapy",
+      "cohort": "wave9h-laura-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Osimertinib",
+          "percent": 48
+        },
+        {
+          "group": "Placebo",
+          "percent": 38
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "The incidence of adverse events of grade 3 or higher was 35% in the osimertinib group and 12% in the placebo group; radiation pneumonitis (majority grade, 1 to 2) was reported in 48% and 38%, respectively."
+      }
+    }
+  ],
+  "38749033": [
+    {
+      "id": "wave9h-cm77t-efs-hr",
+      "kind": "relative-effect",
+      "endpoint": "Event-free survival",
+      "population": "Resectable stage IIA to IIIB NSCLC",
+      "cohort": "wave9h-cm77t-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Perioperative nivolumab plus neoadjuvant chemotherapy",
+      "referenceGroup": "Neoadjuvant chemotherapy plus perioperative placebo",
+      "estimate": 0.58,
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 25.4,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 0.81,
+        "levelPercent": 97.36
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At this prespecified interim analysis (median follow-up, 25.4 months), the percentage of patients with 18-month event-free survival was 70.2% in the nivolumab group and 50.0% in the chemotherapy group (hazard ratio for disease progression or recurrence, abandoned surgery, or death, 0.58; 97.36% confidence interval [CI], 0.42 to 0.81; P<0.001)."
+      }
+    },
+    {
+      "id": "wave9h-cm77t-efs-18m",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival",
+      "population": "Resectable stage IIA to IIIB NSCLC",
+      "cohort": "wave9h-cm77t-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative nivolumab plus neoadjuvant chemotherapy",
+          "percent": 70.2
+        },
+        {
+          "group": "Neoadjuvant chemotherapy plus perioperative placebo",
+          "percent": 50
+        }
+      ],
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At this prespecified interim analysis (median follow-up, 25.4 months), the percentage of patients with 18-month event-free survival was 70.2% in the nivolumab group and 50.0% in the chemotherapy group (hazard ratio for disease progression or recurrence, abandoned surgery, or death, 0.58; 97.36% confidence interval [CI], 0.42 to 0.81; P<0.001)."
+      }
+    },
+    {
+      "id": "wave9h-cm77t-pcr-or",
+      "kind": "relative-effect",
+      "endpoint": "Pathologic complete response",
+      "population": "Resectable stage IIA to IIIB NSCLC",
+      "cohort": "wave9h-cm77t-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Perioperative nivolumab plus neoadjuvant chemotherapy",
+      "referenceGroup": "Neoadjuvant chemotherapy plus perioperative placebo",
+      "estimate": 6.64,
+      "analysis": "secondary",
+      "endpointType": "surrogate",
+      "confidenceInterval": {
+        "lower": 3.4,
+        "upper": 12.97,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A pathological complete response occurred in 25.3% of the patients in the nivolumab group and in 4.7% of those in the chemotherapy group (odds ratio, 6.64; 95% CI, 3.40 to 12.97); a major pathological response occurred in 35.4% and 12.1%, respectively (odds ratio, 4.01; 95% CI, 2.48 to 6.49)."
+      }
+    },
+    {
+      "id": "wave9h-cm77t-pcr-rate",
+      "kind": "reported-percentage",
+      "endpoint": "Pathologic complete response",
+      "population": "Resectable stage IIA to IIIB NSCLC",
+      "cohort": "wave9h-cm77t-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative nivolumab plus neoadjuvant chemotherapy",
+          "percent": 25.3
+        },
+        {
+          "group": "Neoadjuvant chemotherapy plus perioperative placebo",
+          "percent": 4.7
+        }
+      ],
+      "assessment": "At surgery",
+      "analysis": "secondary",
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "A pathological complete response occurred in 25.3% of the patients in the nivolumab group and in 4.7% of those in the chemotherapy group (odds ratio, 6.64; 95% CI, 3.40 to 12.97); a major pathological response occurred in 35.4% and 12.1%, respectively (odds ratio, 4.01; 95% CI, 2.48 to 6.49)."
+      }
+    },
+    {
+      "id": "wave9h-cm77t-mpr-or",
+      "kind": "relative-effect",
+      "endpoint": "Major pathological response",
+      "population": "Resectable stage IIA to IIIB NSCLC",
+      "cohort": "wave9h-cm77t-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "odds-ratio",
+      "group": "Perioperative nivolumab plus neoadjuvant chemotherapy",
+      "referenceGroup": "Neoadjuvant chemotherapy plus perioperative placebo",
+      "estimate": 4.01,
+      "analysis": "secondary",
+      "endpointType": "surrogate",
+      "confidenceInterval": {
+        "lower": 2.48,
+        "upper": 6.49,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A pathological complete response occurred in 25.3% of the patients in the nivolumab group and in 4.7% of those in the chemotherapy group (odds ratio, 6.64; 95% CI, 3.40 to 12.97); a major pathological response occurred in 35.4% and 12.1%, respectively (odds ratio, 4.01; 95% CI, 2.48 to 6.49)."
+      }
+    },
+    {
+      "id": "wave9h-cm77t-mpr-rate",
+      "kind": "reported-percentage",
+      "endpoint": "Major pathological response",
+      "population": "Resectable stage IIA to IIIB NSCLC",
+      "cohort": "wave9h-cm77t-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative nivolumab plus neoadjuvant chemotherapy",
+          "percent": 35.4
+        },
+        {
+          "group": "Neoadjuvant chemotherapy plus perioperative placebo",
+          "percent": 12.1
+        }
+      ],
+      "assessment": "At surgery",
+      "analysis": "secondary",
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "A pathological complete response occurred in 25.3% of the patients in the nivolumab group and in 4.7% of those in the chemotherapy group (odds ratio, 6.64; 95% CI, 3.40 to 12.97); a major pathological response occurred in 35.4% and 12.1%, respectively (odds ratio, 4.01; 95% CI, 2.48 to 6.49)."
+      }
+    },
+    {
+      "id": "wave9h-cm77t-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "Resectable stage IIA to IIIB NSCLC",
+      "cohort": "wave9h-cm77t-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative nivolumab plus neoadjuvant chemotherapy",
+          "percent": 32.5
+        },
+        {
+          "group": "Neoadjuvant chemotherapy plus perioperative placebo",
+          "percent": 25.2
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 treatment-related adverse events occurred in 32.5% of the patients in the nivolumab group and in 25.2% of those in the chemotherapy group."
+      }
+    }
+  ],
+  "42728193": [
+    {
+      "id": "wave9h-flaura2-induction-any",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade treatment-related adverse events",
+      "population": "Platinum-pemetrexed induction with osimertinib",
+      "cohort": "wave9h-flaura2-induction",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Platinum-pemetrexed induction with osimertinib",
+          "percent": 93
+        }
+      ],
+      "assessment": "Platinum-pemetrexed induction with osimertinib",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of any-grade/grade ≥ 3 AEs causally related to treatment was highest during induction (93%/43%), decreasing progressively across the pemetrexed-maintenance (90%/25%) and osimertinib-only (58%/14%) periods."
+      }
+    },
+    {
+      "id": "wave9h-flaura2-induction-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "Platinum-pemetrexed induction with osimertinib",
+      "cohort": "wave9h-flaura2-induction",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Platinum-pemetrexed induction with osimertinib",
+          "percent": 43
+        }
+      ],
+      "assessment": "Platinum-pemetrexed induction with osimertinib",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of any-grade/grade ≥ 3 AEs causally related to treatment was highest during induction (93%/43%), decreasing progressively across the pemetrexed-maintenance (90%/25%) and osimertinib-only (58%/14%) periods."
+      }
+    },
+    {
+      "id": "wave9h-flaura2-maintenance-any",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade treatment-related adverse events",
+      "population": "Pemetrexed maintenance with osimertinib",
+      "cohort": "wave9h-flaura2-maintenance",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Pemetrexed maintenance with osimertinib",
+          "percent": 90
+        }
+      ],
+      "assessment": "Pemetrexed maintenance with osimertinib",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of any-grade/grade ≥ 3 AEs causally related to treatment was highest during induction (93%/43%), decreasing progressively across the pemetrexed-maintenance (90%/25%) and osimertinib-only (58%/14%) periods."
+      }
+    },
+    {
+      "id": "wave9h-flaura2-maintenance-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "Pemetrexed maintenance with osimertinib",
+      "cohort": "wave9h-flaura2-maintenance",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Pemetrexed maintenance with osimertinib",
+          "percent": 25
+        }
+      ],
+      "assessment": "Pemetrexed maintenance with osimertinib",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of any-grade/grade ≥ 3 AEs causally related to treatment was highest during induction (93%/43%), decreasing progressively across the pemetrexed-maintenance (90%/25%) and osimertinib-only (58%/14%) periods."
+      }
+    },
+    {
+      "id": "wave9h-flaura2-osimertinib-only-any",
+      "kind": "reported-percentage",
+      "endpoint": "Any-grade treatment-related adverse events",
+      "population": "Osimertinib-only period",
+      "cohort": "wave9h-flaura2-osimertinib-only",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Osimertinib-only period",
+          "percent": 58
+        }
+      ],
+      "assessment": "Osimertinib-only period",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of any-grade/grade ≥ 3 AEs causally related to treatment was highest during induction (93%/43%), decreasing progressively across the pemetrexed-maintenance (90%/25%) and osimertinib-only (58%/14%) periods."
+      }
+    },
+    {
+      "id": "wave9h-flaura2-osimertinib-only-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "population": "Osimertinib-only period",
+      "cohort": "wave9h-flaura2-osimertinib-only",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Osimertinib-only period",
+          "percent": 14
+        }
+      ],
+      "assessment": "Osimertinib-only period",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of any-grade/grade ≥ 3 AEs causally related to treatment was highest during induction (93%/43%), decreasing progressively across the pemetrexed-maintenance (90%/25%) and osimertinib-only (58%/14%) periods."
+      }
+    },
+    {
+      "id": "wave9h-flaura2-maintenance-renal",
+      "kind": "reported-percentage",
+      "endpoint": "Renal adverse events",
+      "population": "Combination arm of FLAURA2, EGFR-mutated advanced NSCLC",
+      "cohort": "wave9h-flaura2-maintenance",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Combination arm",
+          "percent": 19
+        }
+      ],
+      "assessment": "Pemetrexed maintenance",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of AEs indicative of renal toxicity was higher during pemetrexed maintenance (19%; all grade 1/2) than induction (7%; one grade 3)."
+      }
+    },
+    {
+      "id": "wave9h-flaura2-induction-renal",
+      "kind": "reported-percentage",
+      "endpoint": "Renal adverse events",
+      "population": "Combination arm of FLAURA2, EGFR-mutated advanced NSCLC",
+      "cohort": "wave9h-flaura2-induction",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Combination arm",
+          "percent": 7
+        }
+      ],
+      "assessment": "Platinum-pemetrexed induction",
+      "endpointType": "safety",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "abstract",
+        "text": "Onset frequency of AEs indicative of renal toxicity was higher during pemetrexed maintenance (19%; all grade 1/2) than induction (7%; one grade 3)."
+      }
+    }
+  ],
+  "40334315": [
+    {
+      "id": "wave9h-poseidon-tmb-triplet-os",
+      "kind": "effect-modification-claim",
+      "endpoint": "Overall survival",
+      "population": "EGFR- and ALK-wild-type metastatic NSCLC with an evaluable tumour mutational burden assay",
+      "cohort": "wave9h-poseidon-tmb-evaluable",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Tremelimumab plus durvalumab and chemotherapy versus chemotherapy",
+      "modifier": "Blood or tissue tumour mutational burden",
+      "strata": [
+        "Higher mutational burden",
+        "Lower mutational burden"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "differs",
+      "support": "statement-only",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "At the primary OS data cut-off (12 March 2021), at each bTMB or tTMB cut-off, the magnitude of OS benefit appeared greater among patients in the bTMB- or tTMB-high subgroups for the T + D + CT arm versus the CT arm but was similar between subgroups for the D + CT arm versus the CT arm."
+      }
+    },
+    {
+      "id": "wave9h-poseidon-tmb-doublet-os",
+      "kind": "effect-modification-claim",
+      "endpoint": "Overall survival",
+      "population": "EGFR- and ALK-wild-type metastatic NSCLC with an evaluable tumour mutational burden assay",
+      "cohort": "wave9h-poseidon-tmb-evaluable",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Durvalumab plus chemotherapy versus chemotherapy",
+      "modifier": "Blood or tissue tumour mutational burden",
+      "strata": [
+        "Higher mutational burden",
+        "Lower mutational burden"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "exploratory",
+      "source": {
+        "section": "abstract",
+        "text": "At the primary OS data cut-off (12 March 2021), at each bTMB or tTMB cut-off, the magnitude of OS benefit appeared greater among patients in the bTMB- or tTMB-high subgroups for the T + D + CT arm versus the CT arm but was similar between subgroups for the D + CT arm versus the CT arm."
+      }
+    }
+  ],
+  "39243945": [
+    {
+      "id": "wave9h-poseidon-triplet-os-hr",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated metastatic NSCLC without EGFR or ALK alterations",
+      "cohort": "wave9h-poseidon-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Tremelimumab plus durvalumab and chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.76,
+      "followUp": {
+        "statistic": "median",
+        "value": 63.4,
+        "unit": "months",
+        "method": "all-patients"
+      },
+      "confidenceInterval": {
+        "lower": 0.64,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 63.4 months across all arms, T+D+CT had sustained OS benefit versus CT (hazard ratio [HR] = 0.76, 95% confidence interval [CI]: 0.64-0.89; 5-y OS: 15.7% versus 6.8%)."
+      }
+    },
+    {
+      "id": "wave9h-poseidon-triplet-os-5y",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated metastatic NSCLC without EGFR or ALK alterations",
+      "cohort": "wave9h-poseidon-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Tremelimumab plus durvalumab and chemotherapy",
+          "percent": 15.7
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 6.8
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 63.4 months across all arms, T+D+CT had sustained OS benefit versus CT (hazard ratio [HR] = 0.76, 95% confidence interval [CI]: 0.64-0.89; 5-y OS: 15.7% versus 6.8%)."
+      }
+    },
+    {
+      "id": "wave9h-poseidon-doublet-os-hr",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated metastatic NSCLC without EGFR or ALK alterations",
+      "cohort": "wave9h-poseidon-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "lower": 0.72,
+        "upper": 1,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "OS improvement with D+CT versus CT (HR = 0.84, 95% CI: 0.72-1.00; 5-y OS: 13.0%) was consistent with the primary analysis."
+      }
+    },
+    {
+      "id": "wave9h-poseidon-doublet-os-5y",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated metastatic NSCLC without EGFR or ALK alterations",
+      "cohort": "wave9h-poseidon-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Durvalumab plus chemotherapy",
+          "percent": 13
+        }
+      ],
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "OS improvement with D+CT versus CT (HR = 0.84, 95% CI: 0.72-1.00; 5-y OS: 13.0%) was consistent with the primary analysis."
+      }
+    },
+    {
+      "id": "wave9h-poseidon-histology-os",
+      "kind": "effect-modification-claim",
+      "endpoint": "Overall survival",
+      "population": "Previously untreated metastatic NSCLC without EGFR or ALK alterations",
+      "cohort": "wave9h-poseidon-itt",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Tremelimumab plus durvalumab and chemotherapy versus chemotherapy",
+      "modifier": "Histology",
+      "strata": [
+        "Nonsquamous",
+        "Squamous"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "source": {
+        "section": "abstract",
+        "text": "OS benefit with T+D+CT versus CT remained more pronounced in nonsquamous (HR = 0.69, 95% CI: 0.56-0.85) versus squamous (HR = 0.85, 95% CI: 0.65-1.10) mNSCLC."
+      }
+    },
+    {
+      "id": "wave9h-poseidon-nonsquamous-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Nonsquamous histology",
+      "cohort": "wave9h-poseidon-nonsquamous",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Tremelimumab plus durvalumab and chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.69,
+      "subgroup": {
+        "definition": "Nonsquamous histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "confidenceInterval": {
+        "lower": 0.56,
+        "upper": 0.85,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "OS benefit with T+D+CT versus CT remained more pronounced in nonsquamous (HR = 0.69, 95% CI: 0.56-0.85) versus squamous (HR = 0.85, 95% CI: 0.65-1.10) mNSCLC."
+      }
+    },
+    {
+      "id": "wave9h-poseidon-squamous-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Squamous histology",
+      "cohort": "wave9h-poseidon-squamous",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Tremelimumab plus durvalumab and chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.85,
+      "subgroup": {
+        "definition": "Squamous histology",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 1.1,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "OS benefit with T+D+CT versus CT remained more pronounced in nonsquamous (HR = 0.69, 95% CI: 0.56-0.85) versus squamous (HR = 0.85, 95% CI: 0.65-1.10) mNSCLC."
+      }
+    }
+  ],
+  "35263150": [
+    {
+      "id": "wave9h-stellar-dfs-hr",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "population": "Distal or middle-third rectal cancer, cT3-4 and/or node-positive",
+      "cohort": "wave9h-stellar-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Short-course radiotherapy then CAPOX (TNT)",
+      "referenceGroup": "Long-course chemoradiotherapy",
+      "estimate": 0.883,
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months"
+      },
+      "confidenceBound": {
+        "direction": "upper",
+        "value": 1.11,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "testType": "non-inferiority",
+        "sidedness": "one-sided"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 35.0 months, 3-year DFS was 64.5% and 62.3% in TNT and CRT groups, respectively (hazard ratio, 0.883; one-sided 95% CI, not applicable to 1.11; P < .001 for noninferiority)."
+      }
+    },
+    {
+      "id": "wave9h-stellar-dfs-3y",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "population": "Distal or middle-third rectal cancer, cT3-4 and/or node-positive",
+      "cohort": "wave9h-stellar-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "percent": 64.5
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "percent": 62.3
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 35.0 months, 3-year DFS was 64.5% and 62.3% in TNT and CRT groups, respectively (hazard ratio, 0.883; one-sided 95% CI, not applicable to 1.11; P < .001 for noninferiority)."
+      }
+    },
+    {
+      "id": "wave9h-stellar-os-3y",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Distal or middle-third rectal cancer, cT3-4 and/or node-positive",
+      "cohort": "wave9h-stellar-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "percent": 86.5
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "percent": 75.1
+        }
+      ],
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.033,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "text": "the TNT group had better 3-year overall survival than the CRT group (86.5% v 75.1%; P = .033)."
+      }
+    },
+    {
+      "id": "wave9h-stellar-acute-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade III to V acute toxicity",
+      "population": "Distal or middle-third rectal cancer, cT3-4 and/or node-positive",
+      "cohort": "wave9h-stellar-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "percent": 26.5
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "percent": 12.6
+        }
+      ],
+      "assessment": "During preoperative treatment",
+      "endpointType": "safety",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The prevalence of acute grade III-V toxicities during preoperative treatment was 26.5% in the TNT group versus 12.6% in the CRT group (P < .001)."
+      }
+    },
+    {
+      "id": "wave9h-stellar-dfs-prognostic",
+      "kind": "effect-modification-claim",
+      "endpoint": "Disease-free survival",
+      "population": "Distal or middle-third rectal cancer, cT3-4 and/or node-positive",
+      "cohort": "wave9h-stellar-itt",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Short-course radiotherapy then CAPOX versus long-course chemoradiotherapy",
+      "modifier": "Prognostic factors",
+      "strata": [
+        "Clinical prognostic strata",
+        "Reference strata"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "consistent",
+      "support": "statement-only",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment effects on DFS and overall survival were similar regardless of prognostic factors."
+      }
+    },
+    {
+      "id": "wave9h-stellar-os-prognostic",
+      "kind": "effect-modification-claim",
+      "endpoint": "Overall survival",
+      "population": "Distal or middle-third rectal cancer, cT3-4 and/or node-positive",
+      "cohort": "wave9h-stellar-itt",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Short-course radiotherapy then CAPOX versus long-course chemoradiotherapy",
+      "modifier": "Prognostic factors",
+      "strata": [
+        "Clinical prognostic strata",
+        "Reference strata"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "consistent",
+      "support": "statement-only",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment effects on DFS and overall survival were similar regardless of prognostic factors."
+      }
+    }
+  ],
+  "40945523": [
+    {
+      "id": "wave9h-preopanc2-os-hr",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Resectable or borderline resectable pancreatic ductal adenocarcinoma, modified intention-to-treat",
+      "cohort": "wave9h-preopanc2-mitt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+      "referenceGroup": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+      "estimate": 0.88,
+      "followUp": {
+        "statistic": "median",
+        "value": 42.3,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 35.7,
+          "upper": 48.7
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.69,
+        "upper": 1.13,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 42·3 months (IQR 35·7-48·7), median overall survival was 21·9 months (95% CI 17·7-27·0) in the FFX group versus 21·3 months (16·8-25·5) in the CRT group (HR 0·88 [95% CI 0·69-1·13], p=0·32)."
+      }
+    },
+    {
+      "id": "wave9h-preopanc2-os-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Resectable or borderline resectable pancreatic ductal adenocarcinoma, modified intention-to-treat",
+      "cohort": "wave9h-preopanc2-mitt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+          "median": 21.9,
+          "confidenceInterval": {
+            "lower": 17.7,
+            "upper": 27,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+          "median": 21.3,
+          "confidenceInterval": {
+            "lower": 16.8,
+            "upper": 25.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 42·3 months (IQR 35·7-48·7), median overall survival was 21·9 months (95% CI 17·7-27·0) in the FFX group versus 21·3 months (16·8-25·5) in the CRT group (HR 0·88 [95% CI 0·69-1·13], p=0·32)."
+      }
+    },
+    {
+      "id": "wave9h-preopanc2-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "Patients included in the safety analysis",
+      "cohort": "wave9h-preopanc2-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+          "percent": 67
+        },
+        {
+          "group": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+          "percent": 60
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events of grades 3 or worse occurred in 117 (67%) patients in the FFX group versus 106 (60%) patients in the CRT group (p=0·20)."
+      }
+    },
+    {
+      "id": "wave9h-preopanc2-serious-ae",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "population": "Patients included in the safety analysis",
+      "cohort": "wave9h-preopanc2-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+          "percent": 49
+        },
+        {
+          "group": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+          "percent": 43
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "hypothesisTest": {
+        "pValue": 0.26,
+        "relation": "equal"
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Serious adverse events occurred in 85 (49%) patients in the FFX group compared with 75 (43%) in the CRT group (p=0·26)."
+      }
+    },
+    {
+      "id": "wave9h-preopanc2-neutropenia",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 neutropenia",
+      "population": "Patients included in the safety analysis",
+      "cohort": "wave9h-preopanc2-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+          "percent": 25
+        },
+        {
+          "group": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+          "percent": 22
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events were neutropenia (43 [25%] of 175 in the FFX group vs 38 [22%] of 176 in the CRT group), diarrhoea (41 [23%] vs two [1%]), and leukopenia (14 [8%] vs 26 [15%])."
+      }
+    },
+    {
+      "id": "wave9h-preopanc2-diarrhoea",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 diarrhoea",
+      "population": "Patients included in the safety analysis",
+      "cohort": "wave9h-preopanc2-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+          "percent": 23
+        },
+        {
+          "group": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+          "percent": 1
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events were neutropenia (43 [25%] of 175 in the FFX group vs 38 [22%] of 176 in the CRT group), diarrhoea (41 [23%] vs two [1%]), and leukopenia (14 [8%] vs 26 [15%])."
+      }
+    },
+    {
+      "id": "wave9h-preopanc2-leukopenia",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 leukopenia",
+      "population": "Patients included in the safety analysis",
+      "cohort": "wave9h-preopanc2-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+          "percent": 8
+        },
+        {
+          "group": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+          "percent": 15
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The most common grade 3-4 adverse events were neutropenia (43 [25%] of 175 in the FFX group vs 38 [22%] of 176 in the CRT group), diarrhoea (41 [23%] vs two [1%]), and leukopenia (14 [8%] vs 26 [15%])."
+      }
+    },
+    {
+      "id": "wave9h-preopanc2-treatment-deaths",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related deaths",
+      "population": "Patients included in the safety analysis",
+      "cohort": "wave9h-preopanc2-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Perioperative strategy with neoadjuvant FOLFIRINOX",
+          "percent": 1
+        },
+        {
+          "group": "Perioperative strategy with neoadjuvant gemcitabine-based chemoradiotherapy",
+          "percent": 1
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related deaths occurred in two (1%) patients in the FFX group (multi-organ failure and intestinal mucositis) and one (1%) patient in the CRT group (upper gastrointestinal haemorrhage)."
+      }
+    }
+  ],
+  "39839782": [
+    {
+      "id": "wave9h-splash-rpfs-median",
+      "kind": "median-time-to-event",
+      "endpoint": "Radiographic progression-free survival",
+      "population": "PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, chemotherapy-naive for this setting",
+      "cohort": "wave9h-splash-lead-in",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Lutetium-177 PNT2002",
+          "median": 11.5,
+          "confidenceInterval": {
+            "lower": 9.2,
+            "upper": 19.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Median (95% CI) rPFS was 11.5 (9.2-19.1) months, a PSA decline of ≥50% occurred in 42.3% (11/26) of participants, and confirmed ORR for evaluable disease was 50% (5/10)."
+      }
+    },
+    {
+      "id": "wave9h-splash-psa50",
+      "kind": "observed-proportion",
+      "endpoint": "PSA fall of 50% or more",
+      "population": "PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, chemotherapy-naive for this setting",
+      "cohort": "wave9h-splash-psa",
+      "groupBasis": "single-group",
+      "assessment": "On treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 PNT2002",
+          "numerator": 11,
+          "denominator": 26
+        }
+      ],
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "Median (95% CI) rPFS was 11.5 (9.2-19.1) months, a PSA decline of ≥50% occurred in 42.3% (11/26) of participants, and confirmed ORR for evaluable disease was 50% (5/10)."
+      }
+    },
+    {
+      "id": "wave9h-splash-orr",
+      "kind": "observed-proportion",
+      "endpoint": "Confirmed radiographic objective response",
+      "population": "PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, chemotherapy-naive for this setting",
+      "cohort": "wave9h-splash-measurable",
+      "groupBasis": "single-group",
+      "assessment": "On treatment",
+      "groups": [
+        {
+          "group": "Lutetium-177 PNT2002",
+          "numerator": 5,
+          "denominator": 10
+        }
+      ],
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "Median (95% CI) rPFS was 11.5 (9.2-19.1) months, a PSA decline of ≥50% occurred in 42.3% (11/26) of participants, and confirmed ORR for evaluable disease was 50% (5/10)."
+      }
+    },
+    {
+      "id": "wave9h-splash-dry-mouth",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related dry mouth",
+      "population": "PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, chemotherapy-naive for this setting",
+      "cohort": "wave9h-splash-lead-in",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Lutetium-177 PNT2002",
+          "percent": 22.2
+        }
+      ],
+      "assessment": "During lead-in",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related TEAEs occurring in ≥10% of participants included dry mouth (22.2%; all grade 1), fatigue (18.5%; grades 1-2), nausea (18.5%; grades 1-2), and anemia (14.8%; grades 1-3)."
+      }
+    },
+    {
+      "id": "wave9h-splash-fatigue",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related fatigue",
+      "population": "PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, chemotherapy-naive for this setting",
+      "cohort": "wave9h-splash-lead-in",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Lutetium-177 PNT2002",
+          "percent": 18.5
+        }
+      ],
+      "assessment": "During lead-in",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related TEAEs occurring in ≥10% of participants included dry mouth (22.2%; all grade 1), fatigue (18.5%; grades 1-2), nausea (18.5%; grades 1-2), and anemia (14.8%; grades 1-3)."
+      }
+    },
+    {
+      "id": "wave9h-splash-nausea",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related nausea",
+      "population": "PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, chemotherapy-naive for this setting",
+      "cohort": "wave9h-splash-lead-in",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Lutetium-177 PNT2002",
+          "percent": 18.5
+        }
+      ],
+      "assessment": "During lead-in",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related TEAEs occurring in ≥10% of participants included dry mouth (22.2%; all grade 1), fatigue (18.5%; grades 1-2), nausea (18.5%; grades 1-2), and anemia (14.8%; grades 1-3)."
+      }
+    },
+    {
+      "id": "wave9h-splash-anaemia",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related anemia",
+      "population": "PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor, chemotherapy-naive for this setting",
+      "cohort": "wave9h-splash-lead-in",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Lutetium-177 PNT2002",
+          "percent": 14.8
+        }
+      ],
+      "assessment": "During lead-in",
+      "endpointType": "safety",
+      "source": {
+        "section": "abstract",
+        "text": "Treatment-related TEAEs occurring in ≥10% of participants included dry mouth (22.2%; all grade 1), fatigue (18.5%; grades 1-2), nausea (18.5%; grades 1-2), and anemia (14.8%; grades 1-3)."
+      }
+    }
+  ],
+  "37163623": [
+    {
+      "id": "wave9h-cosmic313-pfs-hr",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "population": "First patients randomized with untreated advanced clear-cell renal cell carcinoma and intermediate or poor IMDC risk",
+      "cohort": "wave9h-cosmic313-pfs",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Cabozantinib plus nivolumab and ipilimumab",
+      "referenceGroup": "Placebo plus nivolumab and ipilimumab",
+      "estimate": 0.73,
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "nAnalysed": 550,
+      "confidenceInterval": {
+        "lower": 0.57,
+        "upper": 0.94,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Among the first 550 patients who had undergone randomization (276 in the experimental group and 274 in the control group), the probability of progression-free survival at 12 months was 0.57 in the experimental group and 0.49 in the control group (hazard ratio for disease progression or death, 0.73; 95% confidence interval, 0.57 to 0.94; P = 0.01);"
+      }
+    },
+    {
+      "id": "wave9h-cosmic313-pfs-12m",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "population": "First patients randomized with untreated advanced clear-cell renal cell carcinoma and intermediate or poor IMDC risk",
+      "cohort": "wave9h-cosmic313-pfs",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Cabozantinib plus nivolumab and ipilimumab",
+          "proportion": 0.57
+        },
+        {
+          "group": "Placebo plus nivolumab and ipilimumab",
+          "proportion": 0.49
+        }
+      ],
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "Among the first 550 patients who had undergone randomization (276 in the experimental group and 274 in the control group), the probability of progression-free survival at 12 months was 0.57 in the experimental group and 0.49 in the control group (hazard ratio for disease progression or death, 0.73; 95% confidence interval, 0.57 to 0.94; P = 0.01);"
+      }
+    },
+    {
+      "id": "wave9h-cosmic313-response",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "population": "First patients randomized with untreated advanced clear-cell renal cell carcinoma and intermediate or poor IMDC risk",
+      "cohort": "wave9h-cosmic313-pfs",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Cabozantinib plus nivolumab and ipilimumab",
+          "percent": 43
+        },
+        {
+          "group": "Placebo plus nivolumab and ipilimumab",
+          "percent": 36
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "surrogate",
+      "source": {
+        "section": "abstract",
+        "text": "43% of the patients in the experimental group and 36% in the control group had a response."
+      }
+    },
+    {
+      "id": "wave9h-cosmic313-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "population": "Participants in the trial safety analysis",
+      "cohort": "wave9h-cosmic313-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Cabozantinib plus nivolumab and ipilimumab",
+          "percent": 79
+        },
+        {
+          "group": "Placebo plus nivolumab and ipilimumab",
+          "percent": 56
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 adverse events occurred in 79% of the patients in the experimental group and in 56% in the control group."
+      }
+    }
+  ],
+  "41707170": [
+    {
+      "id": "wave9h-ev303-efs-hr",
+      "kind": "relative-effect",
+      "endpoint": "Event-free survival",
+      "population": "Muscle-invasive bladder cancer, ineligible for or declining cisplatin-based chemotherapy",
+      "cohort": "wave9h-ev303-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Enfortumab vedotin plus pembrolizumab around surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.4,
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 25.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 11.8,
+          "upper": 53.7
+        }
+      },
+      "confidenceInterval": {
+        "lower": 0.28,
+        "upper": 0.57,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At 2 years, estimated event-free survival was 74.7% in the enfortumab vedotin-pembrolizumab group and 39.4% in the control group (hazard ratio for an event or death, 0.40; 95% confidence interval [CI], 0.28 to 0.57; two-sided P<0.001);"
+      },
+      "context": {
+        "text": "At data cutoff, median follow-up was 25.6 months (range, 11.8 to 53.7)."
+      }
+    },
+    {
+      "id": "wave9h-ev303-efs-2y",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival",
+      "population": "Muscle-invasive bladder cancer, ineligible for or declining cisplatin-based chemotherapy",
+      "cohort": "wave9h-ev303-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab around surgery",
+          "percent": 74.7
+        },
+        {
+          "group": "Surgery alone",
+          "percent": 39.4
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "analysis": "primary",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At 2 years, estimated event-free survival was 74.7% in the enfortumab vedotin-pembrolizumab group and 39.4% in the control group (hazard ratio for an event or death, 0.40; 95% confidence interval [CI], 0.28 to 0.57; two-sided P<0.001);"
+      }
+    },
+    {
+      "id": "wave9h-ev303-os-hr",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "population": "Muscle-invasive bladder cancer, ineligible for or declining cisplatin-based chemotherapy",
+      "cohort": "wave9h-ev303-itt",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "group": "Enfortumab vedotin plus pembrolizumab around surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 0.5,
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "confidenceInterval": {
+        "lower": 0.33,
+        "upper": 0.74,
+        "levelPercent": 95
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At 2 years, estimated event-free survival was 74.7% in the enfortumab vedotin-pembrolizumab group and 39.4% in the control group (hazard ratio for an event or death, 0.40; 95% confidence interval [CI], 0.28 to 0.57; two-sided P<0.001); estimated overall survival was 79.7% and 63.1% (hazard ratio for death, 0.50; 95% CI, 0.33 to 0.74; two-sided P<0.001)."
+      }
+    },
+    {
+      "id": "wave9h-ev303-os-2y",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "population": "Muscle-invasive bladder cancer, ineligible for or declining cisplatin-based chemotherapy",
+      "cohort": "wave9h-ev303-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab around surgery",
+          "percent": 79.7
+        },
+        {
+          "group": "Surgery alone",
+          "percent": 63.1
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "abstract",
+        "text": "At 2 years, estimated event-free survival was 74.7% in the enfortumab vedotin-pembrolizumab group and 39.4% in the control group (hazard ratio for an event or death, 0.40; 95% confidence interval [CI], 0.28 to 0.57; two-sided P<0.001); estimated overall survival was 79.7% and 63.1% (hazard ratio for death, 0.50; 95% CI, 0.33 to 0.74; two-sided P<0.001)."
+      }
+    },
+    {
+      "id": "wave9h-ev303-pcr",
+      "kind": "reported-percentage",
+      "endpoint": "Pathologic complete response",
+      "population": "Muscle-invasive bladder cancer, ineligible for or declining cisplatin-based chemotherapy",
+      "cohort": "wave9h-ev303-itt",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab around surgery",
+          "percent": 57.1
+        },
+        {
+          "group": "Surgery alone",
+          "percent": 8.6
+        }
+      ],
+      "assessment": "At surgery",
+      "analysis": "secondary",
+      "endpointType": "surrogate",
+      "difference": {
+        "percentagePoints": 48.3,
+        "confidenceInterval": {
+          "lower": 39.5,
+          "upper": 56.5,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A pathological complete response had occurred in 57.1% and 8.6% of the participants (estimated difference, 48.3 percentage points; 95% CI, 39.5 to 56.5; two-sided P<0.001)."
+      }
+    },
+    {
+      "id": "wave9h-ev303-grade3",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "population": "Participants in the trial safety analysis",
+      "cohort": "wave9h-ev303-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab around surgery",
+          "percent": 71.3
+        },
+        {
+          "group": "Surgery alone",
+          "percent": 45.9
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events occurred in all participants in the enfortumab vedotin-pembrolizumab group (grade ≥3, 71.3%; grade ≥3 drug-related, 45.5%) and in 64.8% in the control group (grade ≥3, 45.9%)."
+      }
+    },
+    {
+      "id": "wave9h-ev303-grade3-drug",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher drug-related adverse events",
+      "population": "Participants in the trial safety analysis",
+      "cohort": "wave9h-ev303-safety",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Enfortumab vedotin plus pembrolizumab around surgery",
+          "percent": 45.5
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "endpointType": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events occurred in all participants in the enfortumab vedotin-pembrolizumab group (grade ≥3, 71.3%; grade ≥3 drug-related, 45.5%) and in 64.8% in the control group (grade ≥3, 45.9%)."
+      }
+    }
+  ]
+}

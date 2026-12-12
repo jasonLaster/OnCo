@@ -1,0 +1,102 @@
+{
+  "38819031": [
+    {
+      "id": "crown-cns-ae-5y",
+      "kind": "reported-percentage",
+      "endpoint": "All-causality central nervous system adverse events",
+      "endpointType": "safety",
+      "population": "Lorlatinib-treated patients with advanced ALK-positive lung cancer in CROWN",
+      "cohort": "crown-lorlatinib-safety",
+      "groupBasis": "single-group",
+      "assessment": "Five-year safety update",
+      "groups": [
+        {
+          "group": "Lorlatinib",
+          "percent": 42
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "All-causality CNS AEs occurred in 42% of patients in the lorlatinib group, the majority of which (86%) were of grade 1/2 severity (Appendix Table A4).",
+        "location": "Results, Safety"
+      }
+    }
+  ],
+  "40334315": [
+    {
+      "id": "wave9h-poseidon-tmb-blood-evaluable-os",
+      "cohort": "wave9h-poseidon-blood-evaluable",
+      "population": "POSEIDON participants with evaluable blood tumour mutational burden",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Tremelimumab plus durvalumab and chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "lower": 0.61,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "text": "At the primary OS analysis data cut-off (12 March 2021), similar OS benefit was observed for the T + D + CT and D + CT arms versus the CT arm in the bTMB BEP (HR 0.73, 95% CI 0.61-0.89 and HR 0.84, 95% CI 0.69-1.01, respectively) and ITT populations (HR 0.77, 95% CI 0.65-0.92 and HR 0.86, 95% CI 0.72-1.02, respectively; Supplementary Figure S2, available at https://doi.org/10.1016/j.esmoop.2025.105058).",
+        "location": "Results, Relationship between bTMB and efficacy"
+      }
+    }
+  ],
+  "31513248": [
+    {
+      "id": "achieve-psn-3y",
+      "cohort": "achieve-psn",
+      "kind": "reported-percentage",
+      "endpoint": "Peripheral sensory neuropathy of any grade lasting three years",
+      "endpointType": "safety",
+      "population": "Stage III colon cancer after surgery in ACHIEVE",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Persistent symptoms at three years",
+      "groups": [
+        {
+          "group": "Three months of chemotherapy",
+          "percent": 9.7
+        },
+        {
+          "group": "Six months of chemotherapy",
+          "percent": 24.3
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "The rates of any grade of PSN lasting for 3 years in the 3-month vs 6-month treatment arms were 9.7% vs 24.3% (P < .001)."
+      }
+    }
+  ],
+  "43098155": [
+    {
+      "id": "stopcap-arpi-os",
+      "cohort": "stopcap-arpi-primary",
+      "population": "Metastatic hormone-sensitive prostate cancer, primary individual participant data analysis",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Androgen receptor pathway inhibitor added to standard care",
+      "referenceGroup": "Standard care",
+      "estimate": 0.66,
+      "confidenceInterval": {
+        "lower": 0.62,
+        "upper": 0.71,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the primary analysis of six trials (6467 participants and 3322 events), adding an ARPI improved overall survival (HR 0·66 [95% CI 0·62-0·710]; p<0·0001), with a 13% absolute improvement in 5-year survival."
+      }
+    }
+  ]
+}

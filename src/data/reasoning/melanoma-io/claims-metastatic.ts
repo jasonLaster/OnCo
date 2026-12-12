@@ -72,7 +72,7 @@ export const metastaticClaims: ClaimInput[] = [
   },
   {
     id: "mel-relatlimab-pfs",
-    statement: "Nivolumab plus relatlimab lengthened progression-free survival against nivolumab alone in untreated advanced melanoma (RELATIVITY-047 5-year analysis hazard ratio 0.77, 95% CI 0.65 to 0.92; primary analysis 0.75, 95% CI 0.62 to 0.92).",
+    statement: "Nivolumab plus relatlimab lengthened progression-free survival against nivolumab alone in untreated advanced melanoma (RELATIVITY-047 5-year analysis hazard ratio 0.77, 95% CI 0.65 to 0.92).",
     kind: "effect",
     situation: MEL_ADVANCED_FIRST,
     outcome: { endpoint: "progression-free-survival" },
@@ -80,12 +80,6 @@ export const metastaticClaims: ClaimInput[] = [
     comparator: ["nivolumab"],
     evidence: [
       { result: "relativity-047-pfs-hr-5y", direction: "supports", inference: "randomized-comparison", applicability: { melanomaPrimary: REL_PRIMARY } },
-      { result: "relativity-047-pfs-hr-3y", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL,
-        applicability: { superseded: "The 3-year cut, replaced by the 5-year analysis.", melanomaPrimary: REL_PRIMARY } },
-      { result: "relativity-047-pfs-hr-2023", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL,
-        applicability: { superseded: "The 2023 cut at a median follow-up of 19.3 months, replaced by the 3-year and 5-year analyses.", melanomaPrimary: REL_PRIMARY } },
-      { result: "relativity-047-pfs-hr-2022", direction: "supports", inference: "randomized-comparison", overlapNote: SAME_TRIAL,
-        applicability: { superseded: "The primary analysis, the one formally tested (P = 0.006).", melanomaPrimary: REL_PRIMARY } },
     ],
   },
   {

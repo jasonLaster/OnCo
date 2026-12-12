@@ -77,7 +77,10 @@ const borderline = at(pancreas, { phase: ["neoadjuvant"], resectability: ["borde
 const upfront = at(borderline, { resectability: ["resectable"] });
 const gallbladder = at(adjuvant("incidental-gallbladder-cancer"), { gallbladderT: ["t2"],
   gallbladderOperation: ["after-definitive-resection"], performanceStatus: ["0-1"] });
-const biliary = at(first("biliary-tract-cancer"), { resectability: ["metastatic"], performanceStatus: ["0-1"] });
+// M8 predates slice 32. Use an enrolled primary and document fitness for
+// gemcitabine-cisplatin and immunotherapy. The parent also covers other sites.
+const biliary = at(first("cholangiocarcinoma"), { resectability: ["metastatic"], performanceStatus: ["0-1"],
+  platinumFitness: ["cisplatin"], checkpointEligibility: ["eligible"] });
 const hormone = patient("prostate", { prostateDiseaseState: ["mhspc"], metastaticVolume: ["high"],
   mhspcPresentation: ["de-novo"], latitudeRisk: ["high"] });
 const resistant = patient("prostate", { prostateDiseaseState: ["mcrpc"], priorArpi: ["given"],
@@ -255,11 +258,13 @@ export const multicancerCases: ClinicalCase[] = [
     visit("Advanced pembrolizumab", biliary, "pembrolizumab gemcitabine cisplatin"),
   ], [
     paper("BILCAP", gallbladder, "35316080", "capecitabine", { tierAtMost: "moderate" }),
-    paper("TOPAZ-1", biliary, "38823398", "durvalumab gemcitabine cisplatin"),
-    paper("KEYNOTE-966", biliary, "37075781", "pembrolizumab gemcitabine cisplatin"),
+    // Slice 32 supersedes 38823398 and 37075781. Probe the current OS
+    // reports here and on the TOPAZ-1 card, retaining the head-only rule.
+    paper("TOPAZ-1", biliary, "40381735", "durvalumab gemcitabine cisplatin"),
+    paper("KEYNOTE-966", biliary, "42898854", "pembrolizumab gemcitabine cisplatin"),
     paper("ABC-02", biliary, "20375404", "gemcitabine cisplatin"),
   ], card("How did adjuvant capecitabine affect survival in BILCAP?", gallbladder, "35316080"),
-  card("Did durvalumab improve survival for metastatic biliary cancer in TOPAZ-1?", biliary, "38823398"),
+  card("Did durvalumab improve survival for metastatic biliary cancer in TOPAZ-1?", biliary, "40381735"),
   "What is the gallbladder for?"),
 
   question("M9", "Hormone-sensitive prostate", "In de novo high-volume disease, what supports triplets versus androgen deprivation with one additional drug?", [
@@ -356,7 +361,14 @@ export const multicancerCases: ClinicalCase[] = [
     paper("DREAMseq", melanoma, "36166727", dual, { stratum: "brafV600" }),
     paper("CheckMate 067", melanoma, "39282897", dual),
     paper("RELATIVITY-047", melanoma, "42926136", "relatlimab-nivolumab"),
-    ...["35367007", "36265502", "38452313"].map(id => paper("KEYNOTE-716 " + id, skinII, id, "pembrolizumab", { stratum: "clinicalStage" })),
+    // The interim RFS estimates in 35367007 and 36265502 are superseded.
+    // Keep both publications under test for their distinct safety endpoints.
+    // The RFS head is the update at the final DMFS readout (38452313).
+    paper("KEYNOTE-716 grade 3 to 4 toxicity", skinII, "35367007", "pembrolizumab",
+      { kind: "safety", stratum: "clinicalStage", endpoint: "adverse-event", topic: /grade 3 to 4/i }),
+    paper("KEYNOTE-716 serious adverse events", skinII, "36265502", "pembrolizumab",
+      { kind: "safety", stratum: "clinicalStage", endpoint: "adverse-event", topic: /serious adverse events/i }),
+    paper("KEYNOTE-716 recurrence-free survival", skinII, "38452313", "pembrolizumab", { stratum: "clinicalStage", endpoint: "recurrence-free-survival" }),
   ], card("How did neoadjuvant ipilimumab plus nivolumab perform in NADINA?", nodes, "38828984"),
   card("What did DREAMseq show about starting with immunotherapy in BRAF-mutant melanoma?", melanoma, "36166727"),
   "What does the Breslow depth of a melanoma measure?", [["NCT04949113", nodes]]),

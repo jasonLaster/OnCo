@@ -32,7 +32,12 @@ const vision = comparison(["pluvicto"], "active", [], "lu-psma-plus-standard-car
 const psmafore = comparison(["pluvicto"], "active", switchArpi);
 const therap = comparison(["pluvicto"], "active", ["cabazitaxel"]);
 
+// These are alternatives across trials, never a combination or a drug-specific estimate.
+export const stopcap = {
+  intervention: ["abiraterone", "enzalutamide", "apalutamide"], regimen: "pooled-arpi-plus-standard-care-vs-standard-care",
+};
 export const bindings: ResultBindingInput[] = [
+  { result: "stopcap-arpi-os", population: MHSPC, endpoint: os, ...stopcap, comparator: [], comparatorKind: "active" },
   ...docetaxel(MHSPC, os, "chaarted-os-2015", "chaarted-os-2018", "chaarted-os-10y"),
   ...docetaxel(HIGH_VOLUME, os, "chaarted-os-high-volume-2018", "chaarted-os-high-volume-10y"),
   ...docetaxel(LOW_VOLUME, os, "chaarted-os-low-volume-2018"),

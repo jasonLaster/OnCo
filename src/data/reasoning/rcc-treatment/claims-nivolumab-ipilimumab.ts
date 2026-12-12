@@ -13,7 +13,7 @@ const FAV_ANALYSIS = "Exploratory analysis of the favorable-risk group, reported
 export const nivolumabIpilimumabClaims: ClaimInput[] = [
   {
     id: "rcc-1l-nivolumab-ipilimumab-os-intermediate-poor",
-    statement: "In IMDC intermediate- or poor-risk disease, nivolumab plus ipilimumab lowered the hazard of death compared with sunitinib, and the benefit has lasted: the hazard ratio was 0.63 at 25.2 months and 0.69 (95% CI 0.59 to 0.81) after a median 9.3 years, when 108-month overall survival was 30.2% against 18.7%.",
+    statement: "In CheckMate 214 participants with IMDC intermediate- or poor-risk disease, nivolumab plus ipilimumab lowered the hazard of death compared with sunitinib, with 75% against 60% alive at 18 months. The hazard ratio was 0.69 (95% CI 0.59 to 0.81) after a median 9.3 years, when 108-month overall survival was 30.2% against 18.7%.",
     kind: "effect",
     situation: FIRST_LINE_INTERMEDIATE_POOR,
     outcome: { endpoint: "overall-survival" },
@@ -21,9 +21,9 @@ export const nivolumabIpilimumabClaims: ClaimInput[] = [
     comparator: ["sunitinib"],
     evidence: [
       { result: "cm214-os-hr-ip-2026", direction: "supports", inference: "randomized-comparison", applicability: {} },
+      { result: "cm214-os-18m-ip-2018", direction: "supports", inference: "rate-description",
+        applicability: {}, overlapNote: "An earlier survival landmark in the same patients, distinct from the updated hazard ratio." },
       { result: "cm214-os-108m-ip-2026", direction: "supports", inference: "randomized-comparison", applicability: {}, overlapNote: SAME_TRIAL },
-      { result: "cm214-os-hr-ip-2018", direction: "supports", inference: "randomized-comparison",
-        applicability: { superseded: "Cited for the 25.2-month starting point only; the 8-year and 9.3-year reports supersede it." }, overlapNote: SAME_TRIAL },
     ],
   },
   {

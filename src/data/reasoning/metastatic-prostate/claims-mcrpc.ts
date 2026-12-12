@@ -56,11 +56,9 @@ export const mcrpcClaims: ClaimInput[] = [
   },
   {
     id: "mprost-psmafore-rpfs", kind: "effect", situation: PSMA_BEFORE_TAXANE, outcome: outcome("radiographic-progression-free-survival"), ...psmafore,
-    statement: "Before any taxane, PSMAfore found Lu-PSMA-617 delayed radiographic progression or death compared with switching hormone-pathway drug (hazard ratio 0.41, 95% CI 0.29 to 0.56, at the primary analysis; 0.49, 0.39 to 0.61, at a later cut with medians of 11.60 versus 5.59 months).",
+    statement: "Before any taxane, PSMAfore found Lu-PSMA-617 delayed radiographic progression or death compared with switching hormone-pathway drug (hazard ratio 0.49, 95% CI 0.39 to 0.61, in an updated analysis with medians of 11.60 versus 5.59 months).",
     evidence: [
       assigned("psmafore-rpfs-updated", { analysis: "The third data cut-off was reported after the primary analysis had already met its endpoint." }),
-      assigned("psmafore-rpfs-primary", { superseded: "The third data cut-off updates the same comparison with more events." },
-        "The primary analysis of the same randomised groups, which carried the formal test."),
     ],
   },
   {

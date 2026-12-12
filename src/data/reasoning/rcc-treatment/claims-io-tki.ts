@@ -47,7 +47,7 @@ export const ioTkiClaims: ClaimInput[] = [
   },
   {
     id: "rcc-1l-nivolumab-cabozantinib-os-narrowing",
-    statement: "Nivolumab plus cabozantinib lowered the hazard of death compared with sunitinib in all IMDC risk groups combined, but the margin narrowed with follow-up, from a hazard ratio of 0.60 at 18.1 months to 0.79 (95% CI 0.65 to 0.96) after a median 67.6 months, when 60-month overall survival was 40.9% against 35.4%.",
+    statement: "Nivolumab plus cabozantinib lowered the hazard of death compared with sunitinib in all IMDC risk groups combined, with a hazard ratio of 0.79 (95% CI 0.65 to 0.96) after a median 67.6 months, when 60-month overall survival was 40.9% against 35.4%.",
     kind: "effect",
     situation: FIRST_LINE,
     outcome: { endpoint: "overall-survival" },
@@ -59,8 +59,6 @@ export const ioTkiClaims: ClaimInput[] = [
       { result: "cm9er-os-hr-fav-2024", direction: "disputes", inference: "randomized-subgroup",
         applicability: { subgroup: NO_PRESPEC },
         overlapNote: "The earlier report included these favourable-risk patients in the overall estimate. Their interval includes benefit and harm." },
-      { result: "cm9er-os-hr-itt-2021", direction: "supports", inference: "randomized-comparison",
-        applicability: { superseded: "Cited for the 18.1-month starting point only; later reports supersede it." }, overlapNote: SAME_TRIAL },
     ],
   },
   {
@@ -77,7 +75,7 @@ export const ioTkiClaims: ClaimInput[] = [
   },
   {
     id: "rcc-1l-pembrolizumab-axitinib-os-trend",
-    statement: "Pembrolizumab plus axitinib lowered the hazard of death compared with sunitinib in all IMDC risk groups combined, with the estimate moving toward no effect as follow-up lengthened: hazard ratio 0.53 (95% CI 0.38 to 0.74) at 12.8 months, 0.68 at 30.6 months, 0.73 at 43 months and 0.84 (95% CI 0.71 to 0.99) in the five-year report.",
+    statement: "Pembrolizumab plus axitinib lowered the hazard of death compared with sunitinib in all IMDC risk groups combined, with a hazard ratio of 0.84 (95% CI 0.71 to 0.99) in the five-year report.",
     kind: "effect",
     situation: FIRST_LINE,
     outcome: { endpoint: "overall-survival" },
@@ -85,20 +83,11 @@ export const ioTkiClaims: ClaimInput[] = [
     comparator: ["sunitinib"],
     evidence: [
       { result: "kn426-os-hr-itt-2025", direction: "supports", inference: "randomized-comparison", applicability: {} },
-      { result: "kn426-os-hr-itt-2023", direction: "supports", inference: "randomized-comparison",
-        applicability: { superseded: "Cited for the trajectory only; the five-year report supersedes it." }, overlapNote: SAME_TRIAL },
-      { result: "kn426-os-hr-itt-2020", direction: "supports", inference: "randomized-comparison",
-        applicability: { superseded: "Cited for the trajectory only; later reports supersede it." }, overlapNote: SAME_TRIAL },
-      { result: "kn426-os-hr-itt-2019", direction: "supports", inference: "randomized-comparison",
-        applicability: {
-          superseded: "Cited for the trajectory only; later reports supersede it.",
-          immature: "Protocol-specified first interim analysis, at a median follow-up of 12.8 months.",
-        }, overlapNote: SAME_TRIAL },
     ],
   },
   {
     id: "rcc-1l-lenvatinib-pembrolizumab-os",
-    statement: "Lenvatinib plus pembrolizumab lowered the hazard of death compared with sunitinib in all IMDC risk groups combined at the final prespecified analysis (hazard ratio 0.79, 95% CI 0.63 to 0.99, against 0.66, 95% CI 0.49 to 0.88 at the primary analysis); median survival was 53.7 months with lenvatinib plus pembrolizumab and 54.3 with sunitinib, and 36-month overall survival was 66.4% against 60.2%.",
+    statement: "Lenvatinib plus pembrolizumab lowered the hazard of death compared with sunitinib in all IMDC risk groups combined at the final prespecified analysis (hazard ratio 0.79, 95% CI 0.63 to 0.99); median survival was 53.7 months with lenvatinib plus pembrolizumab and 54.3 with sunitinib, and 36-month overall survival was 66.4% against 60.2%.",
     kind: "effect",
     situation: FIRST_LINE,
     outcome: { endpoint: "overall-survival" },
@@ -107,8 +96,6 @@ export const ioTkiClaims: ClaimInput[] = [
     evidence: [
       { result: "clear-os-hr-itt-2024", direction: "supports", inference: "randomized-comparison", applicability: {} },
       { result: "clear-os-36m-itt-2024", direction: "supports", inference: "randomized-comparison", applicability: {}, overlapNote: SAME_TRIAL },
-      { result: "clear-os-hr-itt-2021", direction: "supports", inference: "randomized-comparison",
-        applicability: { superseded: "Cited for the primary-analysis estimate only; the final prespecified analysis supersedes it." }, overlapNote: SAME_TRIAL },
     ],
   },
   {

@@ -20,8 +20,8 @@ const pair = (id: string, { imprecise, ...notes }: EvidenceLine["applicability"]
 export const trialClaims: ClaimInput[] = [
   {
     id: "panc-adjuvant-os", ...p24, kind: "effect", outcome: os,
-    statement: "After primary resection, modified FOLFIRINOX improved survival over gemcitabine (final hazard ratio 0.68, 95% CI 0.54 to 0.85, medians 53.5 versus 35.5 months, 5-year survival 43.2% versus 31.4%), following an earlier estimate of 0.64 with medians of 54.4 versus 35.0 months and 3-year survival of 63.4% versus 48.6%.",
-    evidence: [...pair("panc-p24-os-final"), line("panc-p24-os-5y"), ...pair("panc-p24-os-early", later),
+    statement: "After primary resection, modified FOLFIRINOX improved survival over gemcitabine (final hazard ratio 0.68, 95% CI 0.54 to 0.85, medians 53.5 versus 35.5 months, 5-year survival 43.2% versus 31.4%). Three-year survival was 63.4% versus 48.6%.",
+    evidence: [...pair("panc-p24-os-final"), line("panc-p24-os-5y"),
       line("panc-p24-os-3y", {}, "An earlier landmark for the same randomized patients.")],
   },
   {
@@ -44,10 +44,8 @@ export const trialClaims: ClaimInput[] = [
   },
   {
     id: "panc-preopanc", situation: goodPS(OPERABLE), intervention: gem, comparator: gem, kind: "effect", outcome: os,
-    statement: "Across resectable and borderline disease, gemcitabine chemoradiotherapy before surgery improved survival over immediate surgery with adjuvant gemcitabine in both strategies (long-term hazard ratio 0.73, 95% CI 0.56 to 0.96, medians 15.7 versus 14.3 months, 5-year rates 20.5% versus 6.5%), after the primary analysis was inconclusive (0.78, 95% CI 0.58 to 1.05).",
-    evidence: [...pair("panc-preopanc-os-long"), line("panc-preopanc-os-5y"), ...pair("panc-preopanc-os-primary", {
-      ...later, imprecise: "The primary confidence interval included no effect. The later analysis followed the same participants for longer.",
-    })],
+    statement: "Across resectable and borderline disease, gemcitabine chemoradiotherapy before surgery improved survival over immediate surgery with adjuvant gemcitabine in both strategies (long-term hazard ratio 0.73, 95% CI 0.56 to 0.96, medians 15.7 versus 14.3 months, 5-year rates 20.5% versus 6.5%).",
+    evidence: [...pair("panc-preopanc-os-long"), line("panc-preopanc-os-5y")],
   },
   {
     id: "panc-norpact", situation: goodPS(RESECTABLE), intervention: ff, kind: "effect", outcome: os,

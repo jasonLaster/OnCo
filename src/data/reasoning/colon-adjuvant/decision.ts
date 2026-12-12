@@ -35,6 +35,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "colon-duration-depends-on-regimen", summary: "Among people who chose FOLFOX, disease-free survival favoured 6 months. IDEA randomized duration after the regimen was chosen." },
         ],
         argumentsAgainst: [
+          { claim: "colon-duration-stage3-os", summary: "Across stage III disease, longer treatment showed no clear overall survival advantage." },
           { claim: "colon-duration-high-risk-capox", summary: "The exploratory T4 or N2 CAPOX subgroup showed no clear advantage for 6 months." },
           { claim: "colon-duration-neurotoxicity", summary: "Grade 2 or worse nerve damage was more common with 6 months of oxaliplatin." },
         ],

@@ -2,6 +2,12 @@ import type { Defeater } from "@/lib/reasoning/argument";
 
 export const defeaters: Defeater[] = [
   {
+    id: "uro-ev-maintenance", target: { claim: "uro-ev-os" }, kind: "undercutting", status: "residual",
+    statement: "Only some patients in the EV-302 chemotherapy arm received maintenance avelumab. The survival comparison cannot tell us what would happen if every eligible patient received maintenance.",
+    basis: { quote: { label: "Sternschuss and Rosenberg, EV-302 subsequent therapy", checkedOn: "2026-12-11", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12051594/",
+      text: "Maintenance CPI was used in 32.2% of patients (30.4% received avelumab), more frequently in the cisplatin-eligible cohort (37.2% versus 26.7%)." } },
+  },
+  {
     id: "uro-niagara-components", kind: "undercutting", status: "residual", target: { claim: "uro-niagara-os" },
     statement: "Randomisation occurred before chemotherapy. The trial cannot isolate the survival contribution of durvalumab given after surgery.",
     basis: { quote: { label: "NIAGARA, Methods", url: "https://pubmed.ncbi.nlm.nih.gov/39282910/", checkedOn: "2026-12-11",

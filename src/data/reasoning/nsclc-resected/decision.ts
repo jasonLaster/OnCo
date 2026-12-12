@@ -44,9 +44,11 @@ export const decisions: DecisionModelInput[] = [
         intervention: ["osimertinib"],
         argumentsFor: [
           { claim: "nsclc-osimertinib-os-egfr", summary: "ADAURA showed longer overall survival than placebo at the planned final analysis." },
+          { claim: "nsclc-osimertinib-os-egfr-stage-ii-iiia", summary: "Survival also improved in the stage II to IIIA population within ADAURA." },
           { claim: "nsclc-osimertinib-dfs-after-chemotherapy", summary: "Disease-free survival also improved in patients who had already received chemotherapy." },
         ],
         argumentsAgainst: [
+          { claim: "wave9h-laura-os-hr-claim", summary: "LAURA studied unresectable disease after chemoradiotherapy. Its interim survival result cannot answer the surgical question." },
           { claim: "nsclc-osimertinib-os-l858r-uncertain", summary: "The exploratory survival estimate for L858R includes the possibility of no benefit." },
         ],
         uncertainties: ["nsclc-no-rct-osimertinib-instead-of-chemotherapy", "nsclc-no-rct-adjuvant-checkpoint-in-egfr-alk"],
@@ -84,6 +86,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "nsclc-atezolizumab-dfs-pdl1-1", summary: "Disease-free survival improved in the pooled group with PD-L1 of 1% or more, which included high expressers and patients with EGFR or ALK alterations." },
         ],
         argumentsAgainst: [
+          { claim: "nsclc-atezolizumab-os-pdl1-50", summary: "The exploratory survival signal at PD-L1 of 50% or more cannot establish benefit below that threshold." },
           { claim: "nsclc-atezolizumab-os-not-shown", summary: "The interim analysis did not establish an overall survival benefit in the pooled group." },
           { claim: "nsclc-ng122-adjuvant-atezolizumab", summary: "This range falls below the NICE threshold of 50%." },
           atezolizumabSafety,
@@ -121,6 +124,10 @@ export const decisions: DecisionModelInput[] = [
         intervention: ["durvalumab"],
         argumentsFor: [
           { claim: "nsclc-perioperative-durvalumab-efs", summary: "Event-free survival improved in the efficacy population without documented EGFR or ALK alterations." },
+        ],
+        argumentsAgainst: [
+          { claim: "nsclc-perioperative-durvalumab-os", summary: "AEGEAN had yet to establish longer overall survival at interim analysis." },
+          { claim: "wave9h-pacific-os-hr-claim", summary: "PACIFIC measured survival after chemoradiotherapy for unresectable disease, a different setting from surgery." },
         ],
         conflictsWith: ["opt-nsclc-nivolumab", "opt-nsclc-pembrolizumab", ...adjuvantCheckpoint],
       },

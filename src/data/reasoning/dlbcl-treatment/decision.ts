@@ -62,6 +62,7 @@ const options: DecisionOptionInput[] = [
     appliesTo: INELIGIBLE_RELAPSED, intervention: ["glofitamab", "gemcitabine", "oxaliplatin"],
     argumentsFor: [
       { claim: "dlbcl-starglo-os", summary: "Longer survival than rituximab with the same chemotherapy." },
+      { claim: "dlbcl-starglo-early-failure-second-line", summary: "Survival also favoured glofitamab in the exploratory second-line subgroup with refractory disease or early relapse." },
       { claim: "dlbcl-starglo-progression-response", summary: "Longer progression-free survival and more complete responses." },
     ],
     argumentsAgainst: [

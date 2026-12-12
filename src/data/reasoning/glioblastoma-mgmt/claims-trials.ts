@@ -1,6 +1,6 @@
 import type { ClaimInput, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { add, bev, ceteg, fields, noa, nordic, perry, replace, stupp } from "./bindings";
+import { add, bev, ceteg, fields, mgmtAssays, noa, nordic, perry, replace, stupp } from "./bindings";
 import { CM548, INITIAL, M, MAINTENANCE, OLDER, OLDER_M, OLDER_U, U } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
@@ -11,7 +11,7 @@ const pfs = "progression-free-survival";
 const efs = "event-free-survival";
 const trial = (id: string, situation: Situation, { intervention, comparator, regimen }: Pick<ResultBindingInput, "intervention" | "comparator" | "regimen">,
   endpoint: ResultBindingInput["endpoint"], statement: string, ...evidence: Line[]): ClaimInput => ({
-  id: `gbm-${id}`, situation, intervention, comparator, regimen, outcome: { endpoint }, statement,
+  id: `gbm-${id}`, situation, assay: mgmtAssays[id], intervention, comparator, regimen, outcome: { endpoint }, statement,
   kind: endpoint === "adverse-event" ? "safety" : "effect", evidence: evidence.length ? evidence : [line(id)],
 });
 
@@ -26,9 +26,11 @@ export const trialClaims: ClaimInput[] = [
     "In the Stupp trial, median survival was 14.6 months with temozolomide during and after radiation versus 12.1 months with radiation alone, and five-year survival was 9.8% versus 1.9% (updated death hazard ratio 0.60).",
     line("stupp-final"),
     { ...line("stupp-median"), overlapNote: "The original median and updated hazard ratio describe the same randomised groups." },
-    { ...line("stupp-five"), overlapNote: "The five-year landmark comes from the same follow-up as the updated hazard ratio." }),
+    { ...line("stupp-five"), overlapNote: "The five-year landmark comes from the same follow-up as the updated hazard ratio." },
+    { ...line("hegi-u", { subgroup: tissue }, "randomized-subgroup"), direction: "disputes",
+      overlapNote: "The unmethylated subset of the same trial leaves a survival gain uncertain. It limits extrapolation of the overall result." }),
   {
-    id: "gbm-hegi-prognosis", kind: "prognosis", situation: INITIAL, outcome: { endpoint: os },
+    id: "gbm-hegi-prognosis", assay: mgmtAssays["hegi-prognosis"], kind: "prognosis", situation: INITIAL, outcome: { endpoint: os },
     statement: "Across treatments in the 206 assessable tumours, MGMT promoter methylation was associated with longer survival (death hazard ratio 0.45).",
     evidence: [line("hegi-prognosis", {}, "prognostic-association")],
   },
@@ -45,7 +47,10 @@ export const trialClaims: ClaimInput[] = [
     premises: ["gbm-hegi-m", "gbm-hegi-u"],
   },
   trial("perry-os", OLDER, perry, os,
-    "For people aged 65 or older in CE.6, adding temozolomide to 40 Gy in 15 fractions increased median survival from 7.6 to 9.3 months (hazard ratio 0.67)."),
+    "For people aged 65 or older in CE.6, adding temozolomide to 40 Gy in 15 fractions increased median survival from 7.6 to 9.3 months (hazard ratio 0.67).",
+    line("perry-os"),
+    { ...line("perry-u", { subgroup: perrySubset }, "randomized-subgroup"), direction: "disputes",
+      overlapNote: "In the unmethylated subgroup of CE.6, the survival interval includes no difference. This limits extrapolation of the overall result." }),
   trial("perry-m", OLDER_M, perry, os,
     "With methylated MGMT, median survival on short-course radiation was 13.5 months with temozolomide versus 7.7 months without it (hazard ratio 0.53).",
     line("perry-m", { subgroup: perrySubset }, "randomized-subgroup")),
@@ -71,7 +76,7 @@ export const trialClaims: ClaimInput[] = [
     "The Nordic trial found no clear survival difference between temozolomide alone and short-course radiation alone (median 8.4 versus 7.4 months, hazard ratio 0.82).",
     line("nordic-os", { gbmAgeGroup: "The Nordic population extended below the age of 65.", imprecise: "The interval from 0.63 to 1.06 does not establish equivalence." })),
   {
-    id: "gbm-nordic-marker", kind: "prognosis", situation: OLDER, outcome: { endpoint: os },
+    id: "gbm-nordic-marker", assay: mgmtAssays["nordic-marker"], kind: "prognosis", situation: OLDER, outcome: { endpoint: os },
     statement: "In the Nordic trial, methylation was associated with longer survival among temozolomide recipients (hazard ratio 0.56) but showed no clear association among radiation recipients (hazard ratio 0.97).",
     evidence: ["nordic-tmz", "nordic-rt"].map(id => line(id, { gbmAgeGroup: "The Nordic trial also included people younger than 65." }, "prognostic-association")),
   },

@@ -4,6 +4,12 @@ const checkedOn = "2026-12-11";
 
 export const defeaters: Defeater[] = [
   {
+    id: "mprost-arasens-control", target: { claim: "mprost-arasens-os" }, kind: "undercutting", status: "residual",
+    statement: "The control group received androgen deprivation and docetaxel without an androgen receptor pathway inhibitor (ARPI). ARASENS cannot tell us whether adding docetaxel to androgen deprivation plus an ARPI prolongs life.",
+    basis: { quote: { label: "ARASENS, Methods", checkedOn, url: "https://pubmed.ncbi.nlm.nih.gov/35179323/",
+      text: "or matching placebo, both in combination with androgen-deprivation therapy and docetaxel." } },
+  },
+  {
     id: "mprost-chaarted-volume", target: { claim: "mprost-chaarted-os" }, kind: "undercutting", status: "residual",
     statement: "The whole-trial CHAARTED benefit came from high-volume disease. In low-volume disease the estimate was centred on no effect, and leaned towards harm once metastases had followed earlier local treatment.",
     basis: { claim: "mprost-chaarted-low-volume" },

@@ -1,5 +1,6 @@
 import type { ClaimInput, EvidenceLine } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
+import { paolaAssay } from "./bindings";
 import { afterBev, wildType, withHrd, withMutation, withoutHrd } from "./situations";
 
 const arms = { intervention: ["olaparib", "bevacizumab"], comparator: ["bevacizumab"] };
@@ -11,6 +12,7 @@ const exploratory = "Biomarker analyses were prespecified but exploratory, with 
 const uncertain = "The interval includes no effect and leaves room for benefit and harm.";
 
 function subgroup(key: string, situation: Situation, pfs: string, os: string, pfsUncertain = false, osUncertain = false): ClaimInput[] {
+  const assay = situation.hrdStatus ? paolaAssay : undefined;
   const notes = { ...entry, analysis: exploratory };
   const osLimits: EvidenceLine[] = key === "hrd" ? [
     { result: "paola-os-wt", direction: "disputes", inference: "randomized-subgroup", applicability: notes,
@@ -18,13 +20,13 @@ function subgroup(key: string, situation: Situation, pfs: string, os: string, pf
   ] : [];
   return [
     {
-      ...arms, situation, id: `ovarian-paola-pfs-${key}`, kind: "effect", statement: pfs,
+      ...arms, situation, assay, id: `ovarian-paola-pfs-${key}`, kind: "effect", statement: pfs,
       outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
       evidence: [{ result: `paola-pfs-${key}-2023`, direction: "supports", inference: "randomized-subgroup",
         applicability: pfsUncertain ? { ...notes, imprecise: uncertain } : notes }],
     },
     {
-      ...arms, situation, id: `ovarian-paola-os-${key}`, kind: "effect", statement: os,
+      ...arms, situation, assay, id: `ovarian-paola-os-${key}`, kind: "effect", statement: os,
       outcome: { endpoint: "overall-survival", timeOrigin: "randomization" },
       evidence: [
         { result: `paola-os-${key}`, direction: "supports", inference: "randomized-subgroup",

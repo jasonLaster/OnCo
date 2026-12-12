@@ -2,6 +2,18 @@ import type { Defeater } from "@/lib/reasoning/argument";
 
 export const defeaters: Defeater[] = [
   {
+    id: "mnsclc-9la-control", target: { claim: "mnsclc-checkmate-9la-os" }, kind: "undercutting", status: "residual",
+    statement: "CheckMate 9LA used chemotherapy alone as the control. It cannot establish a survival advantage over pembrolizumab plus chemotherapy.",
+    basis: { quote: { label: "CheckMate 9LA, final analysis, Patients and methods", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/40446626/",
+      text: "randomized to nivolumab plus ipilimumab with chemotherapy (n = 361) or chemotherapy (n = 358)." } },
+  },
+  {
+    id: "mnsclc-227-control", target: { claim: "mnsclc-checkmate-227-negative" }, kind: "undercutting", status: "residual",
+    statement: "The reported survival comparison was against chemotherapy alone. The separate nivolumab plus chemotherapy arm does not tell us how dual immunotherapy compares with pembrolizumab plus chemotherapy.",
+    basis: { quote: { label: "CheckMate 227, final analysis, Methods", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/43057628/",
+      text: "randomized to nivolumab plus ipilimumab, nivolumab alone (PD-L1 ≥1% only), nivolumab plus chemotherapy (PD-L1 <1% only), or chemotherapy alone." } },
+  },
+  {
     id: "mnsclc-egfr-common-control", target: { claim: "mnsclc-egfr-comparison" }, kind: "undercutting",
     statement: "Separate osimertinib control groups do not randomize the two combinations against each other. Comparing their hazard ratios cannot identify a superior regimen.",
     basis: { claim: "mnsclc-no-egfr-head-to-head" }, status: "open",

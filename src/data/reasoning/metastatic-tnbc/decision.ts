@@ -21,6 +21,7 @@ export const decisions: DecisionModelInput[] = [{
       intervention: ["pembrolizumab"], conflictsWith: ["mtnbc-pembro-sg"],
       argumentsFor: [
         { claim: "mtnbc-keynote-pfs", summary: "Adding pembrolizumab delayed progression." },
+        { claim: "mtnbc-keynote-355-asia-os", summary: "The Asian subgroup also favoured pembrolizumab. These patients contributed to the main analysis." },
         { claim: "mtnbc-keynote-os", summary: "Final follow-up showed longer survival at CPS ≥10." },
       ],
       argumentsAgainst: [{ claim: "mtnbc-ascent-04-pfs", summary: "Changing the chemotherapy partner to sacituzumab prolonged progression-free survival." }],
@@ -56,14 +57,20 @@ export const decisions: DecisionModelInput[] = [{
       id: "mtnbc-talazoparib", label: "Talazoparib for an inherited BRCA variant", appliesTo: brca,
       intervention: ["talazoparib"], conflictsWith: ["mtnbc-olaparib"], uncertainties: [parpQuestion],
       argumentsFor: [{ claim: "mtnbc-embraca-pfs", summary: "Delayed progression in the broader HER2-negative trial." }],
-      argumentsAgainst: [{ claim: "mtnbc-embraca-os", summary: "Final survival analysis was inconclusive." }],
+      argumentsAgainst: [
+        { claim: "mtnbc-embraca-os-interim", summary: "The interim analysis left a survival benefit uncertain." },
+        { claim: "mtnbc-embraca-os", summary: "The final analysis of the same trial remained inconclusive." },
+      ],
     },
     {
       id: "mtnbc-later-sg", label: "Sacituzumab govitecan after prior treatment (ASCENT)", appliesTo: later, intervention: [sg],
       argumentsFor: [
         { claim: "mtnbc-ascent-pfs", summary: "Delayed progression in previously treated disease without brain metastases." },
         { claim: "mtnbc-ascent-os", summary: "Longer survival in that population. This comparison does not establish benefit from retreatment." },
+        { claim: "sacituzumab-metastatic-os", summary: "This is the same ASCENT survival comparison without brain metastases, limited to metastatic disease." },
+        { claim: "mtnbc-ascent-final-os", summary: "The final analysis also found longer survival across the trial, including people with brain metastases." },
       ],
+      argumentsAgainst: [{ claim: "mtnbc-ascent-final-trop2", summary: "The exploratory analysis did not establish Trop-2 expression as a way to select patients." }],
       uncertainties: [alternating],
     },
     {

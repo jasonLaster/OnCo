@@ -2,6 +2,16 @@ import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { CM548, INITIAL, M, MAINTENANCE, OLDER, OLDER_M, OLDER_U, U } from "./situations";
 
 const reason = (claim: string, summary: string) => ({ claim: `gbm-${claim}`, summary });
+const singleAgentSurvival = [
+  reason("noa-os", "Overall, dose-dense temozolomide met the NOA-08 survival criterion for noninferiority to radiation."),
+  reason("nordic-os", "The Nordic trial found no clear survival difference between temozolomide and short-course radiation alone."),
+];
+const combinedTreatment = [
+  reason("stupp", "Adding temozolomide to conventional radiation prolonged survival compared with radiation alone."),
+  reason("hegi-interaction", "The tissue analysis could not establish a difference in that benefit by MGMT status."),
+  reason("perry-os", "Adding temozolomide to short-course radiation prolonged survival in older patients overall."),
+  reason("perry-interaction", "CE.6 also left the difference in benefit by MGMT status uncertain."),
+];
 const tmz = ["temozolomide"];
 // Fitness is judged separately from age. The discussion labels preserve trial criteria that
 // the shared fitness categories cannot express, including Karnofsky thresholds.
@@ -28,15 +38,31 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "tmz-alone", label: "Discuss temozolomide alone if combined treatment is too burdensome",
       appliesTo: { ...OLDER_M, treatmentFitness: ["less-fit"] }, intervention: tmz,
-      argumentsFor: [reason("single", "The guideline includes this option for methylated tumours."), reason("noa-m", "Event-free survival favoured temozolomide over radiation alone.")],
-      argumentsAgainst: [reason("perry-m", "Combined treatment helped compared with short-course radiation alone. CE.6 did not compare it with temozolomide alone.")],
+      argumentsFor: [
+        reason("single", "The guideline includes this option for methylated tumours."),
+        reason("noa-m", "Event-free survival favoured temozolomide over radiation alone."),
+        ...singleAgentSurvival,
+      ],
+      argumentsAgainst: [
+        ...combinedTreatment,
+        reason("hegi-m", "Survival favoured adding temozolomide to radiation in methylated tumours. This does not compare against temozolomide alone."),
+        reason("perry-m", "Combined treatment helped compared with short-course radiation alone. CE.6 did not compare it with temozolomide alone."),
+      ],
       conflictsWith: ["short", "rt-alone", "supportive"],
     },
     {
       id: "rt-alone", label: "Discuss radiation alone if combined treatment is too burdensome",
       appliesTo: { ...OLDER_U, treatmentFitness: ["less-fit"] },
-      argumentsFor: [reason("single", "The guideline includes radiation alone for unmethylated tumours."), reason("noa-u", "Event-free survival favoured radiation over temozolomide alone.")],
-      argumentsAgainst: [reason("perry-u", "The CE.6 subgroup leaves room for benefit from adding temozolomide.")],
+      argumentsFor: [
+        reason("single", "The guideline includes radiation alone for unmethylated tumours."),
+        reason("noa-u", "Event-free survival favoured radiation over temozolomide alone."),
+        ...singleAgentSurvival,
+      ],
+      argumentsAgainst: [
+        ...combinedTreatment,
+        reason("hegi-u", "The conventional radiation subgroup leaves a survival benefit from adding temozolomide uncertain."),
+        reason("perry-u", "The CE.6 subgroup leaves room for benefit from adding temozolomide."),
+      ],
       conflictsWith: ["short", "tmz-alone", "supportive"],
     },
     {

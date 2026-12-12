@@ -16,8 +16,27 @@ export const replace = { intervention: ["nivolumab"], comparator: tmz, comparato
 export const add = { intervention: ["nivolumab", ...tmz], comparator: tmz, comparatorKind: "placebo" as const, regimen: "nivolumab versus placebo with chemoradiation" };
 type Contrast = Pick<ResultBindingInput, "intervention" | "comparator" | "regimen" | "comparatorKind">;
 
+// Hegi, https://pubmed.ncbi.nlm.nih.gov/15758010/ and the pooled CE.6, NOA-08
+// and Nordic methods, https://pmc.ncbi.nlm.nih.gov/articles/PMC11449086/.
+// Keep the original trial classifications, without applying the reanalysis cutoff.
+const hegi = "MGMT promoter methylation-specific PCR";
+const quantitative = "Central MGMT promoter quantitative methylation-specific PCR";
+const checkpoint = "Central MGMT promoter methylation-specific PCR";
+export const mgmtAssays: Partial<Record<string, string>> = {
+  "hegi-prognosis": hegi, "hegi-m": hegi, "hegi-u": hegi, "hegi-interaction": hegi,
+  "perry-m": quantitative, "perry-u": quantitative, "perry-interaction": quantitative,
+  "noa-m": quantitative, "noa-u": quantitative,
+  "nordic-marker": quantitative, "nordic-tmz": quantitative, "nordic-rt": quantitative,
+  // CheckMate 498 and 548, https://pmc.ncbi.nlm.nih.gov/articles/PMC9825306/
+  // and https://pmc.ncbi.nlm.nih.gov/articles/PMC9629431/
+  "cm498-os": checkpoint, "cm498-pfs": checkpoint, "cm548-os": checkpoint, "cm548-pfs": checkpoint,
+  // CeTeG/NOA-09 central testing, https://pmc.ncbi.nlm.nih.gov/articles/PMC13612688/
+  "ceteg-os": "Central MGMT promoter methylation-specific real-time PCR",
+  "ceteg-tox": "Central MGMT promoter methylation-specific real-time PCR",
+};
+
 const bind = (id: string, population: Situation, contrast: Contrast, endpoint: ResultBindingInput["endpoint"] = "overall-survival"): ResultBindingInput =>
-  ({ result: `gbm-${id}`, population, ...contrast, endpoint });
+  ({ result: `gbm-${id}`, population, assay: mgmtAssays[id], ...contrast, endpoint });
 
 // NOA-08 also admitted anaplastic astrocytoma. The wider cancer label triggers a note on each line.
 const mixed = (s: Situation): Situation => ({ ...s, cancer: "brain-tumours" });

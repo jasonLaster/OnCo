@@ -63,6 +63,6 @@ export const bindings: ResultBindingInput[] = [
   ...psmafore(PSMA_BEFORE_TAXANE, rpfs, "psmafore-rpfs-primary", "psmafore-rpfs-updated"),
   ...psmafore(PSMA_BEFORE_TAXANE, os, "psmafore-os-final", "psmafore-os-crossover-adjusted"),
   ...therap(THERAP, "psa-response", "therap-psa-response"),
-  ...therap(THERAP, os, "therap-os-rmst"),
+  ...therap(THERAP, os, "therap-os-rmst", "therap-os-hr"),
   ...therap(THERAP, ae, "therap-grade3-4-ae"),
 ];

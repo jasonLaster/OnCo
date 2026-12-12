@@ -35,6 +35,10 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "icon7-os-hr-itt",
+   "cohort": "icon7-itt",
+   "timeOrigin": "randomization",
+   "hazards": "non-proportional",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -160,6 +164,10 @@
    }
   },
   {
+   "id": "icon7-os-hr-high",
+   "cohort": "icon7-high",
+   "timeOrigin": "randomization",
+   "hazards": "non-proportional",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -291,6 +299,10 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "icon7-pfs-hr-itt",
+   "cohort": "icon7-itt",
+   "timeOrigin": "randomization",
+   "hazards": "non-proportional",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
@@ -413,6 +425,10 @@
    }
   },
   {
+   "id": "icon7-pfs-hr-high",
+   "cohort": "icon7-high",
+   "timeOrigin": "randomization",
+   "hazards": "non-proportional",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",

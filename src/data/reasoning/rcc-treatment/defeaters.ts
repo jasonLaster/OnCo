@@ -10,6 +10,12 @@ const ON = "2026-12-11";
 
 export const defeaters: Defeater[] = [
   {
+    id: "rcc-cm214-after-adjuvant-pd1", target: { claim: "rcc-1l-nivolumab-ipilimumab-os-intermediate-poor" }, kind: "undercutting", status: "residual",
+    statement: "CheckMate 214 estimates first-line survival in advanced disease. Applying that estimate after recurrence on or following adjuvant pembrolizumab is uncertain because prospective evidence after prior PD-1 blockade is limited.",
+    basis: { quote: { label: "SITC renal cell carcinoma guideline, version 3.0, recurrence after adjuvant pembrolizumab", checkedOn: ON, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13034276/",
+      text: "Unfortunately, at the time of guideline publication, there are limited prospective data to inform subsequent treatment options for these patients," } },
+  },
+  {
     id: "rcc-adjuvant-split-eligibility-and-regimen",
     target: { claim: "rcc-adj-checkpoint-class-dfs" },
     kind: "undercutting",

@@ -14,6 +14,7 @@ const options: DecisionOptionInput[] = [
     appliesTo: EGFR, intervention: arms.flaura.intervention,
     argumentsFor: [
       argument("mnsclc-flaura-pfs", "Longer disease control than with gefitinib or erlotinib in adenocarcinoma."),
+      argument("mnsclc-flaura-os-early", "The earlier survival landmark came from the same FLAURA patients with immature follow-up."),
       argument("mnsclc-flaura-os", "Longer median survival than with the earlier inhibitors."),
       argument("mnsclc-flaura2-harm", "Fewer severe events than with added chemotherapy in non-squamous disease."),
       argument("mnsclc-mariposa-harm", "Fewer severe events than with amivantamab and lazertinib."),

@@ -12,11 +12,13 @@ export const arms = {
   mariposa: { intervention: ["amivantamab", "lazertinib"], comparator: ["osimertinib"] },
   alex: { intervention: ["alectinib"], comparator: ["crizotinib"] },
   crown: { intervention: ["lorlatinib"], comparator: ["crizotinib"] },
-  kn024: { intervention: ["pembrolizumab"], comparator: ["carboplatin", "cisplatin", "gemcitabine", "pemetrexed", "paclitaxel"], regimen: "pembrolizumab-vs-platinum-doublet" },
+  // KEYNOTE-024 methods, https://pmc.ncbi.nlm.nih.gov/articles/PMC7734005/
+  kn024: { assay: "PD-L1 IHC 22C3 pharmDx (TPS)", intervention: ["pembrolizumab"], comparator: ["carboplatin", "cisplatin", "gemcitabine", "pemetrexed", "paclitaxel"], regimen: "pembrolizumab-vs-platinum-doublet" },
   kn189: { intervention: ["pembrolizumab", "pemetrexed", "carboplatin", "cisplatin"], comparator: ["pemetrexed", "carboplatin", "cisplatin"], regimen: "add-pembrolizumab-to-pemetrexed-and-either-platinum" },
   kn407: { intervention: ["pembrolizumab", "carboplatin", "paclitaxel", "nab-paclitaxel"], comparator: ["carboplatin", "paclitaxel", "nab-paclitaxel"], regimen: "add-pembrolizumab-to-carboplatin-and-either-taxane" },
   persee: { intervention: ["pembrolizumab", "carboplatin", "cisplatin", "pemetrexed", "paclitaxel"], comparator: ["pembrolizumab"], regimen: "add-histology-specific-platinum-doublet" },
-  cm227: { intervention: ["nivolumab", "ipilimumab"], comparator: doublets227, regimen: "dual-immunotherapy-vs-platinum-doublet" },
+  // SITC lung guideline, https://pmc.ncbi.nlm.nih.gov/articles/PMC9157337/
+  cm227: { assay: "PD-L1 IHC 28-8 pharmDx (tumour cells)", intervention: ["nivolumab", "ipilimumab"], comparator: doublets227, regimen: "dual-immunotherapy-vs-platinum-doublet" },
   cm9la: { intervention: ["nivolumab", "ipilimumab", ...doublets9la], comparator: doublets9la, regimen: "dual-immunotherapy-plus-two-cycles-vs-four-cycles" },
 };
 

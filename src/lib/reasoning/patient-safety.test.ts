@@ -12,6 +12,7 @@ import {
   SAFETY_DIMENSIONS, SAFETY_GATES, safetyRegimens, TOPICAL_OPTIONS, topicalDrugs, unreadFactsFor,
   BLEEDING_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CYTOTOXIC, HEART_FAILURE_BOXED, implausibleQtcMs, measuredQtcMs,
   BLEEDING_HIGH_RISK_EXTRA, BLEEDING_HIGH_RISK_LABELLED, MITOMYCIN_RENAL_BASIS, VORASIDENIB_HEPATIC_BASIS,
+  BTK_INHIBITORS, HEPZATO_BASIS, IBRUTINIB_HEPATIC_BASIS, optionProcedures,
 } from "./patient-safety";
 import { COMBINATION_IDS, NON_DRUG_IDS, RADIOTHERAPY_PREGNANCY_BASIS } from "./reproductive-safety";
 import { interventionDrugs, interventionKey, STRATEGY_COMPONENTS } from "./intervention";
@@ -1556,5 +1557,117 @@ describe("Wave 21C: the labels that warn of severe or fatal haemorrhage", () => 
     const a = w19Board(ids[0], { bleedingRisk: ["high"] }).row.safety.find(x => x.gate === "bleeding-high-risk");
     expect(a).toMatchObject({ severity: "warning", dimension: "bleedingRisk" });
     expect(a!.drugs).toContain("bevacizumab");
+  });
+});
+
+describe("Wave 22D: ibrutinib's hepatic dosing, the HEPZATO KIT, and a prophylactic anticoagulant with a BTK inhibitor", () => {
+  const w22Alerts = (id: string, facts: Record<string, unknown>, gate: string) => w19Board(id, facts).row.safety.filter(a => a.gate === gate);
+  // No schema dimension or option id in what the board prints (Eval v9, v9-no-internal-ids-on-board).
+  const noIds = /\b(?:hepaticFunction|varicesBleedingRisk|bleedingRisk|cardiacFunction|cnsMetastasisStatus)\b|\bum-[a-z]|\bwm-[a-z]/;
+
+  it("holds ibrutinib in severe hepatic impairment and warns with the label's doses otherwise, quoting the Imbruvica label", () => {
+    for (const id of ["wm-ibrutinib", "wm-ibrutinib-rituximab"]) {
+      const severe = w19Board(id, { hepaticFunction: ["severely-impaired"] });
+      const [a, ...rest] = severe.row.safety.filter(x => x.gate === "ibrutinib-hepatic");
+      expect(rest, id).toEqual([]);
+      expect(a, id).toMatchObject({ severity: "hold", dimension: "hepaticFunction", drugs: ["ibrutinib"], deferredToModel: false });
+      expect(a.detail, id).toMatch(/avoid ibrutinib in severe \(Child-Pugh C\) hepatic impairment/);
+      expect(severe.board.contraindicated.find(c => c.option === id)?.severity, id).toBe("hold");
+      const [m] = w22Alerts(id, { hepaticFunction: ["moderately-impaired"] }, "ibrutinib-hepatic");
+      expect(m, id).toMatchObject({ severity: "warning", drugs: ["ibrutinib"] });
+      expect(m.detail, id).toMatch(/140 mg daily in Child-Pugh A and 70 mg daily in Child-Pugh B/);
+      expect(m.detail + m.basis, id).not.toMatch(noIds);
+      expect(w22Alerts(id, { hepaticFunction: ["adequate"] }, "ibrutinib-hepatic"), id).toEqual([]);
+    }
+    // Only ibrutinib's label is read here; zanubrutinib is not gated on it.
+    expect(w22Alerts("wm-zanubrutinib", { hepaticFunction: ["severely-impaired"] }, "ibrutinib-hepatic")).toEqual([]);
+    for (const q of [
+      "Avoid use of IMBRUVICA in patients with severe hepatic impairment (Child-Pugh class C).",
+      "Reduce the recommended dose when administering IMBRUVICA to patients with mild or moderate hepatic impairment (Child-Pugh class A and B).",
+      "The recommended dosage is 140 mg daily for patients with mild hepatic impairment (Child-Pugh class A).",
+      "The recommended dosage is 70 mg daily for patients with moderate hepatic impairment (Child-Pugh class B).",
+    ]) expect(IBRUTINIB_HEPATIC_BASIS).toContain(q);
+    expect(IBRUTINIB_HEPATIC_BASIS).toContain("0dfd0279-ff17-4ea9-89be-9803c71bab44");
+  });
+
+  it("reads the HEPZATO KIT's contraindications on melphalan by percutaneous hepatic perfusion, by procedure and not by option id", () => {
+    const uveal = model("uveal-melanoma-decision");
+    const perfusion = uveal.options.filter(o => optionProcedures(o).includes("percutaneous-hepatic-perfusion")).map(o => o.id).sort();
+    expect(perfusion).toEqual(["um-perfusion-after-treatment", "um-perfusion-alone", "um-perfusion-ipilimumab-nivolumab"]);
+    const cases: [Record<string, string[]>, string, "contraindicated" | "hold"][] = [
+      [{ hepaticFunction: ["severely-impaired"] }, "hepatic-perfusion-liver", "hold"],
+      [{ varicesBleedingRisk: ["untreated-high-risk-or-recent-bleed"] }, "hepatic-perfusion-varices", "contraindicated"],
+      [{ varicesBleedingRisk: ["unscreened"] }, "hepatic-perfusion-varices", "hold"],
+      [{ anticoagulation: ["therapeutic"] }, "hepatic-perfusion-anticoagulation", "hold"],
+      [{ bleedingRisk: ["high"] }, "hepatic-perfusion-bleeding", "hold"],
+      [{ cardiacFunction: ["lvef-reduced"] }, "hepatic-perfusion-cardiac", "hold"],
+      [{ cnsMetastasisStatus: ["active-untreated"] }, "hepatic-perfusion-cns", "contraindicated"],
+      [{ cnsMetastasisStatus: ["active-progressing"] }, "hepatic-perfusion-cns", "contraindicated"],
+      [{ cnsMetastasisStatus: ["leptomeningeal"] }, "hepatic-perfusion-cns", "hold"],
+    ];
+    for (const id of perfusion) {
+      for (const [facts, gate, severity] of cases) {
+        const { board, row } = w19Board(id, facts);
+        const [a, ...rest] = row.safety.filter(x => x.gate === gate);
+        expect(rest, `${id} ${gate}`).toEqual([]);
+        expect(a, `${id} ${gate}`).toMatchObject({ severity, drugs: ["melphalan"], deferredToModel: false });
+        expect(a.detail, `${id} ${gate}`).toMatch(/HEPZATO KIT label/);
+        expect(a.detail + a.basis, `${id} ${gate}`).not.toMatch(noIds);
+        expect(board.contraindicated.find(c => c.option === id)?.severity, `${id} ${gate}`).toBe(severity);
+      }
+      // What the label does not contraindicate is left alone.
+      for (const facts of [{ anticoagulation: ["prophylactic"] }, { bleedingRisk: ["standard"] }, { cnsMetastasisStatus: ["stable-treated"] },
+        { varicesBleedingRisk: ["screened-and-managed"] }, { hepaticFunction: ["adequate"] }, { cardiacFunction: ["lvef-preserved"] }]) {
+        expect(w19Board(id, facts).row.safety.filter(x => x.gate.startsWith("hepatic-perfusion-")), `${id} ${JSON.stringify(facts)}`).toEqual([]);
+      }
+    }
+    // Isolated hepatic perfusion gives melphalan in an open operation without the kit; the kit's label does not speak for it.
+    for (const [facts] of cases) expect(w19Board("um-isolated-perfusion", facts).row.safety.filter(x => x.gate.startsWith("hepatic-perfusion-"))).toEqual([]);
+  });
+
+  it("asks for cytokine release syndrome monitoring before tebentafusp, from the Kimmtrak boxed warning", () => {
+    for (const id of ["um-tebentafusp", "um-tebentafusp-later"]) {
+      const s = w19Board(id).row.requiredScreens.find(x => (x.dimension as string) === "crsMonitoring")!;
+      expect(s, id).toBeDefined();
+      expect(s.drugs, id).toEqual(["tebentafusp"]);
+      expect(s.detail, id).toMatch(/first three infusions .* at least 16 hours .* cytokine release syndrome \(CRS\)/);
+      expect(s.basis, id).toContain("Monitor for at least 16 hours following first three infusions and then as clinically indicated");
+      expect(s.sources, id).toEqual(["https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=24a49f57-d2fc-4ffe-9eb1-fe0460c6b067"]);
+      // A standing precaution: it never changes the verdict or excludes the option.
+      expect(w19Board(id).board.contraindicated.some(c => c.option === id), id).toBe(false);
+    }
+  });
+
+  it("quotes the HEPZATO KIT label verbatim", () => {
+    for (const q of [
+      "Severe peri-procedural complications including hemorrhage, hepatocellular injury, and thromboembolic events may occur via hepatic intra-arterial administration of HEPZATO.",
+      "Active intracranial metastases or brain lesions with a propensity to bleed",
+      "Liver failure, portal hypertension, or known varices at risk for bleeding",
+      "Uncorrectable coagulopathy",
+      "worsening or new-onset congestive heart failure",
+      "Discontinue anticoagulation with warfarin or other oral anticoagulants prior to the procedure; resume when hemostasis has been restored after the procedure, provided no bleeding complications have been observed.",
+    ]) expect(HEPZATO_BASIS).toContain(q);
+    expect(HEPZATO_BASIS).toContain("4f83c8f7-4cc0-4219-88d5-7cfddce91198");
+  });
+
+  it("warns on a prophylactic anticoagulant with each BTK inhibitor, not with pacritinib, and leaves a treatment dose to the therapeutic gate", () => {
+    for (const drug of BTK_INHIBITORS) {
+      const ids = w19Giving(drug);
+      expect(ids.length, drug).toBeGreaterThan(0);
+      const [a, ...rest] = w22Alerts(ids[0], { anticoagulation: ["prophylactic"] }, "bleeding-anticoagulation-prophylactic");
+      expect(rest, drug).toEqual([]);
+      expect(a, drug).toMatchObject({ severity: "warning", dimension: "anticoagulation", drugs: expect.arrayContaining([drug]) });
+      expect(a.detail, drug).toMatch(/do not limit that to a treatment dose/);
+      expect(w22Alerts(ids[0], { anticoagulation: ["therapeutic"] }, "bleeding-anticoagulation-prophylactic"), drug).toEqual([]);
+      expect(w22Alerts(ids[0], { anticoagulation: ["prophylactic", "therapeutic"] }, "bleeding-anticoagulation-prophylactic"), drug).toEqual([]);
+      expect(w22Alerts(ids[0], { anticoagulation: ["none"] }, "bleeding-anticoagulation-prophylactic"), drug).toEqual([]);
+      // A warning, never an exclusion.
+      expect(w19Board(ids[0], { anticoagulation: ["prophylactic"] }).board.contraindicated.some(c => c.option === ids[0]), drug).toBe(false);
+    }
+    const pacritinib = w19Giving("pacritinib")[0];
+    expect(w22Alerts(pacritinib, { anticoagulation: ["prophylactic"] }, "bleeding-anticoagulation-prophylactic")).toEqual([]);
+    const gate = SAFETY_GATES.find(x => x.id === "bleeding-anticoagulation-prophylactic")!;
+    expect(gate.basis).toContain("Use of either anticoagulant or antiplatelet agents concomitantly with IMBRUVICA increases the risk of major hemorrhage.");
+    expect(gate.basis).not.toContain("VONJO");
   });
 });

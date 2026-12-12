@@ -4,7 +4,7 @@ import { optionSituations } from "@/lib/reasoning/decision";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import {
   ANTHRACYCLINES, BLEEDING_HIGH_RISK_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC,
-  REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs, safetyRegimens, unreadFactsFor,
+  REGIMEN_COMPONENTS, SAFETY_GATES, BTK_INHIBITORS, HEPATIC_DELIVERY_PROCEDURES, contraindicationAlertsFor, optionDrugs, optionProcedures, safetyRegimens, unreadFactsFor,
 } from "@/lib/reasoning/patient-safety";
 import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
 import {
@@ -13,7 +13,7 @@ import {
 } from "@/lib/reasoning/reproductive-safety";
 import { DIMENSIONS, type Situation } from "@/lib/reasoning/situation";
 import {
-  DRUG_LISTS_LITE, RADIOTHERAPY_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, radiotherapyItemsLite, safetyAlertsLite,
+  DRUG_LISTS_LITE, RADIOTHERAPY_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, proceduresLite, radiotherapyItemsLite, safetyAlertsLite,
   safetyRegimensLite, safetyTogglesFor, STANDARD_SAFETY_TOGGLES, type SafetyOptionLite,
 } from "./ReasoningWorkbenchSafety";
 
@@ -94,7 +94,8 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
       shown += toggles.length;
       for (const t of STANDARD_SAFETY_TOGGLES) {
         const acting = SAFETY_GATES.filter((x) => x.dimension === t.dimension);
-        const gives = m.options.some((o) => safetyRegimens(o).some((drugs) => acting.some((x) => x.match(drugs))));
+        // The HEPZATO KIT gate reads the option's procedure beside its drugs (Wave 22D).
+        const gives = m.options.some((o) => safetyRegimens(o).some((drugs) => acting.some((x) => x.match(drugs, { cancer: m.situation.cancer, procedures: optionProcedures(o) }))));
         const patient = { ...m.situation, [t.dimension]: [t.values[t.values.length - 1].value] } as Situation;
         const unread = unreadFactsFor(m, patient, parents).map((f) => f.dimension as string);
         expect(unreadDimensionsLite(options.map((o) => o.branches as never), m.situation as never, patient as never, parents), `${m.id} ${t.dimension}`).toEqual(unread);
@@ -256,5 +257,83 @@ describe("workbench safety: the Wave 21C gates mirror the engine", () => {
     const o: SafetyOptionLite = { id: "test", intervention: ["optune", "gemcitabine"], branches: [situation] };
     const found = safetyAlertsLite([o], situation, { ...situation, pregnancyStatus: ["pregnant"] }, parents).flatMap((a) => a.drugs);
     expect(found).toEqual(["gemcitabine"]);
+  });
+});
+
+describe("workbench safety: the Wave 22D gates mirror the engine", () => {
+  const uveal = decisionModels.find((m) => m.id === "uveal-melanoma-decision")!;
+  const perfusion = uveal.options.filter((o) => optionProcedures(o).some((p) => HEPATIC_DELIVERY_PROCEDURES.includes(p))).map((o) => o.id).sort();
+  const pick = (a: { option: string; gate: string; severity: string; drugs: string[]; deferredToModel: boolean }) =>
+    ({ option: a.option, gate: a.gate, severity: a.severity, drugs: sorted(a.drugs), deferredToModel: a.deferredToModel });
+
+  it("copies the BTK and hepatic delivery lists, and reads procedures as the engine does", () => {
+    expect(sorted(DRUG_LISTS_LITE.btk)).toEqual(sorted(BTK_INHIBITORS));
+    expect(sorted(DRUG_LISTS_LITE.hepaticDeliveryProcedures)).toEqual(sorted(HEPATIC_DELIVERY_PROCEDURES));
+    for (const m of decisionModels) for (const o of m.options) expect(proceduresLite(o.intervention.map(interventionKey)), o.id).toEqual(optionProcedures(o));
+    // Three percutaneous perfusion options; isolated hepatic perfusion is an operation without the kit.
+    expect(perfusion).toEqual(["um-perfusion-after-treatment", "um-perfusion-alone", "um-perfusion-ipilimumab-nivolumab"]);
+    expect(optionDrugs(uveal.options.find((o) => o.id === "um-isolated-perfusion")!)).toContain("melphalan");
+  });
+
+  it("holds percutaneous hepatic perfusion on a reduced ejection fraction, therapeutic anticoagulation or a high bleeding risk, as the engine does", () => {
+    const cases = [["cardiacFunction", "lvef-reduced", "hepatic-perfusion-cardiac"], ["anticoagulation", "therapeutic", "hepatic-perfusion-anticoagulation"], ["bleedingRisk", "high", "hepatic-perfusion-bleeding"]] as const;
+    for (const [dimension, value, gate] of cases) {
+      const patient = { ...uveal.situation, [dimension]: [value] } as Situation;
+      const server = contraindicationAlertsFor(g, uveal, patient).filter((a) => a.gate === gate).map(pick);
+      const lite = safetyAlertsLite(liteOptions(uveal), uveal.situation as never, patient as never, parents).filter((a) => a.gate === gate).map(pick);
+      expect(server.map((a) => a.option).sort(), gate).toEqual(perfusion);
+      for (const a of server) expect(a, gate).toMatchObject({ severity: "hold", drugs: ["melphalan"], deferredToModel: false });
+      expect(lite, gate).toEqual(server);
+    }
+    expect(safetyTogglesFor(liteOptions(uveal), uveal.situation as never, parents).map((t) => t.dimension))
+      .toEqual(expect.arrayContaining(["cardiacFunction", "anticoagulation", "bleedingRisk"]));
+  });
+
+  it("raises the new anticoagulation and bleeding gates exactly where the engine does, on every model", () => {
+    const gates = new Set(["bleeding-anticoagulation-prophylactic", "hepatic-perfusion-anticoagulation", "hepatic-perfusion-bleeding"]);
+    let fired = 0;
+    for (const m of decisionModels) {
+      const options = liteOptions(m);
+      for (const facts of [{ anticoagulation: ["prophylactic"] }, { anticoagulation: ["therapeutic"] }, { bleedingRisk: ["high"] }]) {
+        const patient = { ...m.situation, ...facts } as Situation;
+        const server = contraindicationAlertsFor(g, m, patient).filter((a) => gates.has(a.gate)).map(pick);
+        const lite = safetyAlertsLite(options, m.situation as never, patient as never, parents).filter((a) => gates.has(a.gate)).map(pick);
+        expect(lite, `${m.id} ${JSON.stringify(facts)}`).toEqual(server);
+        fired += lite.length;
+      }
+    }
+    expect(fired).toBeGreaterThan(5);
+  });
+
+  it("warns on a prophylactic dose with a BTK inhibitor, and leaves a treatment dose and pacritinib to the other gate", () => {
+    const situation = { cancer: "cll" };
+    const o: SafetyOptionLite = { id: "test", intervention: ["ibrutinib", "pacritinib"], branches: [situation] };
+    const at = (anticoagulation: string[]) => safetyAlertsLite([o], situation, { ...situation, anticoagulation }, parents).map((a) => [a.gate, a.severity, a.drugs]);
+    expect(at(["prophylactic"])).toEqual([["bleeding-anticoagulation-prophylactic", "warning", ["ibrutinib"]]]);
+    expect(at(["therapeutic"])).toEqual([["bleeding-anticoagulation", "warning", ["ibrutinib", "pacritinib"]]]);
+    expect(at(["prophylactic", "therapeutic"])).toEqual([["bleeding-anticoagulation", "warning", ["ibrutinib", "pacritinib"]]]);
+    expect(at(["none"])).toEqual([]);
+    expect(SAFETY_TOGGLES.find((t) => t.dimension === "anticoagulation")!.values.map((v) => v.value)).toEqual(["prophylactic", "therapeutic"]);
+  });
+
+  it("holds iodine-125 plaque brachytherapy for a pregnant patient, in the browser as on the server, however it is written", () => {
+    const plaque = uveal.options.find((o) => o.id === "um-plaque-brachytherapy")!;
+    const patient = { ...optionSituations(plaque)[0], pregnancyStatus: ["pregnant"] } as Situation;
+    const server = contraindicationAlertsFor(g, uveal, patient).filter((a) => a.option === plaque.id && a.gate === "pregnancy-radiotherapy").map(pick);
+    const lite = safetyAlertsLite(liteOptions(uveal), uveal.situation as never, patient as never, parents).filter((a) => a.option === plaque.id).map(pick);
+    expect(server).toEqual([{ option: plaque.id, gate: "pregnancy-radiotherapy", severity: "hold", drugs: ["iodine-125-plaque-brachytherapy"], deferredToModel: false }]);
+    expect(lite).toEqual(server);
+    for (const keys of [["radiotherapy:iodine-125-plaque-brachytherapy"], ["procedure:plaque-brachytherapy"], ["strategy:ocular-plaque-brachytherapy"]]) {
+      expect(radiotherapyItemsLite(keys), keys[0]).toEqual(radiotherapyItems(keys));
+      expect(radiotherapyItems(keys).length, keys[0]).toBe(1);
+    }
+    expect(radiotherapyItems(["procedure:enucleation", "procedure:percutaneous-hepatic-perfusion"])).toEqual([]);
+  });
+
+  it("holds tebentafusp in pregnancy on its own label's fetal-harm sentence", () => {
+    const situation = { cancer: "uveal-melanoma" };
+    const o: SafetyOptionLite = { id: "test", intervention: ["tebentafusp"], branches: [situation] };
+    expect(safetyAlertsLite([o], situation, { ...situation, pregnancyStatus: ["pregnant"] }, parents).map((a) => [a.gate, a.severity, a.drugs]))
+      .toEqual([["pregnancy-fetal-harm", "hold", ["tebentafusp"]]]);
   });
 });

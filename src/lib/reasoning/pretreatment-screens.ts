@@ -31,7 +31,7 @@ import { cancerRelation, type AtomicValues, type Dimension, type Situation } fro
 
 /** A test the label asks for before the first dose that no Situation dimension records, so no statement clears it. */
 export type UnstatedTest = "thiamineLevel";
-type Precaution = "pemetrexedSupplementation" | "tumourLysisRisk";
+type Precaution = "pemetrexedSupplementation" | "tumourLysisRisk" | "crsMonitoring";
 export type ScreenDimension = Dimension | UnstatedTest | Precaution;
 
 export type ScreenRule = {
@@ -113,6 +113,13 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
     },
     basis: "The Venclexta label calls for TLS risk assessment and prevention before the first dose. The dose increases gradually on a schedule that depends on the disease and treatment combination (DailyMed, sections 2.1 to 2.4).",
     sources: [dailymed("b118a40d-6b56-cee3-10f6-ded821a97018")],
+  },
+  {
+    // Wave 22D: the Kimmtrak boxed warning, a standing precaution rather than a test result.
+    dimension: "crsMonitoring", test: "monitoring for cytokine release syndrome (CRS) after the first three infusions", drugs: ["tebentafusp"],
+    precaution: () => "Before tebentafusp, plan the first three infusions in an appropriate healthcare setting, with monitoring for at least 16 hours after each and immediate access to medications and resuscitative equipment to manage cytokine release syndrome (CRS).",
+    basis: "The Kimmtrak label carries a boxed warning: \"Cytokine Release Syndrome (CRS), which may be serious or life-threatening, occurred in patients receiving KIMMTRAK. Monitor for at least 16 hours following first three infusions and then as clinically indicated\". It says (2.2): \"Administer the first three infusions of KIMMTRAK in an appropriate healthcare setting by intravenous infusion over 15-20 minutes. Monitor patients during the infusion and for at least 16 hours after the infusion is complete.\" and (5.1): \"Ensure that healthcare providers administering KIMMTRAK have immediate access to medications and resuscitative equipment to manage CRS.\" (DailyMed, read 2026-12-12).",
+    sources: [dailymed("24a49f57-d2fc-4ffe-9eb1-fe0460c6b067")],
   },
   {
     dimension: "thiamineLevel", test: "thiamine (vitamin B1) level", drugs: ["fedratinib"],

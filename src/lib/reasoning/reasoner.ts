@@ -365,6 +365,15 @@ export type OptionPair = {
    * so the doublet's longer follow-up cannot rank it above the triplet. Omitted when no claim favours either.
    */
   favours?: string[];
+  /**
+   * The options of a head-to-head pair that a safety claim comparing the same two interventions favours, read as
+   * `favours` reads effect claims (Wave 22D). It never makes a pair head to head and is never among `claims`, which
+   * stay comparative effect claims. An option a safety claim favours is not dominated by the other option unless an
+   * effect claim favours that other option: ASPEN found less atrial fibrillation with zanubrutinib and less
+   * neutropenia with ibrutinib, and no significant difference in response, so neither outranks the other on the
+   * certainty of one side effect. Omitted when no safety claim favours either.
+   */
+  safetyFavours?: string[];
 };
 
 /**
@@ -453,14 +462,15 @@ export function sharedSituations(a: DecisionOption, b: DecisionOption, cancerPar
  * patient, in people both options apply to (`shared`). A claim resting only on `cross-trial` indirect lines (two
  * separate trials sharing a common control, such as FLAURA2 and MARIPOSA against osimertinib, or ALEX and CROWN against
  * crizotinib) is not head-to-head evidence, and neither is a claim whose population shares nobody with `shared`: ESOPEC
- * compared FLOT with CROSS in adenocarcinoma, which does not set FLOT against CROSS for squamous cancer.
+ * compared FLOT with CROSS in adenocarcinoma, which does not set FLOT against CROSS for squamous cancer. `kind` "safety"
+ * gives the safety claims that compare the two the same way (`OptionPair.safetyFavours`).
  */
-function headToHead(g: ArgumentGraph, a: DecisionOption, b: DecisionOption, patient: Situation, shared: readonly Situation[]): string[] {
+function headToHead(g: ArgumentGraph, a: DecisionOption, b: DecisionOption, patient: Situation, shared: readonly Situation[], kind: "effect" | "safety" = "effect"): string[] {
   const ka = keySet(a.intervention), kb = keySet(b.intervention);
   const cited = [...new Set([a, b].flatMap(o => [...o.argumentsFor, ...o.argumentsAgainst].map(x => x.claim)))];
   return cited.filter(id => {
     const c = g.claims.get(id);
-    if (!c || c.kind !== "effect" || !c.intervention.length) return false;
+    if (!c || c.kind !== kind || !c.intervention.length) return false;
     // The intervention must be one option's before the claim can compare the two: the cheap test goes first.
     const ci = keySet(c.intervention);
     if (!((ka !== "" && ci === ka) || (kb !== "" && ci === kb))) return false;
@@ -491,14 +501,19 @@ export function pairFavours(a: DecisionOption, b: DecisionOption, claims: readon
 
 /**
  * Whether `winner`'s case is stronger than `loser`'s on every count (more certain for, no more certain against, no more
- * open), between options a claim compares head to head, and no head-to-head claim on the pair favours `loser`.
+ * open), between options a claim compares head to head, and no head-to-head claim on the pair favours `loser`: no
+ * effect claim, and no safety claim unless an effect claim favours `winner` (`OptionPair.safetyFavours`). A side effect
+ * measured less often with one option is a trade-off, not a reason for the other to outrank it on the certainty of its
+ * own case.
  */
 export function dominates(
   winner: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties">,
   loser: Pick<OptionComparison, "id" | "strongestFor" | "strongestAgainst" | "openDefeaters" | "uncertainties">,
-  pair: Pick<OptionPair, "favours">,
+  pair: Pick<OptionPair, "favours" | "safetyFavours">,
 ): boolean {
-  return !(pair.favours ?? []).includes(loser.id)
+  const favours = pair.favours ?? [];
+  return !favours.includes(loser.id)
+    && (favours.includes(winner.id) || !(pair.safetyFavours ?? []).includes(loser.id))
     && tierIndex(winner.strongestFor) < tierIndex(loser.strongestFor)
     && tierIndex(winner.strongestAgainst) >= tierIndex(loser.strongestAgainst)
     && winner.openDefeaters.length <= loser.openDefeaters.length
@@ -553,7 +568,12 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
       }
       const claims = headToHead(g, model.options[i], model.options[j], patient, shared);
       const favours = pairFavours(model.options[i], model.options[j], claims);
-      pairs.push({ a: model.options[i].id, b: model.options[j].id, relation: claims.length ? "head-to-head" : "incomparable", claims, ...(favours.length ? { favours } : {}) });
+      // Safety claims comparing the two weigh only between options an effect claim already compares (Wave 22D).
+      const safetyFavours = claims.length ? pairFavours(model.options[i], model.options[j], headToHead(g, model.options[i], model.options[j], patient, shared, "safety")) : [];
+      pairs.push({
+        a: model.options[i].id, b: model.options[j].id, relation: claims.length ? "head-to-head" : "incomparable", claims,
+        ...(favours.length ? { favours } : {}), ...(safetyFavours.length ? { safetyFavours } : {}),
+      });
     }
   }
   const pairOf = (x: string, y: string) => pairs.find(p => p.relation === "head-to-head" && ((p.a === x && p.b === y) || (p.a === y && p.b === x)));

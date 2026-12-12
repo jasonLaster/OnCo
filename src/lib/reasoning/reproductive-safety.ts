@@ -151,6 +151,8 @@ export const DAILYMED_SETIDS: Readonly<Record<string, string>> = {
   "busulfan": "5cb9d285-1803-4a99-946a-d0b239b32df6", "melphalan": "69f55869-dc11-408e-8fc7-47634269a52c",
   "dactinomycin": "efe03d73-eb11-45ff-a3cb-09a540ed352f", "mitomycin": "9dd0e3f2-0938-4c57-8d09-040b5405b44f",
   "methyl-aminolevulinate": "d02af310-d097-4886-86e5-adcf6bca0533",
+  // Wave 22D, read on DailyMed on 2026-12-12 (Kimmtrak).
+  "tebentafusp": "24a49f57-d2fc-4ffe-9eb1-fe0460c6b067",
 };
 
 /** The sentence of each label that says the drug can, or may, cause fetal harm, in the label's words. */
@@ -272,6 +274,9 @@ export const FETAL_HARM_TEXT: Readonly<Record<string, string>> = {
   "busulfan": "Embryo-fetal Toxicity BUSULFEX can cause fetal harm when administered to a pregnant woman based on animal data.",
   "melphalan": "Embryo-Fetal Toxicity Based on its mechanism of action, Evomela can cause fetal harm when administered to a pregnant woman.",
   "dactinomycin": "Embryo-Fetal Toxicity Based on findings from animal studies and its mechanism of action, Dactinomycin for injection can cause fetal harm when administered to a pregnant woman.",
+  // Wave 22D, read on 2026-12-12: Kimmtrak's 5.4 Embryo-Fetal Toxicity section. The label says "may", and 8.1 adds that
+  // no animal reproductive studies were done.
+  "tebentafusp": "Embryo-Fetal Toxicity Based on the mechanism of action, KIMMTRAK may cause fetal harm when administered to a pregnant woman.",
 };
 
 /** Drugs whose label says the drug can, or may, cause fetal harm when given in pregnancy. */
@@ -351,7 +356,15 @@ export const COMBINATION_IDS: readonly string[] = [
 export const NON_DRUG_IDS: readonly string[] = ["optune"];
 
 /** What a caller knows about the option beyond its drugs. */
-export type ReproductiveContext = { optionId?: string };
+export type ReproductiveContext = {
+  optionId?: string;
+  /**
+   * The option's intervention keys (`interventionKey`), so that `reproductiveSafetyFindings` also reads the radiotherapy
+   * it gives (`radiotherapyItems`), which has no drug label (Wave 22D). `cancer` is the decision model's cancer.
+   */
+  interventionKeys?: readonly string[];
+  cancer?: string;
+};
 
 /** An option's drugs with any drug given by another route replaced by that route's label id (`ROUTE_LABELS`). */
 export function reproductiveDrugs(drugs: readonly string[], context?: ReproductiveContext): string[] {
@@ -468,7 +481,8 @@ export function pregnancyAlerts(drugs: readonly string[], patient: Patient, cont
   if (harmful.length) {
     out.push({
       gate: "pregnancy-fetal-harm", severity: "hold", dimension: "pregnancyStatus", values: values!, drugs: harmful,
-      detail: `the patient is pregnant and this option gives ${harmful.map(drugName).join(", ")}, which the US label says can cause fetal harm: not started until the pregnancy has been reviewed by the treating and obstetric teams`,
+      // Most labels say "can"; Efudex and Kimmtrak say "may" (Wave 22D), so the detail does not put words in their mouths.
+      detail: `the patient is pregnant and this option gives ${harmful.map(drugName).join(", ")}, which the US label says ${harmful.every(d => /\bcan cause fetal harm\b/.test(FETAL_HARM_TEXT[d])) ? "can" : "can or may"} cause fetal harm: not started until the pregnancy has been reviewed by the treating and obstetric teams`,
       basis: PREGNANCY_FETAL_HARM_BASIS,
       sources: harmful.map(d => labelSource(d, FETAL_HARM_TEXT[d])),
     });
@@ -527,12 +541,13 @@ export const PELVIC_RADIOTHERAPY_CANCERS: readonly string[] = ["anal"];
 
 /**
  * The radiotherapy an option gives, by its intervention keys (`interventionKey`): the id of each `radiotherapy:` item,
- * and of each strategy whose id has a word of `RADIOTHERAPY_WORDS`, without its qualifier. Whole words only: a
- * radioligand is not radiotherapy here.
+ * and of each strategy or procedure whose id has a word of `RADIOTHERAPY_WORDS`, without its qualifier. Whole words
+ * only: a radioligand is not radiotherapy here. A brachytherapy written as a procedure (a plaque sewn to the eye) is
+ * radiotherapy all the same (Wave 22D).
  */
 export function radiotherapyItems(keys: readonly string[]): string[] {
   return [...new Set(keys.flatMap(k => {
-    const m = /^(radiotherapy|strategy):([^()]+)/.exec(k);
+    const m = /^(radiotherapy|strategy|procedure):([^()]+)/.exec(k);
     if (!m) return [];
     return m[1] === "radiotherapy" || m[2].split("-").some(w => RADIOTHERAPY_WORDS.includes(w)) ? [m[2]] : [];
   }))];
@@ -640,15 +655,17 @@ export function fertilityCounselling(drugs: readonly string[], patient: Patient,
 /**
  * Every reproductive and CYP2D6 finding for one option's drugs and one patient. `pregnancyLabels` is filled only for a
  * patient stated pregnant: what each drug's label was read to say, so a drug with no fetal-harm sentence is told apart
- * from one nobody read.
+ * from one nobody read. With `context.interventionKeys` the radiotherapy the option gives is read too
+ * (`radiotherapyPregnancyAlerts`), so a caller holding only drugs and keys does not miss it (Wave 22D).
  */
 export function reproductiveSafetyFindings(drugs: readonly string[], patient: Patient, context?: ReproductiveContext): {
   alerts: ReproductiveAlert[]; counselling: FertilityPrompt[]; pregnancyLabels: PregnancyLabelReading[];
 } {
   const prompt = fertilityCounselling(drugs, patient, context);
   const pregnant = allAmong(stated(patient, "pregnancyStatus"), ["pregnant"]);
+  const radiotherapy = context?.interventionKeys ? radiotherapyPregnancyAlerts(radiotherapyItems(context.interventionKeys), patient, context.cancer) : [];
   return {
-    alerts: [...pregnancyAlerts(drugs, patient, context), ...cyp2d6Alerts(drugs, patient)], counselling: prompt ? [prompt] : [],
+    alerts: [...pregnancyAlerts(drugs, patient, context), ...radiotherapy, ...cyp2d6Alerts(drugs, patient)], counselling: prompt ? [prompt] : [],
     pregnancyLabels: pregnant ? pregnancyLabelReadings(drugs, context) : [],
   };
 }

@@ -189,7 +189,7 @@ function TrialStanding({ v, name }: { v: TrialReasoningView; name: string }) {
         </div>
       )}
       {v.supersessionChains.length > 0 && <div><h3 className="kicker mb-2">How the results were updated</h3><div className="space-y-3">{v.supersessionChains.map((c) => <Chain key={c.cuts[c.cuts.length - 1].resultId} chain={c} />)}</div></div>}
-      {n > 0 && <ClaimList title="Claims that cite this trial" claims={v.claims} cap={8} level={3} />}
+      {n > 0 && <ClaimList title="Claims that cite this trial" claims={v.claims} cap={5} level={3} />}
       {v.uncitedNullStrata.length > 0 && (
         <details className="card p-3">
           <summary className="cursor-pointer text-sm">Groups in this trial where the interval includes no effect, which the claims above do not cite <span className="tabular-nums text-muted">({v.uncitedNullStrata.length})</span></summary>

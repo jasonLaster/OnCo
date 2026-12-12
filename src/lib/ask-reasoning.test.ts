@@ -9,8 +9,8 @@ import { AskReasoningCard } from "@/components/AskReasoningCard";
 import { buildReasoningAskIndex, splitReasoningIndex, type ReasoningCorpus } from "./reasoning/ask-reasoning-build";
 import { realWorldCases } from "./reasoning/eval-real-world";
 import {
-  matchReasoningForQuestion, mergeReasoningShards, normalise, preparedTerms, scanTerms, selectReasoningShards, tokensOf,
-  type ReasoningAskIndex, type ReasoningCard,
+  matchReasoningForQuestion, mergeReasoningShards, namedStrata, normalise, preparedTerms, scanTerms, selectReasoningShards, stratumCuesOf, tokensOf,
+  type ReasoningAskIndex, type ReasoningCard, type ReasoningClaim,
 } from "./ask-reasoning";
 
 /**
@@ -582,7 +582,9 @@ describe("Wave 9C: a named trial, a choice between drugs, and what an absence cl
 
   it("a neoadjuvant regimen is answered from the claims before surgery, and quality of life only when asked for", () => {
     const card = must("Can carboplatin and docetaxel plus pembrolizumab replace KEYNOTE-522 for TNBC?");
-    for (const c of card.claims) expect(c.trials).toContain("keynote-522");
+    // The trial is what the regimen is measured against; its own claims about one of the drugs do not answer the question, and the
+    // claims that give the regimen asked about (the absence of a randomised trial, the single-arm trial of it) do.
+    for (const c of card.claims) expect(["carboplatin", "docetaxel", "pembrolizumab"].filter((d) => c.drugs.includes(d)).length, c.id).toBeGreaterThanOrEqual(2);
     expect(card.claims.some((c) => /quality of life|patient[- ]reported/i.test(c.statement))).toBe(false);
   });
 });
@@ -655,5 +657,135 @@ describe("Wave 9C: the index cut by cancer", () => {
       if (!partial.has(key)) partial.set(key, mergeReasoningShards(manifest, wanted.map((c) => shards[c])));
       expect(matchReasoningForQuestion(q, named, partial.get(key)!, { intent: a.intent }), q).toEqual(matchReasoningForQuestion(q, named, index, { intent: a.intent }));
     }
+  });
+});
+
+describe("the population a question names", () => {
+  // Claims reduced to what the cues are made from: their strata and the drugs they name.
+  const stub = (strata: Record<string, string[]>, drugs: string[] = []) => ({ strata, drugs } as unknown as ReasoningClaim);
+  const cues = stratumCuesOf([
+    stub({ pdl1TumourCells: ["below-1"] }), stub({ pdl1TumourCells: ["1-to-49", "50-or-more"] }),
+    stub({ nsclcHistology: ["non-squamous"] }), stub({ nsclcHistology: ["squamous"] }),
+    stub({ hrdStatus: ["hrd-positive"] }), stub({ hrdStatus: ["hrd-negative"] }), stub({ tumourBrca: ["wild-type"] }), stub({ esr1Mutation: ["wild-type"] }),
+    stub({ gbmAgeGroup: ["65-or-older"] }), stub({ gbmAgeGroup: ["under-65"] }), stub({ metastaticVolume: ["high"] }), stub({ metastaticVolume: ["low"] }),
+    stub({ imdcRisk: ["favorable", "intermediate", "poor"] }), stub({ neoadjuvantImmunotherapy: ["not-given"] }),
+    stub({ concurrentSystemicRt: ["capecitabine"] }, ["capecitabine"]), stub({ breastRtField: ["regional-nodal"] }),
+  ]);
+  const named = (q: string, intervention: string[] = []) => Object.fromEntries([...namedStrata(q, cues, intervention)].map(([d, v]) => [d, [...v].sort()]));
+
+  it("reads a stratum from its own words, in any of the ways a question writes it", () => {
+    expect(named("How did nivolumab and ipilimumab perform below 1% PD-L1?")).toEqual({ pdl1TumourCells: ["below-1"] });
+    expect(named("pembrolizumab in PD-L1 <1% disease")).toEqual({ pdl1TumourCells: ["below-1"] });
+    expect(named("pembrolizumab for PD-L1 ≥50%")).toEqual({ pdl1TumourCells: ["50-or-more"] });
+    expect(named("first-line pembrolizumab in nonsquamous NSCLC")).toEqual({ nsclcHistology: ["non-squamous"] });
+    expect(named("first-line pembrolizumab in non-squamous NSCLC")).toEqual({ nsclcHistology: ["non-squamous"] });
+    expect(named("olaparib in HRD-positive ovarian cancer")).toEqual({ hrdStatus: ["hrd-positive"] });
+    expect(named("olaparib in HRD+ ovarian cancer")).toEqual({ hrdStatus: ["hrd-positive"] });
+    expect(named("temozolomide for older people with glioblastoma")).toEqual({ gbmAgeGroup: ["65-or-older"] });
+    expect(named("temozolomide for elderly patients with glioblastoma")).toEqual({ gbmAgeGroup: ["65-or-older"] });
+    expect(named("temozolomide for younger adults with glioblastoma")).toEqual({ gbmAgeGroup: ["under-65"] });
+    expect(named("Did nivolumab help favourable-risk RCC?")).toEqual({ imdcRisk: ["favorable"] });
+    expect(named("capecitabine in residual TNBC without immunotherapy")).toEqual({ neoadjuvantImmunotherapy: ["not-given"] });
+  });
+
+  it("names nothing when the question says nothing about the people", () => {
+    for (const q of ["Did darolutamide improve survival with docetaxel in ARASENS?", "How did nivolumab plus ipilimumab compare with sunitinib in CheckMate 214?", "What did PAOLA-1 find?", ""]) {
+      expect(named(q), q).toEqual({});
+    }
+  });
+
+  it("needs the dimension named beside a generic value, and reads no stratum inside what the question gives", () => {
+    // "high" and "wild type" are in other questions' words; they name a stratum only beside "volume" or the gene.
+    expect(named("high dose chemotherapy in prostate cancer")).toEqual({});
+    expect(named("high-volume disease")).toEqual({ metastaticVolume: ["high"] });
+    expect(named("low volume metastatic disease")).toEqual({ metastaticVolume: ["low"] });
+    expect(named("EGFR wild type NSCLC")).toEqual({});
+    expect(named("BRCA wild-type ovarian cancer")).toEqual({ tumourBrca: ["wild-type"] });
+    expect(named("ESR1 wild type breast cancer")).toEqual({ esr1Mutation: ["wild-type"] });
+    // A drug is the intervention, not the people; a procedure the question asks about is not their field of treatment.
+    expect(named("adding capecitabine to radiotherapy")).toEqual({});
+    expect(named("regional nodal irradiation", [" regional nodal irradiation "])).toEqual({});
+    expect(named("regional nodal disease")).toEqual({ breastRtField: ["regional-nodal"] });
+  });
+
+  it("indexes the strata of every claim from the graph's own situation, and nothing else", () => {
+    for (const c of index.claims) {
+      const sit = g.claims.get(c.id)!.situation as Record<string, unknown>;
+      for (const [d, values] of Object.entries(c.strata ?? {})) {
+        expect(["cancer", "phase", "receptorStatus"], c.id).not.toContain(d);
+        expect(values, `${c.id} ${d}`).toEqual(sit[d]);
+      }
+      for (const [d, v] of Object.entries(sit)) if (!["cancer", "phase", "receptorStatus"].includes(d) && Array.isArray(v) && v.length) expect(c.strata?.[d], `${c.id} ${d}`).toEqual(v);
+    }
+    expect(index.claims.filter((c) => c.strata).length).toBeGreaterThan(index.claims.length / 2);
+  });
+
+  const ids = (cs: ReasoningClaim[] | undefined) => (cs ?? []).map((c) => c.id);
+
+  it("shows the claims of the stratum asked about and none of another", () => {
+    const low = must("How did nivolumab and ipilimumab perform below 1% PD-L1 in CheckMate 227?");
+    expect(ids(low.claims)).toContain("mnsclc-checkmate-227-negative");
+    expect(ids(low.claims)).not.toContain("mnsclc-checkmate-227-positive");
+  });
+
+  it("answers a question about one of a trial's two names with the claims that carry that name", () => {
+    const card = must("What is the survival evidence for first-line pembrolizumab in nonsquamous NSCLC from KEYNOTE-189?");
+    expect(ids(card.claims)).toContain("mnsclc-keynote-189-os");
+    expect(ids(card.claims)).not.toContain("mnsclc-keynote-024-os");
+    expect(ids(card.claims)).not.toContain("mnsclc-keynote-407-os");
+    expect(card.matched.trials).toContain("keynote-024-189");
+    // The other name of the record is the other claims.
+    expect(ids(must("What is the survival evidence for pembrolizumab in KEYNOTE-024?").claims)).toContain("mnsclc-keynote-024-os");
+  });
+
+  it("sets a subgroup aside in favour of the result for the whole trial, unless the question names the subgroup", () => {
+    const whole = must("Did darolutamide improve survival with docetaxel in ARASENS?");
+    expect(ids(whole.claims)).toContain("mprost-arasens-os");
+    expect(ids(whole.claims)).not.toContain("mprost-arasens-low-volume");
+    expect(ids(whole.claims)).not.toContain("mprost-arasens-high-volume");
+    expect(ids(whole.otherPopulations)).toEqual(expect.arrayContaining(["mprost-arasens-high-volume", "mprost-arasens-low-volume"]));
+    const high = must("Did darolutamide improve survival with docetaxel in ARASENS for high-volume disease?");
+    expect(ids(high.claims)).toContain("mprost-arasens-high-volume");
+    expect(ids(high.claims)).not.toContain("mprost-arasens-low-volume");
+    // The same for MGMT and age in CE.6, once the trial is found under the name it is written with.
+    const ce6 = must("How did temozolomide with short-course radiation affect survival for older people with glioblastoma in CE.6?");
+    expect(ids(ce6.claims)).not.toContain("gbm-perry-u");
+  });
+
+  it("keeps of two strata of one trial the one with the better evidence, and says where the other went", () => {
+    const card = must("How did nivolumab plus ipilimumab compare with sunitinib in CheckMate 214?");
+    expect(ids(card.claims)).toContain("rcc-1l-nivolumab-ipilimumab-os-intermediate-poor");
+    expect(ids(card.claims)).not.toContain("rcc-1l-nivolumab-ipilimumab-os-favorable");
+    expect(ids(card.otherPopulations)).toContain("rcc-1l-nivolumab-ipilimumab-os-favorable");
+    // An open question about the stratum set aside is not asked of the card.
+    expect(ids(card.questions)).not.toContain("rcc-no-favorable-risk-only-survival-trial");
+    // Named, the stratum is the card.
+    const fav = must("How did nivolumab plus ipilimumab compare with sunitinib in favourable-risk RCC in CheckMate 214?");
+    expect(ids(fav.claims)).toContain("rcc-1l-nivolumab-ipilimumab-os-favorable");
+    expect(ids(fav.claims)).not.toContain("rcc-1l-nivolumab-ipilimumab-os-intermediate-poor");
+  });
+
+  it("asks no open question about a subgroup the card set aside", () => {
+    const card = must("What did PAOLA-1 find for olaparib with bevacizumab in HRD-positive ovarian cancer?");
+    expect(ids(card.claims)).toContain("ovarian-paola-os-hrd");
+    expect(ids(card.questions)).not.toContain("ovarian-no-add-bev-to-ola");
+  });
+
+  it("tells one phase of a trial's story unless the question asks for another", () => {
+    const card = must("What did OPRA find about organ preservation in rectal cancer?");
+    expect(card.claims.length).toBeGreaterThan(0);
+    for (const c of card.claims) expect(c.phase, c.id).not.toContain("post-neoadjuvant");
+    expect(ids(card.otherPopulations)).toContain("rectal-opra-regrowth");
+  });
+
+  it("finds a trial written as one word with its number, and in a question that names drugs the trial does not give", () => {
+    expect(ids(must("Did maintenance olaparib improve overall survival in SOLO1?").claims)).toContain("ovarian-solo-os");
+    const replace = must("Can carboplatin and docetaxel plus pembrolizumab replace KEYNOTE-522 for TNBC?");
+    expect(replace.claims.flatMap((c) => c.headPmids)).toContain("37991778");
+  });
+
+  it("does not show a claim about another regimen beside a question about one drug", () => {
+    const card = must("What is the risk of long-term immune toxicity from pembrolizumab in early TNBC?");
+    for (const c of card.claims) expect(c.core ?? c.drugs, c.id).not.toContain("capecitabine");
   });
 });

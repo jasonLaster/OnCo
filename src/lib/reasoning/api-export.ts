@@ -7,7 +7,10 @@ import { EXPORT_LICENCE } from "@/lib/csv";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
 import { runReasoningEval } from "./eval";
+import { buildLineageContext } from "./lineage";
+import { corpusLineageContext, lineageCorpus } from "./lineage-export";
 import { auditPatterns, type PatternGap } from "./patterns";
+import { claimProofRoots, computeGraphSha256 } from "./proof";
 import { emptyTierCounts, latestCut, modelOpenQuestions, projectClaim, projectModelOverview, type ArgumentProjection, type LedgerStep } from "./projection";
 import {
   GRADE_TIERS, type ClosureGap, type CrossTrialStaleness, type GradeTier, type OptionComparison,
@@ -34,6 +37,10 @@ import { cutViewFor, trialsOfResult } from "./trial-outcomes";
  *   timeline.json           what changed over time: every chain of data cuts, earliest to latest, with the claims still
  *                           citing an earlier cut; and every dated regulatory event, with the changes in fixed windows
  *                           replayed by `replayRegulatoryAsOf`
+ *
+ * index.json and claims.json carry `proof`: the SHA-256 of the whole argument graph they were built from and the Merkle
+ * root over every claim's proof bundle (src/lib/reasoning/proof.ts). Each claim's own root is in the proof manifest
+ * (scripts/build-proof-api.ts), not on its row: claims.json is fetched whole and held to about half a kilobyte a claim.
  *
  * Nothing here estimates a benefit or recommends an option. A decision is evaluated at its own stated situation, so an
  * option whose eligibility turns on something that situation leaves open (a biomarker, a stage) is `undetermined`, not
@@ -168,11 +175,19 @@ export type ApiIndex = {
   /** How many open questions each cancer has in all, before the lists above are cut to 25. */
   openQuestionCountsByCancer: Record<string, number>;
   files: { index: string; claims: string; audits: string; decision: string; timeline: string };
+  /** Absent from a build over a graph handed in, unless asked for. */
+  proof?: ApiProof;
   attribution: string;
   disclaimer: string;
 };
 
-export type ApiClaims = { version: number; count: number; claims: ApiClaim[]; attribution: string; disclaimer: string };
+/**
+ * What the files were built from, as hashes a reader can check: `graphSha256` is `computeGraphSha256` of the argument
+ * graph, `claimsMerkleRoot` the Merkle root over `claim|<id>|<proof root>` of every claim (`claimProofRoots`).
+ */
+export type ApiProof = { graphSha256: string; claimsMerkleRoot: string; claims: number };
+
+export type ApiClaims = { version: number; count: number; proof?: ApiProof; claims: ApiClaim[]; attribution: string; disclaimer: string };
 
 export type ApiAudits = {
   version: number;
@@ -554,6 +569,8 @@ export type ReasoningApiOptions = {
   openQuestions?: boolean;
   /** Build timeline.json. Defaults to `audits`, so a caller that skips the corpus audits skips this too. Off, it is empty. */
   timeline?: boolean;
+  /** Hash the graph and every claim's proof bundle into `proof`. Defaults on for the corpus build and off for a graph handed in. */
+  proofs?: boolean;
 };
 
 /**
@@ -585,6 +602,8 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
     return { id, decision: data.decisions?.[0]?.id, cancers: [...new Set(rows.map(c => c.cancer))].sort(), claims: rows.length, tiers: t };
   });
 
+  const proof = (options.proofs ?? !graph) ? exportProof(g, !graph) : undefined;
+
   const index: ApiIndex = {
     version: REASONING_API_VERSION,
     counts: {
@@ -603,19 +622,26 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
     openQuestionsByCancer: Object.fromEntries(cancerQuestions.map(([cancer, rows]) => [cancer, rows.slice(0, TOP_OPEN_QUESTIONS)])),
     openQuestionCountsByCancer: Object.fromEntries(cancerQuestions.map(([cancer, rows]) => [cancer, rows.length])),
     files: { index: `${REASONING_API_BASE}/index.json`, claims: `${REASONING_API_BASE}/claims.json`, audits: `${REASONING_API_BASE}/audits.json`, decision: `${REASONING_API_BASE}/decisions/{id}.json`, timeline: `${REASONING_API_BASE}/timeline.json` },
+    ...(proof ? { proof } : {}),
     attribution: EXPORT_LICENCE,
     disclaimer: REASONING_DISCLAIMER,
   };
 
   const api: ReasoningApi = {
     index,
-    claims: { version: REASONING_API_VERSION, count: claimRows.length, claims: claimRows, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER },
+    claims: { version: REASONING_API_VERSION, count: claimRows.length, ...(proof ? { proof } : {}), claims: claimRows, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER },
     audits: options.audits === false ? EMPTY_AUDITS() : exportAudits(g),
     decisions,
     timeline: (options.timeline ?? options.audits !== false) ? exportTimeline(g) : EMPTY_TIMELINE(),
   };
   if (!graph) cached = api;
   return api;
+}
+
+/** The graph hash and the claims' proof root. The corpus build reuses the corpus lineage context; an edited graph gets its own. */
+function exportProof(g: ArgumentGraph, isCorpus: boolean): ApiProof {
+  const ctx = isCorpus ? corpusLineageContext(g) : buildLineageContext(g, { models: decisionModels, tools: DECISION_TOOLS, corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS });
+  return { graphSha256: computeGraphSha256(g), claimsMerkleRoot: claimProofRoots(g, ctx).merkleRoot, claims: g.claims.size };
 }
 
 /** The files to write, by path under public/api/v1/reasoning/. */

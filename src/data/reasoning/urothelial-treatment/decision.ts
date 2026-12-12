@@ -38,8 +38,10 @@ const options: DecisionOptionInput[] = [
   {
     id: "uro-ctdna-atezolizumab", label: "Atezolizumab when surveillance detects tumour DNA after cystectomy without visible recurrence",
     appliesTo: postoperative(im011), intervention: arms.im011.intervention,
-    argumentsFor: [reason("im011-dfs", "Longer disease-free survival after a positive test."), reason("im011-os", "Longer survival versus placebo.")],
+    argumentsFor: [reason("im011-dfs", "Longer disease-free survival after a positive test."), reason("im011-os", "Longer survival versus placebo."),
+      reason("im010-os-positive", "An exploratory IMvigor010 subgroup with detectable tumour DNA at baseline also favoured atezolizumab.")],
     argumentsAgainst: [reason("im011-safety", "Severe adverse events occurred in both groups."),
+      reason("im010-os", "IMvigor010 found no clear survival gain in the full population without selection by tumour DNA."),
       reason("im010-dfs", "No clear benefit when treatment was given without selecting for tumour DNA.")],
     conflictsWith: ["uro-perioperative-durvalumab", "uro-adjuvant-nivolumab", "uro-adjuvant-pembrolizumab"],
   },

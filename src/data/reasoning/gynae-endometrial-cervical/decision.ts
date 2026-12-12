@@ -20,9 +20,17 @@ function optionsForRepair(d: boolean): DecisionOptionInput[] {
     };
     if (arm === "ruby") return {
       ...common, label: `Dostarlimab with ${chemo}, then dostarlimab (${suffix})`,
-      argumentsFor: [reason("ruby-pfs", "Longer progression-free survival overall."), reason("ruby-os", "Longer survival in the full trial."),
-        ...(d ? [reason("ruby-d-pfs", "Longer time without progression with deficient repair."), reason("ruby-d-os", "Survival also favoured dostarlimab in this subgroup.")] : [])],
-      argumentsAgainst: d ? [] : [reason("ruby-p-os", "The survival advantage in proficient repair disease remains uncertain.")],
+      argumentsFor: [
+        reason("ruby-os", "Longer survival in the full trial."),
+        ...(d ? [
+          reason("ruby-d-pfs", "Longer time without progression with deficient repair."),
+          reason("ruby-d-os", "Survival also favoured dostarlimab in this subgroup."),
+        ] : [reason("ruby-pfs", "Progression-free survival improved overall. The full trial included both repair groups.")]),
+      ],
+      argumentsAgainst: d
+        ? [reason("ruby-pfs", "Across RUBY, the delay in progression came with more severe and serious adverse events.")]
+        : [reason("ruby-p-os", "The survival advantage in proficient repair disease remains uncertain."),
+          reason("ruby-d-os", "The survival signal in deficient repair disease cannot establish benefit in proficient repair disease.")],
     };
     if (arm === "gy018") return {
       ...common, label: `Pembrolizumab with ${chemo}, then pembrolizumab (${suffix})`,
@@ -46,7 +54,7 @@ export const decisions: DecisionModelInput[] = [
       {
         id: "gyn-lenvatinib-pembrolizumab", label: "Lenvatinib with pembrolizumab after platinum in proficient repair disease",
         appliesTo: proficient(later), intervention: arms.k775.intervention,
-        argumentsFor: [reason("k775-p-os", "Longer overall survival."), reason("k775-p-pfs", "Longer time without progression.")],
+        argumentsFor: [reason("k775-p-os", "Longer overall survival."), reason("k775-os", "The full trial including both repair groups also showed longer survival."), reason("k775-p-pfs", "Longer time without progression.")],
         argumentsAgainst: [reason("k775-safety", "Severe adverse events were more frequent in the full trial.")],
       },
     ],
@@ -58,7 +66,7 @@ export const decisions: DecisionModelInput[] = [
       {
         id: "gyn-cervical-pembrolizumab", label: "Pembrolizumab with paclitaxel and platinum, with or without bevacizumab, for PD-L1 positive disease",
         appliesTo: positive, intervention: arms.k826.intervention,
-        argumentsFor: [reason("k826-positive-os", "Longer survival with a positive test."), reason("k826-positive-pfs", "Longer time without progression."),
+        argumentsFor: [reason("k826-positive-os", "Longer survival with a positive test."), reason("k826-os", "Survival also improved in the full trial."), reason("k826-positive-pfs", "Longer time without progression."),
           reason("k826-with-bev-os", "Exploratory evidence with bevacizumab."), reason("k826-without-bev-os", "Exploratory evidence without bevacizumab.")],
         argumentsAgainst: [reason("k826-safety", "More severe adverse events in the full trial.")],
       },

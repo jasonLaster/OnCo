@@ -20,8 +20,8 @@ const IB_IIIA = { lungStage: ["IB" as const, "II" as const, "IIIA" as const] };
 const II_IIIA = { lungStage: ["II" as const, "IIIA" as const] };
 
 type B = ResultBindingInput;
-const bind = (population: Situation, endpoint: B["endpoint"], intervention: string[], comparator: string[], comparatorKind: B["comparatorKind"]) =>
-  (ids: string[]): B[] => ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind }));
+const bind = (population: Situation, endpoint: B["endpoint"], intervention: string[], comparator: string[], comparatorKind: B["comparatorKind"], assay?: string) =>
+  (ids: string[]): B[] => ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind, assay }));
 
 /* ADAURA: osimertinib against placebo after resection, adjuvant chemotherapy by choice beforehand. */
 const egfr = { driverAlteration: ["egfr-sensitizing" as const] };
@@ -43,7 +43,9 @@ const impII: Situation = { ...imp, ...II_IIIA };
 const impPdl1: Situation = { ...impII, pdl1TumourCells: ["1-to-49", "50-or-more"] };
 const impPdl50: Situation = { ...impII, pdl1TumourCells: ["50-or-more"] };
 const impPdl50NoDriver: Situation = { ...impPdl50, driverAlteration: ["no-egfr-alk"] };
-const atezolizumab = (population: Situation, endpoint: B["endpoint"]) => bind(population, endpoint, ["atezolizumab"], [], "observation");
+// IMpower010 efficacy groups, https://pmc.ncbi.nlm.nih.gov/articles/PMC10619123/
+export const impowerAssay = "VENTANA PD-L1 SP263 (tumour cells)";
+const atezolizumab = (population: Situation, endpoint: B["endpoint"]) => bind(population, endpoint, ["atezolizumab"], [], "observation", population.pdl1TumourCells ? impowerAssay : undefined);
 
 /* PEARLS/KEYNOTE-091: pembrolizumab against placebo, adjuvant chemotherapy optional. */
 const pearls: Situation = { ...ADJ, ...ED7, ...IB_IIIA };

@@ -3,6 +3,12 @@ import type { Defeater } from "@/lib/reasoning/argument";
 const checkedOn = "2026-12-11";
 export const defeaters: Defeater[] = [
   {
+    id: "mm-imroz-control", target: { claim: "mm-imroz-pfs" }, kind: "undercutting", status: "residual",
+    statement: "IMROZ compared adding isatuximab to VRd with VRd alone. It cannot establish an advantage over another anti-CD38 regimen such as VRd with daratumumab.",
+    basis: { quote: { label: "IMROZ, Methods", checkedOn, url: "https://pubmed.ncbi.nlm.nih.gov/38832972/",
+      text: "to receive either isatuximab plus VRd or VRd alone." } },
+  },
+  {
     id: "mm-perseus-strategy", target: { claim: "mm-perseus-pfs" }, kind: "undercutting", status: "residual",
     statement: "Daratumumab differed during induction, consolidation and maintenance. PERSEUS cannot isolate the effect of adding it during maintenance alone.",
     basis: { quote: { checkedOn, label: "PERSEUS, Methods", url: "https://pubmed.ncbi.nlm.nih.gov/38084760/",

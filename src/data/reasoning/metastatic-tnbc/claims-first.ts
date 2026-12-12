@@ -1,4 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
+import { keynoteAssay } from "./bindings";
 import { highCps, noIo } from "./situations";
 
 const clinicalStage = "The trial included unresectable local disease as well as metastatic disease.";
@@ -7,14 +8,14 @@ const tropion = { clinicalStage };
 
 export const firstClaims: ClaimInput[] = [
   {
-    id: "mtnbc-keynote-pfs", kind: "effect", situation: highCps,
+    id: "mtnbc-keynote-pfs", assay: keynoteAssay, kind: "effect", situation: highCps,
     statement: "At a PD-L1 combined positive score of 10 or more, adding pembrolizumab to first-line chemotherapy prolonged progression-free survival in KEYNOTE-355 (hazard ratio 0.65).",
     intervention: ["pembrolizumab"], outcome: { endpoint: "progression-free-survival" },
     evidence: [{ result: "mtnbc-keynote-355-pfs", direction: "supports", inference: "randomized-subgroup",
       applicability: { ...keynote, immature: "This primary progression analysis was at the second interim look. Survival was reported separately." } }],
   },
   {
-    id: "mtnbc-keynote-os", kind: "effect", situation: highCps,
+    id: "mtnbc-keynote-os", assay: keynoteAssay, kind: "effect", situation: highCps,
     statement: "In the high combined positive score group, adding pembrolizumab to chemotherapy improved overall survival in the final KEYNOTE-355 analysis (hazard ratio 0.73).",
     intervention: ["pembrolizumab"], outcome: { endpoint: "overall-survival" },
     evidence: [{ result: "mtnbc-keynote-355-os", direction: "supports", inference: "randomized-subgroup", applicability: keynote }],

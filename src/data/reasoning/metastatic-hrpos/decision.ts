@@ -64,7 +64,10 @@ const conjugates = alternatives([
   {
     id: "mhrpos-tdxd-low", label: "Trastuzumab deruxtecan after endocrine progression, before metastatic chemotherapy (HER2-low)",
     appliesTo: low, intervention: ["trastuzumab-deruxtecan"], requiresPrior: ["letrozole"],
-    argumentsFor: [arg("tdxd-low-before-chemo", "DESTINY-Breast06 delayed progression in the primary HER2-low population.")],
+    argumentsFor: [
+      arg("tdxd-low-before-chemo", "DESTINY-Breast06 delayed progression in the primary HER2-low population."),
+      arg("tdxd-low-os", "The survival gain in DESTINY-Breast04 came after chemotherapy and cannot establish a gain before it."),
+    ],
     argumentsAgainst: [lung], uncertainties: [order],
   },
   {

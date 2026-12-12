@@ -21,8 +21,8 @@ import {
  * lymphodepleting chemotherapy before each CAR T-cell product.
  */
 type B = ResultBindingInput;
-const bind = (population: Situation, endpoint: B["endpoint"], intervention: string[], comparator: string[], comparatorKind: B["comparatorKind"]) =>
-  (ids: string[]): B[] => ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind }));
+const bind = (population: Situation, endpoint: B["endpoint"], intervention: string[], comparator: string[], comparatorKind: B["comparatorKind"], assay?: string) =>
+  (ids: string[]): B[] => ids.map(result => ({ result, population, endpoint, intervention, comparator, comparatorKind, assay }));
 
 const POLA = ["polatuzumab-vedotin"];
 const AXI = ["axicabtagene-ciloleucel"];
@@ -33,13 +33,19 @@ const EPCOR = ["epcoritamab"];
 
 /* Salvage chemoimmunotherapy then autologous transplant is a strategy, not one drug: the comparator list is empty and the kind says "active". */
 const transformPop: Situation = EARLY_FAILURE_ELIGIBLE;
+// POLARIX, https://pmc.ncbi.nlm.nih.gov/articles/PMC12680271/ (Table 1 and subgroup analyses).
+// The investigator classification does not document a uniform central assay.
+export const centralFish = "Central FISH (double-hit or triple-hit lymphoma)";
+export const cellOfOrigin = "Cell of origin by gene-expression profiling";
 const abc: Situation = POLARIX_ABC;
 
 export const bindings: B[] = [
-  ...bind(POLARIX_POP, "progression-free-survival", POLA, ["vincristine"], "active")(["polarix-pfs-hr-itt-2022", "polarix-pfs-2y-itt-2022", "polarix-pfs-hr-itt-5y", "polarix-pfs-5y-itt", "polarix-pfs-hr-dhl-central-5y", "polarix-pfs-hr-dhl-investigator-5y"]),
+  ...bind(POLARIX_POP, "progression-free-survival", POLA, ["vincristine"], "active")(["polarix-pfs-hr-itt-2022", "polarix-pfs-2y-itt-2022", "polarix-pfs-hr-itt-5y", "polarix-pfs-5y-itt"]),
+  ...bind(POLARIX_POP, "progression-free-survival", POLA, ["vincristine"], "active", centralFish)(["polarix-pfs-hr-dhl-central-5y"]),
+  ...bind(POLARIX_POP, "progression-free-survival", POLA, ["vincristine"], "active")(["polarix-pfs-hr-dhl-investigator-5y"]),
   ...bind(POLARIX_POP, "overall-survival", POLA, ["vincristine"], "active")(["polarix-os-hr-itt-2022", "polarix-os-hr-itt-5y"]),
-  ...bind(abc, "progression-free-survival", POLA, ["vincristine"], "active")(["polarix-pfs-hr-abc-5y"]),
-  ...bind(abc, "overall-survival", POLA, ["vincristine"], "active")(["polarix-os-hr-abc-5y"]),
+  ...bind(abc, "progression-free-survival", POLA, ["vincristine"], "active", cellOfOrigin)(["polarix-pfs-hr-abc-5y"]),
+  ...bind(abc, "overall-survival", POLA, ["vincristine"], "active", cellOfOrigin)(["polarix-os-hr-abc-5y"]),
 
   ...bind(EARLY_FAILURE, "event-free-survival", AXI, [], "active")(["zuma7-efs-hr-itt-2022", "zuma7-efs-median-2022", "zuma7-efs-24m-itt-2022"]),
   ...bind(EARLY_FAILURE, "progression-free-survival", AXI, [], "active")(["zuma7-pfs-hr-itt-2023"]),

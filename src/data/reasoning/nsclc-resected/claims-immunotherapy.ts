@@ -1,4 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
+import { impowerAssay } from "./bindings";
 import { NO_DRIVER_AFTER_CHEMO, NO_DRIVER_II_IIIA_PDL1_1, NO_DRIVER_II_IIIA_PDL1_50, NO_DRIVER_WITHOUT_CHEMO } from "./situations";
 
 /**
@@ -13,7 +14,7 @@ const FINAL_DFS = "The 2025 report is the final disease-free survival analysis (
 
 export const immunotherapyClaims: ClaimInput[] = [
   {
-    id: "nsclc-atezolizumab-dfs-pdl1-1",
+    id: "nsclc-atezolizumab-dfs-pdl1-1", assay: impowerAssay,
     statement: "After resection and adjuvant chemotherapy for stage II to IIIA disease with PD-L1 on 1% or more of tumour cells, a year of atezolizumab lengthened disease-free survival against best supportive care at the final analysis (hazard ratio 0.70, 95% CI 0.55 to 0.91), slightly less than the interim 0.66.",
     kind: "effect",
     situation: NO_DRIVER_II_IIIA_PDL1_1,
@@ -44,7 +45,7 @@ export const immunotherapyClaims: ClaimInput[] = [
     ],
   },
   {
-    id: "nsclc-atezolizumab-os-not-shown",
+    id: "nsclc-atezolizumab-os-not-shown", assay: impowerAssay,
     statement: "Atezolizumab has not lengthened overall survival in IMpower010's whole population (hazard ratio 0.97, 95% CI 0.78 to 1.22) or in stage II to IIIA with PD-L1 1% or more (hazard ratio 0.77, 95% CI 0.56 to 1.06) at the second interim analysis.",
     kind: "effect",
     situation: NO_DRIVER_AFTER_CHEMO,
@@ -59,7 +60,7 @@ export const immunotherapyClaims: ClaimInput[] = [
     ],
   },
   {
-    id: "nsclc-atezolizumab-os-pdl1-50",
+    id: "nsclc-atezolizumab-os-pdl1-50", assay: impowerAssay,
     statement: "In stage II to IIIA disease with PD-L1 on 50% or more of tumour cells and no EGFR or ALK alteration, atezolizumab after chemotherapy was associated with longer overall survival (unstratified hazard ratio 0.44, 95% CI 0.26 to 0.74) and disease-free survival (0.49, 95% CI 0.32 to 0.75), in a group of 209 not formed for a test.",
     kind: "effect",
     situation: NO_DRIVER_II_IIIA_PDL1_50,

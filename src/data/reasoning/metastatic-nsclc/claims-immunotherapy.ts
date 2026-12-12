@@ -18,7 +18,7 @@ function survivalCuts(trial: string, notes: Record<string, string> = {}) {
 export const immunotherapyClaims: ClaimInput[] = [
   comparison("kn024", HIGH, pfs, "mnsclc-keynote-024-pfs",
     "In high PD-L1 disease pembrolizumab prolonged time alive without progression compared with platinum chemotherapy (hazard ratio 0.50 by both central review and later investigator assessment).",
-    line("keynote-024-pfs-hr-5y", { analysis: "Investigator review continued after central review stopped." }),
+    line("keynote-024-pfs-hr-5y"),
     line("keynote-024-pfs-hr-primary", { superseded: "The later follow-up used different readers and retained the same point estimate." },
       "The primary blinded central review of the same participants.")),
   comparison("kn024", HIGH, os, "mnsclc-keynote-024-os",

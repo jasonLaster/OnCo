@@ -1,4 +1,5 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
+import { cellOfOrigin, centralFish } from "./bindings";
 import { POLARIX_ABC, POLARIX_POP } from "./situations";
 
 /**
@@ -7,6 +8,10 @@ import { POLARIX_ABC, POLARIX_POP } from "./situations";
  */
 const base = { situation: POLARIX_POP, intervention: ["polatuzumab-vedotin"], comparator: ["vincristine"] } satisfies Pick<ClaimInput, "situation" | "intervention" | "comparator">;
 
+const doubleHitLimits = {
+  subgroup: "The abstract does not state this subgroup as prespecified.",
+  analysis: "The five-year analysis was exploratory and the intervals include no effect.",
+};
 export const firstLineClaims: ClaimInput[] = [
   {
     ...base, id: "dlbcl-polarix-pfs", kind: "effect",
@@ -17,6 +22,10 @@ export const firstLineClaims: ClaimInput[] = [
       { result: "polarix-pfs-2y-itt-2022", direction: "supports", inference: "rate-description", overlapNote: "Absolute 2-year rates from the same cut as the hazard ratio.", applicability: { superseded: "Replaced by the 5-year rates." } },
       { result: "polarix-pfs-hr-itt-5y", direction: "supports", inference: "randomized-comparison", overlapNote: "The same patients, followed for a median of 64.1 months instead of 28.2." },
       { result: "polarix-pfs-5y-itt", direction: "supports", inference: "rate-description", overlapNote: "Absolute 5-year rates from the same cut as the 5-year hazard ratio." },
+      { result: "polarix-pfs-hr-dhl-central-5y", direction: "disputes", inference: "randomized-subgroup", applicability: doubleHitLimits,
+        overlapNote: "The central FISH subgroup within POLARIX had an estimate in the opposite direction, with a wide interval." },
+      { result: "polarix-pfs-hr-dhl-investigator-5y", direction: "disputes", inference: "randomized-subgroup", applicability: doubleHitLimits,
+        overlapNote: "Investigator classification of the same trial yielded a different, also inconclusive estimate. Neither establishes benefit in this subgroup." },
     ],
   },
   {
@@ -29,7 +38,7 @@ export const firstLineClaims: ClaimInput[] = [
     ],
   },
   {
-    ...base, id: "dlbcl-polarix-abc-subgroup", kind: "effect", situation: POLARIX_ABC,
+    ...base, id: "dlbcl-polarix-abc-subgroup", assay: cellOfOrigin, kind: "effect", situation: POLARIX_ABC,
     statement: "In the activated B-cell subtype by gene-expression profiling, polatuzumab vedotin plus R-CHP lowered progression (hazard ratio 0.38, 95% CI 0.24 to 0.59) and death (hazard ratio 0.49, 95% CI 0.28 to 0.88) against R-CHOP at the later analysis, in an exploratory subgroup.",
     outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
     evidence: [
@@ -38,7 +47,7 @@ export const firstLineClaims: ClaimInput[] = [
     ],
   },
   {
-    ...base, id: "dlbcl-polarix-double-hit-unresolved", kind: "effect",
+    ...base, id: "dlbcl-polarix-double-hit-unresolved", assay: centralFish, kind: "effect",
     statement: "Whether polatuzumab vedotin plus R-CHP helps people with double-hit or triple-hit lymphoma is unresolved: the progression hazard ratio was 0.84 (95% CI 0.29 to 2.44) by investigator assessment and 3.18 (95% CI 0.89 to 11.42) by central fluorescence in situ hybridization, and both intervals include no effect.",
     outcome: { endpoint: "progression-free-survival", timeOrigin: "randomization" },
     evidence: [

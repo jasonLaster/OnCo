@@ -19,6 +19,7 @@ const options: DecisionOptionInput[] = [
     appliesTo: [withHrd(afterBev), withMutation(afterBev)], intervention: ["olaparib", "bevacizumab"], requiresPrior: ["bevacizumab"],
     argumentsFor: [
       { claim: "ovarian-paola-pfs-hrd", summary: "Longer time without progression in HRD-positive tumours." },
+      { claim: "ovarian-paola-os-brca", summary: "The exploratory survival result also favoured the combination in the subgroup with a tumour BRCA mutation." },
       { claim: "ovarian-paola-os-hrd", summary: "Survival favoured the combination in the exploratory HRD-positive analysis." },
     ],
     argumentsAgainst: [
@@ -34,6 +35,7 @@ const options: DecisionOptionInput[] = [
     argumentsFor: [{ claim: "ovarian-prima-pfs-hrd", summary: "PRIMA showed longer progression-free survival in HRD-positive disease." }],
     argumentsAgainst: [
       { claim: "ovarian-prima-pfs-without-os", summary: "Longer time without progression did not establish longer life." },
+      { claim: "ovarian-prima-os", summary: "Final follow-up found no survival gain in PRIMA overall." },
       { claim: "ovarian-prima-os-hrd", summary: "Formal survival testing stopped before the HRD-positive group." },
       { claim: "ovarian-prima-safety", summary: "More grade 3 or higher events and rare marrow disorders." },
     ],
@@ -42,7 +44,10 @@ const options: DecisionOptionInput[] = [
   {
     id: "ovarian-bevacizumab", label: "Continue bevacizumab alone",
     appliesTo: afterBev, intervention: ["bevacizumab"], requiresPrior: ["bevacizumab"],
-    argumentsFor: [{ claim: "ovarian-bev-pfs", summary: "The whole strategy delayed progression. The maintenance component was not isolated." }],
+    argumentsFor: [
+      { claim: "ovarian-bev-pfs", summary: "The whole strategy delayed progression. The maintenance component was not isolated." },
+      { claim: "ovarian-bev-high-risk", summary: "Mean survival over five years was longer in the exploratory high-risk subgroup of ICON7." },
+    ],
     argumentsAgainst: [
       { claim: "ovarian-bev-os", summary: "No clear survival advantage overall." },
       { claim: "ovarian-bev-safety", summary: "More people needed treatment for high blood pressure." },

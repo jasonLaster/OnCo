@@ -1,6 +1,6 @@
 import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { arms } from "./bindings";
+import { arms, cm274Assay, javelinAssay } from "./bindings";
 import { absenceClaims } from "./claims-absence";
 import { carbo, cis, first, maintenance, maintenancePositive, perioperative, positive, resected, tumourPositive } from "./situations";
 
@@ -53,10 +53,10 @@ export const claims: ClaimInput[] = [
   claim("cm274", resected, dfs, "cm274-dfs",
     "After radical surgery for high-risk urothelial cancer, median disease-free survival was 21.9 months with nivolumab and 11.0 with placebo across all randomised patients (hazard ratio 0.74).",
     line("cm274-dfs"), earlier("cm274-dfs-update", laterDfs), earlier("cm274-dfs-primary", laterDfs)),
-  claim("cm274", tumourPositive, dfs, "cm274-dfs-positive",
+  { ...claim("cm274", tumourPositive, dfs, "cm274-dfs-positive",
     "With tumour PD-L1 expression of at least 1%, median disease-free survival was 55.5 months with nivolumab and 8.4 with placebo (hazard ratio 0.58).",
     subgroup("cm274-dfs-positive"), earlier("cm274-dfs-positive-update", laterDfs, {}, "randomized-subgroup"),
-    earlier("cm274-dfs-positive-primary", laterDfs, {}, "randomized-subgroup")),
+    earlier("cm274-dfs-positive-primary", laterDfs, {}, "randomized-subgroup")), assay: cm274Assay },
   claim("cm274", resected, os, "cm274-os",
     "With longer follow-up, median survival was 75.0 months with nivolumab versus 50.1 with placebo, but the survival benefit remained uncertain (hazard ratio 0.83, 95% CI 0.67 to 1.02).",
     line("cm274-os", { imprecise }), earlier("cm274-os-interim", "The later interval includes no effect.", { immature: "This was the first interim survival analysis." })),
@@ -115,8 +115,8 @@ export const claims: ClaimInput[] = [
     "After disease control with platinum chemotherapy, median survival from maintenance randomisation was 23.8 months with avelumab plus supportive care versus 15.0 with supportive care alone (updated hazard ratio 0.76, initially 0.69).",
     line("javelin-os", { analysis: "The trial met its primary objective at the initial analysis. Longer follow-up was exploratory." }),
     earlier("javelin-os-primary", "The update reports survival with at least two years of follow-up.")),
-  claim("javelin", maintenancePositive, os, "javelin-os-positive",
-    "In the trial-defined PD-L1-positive population, maintenance avelumab improved survival over supportive care alone (primary hazard ratio 0.56).", subgroup("javelin-os-positive")),
+  { ...claim("javelin", maintenancePositive, os, "javelin-os-positive",
+    "In the trial-defined PD-L1-positive population, maintenance avelumab improved survival over supportive care alone (primary hazard ratio 0.56).", subgroup("javelin-os-positive")), assay: javelinAssay },
   claim("javelin", maintenance, ae, "javelin-safety",
     "Grade 3 or higher events of any cause occurred in 47.4% with avelumab plus supportive care and 25.2% with supportive care alone."),
   ...absenceClaims,

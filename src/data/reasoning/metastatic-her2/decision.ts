@@ -6,11 +6,14 @@ const post = "mher2-no-post-tdxd-randomization";
 const headToHead = "mher2-no-active-head-to-head";
 const climbPrior = ["trastuzumab", "pertuzumab", "trastuzumab-emtansine"];
 const activeOptions = ["mher2-tucatinib-untreated", "mher2-tucatinib-progressing"];
+const climbSurvival = { claim: "mher2-climb-os", summary: "Survival improved in the full HER2CLIMB population, which included people with and without brain metastases." };
 const activeArguments = [
+  climbSurvival,
   { claim: "mher2-active-cns", summary: "Exploratory benefit for progression in the brain or death when immediate local treatment was unnecessary." },
   { claim: "mher2-active-os", summary: "Survival also favoured tucatinib in the combined active subgroup." },
 ];
 const stableArguments = [
+  climbSurvival,
   { claim: "mher2-stable-cns", summary: "Longer time to brain progression or death in the stable subgroup." },
 ];
 
@@ -65,7 +68,12 @@ export const decisions: DecisionModelInput[] = [{
       appliesTo: { ...later, cnsMetastasisStatus: ["none"] }, intervention: triplet, requiresPrior: climbPrior,
       argumentsFor: [
         { claim: "mher2-climb-pfs", summary: "Delayed progression across HER2CLIMB, which included patients with and without brain metastases." },
-        { claim: "mher2-climb-os", summary: "Longer survival across the randomized groups." },
+        climbSurvival,
+        { claim: "mher2-active-os", summary: "An exploratory analysis also favoured tucatinib in active brain metastases. This cannot quantify benefit without brain metastases." },
+        { claim: "mher2-untreated-os", summary: "Longer median survival in the untreated subset comes from the same active brain metastasis group." },
+      ],
+      argumentsAgainst: [
+        { claim: "mher2-stable-os", summary: "Survival was inconclusive in the separate stable brain metastasis subgroup. That result cannot establish benefit here." },
       ],
       conflictsWith: ["mher2-after-tdxd"],
     },
@@ -88,7 +96,11 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: activeOptions[1], label: "Tucatinib, trastuzumab and capecitabine after T-DM1 with progression after local therapy and no need for immediate retreatment",
       appliesTo: { ...later, cnsMetastasisStatus: ["active-progressing"] }, intervention: triplet, requiresPrior: climbPrior,
-      argumentsFor: activeArguments, uncertainties: [headToHead], conflictsWith: ["mher2-tdxd-active", "mher2-after-tdxd"],
+      argumentsFor: [
+        ...activeArguments,
+        { claim: "mher2-untreated-os", summary: "The combined active group includes untreated lesions. The longer median survival in that subset cannot establish benefit after progression on local therapy." },
+      ],
+      uncertainties: [headToHead], conflictsWith: ["mher2-tdxd-active", "mher2-after-tdxd"],
     },
     {
       id: "mher2-after-tdxd", label: "Tucatinib, trastuzumab and capecitabine after T-DXd exposure",

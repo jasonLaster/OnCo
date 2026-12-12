@@ -124,6 +124,7 @@ const castrationResistant: DecisionOptionInput[] = [
     ],
     argumentsAgainst: [
       { claim: "mprost-vision-harms", summary: "More severe adverse events than standard care alone." },
+      { claim: "mprost-therap-os", summary: "Despite the PSA responses, average survival over three years was similar to cabazitaxel in TheraP." },
       { claim: "mprost-lu-or-cabazitaxel", summary: "Not compared with cabazitaxel for survival in a trial built to show it." },
     ],
     uncertainties: [noLuVsCabazitaxel],

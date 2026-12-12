@@ -135,8 +135,11 @@ import her2ResidualAdjuvantPapers from "../src/data/spikes/her2-residual-adjuvan
 import wave9hPapers from "../src/data/spikes/ingestion-backfill-wave9-gi-gu-papers";
 import hnsccPapers from "../src/data/spikes/hnscc-papers";
 
+import wave10hBreastPapers from "../src/data/spikes/ingestion-backfill-wave10-breast-papers";
+
 /** File stem -> spike, so the test can compare against `readdirSync("src/data/spikes")`. */
 export const SPIKE_FILES: Record<string, Spike> = {
+  "ingestion-backfill-wave10-breast-papers": wave10hBreastPapers,
   "ingestion-backfill-wave9-gi-gu-papers": wave9hPapers,
   "dipg-evidence": dipgEvidence,
   "dipg-molecular": dipgMolecular,

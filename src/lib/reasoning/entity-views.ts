@@ -4,7 +4,9 @@ import { COMPILED_DECISION_TOOLS, toolById } from "@/lib/decision-tools";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
 import { interventionDrugs } from "./intervention";
-import type { ClosureGap, GradeEntry, GradeTier, ResolutionTarget, TrialFreshness } from "./reasoner";
+import { emptyTierCounts, modelCitations, modelOpenQuestions, projectClaim, type ClaimProjection, type DefeaterRef, type LedgerStep } from "./projection";
+import type { ClosureGap, GradeTier, ResolutionTarget, TrialFreshness } from "./reasoner";
+import { compareTierRank } from "./reasoning-labels";
 import { cutViewFor, supersessionChainsFor, trialsOfResult, type ChainView, type CutView } from "./trial-outcomes";
 
 // The cut and chain views, and the figure formatter, are the trial-outcome engine's (src/lib/reasoning/trial-outcomes.ts):
@@ -19,15 +21,17 @@ export { figureOf, type ChainView, type CutView } from "./trial-outcomes";
  * three record kinds so that a page can show, for the one record it is about: the data cuts of a trial in order, the
  * claims resting on it with their certainty and what lowered it, the open doubts, and the trials that could answer them.
  *
- * Everything here is read from the graph and the reasoner; nothing is written or estimated. The index is built once per
+ * Everything here is read from the graph and the reasoner; nothing is written or estimated. A claim is read through the
+ * projection kernel (projection.ts), the same one the reasoning API prints, so a record page and /reasoning/ cannot
+ * disagree on a claim's grade, ledger or open defeaters. The index is built once per
  * process on first use, in a single pass over the claims, results and models, and each view is built once per id, so a
  * static export that renders every record page pays for a Map lookup per page, and a record the graph does not model
  * (almost every record) gets `null` and renders nothing.
  */
 
-export type DowngradeView = { domain: GradeEntry["domain"]; steps: number; reason: string; status?: GradeEntry["status"] };
+export type DowngradeView = LedgerStep;
 
-export type DefeaterView = { id: string; kind: "rebutting" | "undermining" | "undercutting"; statement: string };
+export type DefeaterView = DefeaterRef;
 
 export type ClaimView = {
   id: string;
@@ -113,7 +117,7 @@ export type CancerReasoningView = {
   openQuestions: OpenQuestionView[];
 };
 
-const EMPTY_TIERS = (): TierCount => ({ high: 0, moderate: 0, low: 0, "very-low": 0, untested: 0 });
+const EMPTY_TIERS = (): TierCount => emptyTierCounts();
 
 type Index = {
   g: ArgumentGraph;
@@ -131,23 +135,17 @@ type Index = {
 
 let index: Index | undefined;
 const caches = { trial: new Map<string, TrialReasoningView | null>(), drug: new Map<string, DrugReasoningView | null>(), cancer: new Map<string, CancerReasoningView | null>() };
-const resolutions = new Map<string, ResolutionTarget[]>();
 
 const push = <K, V>(m: Map<K, V[]>, k: K, v: V) => { const l = m.get(k); if (l) { if (!l.includes(v)) l.push(v); } else m.set(k, [v]); };
 
-function claimView(g: ArgumentGraph, c: Claim, trials: string[]): ClaimView {
-  const grade = g.gradeClaim(c.id);
-  const standing = g.standing(c.id);
-  const ledger = grade.ledger.map(e => ({ domain: e.domain, steps: e.steps, reason: e.reason, ...(e.status ? { status: e.status } : {}) }));
+/** The projection's fields a record page prints (projection.ts `projectClaim`), in the order this view has always had. */
+function claimView(p: ClaimProjection): ClaimView {
   return {
-    id: c.id, kind: c.kind, statement: c.statement, cancer: c.situation.cancer, endpoint: c.outcome?.endpoint,
-    tier: grade.tier, start: grade.start, independentCohorts: grade.independentCohorts,
-    ledger, downgrades: ledger.filter(e => e.steps > 0),
-    openDefeaters: g.defeatersOn(c.id).filter(d => d.status === "open").map(d => ({ id: d.id, kind: d.kind, statement: d.statement })),
-    openDoubts: standing.own.open + standing.inherited.open,
-    acceptedDoubts: standing.own.residual + standing.inherited.residual,
-    ongoingTrials: [...new Set(c.searches.flatMap(s => s.ongoingTrials ?? []))],
-    trials, drugs: interventionDrugs(c.intervention),
+    id: p.id, kind: p.kind, statement: p.statement, cancer: p.cancer, endpoint: p.endpoint,
+    tier: p.tier, start: p.start, independentCohorts: p.independentCohorts,
+    ledger: p.ledger, downgrades: p.downgrades, openDefeaters: p.openDefeaters,
+    openDoubts: p.openDoubts, acceptedDoubts: p.acceptedDoubts, ongoingTrials: p.ongoingTrials,
+    trials: p.trials, drugs: p.drugs,
   };
 }
 
@@ -166,10 +164,10 @@ function build(): Index {
   const cancerClaims = new Map<string, string[]>();
   const claimViews = new Map<string, ClaimView>();
   for (const c of g.claims.values()) {
-    const trials = [...new Set(c.evidence.flatMap(l => (l.result ? trialsOfResult(g, l.result) : [])))].sort();
-    claimViews.set(c.id, claimView(g, c, trials));
-    for (const t of trials) push(trialClaims, t, c.id);
-    for (const d of interventionDrugs(c.intervention)) push(drugClaims, d, c.id);
+    const v = claimView(projectClaim(g, c.id));
+    claimViews.set(c.id, v);
+    for (const t of v.trials) push(trialClaims, t, c.id);
+    for (const d of v.drugs) push(drugClaims, d, c.id);
     push(cancerClaims, c.situation.cancer, c.id);
   }
 
@@ -178,7 +176,7 @@ function build(): Index {
   const drugModels = new Map<string, ModelRef[]>();
   const consumers = g.consumers;
   for (const m of decisionModels) {
-    const cited = new Set(m.options.flatMap(o => [...o.argumentsFor, ...o.argumentsAgainst].map(a => a.claim).concat(o.uncertainties)));
+    const cited = new Set(modelCitations(m).claims);
     const compiledTool = COMPILED_DECISION_TOOLS.find(t => t.compiled?.model === m.id);
     const toolId = consumers.find(u => u.claims.some(cl => cited.has(cl)))?.tool;
     const tool = compiledTool ?? (toolId ? toolById(toolId) : undefined);
@@ -231,8 +229,7 @@ export function trialReasoningView(trialId: string): TrialReasoningView | null {
   return view;
 }
 
-const TIER_ORDER: Record<GradeTier, number> = { high: 0, moderate: 1, low: 2, "very-low": 3, untested: 4 };
-const byTier = (a: ClaimView, b: ClaimView) => TIER_ORDER[a.tier] - TIER_ORDER[b.tier] || a.id.localeCompare(b.id);
+const byTier = (a: ClaimView, b: ClaimView) => compareTierRank(a.tier, b.tier) || a.id.localeCompare(b.id);
 
 /** The claims about one medicine, by cancer and by kind, and the decision models that offer it; null when the graph has none. */
 export function drugReasoningView(drugId: string): DrugReasoningView | null {
@@ -294,11 +291,7 @@ function ancestorsOf(i: Index, cancerId: string): string[] {
   return out;
 }
 
-function resolutionsFor(i: Index, model: DecisionModel): ResolutionTarget[] {
-  let r = resolutions.get(model.id);
-  if (!r) resolutions.set(model.id, (r = i.g.whatIfResolved(model, model.situation)));
-  return r;
-}
+const resolutionsFor = (i: Index, model: DecisionModel): ResolutionTarget[] => modelOpenQuestions(i.g, model);
 
 /** The decision models, certainty profile and open questions of one cancer, counting its subtypes; null when the graph has none. */
 export function cancerReasoningView(cancerId: string): CancerReasoningView | null {
@@ -324,7 +317,7 @@ export function cancerReasoningView(cancerId: string): CancerReasoningView | nul
     tiers[v.tier]++; openDefeaters += v.openDefeaters.length;
     if (v.tier === "low" || v.tier === "very-low") weak.push(v);
   }
-  weak.sort((a, b) => TIER_ORDER[b.tier] - TIER_ORDER[a.tier] || b.openDefeaters.length - a.openDefeaters.length || a.id.localeCompare(b.id));
+  weak.sort((a, b) => compareTierRank(b.tier, a.tier) || b.openDefeaters.length - a.openDefeaters.length || a.id.localeCompare(b.id));
 
   const open: OpenQuestionView[] = [];
   for (const m of modelScope) {

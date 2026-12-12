@@ -3,6 +3,7 @@ import { pageMeta } from "@/lib/seo";
 import { Container, GroupKicker, PageHeader } from "@/components/ui";
 import { ReasoningWorkbench } from "@/components/ReasoningWorkbench";
 import { API_TIERS, buildReasoningApi, REASONING_DISCLAIMER, trialUrl, type ApiOpenQuestion, type ApiTier, type TierCounts } from "@/lib/reasoning/api-export";
+import { plural, TIER_LABEL } from "@/lib/reasoning/reasoning-labels";
 
 export const metadata: Metadata = pageMeta({
   title: "Clinical reasoning and evidence workbench",
@@ -10,7 +11,6 @@ export const metadata: Metadata = pageMeta({
   path: "/reasoning/",
 });
 
-const TIER_LABEL: Record<ApiTier, string> = { high: "High", moderate: "Moderate", low: "Low", "very-low": "Very low", untested: "Not graded" };
 /** Bar colours by tier, most certain darkest. The same order as the legend. */
 const TIER_BAR: Record<ApiTier, string> = { high: "bg-emerald-600", moderate: "bg-sky-500", low: "bg-amber-500", "very-low": "bg-rose-500", untested: "bg-zinc-300 dark:bg-zinc-600" };
 
@@ -33,8 +33,8 @@ function Question({ q }: { q: ApiOpenQuestion }) {
       <span className="text-muted text-sm"> · {q.kind === "ongoing-trial" ? "ongoing trial" : "open objection"} · {q.cancers.join(", ")}</span>
       <div className="text-sm">{q.statement}</div>
       <div className="text-xs text-muted">
-        Moves {q.options.length} {q.options.length === 1 ? "option" : "options"} in {q.models.length} {q.models.length === 1 ? "decision" : "decisions"}, {q.claims.length} {q.claims.length === 1 ? "claim" : "claims"} and {q.inputs.length} model {q.inputs.length === 1 ? "input" : "inputs"}
-        {q.unblocksOptions.length > 0 && `; the last open question for ${q.unblocksOptions.length} ${q.unblocksOptions.length === 1 ? "option" : "options"}`}
+        Moves {plural(q.options.length, "option")} in {plural(q.models.length, "decision")}, {plural(q.claims.length, "claim")} and {plural(q.inputs.length, "model input")}
+        {q.unblocksOptions.length > 0 && `; the last open question for ${plural(q.unblocksOptions.length, "option")}`}
       </div>
     </li>
   );
@@ -131,7 +131,7 @@ export default function ReasoningPage() {
         <section aria-labelledby="data">
           <h2 id="data" className="text-lg font-semibold">The data</h2>
           <p className="text-sm text-muted mt-1">
-            Everything on this page is static JSON, rebuilt with the site: <a className="underline" href={index.files.index}>index</a>, <a className="underline" href={index.files.claims}>claims</a>, <a className="underline" href={index.files.audits}>audits</a>, and one file per decision at <code>{index.files.decision}</code>. Browsers with a model context can call <code>onco_reason_decision</code>, <code>onco_grade_claim</code> and <code>onco_open_questions</code>.
+            Everything on this page is static JSON, rebuilt with the site: <a className="underline" href={index.files.index}>index</a>, <a className="underline" href={index.files.claims}>claims</a>, <a className="underline" href={index.files.audits}>audits</a>, the <a className="underline" href={index.files.timeline}>timeline</a> of data cuts and regulatory changes, and one file per decision at <code>{index.files.decision}</code>. Browsers with a model context can call <code>onco_reason_decision</code>, <code>onco_grade_claim</code> and <code>onco_open_questions</code>.
           </p>
         </section>
       </Container>

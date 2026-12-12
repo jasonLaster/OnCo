@@ -1,17 +1,21 @@
 import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
+import { REGULATORY_RECORDS, type RegulatoryRecord } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { graph as corpusGraph } from "@/lib/graph";
+import { routeFor } from "@/lib/kinds";
 import { EXPORT_LICENCE } from "@/lib/csv";
 import type { ArgumentGraph, Claim } from "./argument";
 import type { DecisionModel } from "./decision";
 import { runReasoningEval } from "./eval";
-import { interventionKey } from "./intervention";
 import { auditPatterns, type PatternGap } from "./patterns";
+import { emptyTierCounts, latestCut, modelOpenQuestions, projectClaim, projectModelOverview, type ArgumentProjection, type LedgerStep } from "./projection";
 import {
-  GRADE_TIERS, gradeClaim, type ClaimGrade, type ClosureGap, type CrossTrialStaleness, type GradeTier, type OptionComparison,
+  GRADE_TIERS, type ClosureGap, type CrossTrialStaleness, type GradeTier, type OptionComparison,
   type OptionPair, type ResolutionTarget, type SupersessionAudit,
 } from "./reasoner";
-import { cancerAncestors, describeSituation, situationBranches, type Situation } from "./situation";
+import { cancerAncestors, situationBranches, type Situation } from "./situation";
+import { replayRegulatoryAsOf, type RegulatoryTransition } from "./statements";
+import { cutViewFor, trialsOfResult } from "./trial-outcomes";
 
 /**
  * THE REASONING API: one pure builder for the static files under /api/v1/reasoning/.
@@ -27,6 +31,9 @@ import { cancerAncestors, describeSituation, situationBranches, type Situation }
  *                           open uncertainties with their registered trials, and the model's open questions
  *   claims.json             every claim, compact: tier, downgrades, open defeaters, cited PMIDs, trials, premises
  *   audits.json             the corpus audits: cite closure, coverage gaps, trial freshness, supersession, patterns
+ *   timeline.json           what changed over time: every chain of data cuts, earliest to latest, with the claims still
+ *                           citing an earlier cut; and every dated regulatory event, with the changes in fixed windows
+ *                           replayed by `replayRegulatoryAsOf`
  *
  * Nothing here estimates a benefit or recommends an option. A decision is evaluated at its own stated situation, so an
  * option whose eligibility turns on something that situation leaves open (a biomarker, a stage) is `undetermined`, not
@@ -46,7 +53,7 @@ export const API_TIERS: readonly ApiTier[] = [...GRADE_TIERS, "untested"];
 export type TierCounts = Record<ApiTier, number>;
 
 /** One step of a GRADE ledger that lowered the claim. Notes that changed nothing are left out. */
-export type ApiDowngrade = { domain: string; steps: number; reason: string; status?: "open" | "residual" };
+export type ApiDowngrade = LedgerStep;
 
 export type ApiClaim = {
   id: string;
@@ -70,15 +77,8 @@ export type ApiClaim = {
   supersededByCuts?: { earlier: string; latest: string }[];
 };
 
-export type ApiArgument = {
-  claim: string;
-  summary: string;
-  statement: string;
-  tier: ApiTier;
-  downgrades: ApiDowngrade[];
-  openDoubts: number;
-  independentCohorts: number;
-};
+/** One graded argument for or against an option (projection.ts `projectModelOverview`). */
+export type ApiArgument = ArgumentProjection;
 
 export type ApiOption = {
   id: string;
@@ -167,7 +167,7 @@ export type ApiIndex = {
   openQuestionsByCancer: Record<string, ApiOpenQuestion[]>;
   /** How many open questions each cancer has in all, before the lists above are cut to 25. */
   openQuestionCountsByCancer: Record<string, number>;
-  files: { index: string; claims: string; audits: string; decision: string };
+  files: { index: string; claims: string; audits: string; decision: string; timeline: string };
   attribution: string;
   disclaimer: string;
 };
@@ -185,18 +185,99 @@ export type ApiAudits = {
   attribution: string;
 };
 
-export type ReasoningApi = { index: ApiIndex; claims: ApiClaims; audits: ApiAudits; decisions: ApiDecision[] };
+/** One data cut of a result, as the timeline prints it. */
+export type ApiTimelineCut = {
+  resultId: string;
+  pmid: string;
+  /** The year of the cut's paper, when the corpus records the paper. Never estimated. */
+  year?: number;
+  /** The OnCo page of the cut's paper, when the corpus holds the paper. */
+  paperRoute?: string;
+  figure: string;
+  followUp?: string;
+  /** False when the paper calls the analysis interim or immature. */
+  final?: boolean;
+};
+
+/** One chain of data cuts of one estimate, earliest first and its latest cut (the head) last. */
+export type ApiSupersessionChain = {
+  head: string;
+  /** Corpus trial ids the head's cohort belongs to. */
+  trials: string[];
+  endpoint: string;
+  /** The people the latest cut counts, as its paper words them. */
+  population: string;
+  cuts: ApiTimelineCut[];
+  /** Claims that cite the latest cut. */
+  citingHead: string[];
+  /** Claims that cite an earlier cut of this chain and not the latest: they print a replaced figure. */
+  citingEarlierOnly: string[];
+};
+
+/** A dated regulatory record as a status change: what took effect, what it replaced, what it touches. */
+export type ApiRegulatoryEvent = {
+  id: string;
+  authority: RegulatoryRecord["authority"];
+  identifier: string;
+  kind: RegulatoryTransition["kind"];
+  /** The status it took effect with (for a record since replaced, the status it held while in force). */
+  status: RegulatoryRecord["status"];
+  /** True when a later record has replaced this one. */
+  replaced: boolean;
+  /** As exact as the source: `2023`, `2023-05` or `2023-05-02`. */
+  date: string;
+  precision: RegulatoryTransition["precision"];
+  supersedes?: string;
+  summary: string;
+  url: string;
+  checkedOn: string;
+  affectedClaims: string[];
+  affectedToolCards: string[];
+};
+
+/** A record no source we hold dates: listed, never placed on the timeline by a guess. */
+export type ApiRegulatoryUndated = Pick<ApiRegulatoryEvent, "id" | "authority" | "identifier" | "status" | "summary" | "url" | "checkedOn" | "affectedClaims" | "affectedToolCards"> & { note: string };
+
+/** `replayRegulatoryAsOf(records, asOf, current)`, compact: every change in (asOf, current]. */
+export type ApiRegulatoryWindow = {
+  asOf: string;
+  current: string;
+  transitions: Pick<RegulatoryTransition, "recordId" | "kind" | "date" | "certainty" | "to">[];
+  statusChanges: { recordId: string; asOf: string; current: string }[];
+  affectedClaims: string[];
+  affectedToolCards: string[];
+};
+
+export type ApiTimeline = {
+  version: number;
+  /** Newest latest cut first; within a chain, earliest cut first. */
+  supersessions: ApiSupersessionChain[];
+  regulatory: {
+    /** The earliest and latest dates any regulatory source we hold was read. `checkedTo` is the timeline's "now". */
+    checkedFrom: string;
+    checkedTo: string;
+    /** Oldest first. */
+    events: ApiRegulatoryEvent[];
+    undated: ApiRegulatoryUndated[];
+    /** Changes since the earliest reading, and since the start of this year and of two and five years ago. */
+    windows: ApiRegulatoryWindow[];
+  };
+  /** The slice of every claim the timeline names, so a client can open its provenance file. */
+  claimSlices: Record<string, string>;
+  /** The OnCo page of every trial the timeline names that the corpus holds. */
+  trialRoutes: Record<string, string>;
+  attribution: string;
+  disclaimer: string;
+};
+
+export type ReasoningApi = { index: ApiIndex; claims: ApiClaims; audits: ApiAudits; decisions: ApiDecision[]; timeline: ApiTimeline };
 
 export const trialUrl = (nct: string) => `https://clinicaltrials.gov/study/${nct}`;
 export const pubmedUrl = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
 export const decisionFile = (id: string) => `${REASONING_API_BASE}/decisions/${id}.json`;
 
-const emptyTiers = (): TierCounts => ({ high: 0, moderate: 0, low: 0, "very-low": 0, untested: 0 });
+const emptyTiers = (): TierCounts => emptyTierCounts();
 const tierRank = (t: ApiTier) => API_TIERS.indexOf(t);
-
-function downgrades(grade: ClaimGrade): ApiDowngrade[] {
-  return grade.ledger.filter(e => e.steps > 0).map(e => ({ domain: e.domain, steps: e.steps, reason: e.reason, ...(e.status ? { status: e.status } : {}) }));
-}
 
 function claimSlices(): Map<string, string> {
   const out = new Map<string, string>();
@@ -210,53 +291,16 @@ function modelSlices(): Map<string, string> {
   return out;
 }
 
-/** Open defeaters on a claim or on anything it rests on. */
-function openDefeatersOf(g: ArgumentGraph, id: string): string[] {
-  return [...new Set([id, ...g.premisesOf(id)].flatMap(c => g.defeatersOn(c).filter(d => d.status === "open").map(d => d.id)))];
-}
-
-/** The latest cut of a result's chain, stopping on a cycle. */
-function latestCut(g: ArgumentGraph, rid: string): string {
-  const seen = new Set([rid]);
-  let cur = rid;
-  for (let next = g.supersededBy(cur); next && !seen.has(next); next = g.supersededBy(cur)) { seen.add(next); cur = next; }
-  return cur;
-}
-
-/** The earlier cuts a claim cites whose latest cut it does not, and whether those are all the claim's support rests on. */
-function supersededCuts(g: ArgumentGraph, c: Claim): Pick<ApiClaim, "supersededOnly" | "supersededByCuts"> {
-  const cited = new Set(c.evidence.flatMap(l => (l.result ? [l.result] : [])));
-  const stale = (rid: string) => {
-    if (!g.supersededBy(rid)) return undefined;
-    const latest = latestCut(g, rid);
-    return cited.has(latest) ? undefined : { earlier: rid, latest };
-  };
-  const rows = new Map<string, { earlier: string; latest: string }>();
-  for (const l of c.evidence) if (l.result) { const s = stale(l.result); if (s) rows.set(l.result, s); }
-  const supporting = [...new Set(c.evidence.filter(l => l.direction === "supports" && l.result && g.results.has(l.result)).map(l => l.result!))];
-  if (!rows.size) return {};
-  return {
-    ...(supporting.length > 0 && supporting.every(rid => rows.has(rid)) ? { supersededOnly: true as const } : {}),
-    supersededByCuts: [...rows.values()].sort((a, b) => a.earlier.localeCompare(b.earlier)),
-  };
-}
-
+/** A claim row of claims.json: the projection's fields this file has always carried, in the same order. */
 function exportClaim(g: ArgumentGraph, c: Claim, slice: string): ApiClaim {
-  const grade = gradeClaim(g, c.id);
-  const pmids = c.evidence.flatMap(l => (l.result && g.results.get(l.result) ? [g.results.get(l.result)!.pmid] : []));
+  const p = projectClaim(g, c.id);
   return {
-    id: c.id, slice, cancer: c.situation.cancer, kind: c.kind, statement: c.statement, tier: grade.tier,
-    downgrades: downgrades(grade), openDefeaters: openDefeatersOf(g, c.id), citedPmids: [...new Set(pmids)],
-    ongoingTrials: [...new Set(c.searches.flatMap(s => s.ongoingTrials ?? []))], premises: c.premises,
-    ...supersededCuts(g, c),
-  };
-}
-
-function exportArgument(g: ArgumentGraph, a: OptionComparison["for"][number]): ApiArgument {
-  const c = g.claims.get(a.claim);
-  return {
-    claim: a.claim, summary: a.summary, statement: c?.statement ?? "", tier: a.tier,
-    downgrades: c ? downgrades(gradeClaim(g, a.claim)) : [], openDoubts: a.openDoubts, independentCohorts: a.independentCohorts,
+    id: p.id, slice, cancer: p.cancer, kind: p.kind, statement: p.statement, tier: p.tier,
+    downgrades: p.downgrades, openDefeaters: p.openDefeatersWithPremises, citedPmids: p.citedPmids,
+    ongoingTrials: p.ongoingTrials, premises: p.premises,
+    // Sparse: the claim file is fetched whole, so a claim with no superseded cut carries neither field.
+    ...(p.supersededOnly ? { supersededOnly: true as const } : {}),
+    ...(p.supersededByCuts.length ? { supersededByCuts: p.supersededByCuts } : {}),
   };
 }
 
@@ -270,7 +314,7 @@ const sortQuestions = (a: ApiOpenQuestion, b: ApiOpenQuestion) =>
 
 /** A model's open questions, with option ids prefixed by the model so questions from several models can be merged. */
 function modelQuestions(g: ArgumentGraph, m: DecisionModel): ApiOpenQuestion[] {
-  return g.whatIfResolved(m, m.situation).map(t => ({
+  return modelOpenQuestions(g, m).map(t => ({
     kind: t.kind, id: t.id, statement: t.statement, ...(t.kind === "ongoing-trial" ? { url: trialUrl(t.id) } : {}),
     models: [m.id], cancers: [m.situation.cancer],
     options: t.options.map(o => `${m.id}/${o}`), claims: t.claims, inputs: t.inputs,
@@ -318,33 +362,19 @@ function decisionCancerParents(g: ArgumentGraph, m: DecisionModel): Record<strin
 }
 
 function exportDecision(g: ArgumentGraph, m: DecisionModel, slice: string, withQuestions = true): ApiDecision {
-  const cmp = g.compareOptions(m, m.situation);
-  const byId = new Map(m.options.map(o => [o.id, o]));
-  const tiers = emptyTiers();
-  const options: ApiOption[] = cmp.options.map(o => {
-    const src = byId.get(o.id)!;
-    const argumentsFor = o.for.map(a => exportArgument(g, a));
-    const argumentsAgainst = o.against.map(a => exportArgument(g, a));
-    for (const a of [...argumentsFor, ...argumentsAgainst]) tiers[a.tier]++;
-    return {
-      id: o.id, label: o.label,
-      appliesTo: situationBranches(src.appliesTo).map(b => describeSituation(b)),
-      branches: situationBranches(src.appliesTo),
-      intervention: src.intervention.map(interventionKey), requiresPrior: src.requiresPrior, conflictsWith: src.conflictsWith,
-      eligibility: o.eligibility, missingDimensions: o.missingDimensions, verdict: o.verdict,
-      strongestFor: o.strongestFor, strongestAgainst: o.strongestAgainst, independentCohorts: o.independentCohorts,
-      argumentsFor, argumentsAgainst, uncertainties: o.uncertainties,
-      openDefeaters: o.openDefeaters.map(id => {
-        const d = g.defeaters.find(x => x.id === id);
-        return { id, kind: d?.kind ?? "", statement: d?.statement ?? "" };
-      }),
-      dominatedBy: o.dominatedBy,
-    };
-  });
+  const o = projectModelOverview(g, m);
+  const options: ApiOption[] = o.options.map(x => ({
+    id: x.id, label: x.label, appliesTo: x.appliesTo, branches: x.branches,
+    intervention: x.intervention, requiresPrior: x.requiresPrior, conflictsWith: x.conflictsWith,
+    eligibility: x.eligibility, missingDimensions: x.missingDimensions, verdict: x.verdict,
+    strongestFor: x.strongestFor, strongestAgainst: x.strongestAgainst, independentCohorts: x.independentCohorts,
+    argumentsFor: x.argumentsFor, argumentsAgainst: x.argumentsAgainst, uncertainties: x.uncertainties,
+    openDefeaters: x.openDefeaters, dominatedBy: x.dominatedBy,
+  }));
   return {
-    version: REASONING_API_VERSION, id: m.id, title: m.title, slice, cancer: m.situation.cancer, situation: m.situation,
-    situationText: describeSituation(m.situation), cancerParents: decisionCancerParents(g, m), evaluatedAt: "decision-situation",
-    options, ranking: cmp.ranking, pairs: cmp.pairs, openQuestions: withQuestions ? modelQuestions(g, m).sort(sortQuestions) : [], tiers,
+    version: REASONING_API_VERSION, id: m.id, title: m.title, slice, cancer: o.cancer, situation: m.situation,
+    situationText: o.situationText, cancerParents: decisionCancerParents(g, m), evaluatedAt: "decision-situation",
+    options, ranking: o.ranking, pairs: o.pairs, openQuestions: withQuestions ? modelQuestions(g, m).sort(sortQuestions) : [], tiers: { ...o.tiers },
     attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER,
   };
 }
@@ -376,6 +406,118 @@ function exportAudits(g: ArgumentGraph): ApiAudits {
   };
 }
 
+// ---------------------------------------------------------------------------------------------------------------------
+// TIMELINE
+// ---------------------------------------------------------------------------------------------------------------------
+
+/** The cut a result replaced, read from the result itself; undefined when none or when the graph does not hold it. */
+function earlierCut(g: ArgumentGraph, rid: string): string | undefined {
+  const e = (g.results.get(rid)?.result as { supersedes?: string } | undefined)?.supersedes;
+  return e && e !== rid && g.results.has(e) ? e : undefined;
+}
+
+/** Every chain of data cuts in the graph, by its latest cut, and the claims that cite each end of it. */
+function exportSupersessions(g: ArgumentGraph): ApiSupersessionChain[] {
+  const citing = new Map<string, string[]>();
+  const stale = new Map<string, string[]>();
+  const push = (m: Map<string, string[]>, k: string, v: string) => { const l = m.get(k); if (!l) m.set(k, [v]); else if (!l.includes(v)) l.push(v); };
+  for (const c of g.claims.values()) {
+    for (const l of c.evidence) if (l.result) push(citing, l.result, c.id);
+    for (const s of projectClaim(g, c.id).supersededByCuts) push(stale, s.latest, c.id);
+  }
+  const chains: { chain: ApiSupersessionChain; year: number }[] = [];
+  for (const head of g.results.keys()) {
+    if (g.supersededBy(head) || !earlierCut(g, head) || latestCut(g, head) !== head) continue;
+    const path = [head];
+    for (let e = earlierCut(g, head); e && !path.includes(e); e = earlierCut(g, e)) path.push(e);
+    path.reverse();
+    const views = path.map(rid => cutViewFor(rid, rid === head, { g }));
+    const cuts: ApiTimelineCut[] = views.map(v => ({
+      resultId: v.resultId, pmid: v.pmid,
+      ...(v.paper?.year !== undefined ? { year: v.paper.year } : {}),
+      ...(v.paper ? { paperRoute: v.paper.route } : {}),
+      figure: v.figure,
+      ...(v.followUp ? { followUp: v.followUp } : {}),
+      ...(v.final !== undefined ? { final: v.final } : {}),
+    }));
+    const last = views[views.length - 1];
+    chains.push({
+      chain: {
+        head, trials: trialsOfResult(g, head), endpoint: last.endpoint, population: last.population, cuts,
+        citingHead: [...(citing.get(head) ?? [])].sort(), citingEarlierOnly: [...(stale.get(head) ?? [])].sort(),
+      },
+      year: cuts[cuts.length - 1].year ?? 0,
+    });
+  }
+  return chains.sort((a, b) => b.year - a.year || b.chain.cuts.length - a.chain.cuts.length || a.chain.head.localeCompare(b.chain.head)).map(x => x.chain);
+}
+
+const replayed = (records: readonly RegulatoryRecord[], asOf: string, current: string): ApiRegulatoryWindow => {
+  const r = replayRegulatoryAsOf(records, asOf, current);
+  return {
+    asOf: r.asOf, current: r.current,
+    transitions: r.transitions.map(t => ({ recordId: t.recordId, kind: t.kind, date: t.date, certainty: t.certainty, to: t.to })),
+    statusChanges: r.statusChanges, affectedClaims: r.affectedClaims, affectedToolCards: r.affectedToolCards,
+  };
+};
+
+/**
+ * The regulatory chain as a timeline. Every dated record is a transition of `replayRegulatoryAsOf` over the whole of
+ * time up to the latest date a source was read, so its kind (took effect, replaced, terminated, withdrawn) is the
+ * replay's and not re-derived here. "Now" is that latest reading, not the build date: the file says what the sources
+ * said when they were read, and a rebuild on another day prints the same file.
+ */
+function exportRegulatory(records: readonly RegulatoryRecord[]): ApiTimeline["regulatory"] {
+  const checked = records.map(r => r.checkedOn).sort();
+  const checkedFrom = checked[0] ?? "1970-01-01", checkedTo = checked[checked.length - 1] ?? "1970-01-01";
+  const byId = new Map(records.map(r => [r.id, r]));
+  const replaced = new Set(records.flatMap(r => (r.supersedes ? [r.supersedes] : [])));
+  const all = replayRegulatoryAsOf(records, "0001-01-01", checkedTo);
+  const events: ApiRegulatoryEvent[] = all.transitions.map(t => {
+    const r = byId.get(t.recordId)!;
+    return {
+      id: r.id, authority: r.authority, identifier: r.identifier, kind: t.kind, status: t.to, replaced: replaced.has(r.id) || r.status === "superseded",
+      date: t.date, precision: t.precision, ...(t.supersedes ? { supersedes: t.supersedes } : {}),
+      summary: r.summary, url: r.url, checkedOn: r.checkedOn, affectedClaims: t.affectedClaims, affectedToolCards: t.affectedToolCards,
+    };
+  });
+  const undated: ApiRegulatoryUndated[] = all.undated.map(id => {
+    const r = byId.get(id)!;
+    return {
+      id: r.id, authority: r.authority, identifier: r.identifier, status: r.status, summary: r.summary, url: r.url, checkedOn: r.checkedOn,
+      affectedClaims: [...r.affectedClaims].sort(), affectedToolCards: [...r.affectedToolCards].sort(), note: r.note ?? "",
+    };
+  });
+  const year = Number(checkedTo.slice(0, 4));
+  const starts = [checkedFrom, `${year}-01-01`, `${year - 2}-01-01`, `${year - 5}-01-01`].filter((d, i, xs) => d < checkedTo && xs.indexOf(d) === i);
+  return { checkedFrom, checkedTo, events, undated, windows: starts.map(asOf => replayed(records, asOf, checkedTo)) };
+}
+
+/** The timeline file: data cuts and regulatory changes, with what a client needs to link each claim and trial. */
+export function exportTimeline(g: ArgumentGraph, records: readonly RegulatoryRecord[] = REGULATORY_RECORDS): ApiTimeline {
+  const supersessions = exportSupersessions(g);
+  const regulatory = exportRegulatory(records);
+  const sliceOf = claimSlices();
+  const claims = new Set([
+    ...supersessions.flatMap(c => [...c.citingHead, ...c.citingEarlierOnly]),
+    ...regulatory.events.flatMap(e => e.affectedClaims), ...regulatory.undated.flatMap(e => e.affectedClaims),
+  ]);
+  const corpus = corpusGraph();
+  const trials = new Set(supersessions.flatMap(c => c.trials));
+  return {
+    version: REASONING_API_VERSION, supersessions, regulatory,
+    claimSlices: Object.fromEntries([...claims].sort().flatMap(c => (sliceOf.has(c) ? [[c, sliceOf.get(c)!]] : []))),
+    trialRoutes: Object.fromEntries([...trials].sort().flatMap(t => (corpus.get(t)?.kind === "trial" ? [[t, routeFor({ kind: "trial", id: t })]] : []))),
+    attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER,
+  };
+}
+
+const EMPTY_TIMELINE = (): ApiTimeline => ({
+  version: REASONING_API_VERSION, supersessions: [],
+  regulatory: { checkedFrom: "", checkedTo: "", events: [], undated: [], windows: [] },
+  claimSlices: {}, trialRoutes: {}, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER,
+});
+
 function exportEval(): ApiEvalSummary {
   const r = runReasoningEval();
   return { version: r.version, compositePct: r.compositePct, assertionPct: r.assertionPct, checks: r.checks.length, passed: r.checks.filter(c => c.passed).length, axes: r.axes };
@@ -391,7 +533,7 @@ const EMPTY_AUDITS = (): ApiAudits => ({
   citeClosure: { count: 0, rows: [] },
   coverageGaps: { claims: 0, cells: 0, rows: [] },
   trialFreshness: { count: 0, staleFigures: 0, missingHeadPaper: 0, rows: [] },
-  supersession: { edges: 0, heads: [], cycles: [], branches: [], cohortMismatches: [], unnotedCitations: [], landmarkMismatches: [] },
+  supersession: { edges: 0, heads: [], cycles: [], branches: [], cohortMismatches: [], unnotedCitations: [], landmarkMismatches: [], assessorMismatches: [] },
   crossTrial: { count: 0, rows: [] },
   patterns: { drugsAudited: 0, absencesAudited: 0, cardsAudited: 0, gaps: 0, byPattern: { "adjuvant-drug-evidence": 0, "absence-bridge": 0, "decision-card-integrity": 0 }, rows: [] },
   attribution: EXPORT_LICENCE,
@@ -405,6 +547,8 @@ export type ReasoningApiOptions = {
   audits?: boolean;
   /** Rank each decision's open questions, which is the slowest part of a build. Off, the lists are empty. */
   openQuestions?: boolean;
+  /** Build timeline.json. Defaults to `audits`, so a caller that skips the corpus audits skips this too. Off, it is empty. */
+  timeline?: boolean;
 };
 
 /**
@@ -453,7 +597,7 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
     openQuestions: allQuestions.slice(0, TOP_OPEN_QUESTIONS),
     openQuestionsByCancer: Object.fromEntries(cancerQuestions.map(([cancer, rows]) => [cancer, rows.slice(0, TOP_OPEN_QUESTIONS)])),
     openQuestionCountsByCancer: Object.fromEntries(cancerQuestions.map(([cancer, rows]) => [cancer, rows.length])),
-    files: { index: `${REASONING_API_BASE}/index.json`, claims: `${REASONING_API_BASE}/claims.json`, audits: `${REASONING_API_BASE}/audits.json`, decision: `${REASONING_API_BASE}/decisions/{id}.json` },
+    files: { index: `${REASONING_API_BASE}/index.json`, claims: `${REASONING_API_BASE}/claims.json`, audits: `${REASONING_API_BASE}/audits.json`, decision: `${REASONING_API_BASE}/decisions/{id}.json`, timeline: `${REASONING_API_BASE}/timeline.json` },
     attribution: EXPORT_LICENCE,
     disclaimer: REASONING_DISCLAIMER,
   };
@@ -463,6 +607,7 @@ export function buildReasoningApi(graph?: ArgumentGraph, options: ReasoningApiOp
     claims: { version: REASONING_API_VERSION, count: claimRows.length, claims: claimRows, attribution: EXPORT_LICENCE, disclaimer: REASONING_DISCLAIMER },
     audits: options.audits === false ? EMPTY_AUDITS() : exportAudits(g),
     decisions,
+    timeline: (options.timeline ?? options.audits !== false) ? exportTimeline(g) : EMPTY_TIMELINE(),
   };
   if (!graph) cached = api;
   return api;
@@ -474,6 +619,7 @@ export function reasoningApiFiles(api: ReasoningApi = buildReasoningApi()): { pa
     { path: "index.json", data: api.index },
     { path: "claims.json", data: api.claims },
     { path: "audits.json", data: api.audits },
+    { path: "timeline.json", data: api.timeline },
     ...api.decisions.map(d => ({ path: `decisions/${d.id}.json`, data: d })),
   ];
 }

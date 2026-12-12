@@ -8,6 +8,7 @@ import {
   type CancerReasoningView, type ChainView, type ClaimView, type CutView, type DrugCancerView, type DrugReasoningView, type ModelRef, type TrialReasoningView,
 } from "@/lib/reasoning/entity-views";
 import type { GradeTier, TrialFreshness } from "@/lib/reasoning/reasoner";
+import { claimKindLabel, domainLabel, REASONING_TIERS, TIER_LABEL } from "@/lib/reasoning/reasoning-labels";
 
 /**
  * WHAT THE ARGUMENT GRAPH SAYS ABOUT THIS RECORD, on the record's own page.
@@ -21,11 +22,8 @@ import type { GradeTier, TrialFreshness } from "@/lib/reasoning/reasoner";
  * trials that could answer them. It puts no probability on anything and picks no treatment.
  */
 
-const TIER_LABEL: Record<GradeTier, string> = { high: "High", moderate: "Moderate", low: "Low", "very-low": "Very low", untested: "Not graded" };
 const TIER_BAR: Record<GradeTier, string> = { high: "bg-emerald-500", moderate: "bg-sky-500", low: "bg-amber-500", "very-low": "bg-orange-500", untested: "bg-stone-400" };
-const TIERS: GradeTier[] = ["high", "moderate", "low", "very-low", "untested"];
-const KIND_LABEL: Record<string, string> = { effect: "Effect", prognosis: "Outlook", rate: "Rate", safety: "Safety", absence: "Not yet tested", practice: "Practice", translation: "Borrowed from another setting" };
-const DOMAIN_LABEL: Record<string, string> = { design: "Design", "risk-of-bias": "Risk of bias", inconsistency: "Inconsistency", indirectness: "Indirectness", imprecision: "Imprecision", premise: "Premise", note: "Note" };
+const TIERS = REASONING_TIERS;
 
 const SMALL = "text-[13px] leading-snug";
 
@@ -76,10 +74,10 @@ function Claim({ c }: { c: ClaimView }) {
   return (
     <li>
       <details className="card">
-        <summary className={`cursor-pointer p-3 ${SMALL}`}><TierPill tier={c.tier} /> <span className="kicker">{KIND_LABEL[c.kind] ?? c.kind}</span> {c.statement}</summary>
+        <summary className={`cursor-pointer p-3 ${SMALL}`}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</summary>
         <div className="space-y-2 border-t border-border p-3 text-xs text-muted">
           <p>{start}. {stand}.</p>
-          {c.downgrades.length > 0 && <ul className="list-disc space-y-1 ps-5">{c.downgrades.map((l, i) => <li key={i}><span className="font-medium text-foreground">{DOMAIN_LABEL[l.domain] ?? l.domain} <span className="tabular-nums">&minus;{l.steps}</span></span>: {l.reason}{l.status ? ` (${l.status === "open" ? "open" : "stated by the authors"})` : ""}</li>)}</ul>}
+          {c.downgrades.length > 0 && <ul className="list-disc space-y-1 ps-5">{c.downgrades.map((l, i) => <li key={i}><span className="font-medium text-foreground">{domainLabel(l.domain)} <span className="tabular-nums">&minus;{l.steps}</span></span>: {l.reason}{l.status ? ` (${l.status === "open" ? "open" : "stated by the authors"})` : ""}</li>)}</ul>}
           {c.openDefeaters.length > 0 && <div><div className="kicker mb-1">Open reasons for doubt</div><ul className="list-disc space-y-1 ps-5">{c.openDefeaters.map((d) => <li key={d.id}>{d.statement}</li>)}</ul></div>}
           {c.ongoingTrials.length > 0 && <div className="flex flex-wrap items-center gap-1.5"><span className="kicker me-1">Registered trials that could answer it</span>{c.ongoingTrials.map(nctLink)}</div>}
         </div>
@@ -100,7 +98,7 @@ function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { 
       {restAll.length > 0 && (
         <details className="mt-2">
           <summary className="cursor-pointer text-xs text-muted">{restAll.length} more {restAll.length === 1 ? "claim" : "claims"}</summary>
-          {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{KIND_LABEL[c.kind] ?? c.kind}</span> {c.statement}</li>)}</ul>}
+          {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</li>)}</ul>}
           {hidden > 0 && <p className="mt-1.5 text-xs text-muted">{hidden} further {hidden === 1 ? "claim" : "claims"} in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</p>}
         </details>
       )}

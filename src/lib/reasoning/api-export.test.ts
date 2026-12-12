@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
+import { graph as corpusGraph } from "@/lib/graph";
+import { EXHAUSTIVE_PROFILE_DIMENSIONS, patientOf, PROFILE_OTHER, profileDimensions } from "@/components/ReasoningWorkbench";
+import { eligibilityOf } from "./decision";
+import { evaluateEligibilityLite } from "./eligibility";
 import { gradeClaim } from "./reasoner";
-import { API_TIERS, buildReasoningApi, mergeOpenQuestions, reasoningApiFiles, REASONING_API_BASE, type ApiOpenQuestion } from "./api-export";
+import { DIMENSION_META, DIMENSION_NAMES, type Situation } from "./situation";
+import { replayRegulatoryAsOf } from "./statements";
+import { API_TIERS, buildReasoningApi, exportTimeline, mergeOpenQuestions, reasoningApiFiles, REASONING_API_BASE, type ApiDecision, type ApiOpenQuestion } from "./api-export";
 
 const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 120_000);
 
@@ -106,9 +113,154 @@ describe("reasoning API export", () => {
 
   it("lists one file per decision under the versioned base, matching the index", () => {
     const files = reasoningApiFiles(api);
-    expect(files.map(f => f.path).slice(0, 3)).toEqual(["index.json", "claims.json", "audits.json"]);
+    expect(files.map(f => f.path).slice(0, 4)).toEqual(["index.json", "claims.json", "audits.json", "timeline.json"]);
+    expect(api.index.files.timeline).toBe(`${REASONING_API_BASE}/timeline.json`);
     expect(files.filter(f => f.path.startsWith("decisions/")).length).toBe(api.decisions.length);
     for (const d of api.index.decisions) expect(d.url).toBe(`${REASONING_API_BASE}/decisions/${d.id}.json`);
     for (const f of files) expect(() => JSON.parse(JSON.stringify(f.data))).not.toThrow();
   });
 });
+
+describe("reasoning API timeline", () => {
+  const api = buildReasoningApi();
+  const g = argumentGraph();
+  const t = api.timeline;
+  const supersedes = (rid: string) => (g.results.get(rid)?.result as { supersedes?: string } | undefined)?.supersedes;
+
+  it("holds every chain of data cuts once, earliest cut first and its latest last, with the engine's papers", () => {
+    const heads = [...g.results.keys()].filter(rid => !g.supersededBy(rid) && supersedes(rid) && g.results.has(supersedes(rid)!));
+    expect(t.supersessions.map(c => c.head).sort()).toEqual(heads.sort());
+    expect(t.supersessions.length).toBeGreaterThan(0);
+    const papers = new Map(corpusGraph().kind("paper").map(p => { const x = p as { pmid?: string; pubmedIndex?: { pmid?: string }; year?: number }; return [x.pmid ?? x.pubmedIndex?.pmid, x]; }));
+    for (const c of t.supersessions) {
+      expect(c.cuts[c.cuts.length - 1].resultId).toBe(c.head);
+      expect(c.cuts.length).toBeGreaterThanOrEqual(2);
+      // Each cut is the one the next replaced.
+      for (let i = 1; i < c.cuts.length; i++) expect(supersedes(c.cuts[i].resultId)).toBe(c.cuts[i - 1].resultId);
+      for (const x of c.cuts) {
+        expect(x.pmid).toBe(g.results.get(x.resultId)!.pmid);
+        // A year is the corpus paper's own, or absent: never estimated.
+        const paper = papers.get(x.pmid);
+        if (x.year !== undefined) expect(x.year).toBe(paper?.year);
+      }
+    }
+    const years = t.supersessions.map(c => c.cuts[c.cuts.length - 1].year ?? 0);
+    for (let i = 1; i < years.length; i++) expect(years[i - 1]).toBeGreaterThanOrEqual(years[i]);
+  });
+
+  it("names the claims that cite each end of a chain, as claims.json does", () => {
+    const rows = new Map(api.claims.claims.map(c => [c.id, c]));
+    for (const c of t.supersessions) {
+      for (const id of c.citingHead) expect(g.claims.get(id)!.evidence.some(l => l.result === c.head)).toBe(true);
+      for (const id of c.citingEarlierOnly) expect(rows.get(id)!.supersededByCuts!.some(s => s.latest === c.head)).toBe(true);
+    }
+    const stale = api.claims.claims.flatMap(r => (r.supersededByCuts ?? []).map(s => `${r.id}|${s.latest}`));
+    const listed = t.supersessions.flatMap(c => c.citingEarlierOnly.map(id => `${id}|${c.head}`));
+    expect(new Set(listed)).toEqual(new Set(stale));
+    for (const [id, slice] of Object.entries(t.claimSlices)) expect(rows.get(id)?.slice).toBe(slice);
+    for (const [id, route] of Object.entries(t.trialRoutes)) {
+      expect(corpusGraph().get(id)?.kind).toBe("trial");
+      expect(route).toMatch(new RegExp(`/${id}/$`));
+    }
+  });
+
+  it("places every dated regulatory record once, oldest first, as replayRegulatoryAsOf reads it", () => {
+    const r = t.regulatory;
+    const checked = REGULATORY_RECORDS.map(x => x.checkedOn).sort();
+    expect(r.checkedFrom).toBe(checked[0]);
+    expect(r.checkedTo).toBe(checked[checked.length - 1]);
+    const dated = REGULATORY_RECORDS.filter(x => x.effectiveDate);
+    expect(r.events.map(e => e.id).sort()).toEqual(dated.map(x => x.id).sort());
+    expect(r.undated.map(e => e.id).sort()).toEqual(REGULATORY_RECORDS.filter(x => !x.effectiveDate).map(x => x.id).sort());
+    for (const u of r.undated) expect(u.note.length).toBeGreaterThan(0);
+    const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "0001-01-01", r.checkedTo);
+    expect(r.events.map(e => [e.id, e.kind, e.date])).toEqual(replay.transitions.map(x => [x.recordId, x.kind, x.date]));
+    for (const e of r.events) {
+      const rec = REGULATORY_RECORDS.find(x => x.id === e.id)!;
+      expect(e.date).toBe(rec.effectiveDate);
+      expect(e.url).toBe(rec.url);
+      expect(e.authority).toBe(rec.authority);
+      if (rec.supersedes) expect(e.kind).toBe("supersession");
+      if (rec.status === "superseded") expect(e.replaced).toBe(true);
+    }
+  });
+
+  it("replays fixed windows ending at the latest reading, never at the build date", () => {
+    const r = t.regulatory;
+    expect(r.windows.length).toBeGreaterThan(0);
+    expect(r.windows[0].asOf).toBe(r.checkedFrom);
+    for (const w of r.windows) {
+      expect(w.current).toBe(r.checkedTo);
+      expect(w.asOf < w.current).toBe(true);
+      const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, w.asOf, w.current);
+      expect(w.transitions.map(x => x.recordId)).toEqual(replay.transitions.map(x => x.recordId));
+      expect(w.affectedClaims).toEqual(replay.affectedClaims);
+    }
+    expect(exportTimeline(g)).toEqual(t);
+  });
+
+  it("is skipped with the audits by a light build, and can be asked for alone", () => {
+    const light = buildReasoningApi(g, { audits: false, openQuestions: false });
+    expect(light.timeline.supersessions).toEqual([]);
+    expect(light.timeline.regulatory.events).toEqual([]);
+    const withTimeline = buildReasoningApi(g, { audits: false, openQuestions: false, timeline: true });
+    expect(withTimeline.timeline.supersessions.length).toBe(t.supersessions.length);
+  });
+});
+
+describe("the /reasoning/ patient-profile filter", () => {
+  const api = buildReasoningApi();
+  const g = argumentGraph();
+  const files = JSON.parse(JSON.stringify(api.decisions)) as ApiDecision[];
+
+  it("with nothing set, says what the engine says at the decision's own situation", () => {
+    for (const d of files) {
+      const parents = new Map(Object.entries(d.cancerParents));
+      const person = patientOf(d, {});
+      for (const o of d.options) {
+        const live = evaluateEligibilityLite(o.branches as never, person, parents);
+        expect([d.id, o.id, live.eligibility, live.missingDimensions]).toEqual([d.id, o.id, o.eligibility, o.missingDimensions]);
+      }
+    }
+  });
+
+  it("offers only dimensions an option's branches restrict, and agrees with the engine for every single value set", () => {
+    let checked = 0;
+    for (const d of files) {
+      const m = decisionModels.find(x => x.id === d.id)!;
+      const parents = new Map(Object.entries(d.cancerParents));
+      const dims = profileDimensions(d);
+      for (const dim of dims) {
+        expect(d.options.some(o => o.branches.some(b => dim.id in b))).toBe(true);
+        expect(dim.values.length).toBeGreaterThan(0);
+        for (const v of [...dim.values, ...(dim.open ? [PROFILE_OTHER] : [])]) {
+          const person = patientOf(d, { [dim.id]: v });
+          for (const o of d.options) {
+            const engine = eligibilityOf(person as unknown as Situation, m.options.find(x => x.id === o.id)!.appliesTo, g.cancerParents);
+            const live = evaluateEligibilityLite(o.branches as never, person, parents);
+            expect([d.id, dim.id, v, o.id, live.eligibility]).toEqual([d.id, dim.id, v, o.id, engine.eligibility]);
+            expect(live.missingDimensions).toEqual(engine.missingDimensions);
+            checked++;
+          }
+        }
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  }, SLOW_MS);
+
+  it("offers no \"something else\" on a dimension whose values cover every person", () => {
+    expect([...EXHAUSTIVE_PROFILE_DIMENSIONS].sort()).toEqual(DIMENSION_NAMES.filter(d => DIMENSION_META[d].exhaustive).sort());
+    for (const d of files) for (const dim of profileDimensions(d)) if (EXHAUSTIVE_PROFILE_DIMENSIONS.includes(dim.id)) expect(dim.open).toBe(false);
+  });
+
+  it("lists first the dimensions the engine named as deciding an option", () => {
+    for (const d of files) {
+      const dims = profileDimensions(d);
+      const named = new Set(d.options.flatMap(o => o.missingDimensions));
+      for (const m of named) expect(dims.map(x => x.id)).toContain(m);
+      const firstUndecisive = dims.findIndex(x => x.decisive === 0);
+      if (firstUndecisive >= 0) expect(dims.slice(firstUndecisive).every(x => x.decisive === 0)).toBe(true);
+    }
+  });
+});
+

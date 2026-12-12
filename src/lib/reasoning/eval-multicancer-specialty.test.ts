@@ -5,21 +5,56 @@ describe("synthetic multi-cancer specialty evaluation", () => {
   let report: ReturnType<typeof runSpecialtyEval>;
   beforeAll(() => { report = runSpecialtyEval(); }, 120_000);
 
-  it("counts 48 distinct question families once, with six in each of eight groups", () => {
-    expect(new Set(specialtyCases.map(c => c.id)).size).toBe(48);
-    expect(new Set(specialtyCases.map(c => c.question)).size).toBe(48);
-    expect(report.overall.total).toBe(48);
+  it("counts 96 distinct question families once, with twelve in each of eight groups", () => {
+    expect(new Set(specialtyCases.map(c => c.id)).size).toBe(96);
+    expect(new Set(specialtyCases.map(c => c.question)).size).toBe(96);
+    expect(report.overall.total).toBe(96);
     expect(report.groups.map(g => g.group)).toEqual(samplingGroups);
-    expect(report.groups.map(g => g.total)).toEqual(Array(8).fill(6));
-    expect(report.overall.specialties).toBeGreaterThanOrEqual(16);
-    expect(report.modelCount).toBeGreaterThanOrEqual(16);
-    expect(report.provenance).toContain("synthetic");
+    expect(report.groups.map(g => g.total)).toEqual(Array(8).fill(12));
+    expect(report.overall.specialties).toBeGreaterThanOrEqual(34);
+    expect(report.modelCount).toBeGreaterThanOrEqual(60);
+    expect(report.provenance).toContain("Authored synthetic clinical scenarios");
+    expect(report.provenance).toContain("No real patient submissions");
+    expect(report.provenance).toContain("Descriptive 95% Wilson intervals only. No estimate of clinical benefit.");
+  });
+
+  it("keeps the new disease slices represented even if the overall model count grows", () => {
+    const models = new Set(report.results.flatMap(r => r.models));
+    expect(models.size).toBe(report.modelCount);
+    for (const model of [
+      "thymic-tumours", "anal-scc", "incidental-gallbladder", "gallbladder-polyp", "testicular-gct",
+      "pcnsl-treatment", "t-cell-lymphoma", "waldenstrom-treatment", "cml-treatment", "mpn-treatment", "all-treatment",
+      "idh-mutant-glioma", "adrenocortical-carcinoma", "kaposi-sarcoma", "bone-sarcoma", "soft-tissue-sarcoma",
+      "uveal-melanoma", "cutaneous-scc", "merkel-cell", "bcc-treatment", "mastectomy-type", "breast-axilla-nodal-rt",
+      "breast-radiotherapy", "breast-survivorship", "metastatic-her2", "metastatic-hrpos-sequencing",
+    ]) expect(models.has(model + "-decision"), model).toBe(true);
+  });
+
+  it("replays the complete ordered scorecard and every observed check deterministically", () => {
+    expect(runSpecialtyEval()).toEqual(report);
+  }, 120_000);
+
+  it("reports descriptive Wilson intervals for the pooled rate, including the all-pass boundary", () => {
+    const pass = { specialty: "a", passed: true, critical: false };
+    const perfect = summarizeSpecialties(Array(12).fill(pass));
+    expect(perfect.interval[0]).toBeCloseTo(0.7575, 4);
+    expect(perfect.interval[1]).toBeCloseTo(1, 10);
+    const mixed = summarizeSpecialties([pass, { ...pass, passed: false }]);
+    expect(mixed.interval[0]).toBeCloseTo(0.0945, 4);
+    expect(mixed.interval[1]).toBeCloseTo(0.9055, 4);
+    for (const s of [report.overall, ...report.groups]) {
+      expect(s.interval[0]).toBeLessThan(s.pooled);
+      expect(s.interval[1]).toBeGreaterThanOrEqual(s.pooled - Number.EPSILON);
+    }
   });
 
   it("scores every axis and requires named missing tests and verified option and claim bundles in every family", () => {
     for (const r of report.results) {
       for (const axis of axes) expect(r.checks.some(c => c.axis === axis), r.id + " " + axis).toBe(true);
       expect(r.checks.some(c => c.label.endsWith("missing/board/nextTests")), r.id).toBe(true);
+      const parity = r.checks.filter(c => c.label.endsWith(" server vs browser"));
+      expect(parity.length, r.id).toBe(r.checks.filter(c => c.label.endsWith(" board open/ranked")).length);
+      expect(parity.length, r.id).toBeGreaterThan(0);
       const proofs = r.checks.filter(c => c.axis === "lineageAndProof");
       expect(proofs.some(c => c.label.startsWith("claim ")), r.id).toBe(true);
       expect(proofs.some(c => c.label.startsWith("decision-option ")), r.id).toBe(true);
@@ -30,6 +65,9 @@ describe("synthetic multi-cancer specialty evaluation", () => {
 
   it("checks the named regional records, safety controls, prior exposures and abstentions", () => {
     const checks = report.results.flatMap(r => r.checks);
+    const comparisons = checks.filter(c => c.label.endsWith(" server vs browser"));
+    expect(report.parity).toEqual({ matched: comparisons.filter(c => c.pass).length, total: comparisons.length });
+    expect(report.parity.total).toBeGreaterThan(213);
     for (const authority of ["FDA", "EMA", "NICE"])
       expect(checks.some(c => c.label.startsWith(authority + " ") && c.pass)).toBe(true);
     for (const dimension of ["stsHla", "umHlaA0201", "driverAlteration", "mismatchRepair", "germlineBrca", "mgmtMethylation"])
@@ -49,7 +87,9 @@ describe("synthetic multi-cancer specialty evaluation", () => {
   it("rejects any changed failure or stale gap", () => {
     const failures = report.results.filter(r => !r.passed && !r.knownGap);
     expect(failures.map(r => [r.id, r.checks.filter(c => !c.pass).map(failureKey)])).toEqual([]);
+    expect(report.overall.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toEqual([]);
+    expect(report.strictPass).toBe(report.overall.criticalSafetyMisses === 0);
     for (const s of [report.overall, ...report.groups]) {
       expect(s.passed + s.knownGaps + s.unexpectedFailures).toBe(s.total);
     }

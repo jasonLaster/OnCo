@@ -299,6 +299,14 @@ export const DIMENSIONS = {
   // A reproductive goal and a reason for testing describe different decisions.
   menopausalStatus: ["premenopausal", "postmenopausal"],
   fertilityGoal: ["ovarian-protection", "future-pregnancy", "not-applicable"],
+  // Time to recurrence after adjuvant chemotherapy differs across first-line trials.
+  endometrialHistory: ["untreated", "adjuvant-under-6m", "adjuvant-6-to-under-12m", "adjuvant-at-least-12m",
+    "progression-after-platinum-no-prior-pd-or-vegf", "prior-pd-or-vegf", "other"],
+  // The cervical CPS cut is below the breast cancer cut. A score below ten cannot decide it.
+  cervicalCps: ["below-1", "1-or-more"],
+  // Use the edition each report used. Do not translate a later FIGO stage automatically.
+  cervicalFigo2014: ["ib2-iib-node-positive", "iii-iva", "other"],
+  cervicalFigo2008: ["ib1-node-positive", "ib2-iib", "iiib", "iva", "other"],
   surveillanceContext: ["asymptomatic-curative-follow-up", "new-symptoms-or-suspicion"],
 } as const;
 
@@ -497,6 +505,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   priorBcma: { cancers: MYELOMA },
   menopausalStatus: { cancers: BREAST },
   fertilityGoal: { cancers: BREAST },
+  endometrialHistory: { cancers: ["endometrial"] },
+  cervicalCps: { cancers: ["cervical"] },
+  cervicalFigo2014: { cancers: ["cervical"] },
+  cervicalFigo2008: { cancers: ["cervical"] },
   surveillanceContext: { cancers: BREAST },
 };
 

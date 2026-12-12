@@ -1,0 +1,131 @@
+[
+  {
+    "id": "gyn-ruby",
+    "description": "RUBY Part 1, primary advanced or first recurrent endometrial cancer",
+    "n": 494,
+    "trial": "ruby"
+  },
+  {
+    "id": "gyn-gy018",
+    "description": "NRG-GY018, advanced or recurrent endometrial cancer",
+    "n": 816,
+    "trial": "nrg-gy018-keynote-868"
+  },
+  {
+    "id": "gyn-duo",
+    "description": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+    "n": 718,
+    "trial": "duo-e"
+  },
+  {
+    "id": "gyn-k775",
+    "description": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy",
+    "n": 827,
+    "trial": "keynote-775"
+  },
+  {
+    "id": "gyn-k826",
+    "description": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer",
+    "n": 617,
+    "trial": "keynote-826"
+  },
+  {
+    "id": "gyn-a18",
+    "description": "KEYNOTE-A18, newly diagnosed high-risk locally advanced cervical cancer",
+    "n": 1060,
+    "trial": "keynote-a18"
+  },
+  {
+    "id": "gyn-interlace",
+    "description": "INTERLACE, locally advanced cervical cancer",
+    "n": 500,
+    "trial": "interlace"
+  },
+  {
+    "id": "gyn-ruby-d",
+    "trial": "ruby",
+    "description": "RUBY Part 1, primary advanced or first recurrent endometrial cancer, deficient mismatch repair / MSI-H",
+    "containedIn": "gyn-ruby",
+    "n": 118
+  },
+  {
+    "id": "gyn-ruby-p",
+    "trial": "ruby",
+    "description": "RUBY Part 1, primary advanced or first recurrent endometrial cancer, proficient mismatch repair / microsatellite stable",
+    "containedIn": "gyn-ruby"
+  },
+  {
+    "id": "gyn-gy018-d",
+    "trial": "nrg-gy018-keynote-868",
+    "description": "NRG-GY018, advanced or recurrent endometrial cancer, deficient mismatch repair",
+    "containedIn": "gyn-gy018"
+  },
+  {
+    "id": "gyn-gy018-p",
+    "trial": "nrg-gy018-keynote-868",
+    "description": "NRG-GY018, advanced or recurrent endometrial cancer, proficient mismatch repair",
+    "containedIn": "gyn-gy018"
+  },
+  {
+    "id": "gyn-duo-d",
+    "trial": "duo-e",
+    "description": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer, deficient mismatch repair",
+    "containedIn": "gyn-duo"
+  },
+  {
+    "id": "gyn-duo-p",
+    "trial": "duo-e",
+    "description": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer, proficient mismatch repair",
+    "containedIn": "gyn-duo"
+  },
+  {
+    "id": "gyn-k775-p",
+    "trial": "keynote-775",
+    "description": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy, proficient mismatch repair",
+    "containedIn": "gyn-k775",
+    "n": 697
+  },
+  {
+    "id": "gyn-k775-safety",
+    "trial": "keynote-775",
+    "description": "KEYNOTE-775, advanced endometrial cancer after platinum chemotherapy, safety population",
+    "containedIn": "gyn-k775"
+  },
+  {
+    "id": "gyn-k826-positive",
+    "trial": "keynote-826",
+    "description": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1",
+    "containedIn": "gyn-k826",
+    "n": 548
+  },
+  {
+    "id": "gyn-k826-safety",
+    "trial": "keynote-826",
+    "description": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, safety population",
+    "containedIn": "gyn-k826"
+  },
+  {
+    "id": "gyn-a18-safety",
+    "trial": "keynote-a18",
+    "description": "KEYNOTE-A18, newly diagnosed high-risk locally advanced cervical cancer, safety population",
+    "containedIn": "gyn-a18"
+  },
+  {
+    "id": "gyn-interlace-safety",
+    "trial": "interlace",
+    "description": "INTERLACE, locally advanced cervical cancer, safety population",
+    "containedIn": "gyn-interlace"
+  },
+  {
+    "id": "gyn-k826-with-bev",
+    "trial": "keynote-826",
+    "description": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1, with bevacizumab",
+    "containedIn": "gyn-k826-positive"
+  },
+  {
+    "id": "gyn-k826-without-bev",
+    "trial": "keynote-826",
+    "description": "KEYNOTE-826, persistent, recurrent or metastatic cervical cancer, PD-L1 CPS ≥1, without bevacizumab",
+    "containedIn": "gyn-k826-positive"
+  }
+]

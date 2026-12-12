@@ -1,11 +1,8 @@
 /**
- * CI ratchet enforcing that no corpus trial summary (`trial.result`) quotes a figure from an earlier
- * data cut once a newer head cut supersedes it in the argument graph.
+ * Always report all fields and cohorts. By default retain the original root headline/result
+ * gate. --strict-all-fields makes every stale or mixed field blocking, including landmark changes.
  *
- *   npx tsx scripts/reasoning/check-freshness-ratchet.ts [--json]
- *
- * Exits 0 iff `stale === 0 && mixed === 0`; exits 1 naming every offending trial id, its status,
- * each stale figure, the superseded cut it came from, and the latest head cut that replaced it.
+ *   npx tsx scripts/reasoning/check-freshness-ratchet.ts [--json] [--strict-all-fields]
  */
 import { realpathSync } from "node:fs";
 import { resolve } from "node:path";
@@ -14,27 +11,44 @@ import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import type { ArgumentGraph } from "@/lib/reasoning/argument";
 import {
-  auditTrialProseAlignment,
+  auditTrialProseAlignment, PROSE_FIELDS,
   type OutcomeCorpus,
   type ProseAlignment,
 } from "@/lib/reasoning/trial-outcomes";
 
-export type FreshnessRatchetReport = {
+// Old callers construct result-only rows without population or field metadata.
+type Row = Omit<ProseAlignment, "field" | "heads" | "staleFigures"> & {
+  field?: ProseAlignment["field"];
+  heads: (Omit<ProseAlignment["heads"][number], "headline" | "scope"> & { scope?: string })[];
+  staleFigures: (Omit<ProseAlignment["staleFigures"][number], "field"> & { field?: string })[];
+};
+
+type Counts = {
   ok: boolean;
   total: number;
   aligned: number;
   stale: number;
   mixed: number;
   noProse: number;
-  violations: ProseAlignment[];
 };
 
-export function evaluateFreshnessAlignment(rows: readonly ProseAlignment[]): FreshnessRatchetReport {
+export type FreshnessRatchetReport = Counts & {
+  violations: Row[];
+  expanded?: Counts & {
+    violations: Row[];
+    strict: boolean;
+    rootHeads: number;
+    subCohortHeads: number;
+    byField: Record<string, Counts>;
+  };
+};
+
+export function evaluateFreshnessAlignment(rows: readonly Row[]): FreshnessRatchetReport {
   let aligned = 0;
   let stale = 0;
   let mixed = 0;
   let noProse = 0;
-  const violations: ProseAlignment[] = [];
+  const violations: Row[] = [];
 
   for (const row of rows) {
     if (row.status === "aligned") aligned++;
@@ -62,27 +76,46 @@ export function evaluateFreshnessAlignment(rows: readonly ProseAlignment[]): Fre
 export function runFreshnessRatchet(
   g: ArgumentGraph = argumentGraph(),
   corpus: OutcomeCorpus = graph() as unknown as OutcomeCorpus,
+  strict = false,
 ): FreshnessRatchetReport {
-  return evaluateFreshnessAlignment(auditTrialProseAlignment(g, corpus));
+  const rows = auditTrialProseAlignment(g, corpus);
+  const results = rows.filter(r => r.field === "result");
+  const heads = results.flatMap(r => r.heads);
+  const all = evaluateFreshnessAlignment(rows);
+  const byField = Object.fromEntries(PROSE_FIELDS.map(field => {
+    const { ok, total, aligned, stale, mixed, noProse } = evaluateFreshnessAlignment(rows.filter(r => r.field === field));
+    return [field, { ok, total, aligned, stale, mixed, noProse }];
+  }));
+  return {
+    ...(strict ? all : evaluateFreshnessAlignment(auditTrialProseAlignment(g, corpus, true))),
+    expanded: { ...all, strict, byField, rootHeads: heads.filter(h => h.scope === "root").length,
+      subCohortHeads: heads.filter(h => h.scope === "sub-cohort").length },
+  };
 }
 
 export function formatFreshnessRatchetReport(report: FreshnessRatchetReport): string {
   const noProseNote = report.noProse > 0 ? ` (${report.noProse} no-prose)` : "";
-  if (report.ok) {
-    return `Trial freshness ratchet ok: ${report.aligned}/${report.total} aligned, ${report.stale} stale, ${report.mixed} mixed${noProseNote}`;
-  }
   const lines = [
-    `Trial freshness ratchet FAILED: ${report.aligned}/${report.total} aligned, ${report.stale} stale, ${report.mixed} mixed${noProseNote}`,
+    `Trial freshness ratchet ${report.ok ? "ok" : "FAILED"}: ${report.aligned}/${report.total} aligned, ${report.stale} stale, ${report.mixed} mixed${noProseNote}`,
   ];
-  for (const v of report.violations) {
+  const all = report.expanded;
+  if (all) {
+    lines.push(`Expanded audit (${all.strict ? "strict" : "advisory; gate above covers root headlines in result"}): ${all.rootHeads} root heads, ${all.subCohortHeads} sub-cohort heads`);
+    lines.push(`All fields: ${all.aligned}/${all.total} aligned, ${all.stale} stale, ${all.mixed} mixed, ${all.noProse} no-prose`);
+    for (const [field, f] of Object.entries(all.byField)) {
+      lines.push(`  ${field}: ${f.aligned}/${f.total} aligned, ${f.stale} stale, ${f.mixed} mixed, ${f.noProse} no-prose`);
+    }
+  }
+  for (const v of (all ?? report).violations) {
     const figures = v.staleFigures
       .map((sf) => {
-        const headFigure = v.heads.find((h) => h.resultId === sf.head)?.figure;
+        const head = v.heads.find(h => h.resultId === sf.head);
+        const headFigure = head?.figure;
         const yr = sf.year ? ` (${sf.year})` : "";
-        return `${sf.figure} from ${sf.resultId}${yr} -> latest ${sf.head}${headFigure ? ` [${headFigure}]` : ""}`;
+        return `${sf.figure} from ${sf.resultId}${yr} -> latest ${sf.head}${headFigure ? ` [${headFigure}]` : ""}${head?.scope ? ` (${head.scope})` : ""}${sf.acrossLandmark ? " [different landmark]" : ""}`;
       })
       .join("; ");
-    lines.push(`  [${v.status.toUpperCase()}] ${v.trial}: ${figures || v.detail}`);
+    lines.push(`  [${v.status.toUpperCase()}] ${v.trial}${v.field ? "." + v.field : ""}: ${figures || v.detail}`);
     if (v.prose) {
       lines.push(`    prose: ${v.prose}`);
     }
@@ -101,7 +134,7 @@ function isCliEntrypoint(metaUrl: string): boolean {
 }
 
 if (isCliEntrypoint(import.meta.url)) {
-  const report = runFreshnessRatchet();
+  const report = runFreshnessRatchet(undefined, undefined, process.argv.includes("--strict-all-fields"));
   if (process.argv.includes("--json")) {
     console.log(JSON.stringify(report, null, 2));
   } else if (report.ok) {
@@ -109,5 +142,5 @@ if (isCliEntrypoint(import.meta.url)) {
   } else {
     console.error(formatFreshnessRatchetReport(report));
   }
-  process.exit(report.ok ? 0 : 1);
+  process.exitCode = report.ok ? 0 : 1;
 }

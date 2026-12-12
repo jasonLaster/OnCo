@@ -11,7 +11,11 @@ function regimen(drugs: InterventionItem[], monitoring: InterventionItem[] = [])
 }
 
 const arg = (key: string, summary: string) => ({ claim: id(key), summary });
-const survival = [id("no-second-generation-os")];
+// Keep unknown mutation status distinct from a reported T315I at diagnosis.
+const firstLine = (drug: string) => `First-line ${drug} (if T315I is present, review with a CML specialist first)`;
+const firstMutation = [id("no-first-line-t315i")];
+const survival = [...firstMutation, id("no-second-generation-os")];
+const secondLine = [id("no-second-line-after-one-tki")];
 const mutation = [id("no-t315i-head-to-head")];
 const arterial = arg("pace-aoe", "Arterial blockages were a concern in the wider chronic-phase PACE cohort.");
 
@@ -19,7 +23,7 @@ export const decisions: DecisionModelInput[] = [{
   id: "cml-treatment-decision", title: "Chronic myeloid leukaemia in chronic phase, from diagnosis to treatment-free remission", situation: s.chronic,
   options: [
     {
-      id: id("imatinib"), label: "First-line imatinib", appliesTo: s.first, intervention: regimen(["imatinib"]),
+      id: id("imatinib"), label: firstLine("imatinib"), appliesTo: s.first, intervention: regimen(["imatinib"]),
       argumentsFor: [arg("iris-os", "IRIS provides long-term survival follow-up."),
         arg("dasision-effusion", "Fluid around the lungs was less frequent than with dasatinib."),
         arg("enestnd-cv", "Cardiovascular events were less frequent than with nilotinib."),
@@ -30,33 +34,33 @@ export const decisions: DecisionModelInput[] = [{
       uncertainties: survival,
     },
     {
-      id: id("dasatinib"), label: "First-line dasatinib", appliesTo: s.first, intervention: regimen(["dasatinib"]),
+      id: id("dasatinib"), label: firstLine("dasatinib"), appliesTo: s.first, intervention: regimen(["dasatinib"]),
       argumentsFor: [arg("dasision-mmr", "More people reached major molecular response than on imatinib.")],
       argumentsAgainst: [arg("dasision-effusion", "Fluid around the lungs was more common."),
         arg("dasision-os", "Survival estimates were similar.")], uncertainties: survival,
     },
     {
-      id: id("nilotinib"), label: "First-line nilotinib", appliesTo: s.first, intervention: regimen(["nilotinib"]),
+      id: id("nilotinib"), label: firstLine("nilotinib"), appliesTo: s.first, intervention: regimen(["nilotinib"]),
       argumentsFor: [arg("enestnd-deep-5y", "Deep molecular responses were more common than on imatinib."),
         arg("enestnd-deep-10y", "The difference persisted in longer follow-up of the same trial.")],
       argumentsAgainst: [arg("enestnd-cv", "Cardiovascular events were more common."),
         arg("enestnd-os", "Longer overall survival was not established.")], uncertainties: survival,
     },
     {
-      id: id("bosutinib"), label: "First-line bosutinib", appliesTo: s.first, intervention: regimen(["bosutinib"]),
+      id: id("bosutinib"), label: firstLine("bosutinib"), appliesTo: s.first, intervention: regimen(["bosutinib"]),
       argumentsFor: [arg("bfore-mmr", "More people reached major molecular response than on imatinib.")],
       argumentsAgainst: [arg("bfore-liver", "Liver problems were more frequent."),
         arg("bfore-os", "The study did not establish longer survival.")], uncertainties: survival,
     },
     {
-      id: id("asciminib-first"), label: "First-line asciminib", appliesTo: s.first, intervention: regimen(["asciminib"]),
+      id: id("asciminib-first"), label: firstLine("asciminib"), appliesTo: s.first, uncertainties: firstMutation, intervention: regimen(["asciminib"]),
       argumentsFor: [arg("asc4first-mmr", "More people reached major molecular response than with the investigator-selected drugs pooled together."),
         arg("asc4first-imatinib", "The response difference also favoured asciminib in the imatinib stratum.")],
       argumentsAgainst: [arg("asc4first-second-generation", "The comparison restricted to second-generation inhibitors was inconclusive.")],
     },
     {
       id: id("asciminib-later"), label: "Asciminib after resistance or intolerance to at least two prior inhibitors",
-      appliesTo: s.ascembl, intervention: regimen(["asciminib"]),
+      appliesTo: s.ascembl, uncertainties: secondLine, intervention: regimen(["asciminib"]),
       argumentsFor: [arg("ascembl-24w", "More people reached major molecular response than on bosutinib."),
         arg("ascembl-96w", "The difference persisted in follow-up of the same trial."),
         arg("ascembl-stop", "Fewer stopped because of side effects.")],
@@ -64,7 +68,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: id("bosutinib-later"), label: "Bosutinib as the comparator after at least two prior inhibitors",
-      appliesTo: s.ascembl, intervention: regimen(["bosutinib"]),
+      appliesTo: s.ascembl, uncertainties: secondLine, intervention: regimen(["bosutinib"]),
       argumentsAgainst: [arg("ascembl-96w", "Fewer reached major molecular response than on asciminib."),
         arg("ascembl-stop", "More stopped because of side effects.")],
     },
@@ -83,9 +87,11 @@ export const decisions: DecisionModelInput[] = [{
       argumentsAgainst: [arterial], uncertainties: mutation,
     },
     {
-      id: id("asciminib-t315i-option"), label: "Asciminib after prior treatment for CML with T315I",
+      id: id("asciminib-t315i-option"), label: "Asciminib 200 mg twice daily after prior treatment for CML with T315I",
       appliesTo: s.t315i, intervention: regimen(arms.asciminib.intervention),
-      argumentsFor: [arg("asciminib-t315i", "A separate study documented responses in people with T315I.")],
+      argumentsFor: [arg("asciminib-t315i", "In a single-arm study, 48.9% of evaluable patients reached major molecular response."),
+        arg("asciminib-t315i-dose", "The T315I dose differs from the 80 mg once daily used in ASC4FIRST for newly diagnosed disease.")],
+      argumentsAgainst: [arg("asciminib-t315i-prior-ponatinib", "Major molecular response occurred in 34.6% after ponatinib and 68.4% without prior ponatinib. The study cannot tell us why the rates differed.")],
       uncertainties: mutation,
     },
     {

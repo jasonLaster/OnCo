@@ -53,7 +53,7 @@ export const bindings = [
   ...bind("pace", "adverse-event", "pace-aoe"),
   ...bind("optic", "objective-response", "optic-response"),
   ...bind("opticMutation", "objective-response", "optic-t315i"),
-  ...bind("asciminib", "objective-response", "asciminib-t315i"),
+  ...bind("asciminib", "objective-response", "asciminib-t315i", "asciminib-t315i-prior-ponatinib"),
   ...bind("stim", "recurrence-free-survival", "stim1-remission"),
   ...bind("euro", "recurrence-free-survival", "euro-ski-24m"),
   ...bind("euro", "objective-response", "euro-ski-36m"),

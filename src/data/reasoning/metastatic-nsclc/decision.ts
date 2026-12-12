@@ -72,7 +72,7 @@ const options: DecisionOptionInput[] = [
     appliesTo: HIGH, intervention: arms.kn024.intervention,
     argumentsFor: [
       argument("mnsclc-keynote-024-pfs", "Longer disease control than with chemotherapy alone."),
-      argument("mnsclc-keynote-024-os", "Higher five-year survival than with chemotherapy alone."),
+      argument("mnsclc-keynote-024-os", "Five-year survival was higher with pembrolizumab despite substantial crossover to checkpoint inhibitors after chemotherapy."),
       argument("mnsclc-persee-harm", "Fewer severe treatment-related events than with the combination."),
       argument("mnsclc-persee-os", "Adding chemotherapy has an uncertain survival benefit in PERSEE."),
     ],

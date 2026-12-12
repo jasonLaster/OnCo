@@ -38,6 +38,7 @@ export const defeaters: Defeater[] = [
   limit("optic-t315i", "optic-subgroup", "Small mutation subgroups limit precision. The cumulative response by a visit differs from response at that visit.",
     { result: id("optic-t315i") }),
   uncontrolled("asciminib-t315i", "The asciminib cohort had no control arm. Prior ponatinib exposure does not provide a randomised comparison."),
+  uncontrolled("asciminib-t315i-prior-ponatinib", "There was no control group. Prior ponatinib use was not randomised, so these response rates cannot show that ponatinib caused the difference."),
   uncontrolled("stim1-remission", "No group continued imatinib for comparison. Only patients with sustained undetectable disease stopped."),
   uncontrolled("euro-ski-24m", "This was an interim analysis without a control group continuing treatment."),
   uncontrolled("euro-ski-36m", "There was no continuing-treatment control. Participants had already maintained a deep response and had molecular follow-up."),

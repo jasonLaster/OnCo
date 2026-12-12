@@ -72,7 +72,9 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: esPci, label: "Prophylactic cranial irradiation with scheduled brain MRI after extensive-stage response",
       appliesTo: mriPci, intervention: arms.takahashi.intervention, conflictsWith: [esMri],
-      argumentsFor: [reason("slotman-brain", "Irradiation reduced symptomatic brain metastases in a trial that used scans only when symptoms appeared.")],
+      argumentsFor: [reason("slotman-brain", "Irradiation reduced symptomatic brain metastases in a trial that used scans only when symptoms appeared."),
+        reason("slotman-os", "Survival also favoured irradiation in that trial with symptom-triggered scans."),
+        reason("auperin-os", "Older trials found a survival benefit in complete remission. They do not establish a benefit over scheduled MRI.")],
       argumentsAgainst: [reason("slotman-cognition", "The earlier trial could not rule out harm to memory. Fewer than half completed the questionnaire at nine months."),
         reason("takahashi-os", "Adding prophylactic cranial irradiation did not prolong survival with scheduled MRI."),
         reason("mri-context", "The earlier survival result came from a different imaging strategy.")],

@@ -47,7 +47,8 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [reason("gem2011-pfs-hr", "It delayed progression compared with the older cisplatin combination."),
         reason("gem2011-os-hr", "People lived longer."),
         reason("gem2011-stop", "Fewer people stopped because of side effects.")],
-      argumentsAgainst: [],
+      argumentsAgainst: [reason("jup-os-hr", "Among people without prior checkpoint treatment, adding toripalimab reduced the hazard of death compared with chemotherapy alone (HR 0.63)."),
+        reason("cap-os-hr", "In a separate trial without prior checkpoint treatment, survival also favoured adding camrelizumab (HR 0.74).")],
     },
     {
       id: npcId("toripalimab-gp"), label: "Toripalimab with gemcitabine and cisplatin as first treatment",
@@ -67,7 +68,7 @@ export const decisions: DecisionModelInput[] = [{
       id: npcId("tislelizumab-gp"), label: "Tislelizumab with gemcitabine and cisplatin as first treatment",
       appliesTo: s.firstLineAntibody, intervention: arms.rationale.intervention, uncertainties: [antibodyGap.id],
       argumentsFor: [reason("r309-pfs-hr", "It delayed progression compared with the chemotherapy alone.")],
-      argumentsAgainst: [reason("r309-os-hr", "A gain in survival could still be chance."),
+      argumentsAgainst: [reason("r309-os-hr", "The survival estimate favoured tislelizumab (HR 0.73), but the confidence interval included no difference."),
         reason("r309-imae", "Immune-related side effects were more frequent.")],
     },
     {

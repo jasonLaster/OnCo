@@ -44,6 +44,22 @@ describe("Chronic-phase CML treatment", () => {
     expect(g.results.get("cml-optic-t315i")?.result).toMatchObject({ assessment: "Cumulative by 12 months", cohort: "cml-optic-t315i" });
   });
 
+  it("flags T315I at diagnosis and separates prior ponatinib exposure from a treatment comparison", () => {
+    const rows = evaluate({ ...first, cmlMutation: ["t315i"] }).filter(o => o.applies);
+    expect(rows).toHaveLength(5);
+    for (const row of rows) {
+      expect(row.label).toContain("T315I");
+      expect(row.uncertainties.map(u => u.claim)).toContain("cml-no-first-line-t315i");
+    }
+    const key = "cml-asciminib-t315i-prior-ponatinib";
+    expect(g.claims.get(key)?.kind).toBe("rate");
+    expect(g.results.get(key)?.result).toMatchObject({ groupBasis: "received-treatment", cohort: "cml-asciminib-evaluable",
+      groups: [{ percent: 34.6 }, { percent: 68.4 }] });
+    expect(g.claims.get("cml-no-second-line-after-one-tki")?.situation).toMatchObject({
+      cmlSetting: ["resistant-or-intolerant-after-one"], cmlMutation: ["neither", "v299l"],
+    });
+  });
+
   it("distinguishes safety, response and stopping populations and preserves study overlap", () => {
     expect(g.cohorts.get("cml-pace-evaluable")).toMatchObject({ n: 267, containedIn: "cml-pace" });
     expect(g.cohorts.get("cml-pace")?.n).toBe(270);
@@ -56,14 +72,20 @@ describe("Chronic-phase CML treatment", () => {
     expect(eligible({ ...stop, cmlTfrHistory: ["euro-ski-and-stim1"] })).toEqual(["cml-tfr-imatinib"]);
   });
 
-  it("keeps every uncontrolled estimate and asciminib response limitation open and both searches reproducible", () => {
+  it("keeps every uncontrolled estimate and asciminib response limitation open and the searches reproducible", () => {
+    const searchCounts: Record<string, number[]> = {
+      "cml-no-t315i-head-to-head": [0, 4],
+      "cml-no-second-generation-os": [37, 14],
+      "cml-no-first-line-t315i": [1, 3],
+      "cml-no-second-line-after-one-tki": [2, 7],
+    };
     for (const c of cmlTreatment.claims) {
       const current = g.claims.get(c.id)!;
       const open = g.defeatersOn(c.id).filter(d => d.status === "open").map(d => d.id);
       if (current.evidence.some(l => l.inference === "single-arm")) expect(open, c.id).toContain(c.id + "-no-control");
       if (current.kind === "absence") {
         expect(current.searches.map(x => x.registry)).toEqual(["clinicaltrials.gov", "pubmed"]);
-        expect(current.searches.map(x => x.found)).toEqual(c.id === "cml-no-t315i-head-to-head" ? [0, 4] : [37, 14]);
+        expect(current.searches.map(x => x.found)).toEqual(searchCounts[c.id]);
       }
       if (current.kind === "effect" && current.intervention.includes("asciminib") && current.outcome?.endpoint === "objective-response") {
         expect(open.some(k => k.endsWith("os-maturity")), c.id).toBe(true);

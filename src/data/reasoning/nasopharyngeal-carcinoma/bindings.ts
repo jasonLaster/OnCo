@@ -26,7 +26,8 @@ export const arms = {
   jupiter: addedToPlacebo("toripalimab"),
   captain: addedToPlacebo("camrelizumab"),
   rationale: addedToPlacebo("tislelizumab"),
-  keynote: active(["pembrolizumab"], ["capecitabine", "gemcitabine", "docetaxel"]),
+  // NCT02611960: the investigator selected a single drug for each participant.
+  keynote: active(["pembrolizumab"], [{ kind: "strategy", id: "investigator-choice-capecitabine-or-gemcitabine-or-docetaxel" }]),
   polaris: { intervention: ["toripalimab"], comparator: [] as InterventionItem[], comparatorKind: "none" as const },
 };
 

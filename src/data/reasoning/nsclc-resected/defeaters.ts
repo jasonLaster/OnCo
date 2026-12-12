@@ -11,6 +11,14 @@ const KEYTRUDA = "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c
 
 export const defeaters: Defeater[] = [
   {
+    id: "nsclc-adaura-early-os", kind: "undercutting", status: "resolved",
+    target: { claim: "nsclc-osimertinib-os-egfr" },
+    statement: "Overall survival was immature in the initial ADAURA report.",
+    basis: { quote: { label: "ADAURA initial report", url: "https://pubmed.ncbi.nlm.nih.gov/32955177/",
+      text: "Overall survival data were immature; 29 patients died (9 in the osimertinib group and 20 in the placebo group).", checkedOn: "2026-12-12" } },
+    resolution: { statement: "The planned final analysis showed a survival benefit.", basis: { result: "adaura-os-hr-itt-2023" } },
+  },
+  {
     id: "lung-card-tablet-instead-of-chemotherapy",
     target: { claim: "nsclc-no-rct-osimertinib-instead-of-chemotherapy" },
     kind: "undermining",

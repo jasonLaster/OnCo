@@ -2,6 +2,9 @@ import type { Situation } from "@/lib/reasoning/situation";
 
 export const chronic: Situation = { cancer: "cml-chronic-phase" };
 export const first: Situation = { ...chronic, cmlSetting: ["newly-diagnosed"] };
+export const secondNonT315i: Situation = {
+  ...chronic, cmlSetting: ["resistant-or-intolerant-after-one"], cmlMutation: ["neither", "v299l"],
+};
 export const later: Situation = { ...chronic, cmlSetting: ["resistant-or-intolerant-after-multiple"] };
 export const ascembl: Situation = { ...later, cmlMutation: ["neither"] };
 export const previouslyTreated: Situation = {

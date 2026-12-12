@@ -34,7 +34,7 @@ export const decisions: DecisionModelInput[] = [{
         reason("rux-label-dose", "The dose can be lowered for platelets between 50 and 100."),
         reason("simplify1-symptoms", "Eased symptoms more often than momelotinib.")],
       argumentsAgainst: [reason("rux-cytopenias", "Can lower platelets, red cells and white cells."),
-        reason("comfort2-survival", "Against best available therapy the survival difference was uncertain."),
+        reason("comfort2-survival", "The survival difference was uncertain. Crossover from best available therapy to ruxolitinib made the long-term comparison harder to interpret."),
         reason("comfort1-zoster", "More shingles than on placebo."),
         reason("rux-skin-cancer", "Risk of skin cancer; regular skin checks are advised."),
         reason("simplify1-transfusion", "Fewer people were free of transfusions than on momelotinib.")],

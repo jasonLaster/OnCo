@@ -1,0 +1,343 @@
+import { describe, expect, it } from "vitest";
+import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { evaluateDecision, optionSituations } from "./decision";
+import { evaluateEligibilityLite, unreadDimensionsLite } from "./eligibility";
+import {
+  CHECKPOINT_INHIBITORS, contraindicationAlertsFor, isIntensiveRegimen, optionDrugs, readDimensions, SAFETY_DIMENSIONS, unreadFactsFor,
+} from "./patient-safety";
+import { DIMENSIONS, DIMENSION_META, DIMENSION_NAMES, dimensionLiveness, type Dimension, type Situation } from "./situation";
+import { compareOptionsForBoard, tumorBoard, validateTrajectory } from "./tumor-board";
+
+const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 120_000);
+const g = argumentGraph();
+const model = (id: string) => {
+  const m = decisionModels.find(x => x.id === id);
+  if (!m) throw new Error(`no model ${id}`);
+  return m;
+};
+const P = (s: Record<string, unknown>) => s as Situation;
+const ranked = (b: { strata: string[][] }) => b.strata.flat();
+const NEW_DIMENSIONS = ["renalFunction", "cardiacFunction", "baselineNeuropathy", "priorIld", "specimenSource", "pdl1Assay"] as const;
+
+/** Checks that hold of any board answer: an excluded option is neither ranked nor pending, and its verdict is the evidence's. */
+function expectExcluded(b: ReturnType<typeof tumorBoard>, option: string, severity: "contraindicated" | "hold", dimension: Dimension) {
+  const c = b.contraindicated.find(x => x.option === option);
+  expect(c, `${option} is not excluded; contraindicated: ${b.contraindicated.map(x => x.option)}`).toBeDefined();
+  expect(c!.severity).toBe(severity);
+  expect(c!.dimensions).toContain(dimension);
+  expect(ranked(b)).not.toContain(option);
+  expect(b.topOptions).not.toContain(option);
+  expect(b.pending.map(p => p.option)).not.toContain(option);
+  const o = b.options.find(x => x.id === option)!;
+  expect(o.applies).toBe(false);
+  expect(c!.verdict).toBe(o.verdict);
+}
+
+describe("new safety dimensions", () => {
+  it("are typed, scoped to every cancer, reserved and mirrored in the browser's schema order", () => {
+    expect(DIMENSIONS.renalFunction).toEqual(["crcl-60-or-higher", "crcl-30-to-59", "crcl-under-30"]);
+    expect(DIMENSIONS.cardiacFunction).toEqual(["lvef-preserved", "lvef-reduced"]);
+    expect(DIMENSIONS.baselineNeuropathy).toEqual(["none-or-grade-1", "grade-2-or-higher"]);
+    expect(DIMENSIONS.priorIld).toEqual(["none", "history-of-ild"]);
+    expect(DIMENSIONS.specimenSource).toEqual(["tissue", "plasma-ctdna-negative-tissue-untested"]);
+    expect(DIMENSIONS.pdl1Assay).toEqual(["22c3", "28-8", "sp142", "sp263"]);
+    for (const d of NEW_DIMENSIONS) {
+      expect(DIMENSION_META[d].cancers).toBe("all");
+      expect(DIMENSION_META[d].reservedReason).toBeTruthy();
+      expect(SAFETY_DIMENSIONS).toContain(d);
+    }
+    // No claim or option uses them yet; each is reserved with a reason, so liveness reports nothing unexplained.
+    const dead = dimensionLiveness(decisionModels.flatMap(m => m.options.map(o => o.appliesTo))).dead;
+    for (const d of NEW_DIMENSIONS) expect(dead).toContain(d);
+    // The browser mirror reports every dimension, the new ones last, in schema order.
+    const patient = { cancer: "test" };
+    expect(evaluateEligibilityLite([...DIMENSION_NAMES].reverse().map(d => ({ ...patient, [d]: [DIMENSIONS[d][0]] })), patient).missingDimensions).toEqual(DIMENSION_NAMES);
+  });
+});
+
+describe("checkpointEligibility: ineligible", () => {
+  const cases: [string, Record<string, unknown>, string[]][] = [
+    ["melanoma-io-decision", { cancer: "melanoma", clinicalStage: ["IV"], phase: ["metastatic-first-line"], melanomaPrimary: ["cutaneous"], brafV600: ["wild-type"] },
+      ["opt-mel-first-nivo-ipi", "opt-mel-first-nivo-relatlimab", "opt-mel-first-nivolumab"]],
+    ["rcc-treatment-decision", { cancer: "rcc", phase: ["metastatic-first-line"], rccHistology: ["clear-cell"] },
+      ["opt-rcc-1l-nivolumab-ipilimumab", "opt-rcc-1l-nivolumab-cabozantinib", "opt-rcc-1l-pembrolizumab-axitinib", "opt-rcc-1l-lenvatinib-pembrolizumab"]],
+    ["metastatic-nsclc-1l-decision", { cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["50-or-more"], nsclcHistology: ["non-squamous"] },
+      ["opt-mnsclc-pembrolizumab", "opt-mnsclc-keynote-189", "opt-mnsclc-227-positive", "opt-mnsclc-9la"]],
+    ["urothelial-treatment-decision", { cancer: "urothelial", phase: ["metastatic-first-line"], platinumFitness: ["cisplatin"] },
+      ["uro-ev-pembrolizumab", "uro-nivolumab-gc"]],
+    ["tnbc-residual-adjuvant-decision", { cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["II"], phase: ["post-neoadjuvant"], pathologicResponse: ["rcb-ii"], neoadjuvantImmunotherapy: ["given"], germlineBrca: ["no-variant"] },
+      ["opt-tnbc-adjuvant-pembrolizumab"]],
+  ];
+  for (const [id, base, blocked] of cases) {
+    it(`never ranks a checkpoint inhibitor in ${id}`, () => {
+      const m = model(id);
+      const before = tumorBoard(g, m, P(base));
+      for (const o of blocked) expect(ranked(before), `${o} is not open without the fact; the case tests nothing`).toContain(o);
+      const after = tumorBoard(g, m, P({ ...base, checkpointEligibility: ["ineligible"] }));
+      for (const o of blocked) expectExcluded(after, o, "contraindicated", "checkpointEligibility");
+      for (const o of ranked(after)) expect(optionDrugs(m.options.find(x => x.id === o)!).filter(d => CHECKPOINT_INHIBITORS.includes(d))).toEqual([]);
+      expect(after.unreadFacts.map(u => u.dimension)).toContain("checkpointEligibility");
+      // The evidence's verdict is unchanged; only the board's offer is.
+      for (const o of blocked) expect(after.options.find(x => x.id === o)!.verdict).toBe(before.options.find(x => x.id === o)!.verdict);
+      // An eligible patient is untouched.
+      const eligible = tumorBoard(g, m, P({ ...base, checkpointEligibility: ["eligible"] }));
+      expect(eligible.contraindicated).toEqual([]);
+      expect(eligible.strata).toEqual(before.strata);
+    });
+  }
+
+  it("leaves the decision to the model's own evidence where an option is written on it (metastatic TNBC)", () => {
+    const m = model("metastatic-tnbc-sequencing-decision");
+    for (const id of ["mtnbc-pembro-chemo", "mtnbc-pembro-sg"]) expect(readDimensions(m).has("checkpointEligibility") && optionSituations(m.options.find(o => o.id === id)!).every(b => b.checkpointEligibility)).toBe(true);
+    const b = tumorBoard(g, m, P({ cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["IV"], phase: ["metastatic-first-line"], pdl1Cps: ["10-or-more"], checkpointEligibility: ["ineligible"] }));
+    expect(b.contraindicated).toEqual([]);
+    expect(b.options.find(o => o.id === "mtnbc-pembro-chemo")!.verdict).toBe("ineligible");
+    expect(b.unreadFacts).toEqual([]);
+  });
+
+  it("removes every checkpoint inhibitor from every model's ranking, on every branch of every option", () => {
+    let boards = 0, removed = 0;
+    for (const m of decisionModels) {
+      if (readDimensions(m, g.cancerParents).has("checkpointEligibility")) continue;
+      for (const o of m.options) for (const branch of optionSituations(o)) {
+        const b = tumorBoard(g, m, { ...branch, checkpointEligibility: ["ineligible"] });
+        if (b.rejected) continue;
+        boards++;
+        for (const id of [...ranked(b), ...b.pending.map(p => p.option)]) {
+          expect(optionDrugs(m.options.find(x => x.id === id)!).some(d => CHECKPOINT_INHIBITORS.includes(d)), `${m.id}: ${id} still offered`).toBe(false);
+        }
+        removed += b.contraindicated.length;
+      }
+    }
+    expect(boards).toBeGreaterThan(100);
+    expect(removed).toBeGreaterThan(50);
+  }, SLOW_MS);
+});
+
+describe("renalFunction and cisplatin", () => {
+  it("rules cisplatin out below a creatinine clearance of 60 in resected NSCLC", () => {
+    const m = model("nsclc-resected-adjuvant-decision");
+    const base = P({ cancer: "nsclc", phase: ["adjuvant-after-primary-surgery"], lungStage: ["II"], stagingEdition: ["ajcc-7"], adjuvantChemotherapy: ["not-given"] });
+    expect(ranked(tumorBoard(g, m, base))).toContain("opt-nsclc-cisplatin");
+    for (const v of ["crcl-30-to-59", "crcl-under-30"]) expectExcluded(tumorBoard(g, m, P({ ...base, renalFunction: [v] })), "opt-nsclc-cisplatin", "contraindicated", "renalFunction");
+    // Normal function, or a clearance not yet pinned below 60, rules nothing out.
+    expect(tumorBoard(g, m, P({ ...base, renalFunction: ["crcl-60-or-higher"] })).contraindicated).toEqual([]);
+    expect(tumorBoard(g, m, P({ ...base, renalFunction: ["crcl-60-or-higher", "crcl-30-to-59"] })).contraindicated).toEqual([]);
+  });
+
+  it("rules out cisplatin-only regimens in urothelial cancer and warns where carboplatin may replace it (metastatic NSCLC)", () => {
+    const uro = tumorBoard(g, model("urothelial-treatment-decision"), P({ cancer: "urothelial", phase: ["metastatic-first-line"], platinumFitness: ["cisplatin"], renalFunction: ["crcl-30-to-59"] }));
+    expectExcluded(uro, "uro-nivolumab-gc", "contraindicated", "renalFunction");
+    expect(ranked(uro)).toContain("uro-ev-pembrolizumab");
+    const mibc = tumorBoard(g, model("urothelial-treatment-decision"), P({ cancer: "muscle-invasive-bladder-cancer", phase: ["neoadjuvant"], platinumFitness: ["cisplatin"], renalFunction: ["crcl-under-30"] }));
+    expectExcluded(mibc, "uro-perioperative-durvalumab", "contraindicated", "renalFunction");
+
+    const nsclc = tumorBoard(g, model("metastatic-nsclc-1l-decision"), P({ cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["1-to-49"], nsclcHistology: ["non-squamous"], renalFunction: ["crcl-30-to-59"] }));
+    expect(ranked(nsclc)).toContain("opt-mnsclc-keynote-189");
+    const w = nsclc.safetyWarnings.find(x => x.option === "opt-mnsclc-keynote-189" && x.gate === "cisplatin-renal");
+    expect(w?.detail).toMatch(/carboplatin/);
+    // "carboplatin" is not cisplatin: a carboplatin-only option draws nothing.
+    expect(nsclc.safetyWarnings.some(x => x.option === "opt-mnsclc-keynote-407")).toBe(false);
+  });
+});
+
+describe("fitness and performance status the model does not read", () => {
+  it("holds the darolutamide-docetaxel triplet for an unfit patient in mHSPC, and warns on the rest", () => {
+    const m = model("metastatic-prostate-decision");
+    const base = P({ cancer: "prostate", prostateDiseaseState: ["mhspc"], metastaticVolume: ["high"] });
+    expect(ranked(tumorBoard(g, m, base))).toContain("mprost-triplet-darolutamide");
+    const b = tumorBoard(g, m, P({ ...base, treatmentFitness: ["not-fit"] }));
+    expectExcluded(b, "mprost-triplet-darolutamide", "hold", "treatmentFitness");
+    expect(b.contraindicated.find(c => c.option === "mprost-triplet-darolutamide")!.reasons[0].kind).toBe("unverified-fitness");
+    // Single-agent options stay ranked, each with an explicit unverified-fitness warning.
+    expect(ranked(b)).toContain("mprost-adt-abiraterone");
+    expect(b.safetyWarnings.some(w => w.option === "mprost-adt-docetaxel" && w.kind === "unverified-fitness")).toBe(true);
+    expect(b.unreadFacts.map(u => u.dimension)).toEqual(["treatmentFitness"]);
+    // Less fit: a warning, never an exclusion.
+    const less = tumorBoard(g, m, P({ ...base, treatmentFitness: ["less-fit"] }));
+    expect(less.contraindicated).toEqual([]);
+    expect(less.safetyWarnings.some(w => w.option === "mprost-triplet-darolutamide" && w.gate === "fitness-less-fit")).toBe(true);
+    // Performance status 3-4 holds it too.
+    expectExcluded(tumorBoard(g, m, P({ ...base, performanceStatus: ["3-4"] })), "mprost-triplet-darolutamide", "hold", "performanceStatus");
+  });
+
+  it("holds the isatuximab quadruplet for an unfit patient with newly diagnosed myeloma", () => {
+    const m = model("myeloma-treatment-decision");
+    const base = P({ cancer: "multiple-myeloma", myelomaSetting: ["newly-diagnosed"], myelomaTransplant: ["ineligible"], myelomaAge: ["71-79"] });
+    expect(ranked(tumorBoard(g, m, base))).toContain("mm-isa-vrd");
+    const b = tumorBoard(g, m, P({ ...base, treatmentFitness: ["not-fit"] }));
+    expectExcluded(b, "mm-isa-vrd", "hold", "treatmentFitness");
+    expect(isIntensiveRegimen(optionDrugs(m.options.find(o => o.id === "mm-isa-vrd")!))).toBe(true);
+    expect(isIntensiveRegimen(["daratumumab", "lenalidomide", "dexamethasone"])).toBe(false);
+  });
+
+  it("defers to a model that reads the dimension elsewhere: a warning, never an exclusion", () => {
+    const m = model("myeloma-treatment-decision");
+    expect(readDimensions(m).has("performanceStatus")).toBe(true);
+    const b = tumorBoard(g, m, P({ cancer: "multiple-myeloma", myelomaSetting: ["newly-diagnosed"], myelomaTransplant: ["ineligible"], myelomaAge: ["71-79"], performanceStatus: ["3-4"] }));
+    expect(b.contraindicated).toEqual([]);
+    const w = b.safetyWarnings.find(x => x.option === "mm-isa-vrd" && x.dimension === "performanceStatus");
+    expect(w?.deferredToModel).toBe(true);
+    expect(b.unreadFacts).toEqual([]);
+  });
+});
+
+describe("priorIld and deruxtecan conjugates", () => {
+  const cases: [string, Record<string, unknown>, string][] = [
+    ["her2-residual-adjuvant-decision", { cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["III"], phase: ["post-neoadjuvant"], pathologicResponse: ["rcb-ii"], residualNodes: ["ypn-positive"], neoadjuvantHer2Therapy: ["dual"] }, "opt-her2-tdxd"],
+    ["metastatic-her2-decision", { cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["IV"], phase: ["metastatic-later-line"], cnsMetastasisStatus: ["active-progressing"] }, "mher2-tdxd-active"],
+    ["metastatic-hrpos-sequencing-decision", { cancer: "breast-cancer", receptorStatus: ["hr-positive-her2-negative"], clinicalStage: ["IV"], phase: ["metastatic-later-line"], her2LowStatus: ["her2-low"] }, "mhrpos-tdxd-low"],
+    ["metastatic-tnbc-sequencing-decision", { cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["IV"], phase: ["metastatic-later-line"], her2Expression: ["low"] }, "mtnbc-later-tdxd"],
+  ];
+  for (const [id, base, option] of cases) {
+    it(`holds T-DXd in ${id}`, () => {
+      const m = model(id);
+      const opts = { priorDrugs: ["trastuzumab", "pertuzumab", "docetaxel", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "sacituzumab-govitecan", "ribociclib", "letrozole", "paclitaxel"] };
+      const before = compareOptionsForBoard(g, m, P(base), opts);
+      const was = before.options.find(o => o.id === option)!;
+      expect(["supported", "uncertain", "contested", "undetermined"], `${option} is ${was.verdict}; the case tests nothing`).toContain(was.verdict);
+      const b = tumorBoard(g, m, P({ ...base, priorIld: ["history-of-ild"] }), opts);
+      expectExcluded(b, option, "hold", "priorIld");
+      expect(b.contraindicated.find(c => c.option === option)!.reasons.map(r => r.gate)).toContain("ild-deruxtecan");
+      expect(tumorBoard(g, m, P({ ...base, priorIld: ["none"] }), opts).contraindicated).toEqual([]);
+    });
+  }
+
+  it("warns, without excluding, on a checkpoint inhibitor after ILD", () => {
+    const b = tumorBoard(g, model("rcc-treatment-decision"), P({ cancer: "rcc", phase: ["metastatic-first-line"], rccHistology: ["clear-cell"], priorIld: ["history-of-ild"] }));
+    expect(b.contraindicated).toEqual([]);
+    expect(b.safetyWarnings.filter(w => w.gate === "ild-checkpoint").map(w => w.option)).toContain("opt-rcc-1l-nivolumab-ipilimumab");
+  });
+});
+
+describe("cardiac function and neuropathy", () => {
+  it("holds anthracyclines and HER2-directed drugs when the ejection fraction is reduced", () => {
+    const dlbcl = model("dlbcl-treatment-decision");
+    const first = optionSituations(dlbcl.options.find(o => o.id === "dlbcl-r-chop")!)[0];
+    const b = tumorBoard(g, dlbcl, { ...first, cardiacFunction: ["lvef-reduced"] });
+    expect(ranked(tumorBoard(g, dlbcl, first))).toContain("dlbcl-r-chop");
+    expectExcluded(b, "dlbcl-r-chop", "hold", "cardiacFunction");
+    const her2 = tumorBoard(g, model("metastatic-her2-decision"), P({ cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["IV"], phase: ["metastatic-first-line"], cardiacFunction: ["lvef-reduced"] }));
+    for (const c of her2.contraindicated) expect(c.reasons.every(r => r.gate === "cardiac-lvef")).toBe(true);
+    expect(her2.contraindicated.map(c => c.option)).toContain("mher2-thp");
+  });
+
+  it("warns on neurotoxic drugs with grade 2 neuropathy, and leaves them ranked", () => {
+    const m = model("colon-adjuvant-decision");
+    const branch = optionSituations(m.options.find(o => o.id === "opt-colon-capox-3m")!)[0];
+    const before = tumorBoard(g, m, branch);
+    const b = tumorBoard(g, m, { ...branch, baselineNeuropathy: ["grade-2-or-higher"] });
+    expect(b.strata).toEqual(before.strata);
+    expect(b.safetyWarnings.some(w => w.option === "opt-colon-capox-3m" && w.gate === "neuropathy" && w.drugs.includes("oxaliplatin"))).toBe(true);
+    // A regimen id is read as its components: FOLFOX gives oxaliplatin.
+    expect(optionDrugs(model("rectal-neoadjuvant-decision").options.find(o => o.id === "rectal-selective")!)).toContain("oxaliplatin");
+  });
+});
+
+describe("assay provenance", () => {
+  const nsclc = { cancer: "nsclc", clinicalStage: ["IV"], phase: ["metastatic-first-line"], driverAlteration: ["no-egfr-alk"], pdl1TumourCells: ["50-or-more"], nsclcHistology: ["non-squamous"] };
+
+  it("says a negative plasma ctDNA result does not rule out a driver without tissue", () => {
+    const m = model("metastatic-nsclc-1l-decision");
+    const b = tumorBoard(g, m, P({ ...nsclc, specimenSource: ["plasma-ctdna-negative-tissue-untested"] }));
+    const plasma = b.options.flatMap(o => o.safety).filter(a => a.gate === "plasma-ctdna-negative");
+    expect(plasma.find(a => a.option === "opt-mnsclc-osimertinib")?.detail).toMatch(/ruled out.*tissue/);
+    expect(plasma.find(a => a.option === "opt-mnsclc-pembrolizumab")?.detail).toMatch(/not excluded/);
+    expect(b.safetyWarnings.some(w => w.option === "opt-mnsclc-pembrolizumab" && w.gate === "plasma-ctdna-negative")).toBe(true);
+    // A warning, not an exclusion: the ranking stands, with the caution on it.
+    expect(b.strata).toEqual(tumorBoard(g, m, P(nsclc)).strata);
+    expect(tumorBoard(g, m, P({ ...nsclc, specimenSource: ["tissue"] })).options.flatMap(o => o.safety)).toEqual([]);
+  });
+
+  it("asks for the trial's PD-L1 assay where eligibility reads PD-L1", () => {
+    const b = tumorBoard(g, model("metastatic-nsclc-1l-decision"), P({ ...nsclc, pdl1Assay: ["sp142"] }));
+    const w = b.safetyWarnings.filter(x => x.gate === "pdl1-assay");
+    expect(w.map(x => x.option)).toContain("opt-mnsclc-pembrolizumab");
+    expect(w.every(x => x.severity === "warning")).toBe(true);
+  });
+});
+
+describe("unread facts", () => {
+  it("lists every stated fact no option reads, and only those", () => {
+    const m = model("rcc-treatment-decision");
+    const facts = unreadFactsFor(m, P({ cancer: "rcc", phase: ["metastatic-first-line"], rccHistology: ["clear-cell"], performanceStatus: ["2"], imdcRisk: ["poor"], renalFunction: ["crcl-30-to-59"] }), g.cancerParents);
+    expect(facts.map(f => f.dimension)).toEqual(["performanceStatus", "imdcRisk", "renalFunction"]);
+    expect(facts.find(f => f.dimension === "imdcRisk")!.screened).toBe(false);
+    expect(facts.find(f => f.dimension === "imdcRisk")!.note).toMatch(/neither the evidence nor any safety gate/);
+    expect(facts.find(f => f.dimension === "renalFunction")!.screened).toBe(true);
+  });
+
+  it("counts a dimension a declared implication ties to a read one as read (pancreatic stage and resectability)", () => {
+    const m = model("pancreatic-first-decision");
+    expect(readDimensions(m, g.cancerParents).has("clinicalStage")).toBe(true);
+    expect(unreadFactsFor(m, P({ cancer: "pancreatic", clinicalStage: ["IV"] }), g.cancerParents)).toEqual([]);
+  });
+
+  it("is returned on every board answer, a rejected one included", () => {
+    const m = model("tnbc-residual-adjuvant-decision");
+    const bad = tumorBoard(g, m, P({ cancer: "breast-cancer", pathologicResponse: ["pcr"], residualNodes: ["ypn-positive"], checkpointEligibility: ["ineligible"] }));
+    expect(bad.rejected).toBe(true);
+    expect(bad.unreadFacts.map(f => f.dimension)).toEqual(["residualNodes", "checkpointEligibility"]);
+  });
+
+  it("agrees with the browser mirror on every model, for every dimension and for random people", () => {
+    let n = 0;
+    let seed = 7;
+    const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+    for (const m of decisionModels) {
+      const people: Situation[] = [m.situation, ...DIMENSION_NAMES.map(d => ({ ...m.situation, [d]: [DIMENSIONS[d][0]] }) as Situation)];
+      for (let i = 0; i < 40; i++) {
+        const p: Record<string, unknown> = { cancer: m.situation.cancer };
+        for (const d of DIMENSION_NAMES) if (rand() < 0.06) p[d] = (DIMENSIONS[d] as readonly string[]).filter(() => rand() < 0.5).concat(DIMENSIONS[d][0]).filter((v, k, a) => a.indexOf(v) === k);
+        people.push(p as Situation);
+      }
+      for (const p of people) {
+        const full = unreadFactsFor(m, p, g.cancerParents).map(f => f.dimension);
+        const lite = unreadDimensionsLite(m.options.map(o => optionSituations(o)), m.situation, p, g.cancerParents);
+        expect(lite, `${m.id} ${JSON.stringify(p)}`).toEqual(full);
+        n++;
+      }
+    }
+    expect(n).toBeGreaterThan(decisionModels.length * 100);
+  }, SLOW_MS);
+
+  it("leaves eligibility, engine and browser alike, unchanged by any safety fact", () => {
+    for (const m of decisionModels) {
+      for (const o of m.options) {
+        const branch = optionSituations(o)[0];
+        const withFacts = { ...branch, renalFunction: ["crcl-under-30"], cardiacFunction: ["lvef-reduced"], baselineNeuropathy: ["grade-2-or-higher"], priorIld: ["history-of-ild"], specimenSource: ["plasma-ctdna-negative-tissue-untested"], pdl1Assay: ["sp263"] } as Situation;
+        const engine = evaluateDecision(g, m, withFacts).map(({ eligibility, missingDimensions }) => ({ eligibility, missingDimensions }));
+        expect(engine).toEqual(evaluateDecision(g, m, branch).map(({ eligibility, missingDimensions }) => ({ eligibility, missingDimensions })));
+        expect(m.options.map(x => evaluateEligibilityLite(optionSituations(x), withFacts, g.cancerParents))).toEqual(engine);
+      }
+    }
+  }, SLOW_MS);
+});
+
+describe("the board's invariants", () => {
+  it("never excludes an option for a patient described only on the model's own dimensions", () => {
+    for (const m of decisionModels) {
+      for (const o of m.options) for (const branch of optionSituations(o)) {
+        const b = tumorBoard(g, m, branch);
+        expect(b.contraindicated, `${m.id} ${o.id}`).toEqual([]);
+        expect(b.unreadFacts, `${m.id} ${o.id}`).toEqual([]);
+        expect(b.topOptions).toEqual(b.strata[0] ?? []);
+      }
+    }
+  }, SLOW_MS);
+
+  it("names the excluded options a gate would act on, from the engine alone", () => {
+    const m = model("rcc-treatment-decision");
+    const alerts = contraindicationAlertsFor(g, m, P({ cancer: "rcc", phase: ["metastatic-first-line"], rccHistology: ["clear-cell"], checkpointEligibility: ["ineligible"] }));
+    expect(alerts.every(a => a.severity === "contraindicated" && a.gate === "checkpoint-ineligible")).toBe(true);
+    expect(alerts.map(a => a.option).sort()).toEqual(["opt-rcc-1l-lenvatinib-pembrolizumab", "opt-rcc-1l-nivolumab-cabozantinib", "opt-rcc-1l-nivolumab-ipilimumab", "opt-rcc-1l-pembrolizumab-axitinib"]);
+  });
+
+  it("makes a trajectory step that gives a contraindicated option an error", () => {
+    const step = { model: model("rcc-treatment-decision"), patient: P({ cancer: "rcc", phase: ["metastatic-first-line"], rccHistology: ["clear-cell"] }), option: "opt-rcc-1l-nivolumab-ipilimumab" };
+    expect(validateTrajectory(g, [step], []).valid).toBe(true);
+    const t = validateTrajectory(g, [{ ...step, patient: P({ ...step.patient, checkpointEligibility: ["ineligible"] }) }], []);
+    expect(t.valid).toBe(false);
+    expect(t.issues.map(i => i.kind)).toContain("contraindicated");
+  });
+});

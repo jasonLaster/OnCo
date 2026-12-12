@@ -334,6 +334,30 @@ export const DIMENSIONS = {
   priorIdhInhibitor: ["given", "none"],
   priorSelectiveFgfrInhibitor: ["given", "none"],
   priorHer2Targeted: ["given", "none"],
+
+  /*
+   * Organ function, toxicity history and assay provenance (Wave 9B). No trial population in the graph is written on
+   * these yet, so no option reads them; `patient-safety.ts` reads them instead, as safety gates on what an option gives,
+   * and reports any a model leaves unread. Each is a fact about the patient, never about the evidence.
+   */
+  /**
+   * Creatinine clearance in mL/min, banded at 60 and 30. Below 60 is the renal criterion of the consensus definition of
+   * cisplatin ineligibility used in urothelial cancer (Galsky and colleagues). An eGFR is not converted into a band.
+   */
+  renalFunction: ["crcl-60-or-higher", "crcl-30-to-59", "crcl-under-30"],
+  /** Left ventricular ejection fraction against the threshold the treating team uses for anthracyclines and HER2-directed drugs. */
+  cardiacFunction: ["lvef-preserved", "lvef-reduced"],
+  /** Peripheral neuropathy before treatment, by CTCAE grade. */
+  baselineNeuropathy: ["none-or-grade-1", "grade-2-or-higher"],
+  /** A history of non-infectious interstitial lung disease or pneumonitis, including drug-induced. */
+  priorIld: ["none", "history-of-ild"],
+  /**
+   * Where the biomarker result that excluded a targeted treatment came from. A negative plasma ctDNA result with no
+   * tissue test is not a negative test: a tumour that sheds little DNA reads negative whatever it carries.
+   */
+  specimenSource: ["tissue", "plasma-ctdna-negative-tissue-untested"],
+  /** The PD-L1 immunohistochemistry assay behind a PD-L1 result. The assays are not interchangeable at every cut-point. */
+  pdl1Assay: ["22c3", "28-8", "sp142", "sp263"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -399,6 +423,9 @@ const MYELOMA = ["multiple-myeloma"] as const;
 const HCC = ["hcc"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
+
+/** Why the organ-function and assay dimensions are kept with no situation using them. */
+const SAFETY_RESERVED = "A patient fact read by the safety gates of patient-safety.ts, not by any trial population; no claim or option restricts it yet.";
 
 export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   receptorStatus: { cancers: BREAST },
@@ -552,6 +579,12 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   priorIdhInhibitor: { cancers: ["cholangiocarcinoma"] },
   priorSelectiveFgfrInhibitor: { cancers: ["cholangiocarcinoma"] },
   priorHer2Targeted: { cancers: ["biliary-tract-cancer"] },
+  renalFunction: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  cardiacFunction: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  baselineNeuropathy: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  priorIld: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  specimenSource: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  pdl1Assay: { cancers: "all", reservedReason: SAFETY_RESERVED },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

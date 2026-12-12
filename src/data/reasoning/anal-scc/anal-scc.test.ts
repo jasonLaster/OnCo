@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
-import { evaluateDecision } from "@/lib/reasoning/decision";
+import { evaluateEligibilityLite } from "@/lib/reasoning/eligibility";
+import { evaluateDecision, optionSituations } from "@/lib/reasoning/decision";
 import { contraindicationAlertsFor, optionDrugs } from "@/lib/reasoning/patient-safety";
 import { compareOptions } from "@/lib/reasoning/reasoner";
 import type { Situation } from "@/lib/reasoning/situation";
@@ -26,6 +27,21 @@ describe("Anal squamous cell carcinoma", () => {
       const pair = list.find(p => [p.a, p.b].includes(id(a)) && [p.a, p.b].includes(id(b)))!;
       expect(pair.favours).toEqual([id(a)]);
       expect(pair.claims).not.toContain(id("rtog-os"));
+    }
+  });
+
+  it("rejects metastatic extent on a localised diagnosis without requiring extent for a localised case", () => {
+    const patient: Situation = { ...local, analExtent: ["metastatic"] };
+    const options = evaluateDecision(graph, model, local).filter(o => o.applies);
+    expect(options.map(o => o.id)).toEqual(["mitomycin-crt", "cisplatin-crt", "rt-alone"].map(id));
+    const contradictory = evaluateDecision(graph, model, patient);
+    for (const option of options) {
+      const branches = optionSituations(model.options.find(o => o.id === option.id)!);
+      expect(evaluateEligibilityLite(branches, local, graph.cancerParents).eligibility).toBe("applies");
+      expect(evaluateEligibilityLite(branches, patient, graph.cancerParents).eligibility).toBe("ineligible");
+      expect(contradictory.find(o => o.id === option.id)).toMatchObject({
+        eligibility: "ineligible", eligibilityGaps: [{ dimension: "analExtent", kind: "differs" }],
+      });
     }
   });
 

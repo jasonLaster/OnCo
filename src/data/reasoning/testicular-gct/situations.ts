@@ -33,8 +33,9 @@ export const slowDecline: Situation = { ...poorNonSeminoma, tgctMarkerDecline: [
 const bleomycin = { tgctBleomycin: ["suitable"] } satisfies Partial<Situation>;
 export const goodBleomycin: Situation[] = [{ ...goodSeminoma, ...bleomycin }, { ...goodNonSeminoma, ...bleomycin }];
 export const goodEither: Situation[] = [goodSeminoma, goodNonSeminoma];
-export const higherRiskBleomycin: Situation[] = [
-  { ...intermediateSeminoma, ...bleomycin }, { ...intermediateNonSeminoma, ...bleomycin }, { ...poorNonSeminoma, ...bleomycin },
+export const intermediateSeminomaBleomycin: Situation = { ...intermediateSeminoma, ...bleomycin };
+export const higherRiskNonSeminomaBleomycin: Situation[] = [
+  { ...intermediateNonSeminoma, ...bleomycin }, { ...poorNonSeminoma, ...bleomycin },
 ];
 export const slowDeclineBleomycin: Situation = { ...slowDecline, ...bleomycin };
 

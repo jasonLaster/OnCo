@@ -32,7 +32,7 @@ describe("browser eligibility", () => {
     expect(evaluateEligibilityLite([patient], { ...rule, cancer: "elsewhere" }, parents).eligibility).toBe("ineligible");
   });
 
-  it.each(["idh-mutant-astrocytoma", "oligodendroglioma"])("keeps %s outside every glioblastoma branch in both engines", cancer => {
+  it.each(["idh-mutant-astrocytoma", "oligodendroglioma", "dipg-dmg", "paediatric-low-grade-glioma"])("keeps %s outside every glioblastoma branch in both engines", cancer => {
     const g = argumentGraph();
     const model = decisionModels.find(m => m.id === "glioblastoma-1l-decision")!;
     expect(g.cancerParents.get(cancer)).toBe("glioblastoma");
@@ -51,6 +51,26 @@ describe("browser eligibility", () => {
       }
     }
   });
+
+  it.each(["melanoma-io-decision", "melanoma-stage-iii-perioperative-decision"])(
+    "keeps uveal melanoma out of %s even when the primary is entered as cutaneous", modelId => {
+      const g = argumentGraph();
+      const model = decisionModels.find(m => m.id === modelId)!;
+      expect(g.cancerParents.get("uveal-melanoma")).toBe("melanoma");
+      expect(model.options.length).toBeGreaterThan(0);
+      for (const option of model.options) {
+        const branches = optionSituations(option);
+        for (const branch of branches) {
+          for (const [cancer, expected] of [["melanoma", "applies"], ["uveal-melanoma", "ineligible"]] as const) {
+            const patient: Situation = { ...branch, cancer, melanomaPrimary: ["cutaneous"] };
+            const full = evaluateDecision(g, model, patient).find(o => o.id === option.id)!;
+            expect(full.eligibility, option.id).toBe(expected);
+            expect(evaluateEligibilityLite(branches, patient, g.cancerParents), option.id)
+              .toEqual({ eligibility: expected, missingDimensions: [] });
+          }
+        }
+      }
+    });
 
   it("matches every option on every branch and each single-dimension omission", () => {
     const g = argumentGraph();

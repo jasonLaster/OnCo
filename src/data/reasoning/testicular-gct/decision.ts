@@ -50,7 +50,7 @@ export const decisions: DecisionModelInput[] = [{
       id: tgctId("rplnd-seminoma"), label: "Lymph node surgery as first treatment for seminoma with small nodes",
       appliesTo: s.stageTwoSmallNodes, intervention: arms.sems.intervention, uncertainties: [stageTwoGap.id],
       argumentsFor: [reason("sems-rfs-2y", "Most people avoided recurrence in a single-group study.")],
-      argumentsAgainst: [reason("sems-short-complications", "Surgery has complications.")],
+      argumentsAgainst: [reason("sems-short-complications", "Surgery can cause short-term and lasting complications, including loss of ejaculation.")],
     },
     {
       id: tgctId("carboplatin-node-radiotherapy"), label: "One dose of carboplatin then radiotherapy to the involved nodes (stage II seminoma)",
@@ -72,12 +72,17 @@ export const decisions: DecisionModelInput[] = [{
       argumentsAgainst: [reason("culine-os", "There were more deaths, a difference that could be chance.")],
     },
     {
-      id: tgctId("bep-four-cycles"), label: "Four cycles of BEP for intermediate-risk or poor-risk metastatic disease",
-      appliesTo: s.higherRiskBleomycin, intervention: bep, conflictsWith: [tgctId("dose-dense")],
+      id: tgctId("bep-four-cycles"), label: "Four cycles of BEP for intermediate-risk or poor-risk metastatic non-seminoma",
+      appliesTo: s.higherRiskNonSeminomaBleomycin, intervention: bep, conflictsWith: [tgctId("dose-dense")],
       argumentsFor: [reason("igcccg-ns-int-os", "Modern survival figures for intermediate-prognosis non-seminoma."),
-        reason("igcccg-ns-poor-os", "Modern survival figures for poor-risk non-seminoma."),
-        reason("igcccg-sem-int-os", "Modern survival figures for intermediate-prognosis seminoma.")],
-      argumentsAgainst: [lung, reason("getug13-pfs-5y-hr", "When markers fall slowly, intensified treatment delayed progression more.")],
+        reason("igcccg-ns-poor-os", "Modern survival figures for poor-risk non-seminoma.")],
+      argumentsAgainst: [lung, reason("getug13-pfs-5y-hr", "In poor-risk non-seminoma with slowly falling markers, intensified treatment delayed progression more.")],
+    },
+    {
+      id: tgctId("bep-four-cycles-seminoma"), label: "Four cycles of BEP for intermediate-risk metastatic seminoma",
+      appliesTo: s.intermediateSeminomaBleomycin, intervention: bep,
+      argumentsFor: [reason("igcccg-sem-int-os", "Survival figures for intermediate-risk seminoma come from several chemotherapy regimens.")],
+      argumentsAgainst: [lung],
     },
     {
       id: tgctId("dose-dense"), label: "Switching to dose-dense chemotherapy when markers fall slowly (poor-risk non-seminoma)",

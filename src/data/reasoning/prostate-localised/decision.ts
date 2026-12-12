@@ -4,6 +4,8 @@ import { HIGH, INTERMEDIATE, PROSTATE, WATCHFUL_WAITING, cpg } from "./situation
 
 const radical = (s: Situation): Situation => ({ ...s, radicalTreatment: ["considering", "prefer-avoid"] });
 const arg = (claim: string, summary: string) => ({ claim: "prostate-" + claim, summary });
+const externalBeam = { kind: "radiotherapy", id: "radiotherapy", qualifier: "external-beam" } as const;
+const hormoneTherapy = (qualifier: string) => ({ kind: "strategy" as const, id: "adt", qualifier });
 const radiation = arg("schedule", "Discuss the shorter external beam schedule first if suitable.");
 const bowel = arg("leakage", "More bowel leakage by year twelve in ProtecT. Radiation there included hormones.");
 const low = arg("cpg1", "Consider radical treatment if surveillance is unsuitable or unacceptable.");
@@ -26,6 +28,7 @@ export const decisions: DecisionModelInput[] = [{
   options: [
     {
       ...option("surveillance"), label: "Active surveillance with curative treatment still possible",
+      intervention: [{ kind: "observation", id: "active-surveillance" }],
       appliesTo: [radical(cpg("1", "2")), { ...cpg("3"), radicalTreatment: ["prefer-avoid"] }],
       argumentsFor: [
         arg("cpg1", "Offer first in CPG 1."), intermediate,
@@ -41,6 +44,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       ...option("surgery"), label: "Radical prostatectomy", appliesTo: radical(cpg("1", "2", "3", "4", "5")),
+      intervention: [{ kind: "procedure", id: "prostatectomy" }],
       argumentsFor: [low, intermediate, higher, high,
         arg("protect-spread", "Less spread than with monitoring in the pooled trial."),
         arg("spcg4", "Lower prostate cancer mortality against watchful waiting in clinically detected disease."),
@@ -51,11 +55,13 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       ...option("ebrt"), label: "External beam radiotherapy without routine hormone treatment",
+      intervention: [externalBeam],
       appliesTo: radical(cpg("1")), argumentsFor: [low, radiation],
       argumentsAgainst: [bowel, arg("counselling", "Discuss urinary, sexual and fertility effects before treatment.")],
     },
     {
       ...option("ebrt-adt"), label: "External beam radiotherapy with six months of androgen deprivation",
+      intervention: [externalBeam, hormoneTherapy("six-months")],
       appliesTo: radical(INTERMEDIATE),
       argumentsFor: [intermediate, higher, radiation, adt, arg("short-adt-spread", "Fewer distant metastases in intermediate-risk disease.")],
       argumentsAgainst: [bowel, arg("short-adt-harms", "More severe early side effects with added hormone treatment."),
@@ -64,12 +70,14 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       ...option("ebrt-high"), label: "External beam radiotherapy with the initial six months of androgen deprivation in high-risk disease",
+      intervention: [externalBeam, hormoneTherapy("six-months")],
       appliesTo: radical(HIGH),
       argumentsFor: [high, radiation, adt],
       argumentsAgainst: [bowel, arg("long-adt", "Stopping at six months was inferior in locally advanced disease.")],
     },
     {
       ...option("ebrt-extended"), label: "External beam radiotherapy with androgen deprivation extended up to three years",
+      intervention: [externalBeam, hormoneTherapy("up-to-three-years")],
       appliesTo: radical(HIGH),
       argumentsFor: [high, radiation, arg("extension", "Discuss extension in CPG 4 and 5."), arg("duration-bridge", "Survival benefit in locally advanced disease informs this discussion.")],
       argumentsAgainst: [bowel, arg("counselling", "Discuss urinary, sexual and fertility effects before treatment.")],
@@ -77,6 +85,7 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       ...option("waiting"), label: "Watchful waiting without curative intent", appliesTo: WATCHFUL_WAITING,
+      intervention: [{ kind: "observation", id: "watchful-waiting" }],
       argumentsFor: [arg("waiting", "When curative treatment is unsuitable or unwanted, follow symptoms and PSA.")],
       argumentsAgainst: [arg("spcg4", "In clinically detected disease, watchful waiting carried higher prostate cancer mortality than surgery in SPCG-4.")],
     },

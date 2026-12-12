@@ -6,6 +6,7 @@ type SituationLite = {
 
 type SubtypeBranch = {
   readonly cancer: string;
+  readonly melanomaPrimary?: string | readonly string[];
   readonly chlSetting?: string | readonly string[];
   readonly netGrade?: string | readonly string[];
   readonly allAge?: string | readonly string[];
@@ -22,9 +23,15 @@ function disjointValues(values: string | readonly string[] | undefined, allowed:
  * Parent links describe the disease family. A more specific diagnosis can contradict a treatment branch even if its
  * stage or numerical grade fits. Kept dependency-free here so the browser eligibility bundle stays isolated.
  */
-export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?: ReadonlyMap<string, string>): boolean {
-  // WHO CNS5 defines glioblastoma as IDH-wildtype. These IDH-mutant diagnoses share its navigation parent only.
-  if (branch.cancer === "glioblastoma" && (cancer === "idh-mutant-astrocytoma" || cancer === "oligodendroglioma")) return true;
+export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?: ReadonlyMap<string, string>,
+  analExtent?: string | readonly string[]): boolean {
+  // These diagnoses share a navigation parent with glioblastoma, not its treatment branches.
+  if (branch.cancer === "glioblastoma" && ["idh-mutant-astrocytoma", "oligodendroglioma", "dipg-dmg", "paediatric-low-grade-glioma"]
+    .some(id => cancer === id || hasAncestor(cancer, id, parents))) return true;
+  if (branch.cancer === "melanoma" && disjointValues(branch.melanomaPrimary, ["uveal"])
+    && (cancer === "uveal-melanoma" || hasAncestor(cancer, "uveal-melanoma", parents))) return true;
+  // Newly diagnosed local disease has no analExtent value. Only a stated contradiction rules it out.
+  if (branch.cancer === "localised-anal-cancer" && analExtent?.includes("metastatic")) return true;
   // Bowen's disease is in situ, even if a conflicting invasive treatment setting is supplied.
   if (branch.cancer === "cutaneous-scc" && (branch as SituationLite).csccSetting && cancer === "bowens-disease") return true;
   if (branch.cancer === "gist") {
@@ -251,7 +258,7 @@ function branchEligibilityLite(
   branch: for (const rule of optionBranches) {
     if (patient.cancer !== rule.cancer && (hasAncestor(rule.cancer, patient.cancer, cancerParents)
       || !hasAncestor(patient.cancer, rule.cancer, cancerParents))) continue;
-    if (excludesSubtype(rule, patient.cancer, cancerParents)) continue;
+    if (excludesSubtype(rule, patient.cancer, cancerParents, patient.analExtent)) continue;
 
     const implied = normalizeLite(rule, cancerParents);
     const open: string[] = [];

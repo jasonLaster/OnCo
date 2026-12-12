@@ -776,4 +776,103 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
       registry("NCT00626990", "inclusion", ["unverified.cns"], "Histologically confirmed diagnosis of 1 of the following:\n\n  * Anaplastic oligodendroglioma\n  * Anaplastic oligoastrocytoma\n  * Anaplastic astrocytoma"),
     ],
   },
+  {
+    cohortId: "wm-aspen-mutated",
+    nctId: "NCT03053440",
+    ageMin: 18, ecogMax: 2,
+    qtcFMaxMs: { male: 480, female: 480, exclusive: false },
+    enrolled: {},
+    unverified: {
+      cns: "The registry summary gives no CNS involvement rule.",
+      renalMinCrCl: "The registry requires adequate renal function without a clearance threshold.",
+      lvefMin: "The lower limit of normal depends on the institution.",
+    },
+    sources: [
+      registry("NCT03053440", "inclusion", ["ageMin"], "Age ≥ 18 years old"),
+      registry("NCT03053440", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status of 0-2"),
+      registry("NCT03053440", "inclusion", ["unverified.renalMinCrCl"], "Adequate renal and hepatic function"),
+      registry("NCT03053440", "inclusion", ["unverified.lvefMin"], "Electrocardiogram/multigated acquisition scan (ECHO/MUGA) demonstrating left ventricular ejection fraction (LVEF)≥ the lower limit of institutional normal"),
+      registry("NCT03053440", "exclusion", ["qtcFMaxMs.male", "qtcFMaxMs.female"], "QTcF prolongation (defined as a QTcF > 480 msec)"),
+    ],
+  },
+  {
+    cohortId: "wm-innovate",
+    nctId: "NCT02165397",
+    ageMin: 18, ecogMax: 2, cns: "excluded",
+    enrolled: {},
+    notes: { cns: "The randomised study excluded known CNS involvement by Waldenström macroglobulinaemia." },
+    sources: [
+      registry("NCT02165397", "inclusion", ["ageMin"], "Men and women ≥ 18 years of age"),
+      registry("NCT02165397", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status of ≤ 2"),
+      registry("NCT02165397", "exclusion", ["cns"], "Known involvement of the central nervous system by WM"),
+    ],
+  },
+  {
+    cohortId: "wm-stil",
+    nctId: "NCT00991211",
+    ageMin: 18, ecogMax: 2,
+    enrolled: {},
+    unverified: {
+      cns: "The registry summary gives no CNS involvement rule.",
+      renalMinCrCl: "The serum creatinine exclusion has a lymphoma exception and gives no clearance threshold.",
+    },
+    sources: [
+      registry("NCT00991211", "inclusion", ["ageMin"], "18 Years", "minimum age field"),
+      registry("NCT00991211", "inclusion", ["ecogMax"], "Performance status WHO 0-2"),
+      registry("NCT00991211", "exclusion", ["unverified.renalMinCrCl"], "lung (WHO grade III or IV), liver or kidney (creatinine > 2 mg/dl, GOT + GPT or bilirubin 3 x ULN, except caused by lymphoma."),
+    ],
+  },
+  {
+    cohortId: "um-202",
+    nctId: "NCT03070392",
+    ageMin: 18, ecogMax: 1, cns: "treated-stable-only",
+    enrolled: {},
+    notes: {
+      ageMax: "The registry form lists 99 years. The eligibility text specifies only a minimum.",
+      cns: "The protocol also required local treatment, MRI stability for at least four weeks and no recent corticosteroids for CNS metastases.",
+    },
+    sources: [
+      registry("NCT03070392", "inclusion", ["ageMin"], "Male or female participants age ≥ 18 years of age at the time of informed consent"),
+      registry("NCT03070392", "inclusion", ["notes.ageMax"], "99 Years", "maximum age field"),
+      registry("NCT03070392", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) Performance Status of 0 or 1 at Screening"),
+      registry("NCT03070392", "exclusion", ["cns"], "Presence of symptomatic or untreated central nervous system (CNS) metastases, or CNS metastases that require doses of corticosteroids within the prior 3 weeks to study Day 1. Participants with brain metastases are eligible if lesions have been treated with localized therapy and there is no evidence of PD for at least 4 weeks by magnetic resonance imaging (MRI) prior to the first dose of study drug"),
+    ],
+  },
+  {
+    cohortId: "um-scandium",
+    nctId: "NCT01785316",
+    ecogMax: 1, cns: "excluded", renalMinCrCl: 40,
+    enrolled: {},
+    notes: {
+      cns: "The trial excluded disease outside the liver on PET-CT.",
+      renalMinCrCl: "High serum creatinine could also exclude a patient even with sufficient clearance.",
+    },
+    unverified: {
+      ageMin: "The age field starts at 18 but the eligibility text says above 18. The boundary is unclear.",
+      lvefMin: "The ejection fraction limit appears in a cardiac disease exclusion, not as a universal minimum.",
+    },
+    sources: [
+      registry("NCT01785316", "inclusion", ["unverified.ageMin"], "18 Years", "minimum age field"),
+      registry("NCT01785316", "inclusion", ["unverified.ageMin"], "Male or female aged above 18 years."),
+      registry("NCT01785316", "inclusion", ["ecogMax"], "ECOG performance status of 0 or 1."),
+      registry("NCT01785316", "exclusion", ["cns"], "Evidence of extrahepatic disease by PET-CT"),
+      registry("NCT01785316", "exclusion", ["unverified.lvefMin"], "Ischemic cardiac disease or history of congestive heart failure with an LVEF < 40%."),
+      registry("NCT01785316", "exclusion", ["renalMinCrCl"], "Reduced renal function defined as S-Creatinine >=1.5xULN or Creatinine Clearance < 40 mL/min, calculated using the Cockroft and Gault formula."),
+    ],
+  },
+  {
+    cohortId: "um-focus",
+    nctId: "NCT02678572",
+    ageMin: 18, ecogMax: 1, cns: "excluded",
+    enrolled: {},
+    unverified: {
+      renalMinCrCl: "The alternative to the serum creatinine limit is measured clearance per 1.73 square metres. It cannot be compared with an unadjusted clearance in mL/min.",
+    },
+    sources: [
+      registry("NCT02678572", "inclusion", ["ageMin"], "Male or female patients ≥ 18 years of age."),
+      registry("NCT02678572", "inclusion", ["ecogMax"], "Patients must have an ECOG PS of 0-1 at screening and on the day prior to treatment."),
+      registry("NCT02678572", "inclusion", ["unverified.renalMinCrCl"], "Patients must have a platelet count > 100,000/µL, hemoglobin ≥ 10.0 gm/dL, white blood cell count (WBC) > 2,000/uL, absolute neutrophil count (ANC) ≥ 1.5 x 109/L, and a serum creatinine ≤ 1.5 mg/dL unless the measured creatinine clearance is > 40 mL/min/1.73 m2."),
+      registry("NCT02678572", "exclusion", ["cns"], "Patients with brain metastases or presence of other intracranial lesions at risk for bleeding by history or baseline radiologic imaging."),
+    ],
+  },
 ];

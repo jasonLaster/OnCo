@@ -35,6 +35,9 @@ export const defeaters: Defeater[] = [
     "Further data maturation is needed for overall survival analyses and evaluation of the full predictive effects of different molecular subtypes for future individualised treatment choices."),
   "Survival had not matured, so neither treatment can be said to keep people alive as long as the other."),
 
+  limit("catnon-interim-erratum", "catnon-adjuvant-os", quote("CATNON correction, PubMed ErratumFor reference", "29131794",
+    "Lancet. 2017 Oct 7;390(10103):1645-1653. doi: 10.1016/S0140-6736(17)31442-3."),
+  "The journal corrected the first CATNON interim report in 2017. The PubMed notice does not specify what changed. The 2021 analysis is a separate report."),
   limit("catnon-adjuvant-mixed-idh", "catnon-adjuvant-os", quote("CATNON and IDH status", "34000245",
     "Clinical benefit was dependent on IDH1 and IDH2 mutational status."),
   "The survival figures cover every tumour without the chromosome codeletion, including IDH wild type. The abstract gives no figure for IDH-mutant tumours alone."),

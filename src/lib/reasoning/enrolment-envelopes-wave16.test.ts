@@ -18,6 +18,7 @@ const expected = [
   "cml-asc4first", "cml-optic",
   "anal-scc-podium", "anal-scc-interaact", "anal-scc-act-ii", "tgct-getug13-randomised",
   "bone-sarcoma-euramos", "bone-sarcoma-vtc", "idhg-indigo-itt", "idhg-catnon-itt",
+  "wm-aspen-mutated", "wm-innovate", "wm-stil", "um-202", "um-scandium", "um-focus",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -40,7 +41,7 @@ describe("Wave 16 enrolment envelopes", () => {
     // Only ASCENT has two populations with distinct CNS criteria under the same registration.
     const repeated = rows.filter((r, i) => rows.findIndex(other => other.nctId === r.nctId) !== i);
     expect(repeated.map(r => r.nctId)).toEqual(["NCT02574455"]);
-    expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBe(60);
+    expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBe(66);
     for (const row of rows) {
       expect(Wave16EnvelopeSchema.parse(row)).toEqual(row);
       const cohort = g.cohorts.get(row.cohortId);
@@ -86,6 +87,38 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(rowFor("idhg-indigo-itt").ecogMax).toBeUndefined();
     expect(rowFor("idhg-catnon-itt")).toMatchObject({ ageMin: 18, ecogMax: 2 });
     for (const id of ["idhg-indigo-itt", "idhg-catnon-itt"]) expect(rowFor(id).cns).toBeUndefined();
+  });
+
+  it("preserves the performance and CNS criteria of each Waldenström and uveal melanoma protocol", () => {
+    const g = envelopeGraph(argumentGraph());
+    for (const [id, ceiling, stable, active] of [
+      ["wm-aspen-mutated", 2, "not-stated", "not-stated"],
+      ["wm-innovate", 2, "outside", "outside"],
+      ["wm-stil", 2, "not-stated", "not-stated"],
+      ["um-202", 1, "inside", "outside"],
+      ["um-scandium", 1, "outside", "outside"],
+      ["um-focus", 1, "outside", "outside"],
+    ] as const) {
+      const ecog = (ecogScore: number) => evaluateEnrolmentEnvelope(g, id, {}, { ecogScore })
+        .findings.find(f => f.criterion === "ecog")?.fit;
+      expect([ceiling, ceiling + 1].map(ecog), id).toEqual(["inside", "outside"]);
+      const cns = (status: "stable-treated" | "active-untreated") =>
+        evaluateEnrolmentEnvelope(g, id, { cnsMetastasisStatus: [status] }).findings.find(f => f.criterion === "cns")?.fit;
+      expect([cns("stable-treated"), cns("active-untreated")], id).toEqual([stable, active]);
+      expect(rowFor(id).ageMin, id).toBe(id === "um-scandium" ? undefined : 18);
+    }
+    expect(rowFor("um-202").ageMax).toBeUndefined();
+    expect(rowFor("wm-aspen-mutated").qtcFMaxMs).toEqual({ male: 480, female: 480, exclusive: false });
+  });
+
+  it("uses SCANDIUM's clearance floor without converting FOCUS's indexed clearance or conditional cardiac exclusions", () => {
+    const g = envelopeGraph(argumentGraph());
+    const renal = (id: string, creatinineClearanceMlMin: number) =>
+      evaluateEnrolmentEnvelope(g, id, {}, { creatinineClearanceMlMin }).findings.find(f => f.criterion === "renal")?.fit;
+    expect([39, 40].map(n => renal("um-scandium", n))).toEqual(["outside", "inside"]);
+    for (const id of ["um-focus", "wm-aspen-mutated", "wm-stil"]) expect(renal(id, 39), id).toBe("not-stated");
+    for (const id of ["um-scandium", "wm-aspen-mutated"]) expect(rowFor(id).lvefMin, id).toBeUndefined();
+    expect(rowFor("um-scandium").unverified?.ageMin).toContain("above 18");
   });
 
   it("keeps ASCENT's primary-analysis caveat without excluding treated stable brain metastases from the trial", () => {
@@ -152,7 +185,7 @@ describe("Wave 16 enrolment envelopes", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
       "npc-jup-itt", "npc-cap-itt", "cml-optic", "anal-scc-podium", "tgct-getug13-randomised",
-      "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt",
+      "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt", "wm-aspen-mutated", "wm-stil",
     ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);

@@ -297,6 +297,50 @@ function branchEligibility(patient: Situation, appliesTo: Situation | readonly S
  */
 export type EvaluationContext = { atoms?: AtomicValues; priorLines?: readonly PriorLine[] };
 
+export const HER2_DIMENSIONS: readonly Dimension[] = [
+  "receptorStatus", "primaryReceptorStatus", "metastaticReceptorStatus", "her2Status", "her2Expression",
+  "her2LowStatus", "gastricHer2", "biliaryHer2", "ovarianHer2",
+];
+
+const assayText = (value: AtomicValues[string]) => typeof value === "string" ? value.trim().toLowerCase() : undefined;
+
+/** Withdraw provisional calls before the board checks for conflicts or translates between HER2-low scales. */
+export function resolveHer2Reflex(patient: Situation, atoms?: AtomicValues): Situation {
+  if (!patient.her2Reflex?.includes("ihc-2-pending-ish")
+    && !(assayText(atoms?.her2Ihc) === "2+" && assayText(atoms?.her2Ish) === "untested")) return patient;
+  const pending: Situation = { ...patient, her2Reflex: ["ihc-2-pending-ish"] };
+  for (const d of HER2_DIMENSIONS) delete pending[d];
+  return pending;
+}
+
+/** Use the same two MSI groups as the MMR immunohistochemistry check in assayResolvedPatient. */
+function msiGroup(value: AtomicValues[string]) {
+  const result = assayText(value);
+  if (!result) return;
+  if (["high", "msi-high", "msi-h", "unstable"].includes(result)) return "high";
+  if (["stable", "mss", "low", "msi-low", "msi-l"].includes(result)) return "stable";
+}
+
+/** Reconcile paired methods once for all options. Agreement alone cannot supply a missing diagnosis. */
+function resolveAssayMethods(raw: Situation, atoms?: AtomicValues) {
+  const patient = resolveHer2Reflex(raw, atoms);
+  if (!atoms) return { patient, atoms };
+  const dna = assayText(atoms.fusionDna), rna = assayText(atoms.fusionRna);
+  const holdFusion = (dna === "positive" && (rna === "negative" || rna === "untested"))
+    || (dna === "negative" && rna === "positive");
+  const msi = new Set([atoms.msi, atoms.msiPcr, atoms.msiNgs].map(msiGroup).filter(v => v !== undefined));
+  const resolved = holdFusion || msi.size > 1 ? { ...patient } : patient;
+  if (msi.size > 1) delete resolved.mismatchRepair;
+  if (holdFusion) {
+    // A driver panel can also record point mutations. Only withdraw a stated fusion or rearrangement.
+    for (const d of situationDimensions(patient)) {
+      if (patient[d]?.some(v => /\b(?:fusion|rearranged|rearrangement)\b/i.test(v))) delete resolved[d];
+    }
+  }
+  // A method-specific result also has to agree with MMR IHC, even when no generic MSI atom was supplied.
+  return { patient: resolved, atoms: msi.size === 1 ? { ...atoms, msi: [...msi][0] } : atoms };
+}
+
 const ORDER: Record<Eligibility, number> = { applies: 0, undetermined: 1, ineligible: 2 };
 const worst = (xs: Eligibility[]): Eligibility => xs.reduce((a, b) => (ORDER[b] > ORDER[a] ? b : a), "applies" as Eligibility);
 
@@ -354,10 +398,11 @@ export function evidenceEligibility(ev: Pick<OptionEvaluation, "eligibility"> & 
  * definition of cisplatin ineligibility.
  */
 export function evaluateDecision(graph: ArgumentGraph, model: DecisionModel, rawPatient: Situation, context: EvaluationContext = {}): OptionEvaluation[] {
+  const assays = resolveAssayMethods(rawPatient, context.atoms);
   return model.options.map(opt => {
     const branches = optionSituations(opt);
     // Per option: an indeterminate assay stays for an option whose own trial enrolled the indeterminate group.
-    const patient = assayResolvedPatient(rawPatient, context.atoms, branches).patient;
+    const patient = assayResolvedPatient(assays.patient, assays.atoms, branches).patient;
     const situational = eligibilityOf(patient, branches, graph.cancerParents);
     const criteria = [...optionCriteria(opt, context), ...safetyCriteria(model, opt, patient, context, graph.cancerParents)];
     const eligibility = worst([situational.eligibility, ...criteria.map(c => c.eligibility)]);

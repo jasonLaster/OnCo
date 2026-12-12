@@ -4,6 +4,7 @@ import type {
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
 import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption } from "./decision";
+import type { MissingDimension } from "./eligibility";
 import { projectClaim } from "./projection";
 import { compareOptions } from "./reasoner";
 import { TIER_LABEL, domainLabel, tierRank } from "./reasoning-labels";
@@ -364,7 +365,12 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
   // What an option may depend on: each question by its label, then each unasked criterion; a dimension neither asks
   // nor names (one the model fixes for every option) is reported by name.
   const labels = [...config.questions.map(q => q.label), ...config.unasked.map(u => u.label)];
-  const labelOf = (d: Dimension): number => {
+  const labelOf = (d: MissingDimension): number => {
+    if (d === "cancer") {
+      if (cancerOwner !== undefined) return cancerOwner;
+      if (!labels.includes(d)) labels.push(d);
+      return labels.indexOf(d);
+    }
     if (owner.has(d)) return owner.get(d)!;
     if (unaskedIndex.has(d)) return config.questions.length + unaskedIndex.get(d)!;
     if (!labels.includes(d)) labels.push(d);
@@ -401,11 +407,12 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
   // The browser's copy of the same rule: each branch's relation to each answer of each question.
   const asked = config.questions.map(q => [...new Set(q.options.flatMap(o => Object.keys(o.set ?? {}) as Dimension[]))]);
   const relation = (branch: Situation, patient: Situation, dims: readonly Dimension[], cancer: boolean): "m" | "d" | "o" => {
+    let open = false;
     if (cancer) {
       const c = cancerRelation(branch.cancer, patient.cancer, graph.cancerParents);
-      if (c !== "match" && c !== "narrower") return "d";
+      if (c === "differs") return "d";
+      if (c === "broader") open = true;
     }
-    let open = false;
     for (const d of dims) {
       if (!branch[d]) continue;
       const r = dimensionRelation(branch, patient, d);
@@ -421,8 +428,8 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     branches: optionSituations(o).flatMap(b => {
       // When a question narrows the cancer, each of its answers carries the branch's cancer relation instead.
       const cancer = cancerRelation(b.cancer, model.situation.cancer, graph.cancerParents);
-      if (cancerOwner === undefined && cancer !== "match" && cancer !== "narrower") return [];
-      const fixed: number[] = [];
+      if (cancerOwner === undefined && cancer === "differs") return [];
+      const fixed: number[] = cancerOwner === undefined && cancer === "broader" ? [labelOf("cancer")] : [];
       for (const d of fixedDims) {
         if (!b[d]) continue;
         const r = dimensionRelation(b, model.situation, d);

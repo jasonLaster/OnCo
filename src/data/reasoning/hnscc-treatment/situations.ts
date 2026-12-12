@@ -14,7 +14,7 @@ export const cps0: Situation = { ...first, hnsccCps: ["below-1"] };
 
 // CheckMate 141 and KEYNOTE-040 enrolled progression within six months of platinum, including platinum given with
 // radiotherapy for locally advanced disease. The phase vocabulary cannot separate that from later-line metastatic disease.
-export const refractory: Situation = { ...rm, hnsccPlatinumStatus: ["refractory"] };
+export const refractory: Situation = { ...rm, phase: ["metastatic-first-line", "metastatic-later-line"], hnsccPlatinumStatus: ["refractory"] };
 export const refractoryPositive: Situation = { ...refractory, pdl1TumourCells: ["1-to-49", "50-or-more"] };
 export const refractoryNegative: Situation = { ...refractory, pdl1TumourCells: ["below-1"] };
 

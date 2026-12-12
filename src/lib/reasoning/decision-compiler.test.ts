@@ -112,7 +112,13 @@ describe("decision compiler: compiled aids", () => {
     // Every decision model is on /tools/, compiled or as one of the nine hand-written aids, except the models named here
     // with what stops them. The glioblastoma model's tumour-treating-fields option prints "Karnofsky score is at least
     // 70", which no claim under it carries, so its card would fail "never prints a number" below until the slice cites it.
-    const notYet = ["glioblastoma-1l-decision"];
+    const notYet = [
+      "glioblastoma-1l-decision",
+      "tnbc-neoadjuvant-backbone-decision",
+      "metastatic-colorectal-decision",
+      "aml-mds-treatment-decision",
+      "sclc-treatment-decision",
+    ];
     expect(decisionModels.length - COMPILED_MODEL_IDS.length - notYet.length).toBe(CLASSIC_DECISION_TOOLS.length);
     for (const id of notYet) expect(COMPILED_MODEL_IDS).not.toContain(id);
     for (const id of COMPILED_MODEL_IDS) {

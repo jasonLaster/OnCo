@@ -12,7 +12,7 @@ const model = decisionModels.find(m => m.id === "hnscc-treatment-decision")!;
 const evaluate = (s: Situation) => evaluateDecision(graph, model, s);
 const options = (s: Situation) => evaluate(s).filter(o => o.applies).map(o => o.id);
 const firstLine: Situation = { cancer: "recurrent-metastatic-hnscc", phase: ["metastatic-first-line"], hnsccPlatinumStatus: ["not-refractory"] };
-const afterPlatinum: Situation = { cancer: "recurrent-metastatic-hnscc", hnsccPlatinumStatus: ["refractory"] };
+const afterPlatinum: Situation = { cancer: "recurrent-metastatic-hnscc", phase: ["metastatic-later-line"], hnsccPlatinumStatus: ["refractory"] };
 const hpv: Situation = { cancer: "hpv-positive-oropharyngeal-cancer", hnsccPathway: ["definitive-radiotherapy"], hnsccCisplatinFitness: ["eligible"] };
 const surgery: Situation = { cancer: "head-and-neck", phase: ["neoadjuvant"], hnsccPathway: ["surgery-based"] };
 

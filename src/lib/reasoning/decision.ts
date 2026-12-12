@@ -202,8 +202,14 @@ export function minimalMissingDimensions(appliesTo: Situation | readonly Situati
  * branches the same way and must give the same cards; naming the minimal set there is a change to what a tool page
  * shows, and waits for the owner.
  */
-export function openEligibilityOf(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: Dimension[] } {
-  return branchEligibility(patient, appliesTo, cancerParents);
+export function openEligibilityOf(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>): { eligibility: Eligibility; missingDimensions: MissingDimension[] } {
+  const own = branchEligibility(patient, appliesTo, cancerParents);
+  if (own.eligibility === "applies") return own;
+  const subtypes = subtypeCancers(patient.cancer, appliesTo, cancerParents);
+  const narrowed = subtypes.map(cancer => branchEligibility({ ...patient, cancer }, appliesTo, cancerParents)).filter(r => r.eligibility !== "ineligible");
+  if (!narrowed.length) return own;
+  const open = new Set<Dimension>([...own.missingDimensions, ...narrowed.flatMap(r => r.missingDimensions)]);
+  return { eligibility: "undetermined", missingDimensions: ["cancer", ...DIMENSION_NAMES.filter(d => open.has(d))] };
 }
 
 function branchEligibility(patient: Situation, appliesTo: Situation | readonly Situation[], cancerParents?: ReadonlyMap<string, string>, openSets?: Dimension[][]): { eligibility: Eligibility; missingDimensions: Dimension[] } {

@@ -724,7 +724,7 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
   return boardFor(g, model, bridgeHer2Low(patient, g.cancerParents), unreadFacts, opts, historyKnown, given, conflicts);
 }
 
-const REPRODUCTIVE_GATES: ReadonlySet<string> = new Set(["pregnancy-contraindicated", "pregnancy-fetal-harm", "cyp2d6-tamoxifen"]);
+const REPRODUCTIVE_GATES: ReadonlySet<string> = new Set(["pregnancy-contraindicated", "pregnancy-fetal-harm", "pregnancy-label-no-statement", "pregnancy-label-unchecked", "cyp2d6-tamoxifen"]);
 
 /**
  * A reproductive or CYP2D6 alert its option's own drugs raised, with the drugs of the backbones its trials allowed

@@ -317,7 +317,7 @@ function reproductiveChecks(g: ArgumentGraph) {
         .flatMap(a => a.drugs.map(d => [a.gate, a.severity, d].join("/"))).sort().join(",");
       // Both surfaces silent is an unassessed drug option, not successful parity.
       const covered = server.some(a => a.dimension === "pregnancyStatus") && expected.every(e =>
-        server.some(a => a.gate === e.gate && e.drugs.every(d => a.drugs.includes(d))));
+        server.some(a => a.gate === e.gate && e.drugs.every(d => a.drugs.includes(d === "fluorouracil-topical" ? "fluorouracil" : d))));
       return [check(option.id, covered && signature(server) === signature(browser))];
     });
   });

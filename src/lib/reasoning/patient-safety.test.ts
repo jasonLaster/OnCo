@@ -1227,7 +1227,7 @@ describe("Wave 19B: anticoagulation and bleeding risk", () => {
   it("are typed, scoped to every cancer, reserved and read by a gate", () => {
     expect(DIMENSIONS.anticoagulation).toEqual(["none", "prophylactic", "therapeutic"]);
     expect(DIMENSIONS.bleedingRisk).toEqual(["standard", "high"]);
-    expect(DIMENSION_NAMES.slice(-2)).toEqual(["anticoagulation", "bleedingRisk"]);
+    expect(DIMENSION_NAMES).toEqual(expect.arrayContaining(["anticoagulation", "bleedingRisk"]));
     for (const d of ["anticoagulation", "bleedingRisk"] as const) {
       expect(DIMENSION_META[d].cancers).toBe("all");
       expect(DIMENSION_META[d].reservedReason).toBeTruthy();

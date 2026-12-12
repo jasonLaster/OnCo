@@ -3,7 +3,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { optionSituations } from "@/lib/reasoning/decision";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import {
-  ANTHRACYCLINES, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, LVEF_LABELLED, NEUROTOXIC, REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs,
+  ANTHRACYCLINES, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, NEUROTOXIC, REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs,
   safetyRegimens, unreadFactsFor,
 } from "@/lib/reasoning/patient-safety";
 import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
@@ -43,7 +43,7 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
     expect(sorted(DRUG_LISTS_LITE.checkpoint)).toEqual(sorted(CHECKPOINT_INHIBITORS));
     expect(sorted(DRUG_LISTS_LITE.anthracyclines)).toEqual(sorted(ANTHRACYCLINES));
     expect(sorted(DRUG_LISTS_LITE.her2Directed)).toEqual(sorted(HER2_DIRECTED));
-    expect(sorted(DRUG_LISTS_LITE.lvefLabelled)).toEqual(sorted(LVEF_LABELLED));
+    expect(sorted(DRUG_LISTS_LITE.lvefLabelled)).toEqual(sorted(CARDIAC_LVEF_LABELLED_DRUGS));
     expect(sorted(DRUG_LISTS_LITE.neurotoxic)).toEqual(sorted(NEUROTOXIC));
     expect(sorted(DRUG_LISTS_LITE.ildAdcs)).toEqual(sorted(ILD_HIGH_RISK_ADCS));
     expect(REGIMEN_COMPONENTS_LITE).toEqual(REGIMEN_COMPONENTS);

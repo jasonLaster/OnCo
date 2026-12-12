@@ -156,10 +156,14 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
 
 // These checks consider every drug across all allowed backbones. A contraindication takes precedence over a
 // fetal-harm statement for that drug only. Keep the intervention id in the alert even when the route changes.
+// Composite regimen keys (except CPX-351, which has its own FDA label Vyxeos) are omitted because their component
+// drugs are already expanded beside them, matching reproductive-safety.ts `COMBINATION_IDS`.
+const COMBINATION_IDS_LITE = new Set(Object.keys(REGIMEN_COMPONENTS_LITE).filter(k => k !== "cpx-351"));
 const contraindicated = new Set<string>(DRUG_LISTS_LITE.pregnancyContraindicated);
 const fetalHarm = new Set<string>(DRUG_LISTS_LITE.fetalHarm);
 const noStatement = new Set<string>(DRUG_LISTS_LITE.noFetalHarmStatement);
 function pregnancyGate(drug: string, option: string) {
+  if (COMBINATION_IDS_LITE.has(drug)) return undefined;
   if (contraindicated.has(drug) || (option === "bcc-fluorouracil" && drug === "fluorouracil")) return "pregnancy-contraindicated";
   if (fetalHarm.has(drug)) return "pregnancy-fetal-harm";
   if (noStatement.has(drug)) return "pregnancy-label-no-statement";
@@ -170,7 +174,7 @@ type ExpandedGate = Pick<GateLite, "id" | "dimension" | "when" | "basis"> & {
   severity: SafetySeverityLite;
   matches: (drug: string, option: string) => boolean;
 };
-const pregnancy = (id: ReturnType<typeof pregnancyGate>, severity: SafetySeverityLite, basis: string): ExpandedGate => ({
+const pregnancy = (id: NonNullable<ReturnType<typeof pregnancyGate>>, severity: SafetySeverityLite, basis: string): ExpandedGate => ({
   id, dimension: "pregnancyStatus", when: ["pregnant"], severity, basis,
   matches: (drug, option) => pregnancyGate(drug, option) === id,
 });

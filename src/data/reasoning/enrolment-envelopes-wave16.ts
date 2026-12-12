@@ -8,9 +8,15 @@ import { EnrolmentEnvelopeSchema } from "./enrolment-envelopes-wave15";
  * Registry criteria retain their list direction. List markers and Markdown escapes are removed.
  */
 export const Wave16EnvelopeSchema = EnrolmentEnvelopeSchema.extend({
+  // An absent or unrepresentable CNS rule must stay unknown on the board.
+  cns: EnrolmentEnvelopeSchema.shape.cns.optional(),
   kpsMin: z.number().int().min(0).max(100).optional(),
   renalMinCrClExclusive: z.boolean().optional(),
-});
+  // Protocol data only. The board has no sex-specific QTcF comparator.
+  qtcFMaxMs: z.strictObject({
+    male: z.number().positive(), female: z.number().positive(), exclusive: z.boolean(),
+  }).optional(),
+}).refine(row => Boolean(row.cns) !== Boolean(row.unverified?.cns), "Record a CNS policy or explain the gap.");
 export type Wave16Envelope = z.infer<typeof Wave16EnvelopeSchema>;
 type Source = Wave16Envelope["sources"][number];
 
@@ -518,6 +524,118 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
         url: "https://pubmed.ncbi.nlm.nih.gov/40454639/", checkedOn,
       },
       registry("NCT03969004", "exclusion", ["cns"], "Patients with history of distantly metastatic CSCC (visceral or distant nodal), unless the disease-free interval is at least 3 years (regional nodal involvement of disease in draining lymph node basin that was resected and radiated prior to enrollment will not be exclusionary)"),
+    ],
+  },
+  {
+    cohortId: "npc-gem2012-itt",
+    nctId: "NCT01872962",
+    ageMin: 18, ageMax: 65, kpsMin: 70, renalMinCrCl: 60,
+    cns: "excluded",
+    enrolled: {},
+    unverified: { ecogMax: "The trial used Karnofsky performance status. No ECOG conversion was made." },
+    sources: [
+      registry("NCT01872962", "exclusion", ["ageMin", "ageMax"], "Age > 65 or < 18."),
+      registry("NCT01872962", "inclusion", ["kpsMin"], "Satisfactory performance status: Karnofsky scale (KPS) ≥ 70."),
+      registry("NCT01872962", "inclusion", ["renalMinCrCl"], "Adequate renal function: creatinine clearance ≥ 60 ml/min."),
+      registry("NCT01872962", "inclusion", ["cns"], "No evidence of distant metastasis (M0)."),
+    ],
+  },
+  {
+    cohortId: "npc-cont-itt",
+    nctId: "NCT03700476",
+    ageMin: 18, ageMax: 65, ecogMax: 1, renalMinCrCl: 60,
+    cns: "excluded",
+    enrolled: {},
+    sources: [
+      registry("NCT03700476", "exclusion", ["ageMin", "ageMax"], "Age > 65 or < 18."),
+      registry("NCT03700476", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group performance status ≤1."),
+      registry("NCT03700476", "inclusion", ["renalMinCrCl"], "Adequate renal function: creatinine clearance rate ≥ 60 ml/min (Cockcroft-Gault formula)."),
+      registry("NCT03700476", "inclusion", ["cns"], "Tumor staged as III-IVA (AJCC 8th, except T3N0-1 or T4N0)."),
+    ],
+  },
+  {
+    cohortId: "npc-dipper-itt",
+    nctId: "NCT03427827",
+    ageMin: 18, ageMax: 65, ecogMax: 1, renalMinCrCl: 60,
+    cns: "excluded",
+    enrolled: {},
+    sources: [
+      registry("NCT03427827", "exclusion", ["ageMin", "ageMax"], "Age > 65 or < 18."),
+      registry("NCT03427827", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group performance status ≤1."),
+      registry("NCT03427827", "inclusion", ["renalMinCrCl"], "Adequate renal function: creatinine clearance rate ≥ 60 ml/min (Cockcroft-Gault formula)."),
+      registry("NCT03427827", "inclusion", ["cns"], "Tumor staged as III-IVA (AJCC 8th, except T3N0-1 or T4N0)."),
+    ],
+  },
+  {
+    cohortId: "npc-jup-itt",
+    nctId: "NCT03581786",
+    ageMin: 18, ageMax: 75,
+    enrolled: {},
+    unverified: {
+      ecogMax: "The registry eligibility summary gives no performance status cutoff.",
+      cns: "The registry eligibility summary gives no brain metastasis criteria.",
+    },
+    sources: [
+      registry("NCT03581786", "inclusion", ["ageMin", "ageMax"], "Age ≥ 18 years and ≤75 years."),
+    ],
+  },
+  {
+    cohortId: "npc-cap-itt",
+    nctId: "NCT03707509",
+    ageMin: 18, ageMax: 75, ecogMax: 1,
+    enrolled: {},
+    unverified: { cns: "The registry eligibility summary gives no brain metastasis criteria." },
+    sources: [
+      registry("NCT03707509", "inclusion", ["ageMin", "ageMax"], "Age ≥ 18 years and ≤75 years;"),
+      registry("NCT03707509", "inclusion", ["ecogMax"], "Has a performance status of 0 or 1 on the Eastern Cooperative Oncology Group (ECOG) Performance Status"),
+    ],
+  },
+  {
+    cohortId: "npc-r309-itt",
+    nctId: "NCT03924986",
+    ageMin: 18, ageMax: 75, ecogMax: 1,
+    cns: "treated-stable-only",
+    enrolled: {},
+    notes: { ageMin: "The local age of consent applied." },
+    sources: [
+      registry("NCT03924986", "inclusion", ["ageMin", "ageMax"], "Aged between 18 to 75 years on the day of signing the informed consent form (or the legal age of consent in the jurisdiction in which the study is taking place)"),
+      registry("NCT03924986", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status ≤ 1"),
+      registry("NCT03924986", "exclusion", ["cns"], "Active leptomeningeal disease or uncontrolled, untreated brain metastasis"),
+    ],
+  },
+  {
+    cohortId: "cml-asc4first",
+    nctId: "NCT04971226",
+    ageMin: 18, ecogMax: 1, renalMinCrCl: 30,
+    qtcFMaxMs: { male: 450, female: 460, exclusive: true },
+    cns: "excluded",
+    enrolled: {},
+    notes: {
+      ageMax: "The registry form lists 100 years. The treatment criteria give only a minimum age.",
+      cns: "The exclusion concerns confirmed CNS infiltration by leukaemia.",
+    },
+    sources: [
+      registry("NCT04971226", "inclusion", ["ageMin"], "Male or female patients ≥ 18 years of age."),
+      registry("NCT04971226", "inclusion", ["notes.ageMax"], "100 Years", "maximum age field"),
+      registry("NCT04971226", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1."),
+      registry("NCT04971226", "inclusion", ["renalMinCrCl"], "Creatinine clearance (CrCl) ≥ 30 mL/min as calculated using Cockcroft-Gault formula,"),
+      registry("NCT04971226", "exclusion", ["qtcFMaxMs.male", "qtcFMaxMs.female"], "QTc ≥ 450 ms (male patients), ≥460 ms (female patients) on the average of three serial baseline ECG (using the QTcF formula) as determined by central reading. If QTcF ≥ 450 ms and electrolytes are not within normal ranges, electrolytes should be corrected and then the patient re-screened for QTc."),
+      registry("NCT04971226", "exclusion", ["cns"], "Known cytopathologically confirmed CNS infiltration (in absence of suspicion of CNS involvement, lumbar puncture not required)."),
+    ],
+  },
+  {
+    cohortId: "cml-optic",
+    nctId: "NCT02467270",
+    ageMin: 18, ecogMax: 2, renalMinCrCl: 30,
+    qtcFMaxMs: { male: 450, female: 470, exclusive: false },
+    enrolled: {},
+    unverified: { cns: "The trial excluded active CNS disease. Prior disease required a documented negative lumbar puncture, which the stable-treated category cannot establish." },
+    sources: [
+      registry("NCT02467270", "inclusion", ["ageMin"], "18 Years", "minimum age field"),
+      registry("NCT02467270", "inclusion", ["ecogMax"], "Have an Eastern Cooperative Oncology Group (ECOG) performance status of 0, 1, or 2."),
+      registry("NCT02467270", "inclusion", ["renalMinCrCl"], "Estimated creatinine clearance >=30 milliliter per minute (mL/min) (Cockcroft-Gault formula)"),
+      registry("NCT02467270", "inclusion", ["qtcFMaxMs.male", "qtcFMaxMs.female"], "Have normal QT interval corrected (Frederica) (QTcF) interval on screening electrocardiogram (ECG) evaluation, defined as QTcF of <=450 milliseconds (ms) in males or <=470 ms in females."),
+      registry("NCT02467270", "exclusion", ["unverified.cns"], "Have active CNS disease as evidenced by cytology or pathology; in the absence of clinical CNS disease, lumbar puncture is not required. History itself of CNS involvement is not exclusionary if CNS has been cleared with a documented negative lumbar puncture."),
     ],
   },
 ];

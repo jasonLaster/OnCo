@@ -7,16 +7,19 @@ import {
   safetyRegimens, unreadFactsFor,
 } from "@/lib/reasoning/patient-safety";
 import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
+import {
+  FETAL_HARM_TEXT, LABEL_NO_FETAL_HARM_STATEMENT, PREGNANCY_CONTRAINDICATED, pregnancyLabelStatus, ROUTE_LABELS,
+} from "@/lib/reasoning/reproductive-safety";
 import { DIMENSIONS, type Situation } from "@/lib/reasoning/situation";
 import {
   DRUG_LISTS_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, safetyAlertsLite, safetyRegimensLite, safetyTogglesFor,
-  type SafetyOptionLite,
+  STANDARD_SAFETY_TOGGLES, type SafetyOptionLite,
 } from "./ReasoningWorkbenchSafety";
 
 /**
  * The profile filter's safety toggles are a browser copy of the engine's drug gates (patient-safety.ts). A copy drifts,
  * so every piece is held to the original here, and the alerts are compared with `contraindicationAlertsFor` on every
- * decision model for every value of every toggle.
+ * decision model for every value of every standard toggle. The expanded gates below use all backbones together.
  */
 
 const g = argumentGraph();
@@ -30,8 +33,8 @@ const liteOptions = (m: (typeof decisionModels)[number]): SafetyOptionLite[] =>
 const GATES = new Set(SAFETY_GATES_LITE.map((x) => x.id));
 
 describe("reasoning workbench: the safety toggles mirror the engine", () => {
-  it("offers each toggle's dimension with exactly the schema's values", () => {
-    for (const t of SAFETY_TOGGLES) {
+  it("offers the schema's values for the standard and reproductive toggles", () => {
+    for (const t of SAFETY_TOGGLES.filter(t => t.dimension !== "anticoagulation" && t.dimension !== "bleedingRisk")) {
       expect(t.values.map((v) => v.value), t.dimension).toEqual([...(DIMENSIONS as Record<string, readonly string[]>)[t.dimension]]);
     }
   });
@@ -50,7 +53,7 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
       expect({ dimension: lite.dimension, when: lite.when, basis: lite.basis }).toEqual({ dimension: gate.dimension, when: gate.when, basis: gate.basis });
     }
     // Every drug gate the engine has on a toggle's dimension is mirrored.
-    const toggled = new Set(SAFETY_TOGGLES.map((t) => t.dimension));
+    const toggled = new Set(STANDARD_SAFETY_TOGGLES.map((t) => t.dimension));
     expect(sorted(SAFETY_GATES.filter((x) => toggled.has(x.dimension)).map((x) => x.id))).toEqual(sorted([...GATES]));
   });
 
@@ -64,11 +67,11 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
     }
   });
 
-  it("raises the alerts contraindicationAlertsFor raises, on every model, for every value of every toggle", () => {
+  it("raises the alerts contraindicationAlertsFor raises, on every model, for every value of every standard toggle", () => {
     let fired = 0;
     for (const m of decisionModels) {
       const options = liteOptions(m);
-      for (const t of SAFETY_TOGGLES) for (const { value } of t.values) {
+      for (const t of STANDARD_SAFETY_TOGGLES) for (const { value } of t.values) {
         const patient = { ...m.situation, [t.dimension]: [value] } as Situation;
         const server = contraindicationAlertsFor(g, m, patient).filter((a) => GATES.has(a.gate as never))
           .map((a) => ({ option: a.option, gate: a.gate, severity: a.severity, drugs: a.drugs, deferredToModel: a.deferredToModel }));
@@ -87,7 +90,7 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
       const options = liteOptions(m);
       const toggles = safetyTogglesFor(options, m.situation as never, parents);
       shown += toggles.length;
-      for (const t of SAFETY_TOGGLES) {
+      for (const t of STANDARD_SAFETY_TOGGLES) {
         const acting = SAFETY_GATES.filter((x) => x.dimension === t.dimension);
         const gives = m.options.some((o) => safetyRegimens(o).some((drugs) => acting.some((x) => x.match(drugs))));
         const patient = { ...m.situation, [t.dimension]: [t.values[t.values.length - 1].value] } as Situation;
@@ -109,5 +112,88 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
       expect(lite.length, m.id).toBeGreaterThan(0);
       for (const a of lite) expect(a.severity, `${m.id} ${a.option}`).toBe("warning");
     }
+  });
+});
+
+describe("workbench safety across all declared backbones", () => {
+  const wave18 = ["dasatinib", "nilotinib", "bosutinib", "asciminib", "toripalimab", "tislelizumab"];
+  const bleeding = ["ibrutinib", "acalabrutinib", "zanubrutinib", "pirtobrutinib", "pacritinib"];
+  const situation = { cancer: "cll" };
+  const option = (intervention: string[], coAdministered?: string[][]): SafetyOptionLite =>
+    ({ id: "test", intervention, coAdministered, branches: [situation] });
+  const alerts = (o: SafetyOptionLite, facts: Record<string, string[]>) =>
+    safetyAlertsLite([o], situation, { ...situation, ...facts }, parents)
+      .map(({ dimension, gate, severity, drugs }) => ({ dimension, gate, severity, drugs }));
+
+  it("mirrors the exact label lists including the six CML and NPC additions", () => {
+    expect(sorted(DRUG_LISTS_LITE.pregnancyContraindicated)).toEqual(sorted(PREGNANCY_CONTRAINDICATED));
+    expect(sorted(DRUG_LISTS_LITE.fetalHarm)).toEqual(sorted([...new Set([...Object.keys(FETAL_HARM_TEXT), ...wave18])]));
+    expect(sorted(DRUG_LISTS_LITE.noFetalHarmStatement)).toEqual(sorted(Object.keys(LABEL_NO_FETAL_HARM_STATEMENT)));
+    expect(alerts(option(wave18), { pregnancyStatus: ["pregnant"] })).toEqual([
+      { dimension: "pregnancyStatus", gate: "pregnancy-fetal-harm", severity: "hold", drugs: wave18 },
+    ]);
+  });
+
+  it("checks each expanded drug exactly once on every drug option, including route overrides", () => {
+    const severity = { contraindicated: "contraindicated", "fetal-harm": "hold", "label-no-statement": "warning", unchecked: "hold" };
+    for (const m of decisionModels) {
+      const options = liteOptions(m);
+      for (const o of m.options) {
+        const drugs = [...new Set(safetyRegimens(o).flat())];
+        if (!drugs.length) continue;
+        const patient = { ...optionSituations(o)[0], pregnancyStatus: ["pregnant"], cyp2d6Comedication: ["strong-inhibitor"] };
+        const expected = drugs.map(d => {
+          const label = ROUTE_LABELS[o.id]?.[d] ?? d;
+          const status = wave18.includes(label) ? "fetal-harm" : pregnancyLabelStatus(label);
+          return [status === "unchecked" ? "pregnancy-label-unchecked" : "pregnancy-" + status, severity[status], d].join("/");
+        });
+        if (drugs.includes("tamoxifen")) expected.push("cyp2d6-tamoxifen/warning/tamoxifen");
+        const actual = safetyAlertsLite(options, m.situation as never, patient as never, parents)
+          .filter(a => a.option === o.id && ["pregnancyStatus", "cyp2d6Comedication"].includes(a.dimension))
+          .flatMap(a => a.drugs.map(d => [a.gate, a.severity, d].join("/")));
+        expect(sorted(actual), o.id).toEqual(sorted(expected));
+      }
+    }
+  });
+
+  it("keeps all four pregnancy outcomes separate and preserves holds for backbone drugs", () => {
+    const mixed = option(["letrozole", "pacritinib"], [["capox"], ["oxaliplatin", "unread-drug"]]);
+    const dimension = "pregnancyStatus";
+    expect(alerts(mixed, { pregnancyStatus: ["not-pregnant", "pregnant"] })).toEqual([
+      { dimension, gate: "pregnancy-contraindicated", severity: "contraindicated", drugs: ["letrozole"] },
+      { dimension, gate: "pregnancy-fetal-harm", severity: "hold", drugs: ["capecitabine", "oxaliplatin"] },
+      { dimension, gate: "pregnancy-label-no-statement", severity: "warning", drugs: ["pacritinib"] },
+      { dimension, gate: "pregnancy-label-unchecked", severity: "hold", drugs: ["capox", "unread-drug"] },
+    ]);
+    const systemic = option(["fluorouracil"]);
+    expect(alerts({ ...systemic, id: "bcc-fluorouracil" }, { pregnancyStatus: ["pregnant"] })).toEqual([
+      { dimension, gate: "pregnancy-contraindicated", severity: "contraindicated", drugs: ["fluorouracil"] },
+    ]);
+    expect(alerts(systemic, { pregnancyStatus: ["pregnant"] })).toEqual([
+      { dimension, gate: "pregnancy-fetal-harm", severity: "hold", drugs: ["fluorouracil"] },
+    ]);
+    expect(alerts(mixed, { pregnancyStatus: ["not-pregnant"] })).toEqual([]);
+  });
+
+  it("warns for both inhibitor strengths with tamoxifen and both bleeding risks on exactly five drugs", () => {
+    const o = option(["ibrutinib"], [["tamoxifen", ...bleeding], ["venetoclax"]]);
+    for (const inhibitor of ["moderate-inhibitor", "strong-inhibitor"]) {
+      expect(alerts(o, { cyp2d6Comedication: ["none", inhibitor] })).toEqual([
+        { dimension: "cyp2d6Comedication", gate: "cyp2d6-tamoxifen", severity: "warning", drugs: ["tamoxifen"] },
+      ]);
+    }
+    const risks = { anticoagulation: ["therapeutic"], bleedingRisk: ["high"] };
+    expect(DRUG_LISTS_LITE.bleeding).toEqual(bleeding);
+    expect(alerts(o, risks)).toEqual([
+      { dimension: "anticoagulation", gate: "bleeding-anticoagulation", severity: "warning", drugs: bleeding },
+      { dimension: "bleedingRisk", gate: "bleeding-high-risk", severity: "warning", drugs: bleeding },
+    ]);
+    expect(alerts(o, { cyp2d6Comedication: ["weak-inhibitor"], anticoagulation: ["none"], bleedingRisk: ["low"] })).toEqual([]);
+    expect(alerts(option(["venetoclax"]), { ...risks, cyp2d6Comedication: ["strong-inhibitor"] })).toEqual([]);
+    expect(alerts({ ...o, branches: [{ cancer: "melanoma" }] }, risks)).toEqual([]);
+    expect(safetyTogglesFor([o], situation, parents).map(t => t.dimension)).toEqual([
+      "pregnancyStatus", "cyp2d6Comedication", "anticoagulation", "bleedingRisk",
+    ]);
+    expect(safetyTogglesFor([option(["venetoclax"])], situation, parents).map(t => t.dimension)).toEqual(["pregnancyStatus"]);
   });
 });

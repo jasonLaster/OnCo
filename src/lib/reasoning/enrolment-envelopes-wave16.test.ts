@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-wave15";
 import { enrolmentEnvelopesWave16 as rows, Wave16EnvelopeSchema, type Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-wave16";
 import { graph } from "@/lib/graph";
 import { optionSituations } from "./decision";
@@ -13,6 +14,8 @@ const expected = [
   "mhrpos-ml2", "mhrpos-m3", "mhrpos-pal2", "mhrpos-capi", "mhrpos-db06", "mhrpos-tropics",
   "polarix-itt", "zuma7-itt", "transform-itt", "starglo-itt", "epcore-nhl-1-lbcl", "aml-quantum-first",
   "sts-eortc", "sts-lms", "sts-spear", "csccm-cpost-itt",
+  "npc-gem2012-itt", "npc-cont-itt", "npc-dipper-itt", "npc-jup-itt", "npc-cap-itt", "npc-r309-itt",
+  "cml-asc4first", "cml-optic",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -21,6 +24,9 @@ const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
 function unsupported(row: Wave16Envelope) {
   const numbers = envelopeNumbers(row);
   if (row.kpsMin !== undefined) numbers.push({ field: "kpsMin", value: row.kpsMin });
+  if (row.qtcFMaxMs) for (const sex of ["male", "female"] as const) {
+    numbers.push({ field: `qtcFMaxMs.${sex}`, value: row.qtcFMaxMs[sex] });
+  }
   return numbers.filter(({ field, value }) => !row.sources.some(s =>
     s.supports.includes(field) && s.text.match(/\d+(?:\.\d+)?/g)?.includes(String(value))));
 }
@@ -32,6 +38,7 @@ describe("Wave 16 enrolment envelopes", () => {
     // Only ASCENT has two populations with distinct CNS criteria under the same registration.
     const repeated = rows.filter((r, i) => rows.findIndex(other => other.nctId === r.nctId) !== i);
     expect(repeated.map(r => r.nctId)).toEqual(["NCT02574455"]);
+    expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBe(52);
     for (const row of rows) {
       expect(Wave16EnvelopeSchema.parse(row)).toEqual(row);
       const cohort = g.cohorts.get(row.cohortId);
@@ -68,11 +75,46 @@ describe("Wave 16 enrolment envelopes", () => {
     }
   });
 
+  it("keeps the NPC and CML performance scales, age ranges and clearance floors distinct", () => {
+    const g = envelopeGraph(argumentGraph());
+    for (const [id, ageMax, ecogMax, renalMinCrCl] of [
+      ["npc-gem2012-itt", 65, undefined, 60], ["npc-cont-itt", 65, 1, 60], ["npc-dipper-itt", 65, 1, 60],
+      ["npc-jup-itt", 75, undefined, undefined], ["npc-cap-itt", 75, 1, undefined], ["npc-r309-itt", 75, 1, undefined],
+      ["cml-asc4first", undefined, 1, 30], ["cml-optic", undefined, 2, 30],
+    ] as const) {
+      const row = rowFor(id);
+      expect([row.ageMin, row.ageMax, row.ecogMax, row.renalMinCrCl], id).toEqual([18, ageMax, ecogMax, renalMinCrCl]);
+      const fit = (criterion: string, atoms: Record<string, number>) =>
+        evaluateEnrolmentEnvelope(g, id, {}, atoms).findings.find(f => f.criterion === criterion)?.fit;
+      expect([17, 18].map(ageYears => fit("age", { ageYears })), id).toEqual(["outside", "inside"]);
+      if (ageMax) expect([ageMax, ageMax + 1].map(ageYears => fit("age", { ageYears })), id).toEqual(["inside", "outside"]);
+      if (ecogMax) expect([ecogMax, ecogMax + 1].map(ecogScore => fit("ecog", { ecogScore })), id).toEqual(["inside", "outside"]);
+      else expect(fit("ecog", { ecogScore: 2 }), id).toBe("not-stated");
+      if (renalMinCrCl) expect([renalMinCrCl - 1, renalMinCrCl].map(creatinineClearanceMlMin =>
+        fit("renal", { creatinineClearanceMlMin })), id).toEqual(["outside", "inside"]);
+      else expect(fit("renal", { creatinineClearanceMlMin: 30 }), id).toBe("not-stated");
+    }
+    expect(rowFor("npc-gem2012-itt").kpsMin).toBe(70);
+  });
+
+  it("distinguishes ASC4FIRST's QTcF exclusion from OPTIC's inclusive screening limits", () => {
+    const asc = rowFor("cml-asc4first");
+    const optic = rowFor("cml-optic");
+    expect(asc.qtcFMaxMs).toEqual({ male: 450, female: 460, exclusive: true });
+    expect(optic.qtcFMaxMs).toEqual({ male: 450, female: 470, exclusive: false });
+    const qt = (row: Wave16Envelope) => row.sources.find(s => s.supports.includes("qtcFMaxMs.male"));
+    expect(qt(asc)).toMatchObject({ section: "exclusion", text: expect.stringContaining("QTc ≥ 450 ms (male patients), ≥460 ms (female patients)") });
+    expect(qt(optic)).toMatchObject({ section: "inclusion", text: expect.stringContaining("<=450 milliseconds (ms) in males or <=470 ms in females") });
+  });
+
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
+    // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
+    expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual(["npc-jup-itt", "npc-cap-itt", "cml-optic"]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);
       expect(unsupported(row), row.cohortId).toEqual([]);
-      expect(row.sources.some(s => s.supports.includes("cns")), row.cohortId).toBe(true);
+      if (row.cns) expect(row.sources.some(s => s.supports.includes("cns")), row.cohortId).toBe(true);
+      else expect(row.unverified?.cns, row.cohortId).toBeTruthy();
       expect(Boolean(row.unverified?.ecogMax)).toBe(row.ecogMax === undefined);
     }
     const aml = rowFor("aml-quantum-first");

@@ -112,7 +112,9 @@ export async function gather(code: string, labels: string[] = []): Promise<Pack>
   const label = (l: Label) => {
     // Newer labels can arrive with no openfda block: Gomekli's did, and was listed as "medicine", which the pipeline's
     // missing-medicine check skips. The product line still starts with the name ("Gomekli mirdametinib MIRDAMETINIB ...").
-    const product = l.spl_product_data_elements?.[0]?.split(" ") ?? [];
+    // Some product lines open with a boxed warning: a doxorubicin label was named "WARNING", and the Wilms tumour page
+    // was refused for leaving out a medicine of that name (11 December 2026).
+    const product = (l.spl_product_data_elements?.[0]?.split(" ") ?? []).filter((w, i, a) => !(/^(WARNINGS?|CAUTION|RX|ONLY|BOXED)$/i.test(w) && a.slice(0, i).every((x) => /^(WARNINGS?|CAUTION|RX|ONLY|BOXED)$/i.test(x))));
     const brand = l.openfda?.brand_name?.[0] ?? product[0];
     // One label per medicine: imatinib alone has dozens of generic labels with the same wording.
     const key = (l.openfda?.generic_name?.[0] ?? product[1] ?? brand ?? l.set_id).toLowerCase();

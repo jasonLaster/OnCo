@@ -1846,7 +1846,7 @@
    "measure": "hazard-ratio",
    "id": "checkmate-816-efs-hr-2022",
    "cohort": "checkmate-816-concurrent",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Event-free survival",
    "endpointType": "clinical",
    "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
@@ -1865,16 +1865,27 @@
     "pValue": 0.005,
     "relation": "equal"
    },
+   "followUp": {
+    "statistic": "minimum",
+    "value": 21,
+    "unit": "months"
+   },
+   "context": {
+    "location": "Methods, End Points and Assessments",
+    "text": "Event-free survival was defined as the time from randomization to any progression of disease precluding surgery, progression or recurrence of disease after surgery, progression of disease in the absence of surgery, or death from any cause"
+   },
    "source": {
-    "section": "abstract",
-    "text": "The median event-free survival was 31.6 months (95% confidence interval [CI], 30.2 to not reached) with nivolumab plus chemotherapy and 20.8 months (95% CI, 14.0 to 26.7) with chemotherapy alone (hazard ratio for disease progression, disease recurrence, or death, 0.63; 97.38% CI, 0.43 to 0.91; P = 0.005)."
+    "section": "full-text",
+    "location": "Results, Efficacy, Figure 1A",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844511/",
+    "text": "With a minimum follow-up of 21 months, the median event-free survival was 31.6 months (95% confidence interval [CI], 30.2 to not reached) with nivolumab plus chemotherapy and 20.8 months (95% CI, 14.0 to 26.7) with chemotherapy alone (hazard ratio for disease progression, disease recurrence, or death, 0.63; 97.38% CI, 0.43 to 0.91; P=0.005)."
    }
   },
   {
    "kind": "median-time-to-event",
    "id": "checkmate-816-efs-median-2022",
    "cohort": "checkmate-816-concurrent",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Event-free survival",
    "endpointType": "clinical",
    "population": "Resectable stage IB to IIIA non-small-cell lung cancer, randomized before neoadjuvant treatment (CheckMate 816)",
@@ -1902,9 +1913,20 @@
      }
     }
    ],
+   "followUp": {
+    "statistic": "minimum",
+    "value": 21,
+    "unit": "months"
+   },
+   "context": {
+    "location": "Methods, End Points and Assessments",
+    "text": "Event-free survival was defined as the time from randomization to any progression of disease precluding surgery, progression or recurrence of disease after surgery, progression of disease in the absence of surgery, or death from any cause"
+   },
    "source": {
-    "section": "abstract",
-    "text": "The median event-free survival was 31.6 months (95% confidence interval [CI], 30.2 to not reached) with nivolumab plus chemotherapy and 20.8 months (95% CI, 14.0 to 26.7) with chemotherapy alone (hazard ratio for disease progression, disease recurrence, or death, 0.63; 97.38% CI, 0.43 to 0.91; P = 0.005)."
+    "section": "full-text",
+    "location": "Results, Efficacy, Figure 1A",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844511/",
+    "text": "With a minimum follow-up of 21 months, the median event-free survival was 31.6 months (95% confidence interval [CI], 30.2 to not reached) with nivolumab plus chemotherapy and 20.8 months (95% CI, 14.0 to 26.7) with chemotherapy alone (hazard ratio for disease progression, disease recurrence, or death, 0.63; 97.38% CI, 0.43 to 0.91; P=0.005)."
    }
   },
   {
@@ -1966,9 +1988,26 @@
     "lower": 0.3,
     "upper": 1.07
    },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "relation": "equal",
+    "prespecifiedAlpha": 0.0033,
+    "test": "Stratified log-rank test"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 29.5,
+    "unit": "months"
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "This report is based on prespecified interim analysis 1 of event-free and overall survival (database lock, October 20, 2021; minimum follow-up, 21 months; median follow-up, 29.5 months) and the final analysis of pathological complete response (database lock, September 16, 2020)."
+   },
    "source": {
-    "section": "abstract",
-    "text": "At the first prespecified interim analysis, the hazard ratio for death was 0.57 (99.67% CI, 0.30 to 1.07) and did not meet the criterion for significance."
+    "section": "full-text",
+    "location": "Results, Efficacy, Figure 3",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844511/",
+    "text": "Median overall survival was not reached in either the nivolumab-plus-chemotherapy group or the chemotherapy-alone group (hazard ratio for death, 0.57; 99.67% CI, 0.30 to 1.07; P = 0.008) (Fig. 3). At this first prespecified interim analysis, the P value for overall survival did not cross the boundary for statistical significance (0.0033)."
    }
   },
   {

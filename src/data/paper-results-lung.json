@@ -7972,8 +7972,9 @@
    },
    "source": {
     "section": "full-text",
-    "text": "After a median follow-up of 7 years, sublobar resection was not inferior to lobectomy for disease-free survival (hazard ratio for disease recurrence or death, 1.01; 90% confidence interval [CI], 0.83 to 1.24). The 5-year disease-free survival was 63.6% (95% CI, 57.9 to 68.8) after sublobar resection and 64.1% (95% CI, 58.5 to 69.0) after lobar resection (Fig. 1A).",
-    "location": "Results"
+    "location": "Results, Survival, Figure 1A",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036605/",
+    "text": "After a median follow-up of 7 years, sublobar resection was not inferior to lobectomy for disease-free survival (hazard ratio for disease recurrence or death, 1.01; 90% confidence interval [CI], 0.83 to 1.24). The 5-year disease-free survival was 63.6% (95% CI, 57.9 to 68.8) after sublobar resection and 64.1% (95% CI, 58.5 to 69.0) after lobar resection (Fig. 1A)."
    },
    "context": {
     "text": "The trial was designed to have approximately 80% power with 351 events of disease recurrence or death to reject the null hypothesis that the hazard ratio after sublobar resection as compared with after lobectomy is less than 1.306 by stratified log-rank test for noninferiority at a one-sided significance level of 5%",
@@ -7981,7 +7982,17 @@
    },
    "population": "Peripheral clinical T1aN0 non-small-cell lung cancer, tumour 2 cm or less, node-negative at surgery; intention to treat",
    "groupBasis": "assigned-treatment",
-   "analysisSet": "intention-to-treat"
+   "analysisSet": "intention-to-treat",
+   "id": "thoracic-calgb-dfs",
+   "cohort": "thoracic-calgb-itt",
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "testType": "non-inferiority",
+    "test": "Stratified log-rank test",
+    "margin": 1.306,
+    "marginScale": "hazard-ratio",
+    "sidedness": "one-sided"
+   }
   },
   {
    "kind": "landmark-rate",
@@ -8029,7 +8040,8 @@
    "context": {
     "location": "Table 1",
     "text": "Characteristic | Sublobar Resection (N = 340) | Lobar Resection (N = 357) | Total (N = 697)"
-   }
+   },
+   "timeOrigin": "randomization"
   },
   {
    "kind": "relative-effect",
@@ -8052,12 +8064,23 @@
    },
    "source": {
     "section": "full-text",
-    "text": "Overall survival (key secondary end point) was similar in the sublobar-resection group and the lobar-resection group (hazard ratio for death, 0.95; 95% CI, 0.72 to 1.26). The 5-year overall survival was 80.3% (95% CI, 75.5 to 84.3) after sublobar resection and 78.9% (95% CI, 74.1 to 82.9) after lobectomy (Fig. 1B).",
-    "location": "Results"
+    "location": "Results, Survival, Figure 1B",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10036605/",
+    "text": "Overall survival (key secondary end point) was similar in the sublobar-resection group and the lobar-resection group (hazard ratio for death, 0.95; 95% CI, 0.72 to 1.26). The 5-year overall survival was 80.3% (95% CI, 75.5 to 84.3) after sublobar resection and 78.9% (95% CI, 74.1 to 82.9) after lobectomy (Fig. 1B)."
    },
    "population": "Peripheral clinical T1aN0 non-small-cell lung cancer, tumour 2 cm or less, node-negative at surgery; intention to treat",
    "groupBasis": "assigned-treatment",
-   "analysisSet": "intention-to-treat"
+   "analysisSet": "intention-to-treat",
+   "id": "thoracic-calgb-os",
+   "cohort": "thoracic-calgb-itt",
+   "timeOrigin": "randomization",
+   "context": {
+    "location": "Results, Survival",
+    "text": "After a median follow-up of 7 years"
+   },
+   "maturity": {
+    "note": "Secondary endpoint at the reported follow-up. Monitoring ended on the recommendation of the data and safety monitoring board."
+   }
   },
   {
    "kind": "landmark-rate",
@@ -8105,7 +8128,8 @@
    "context": {
     "location": "Table 1",
     "text": "Characteristic | Sublobar Resection (N = 340) | Lobar Resection (N = 357) | Total (N = 697)"
-   }
+   },
+   "timeOrigin": "randomization"
   },
   {
    "kind": "observed-proportion",
@@ -8227,7 +8251,8 @@
     "section": "full-text",
     "text": "In a post hoc exploratory analysis, recurrence-free survival was similar in the sublobar-resection group and the lobar-resection group (hazard ratio for disease recurrence, 1.05; 95% CI, 0.80 to 1.39) (Fig. 3A). The 5-year recurrence-free survival was 70.2% (95% CI, 64.6 to 75.1) after sublobar resection and 71.2% (95% CI, 65.8 to 75.9) after lobar resection.",
     "location": "Results"
-   }
+   },
+   "timeOrigin": "randomization"
   },
   {
    "kind": "landmark-rate",
@@ -8269,7 +8294,8 @@
    "context": {
     "location": "Results",
     "text": "687 patients were available for assessment of disease recurrence (336 in the sublobar-resection group and 351 in the lobar-resection group)."
-   }
+   },
+   "timeOrigin": "randomization"
   },
   {
    "kind": "event-count",

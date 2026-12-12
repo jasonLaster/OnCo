@@ -1,0 +1,168 @@
+import type { PaperInput } from "@/lib/schema";
+import type { Spike } from "./index";
+
+// PubMed XML, Crossref and ClinicalTrials.gov v2 checked 2026-12-11.
+// The pooled update links both registrations even though OnCo groups them in one record.
+function paper({ ncts, ...p }: Omit<PaperInput, "kind" | "asOf" | "links" | "cancers"> & {
+  pmid: string; doi: string; ncts: string[];
+}): PaperInput {
+  return {
+    ...p, kind: "paper", asOf: "2026-12-11", cancers: ["gastric"], tags: ["reasoning-pilot"],
+    links: [
+      { label: p.journal, url: `https://doi.org/${p.doi}` },
+      { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` },
+      ...ncts.map(nct => ({ label: `ClinicalTrials.gov ${nct}`, url: `https://clinicaltrials.gov/study/${nct}` })),
+    ],
+  };
+}
+
+const papers = [
+  paper({
+    id: "paper-matterhorn-final-lancet-2026", name: "Perioperative durvalumab plus fluorouracil, leucovorin, oxaliplatin, and docetaxel for resectable gastric and gastro-oesophageal junction adenocarcinoma (MATTERHORN): final results of overall survival and event-free survival by pathological response in a global, randomised, double-blind, placebo-controlled, multicentre, phase 3 trial",
+    pmid: "42716074", doi: "10.1016/s0140-6736(26)01254-7", journal: "Lancet", year: 2026,
+    authors: "Janjigian YY, Al-Batran SE, Wainberg ZA, et al.", ncts: ["NCT04592913"],
+    paperType: "rct", studyRole: "updated-analysis",
+    drugs: ["durvalumab", "flot"], trials: ["matterhorn"],
+    tldr: "People given durvalumab with chemotherapy around surgery lived longer than those given the same chemotherapy with placebo.",
+    summary: "MATTERHORN randomly assigned 948 people with operable stomach or junction cancer. The final survival analysis met its statistical threshold after the earlier report had shown a delay in cancer events or death.",
+    whatItMeans: "The results apply to a course that started before surgery and continued afterwards.",
+    caveats: ["The trial cannot isolate the contribution of durvalumab after surgery."],
+  }),
+  paper({
+    id: "paper-keynote-585-lancet-oncol-2024", name: "Neoadjuvant and adjuvant pembrolizumab plus chemotherapy in locally advanced gastric or gastro-oesophageal cancer (KEYNOTE-585): an interim analysis of the multicentre, double-blind, randomised phase 3 study",
+    pmid: "38134948", doi: "10.1016/s1470-2045(23)00541-7", journal: "Lancet Oncol", year: 2024,
+    authors: "Shitara K, Rha SY, Wyrwicz LS, et al.", ncts: ["NCT03221426"],
+    paperType: "rct", studyRole: "primary-report",
+    drugs: ["pembrolizumab", "cisplatin"],
+    tldr: "Adding pembrolizumab to chemotherapy before and after surgery left more people with no cancer detectable in the removed tissue.",
+    summary: "In the main group of KEYNOTE-585, complete responses at surgery increased from 2.0% to 12.9%. The difference in event-free survival missed the statistical threshold set in advance.",
+    whatItMeans: "A better response at surgery can leave the long-term benefit uncertain.",
+    caveats: ["The main group received chemotherapy based on cisplatin. A separate group received a different combination."],
+  }),
+  paper({
+    id: "paper-keynote-585-final-jco-2025", name: "Pembrolizumab Plus Chemotherapy Versus Chemotherapy as Perioperative Therapy in Locally Advanced Gastric and Gastroesophageal Junction Cancer: Final Analysis of the Randomized, Phase III KEYNOTE-585 Study",
+    pmid: "40829093", doi: "10.1200/jco-25-00486", journal: "J Clin Oncol", year: 2025,
+    authors: "Shitara K, Rha SY, Wyrwicz L, et al.", ncts: ["NCT03221426"],
+    paperType: "rct", studyRole: "updated-analysis",
+    drugs: ["pembrolizumab", "cisplatin"],
+    tldr: "Longer follow-up left it uncertain whether adding pembrolizumab around surgery helped people live longer.",
+    summary: "After a median follow-up of 59.9 months, the main group in KEYNOTE-585 had median survival of 71.8 months with pembrolizumab and 55.7 with placebo. Both groups also received chemotherapy. The confidence interval for the hazard ratio included no difference.",
+    whatItMeans: "The earlier improvement in the tissue removed at surgery did not establish a survival benefit.",
+    caveats: ["The smaller group receiving a different chemotherapy combination had its own randomisation."],
+  }),
+  paper({
+    id: "paper-neonipiga-jco-2023", name: "Neoadjuvant Nivolumab Plus Ipilimumab and Adjuvant Nivolumab in Localized Deficient Mismatch Repair/Microsatellite Instability-High Gastric or Esophagogastric Junction Adenocarcinoma: The GERCOR NEONIPIGA Phase II Study",
+    pmid: "35969830", doi: "10.1200/jco.22.00686", journal: "J Clin Oncol", year: 2023,
+    authors: "André T, Tougeron D, Piessen G, et al.", ncts: ["NCT04006262"],
+    paperType: "nonrandomized-trial", studyRole: "primary-report",
+    drugs: ["nivolumab", "ipilimumab"],
+    tldr: "After two immunotherapy drugs, surgeons found no remaining cancer in the tissue removed from 17 of 29 people.",
+    summary: "NEONIPIGA enrolled 32 people whose cancers had a defect in repairing copying errors in their genetic material. Participants received nivolumab and ipilimumab before planned surgery. Three did not have surgery.",
+    whatItMeans: "The response rate describes the people who had surgery.",
+    caveats: ["There was no comparison group to test whether people could safely skip chemotherapy or surgery."],
+  }),
+  paper({
+    id: "paper-infinity-ann-oncol-2025", name: "Tremelimumab and durvalumab as neoadjuvant or non-operative management strategy of patients with microsatellite instability-high resectable gastric or gastroesophageal junction adenocarcinoma: the INFINITY study by GONO",
+    pmid: "39637944", doi: "10.1016/j.annonc.2024.11.016", journal: "Ann Oncol", year: 2025,
+    authors: "Raimondi A, Lonardi S, Murgioni S, et al.", ncts: ["NCT04817826"],
+    paperType: "nonrandomized-trial", studyRole: "primary-report",
+    drugs: ["tremelimumab", "durvalumab"],
+    tldr: "In a small study of cancers with a repair defect, 60% of those assessed after immunotherapy had no cancer left in the tissue removed at surgery.",
+    summary: "The first group in INFINITY received tremelimumab and durvalumab before planned surgery. Researchers could assess the response in 15 of the 18 people enrolled. A separate group tested close monitoring after a complete clinical response.",
+    whatItMeans: "The study distinguished a response seen on clinical tests from one confirmed in tissue at surgery.",
+    caveats: ["The study had no randomised control group. The safety of avoiding surgery remains uncertain."],
+  }),
+  paper({
+    id: "paper-checkmate-649-three-year-jco-2024", name: "First-Line Nivolumab Plus Chemotherapy for Advanced Gastric, Gastroesophageal Junction, and Esophageal Adenocarcinoma: 3-Year Follow-Up of the Phase III CheckMate 649 Trial",
+    pmid: "38382001", doi: "10.1200/jco.23.01601", journal: "J Clin Oncol", year: 2024,
+    authors: "Janjigian YY, Ajani JA, Moehler M, et al.", ncts: ["NCT02872116"],
+    paperType: "rct", studyRole: "updated-analysis",
+    drugs: ["nivolumab", "folfox", "capox"], trials: ["checkmate-649"],
+    tldr: "The survival benefit from adding nivolumab to chemotherapy persisted at three years.",
+    summary: "In the main group selected by a tumour immune marker, 21% were alive at three years with nivolumab and chemotherapy versus 10% with chemotherapy alone. The trial also reported a longer time before cancer grew or people died.",
+    whatItMeans: "The percentages describe patients with a combined positive score of at least five.",
+    caveats: ["The trial also included people with cancer of the oesophagus."],
+  }),
+  paper({
+    id: "paper-checkmate-649-five-year-ann-oncol-2026", name: "Nivolumab plus chemotherapy as first-line treatment for advanced gastric, gastroesophageal junction, and esophageal adenocarcinoma: 5-year follow-up results from CheckMate 649",
+    pmid: "41687718", doi: "10.1016/j.annonc.2026.02.003", journal: "Ann Oncol", year: 2026,
+    authors: "Janjigian YY, Shitara K, Ajani JA, et al.", ncts: ["NCT02872116"],
+    paperType: "rct", studyRole: "updated-analysis",
+    drugs: ["nivolumab", "folfox", "capox"], trials: ["checkmate-649"],
+    tldr: "Five years after starting treatment, more people were alive with nivolumab and chemotherapy than with chemotherapy alone.",
+    summary: "In the main group with a combined positive score of at least five, 16% were alive at five years with nivolumab versus 6% without it. Severe treatment side effects were more frequent with the combination.",
+    whatItMeans: "Longer follow-up shows that the difference persisted in the group chosen for the main analysis.",
+    caveats: ["The overall results include people with oesophageal cancer and cannot quantify benefit for every test score."],
+  }),
+  paper({
+    id: "paper-keynote-859-esmo-open-2026", name: "Pembrolizumab plus chemotherapy as first-line therapy for advanced HER2-negative gastric or gastroesophageal junction adenocarcinoma: 4.5-year follow-up from the randomized phase III KEYNOTE-859 study",
+    pmid: "42748509", doi: "10.1016/j.esmoop.2026.108536", journal: "ESMO Open", year: 2026,
+    authors: "Rha SY, Wyrwicz LS, Yañez P, et al.", ncts: ["NCT03675737"],
+    paperType: "rct", studyRole: "updated-analysis",
+    drugs: ["pembrolizumab", "capox", "cisplatin", "fluorouracil"], trials: ["keynote-859"],
+    tldr: "Longer follow-up confirmed that adding pembrolizumab to chemotherapy helped people with advanced stomach or junction cancer live longer on average.",
+    summary: "KEYNOTE-859 followed participants for a median of 54.8 months. Median survival was 12.9 months with pembrolizumab and 11.5 months with placebo. Both groups received chemotherapy.",
+    whatItMeans: "The report also gives results for groups with higher scores on an immune marker test.",
+    caveats: ["Those groups overlap. They cannot show the size of the benefit at every score."],
+  }),
+  paper({
+    id: "paper-spotlight-glow-final-nejm-2024", name: "Zolbetuximab in Gastric or Gastroesophageal Junction Adenocarcinoma",
+    pmid: "39282934", doi: "10.1056/nejmc2409512", journal: "N Engl J Med", year: 2024,
+    authors: "Shitara K, Shah MA, Lordick F, et al.", ncts: ["NCT03504397", "NCT03653507"],
+    paperType: "rct", studyRole: "pooled-analysis",
+    drugs: ["zolbetuximab", "folfox", "capox"], trials: ["spotlight-glow"],
+    tldr: "Across two trials, people whose cancer tested positive for the protein targeted by zolbetuximab lived longer when it was added to chemotherapy.",
+    summary: "The final combined analysis of SPOTLIGHT and GLOW included 1,072 people. Median survival was 16.4 months with zolbetuximab versus 13.7 months with placebo. Nausea and vomiting were more common with zolbetuximab.",
+    whatItMeans: "Each trial used a different chemotherapy combination. The results describe cancers with strong enough staining for the target protein.",
+    caveats: ["The comparison was with placebo and chemotherapy. It cannot rank zolbetuximab against immunotherapy."],
+  }),
+  paper({
+    id: "paper-toga-screening-gastric-cancer-2015", name: "HER2 screening data from ToGA: targeting HER2 in gastric and gastroesophageal junction cancer",
+    pmid: "25038874", doi: "10.1007/s10120-014-0402-y", journal: "Gastric Cancer", year: 2015,
+    authors: "Van Cutsem E, Bang YJ, Feng-Yi F, et al.", ncts: ["NCT01041404"],
+    paperType: "rct", studyRole: "biomarker-substudy",
+    drugs: ["trastuzumab"], trials: ["toga"],
+    tldr: "A later analysis found a larger survival difference with trastuzumab among people whose tumours had more of its target protein.",
+    summary: "The ToGA investigators looked back at the strength of staining for the target protein and at extra copies of its gene. In the group with higher expression, median survival was 4.2 months longer with trastuzumab plus chemotherapy than with chemotherapy alone.",
+    whatItMeans: "This analysis helps explain why the pattern of staining matters in stomach cancer.",
+    caveats: ["The investigators defined this comparison after the trial."],
+  }),
+  paper({
+    id: "paper-keynote-811-final-nejm-2024", name: "Pembrolizumab in HER2-Positive Gastric Cancer",
+    pmid: "39282917", doi: "10.1056/nejmc2408121", journal: "N Engl J Med", year: 2024,
+    authors: "Janjigian YY, Kawazoe A, Bai Y, et al.", ncts: ["NCT03615326"],
+    paperType: "rct", studyRole: "updated-analysis",
+    drugs: ["pembrolizumab", "trastuzumab"], trials: ["keynote-811"],
+    tldr: "Adding pembrolizumab to trastuzumab and chemotherapy helped people with advanced stomach or junction cancer live longer overall.",
+    summary: "In the final KEYNOTE-811 analysis, median survival was 20.0 months with pembrolizumab and 16.8 months with placebo. All participants received trastuzumab and chemotherapy.",
+    whatItMeans: "The report also describes longer survival among people with a positive tumour immune marker test.",
+    caveats: ["Few people had a negative test, leaving the effect in that group uncertain."],
+  }),
+  paper({
+    id: "paper-keynote-811-fda-2026", name: "FDA Approval Summary: Pembrolizumab for the Treatment of HER2-Positive Gastric Cancer",
+    pmid: "41790455", doi: "10.1158/1078-0432.ccr-25-3726", journal: "Clin Cancer Res", year: 2026,
+    authors: "Casak SJ, Zhang Y, Song C, et al.", ncts: ["NCT03615326"],
+    paperType: "review", studyRole: "secondary-analysis",
+    drugs: ["pembrolizumab", "trastuzumab"], trials: ["keynote-811"],
+    tldr: "A review of the trial found that the survival gain from adding pembrolizumab appeared concentrated in people with a positive immune marker test.",
+    summary: "The US Food and Drug Administration reviewed KEYNOTE-811. In the group with a combined positive score below one, the analysis showed no clear improvement in survival with pembrolizumab.",
+    whatItMeans: "The overall finding does not tell someone with a negative test how much benefit to expect.",
+    caveats: ["The subgroup analyses were exploratory and the negative group was small."],
+  }),
+];
+
+const spike: Spike = {
+  cancerId: "gastric",
+  entities: papers,
+  patch: { keyPapers: papers.map(p => p.id) },
+  supplements: [
+    { id: "paper-toga-trastuzumab-gastric-lancet-2010", pmid: "20728210" },
+    { id: "matterhorn", keyPapers: ["paper-matterhorn-final-lancet-2026"] },
+    { id: "checkmate-649", keyPapers: ["paper-checkmate-649-three-year-jco-2024", "paper-checkmate-649-five-year-ann-oncol-2026"] },
+    { id: "keynote-859", keyPapers: ["paper-keynote-859-esmo-open-2026"] },
+    { id: "spotlight-glow", keyPapers: ["paper-spotlight-glow-final-nejm-2024"] },
+    { id: "toga", keyPapers: ["paper-toga-screening-gastric-cancer-2015"] },
+    { id: "keynote-811", keyPapers: ["paper-keynote-811-final-nejm-2024", "paper-keynote-811-fda-2026"] },
+  ],
+};
+export default spike;

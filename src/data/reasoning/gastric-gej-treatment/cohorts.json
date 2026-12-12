@@ -1,0 +1,168 @@
+[
+  {
+    "id": "gge-flot",
+    "description": "FLOT4-AIO, resectable gastric or junction adenocarcinoma, cT2 or higher or node positive",
+    "n": 716,
+    "trial": "flot4"
+  },
+  {
+    "id": "gge-mh",
+    "description": "MATTERHORN, previously untreated resectable stage II to IVA gastric or junction adenocarcinoma",
+    "n": 948,
+    "trial": "matterhorn"
+  },
+  {
+    "id": "gge-k585",
+    "description": "KEYNOTE-585 (NCT03221426), main cohort receiving a cisplatin doublet around surgery",
+    "n": 804
+  },
+  {
+    "id": "gge-msi",
+    "description": "Resectable MSI-high gastric cancer, individual patient data meta-analysis of chemotherapy and surgery versus surgery alone"
+  },
+  {
+    "id": "gge-neo",
+    "description": "NEONIPIGA (NCT04006262), dMMR or MSI-high gastric or junction adenocarcinoma",
+    "n": 32
+  },
+  {
+    "id": "gge-neo-surgery",
+    "description": "NEONIPIGA, patients who underwent resection",
+    "n": 29,
+    "containedIn": "gge-neo"
+  },
+  {
+    "id": "gge-inf",
+    "description": "INFINITY (NCT04817826), neoadjuvant cohort with dMMR or MSI-high gastric or junction adenocarcinoma",
+    "n": 18
+  },
+  {
+    "id": "gge-inf-assessed",
+    "description": "INFINITY, evaluable participants in the neoadjuvant cohort",
+    "n": 15,
+    "containedIn": "gge-inf"
+  },
+  {
+    "id": "gge-cm",
+    "description": "CheckMate 649, concurrent nivolumab plus chemotherapy and chemotherapy arms, including oesophageal adenocarcinoma",
+    "n": 1581,
+    "trial": "checkmate-649"
+  },
+  {
+    "id": "gge-k859",
+    "description": "KEYNOTE-859, untreated advanced HER2-negative gastric or junction adenocarcinoma",
+    "n": 1579,
+    "trial": "keynote-859"
+  },
+  {
+    "id": "gge-zol",
+    "description": "SPOTLIGHT and GLOW combined, CLDN18.2-positive and HER2-negative advanced gastric or junction adenocarcinoma",
+    "n": 1072,
+    "trial": "spotlight-glow"
+  },
+  {
+    "id": "gge-spot",
+    "description": "SPOTLIGHT (NCT03504397), mFOLFOX6 backbone",
+    "n": 565,
+    "containedIn": "gge-zol",
+    "trial": "spotlight-glow"
+  },
+  {
+    "id": "gge-glow",
+    "description": "GLOW (NCT03653507), CAPOX backbone",
+    "n": 507,
+    "containedIn": "gge-zol",
+    "trial": "spotlight-glow"
+  },
+  {
+    "id": "gge-toga",
+    "description": "ToGA, advanced gastric or junction cancer with HER2 overexpression or amplification",
+    "n": 594,
+    "trial": "toga"
+  },
+  {
+    "id": "gge-toga-analysis",
+    "description": "ToGA primary analysis population",
+    "n": 584,
+    "containedIn": "gge-toga",
+    "trial": "toga"
+  },
+  {
+    "id": "gge-toga-high",
+    "description": "ToGA, higher expression (IHC 3+ or IHC 2+ with positive FISH)",
+    "containedIn": "gge-toga-analysis",
+    "trial": "toga"
+  },
+  {
+    "id": "gge-k811",
+    "description": "KEYNOTE-811, global HER2-positive randomised cohort",
+    "n": 698,
+    "trial": "keynote-811"
+  },
+  {
+    "id": "gge-cm-one",
+    "description": "CheckMate 649, PD-L1 CPS ≥1",
+    "containedIn": "gge-cm",
+    "trial": "checkmate-649"
+  },
+  {
+    "id": "gge-cm-high",
+    "description": "CheckMate 649, PD-L1 CPS ≥5",
+    "containedIn": "gge-cm-one",
+    "trial": "checkmate-649"
+  },
+  {
+    "id": "gge-k859-one",
+    "description": "KEYNOTE-859, PD-L1 CPS ≥1",
+    "containedIn": "gge-k859",
+    "trial": "keynote-859"
+  },
+  {
+    "id": "gge-k859-high",
+    "description": "KEYNOTE-859, PD-L1 CPS ≥10",
+    "containedIn": "gge-k859-one",
+    "trial": "keynote-859"
+  },
+  {
+    "id": "gge-k811-one",
+    "description": "KEYNOTE-811, PD-L1 CPS ≥1",
+    "containedIn": "gge-k811",
+    "trial": "keynote-811"
+  },
+  {
+    "id": "gge-k811-low",
+    "description": "KEYNOTE-811, PD-L1 CPS <1",
+    "containedIn": "gge-k811",
+    "trial": "keynote-811"
+  },
+  {
+    "id": "gge-mh-safety",
+    "description": "MATTERHORN, previously untreated resectable stage II to IVA gastric or junction adenocarcinoma, safety population",
+    "containedIn": "gge-mh",
+    "trial": "matterhorn"
+  },
+  {
+    "id": "gge-cm-safety",
+    "description": "CheckMate 649, concurrent nivolumab plus chemotherapy and chemotherapy arms, including oesophageal adenocarcinoma, safety population",
+    "containedIn": "gge-cm",
+    "trial": "checkmate-649"
+  },
+  {
+    "id": "gge-k859-safety",
+    "description": "KEYNOTE-859, untreated advanced HER2-negative gastric or junction adenocarcinoma, safety population",
+    "containedIn": "gge-k859",
+    "trial": "keynote-859"
+  },
+  {
+    "id": "gge-zol-safety",
+    "description": "SPOTLIGHT and GLOW combined, CLDN18.2-positive and HER2-negative advanced gastric or junction adenocarcinoma, safety population",
+    "containedIn": "gge-zol",
+    "trial": "spotlight-glow"
+  },
+  {
+    "id": "gge-k811-safety",
+    "description": "KEYNOTE-811, global HER2-positive randomised cohort, safety population",
+    "containedIn": "gge-k811",
+    "trial": "keynote-811"
+  }
+]

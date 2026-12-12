@@ -1,0 +1,1415 @@
+{
+  "30982686": [
+    {
+      "id": "gge-flot-os",
+      "cohort": "gge-flot",
+      "endpoint": "Overall survival",
+      "population": "FLOT4-AIO, resectable gastric or junction adenocarcinoma, cT2 or higher or node positive",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "FLOT",
+      "referenceGroup": "ECF or ECX",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.94
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival was increased in the FLOT group compared with the ECF/ECX group (hazard ratio [HR] 0·77; 95% confidence interval [CI; 0.63 to 0·94]; median overall survival, 50 months [38·33 to not reached] vs 35 months [27·35 to 46·26])."
+      }
+    }
+  ],
+  "40454643": [
+    {
+      "id": "gge-mh-efs",
+      "cohort": "gge-mh",
+      "endpoint": "Event-free survival",
+      "population": "MATTERHORN, previously untreated resectable stage II to IVA gastric or junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus FLOT",
+      "referenceGroup": "Placebo plus FLOT",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 31.5
+      },
+      "source": {
+        "section": "abstract",
+        "text": "A total of 474 participants were randomly assigned to the durvalumab group, and 474 to the placebo group (median follow-up, 31.5 months; interquartile range, 26.7 to 36.6). Two-year event-free survival (Kaplan-Meier estimate) was 67.4% among the participants in the durvalumab group and 58.5% among those in the placebo group (hazard ratio for event or death, 0.71; 95% confidence interval [CI], 0.58 to 0.86; P<0.001)."
+      }
+    },
+    {
+      "id": "gge-mh-pcr",
+      "cohort": "gge-mh",
+      "endpoint": "Pathological complete response",
+      "population": "MATTERHORN, previously untreated resectable stage II to IVA gastric or junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "At surgery",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Durvalumab plus FLOT",
+          "percent": 19.2
+        },
+        {
+          "group": "Placebo plus FLOT",
+          "percent": 7.2
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "abstract",
+        "text": "The percentage of participants with a pathological complete response was 19.2% in the durvalumab group and 7.2% in the placebo group (relative risk, 2.69 [95% CI, 1.86 to 3.90])."
+      }
+    },
+    {
+      "id": "gge-mh-ae",
+      "cohort": "gge-mh-safety",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "population": "MATTERHORN, previously untreated resectable stage II to IVA gastric or junction adenocarcinoma, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Durvalumab plus FLOT",
+          "percent": 71.6
+        },
+        {
+          "group": "Placebo plus FLOT",
+          "percent": 71.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Adverse events with a maximum grade of 3 or 4 were reported in 340 participants (71.6%) in the durvalumab group and in 334 (71.2%) in the placebo group."
+      }
+    }
+  ],
+  "42716074": [
+    {
+      "id": "gge-mh-os",
+      "cohort": "gge-mh",
+      "endpoint": "Overall survival",
+      "population": "MATTERHORN, previously untreated resectable stage II to IVA gastric or junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab plus FLOT",
+      "referenceGroup": "Placebo plus FLOT",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.96
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.021,
+        "prespecifiedAlpha": 0.0499
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Overall survival significantly improved in the durvalumab versus placebo group (hazard ratio 0·78, 95% CI 0·63-0·96; p=0·021; significance threshold p<0·0499)."
+      }
+    }
+  ],
+  "38134948": [
+    {
+      "id": "gge-k585-pcr",
+      "cohort": "gge-k585",
+      "endpoint": "Pathological complete response",
+      "population": "KEYNOTE-585 (NCT03221426), main cohort receiving a cisplatin doublet around surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "At surgery",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus cisplatin doublet",
+          "percent": 12.9
+        },
+        {
+          "group": "Placebo plus cisplatin doublet",
+          "percent": 2
+        }
+      ],
+      "analysis": "co-primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 47.7
+      },
+      "source": {
+        "section": "abstract",
+        "text": "In the main cohort, after median follow-up of 47·7 months (IQR 38·0-54·8), pembrolizumab was superior to placebo for pathological complete response (52 [12·9%; 95% CI 9·8-16·6] of 402 vs eight [2·0%; 0·9-3·9] of 402; difference 10·9%, 95% CI 7·5 to 14·8; p<0·00001)."
+      }
+    },
+    {
+      "id": "gge-k585-efs-test",
+      "cohort": "gge-k585",
+      "endpoint": "Event-free survival",
+      "population": "KEYNOTE-585 (NCT03221426), main cohort receiving a cisplatin doublet around surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus cisplatin doublet",
+      "referenceGroup": "Placebo plus cisplatin doublet",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.99
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0198,
+        "prespecifiedAlpha": 0.0178
+      },
+      "analysis": "co-primary",
+      "source": {
+        "section": "abstract",
+        "text": "Median event-free survival was longer with pembrolizumab versus placebo (44·4 months, 95% CI 33·0 to not reached vs 25·3 months, 20·6 to 33·9; hazard ratio [HR] 0·81, 95% CI 0·67 to 0·99; p=0·0198) but did not meet the threshold for statistical significance (p=0·0178)."
+      }
+    },
+    {
+      "id": "gge-k585-os-interim",
+      "cohort": "gge-k585",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-585 (NCT03221426), main cohort receiving a cisplatin doublet around surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus cisplatin doublet",
+      "referenceGroup": "Placebo plus cisplatin doublet",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 1.12
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 60·7 months (95% CI 51·5 to not reached) in the pembrolizumab group versus 58·0 months (41·5 to not reached) in the placebo group (HR 0·90, 95% CI 0·73 to 1·12; p=0·174)."
+      }
+    }
+  ],
+  "40829093": [
+    {
+      "id": "gge-k585-os",
+      "cohort": "gge-k585",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-585 (NCT03221426), main cohort receiving a cisplatin doublet around surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus cisplatin doublet",
+      "referenceGroup": "Placebo plus cisplatin doublet",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.06
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-k585-os-interim",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 59.9
+      },
+      "source": {
+        "section": "abstract",
+        "text": "After a median follow-up of 59.9 months (range, 39-76), median OS was 71.8 versus 55.7 months (hazard ratio [HR], 0.86 [95% CI, 0.71 to 1.06]) with pembrolizumab plus chemotherapy versus placebo plus chemotherapy in the main cohort."
+      }
+    },
+    {
+      "id": "gge-k585-efs",
+      "cohort": "gge-k585",
+      "endpoint": "Event-free survival",
+      "population": "KEYNOTE-585 (NCT03221426), main cohort receiving a cisplatin doublet around surgery",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus cisplatin doublet",
+      "referenceGroup": "Placebo plus cisplatin doublet",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.98
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-k585-efs-test",
+      "source": {
+        "section": "abstract",
+        "text": "The EFS HR was 0.81 (95% CI, 0.67 to 0.98)."
+      }
+    }
+  ],
+  "31513484": [
+    {
+      "id": "gge-msi-os",
+      "cohort": "gge-msi",
+      "endpoint": "Overall survival",
+      "population": "Resectable MSI-high gastric cancer, individual patient data meta-analysis of chemotherapy and surgery versus surgery alone",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy and surgery",
+      "referenceGroup": "Surgery alone",
+      "estimate": 1.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 4.12
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Resectable MSI-high gastric cancer, individual patient data meta-analysis of chemotherapy and surgery versus surgery alone",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Conversely, those with MSI-high GC did not: the 5-year DFS was 70% versus 77% (HR, 1.27; 95% CI, 0.53 to 3.04), and the 5-year OS was 75% versus 83% (HR, 1.50; 95% CI, 0.55 to 4.12)."
+      }
+    }
+  ],
+  "35969830": [
+    {
+      "id": "gge-neo-pcr",
+      "cohort": "gge-neo-surgery",
+      "endpoint": "Pathological complete response",
+      "population": "NEONIPIGA, patients who underwent resection",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At surgery",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Nivolumab and ipilimumab",
+          "percent": 58.6,
+          "numerator": 17,
+          "denominator": 29,
+          "confidenceInterval": {
+            "levelPercent": 90,
+            "lower": 41.8,
+            "upper": 74.1
+          }
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "All 29 patients had an R0 resection, and 17 (58.6%; 90% CI, 41.8 to 74.1) had pCR (pathological T0N0)."
+      }
+    }
+  ],
+  "39637944": [
+    {
+      "id": "gge-inf-pcr",
+      "cohort": "gge-inf-assessed",
+      "endpoint": "Pathological complete response",
+      "population": "INFINITY, evaluable participants in the neoadjuvant cohort",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At surgery",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Tremelimumab and durvalumab",
+          "percent": 60
+        }
+      ],
+      "analysisSet": "evaluable",
+      "nAnalysed": 15,
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "In cohort 1, 18 patients were recruited and 15 evaluable. pCR and major pathologic response-pCR were 60% and 80%, respectively."
+      }
+    }
+  ],
+  "34102137": [
+    {
+      "id": "gge-cm-os-primary",
+      "cohort": "gge-cm-high",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 649, PD-L1 CPS ≥5",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 98.4,
+        "lower": 0.59,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "followUp": {
+        "statistic": "minimum",
+        "unit": "months",
+        "value": 12.1
+      },
+      "subgroup": {
+        "definition": "CheckMate 649, PD-L1 CPS ≥5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Nivolumab plus chemotherapy resulted in significant improvements in OS (hazard ratio [HR] 0·71 [98·4% CI 0·59-0·86]; p<0·0001) and PFS (HR 0·68 [98 % CI 0·56-0·81]; p<0·0001) versus chemotherapy alone in patients with a PD-L1 CPS of five or more (minimum follow-up 12·1 months)."
+      }
+    },
+    {
+      "id": "gge-cm-pfs-primary",
+      "cohort": "gge-cm-high",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 649, PD-L1 CPS ≥5",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 98,
+        "lower": 0.56,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "followUp": {
+        "statistic": "minimum",
+        "unit": "months",
+        "value": 12.1
+      },
+      "subgroup": {
+        "definition": "CheckMate 649, PD-L1 CPS ≥5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Nivolumab plus chemotherapy resulted in significant improvements in OS (hazard ratio [HR] 0·71 [98·4% CI 0·59-0·86]; p<0·0001) and PFS (HR 0·68 [98 % CI 0·56-0·81]; p<0·0001) versus chemotherapy alone in patients with a PD-L1 CPS of five or more (minimum follow-up 12·1 months)."
+      }
+    },
+    {
+      "id": "gge-cm-one-os-initial",
+      "cohort": "gge-cm-one",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 649, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 99.3,
+        "lower": 0.64,
+        "upper": 0.92
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "subgroup": {
+        "definition": "CheckMate 649, PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+        "location": "Results",
+        "text": "In addition to the primary population, nivolumab plus chemotherapy demonstrated a significant improvement in OS in patients with PD-L1 CPS ≥1 and all randomised patients versus chemotherapy (HR 0·77 [99·3% CI 0·64–0·92]; p<0·0001 and 0·80 [0·68–0·94]; p=0·0002, respectively) (figure 2B–C)."
+      }
+    },
+    {
+      "id": "gge-cm-os-initial",
+      "cohort": "gge-cm",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 649, concurrent nivolumab plus chemotherapy and chemotherapy arms, including oesophageal adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 99.3,
+        "lower": 0.68,
+        "upper": 0.94
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8436782/",
+        "location": "Results",
+        "text": "In addition to the primary population, nivolumab plus chemotherapy demonstrated a significant improvement in OS in patients with PD-L1 CPS ≥1 and all randomised patients versus chemotherapy (HR 0·77 [99·3% CI 0·64–0·92]; p<0·0001 and 0·80 [0·68–0·94]; p=0·0002, respectively) (figure 2B–C)."
+      }
+    }
+  ],
+  "38382001": [
+    {
+      "id": "gge-cm-os-three",
+      "cohort": "gge-cm-high",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 649, PD-L1 CPS ≥5",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-cm-os-primary",
+      "followUp": {
+        "statistic": "minimum",
+        "unit": "months",
+        "value": 36.2
+      },
+      "subgroup": {
+        "definition": "CheckMate 649, PD-L1 CPS ≥5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With 36.2-month minimum follow-up, for patients with PD-L1 CPS ≥5, the OS hazard ratio (HR) for nivolumab plus chemotherapy versus chemotherapy was 0.70 (95% CI, 0.61 to 0.81); 21% versus 10% of patients were alive at 36 months, respectively; the PFS HR was 0.70 (95% CI, 0.60 to 0.81); 36-month PFS rates were 13% versus 8%, respectively."
+      }
+    },
+    {
+      "id": "gge-cm-pfs-three",
+      "cohort": "gge-cm-high",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 649, PD-L1 CPS ≥5",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-cm-pfs-primary",
+      "followUp": {
+        "statistic": "minimum",
+        "unit": "months",
+        "value": 36.2
+      },
+      "subgroup": {
+        "definition": "CheckMate 649, PD-L1 CPS ≥5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With 36.2-month minimum follow-up, for patients with PD-L1 CPS ≥5, the OS hazard ratio (HR) for nivolumab plus chemotherapy versus chemotherapy was 0.70 (95% CI, 0.61 to 0.81); 21% versus 10% of patients were alive at 36 months, respectively; the PFS HR was 0.70 (95% CI, 0.60 to 0.81); 36-month PFS rates were 13% versus 8%, respectively."
+      }
+    }
+  ],
+  "41687718": [
+    {
+      "id": "gge-cm-os",
+      "cohort": "gge-cm-high",
+      "endpoint": "Overall survival",
+      "population": "CheckMate 649, PD-L1 CPS ≥5",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-cm-os-three",
+      "followUp": {
+        "statistic": "minimum",
+        "unit": "months",
+        "value": 60.1
+      },
+      "subgroup": {
+        "definition": "CheckMate 649, PD-L1 CPS ≥5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With a minimum follow-up of 60.1 months, the OS benefit [hazard ratio (HR) 0.71, 95% confidence interval (CI) 0.61-0.81] and PFS benefit (HR 0.71, 95% CI 0.61-0.82) with nivolumab plus chemotherapy versus chemotherapy in patients with PD-L1 CPS ≥5 were sustained. Five-year OS and PFS rates were 16% versus 6% and 10% versus 6%, respectively."
+      }
+    },
+    {
+      "id": "gge-cm-pfs",
+      "cohort": "gge-cm-high",
+      "endpoint": "Progression-free survival",
+      "population": "CheckMate 649, PD-L1 CPS ≥5",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.82
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-cm-pfs-three",
+      "followUp": {
+        "statistic": "minimum",
+        "unit": "months",
+        "value": 60.1
+      },
+      "subgroup": {
+        "definition": "CheckMate 649, PD-L1 CPS ≥5",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "With a minimum follow-up of 60.1 months, the OS benefit [hazard ratio (HR) 0.71, 95% confidence interval (CI) 0.61-0.81] and PFS benefit (HR 0.71, 95% CI 0.61-0.82) with nivolumab plus chemotherapy versus chemotherapy in patients with PD-L1 CPS ≥5 were sustained. Five-year OS and PFS rates were 16% versus 6% and 10% versus 6%, respectively."
+      }
+    },
+    {
+      "id": "gge-cm-ae",
+      "cohort": "gge-cm-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "CheckMate 649, concurrent nivolumab plus chemotherapy and chemotherapy arms, including oesophageal adenocarcinoma, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Nivolumab plus chemotherapy",
+          "percent": 60
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 45
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3/4 treatment-related adverse events occurred in 60% of patients receiving nivolumab plus chemotherapy and 45% of patients receiving chemotherapy."
+      }
+    }
+  ],
+  "37875143": [
+    {
+      "id": "gge-k859-os-initial",
+      "cohort": "gge-k859",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-859, untreated advanced HER2-negative gastric or junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was longer in the pembrolizumab group than in the placebo group in the ITT population (12·9 months [95% CI 11·9-14·0] vs 11·5 months [10·6-12·1]; hazard ratio [HR] 0·78 [95% CI 0·70-0·87]; p<0·0001), in participants with a PD-L1 CPS of 1 or higher (13·0 months [11·6-14·2] vs 11·4 months [10·5-12·0]; 0·74 [0·65-0·84]; p<0·0001), and in participants with a PD-L1 CPS of 10 or higher (15·7 months [13·8-19·3] vs 11·8 months [10·3-12·7]; 0·65 [0·53-0·79]; p<0·0001)."
+      }
+    },
+    {
+      "id": "gge-k859-one-os-initial",
+      "cohort": "gge-k859-one",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-859, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.84
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-859, PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was longer in the pembrolizumab group than in the placebo group in the ITT population (12·9 months [95% CI 11·9-14·0] vs 11·5 months [10·6-12·1]; hazard ratio [HR] 0·78 [95% CI 0·70-0·87]; p<0·0001), in participants with a PD-L1 CPS of 1 or higher (13·0 months [11·6-14·2] vs 11·4 months [10·5-12·0]; 0·74 [0·65-0·84]; p<0·0001), and in participants with a PD-L1 CPS of 10 or higher (15·7 months [13·8-19·3] vs 11·8 months [10·3-12·7]; 0·65 [0·53-0·79]; p<0·0001)."
+      }
+    },
+    {
+      "id": "gge-k859-high-os-initial",
+      "cohort": "gge-k859-high",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-859, PD-L1 CPS ≥10",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.79
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "maturity": {
+        "final": false
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-859, PD-L1 CPS ≥10",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was longer in the pembrolizumab group than in the placebo group in the ITT population (12·9 months [95% CI 11·9-14·0] vs 11·5 months [10·6-12·1]; hazard ratio [HR] 0·78 [95% CI 0·70-0·87]; p<0·0001), in participants with a PD-L1 CPS of 1 or higher (13·0 months [11·6-14·2] vs 11·4 months [10·5-12·0]; 0·74 [0·65-0·84]; p<0·0001), and in participants with a PD-L1 CPS of 10 or higher (15·7 months [13·8-19·3] vs 11·8 months [10·3-12·7]; 0·65 [0·53-0·79]; p<0·0001)."
+      }
+    }
+  ],
+  "42748509": [
+    {
+      "id": "gge-k859-os",
+      "cohort": "gge-k859",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-859, untreated advanced HER2-negative gastric or junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 0.86
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "supersedes": "gge-k859-os-initial",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 54.8
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median study follow-up was 54.8 months (Q1-Q3, 46.8-62.1) at data cut-off (27 September 2024). In the intention-to-treat population, the median OS was 12.9 months for pembrolizumab plus chemotherapy compared with 11.5 months for placebo plus chemotherapy [hazard ratio (HR) 0.78, 95% confidence interval (CI) 0.70-0.86]. Median OS was longer in the PD-L1 combined positive score (CPS) ≥1 (13.0 compared with 11.4 months; HR 0.74, 95% CI 0.66-0.84) and CPS ≥10 (15.8 compared with 11.8 months; HR 0.64, 95% CI 0.53-0.77) populations."
+      }
+    },
+    {
+      "id": "gge-k859-one-os",
+      "cohort": "gge-k859-one",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-859, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 0.84
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "supersedes": "gge-k859-one-os-initial",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 54.8
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-859, PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median study follow-up was 54.8 months (Q1-Q3, 46.8-62.1) at data cut-off (27 September 2024). In the intention-to-treat population, the median OS was 12.9 months for pembrolizumab plus chemotherapy compared with 11.5 months for placebo plus chemotherapy [hazard ratio (HR) 0.78, 95% confidence interval (CI) 0.70-0.86]. Median OS was longer in the PD-L1 combined positive score (CPS) ≥1 (13.0 compared with 11.4 months; HR 0.74, 95% CI 0.66-0.84) and CPS ≥10 (15.8 compared with 11.8 months; HR 0.64, 95% CI 0.53-0.77) populations."
+      }
+    },
+    {
+      "id": "gge-k859-high-os",
+      "cohort": "gge-k859-high",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-859, PD-L1 CPS ≥10",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.77
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "supersedes": "gge-k859-high-os-initial",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 54.8
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-859, PD-L1 CPS ≥10",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The median study follow-up was 54.8 months (Q1-Q3, 46.8-62.1) at data cut-off (27 September 2024). In the intention-to-treat population, the median OS was 12.9 months for pembrolizumab plus chemotherapy compared with 11.5 months for placebo plus chemotherapy [hazard ratio (HR) 0.78, 95% confidence interval (CI) 0.70-0.86]. Median OS was longer in the PD-L1 combined positive score (CPS) ≥1 (13.0 compared with 11.4 months; HR 0.74, 95% CI 0.66-0.84) and CPS ≥10 (15.8 compared with 11.8 months; HR 0.64, 95% CI 0.53-0.77) populations."
+      }
+    },
+    {
+      "id": "gge-k859-ae",
+      "cohort": "gge-k859-safety",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "population": "KEYNOTE-859, untreated advanced HER2-negative gastric or junction adenocarcinoma, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus chemotherapy",
+          "percent": 58.3
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 49.3
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or 4 treatment-related adverse events (AEs) occurred in 458 participants (58.3%) receiving pembrolizumab plus chemotherapy and 388 (49.3%) receiving placebo plus chemotherapy; grade 5 treatment-related AEs occurred in 8 participants (1.0%) and 16 participants (2.0%), respectively."
+      }
+    }
+  ],
+  "37068504": [
+    {
+      "id": "gge-spot-pfs",
+      "cohort": "gge-spot",
+      "endpoint": "Progression-free survival",
+      "population": "SPOTLIGHT (NCT03504397), mFOLFOX6 backbone",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Zolbetuximab plus mFOLFOX6",
+      "referenceGroup": "Placebo plus mFOLFOX6",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.94
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Zolbetuximab treatment showed a significant reduction in the risk of disease progression or death compared with placebo (hazard ratio [HR] 0·75, 95% CI 0·60-0·94; p=0·0066)."
+      }
+    },
+    {
+      "id": "gge-spot-os-interim",
+      "cohort": "gge-spot",
+      "endpoint": "Overall survival",
+      "population": "SPOTLIGHT (NCT03504397), mFOLFOX6 backbone",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Zolbetuximab plus mFOLFOX6",
+      "referenceGroup": "Placebo plus mFOLFOX6",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.94
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Zolbetuximab treatment also showed a significant reduction in the risk of death versus placebo (HR 0·75, 95% CI 0·60-0·94; p=0·0053)."
+      }
+    }
+  ],
+  "37524953": [
+    {
+      "id": "gge-glow-pfs",
+      "cohort": "gge-glow",
+      "endpoint": "Progression-free survival",
+      "population": "GLOW (NCT03653507), CAPOX backbone",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Zolbetuximab plus CAPOX",
+      "referenceGroup": "Placebo plus CAPOX",
+      "estimate": 0.687,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.544,
+        "upper": 0.866
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "GLOW met the primary endpoint of progression-free survival (median, 8.21 months versus 6.80 months with zolbetuximab versus placebo; hazard ratio (HR) = 0.687; 95% confidence interval (CI), 0.544-0.866; P = 0.0007) and key secondary endpoint of overall survival (median, 14.39 months versus 12.16 months; HR = 0.771; 95% CI, 0.615-0.965; P = 0.0118)."
+      }
+    },
+    {
+      "id": "gge-glow-os-interim",
+      "cohort": "gge-glow",
+      "endpoint": "Overall survival",
+      "population": "GLOW (NCT03653507), CAPOX backbone",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Zolbetuximab plus CAPOX",
+      "referenceGroup": "Placebo plus CAPOX",
+      "estimate": 0.771,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.615,
+        "upper": 0.965
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "GLOW met the primary endpoint of progression-free survival (median, 8.21 months versus 6.80 months with zolbetuximab versus placebo; hazard ratio (HR) = 0.687; 95% confidence interval (CI), 0.544-0.866; P = 0.0007) and key secondary endpoint of overall survival (median, 14.39 months versus 12.16 months; HR = 0.771; 95% CI, 0.615-0.965; P = 0.0118)."
+      }
+    }
+  ],
+  "39282934": [
+    {
+      "id": "gge-spot-os",
+      "cohort": "gge-spot",
+      "endpoint": "Overall survival",
+      "population": "SPOTLIGHT (NCT03504397), mFOLFOX6 backbone",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Zolbetuximab plus mFOLFOX6",
+      "referenceGroup": "Placebo plus mFOLFOX6",
+      "estimate": 0.784,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.644,
+        "upper": 0.954
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "supersedes": "gge-spot-os-interim",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "location": "NCT03504397 posted results, Overall Survival (OS), analyses[0] (v2 JSON)",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT03504397",
+        "text": "\"paramType\":\"Hazard Ratio (HR)\",\"paramValue\":\"0.784\",\"ciPctValue\":\"95\",\"ciNumSides\":\"TWO_SIDED\",\"ciLowerLimit\":\"0.644\",\"ciUpperLimit\":\"0.954\""
+      }
+    },
+    {
+      "id": "gge-glow-os",
+      "cohort": "gge-glow",
+      "endpoint": "Overall survival",
+      "population": "GLOW (NCT03653507), CAPOX backbone",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Zolbetuximab plus CAPOX",
+      "referenceGroup": "Placebo plus CAPOX",
+      "estimate": 0.763,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.622,
+        "upper": 0.936
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "supersedes": "gge-glow-os-interim",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "location": "NCT03653507 posted results, Overall Survival (OS), analyses[0] (v2 JSON)",
+        "url": "https://clinicaltrials.gov/api/v2/studies/NCT03653507",
+        "text": "\"paramType\":\"Hazard Ratio (HR)\",\"paramValue\":\"0.763\",\"ciPctValue\":\"95\",\"ciNumSides\":\"TWO_SIDED\",\"ciLowerLimit\":\"0.622\",\"ciUpperLimit\":\"0.936\""
+      }
+    },
+    {
+      "id": "gge-zol-os",
+      "cohort": "gge-zol",
+      "endpoint": "Overall survival",
+      "population": "SPOTLIGHT and GLOW combined, CLDN18.2-positive and HER2-negative advanced gastric or junction adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Zolbetuximab plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.89
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11937907/",
+        "location": "Results",
+        "text": "The median overall survival was 16.4 months in the zolbetuximab group and 13.7 months in the placebo group (hazard ratio for death, 0.77; 95% CI, 0.67 to 0.89) (Fig. 1B)."
+      }
+    },
+    {
+      "id": "gge-zol-nausea",
+      "cohort": "gge-zol-safety",
+      "endpoint": "Nausea",
+      "population": "SPOTLIGHT and GLOW combined, CLDN18.2-positive and HER2-negative advanced gastric or junction adenocarcinoma, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Zolbetuximab plus chemotherapy",
+          "percent": 76
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 56.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11937907/",
+        "location": "Results",
+        "text": "During the treatment period, the most common adverse events that were observed with zolbetuximab were nausea (in 76.0% of the patients who received zolbetuximab and in 56.2% of those who received placebo) and vomiting (in 66.8% and 34.2%, respectively), and no new safety findings were observed as compared with results at earlier data-cutoff dates (Tables S8, S9, and S10)."
+      }
+    },
+    {
+      "id": "gge-zol-vomiting",
+      "cohort": "gge-zol-safety",
+      "endpoint": "Vomiting",
+      "population": "SPOTLIGHT and GLOW combined, CLDN18.2-positive and HER2-negative advanced gastric or junction adenocarcinoma, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Zolbetuximab plus chemotherapy",
+          "percent": 66.8
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 34.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11937907/",
+        "location": "Results",
+        "text": "During the treatment period, the most common adverse events that were observed with zolbetuximab were nausea (in 76.0% of the patients who received zolbetuximab and in 56.2% of those who received placebo) and vomiting (in 66.8% and 34.2%, respectively), and no new safety findings were observed as compared with results at earlier data-cutoff dates (Tables S8, S9, and S10)."
+      }
+    }
+  ],
+  "20728210": [
+    {
+      "id": "gge-toga-os",
+      "cohort": "gge-toga-analysis",
+      "endpoint": "Overall survival",
+      "population": "ToGA primary analysis population",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Trastuzumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.91
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "abstract",
+        "text": "Median overall survival was 13.8 months (95% CI 12-16) in those assigned to trastuzumab plus chemotherapy compared with 11.1 months (10-13) in those assigned to chemotherapy alone (hazard ratio 0.74; 95% CI 0.60-0.91; p=0.0046)."
+      }
+    }
+  ],
+  "25038874": [
+    {
+      "id": "gge-toga-high-os",
+      "cohort": "gge-toga-high",
+      "endpoint": "Overall survival",
+      "population": "ToGA, higher expression (IHC 3+ or IHC 2+ with positive FISH)",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Trastuzumab plus chemotherapy",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.83
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "ToGA, higher expression (IHC 3+ or IHC 2+ with positive FISH)",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Table 5, overall survival, higher HER2 expression columns",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4511072/",
+        "text": "\tLower HER2 expression (IHC 0/FISH-positive or IHC 1+/FISH-positive)\tHigher HER2 expression (IHC 2+/FISH-positive or IHC 3+)\nXP/FP (n = 70)\tTrastuzumab + XP/FP (n = 61)\tXP/FP (n = 218)\tTrastuzumab + XP/FP (n = 228)\nOverall survivala [12]\n Median (months)\t8.7\t10.0\t11.8\t16.0\n Hazard ratio\t1.07\t\t0.65\t\n 95 % CI\t0.70–1.62\t\t0.51–0.83\t"
+      }
+    }
+  ],
+  "37871604": [
+    {
+      "id": "gge-k811-pfs-interim",
+      "cohort": "gge-k811",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-811, global HER2-positive randomised cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the second interim analysis (median follow-up 28·3 months [IQR 19·4-34·3] in the pembrolizumab group and 28·5 months [20·1-34·3] in the placebo group), median progression-free survival was 10·0 months (95% CI 8·6-11·7) in the pembrolizumab group versus 8·1 months (7·0-8·5) in the placebo group (hazard ratio [HR] 0·72, 95% CI 0·60-0·87; p=0·0002)."
+      }
+    },
+    {
+      "id": "gge-k811-os-interim",
+      "cohort": "gge-k811",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-811, global HER2-positive randomised cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.01
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At the third interim analysis (median follow-up 38·4 months [IQR 29·5-44·4] in the pembrolizumab group and 38·6 months [30·2-44·4] in the placebo group), median progression-free survival was 10·0 months (8·6-12·2) versus 8·1 months (7·1-8·6; HR 0·73 [0·61-0·87]), and median overall survival was 20·0 months (17·8-22·1) versus 16·8 months (15·0-18·7; HR 0·84 [0·70-1·01]), but did not meet prespecified criteria for significance and will continue to final analysis."
+      }
+    },
+    {
+      "id": "gge-k811-ae",
+      "cohort": "gge-k811-safety",
+      "endpoint": "Grade 3 or worse treatment-related adverse events",
+      "population": "KEYNOTE-811, global HER2-positive randomised cohort, safety population",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+          "percent": 58
+        },
+        {
+          "group": "Placebo plus trastuzumab and chemotherapy",
+          "percent": 51
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Grade 3 or worse treatment-related adverse events occurred in 204 (58%) of 350 patients in the pembrolizumab group versus 176 (51%) of 346 patients in the placebo group."
+      }
+    }
+  ],
+  "39282917": [
+    {
+      "id": "gge-k811-os",
+      "cohort": "gge-k811",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-811, global HER2-positive randomised cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.94
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-k811-os-interim",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 50.2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "At data cut-off (March 20, 2024), the median follow up was 50.2 months (range, 31.1–64.4). Baseline characteristics were well balanced between treatment groups (Table S2). Representativeness of the participant population is shown in Table S3. At final analysis, a significant improvement in overall survival was observed with pembrolizumab versus placebo (median 20.0 versus 16.8 months; hazard ratio [HR] 0.80; 95% CI, 0.67–0.94; p=0.0040 [ɑ=0.0201 for OS significance])."
+      }
+    },
+    {
+      "id": "gge-k811-pfs",
+      "cohort": "gge-k811",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-811, global HER2-positive randomised cohort",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "supersedes": "gge-k811-pfs-interim",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "The progression-free survival benefit was similar to that observed at previous analyses (HR 0.73; 95% CI, 0.61–0.87 [randomized participants]; HR 0.72; 95% CI, 0.60–0.87 [PD-L1 CPS ≥1]) (Figure S4), as was the overall response benefit (Table S5)."
+      }
+    },
+    {
+      "id": "gge-k811-one-pfs",
+      "cohort": "gge-k811-one",
+      "endpoint": "Progression-free survival",
+      "population": "KEYNOTE-811, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "KEYNOTE-811, PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11620791/",
+        "location": "Results",
+        "text": "The progression-free survival benefit was similar to that observed at previous analyses (HR 0.73; 95% CI, 0.61–0.87 [randomized participants]; HR 0.72; 95% CI, 0.60–0.87 [PD-L1 CPS ≥1]) (Figure S4), as was the overall response benefit (Table S5)."
+      }
+    }
+  ],
+  "41790455": [
+    {
+      "id": "gge-k811-one-os",
+      "cohort": "gge-k811-one",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-811, PD-L1 CPS ≥1",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 0.95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-811, PD-L1 CPS ≥1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "However, in exploratory subgroup analyses, treatment benefit seemed to be driven by the programmed cell death ligand 1 (PD-L1) combined positive score (CPS) ≥1 population [85% of patients, with an OS HR of 0.79 (95% CI, 0.66-0.95)], whereas in the PD-L1 CPS <1 subgroup (15% of patients) treatment with pembrolizumab did not show improvement [HR, 1.10 (95% CI, 0.72-1.68)]."
+      }
+    },
+    {
+      "id": "gge-k811-low-os",
+      "cohort": "gge-k811-low",
+      "endpoint": "Overall survival",
+      "population": "KEYNOTE-811, PD-L1 CPS <1",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.68
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "maturity": {
+        "final": true
+      },
+      "subgroup": {
+        "definition": "KEYNOTE-811, PD-L1 CPS <1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "However, in exploratory subgroup analyses, treatment benefit seemed to be driven by the programmed cell death ligand 1 (PD-L1) combined positive score (CPS) ≥1 population [85% of patients, with an OS HR of 0.79 (95% CI, 0.66-0.95)], whereas in the PD-L1 CPS <1 subgroup (15% of patients) treatment with pembrolizumab did not show improvement [HR, 1.10 (95% CI, 0.72-1.68)]."
+      }
+    }
+  ]
+}

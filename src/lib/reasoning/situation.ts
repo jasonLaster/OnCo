@@ -166,7 +166,7 @@ export const DIMENSIONS = {
   prostateCpg: ["1", "2", "3", "4", "5"],
   /** The aid distinguishes declining immediate treatment from ruling out curative treatment altogether. */
   radicalTreatment: ["considering", "prefer-avoid", "not-suitable"],
-  /** Pancreatic scan class before treatment. Operability also depends on fitness. */
+  /** Anatomical extent before treatment. For gastric cancer locally advanced here means unresectable. Operability also depends on fitness. */
   resectability: ["resectable", "borderline", "locally-advanced", "metastatic"],
   /** WHO/ECOG scale. A Karnofsky threshold is not converted into a WHO/ECOG score. */
   performanceStatus: ["0-1", "2", "3-4"],
@@ -295,6 +295,13 @@ export const DIMENSIONS = {
   myelomaExposure: ["pi-imid-only", "triple-class", "triple-class-refractory", "other"],
   lastRegimenRefractory: ["yes", "no"],
   priorBcma: ["none", "car-t", "adc", "car-t-and-adc", "bispecific-or-other"],
+
+  /** Gastric scoring. ToGA also admitted amplified tumours with little protein expression. */
+  gastricHer2: ["negative", "ihc-3", "ihc-2-ish-positive", "ihc-0-1-fish-positive"],
+  /** The breast CPS split at ten cannot distinguish the gastric trial populations. */
+  gastricCps: ["below-1", "1-to-4", "5-to-9", "10-or-more"],
+  /** Moderate or strong membranous CLDN18 staining in at least 75% of tumour cells. */
+  cldn182: ["positive", "negative"],
 
   // A reproductive goal and a reason for testing describe different decisions.
   menopausalStatus: ["premenopausal", "postmenopausal"],
@@ -436,7 +443,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   bccExcision: { cancers: BCC },
   prostateCpg: { cancers: PROSTATE },
   radicalTreatment: { cancers: PROSTATE },
-  resectability: { cancers: ["pancreatic", "biliary-tract-cancer"] },
+  resectability: { cancers: ["pancreatic", "biliary-tract-cancer", "gastric"] },
   performanceStatus: { cancers: "all" },
   treatmentFitness: { cancers: "all" },
   obstructiveJaundice: { cancers: ["pancreatic", "biliary-tract-cancer"] },
@@ -503,6 +510,9 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   myelomaExposure: { cancers: MYELOMA },
   lastRegimenRefractory: { cancers: MYELOMA },
   priorBcma: { cancers: MYELOMA },
+  gastricHer2: { cancers: ["gastric"] },
+  gastricCps: { cancers: ["gastric"] },
+  cldn182: { cancers: ["gastric"] },
   menopausalStatus: { cancers: BREAST },
   fertilityGoal: { cancers: BREAST },
   endometrialHistory: { cancers: ["endometrial"] },

@@ -33,6 +33,7 @@ import { melanomaIo } from "./melanoma-io";
 import { dlbclTreatment } from "./dlbcl-treatment";
 import { gynaeEndometrialCervical } from "./gynae-endometrial-cervical";
 import { urothelialTreatment } from "./urothelial-treatment";
+import { gastricGejTreatment } from "./gastric-gej-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
 import { ingestionBackfill } from "./ingestion-backfill-2026-12";
 import { ingestionBackfillWave8 } from "./ingestion-backfill-wave8-2026-12";
@@ -72,6 +73,7 @@ const rawSlices = [
   ["mastectomy-type", mastectomyType],
   ["breast-radiotherapy", breastRadiotherapy],
   ["breast-survivorship", breastSurvivorship],
+  ["gastric-gej-treatment", gastricGejTreatment],
 ] as const;
 
 /**

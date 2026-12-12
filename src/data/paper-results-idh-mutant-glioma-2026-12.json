@@ -465,7 +465,7 @@
    "endpointType": "clinical",
    "groupBasis": "assigned-treatment",
    "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "unit": "months",
    "groups": [
     {
@@ -483,8 +483,10 @@
     "url": "https://pubmed.ncbi.nlm.nih.gov/34000245/"
    },
    "context": {
-    "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
-   }
+    "location": "Methods, Outcomes",
+    "text": "Overall survival was defined as time from randomisation to death from any cause, and progression-free survival was defined as time from randomisation to disease progression or death from any cause."
+   },
+   "analysisSet": "intention-to-treat"
   },
   {
    "id": "idhg-catnon-adj-os-hr",
@@ -494,7 +496,7 @@
    "endpointType": "clinical",
    "groupBasis": "assigned-treatment",
    "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "measure": "hazard-ratio",
    "estimate": 0.64,
    "group": "Adjuvant temozolomide",
@@ -510,13 +512,22 @@
     "relation": "less-than"
    },
    "source": {
-    "section": "abstract",
-    "text": "By contrast, adjuvant temozolomide improved overall survival compared with no adjuvant temozolomide (median overall survival 82·3 months [95% CI 67·2-116·6] vs 46·9 months [37·9-56·9]; HR 0·64 [95% CI 0·52-0·79], p<0·0001).",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/34000245/"
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191233/",
+    "location": "Results, second interim analysis",
+    "text": "The analysis for adjuvant temozolomide question remained significant (median overall survival 82·3 months [95% CI 67·2–116·6] with adjuvant temozolomide vs 46·9 months [37·9–56·9] without adjuvant temozolomide; HR 0·64 [95% CI 0·52–0·79], p<0·0001; appendix p 11)."
    },
    "context": {
-    "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
-   }
+    "location": "Methods, second interim analysis",
+    "text": "The second interim analysis presented here proposed to stop either for futility (reject H1) or efficacy (reject H0) after two-thirds of total planned events were observed (356 of 534) using an efficacy stopping boundary from the ρ family (ρ=2) and an O’Brien-Fleming futility stopping boundary."
+   },
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "final": false,
+    "eventsObserved": 356,
+    "eventsPlanned": 534
+   },
+   "supersedes": "idhg-catnon-interim-adj-hr"
   },
   {
    "id": "idhg-catnon-concurrent-os-hr",
@@ -526,7 +537,7 @@
    "endpointType": "clinical",
    "groupBasis": "assigned-treatment",
    "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "measure": "hazard-ratio",
    "estimate": 0.97,
    "group": "Concurrent temozolomide",
@@ -541,12 +552,20 @@
     "pValue": 0.76
    },
    "source": {
-    "section": "abstract",
-    "text": "The second interim analysis declared futility of concurrent temozolomide (median overall survival was 66·9 months [95% CI 45·7-82·3] with concurrent temozolomide vs 60·4 months [45·7-71·5] without concurrent temozolomide; hazard ratio [HR] 0·97 [99·1% CI 0·73-1·28], p=0·76).",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/34000245/"
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8191233/",
+    "location": "Results, second interim analysis",
+    "text": "Futility of concurrent temozolomide was declared (median overall survival was 66·9 months [95% CI 45·7–82·3] with concurrent temozolomide vs 60·4 months [45·7–71·5] without concurrent temozolomide; HR 0·97 [99·1% CI 0·73–1·28], p=0·76), and the IDMC therefore recommended release of the study results (appendix p 11)."
    },
    "context": {
-    "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
+    "location": "Methods, second interim analysis",
+    "text": "The second interim analysis presented here proposed to stop either for futility (reject H1) or efficacy (reject H0) after two-thirds of total planned events were observed (356 of 534) using an efficacy stopping boundary from the ρ family (ρ=2) and an O’Brien-Fleming futility stopping boundary."
+   },
+   "analysisSet": "intention-to-treat",
+   "maturity": {
+    "final": false,
+    "eventsObserved": 356,
+    "eventsPlanned": 534
    }
   },
   {
@@ -572,6 +591,10 @@
    },
    "context": {
     "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
    }
   }
  ],

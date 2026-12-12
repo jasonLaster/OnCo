@@ -40,10 +40,10 @@ export const defeaters: Defeater[] = [
   "The journal corrected the first CATNON interim report in 2017. The PubMed notice does not specify what changed. The 2021 analysis is a separate report."),
   limit("catnon-adjuvant-mixed-idh", "catnon-adjuvant-os", quote("CATNON and IDH status", "34000245",
     "Clinical benefit was dependent on IDH1 and IDH2 mutational status."),
-  "The survival figures cover every tumour without the chromosome codeletion, including IDH wild type. The abstract gives no figure for IDH-mutant tumours alone."),
+  "The overall figures include IDH wild-type tumours. The exploratory analysis found that the benefit varied with IDH status."),
   limit("catnon-concurrent-mixed-idh", "catnon-concurrent-os", quote("CATNON and IDH status", "34000245",
     "The benefit of concurrent temozolomide chemotherapy and relevance of mutations in the IDH1 and IDH2 genes remain unclear."),
-  "The result covers every tumour without the chromosome codeletion, and the abstract gives no figure for IDH-mutant tumours alone."),
+  "The overall figures include IDH wild-type tumours. The exploratory analysis did not establish a difference in benefit by IDH status."),
 
   limit("pcv-codel-unplanned", "pcv-codeleted-os", quote("RTOG 9402 codeletion analysis", "23071247",
     "For the subset of patients with 1p/19q codeleted AO/AOA, PCV plus RT may be an especially effective treatment, although this observation was derived from an unplanned analysis."),

@@ -55,7 +55,9 @@ export const decisions: DecisionModelInput[] = [{
       id: idhgId("rt-adjuvant-tmz-grade3-astrocytoma"), label: "Radiotherapy then temozolomide for grade 3 IDH-mutant astrocytoma",
       appliesTo: s.grade3("idh-mutant-astrocytoma"), intervention: rtTmz, conflictsWith: [idhgId("rt-alone-grade3-astrocytoma")],
       argumentsFor: [reason("catnon-adjuvant-os", "Temozolomide after radiotherapy lengthened survival."),
-        reason("catnon-concurrent-os", "Giving temozolomide during radiotherapy as well did not add survival.")],
+        reason("catnon-adj-idh", "An exploratory analysis found that the benefit after radiotherapy varied with IDH status."),
+        reason("catnon-concurrent-os", "The trial found no clear survival benefit from temozolomide during radiotherapy."),
+        reason("catnon-concurrent-idh", "The trial did not establish that IDH status changed the effect of treatment during radiotherapy.")],
       argumentsAgainst: [reason("catnon-adjuvant-toxicity", "Low blood counts were the main serious side effect.")],
     },
     {

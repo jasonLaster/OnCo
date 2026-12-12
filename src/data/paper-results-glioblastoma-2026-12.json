@@ -732,8 +732,25 @@
         "upper": 1.58
       },
       "source": {
-        "section": "abstract",
-        "text": "Median OS (mOS) was 13.4 months (95% CI, 12.6 to 14.3) with NIVO + RT and 14.9 months (95% CI, 13.3 to 16.1) with TMZ + RT (hazard ratio [HR], 1.31; 95% CI, 1.09 to 1.58; P = .0037)."
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9825306/",
+        "location": "Results, Efficacy",
+        "text": "The final analysis was performed after 462 OS events had occurred. The median OS (mOS) was 13.4 months (95% CI, 12.6 to 14.3) in the NIVO + RT arm and 14.9 months (95% CI, 13.3 to 16.1) in the TMZ + RT arm (HR, 1.31; 95% CI, 1.09 to 1.58; P = .0037) (Table 2 and Figure 2A)."
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0037,
+        "relation": "equal"
+      },
+      "maturity": {
+        "final": true,
+        "eventsObserved": 462,
+        "eventsPlanned": 390,
+        "note": "The plan also allowed analysis after the specified follow-up period."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "OS, defined as the time between the date of randomization and the date of death due to any cause, was compared between treatment arms using a two-sided log-rank test stratified by extent of surgical resection (complete or partial). The final OS analysis was planned after follow-up of ≥ 23 months or when ≥ 390 deaths were reported, providing ≈ 90% power with an overall type I error of 0.05."
       }
     },
     {
@@ -778,11 +795,17 @@
         "upper": 1.3
       },
       "context": {
-        "text": "NIVO added to RT + TMZ did not improve survival in patients with newly diagnosed glioblastoma with methylated or indeterminate MGMT promoter. No new safety signals were observed."
+        "location": "Introduction, PMC9629431",
+        "text": "Here we report the final analysis of the phase III CheckMate 548 trial (NCT02667587), which investigated the efficacy and safety of RT + TMZ in combination with NIVO or placebo (PBO) in patients with newly diagnosed glioblastoma with a methylated or indeterminate MGMT promoter."
       },
       "source": {
         "section": "abstract",
-        "text": "As of December 22, 2020, median (m)PFS (blinded independent central review) was 10.6 months (95% CI, 8.9-11.8) with NIVO + RT + TMZ vs 10.3 months (95% CI, 9.7-12.5) with PBO + RT + TMZ (HR, 1.1; 95% CI, 0.9-1.3) and mOS was 28.9 months (95% CI, 24.4-31.6) vs 32.1 months (95% CI, 29.4-33.8), respectively (HR, 1.1; 95% CI, 0.9-1.3)."
+        "text": "As of December 22, 2020, median (m)PFS (blinded independent central review) was 10.6 months (95% CI, 8.9-11.8) with NIVO + RT + TMZ vs 10.3 months (95% CI, 9.7-12.5) with PBO + RT + TMZ (HR, 1.1; 95% CI, 0.9-1.3) and mOS was 28.9 months (95% CI, 24.4-31.6) vs 32.1 months (95% CI, 29.4-33.8), respectively (HR, 1.1; 95% CI, 0.9-1.3).",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35511454/"
+      },
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
       }
     },
     {
@@ -805,7 +828,8 @@
       "source": {
         "section": "abstract",
         "text": "As of December 22, 2020, median (m)PFS (blinded independent central review) was 10.6 months (95% CI, 8.9-11.8) with NIVO + RT + TMZ vs 10.3 months (95% CI, 9.7-12.5) with PBO + RT + TMZ (HR, 1.1; 95% CI, 0.9-1.3) and mOS was 28.9 months (95% CI, 24.4-31.6) vs 32.1 months (95% CI, 29.4-33.8), respectively (HR, 1.1; 95% CI, 0.9-1.3)."
-      }
+      },
+      "analysis": "co-primary"
     }
   ]
 }

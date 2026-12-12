@@ -34,7 +34,8 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: id("map-good"), label: "Continue MAP after a good response without adding maintenance interferon",
       appliesTo: s.good, intervention: arms.good.comparator,
-      argumentsFor: [arg("ifn-efs", "Maintenance interferon did not clearly improve event-free survival.")],
+      argumentsFor: [arg("ifn-efs", "Maintenance interferon did not clearly improve event-free survival."),
+        arg("ifn-os-hr", "The early survival analysis could not establish whether adding interferon extended life.")],
     },
     {
       id: id("mtp"), label: "Discuss adding mifamurtide to MAP after complete resection of high-grade osteosarcoma (ages 2 to 30 at diagnosis)",

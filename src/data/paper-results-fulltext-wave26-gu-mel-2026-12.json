@@ -1,0 +1,2531 @@
+{
+  "39303200": [
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914-part-b",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm914b-dfs-investigator",
+      "endpoint": "Disease-free survival per investigator",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 1.12
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "value": 27,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, efficacy, investigator assessment",
+        "text": "Corresponding median DFS per investigator was also not reached with either nivolumab or placebo, and there was no statistically significant risk reduction with active treatment (HR, 0.80 [95% CI, 0.58 to 1.12]; P = .19; Data Supplement, Fig S1); 18-month DFS rates were 81.1% with nivolumab versus 75.0% with placebo."
+      },
+      "context": {
+        "location": "Results, efficacy, data cutoff",
+        "text": "At clinical data cutoff (September 28, 2023), the median (range) duration of follow-up for the ITT population was 27.0 (18.0-42.4) months."
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914-part-b",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm914b-dfs-investigator-18m",
+      "endpoint": "Disease-free survival per investigator",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 81.1
+        },
+        {
+          "group": "Placebo",
+          "percent": 75
+        }
+      ],
+      "timeOrigin": "randomization",
+      "followUp": {
+        "value": 27,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, efficacy, investigator assessment",
+        "text": "Corresponding median DFS per investigator was also not reached with either nivolumab or placebo, and there was no statistically significant risk reduction with active treatment (HR, 0.80 [95% CI, 0.58 to 1.12]; P = .19; Data Supplement, Fig S1); 18-month DFS rates were 81.1% with nivolumab versus 75.0% with placebo."
+      },
+      "context": {
+        "location": "Results, efficacy, data cutoff",
+        "text": "At clinical data cutoff (September 28, 2023), the median (range) duration of follow-up for the ITT population was 27.0 (18.0-42.4) months."
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy, hemoglobin below the lower limit of normal",
+      "cohort": "cm914b-hb",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm914b-dfs-hb",
+      "endpoint": "Disease-free survival by blinded central review",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "hemoglobin below the lower limit of normal",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, Fig 3 subgroup analyses",
+        "text": "However, DFS favored nivolumab over placebo in a subgroup of patients with hemoglobin below the lower limit of normal (HR, 0.49 [95% CI, 0.25 to 0.95])"
+      },
+      "context": {
+        "location": "Results, prespecification",
+        "text": "In prespecified exploratory analyses of DFS per BICR in subgroups based on stratification factors and other select characteristics, there were no differences between nivolumab and placebo for most subgroups (Fig 3)."
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy, sarcomatoid features",
+      "cohort": "cm914b-sarcomatoid",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm914b-dfs-sarcomatoid",
+      "endpoint": "Disease-free survival by blinded central review",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.17,
+        "upper": 1.07
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "sarcomatoid features",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, Fig 3 subgroup analyses",
+        "text": "However, DFS favored nivolumab over placebo in a subgroup of patients with hemoglobin below the lower limit of normal (HR, 0.49 [95% CI, 0.25 to 0.95]), and there was a trend toward DFS favoring nivolumab over placebo in subgroups of patients with sarcomatoid features (HR, 0.42 [95% CI, 0.17 to 1.07])"
+      },
+      "context": {
+        "location": "Results, prespecification",
+        "text": "In prespecified exploratory analyses of DFS per BICR in subgroups based on stratification factors and other select characteristics, there were no differences between nivolumab and placebo for most subgroups (Fig 3)."
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914-part-b",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm914b-mono-os",
+      "endpoint": "Overall survival at data cutoff, deaths observed",
+      "kind": "observed-proportion",
+      "assessment": "September 28, 2023 data cutoff",
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Death after randomization (NCT03138512, secondary outcome). Crude counts at cutoff.",
+      "analysis": "secondary",
+      "followUp": {
+        "value": 27,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Median survival was not estimable in any arm."
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 19,
+          "denominator": 411
+        },
+        {
+          "group": "Placebo",
+          "numerator": 8,
+          "denominator": 208
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, efficacy, overall survival",
+        "text": "At clinical data cutoff, only 35 of the 825 patients in the ITT population had died (19 of 411 in the nivolumab arm, eight of 208 in the placebo arm, and eight of 206 in the nivolumab plus ipilimumab arm). Due to the immaturity of these OS data, the median OS was not estimable for any of the treatment arms."
+      },
+      "context": {
+        "location": "Results, efficacy, data cutoff",
+        "text": "At clinical data cutoff (September 28, 2023), the median (range) duration of follow-up for the ITT population was 27.0 (18.0-42.4) months."
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914b-mono-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "cm914b-mono-g34",
+      "endpoint": "Grade 3 or 4 all-cause adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "denominator": 408,
+          "numerator": 70,
+          "percent": 17.2
+        },
+        {
+          "group": "Placebo",
+          "denominator": 207,
+          "numerator": 31,
+          "percent": 15
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Table 2, patients with any event, grade 3-4, footnotes a–c",
+        "text": "Patients with any event | 292 (71.6) | 70 (17.2) | 150 (72.5) | 31 (15.0)b | 133 (65.2) | 59 (28.9)c"
+      },
+      "context": {
+        "location": "Table 2, arm sizes and grade columns",
+        "text": "AEa | Nivolumab (n = 408), No. (%) | Placebo (n = 207), No. (%) | Nivolumab + Ipilimumab (n = 204), No. (%)\nGrade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4"
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914b-mono-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "cm914b-mono-stop-g34",
+      "endpoint": "Discontinuation due to grade 3 or 4 all-cause adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "denominator": 408,
+          "numerator": 25,
+          "percent": 6.1
+        },
+        {
+          "group": "Placebo",
+          "denominator": 207,
+          "numerator": 4,
+          "percent": 1.9
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Table 2, event leading to discontinuation, grade 3-4, footnotes b and d",
+        "text": "Event leading to study treatment discontinuationd | 24 (5.9) | 25 (6.1) | 1 (0.5) | 4 (1.9)b | 27 (13.2) | 36 (17.6)"
+      },
+      "context": {
+        "location": "Table 2, arm sizes and grade columns",
+        "text": "AEa | Nivolumab (n = 408), No. (%) | Placebo (n = 207), No. (%) | Nivolumab + Ipilimumab (n = 204), No. (%)\nGrade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4"
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914b-mono-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "cm914b-mono-related-stop",
+      "endpoint": "Treatment discontinuation due to treatment-related adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "denominator": 408,
+          "percent": 9.6
+        },
+        {
+          "group": "Placebo",
+          "denominator": 207,
+          "percent": 1
+        }
+      ],
+      "assessment": "Any grade through 30 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, Safety, paragraph 2",
+        "text": "Treatment-related AEs of any grade led to discontinuation in 9.6% of patients with nivolumab, 1.0% of patients with placebo, and 28.4% of patients with nivolumab plus ipilimumab (Data Supplement, Table S3)."
+      },
+      "context": {
+        "location": "Table 2, arm sizes and grade columns",
+        "text": "AEa | Nivolumab (n = 408), No. (%) | Placebo (n = 207), No. (%) | Nivolumab + Ipilimumab (n = 204), No. (%)\nGrade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4"
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914-part-b",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm914b-combo-os",
+      "endpoint": "Overall survival at data cutoff, deaths observed",
+      "kind": "observed-proportion",
+      "assessment": "September 28, 2023 data cutoff",
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Death after randomization (NCT03138512, secondary outcome). Crude counts at cutoff.",
+      "analysis": "secondary",
+      "followUp": {
+        "value": 27,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Median survival was not estimable in any arm."
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 8,
+          "denominator": 206
+        },
+        {
+          "group": "Placebo",
+          "numerator": 8,
+          "denominator": 208
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, efficacy, overall survival",
+        "text": "At clinical data cutoff, only 35 of the 825 patients in the ITT population had died (19 of 411 in the nivolumab arm, eight of 208 in the placebo arm, and eight of 206 in the nivolumab plus ipilimumab arm). Due to the immaturity of these OS data, the median OS was not estimable for any of the treatment arms."
+      },
+      "context": {
+        "location": "Results, efficacy, data cutoff",
+        "text": "At clinical data cutoff (September 28, 2023), the median (range) duration of follow-up for the ITT population was 27.0 (18.0-42.4) months."
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914b-combo-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "cm914b-combo-g34",
+      "endpoint": "Grade 3 or 4 all-cause adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 204,
+          "numerator": 59,
+          "percent": 28.9
+        },
+        {
+          "group": "Placebo",
+          "denominator": 207,
+          "numerator": 31,
+          "percent": 15
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Table 2, patients with any event, grade 3-4, footnotes a–c",
+        "text": "Patients with any event | 292 (71.6) | 70 (17.2) | 150 (72.5) | 31 (15.0)b | 133 (65.2) | 59 (28.9)c"
+      },
+      "context": {
+        "location": "Table 2, arm sizes and grade columns",
+        "text": "AEa | Nivolumab (n = 408), No. (%) | Placebo (n = 207), No. (%) | Nivolumab + Ipilimumab (n = 204), No. (%)\nGrade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4"
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914b-combo-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "cm914b-combo-stop-g34",
+      "endpoint": "Discontinuation due to grade 3 or 4 all-cause adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 204,
+          "numerator": 36,
+          "percent": 17.6
+        },
+        {
+          "group": "Placebo",
+          "denominator": 207,
+          "numerator": 4,
+          "percent": 1.9
+        }
+      ],
+      "assessment": "First dose through 30 days after the last dose",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Table 2, event leading to discontinuation, grade 3-4, footnotes b and d",
+        "text": "Event leading to study treatment discontinuationd | 24 (5.9) | 25 (6.1) | 1 (0.5) | 4 (1.9)b | 27 (13.2) | 36 (17.6)"
+      },
+      "context": {
+        "location": "Table 2, arm sizes and grade columns",
+        "text": "AEa | Nivolumab (n = 408), No. (%) | Placebo (n = 207), No. (%) | Nivolumab + Ipilimumab (n = 204), No. (%)\nGrade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4"
+      }
+    },
+    {
+      "population": "CheckMate 914 part B, high-risk localized renal cell carcinoma after nephrectomy",
+      "cohort": "cm914b-combo-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "cm914b-combo-related-stop",
+      "endpoint": "Treatment discontinuation due to treatment-related adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "denominator": 204,
+          "percent": 28.4
+        },
+        {
+          "group": "Placebo",
+          "denominator": 207,
+          "percent": 1
+        }
+      ],
+      "assessment": "Any grade through 30 days after last dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11709003/",
+        "location": "Results, Safety, paragraph 2",
+        "text": "Treatment-related AEs of any grade led to discontinuation in 9.6% of patients with nivolumab, 1.0% of patients with placebo, and 28.4% of patients with nivolumab plus ipilimumab (Data Supplement, Table S3)."
+      },
+      "context": {
+        "location": "Table 2, arm sizes and grade columns",
+        "text": "AEa | Nivolumab (n = 408), No. (%) | Placebo (n = 207), No. (%) | Nivolumab + Ipilimumab (n = 204), No. (%)\nGrade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4 | Grade 1-2 | Grade 3-4"
+      }
+    }
+  ],
+  "35998300": [
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-pfs-primary",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "T-VEC plus pembrolizumab",
+      "referenceGroup": "Placebo plus pembrolizumab",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.04
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "endpointDefinition": "Blinded central review by modified RECIST 1.1, progression or death",
+      "followUp": {
+        "value": 25.58,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Efficacy, Fig 2A",
+        "text": "In the planned PFS primary analysis, treatment with T-VEC-pembrolizumab did not result in a statistically significant improvement in PFS per BICR using modified RECIST 1.1 compared with placebo-pembrolizumab (overall stratified HR, 0.86; 95% CI, 0.71 to 1.04; P = .13; Fig 2A)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment, analysis-specific follow-up",
+        "text": "The median follow-up time was 25.58 (range, 0.3-45.8) months for the PFS primary analysis, 31.0 (range, 0.3-53.0) months for the second OS interim analysis, and 35.56 (range, 0.3-58.4) months for the final analysis (Data Supplement)."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-os-interim",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "T-VEC plus pembrolizumab",
+      "referenceGroup": "Placebo plus pembrolizumab",
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.22
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "followUp": {
+        "value": 31,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "maturity": {
+        "final": false,
+        "note": "September 29, 2020. Both futility boundaries crossed at the second interim analysis."
+      },
+      "hypothesisTest": {
+        "pValue": 0.74,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Efficacy, Fig 3A",
+        "text": "In the planned second interim OS analysis, 136 (39.3%) and 146 (42.2%) deaths had occurred in the T-VEC-pembrolizumab and placebo-pembrolizumab arms, respectively. Treatment with T-VEC-pembrolizumab did not result in a statistically significant improvement in OS compared with placebo-pembrolizumab; the observed HR of 0.96 (95% CI, 0.76 to 1.22; P = .74) was beyond both prespecified futility boundaries for efficacies of 0.89 assuming a constant treatment effect and 0.93 assuming a nonconstant treatment effect (Fig 3A)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment, analysis-specific follow-up",
+        "text": "The median follow-up time was 25.58 (range, 0.3-45.8) months for the PFS primary analysis, 31.0 (range, 0.3-53.0) months for the second OS interim analysis, and 35.56 (range, 0.3-58.4) months for the final analysis (Data Supplement)."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-pfs-final",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "T-VEC plus pembrolizumab",
+      "referenceGroup": "Placebo plus pembrolizumab",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.06
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true,
+        "note": "March 26, 2021. Early unblinded final analysis after the survival futility stop."
+      },
+      "followUp": {
+        "value": 35.56,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "supersedes": "masterkey265-pfs-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Final Analysis Update",
+        "text": "The final analysis was performed early given the futility noted in the second interim analysis and included an additional follow-up of 6 months. At the cutoff date for the final analysis, PFS and OS results were consistent with those from the PFS primary analysis and the second OS interim analysis. Treatment with T-VEC-pembrolizumab did not result in improved PFS per BICR using modified RECIST 1.1 (overall stratified HR, 0.87; 95% CI, 0.72 to 1.06) or OS (overall stratified HR, 0.97; 95% CI, 0.77 to 1.21) compared with placebo-pembrolizumab."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment, analysis-specific follow-up",
+        "text": "The median follow-up time was 25.58 (range, 0.3-45.8) months for the PFS primary analysis, 31.0 (range, 0.3-53.0) months for the second OS interim analysis, and 35.56 (range, 0.3-58.4) months for the final analysis (Data Supplement)."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-os-final",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "T-VEC plus pembrolizumab",
+      "referenceGroup": "Placebo plus pembrolizumab",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 1.21
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true,
+        "note": "March 26, 2021. Early unblinded final analysis after the survival futility stop."
+      },
+      "followUp": {
+        "value": 35.56,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "supersedes": "masterkey265-os-interim",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Final Analysis Update",
+        "text": "The final analysis was performed early given the futility noted in the second interim analysis and included an additional follow-up of 6 months. At the cutoff date for the final analysis, PFS and OS results were consistent with those from the PFS primary analysis and the second OS interim analysis. Treatment with T-VEC-pembrolizumab did not result in improved PFS per BICR using modified RECIST 1.1 (overall stratified HR, 0.87; 95% CI, 0.72 to 1.06) or OS (overall stratified HR, 0.97; 95% CI, 0.77 to 1.21) compared with placebo-pembrolizumab."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment, analysis-specific follow-up",
+        "text": "The median follow-up time was 25.58 (range, 0.3-45.8) months for the PFS primary analysis, 31.0 (range, 0.3-53.0) months for the second OS interim analysis, and 35.56 (range, 0.3-58.4) months for the final analysis (Data Supplement)."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-ipfs",
+      "endpoint": "Immune-related progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "T-VEC plus pembrolizumab",
+      "referenceGroup": "Placebo plus pembrolizumab",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.34
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "nEvents": 256,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Efficacy, immune-related criteria",
+        "text": "In the primary analysis, iPFS by BICR per irRC-RECIST was analyzed to account for potential progression before response with immunotherapies. No difference between treatment arms was observed for iPFS (overall stratified HR, 1.05; 95% CI, 0.82 to 1.34; Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "If neither the PFS nor the OS was statistically significant, all secondary end points were to be descriptive. The analysis of PFS per modified irRC-RECIST (iPFS) occurred at 256 events; analysis of other secondary end points included all events/observations."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade, stage IIIB through IVM1b",
+      "cohort": "masterkey265-earlier",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-os-earlier",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "T-VEC plus pembrolizumab",
+      "referenceGroup": "Placebo plus pembrolizumab",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.24
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "stage IIIB through IVM1b",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Efficacy, earlier-stage sensitivity analysis",
+        "text": "To determine if the T-VEC-pembrolizumab combination benefited patients with earlier-stage disease, an OS sensitivity analysis excluding patients with stage IVM1c disease was performed, and no difference between treatment arms was observed (overall stratified HR, 0.87; 95% CI, 0.61 to 1.24; Table 2)."
+      },
+      "context": {
+        "location": "Methods, End points",
+        "text": "The dual primary end points were PFS per modified RECIST 1.1 by a blinded independent central review (BICR) and OS. Key secondary end points included CRR and PFS per modified Immune-related Response Criteria (irRC)-RECIST per BICR and OS in patients with stages IIIB-IVM1b."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-orr",
+      "endpoint": "Objective response",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "assessment": "Primary analysis, modified RECIST 1.1 by blinded central review",
+      "groups": [
+        {
+          "group": "T-VEC plus pembrolizumab",
+          "percent": 48.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.3,
+            "upper": 53.8
+          }
+        },
+        {
+          "group": "Placebo plus pembrolizumab",
+          "percent": 41.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.1,
+            "upper": 45.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Efficacy, Table 3 discussion",
+        "text": "Tumor responses to treatment were assessed in the primary analysis. ORR, CRR, and DRR by BICR using RECIST 1.1 were 48.6 (95% CI, 43.3 to 53.8), 17.9% (95% CI, 13.9 to 22.0), and 42.2% (95% CI, 37.0 to 47.4) for the T-VEC-pembrolizumab arm and 41.3% (95% CI, 36.1 to 45.5), 11.6% (95% CI, 8.2 to 14.9), and 34.1% (95% CI, 29.1 to 39.1) for the placebo-pembrolizumab arm, respectively (Table 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "If neither the PFS nor the OS was statistically significant, all secondary end points were to be descriptive. The analysis of PFS per modified irRC-RECIST (iPFS) occurred at 256 events; analysis of other secondary end points included all events/observations."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "masterkey265-cr",
+      "endpoint": "Complete response",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "assessment": "Primary analysis, modified RECIST 1.1 by blinded central review",
+      "groups": [
+        {
+          "group": "T-VEC plus pembrolizumab",
+          "percent": 17.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.9,
+            "upper": 22
+          }
+        },
+        {
+          "group": "Placebo plus pembrolizumab",
+          "percent": 11.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.2,
+            "upper": 14.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, Efficacy, Table 3 discussion",
+        "text": "Tumor responses to treatment were assessed in the primary analysis. ORR, CRR, and DRR by BICR using RECIST 1.1 were 48.6 (95% CI, 43.3 to 53.8), 17.9% (95% CI, 13.9 to 22.0), and 42.2% (95% CI, 37.0 to 47.4) for the T-VEC-pembrolizumab arm and 41.3% (95% CI, 36.1 to 45.5), 11.6% (95% CI, 8.2 to 14.9), and 34.1% (95% CI, 29.1 to 39.1) for the placebo-pembrolizumab arm, respectively (Table 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "If neither the PFS nor the OS was statistically significant, all secondary end points were to be descriptive. The analysis of PFS per modified irRC-RECIST (iPFS) occurred at 256 events; analysis of other secondary end points included all events/observations."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-treated",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "masterkey265-related-g3",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "T-VEC plus pembrolizumab",
+          "numerator": 70,
+          "percent": 20.3
+        },
+        {
+          "group": "Placebo plus pembrolizumab",
+          "numerator": 54,
+          "percent": 15.7
+        }
+      ],
+      "assessment": "Safety follow-up approximately 30 days after the last dose of either treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, AEs, paragraph 1",
+        "text": "Grade ≥ 3 TRAEs occurred in 70 (20.3%) patients in the T-VEC-pembrolizumab arm and 54 (15.7%) patients in the placebo-pembrolizumab arm."
+      },
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "The severity of AEs was graded using the Common Terminology Criteria for Adverse Events (CTCAE) version 4.0. A safety follow-up was conducted approximately 30 days after the last dose of T-VEC or placebo or pembrolizumab, whichever was later."
+      },
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "Grade ≥ 3 treatment-related adverse events occurred in 20.7% of patients in the T-VEC-pembrolizumab arm and in 19.5% of patients in the placebo-pembrolizumab arm.",
+        "note": "The abstract gives different percentages. The full Results report patient counts with the percentages. The discrepancy remains unresolved."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-treated",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "masterkey265-fatal",
+      "endpoint": "Fatal adverse events of any cause",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "T-VEC plus pembrolizumab",
+          "numerator": 45,
+          "percent": 13.1
+        },
+        {
+          "group": "Placebo plus pembrolizumab",
+          "numerator": 42,
+          "percent": 12.2
+        }
+      ],
+      "assessment": "Safety follow-up approximately 30 days after the last dose of either treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, AEs, paragraph 1",
+        "text": "Forty-five patients (13.1%) receiving T-VEC-pembrolizumab and 42 patients (12.2%) receiving placebo-pembrolizumab had a fatal AE."
+      },
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "The severity of AEs was graded using the Common Terminology Criteria for Adverse Events (CTCAE) version 4.0. A safety follow-up was conducted approximately 30 days after the last dose of T-VEC or placebo or pembrolizumab, whichever was later."
+      }
+    },
+    {
+      "population": "MASTERKEY-265 phase III, unresectable stage IIIB–IVM1c melanoma without prior PD-1 blockade",
+      "cohort": "masterkey265-treated",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "masterkey265-related-fatal",
+      "endpoint": "Treatment-related fatal adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "T-VEC plus pembrolizumab",
+          "numerator": 4,
+          "percent": 1.2
+        },
+        {
+          "group": "Placebo plus pembrolizumab",
+          "numerator": 1,
+          "percent": 0.3
+        }
+      ],
+      "assessment": "Safety follow-up approximately 30 days after the last dose of either treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870217/",
+        "location": "Results, AEs, paragraph 1",
+        "text": "There were four treatment-related fatal events (1.2%; one each of atypical pneumonia, cardiac arrest, delirium, and pulmonary sepsis) in the T-VEC-pembrolizumab arm and one (0.3%; respiratory failure) in the placebo-pembrolizumab arm."
+      },
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "The severity of AEs was graded using the Common Terminology Criteria for Adverse Events (CTCAE) version 4.0. A safety follow-up was conducted approximately 30 days after the last dose of T-VEC or placebo or pembrolizumab, whichever was later."
+      }
+    }
+  ],
+  "37058595": [
+    {
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "cohort": "checkmate-238-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm238-rfs-5y",
+      "endpoint": "Recurrence-free survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 50
+        },
+        {
+          "group": "Ipilimumab",
+          "percent": 39
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "followUp": {
+        "value": 62,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472092/",
+        "location": "Results, Fig. 2A",
+        "text": "The median RFS (nivolumab vs. ipilimumab) was 61.0 months (95% CI, 42.5‒not reached) versus 24.1 months (95% CI, 16.6‒35.1), with a stratified HR favoring nivolumab of 0.72 (95% CI, 0.60‒0.86); 5-year RFS rates were 50% versus 39% (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results, Efficacy, minimum follow-up",
+        "text": "Minimum follow-up (i.e., from the first dose of the last patient randomized until the database cutoff) was 62.0 months"
+      }
+    },
+    {
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "cohort": "checkmate-238-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm238-dmfs-5y-hr",
+      "endpoint": "Distant metastasis-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Ipilimumab",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.99
+      },
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472092/",
+        "location": "Results, Fig. 2B",
+        "text": "Median DMFS was not reached in either group, with 5-year DMFS rates of 58% for nivolumab and 51% for ipilimumab (HR= 0.79; 95% CI, 0.63‒0.99; Fig. 2B)."
+      },
+      "context": {
+        "location": "Methods, endpoints",
+        "text": "DMFS was defined as the time between the date of randomization and the date of the first distant metastasis (including in those patients with an initial regional recurrence) or of death from any cause."
+      }
+    },
+    {
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "cohort": "checkmate-238-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm238-dmfs-5y",
+      "endpoint": "Distant metastasis-free survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 58
+        },
+        {
+          "group": "Ipilimumab",
+          "percent": 51
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "followUp": {
+        "value": 62,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472092/",
+        "location": "Results, Fig. 2B",
+        "text": "Median DMFS was not reached in either group, with 5-year DMFS rates of 58% for nivolumab and 51% for ipilimumab (HR= 0.79; 95% CI, 0.63‒0.99; Fig. 2B)."
+      },
+      "context": {
+        "location": "Results, Efficacy, minimum follow-up",
+        "text": "Minimum follow-up (i.e., from the first dose of the last patient randomized until the database cutoff) was 62.0 months"
+      }
+    },
+    {
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma",
+      "cohort": "checkmate-238-itt",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm238-os-5y",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 76
+        },
+        {
+          "group": "Ipilimumab",
+          "percent": 72
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "followUp": {
+        "value": 62,
+        "unit": "months",
+        "statistic": "minimum"
+      },
+      "maturity": {
+        "final": false,
+        "eventsObserved": 228,
+        "eventsPlanned": 302,
+        "note": "Five-year landmark. Follow-up continued beyond this analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472092/",
+        "location": "Results, Fig. 2C",
+        "text": "The 228 total deaths remained below the 302 events anticipated at the 4-year primary OS analysis (8). OS did not significantly differ between treatments (HR= 0.86; 95% CI, 0.66‒1.12) with the median not reached in either arm; 5-year OS rates were 76% with nivolumab and 72% with ipilimumab (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results, Efficacy, minimum follow-up",
+        "text": "Minimum follow-up (i.e., from the first dose of the last patient randomized until the database cutoff) was 62.0 months"
+      }
+    },
+    {
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma, BRAF V600 mutant",
+      "cohort": "cm238-mutant",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm238-rfs-5y-mutant",
+      "endpoint": "Recurrence-free survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 50
+        },
+        {
+          "group": "Ipilimumab",
+          "percent": 42
+        }
+      ],
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "BRAF V600 mutant",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472092/",
+        "location": "Results, Subgroup efficacy, BRAF",
+        "text": "As previously reported (8), the RFS benefit with nivolumab was generally maintained across all subgroups analyzed (Fig. 3), including BRAF status with 5-year rates of 50% with nivolumab and 42% with ipilimumab in patients with BRAFV600-mutant tumors and 47% versus 36% in those with BRAFV600–wild-type (WT) tumors (Supplementary Fig. S1)."
+      },
+      "context": {
+        "location": "Fig. 3, footnote c",
+        "text": "cV600E/K."
+      }
+    },
+    {
+      "population": "CheckMate 238, resected stage IIIB, IIIC or IV melanoma, BRAF V600 wild-type",
+      "cohort": "cm238-wild",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "cm238-rfs-5y-wild",
+      "endpoint": "Recurrence-free survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 47
+        },
+        {
+          "group": "Ipilimumab",
+          "percent": 36
+        }
+      ],
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "BRAF V600 wild-type",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472092/",
+        "location": "Results, Subgroup efficacy, BRAF",
+        "text": "As previously reported (8), the RFS benefit with nivolumab was generally maintained across all subgroups analyzed (Fig. 3), including BRAF status with 5-year rates of 50% with nivolumab and 42% with ipilimumab in patients with BRAFV600-mutant tumors and 47% versus 36% in those with BRAFV600–wild-type (WT) tumors (Supplementary Fig. S1)."
+      },
+      "context": {
+        "location": "Fig. 3, footnote c",
+        "text": "cV600E/K."
+      }
+    }
+  ],
+  "30449623": [
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "hn-escalate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "deescalate-recurrence",
+      "endpoint": "Time to recurrence",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cetuximab with radiotherapy",
+      "referenceGroup": "Cisplatin with radiotherapy",
+      "estimate": 3.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.6,
+        "upper": 7.2
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "endpointDefinition": "Locoregional or distant recurrence, including head and neck cancer death as first event. Excludes persistent disease and new primaries.",
+      "hypothesisTest": {
+        "pValue": 0.0007,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Fig 2B, recurrence",
+        "text": "(B) Time to any recurrence or distant metastasis, by treatment group. Persistent disease (occurring within 90 days of treatment completion) and new primaries are not included. The 1-year recurrence rate was 3·8% (95% CI 1·7–8·2) in the cisplatin group and 12·9% (8·6–19·1) in the cetuximab group. The 2-year recurrence rate was 6·0% (95% CI 3·2–11·3) in the cisplatin group and 16·1% (11·3–22·8) in the cetuximab group (HR 3·4 [95% CI 1·6 to 7·2]; log-rank p=0·0007)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis, para240",
+        "text": "Overall survival and time to recurrence were measured from the date of randomisation and compared by the log-rank test with all-cause mortality in the intention-to-treat population."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "hn-escalate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "deescalate-recurrence-1y",
+      "endpoint": "Time to recurrence",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Cetuximab with radiotherapy",
+          "percent": 12.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.6,
+            "upper": 19.1
+          }
+        },
+        {
+          "group": "Cisplatin with radiotherapy",
+          "percent": 3.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.7,
+            "upper": 8.2
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "estimand": "cumulative-incidence",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Fig 2B, recurrence",
+        "text": "(B) Time to any recurrence or distant metastasis, by treatment group. Persistent disease (occurring within 90 days of treatment completion) and new primaries are not included. The 1-year recurrence rate was 3·8% (95% CI 1·7–8·2) in the cisplatin group and 12·9% (8·6–19·1) in the cetuximab group. The 2-year recurrence rate was 6·0% (95% CI 3·2–11·3) in the cisplatin group and 16·1% (11·3–22·8) in the cetuximab group (HR 3·4 [95% CI 1·6 to 7·2]; log-rank p=0·0007)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis, para240",
+        "text": "Overall survival and time to recurrence were measured from the date of randomisation and compared by the log-rank test with all-cause mortality in the intention-to-treat population."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "hn-escalate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "deescalate-recurrence-2y",
+      "endpoint": "Time to recurrence",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Cetuximab with radiotherapy",
+          "percent": 16.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.3,
+            "upper": 22.8
+          }
+        },
+        {
+          "group": "Cisplatin with radiotherapy",
+          "percent": 6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.2,
+            "upper": 11.3
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "estimand": "cumulative-incidence",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Fig 2B, recurrence",
+        "text": "(B) Time to any recurrence or distant metastasis, by treatment group. Persistent disease (occurring within 90 days of treatment completion) and new primaries are not included. The 1-year recurrence rate was 3·8% (95% CI 1·7–8·2) in the cisplatin group and 12·9% (8·6–19·1) in the cetuximab group. The 2-year recurrence rate was 6·0% (95% CI 3·2–11·3) in the cisplatin group and 16·1% (11·3–22·8) in the cetuximab group (HR 3·4 [95% CI 1·6 to 7·2]; log-rank p=0·0007)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis, para240",
+        "text": "Overall survival and time to recurrence were measured from the date of randomisation and compared by the log-rank test with all-cause mortality in the intention-to-treat population."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "hn-escalate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "deescalate-os-adjusted",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cetuximab with radiotherapy",
+      "referenceGroup": "Cisplatin with radiotherapy",
+      "estimate": 5.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2,
+        "upper": 17.8
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "adjustment": "adjusted",
+      "maturity": {
+        "note": "Two-year analysis. No crossover between groups."
+      },
+      "hypothesisTest": {
+        "pValue": 0.0015,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Results, para400, adjusted model",
+        "text": "After adjusting for known prognostic factors, the effect of treatment on overall survival (HR 5·9 [95% CI 2·0–17·8]; p=0·0015) and recurrence (3·9 [1·8–8·2]; p=0·0004) remained significant."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis, para250",
+        "text": "The effect of randomised treatment on outcome was also assessed after adjusting for known prognostic factors with a multivariate Cox proportional hazards model."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer, TNM8 stage I or II",
+      "cohort": "deescalate-early",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "deescalate-os-early",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cetuximab with radiotherapy",
+      "referenceGroup": "Cisplatin with radiotherapy",
+      "estimate": 4.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 19.8
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 276,
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "TNM8 stage I or II",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.0431,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Results, para420, post-hoc stage analysis",
+        "text": "We did two post-hoc subgroup sensitivity analyses. In the 276 patients with TNM8 stage I or II disease, a significant difference in 2-year overall survival was observed: 98·4% (95% CI 93·9–99·6) for the cisplatin group (n=133) and 93·2% (87·4–96·4) for the cetuximab group (n=143; HR 4·3 [95% CI 0·9–19·8], log rank p=0·0431; appendix). In particular, the 58 patients with TNM8 stage III (T4 or N3) disease showed a larger 2-year overall survival detriment with cetuximab (67·1% [95% CI 42·5–83·1]) than with cisplatin (93·3% [75·9–98·3], HR 4·8 [95% CI 1·0–23·3], log rank p=0·0304; appendix)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis, para240",
+        "text": "Overall survival and time to recurrence were measured from the date of randomisation and compared by the log-rank test with all-cause mortality in the intention-to-treat population."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer, TNM8 stage III",
+      "cohort": "deescalate-iii",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "deescalate-os-iii",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Cetuximab with radiotherapy",
+      "referenceGroup": "Cisplatin with radiotherapy",
+      "estimate": 4.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1,
+        "upper": 23.3
+      },
+      "timeOrigin": "randomization",
+      "nAnalysed": 58,
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "TNM8 stage III",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.0304,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Results, para420, post-hoc stage analysis",
+        "text": "We did two post-hoc subgroup sensitivity analyses. In the 276 patients with TNM8 stage I or II disease, a significant difference in 2-year overall survival was observed: 98·4% (95% CI 93·9–99·6) for the cisplatin group (n=133) and 93·2% (87·4–96·4) for the cetuximab group (n=143; HR 4·3 [95% CI 0·9–19·8], log rank p=0·0431; appendix). In particular, the 58 patients with TNM8 stage III (T4 or N3) disease showed a larger 2-year overall survival detriment with cetuximab (67·1% [95% CI 42·5–83·1]) than with cisplatin (93·3% [75·9–98·3], HR 4·8 [95% CI 1·0–23·3], log rank p=0·0304; appendix)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis, para240",
+        "text": "Overall survival and time to recurrence were measured from the date of randomisation and compared by the log-rank test with all-cause mortality in the intention-to-treat population."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "deescalate-toxicity",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "deescalate-blood",
+      "endpoint": "Blood and lymphatic system disorders of grade 3 to 5",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Cetuximab with radiotherapy",
+          "denominator": 165,
+          "numerator": 4,
+          "percent": 2
+        },
+        {
+          "group": "Cisplatin with radiotherapy",
+          "denominator": 162,
+          "numerator": 21,
+          "percent": 13
+        }
+      ],
+      "assessment": "During treatment through 24 months after treatment. Each patient counted once per category.",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Table 3, Blood and lymphatic system disorders, overall severe toxicity, Patients columns",
+        "text": "| Acute severe toxicity | Late severe toxicity | Overall severe toxicity\n | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165)\n | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients\nBlood and lymphatic system disorders | 0·13 | 20 (12%) | 0·01 | 2 (1%) | 0·01 | 1 (1%) | 0·01 | 2 (1%) | 0·14 | 21 (13%) | 0·02 | 4 (2%)"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Data are mean number of events per patient or number of patients with at least one severe toxicity (%). An event was defined as the incidence of a toxicity assessed with the Common Toxicity Criteria for Adverse Events (CTCAE), version 4. Severe toxicity classified as grade 3, 4, or 5 on CTCAE, version 4. A toxicity that reached grade 3–5 in the acute phase and continued as grade 3–5 into the late phase was counted as both acute and late toxicities, but only counted once in the overall toxicity category. If a patient had two or more severe toxicities, they were still counted once in the total count."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "deescalate-toxicity",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "deescalate-ear",
+      "endpoint": "Ear and labyrinth disorders of grade 3 to 5",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Cetuximab with radiotherapy",
+          "denominator": 165,
+          "numerator": 12,
+          "percent": 7
+        },
+        {
+          "group": "Cisplatin with radiotherapy",
+          "denominator": 162,
+          "numerator": 24,
+          "percent": 15
+        }
+      ],
+      "assessment": "During treatment through 24 months after treatment. Each patient counted once per category.",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Table 3, Ear and labyrinth disorders, overall severe toxicity, Patients columns",
+        "text": "| Acute severe toxicity | Late severe toxicity | Overall severe toxicity\n | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165)\n | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients\nBlood and lymphatic system disorders | 0·13 | 20 (12%) | 0·01 | 2 (1%) | 0·01 | 1 (1%) | 0·01 | 2 (1%) | 0·14 | 21 (13%) | 0·02 | 4 (2%)\nCardiac disorders | 0·01 | 2 (1%) | .. | 0 | .. | 0 | .. | 0 | 0·01 | 2 (1%) | .. | 0\nEar and labyrinth disorders | 0·02 | 3 (2%) | 0·04 | 4 (2%) | 0·14 | 21 (13%) | 0·05 | 8 (5%) | 0·15 | 24 (15%) | 0·08 | 12 (7%)"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Data are mean number of events per patient or number of patients with at least one severe toxicity (%). An event was defined as the incidence of a toxicity assessed with the Common Toxicity Criteria for Adverse Events (CTCAE), version 4. Severe toxicity classified as grade 3, 4, or 5 on CTCAE, version 4. A toxicity that reached grade 3–5 in the acute phase and continued as grade 3–5 into the late phase was counted as both acute and late toxicities, but only counted once in the overall toxicity category. If a patient had two or more severe toxicities, they were still counted once in the total count."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "deescalate-toxicity",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "deescalate-gi",
+      "endpoint": "Gastrointestinal disorders of grade 3 to 5",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Cetuximab with radiotherapy",
+          "denominator": 165,
+          "numerator": 151,
+          "percent": 92
+        },
+        {
+          "group": "Cisplatin with radiotherapy",
+          "denominator": 162,
+          "numerator": 147,
+          "percent": 91
+        }
+      ],
+      "assessment": "During treatment through 24 months after treatment. Each patient counted once per category.",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Table 3, Gastrointestinal disorders, overall severe toxicity, Patients columns",
+        "text": "| Acute severe toxicity | Late severe toxicity | Overall severe toxicity\n | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165)\n | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients\nBlood and lymphatic system disorders | 0·13 | 20 (12%) | 0·01 | 2 (1%) | 0·01 | 1 (1%) | 0·01 | 2 (1%) | 0·14 | 21 (13%) | 0·02 | 4 (2%)\nCardiac disorders | 0·01 | 2 (1%) | .. | 0 | .. | 0 | .. | 0 | 0·01 | 2 (1%) | .. | 0\nEar and labyrinth disorders | 0·02 | 3 (2%) | 0·04 | 4 (2%) | 0·14 | 21 (13%) | 0·05 | 8 (5%) | 0·15 | 24 (15%) | 0·08 | 12 (7%)\nGastrointestinal disorders | 2·12 | 130 (80%) | 1·88 | 129 (78%) | 0·15 | 19 (12%) | 0·21 | 23 (14%) | 2·25 | 147 (91%) | 2·09 | 151 (92%)"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Data are mean number of events per patient or number of patients with at least one severe toxicity (%). An event was defined as the incidence of a toxicity assessed with the Common Toxicity Criteria for Adverse Events (CTCAE), version 4. Severe toxicity classified as grade 3, 4, or 5 on CTCAE, version 4. A toxicity that reached grade 3–5 in the acute phase and continued as grade 3–5 into the late phase was counted as both acute and late toxicities, but only counted once in the overall toxicity category. If a patient had two or more severe toxicities, they were still counted once in the total count."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "deescalate-toxicity",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "deescalate-renal",
+      "endpoint": "Renal and urinary disorders of grade 3 to 5",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Cetuximab with radiotherapy",
+          "denominator": 165,
+          "numerator": 1,
+          "percent": 1
+        },
+        {
+          "group": "Cisplatin with radiotherapy",
+          "denominator": 162,
+          "numerator": 13,
+          "percent": 8
+        }
+      ],
+      "assessment": "During treatment through 24 months after treatment. Each patient counted once per category.",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Table 3, Renal and urinary disorders, overall severe toxicity, Patients columns",
+        "text": "| Acute severe toxicity | Late severe toxicity | Overall severe toxicity\n | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165)\n | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients\nBlood and lymphatic system disorders | 0·13 | 20 (12%) | 0·01 | 2 (1%) | 0·01 | 1 (1%) | 0·01 | 2 (1%) | 0·14 | 21 (13%) | 0·02 | 4 (2%)\nCardiac disorders | 0·01 | 2 (1%) | .. | 0 | .. | 0 | .. | 0 | 0·01 | 2 (1%) | .. | 0\nEar and labyrinth disorders | 0·02 | 3 (2%) | 0·04 | 4 (2%) | 0·14 | 21 (13%) | 0·05 | 8 (5%) | 0·15 | 24 (15%) | 0·08 | 12 (7%)\nGastrointestinal disorders | 2·12 | 130 (80%) | 1·88 | 129 (78%) | 0·15 | 19 (12%) | 0·21 | 23 (14%) | 2·25 | 147 (91%) | 2·09 | 151 (92%)\nGeneral disorders and administration site | 0·20 | 31 (19%) | 0·18 | 27 (16%) | 0·01 | 2 (1%) | 0·02 | 2 (1%) | 0·22 | 33 (20%) | 0·21 | 29 (18%)\nInfections and infestations | 0·16 | 19 (12%) | 0·17 | 21 (13%) | 0·01 | 1 (1%) | 0·02 | 2 (1%) | 0·16 | 19 (12%) | 0·19 | 23 (14%)\nInjury, poisoning, and procedural complications | 0·16 | 26 (16%) | 0·39 | 64 (39%) | .. | 0 | 0·01 | 1 (1%) | 0·16 | 26 (16%) | 0·39 | 65 (39%)\nInvestigations | 0·08 | 11 (7%) | 0·04 | 7 (4%) | 0·01 | 2 (1%) | 0·01 | 2 (1%) | 0·09 | 13 (8%) | 0·05 | 9 (6%)\nMetabolism and nutrition disorders | 0·61 | 77 (48%) | 0·45 | 65 (39%) | 0·02 | 4 (3%) | 0·04 | 7 (4%) | 0·64 | 81 (50%) | 0·49 | 72 (44%)\nMusculoskeletal and connective tissue disorders | 0·07 | 10 (6%) | 0·10 | 14 (9%) | 0·02 | 4 (3%) | 0·03 | 5 (3%) | 0·09 | 13 (8%) | 0·13 | 19 (12%)\nNervous system disorders | 0·06 | 9 (6%) | 0·10 | 16 (10%) | 0·01 | 1 (1%) | 0·02 | 3 (2%) | 0·06 | 10 (6%) | 0·12 | 19 (12%)\nPsychiatric disorders | 0·06 | 9 (6%) | 0·04 | 7 (4%) | .. | 0 | 0·01 | 1 (1%) | 0·06 | 9 (6%) | 0·05 | 8 (5%)\nRenal and urinary disorders | 0·07 | 11 (7%) | .. | 0 (0%) | 0·01 | 2 (1%) | 0·01 | 1 (1%) | 0·09 | 13 (8%) | 0·01 | 1 (1%)"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Data are mean number of events per patient or number of patients with at least one severe toxicity (%). An event was defined as the incidence of a toxicity assessed with the Common Toxicity Criteria for Adverse Events (CTCAE), version 4. Severe toxicity classified as grade 3, 4, or 5 on CTCAE, version 4. A toxicity that reached grade 3–5 in the acute phase and continued as grade 3–5 into the late phase was counted as both acute and late toxicities, but only counted once in the overall toxicity category. If a patient had two or more severe toxicities, they were still counted once in the total count."
+      }
+    },
+    {
+      "population": "De-ESCALaTE HPV, low-risk HPV-positive oropharyngeal cancer",
+      "cohort": "deescalate-toxicity",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "deescalate-skin",
+      "endpoint": "Skin and subcutaneous tissue disorders of grade 3 to 5",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Cetuximab with radiotherapy",
+          "denominator": 165,
+          "numerator": 51,
+          "percent": 31
+        },
+        {
+          "group": "Cisplatin with radiotherapy",
+          "denominator": 162,
+          "numerator": 7,
+          "percent": 4
+        }
+      ],
+      "assessment": "During treatment through 24 months after treatment. Each patient counted once per category.",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6319250/",
+        "location": "Table 3, Skin and subcutaneous tissue disorders, overall severe toxicity, Patients columns",
+        "text": "| Acute severe toxicity | Late severe toxicity | Overall severe toxicity\n | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165) | Cisplatin plus radiotherapy (n=162) | Cetuximab plus radiotherapy (n=165)\n | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients | Mean events | Patients\nBlood and lymphatic system disorders | 0·13 | 20 (12%) | 0·01 | 2 (1%) | 0·01 | 1 (1%) | 0·01 | 2 (1%) | 0·14 | 21 (13%) | 0·02 | 4 (2%)\nCardiac disorders | 0·01 | 2 (1%) | .. | 0 | .. | 0 | .. | 0 | 0·01 | 2 (1%) | .. | 0\nEar and labyrinth disorders | 0·02 | 3 (2%) | 0·04 | 4 (2%) | 0·14 | 21 (13%) | 0·05 | 8 (5%) | 0·15 | 24 (15%) | 0·08 | 12 (7%)\nGastrointestinal disorders | 2·12 | 130 (80%) | 1·88 | 129 (78%) | 0·15 | 19 (12%) | 0·21 | 23 (14%) | 2·25 | 147 (91%) | 2·09 | 151 (92%)\nGeneral disorders and administration site | 0·20 | 31 (19%) | 0·18 | 27 (16%) | 0·01 | 2 (1%) | 0·02 | 2 (1%) | 0·22 | 33 (20%) | 0·21 | 29 (18%)\nInfections and infestations | 0·16 | 19 (12%) | 0·17 | 21 (13%) | 0·01 | 1 (1%) | 0·02 | 2 (1%) | 0·16 | 19 (12%) | 0·19 | 23 (14%)\nInjury, poisoning, and procedural complications | 0·16 | 26 (16%) | 0·39 | 64 (39%) | .. | 0 | 0·01 | 1 (1%) | 0·16 | 26 (16%) | 0·39 | 65 (39%)\nInvestigations | 0·08 | 11 (7%) | 0·04 | 7 (4%) | 0·01 | 2 (1%) | 0·01 | 2 (1%) | 0·09 | 13 (8%) | 0·05 | 9 (6%)\nMetabolism and nutrition disorders | 0·61 | 77 (48%) | 0·45 | 65 (39%) | 0·02 | 4 (3%) | 0·04 | 7 (4%) | 0·64 | 81 (50%) | 0·49 | 72 (44%)\nMusculoskeletal and connective tissue disorders | 0·07 | 10 (6%) | 0·10 | 14 (9%) | 0·02 | 4 (3%) | 0·03 | 5 (3%) | 0·09 | 13 (8%) | 0·13 | 19 (12%)\nNervous system disorders | 0·06 | 9 (6%) | 0·10 | 16 (10%) | 0·01 | 1 (1%) | 0·02 | 3 (2%) | 0·06 | 10 (6%) | 0·12 | 19 (12%)\nPsychiatric disorders | 0·06 | 9 (6%) | 0·04 | 7 (4%) | .. | 0 | 0·01 | 1 (1%) | 0·06 | 9 (6%) | 0·05 | 8 (5%)\nRenal and urinary disorders | 0·07 | 11 (7%) | .. | 0 (0%) | 0·01 | 2 (1%) | 0·01 | 1 (1%) | 0·09 | 13 (8%) | 0·01 | 1 (1%)\nRespiratory, thoracic, and mediastinal disorders | 0·60 | 78 (48%) | 0·50 | 70 (42%) | 0·02 | 3 (2%) | 0·03 | 5 (3%) | 0·62 | 81 (50%) | 0·52 | 74 (45%)\nSkin and subcutaneous tissue disorders | 0·06 | 7 (4%) | 0·42 | 50 (30%) | .. | 0 | 0·01 | 1 (1%) | 0·06 | 7 (4%) | 0·43 | 51 (31%)"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Data are mean number of events per patient or number of patients with at least one severe toxicity (%). An event was defined as the incidence of a toxicity assessed with the Common Toxicity Criteria for Adverse Events (CTCAE), version 4. Severe toxicity classified as grade 3, 4, or 5 on CTCAE, version 4. A toxicity that reached grade 3–5 in the acute phase and continued as grade 3–5 into the late phase was counted as both acute and late toxicities, but only counted once in the overall toxicity category. If a patient had two or more severe toxicities, they were still counted once in the total count."
+      }
+    }
+  ],
+  "37142371": [
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-abi",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "stampede-m1-abi-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Standard care plus abiraterone and prednisolone",
+      "referenceGroup": "Standard care",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.73
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "nAnalysed": 1003,
+      "maturity": {
+        "eventsObserved": 664,
+        "note": "Long-term analysis at trial closure. Timing depended on funding."
+      },
+      "hazards": "proportional",
+      "followUp": {
+        "value": 96,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "endpointDefinition": "Time from randomisation to death from any cause",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P30, Fig 2",
+        "text": "In the abiraterone trial, median overall survival was 76·6 months (95% CI 67·8–86·9) in the abiraterone group versus 45·7 months (41·6–52·0) in the standard of care group (hazard ratio [HR] 0·62 [95% CI 0·53–0·73]; p<0·0001; figure 2). In the abiraterone and enzalutamide trial, median overall survival was 73·1 months (61·9–81·3) in the abiraterone and enzalutamide group versus 51·8 months (45·3–59·0) in the standard of care group (HR 0·65 [0·55–0·77])."
+      },
+      "context": {
+        "location": "Results, P30, deaths and follow-up",
+        "text": "After a median follow-up of 96 months (IQR 86–107), 664 (66%) of 1003 patients died in the abiraterone trial and after a median follow-up of 72 months (61–74), 520 (57%) of 916 died in the abiraterone and enzalutamide trial."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-abi",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "stampede-m1-abi-rmst",
+      "endpoint": "Overall survival",
+      "kind": "restricted-mean-time",
+      "restriction": {
+        "value": 84,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone and prednisolone",
+          "mean": 60.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 58.2,
+            "upper": 63
+          }
+        },
+        {
+          "group": "Standard care",
+          "mean": 50.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 48.1,
+            "upper": 52.8
+          }
+        }
+      ],
+      "difference": {
+        "value": 10.2,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 6.8,
+          "upper": 13.5
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P31, prespecified restricted mean survival",
+        "text": "We conducted a prespecified analysis of restricted mean survival time for overall survival up to 84·0 months. The restricted mean survival times were 50·4 months (95% CI 48·1–52·8) with standard of care versus 60·6 months (58·2–63·0) with addition of abiraterone (difference 10·2 months [6·8–13·5]; p<0·0001) and 51·3 months (48·8–53·8) with standard of care versus 58·6 months (56·0–61·1) with addition of abiraterone and enzalutamide (difference 7·3 months [3·7–10·9]; p<0·0001)."
+      },
+      "context": {
+        "location": "Results, P31, proportionality",
+        "text": "For the primary outcome, we found non-proportional hazards in the abiraterone and enzalutamide trial but not in the abiraterone trial."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-abi",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "stampede-m1-abi-interaction-age",
+      "endpoint": "Overall survival",
+      "kind": "interaction-test",
+      "timeOrigin": "randomization",
+      "contrast": "Standard care plus abiraterone and prednisolone versus standard care",
+      "modifier": "Age at randomisation",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P32, Fig 3A and B",
+        "text": "In prespecified subgroup analyses by stratification factors, there was an interaction with NSAID or aspirin use at randomisation (pinteraction=0·037) and age (pinteraction=0·0020) in the abiraterone trial, which was not seen in the abiraterone and enzalutamide trial (figure 3A, B)."
+      },
+      "context": {
+        "location": "Methods, P23, subgroup analyses",
+        "text": "Prespecified subgroup analyses measured consistency of the treatment effect between both trials and across randomisation stratification factors (age, nodal stage, WHO status, NSAID or aspirin use, and planned docetaxel use as standard of care) using meta-analysis pooling of the interaction effect estimate between treatment allocation and each subgroup."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-abi",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "stampede-m1-abi-interaction-nsaid",
+      "endpoint": "Overall survival",
+      "kind": "interaction-test",
+      "timeOrigin": "randomization",
+      "contrast": "Standard care plus abiraterone and prednisolone versus standard care",
+      "modifier": "NSAID or aspirin use at randomisation",
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P32, Fig 3A and B",
+        "text": "In prespecified subgroup analyses by stratification factors, there was an interaction with NSAID or aspirin use at randomisation (pinteraction=0·037) and age (pinteraction=0·0020) in the abiraterone trial, which was not seen in the abiraterone and enzalutamide trial (figure 3A, B)."
+      },
+      "context": {
+        "location": "Methods, P23, subgroup analyses",
+        "text": "Prespecified subgroup analyses measured consistency of the treatment effect between both trials and across randomisation stratification factors (age, nodal stage, WHO status, NSAID or aspirin use, and planned docetaxel use as standard of care) using meta-analysis pooling of the interaction effect estimate between treatment allocation and each subgroup."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-abi-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "stampede-m1-abi-g35",
+      "endpoint": "Grade 3 to 5 adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone and prednisolone",
+          "denominator": 498,
+          "numerator": 271,
+          "percent": 54
+        },
+        {
+          "group": "Standard care",
+          "denominator": 502,
+          "numerator": 192,
+          "percent": 38
+        }
+      ],
+      "assessment": "First five years of treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P36, grade 3–5 events",
+        "text": "In the first 5 years, grade 3–5 toxic effects were higher when abiraterone was added to standard of care (271 [54%] of 498 vs 192 [38%] of 502 with standard of care) and higher toxic effects were seen when abiraterone and enzalutamide were added to standard of care (302 [68%] of 445 vs 204 [45%] of 454 with standard of care; table 2; appendix pp 7–13)."
+      },
+      "context": {
+        "location": "Methods, P21, safety population",
+        "text": "Toxic effects and adverse events were analysed in the safety population (defined as patients who started treatment within randomly assigned groups; reported as the maximum grade per patient for each adverse event) in the first 5 years of treatment to have enough representative patients in both control and study drug groups."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-abi-treated",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "stampede-m1-abi-stop",
+      "endpoint": "Discontinuation of abiraterone due to toxic effects",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone and prednisolone",
+          "numerator": 65,
+          "denominator": 498,
+          "percent": 13
+        }
+      ],
+      "assessment": "Reported reasons for stopping trial treatment at trial closure",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P36, treatment discontinuation",
+        "text": "Disease progression was the most common reason reported for permanently stopping treatment (202 [41%] of 498 in the abiraterone trial vs 151 [34%] of 445 stopping either treatment in the abiraterone and enzalutamide trial; appendix pp 6, 22). In the abiraterone and enzalutamide trial, 66 (15%) patients reported stopping both treatments because of adverse effects. 54 (12%) patients reported adverse effects as the reason for stopping abiraterone and 14 (3%) as the reason for stopping enzalutamide. Whereas 65 (13%) patients in the abiraterone trial reported stopping abiraterone due to toxic effects."
+      },
+      "context": {
+        "location": "Results, P36, grade 3–5 events",
+        "text": "In the first 5 years, grade 3–5 toxic effects were higher when abiraterone was added to standard of care (271 [54%] of 498 vs 192 [38%] of 502 with standard of care) and higher toxic effects were seen when abiraterone and enzalutamide were added to standard of care (302 [68%] of 445 vs 204 [45%] of 454 with standard of care; table 2; appendix pp 7–13)."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-dual",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "stampede-m1-dual-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Standard care plus abiraterone, prednisolone and enzalutamide",
+      "referenceGroup": "Standard care",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.77
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "nAnalysed": 916,
+      "maturity": {
+        "eventsObserved": 520,
+        "note": "Long-term analysis at trial closure. Timing depended on funding."
+      },
+      "hazards": "non-proportional",
+      "followUp": {
+        "value": 72,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "endpointDefinition": "Time from randomisation to death from any cause",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P30, Fig 2",
+        "text": "In the abiraterone trial, median overall survival was 76·6 months (95% CI 67·8–86·9) in the abiraterone group versus 45·7 months (41·6–52·0) in the standard of care group (hazard ratio [HR] 0·62 [95% CI 0·53–0·73]; p<0·0001; figure 2). In the abiraterone and enzalutamide trial, median overall survival was 73·1 months (61·9–81·3) in the abiraterone and enzalutamide group versus 51·8 months (45·3–59·0) in the standard of care group (HR 0·65 [0·55–0·77])."
+      },
+      "context": {
+        "location": "Results, P30, deaths and follow-up",
+        "text": "After a median follow-up of 96 months (IQR 86–107), 664 (66%) of 1003 patients died in the abiraterone trial and after a median follow-up of 72 months (61–74), 520 (57%) of 916 died in the abiraterone and enzalutamide trial."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-dual",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "stampede-m1-dual-rmst",
+      "endpoint": "Overall survival",
+      "kind": "restricted-mean-time",
+      "restriction": {
+        "value": 84,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone, prednisolone and enzalutamide",
+          "mean": 58.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56,
+            "upper": 61.1
+          }
+        },
+        {
+          "group": "Standard care",
+          "mean": 51.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 48.8,
+            "upper": 53.8
+          }
+        }
+      ],
+      "difference": {
+        "value": 7.3,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 3.7,
+          "upper": 10.9
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P31, prespecified restricted mean survival",
+        "text": "We conducted a prespecified analysis of restricted mean survival time for overall survival up to 84·0 months. The restricted mean survival times were 50·4 months (95% CI 48·1–52·8) with standard of care versus 60·6 months (58·2–63·0) with addition of abiraterone (difference 10·2 months [6·8–13·5]; p<0·0001) and 51·3 months (48·8–53·8) with standard of care versus 58·6 months (56·0–61·1) with addition of abiraterone and enzalutamide (difference 7·3 months [3·7–10·9]; p<0·0001)."
+      },
+      "context": {
+        "location": "Results, P31, proportionality",
+        "text": "For the primary outcome, we found non-proportional hazards in the abiraterone and enzalutamide trial but not in the abiraterone trial."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-dual",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "id": "stampede-m1-dual-interaction-docetaxel",
+      "endpoint": "Overall survival",
+      "kind": "interaction-test",
+      "timeOrigin": "randomization",
+      "contrast": "Standard care plus abiraterone, prednisolone and enzalutamide versus standard care",
+      "modifier": "Planned docetaxel use",
+      "hypothesisTest": {
+        "pValue": 0.38,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P33, Fig 3C",
+        "text": "Docetaxel was allowed as standard of care for the last 148 (16%) patients randomly assigned in the abiraterone and enzalutamide trial. 80 (54%) of 148 patients were planned for docetaxel and were younger than those who were not offered docetaxel (median age 66·5 years [IQR 61·5–71·0] vs 69·0 [65.0–73·0]; appendix p 4). There was no interaction for planned docetaxel use (pinteraction=0·38; figure 3C)."
+      },
+      "context": {
+        "location": "Methods, P23, subgroup analyses",
+        "text": "Prespecified subgroup analyses measured consistency of the treatment effect between both trials and across randomisation stratification factors (age, nodal stage, WHO status, NSAID or aspirin use, and planned docetaxel use as standard of care) using meta-analysis pooling of the interaction effect estimate between treatment allocation and each subgroup."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-dual-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "stampede-m1-dual-g35",
+      "endpoint": "Grade 3 to 5 adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone, prednisolone and enzalutamide",
+          "denominator": 445,
+          "numerator": 302,
+          "percent": 68
+        },
+        {
+          "group": "Standard care",
+          "denominator": 454,
+          "numerator": 204,
+          "percent": 45
+        }
+      ],
+      "assessment": "First five years of treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P36, grade 3–5 events",
+        "text": "In the first 5 years, grade 3–5 toxic effects were higher when abiraterone was added to standard of care (271 [54%] of 498 vs 192 [38%] of 502 with standard of care) and higher toxic effects were seen when abiraterone and enzalutamide were added to standard of care (302 [68%] of 445 vs 204 [45%] of 454 with standard of care; table 2; appendix pp 7–13)."
+      },
+      "context": {
+        "location": "Methods, P21, safety population",
+        "text": "Toxic effects and adverse events were analysed in the safety population (defined as patients who started treatment within randomly assigned groups; reported as the maximum grade per patient for each adverse event) in the first 5 years of treatment to have enough representative patients in both control and study drug groups."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-dual-treated",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "stampede-m1-dual-stop",
+      "endpoint": "Discontinuation of both added treatments due to adverse effects",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone, prednisolone and enzalutamide",
+          "numerator": 66,
+          "denominator": 445,
+          "percent": 15
+        }
+      ],
+      "assessment": "Reported reasons for stopping trial treatment at trial closure",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Results, P36, treatment discontinuation",
+        "text": "Disease progression was the most common reason reported for permanently stopping treatment (202 [41%] of 498 in the abiraterone trial vs 151 [34%] of 445 stopping either treatment in the abiraterone and enzalutamide trial; appendix pp 6, 22). In the abiraterone and enzalutamide trial, 66 (15%) patients reported stopping both treatments because of adverse effects. 54 (12%) patients reported adverse effects as the reason for stopping abiraterone and 14 (3%) as the reason for stopping enzalutamide. Whereas 65 (13%) patients in the abiraterone trial reported stopping abiraterone due to toxic effects."
+      },
+      "context": {
+        "location": "Results, P36, grade 3–5 events",
+        "text": "In the first 5 years, grade 3–5 toxic effects were higher when abiraterone was added to standard of care (271 [54%] of 498 vs 192 [38%] of 502 with standard of care) and higher toxic effects were seen when abiraterone and enzalutamide were added to standard of care (302 [68%] of 445 vs 204 [45%] of 454 with standard of care; table 2; appendix pp 7–13)."
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-dual-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "stampede-m1-dual-cardiac",
+      "endpoint": "Grade 5 cardiac adverse events",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone, prednisolone and enzalutamide",
+          "denominator": 445,
+          "numerator": 5
+        },
+        {
+          "group": "Standard care",
+          "denominator": 454,
+          "numerator": 0
+        }
+      ],
+      "assessment": "First five years of treatment",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Table 2, Cardiac, grade 5 columns, footnote *",
+        "text": "Cardiac |   25 (6%) |   10 (2%) |     5 (1%) |     0 |  |   45 (10%) |   19 (4%) |     7 (2%) |     5 (1%)*"
+      },
+      "context": {
+        "location": "Table 2, standard care then combined treatment, grade headings",
+        "text": "| Standard of care in the abiraterone and enzalutamide trial (n=454) |  | Standard of care plus abiraterone and enzalutamide in the abiraterone and enzalutamide trial (n=445)\nGrade 1-2 | Grade 3 | Grade 4 | Grade 5 |  | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "population": "STAMPEDE, metastatic prostate cancer starting long-term androgen deprivation",
+      "cohort": "stampede-m1-dual-safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "stampede-m1-dual-hypertension",
+      "endpoint": "Grade 3 hypertension",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Standard care plus abiraterone, prednisolone and enzalutamide",
+          "denominator": 445,
+          "numerator": 69,
+          "percent": 16
+        },
+        {
+          "group": "Standard care",
+          "denominator": 454,
+          "numerator": 12,
+          "percent": 3
+        }
+      ],
+      "assessment": "First five years of treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7616864/",
+        "location": "Table 2, Hypertension, grade 3 columns",
+        "text": "Hypertension |   60 (13%) |   12 (3%) |     0 |     0 |  | 187 (42%) |   69 (16%) |     0 |     0"
+      },
+      "context": {
+        "location": "Table 2, standard care then combined treatment, grade headings",
+        "text": "| Standard of care in the abiraterone and enzalutamide trial (n=454) |  | Standard of care plus abiraterone and enzalutamide in the abiraterone and enzalutamide trial (n=445)\nGrade 1-2 | Grade 3 | Grade 4 | Grade 5 |  | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    }
+  ],
+  "41127563": [
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "endpointType": "clinical",
+      "id": "roman-som-rr",
+      "endpoint": "Severe oral mucositis",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "group": "Avasopasem manganese",
+      "referenceGroup": "Placebo",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.707,
+        "upper": 0.996
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.045,
+        "relation": "equal",
+        "test": "Stratified Cochran-Mantel-Haenszel",
+        "sidedness": "two-sided"
+      },
+      "missingData": "Multiple imputation for premature loss of mucositis assessments within treatment arm",
+      "endpointDefinition": "Modified WHO grade 3 or 4 oral mucositis from start to end of intensity-modulated radiotherapy",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, p0130, severe oral mucositis",
+        "text": "Severe oral mucositis incidence through IMRT was significantly reduced by avasopasem compared to placebo 54% vs 64% [AVA, 54%, n = 130/241, (95% CI 47·1, 60·6); placebo, 64%, n = 106/166, (95% CI 56·7, 71·4); relative risk = 0·84, p = 0·045, 95% CI 0·71, 1·00; Table 3]."
+      },
+      "context": {
+        "location": "Table 3, primary endpoint, interval at three decimal places",
+        "text": "SOM incidence through IMRT (95% CI) | (N = 130) 54% (47·1, 60·6) | (N = 106) 64% (56·7, 71·4) | (0·84) 16% (0·707, 0·996) | 0·045a"
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "endpointType": "clinical",
+      "id": "roman-som",
+      "endpoint": "Severe oral mucositis",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "assessment": "From first to last radiotherapy fraction, modified WHO grading",
+      "missingData": "Multiple imputation for premature loss of mucositis assessments within treatment arm",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "numerator": 130,
+          "denominator": 241,
+          "percent": 54,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.1,
+            "upper": 60.6
+          }
+        },
+        {
+          "group": "Placebo",
+          "numerator": 106,
+          "denominator": 166,
+          "percent": 64,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56.7,
+            "upper": 71.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, p0130, severe oral mucositis",
+        "text": "Severe oral mucositis incidence through IMRT was significantly reduced by avasopasem compared to placebo 54% vs 64% [AVA, 54%, n = 130/241, (95% CI 47·1, 60·6); placebo, 64%, n = 106/166, (95% CI 56·7, 71·4); relative risk = 0·84, p = 0·045, 95% CI 0·71, 1·00; Table 3]."
+      },
+      "context": {
+        "location": "Methods, p0070, modified WHO grading",
+        "text": "Evaluators assessed OM twice per week during IMRT and weekly for 2 weeks thereafter using WHO criteria: grade 0, no mucositis; grade 1, pain and erythema; grade 2, ulceration, able to eat solid food; grade 3, ulceration, able to only drink liquids; and grade 4, ulceration, inability to eat or drink, requiring tube or parenteral feeding."
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "endpointType": "clinical",
+      "id": "roman-g4",
+      "endpoint": "Grade 4 oral mucositis",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "assessment": "From first to last radiotherapy fraction, modified WHO grading",
+      "missingData": "Multiple imputation for premature loss of mucositis assessments within treatment arm",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "numerator": 58,
+          "denominator": 241,
+          "percent": 24,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.2,
+            "upper": 29.5
+          }
+        },
+        {
+          "group": "Placebo",
+          "numerator": 55,
+          "denominator": 166,
+          "percent": 33,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.5,
+            "upper": 40
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.052,
+        "relation": "equal",
+        "test": "Stratified Cochran-Mantel-Haenszel"
+      },
+      "multiplicity": {
+        "adjusted": true,
+        "method": "Holm-Bonferroni for the three secondary oral mucositis outcomes"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Table 3, grade 4 OM incidence through IMRT",
+        "text": "Grade 4 OM incidence through IMRT (95% CI) | (N = 58) 24% (18·2, 29·5) | (N = 55) 33% (25·5, 40·0) | 27% | 0·052"
+      },
+      "context": {
+        "location": "Table 3, arm headings",
+        "text": "| AVA | PBO | AVA vs PBO\n(N = 241) | (N = 166) | Relative Δ | p value"
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "endpointType": "clinical",
+      "id": "roman-duration",
+      "endpoint": "Duration of severe oral mucositis",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "measure": "Days with severe oral mucositis",
+      "measureUnit": "days",
+      "timepoint": "Through two weeks after radiotherapy, including zeros for patients without severe mucositis",
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "n": 241,
+          "summary": {
+            "value": 8,
+            "statistic": "median"
+          }
+        },
+        {
+          "group": "Placebo",
+          "n": 166,
+          "summary": {
+            "value": 18,
+            "statistic": "median"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, p0135, days of severe mucositis",
+        "text": "There was significant reduction in SOM duration (56% reduction in median, AVA 8 vs placebo 18 days, median difference = 10 days; n = 241 and n = 166; 27% in LSM, 13·7 (95% CI 11·1, 16·2) vs 18·7 days (95% CI 16·0, 21·5), LSM difference = 5·1 days, p = 0·002, 95% CI 1·8, 8·4)."
+      },
+      "context": {
+        "location": "Table 3, footnote d",
+        "text": "Days (duration) of SOM was calculated using the full ITT population. Patients who did not develop SOM (or grade 4 SOM) were assigned a value of 0 days."
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "roman-hypotension",
+      "endpoint": "Grade 3 or higher hypotension",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "denominator": 241,
+          "percent": 3
+        },
+        {
+          "group": "Placebo",
+          "denominator": 166,
+          "percent": 4
+        }
+      ],
+      "assessment": "Reported during ROMAN safety monitoring, CTCAE v5",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, safety, Hypotension",
+        "text": "Incidences of all-grade hypotension (23% vs 19%, avasopasem vs placebo) and dizziness (28% vs 23%) were increased, but grade 3+ hypotension (3% vs 4%) was similar and grade 3+ dizziness occurred rarely."
+      },
+      "context": {
+        "location": "Results, p0120, Fig. 1",
+        "text": "Twenty patients were randomized but never received avasopasem or placebo, and 28 were excluded per discussion with FDA because of administrative suspension of dosing, leaving a primary ITT safety/efficacy population of 407 (241 avasopasem/166 placebo, Fig. 1)."
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "roman-syncope",
+      "endpoint": "Grade 3 or higher syncope",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "denominator": 241,
+          "percent": 5
+        },
+        {
+          "group": "Placebo",
+          "denominator": 166,
+          "percent": 3
+        }
+      ],
+      "assessment": "Reported during ROMAN safety monitoring, CTCAE v5",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, safety, Syncope",
+        "text": "Grade 3+ syncope (5% vs 3%) and pulmonary embolism (3% vs 1%) were slightly increased with avasopasem."
+      },
+      "context": {
+        "location": "Results, p0120, Fig. 1",
+        "text": "Twenty patients were randomized but never received avasopasem or placebo, and 28 were excluded per discussion with FDA because of administrative suspension of dosing, leaving a primary ITT safety/efficacy population of 407 (241 avasopasem/166 placebo, Fig. 1)."
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "roman-embolism",
+      "endpoint": "Grade 3 or higher pulmonary embolism",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "denominator": 241,
+          "percent": 3
+        },
+        {
+          "group": "Placebo",
+          "denominator": 166,
+          "percent": 1
+        }
+      ],
+      "assessment": "Reported during ROMAN safety monitoring, CTCAE v5",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, safety, Pulmonary embolism",
+        "text": "Grade 3+ syncope (5% vs 3%) and pulmonary embolism (3% vs 1%) were slightly increased with avasopasem."
+      },
+      "context": {
+        "location": "Results, p0120, Fig. 1",
+        "text": "Twenty patients were randomized but never received avasopasem or placebo, and 28 were excluded per discussion with FDA because of administrative suspension of dosing, leaving a primary ITT safety/efficacy population of 407 (241 avasopasem/166 placebo, Fig. 1)."
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "id": "roman-aki",
+      "endpoint": "Grade 3 or higher acute kidney injury",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "denominator": 241,
+          "percent": 1
+        },
+        {
+          "group": "Placebo",
+          "denominator": 166,
+          "percent": 4
+        }
+      ],
+      "assessment": "Reported during ROMAN safety monitoring, CTCAE v5",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, safety, Acute kidney injury",
+        "text": "Specifically, acute kidney injury (2% vs 8%; grade 3 + 1% vs 4%), hypomagnesemia (20% vs 33%; grade 3 + 3·3% vs 5·4%), and increased creatinine (16% vs 21%; grade 3 + 1·2% vs 2·4%) were less frequent for avasopasem, as was tinnitus (29% vs 37%)."
+      },
+      "context": {
+        "location": "Results, p0120, Fig. 1",
+        "text": "Twenty patients were randomized but never received avasopasem or placebo, and 28 were excluded per discussion with FDA because of administrative suspension of dosing, leaving a primary ITT safety/efficacy population of 407 (241 avasopasem/166 placebo, Fig. 1)."
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "endpointType": "clinical",
+      "id": "roman-os-1y",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "percent": 95,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 91,
+            "upper": 97
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 97,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 93,
+            "upper": 99
+          }
+        }
+      ],
+      "timeOrigin": "post-treatment",
+      "analysis": "secondary",
+      "maturity": {
+        "note": "Post-IMRT follow-up landmark. The study was powered for oral mucositis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, p0170, survival follow-up",
+        "text": "Overall survival at one year was 95% (95% CI: 91–97) in the avasopasem arm vs 97% (95% CI: 93–99) in the placebo arm."
+      },
+      "context": {
+        "location": "Methods, p0090, follow-up schedule. See also protocol mmc2, p 77, note 22",
+        "text": "Following treatment, patients entered follow-up in which tumor progression, survival, and renal function were assessed every 3 months during the first year, and survival was assessed every 4 months during the second year."
+      }
+    },
+    {
+      "population": "ROMAN, locally advanced oral cavity or oropharyngeal squamous carcinoma receiving IMRT plus cisplatin",
+      "cohort": "roman-analysis",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "endpointType": "clinical",
+      "id": "roman-os-2y",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Avasopasem manganese",
+          "percent": 89,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 84,
+            "upper": 93
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 93,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 88,
+            "upper": 96
+          }
+        }
+      ],
+      "timeOrigin": "post-treatment",
+      "analysis": "secondary",
+      "maturity": {
+        "note": "Post-IMRT follow-up landmark. The study was powered for oral mucositis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12538942/",
+        "location": "Results, p0170, survival follow-up",
+        "text": "Follow-up for overall survival through 2 years showed statistically similar outcomes between arms 89% (95% CI: 84–93) vs 93% (95% CI: 88–96)."
+      },
+      "context": {
+        "location": "Methods, p0090, follow-up schedule. See also protocol mmc2, p 77, note 22",
+        "text": "Following treatment, patients entered follow-up in which tumor progression, survival, and renal function were assessed every 3 months during the first year, and survival was assessed every 4 months during the second year."
+      }
+    }
+  ]
+}

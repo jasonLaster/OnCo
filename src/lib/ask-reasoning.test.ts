@@ -324,7 +324,9 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
   const html = (card: ReasoningCard) => renderToStaticMarkup(createElement(AskReasoningCard, { card }));
 
   it("1. a metastatic claim never answers a question about early disease, pregnancy or fertility", () => {
-    expect(ask("Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?", "side-effects")).toBeUndefined();
+    // POSITIVE (Wave 10H) now models endocrine interruption for pregnancy in early HR+ breast cancer — it must never surface a metastatic claim.
+    const pos = ask("Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?", "side-effects");
+    for (const c of [...(pos?.claims ?? []), ...(pos?.optionClaims ?? [])]) expect(metastaticOnly(c.phase), c.id).toBe(false);
     for (const q of [
       "Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?",
       "Can I have a baby after early breast cancer and endocrine therapy?",
@@ -531,8 +533,8 @@ describe("Wave 9C: procedures, schedules and biomarkers, with no drug and no tri
     expect(ask("Did acting on ctDNA in ATEMPT 2.0 improve outcomes in TNBC?")).toBeUndefined();
     // "boost" is a radiotherapy boost only beside the words for radiotherapy.
     expect(ask("Does vitamin D boost survival in breast cancer?")).toBeUndefined();
-    // Two topics, no claim about both (endocrine interruption and pregnancy): not answered by a claim about one.
-    expect(ask("Is it safe to interrupt endocrine therapy to become pregnant after breast cancer?")).toBeUndefined();
+    // Two topics, no claim about both (nipple-sparing mastectomy and ctDNA): not answered by a claim about only one.
+    expect(ask("Does nipple-sparing mastectomy affect ctDNA clearance in breast cancer?")).toBeUndefined();
   });
 
   it("every claim shown for a topic carries that topic, or one of its family", () => {

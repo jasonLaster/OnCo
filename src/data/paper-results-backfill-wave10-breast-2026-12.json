@@ -1,0 +1,376 @@
+{
+  "32789480": [
+    {
+      "id": "wave10h-pattern-dfs",
+      "cohort": "wave10h-pattern-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Women with operable triple-negative breast cancer randomized after definitive surgery",
+      "groupBasis": "assigned-strategy",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "group": "Paclitaxel and carboplatin",
+      "referenceGroup": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 0.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 62 months, DFS time was longer in those assigned to PCb compared with CEF-T (5-year DFS, 86.5% vs 80.3%, hazard ratio [HR] = 0.65; 95% CI, 0.44-0.96; P = .03)."
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 62,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "wave10h-pattern-os",
+      "cohort": "wave10h-pattern-itt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Women with operable triple-negative breast cancer randomized after definitive surgery",
+      "groupBasis": "assigned-strategy",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "group": "Paclitaxel and carboplatin",
+      "referenceGroup": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.22
+      },
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "There was no statistically significant difference in overall survival between the groups (HR = 0.71; 95% CI, 0.42-1.22, P = .22)."
+      },
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "location": "Supplement 2, eMethods",
+        "text": "(OS), defined as the time from randomisation to death with any cause; and toxicity."
+      }
+    },
+    {
+      "id": "wave10h-pattern-dfs-landmark",
+      "cohort": "wave10h-pattern-itt",
+      "kind": "landmark-rate",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "Women with operable triple-negative breast cancer randomized after definitive surgery",
+      "groupBasis": "assigned-strategy",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Paclitaxel and carboplatin",
+          "percent": 86.5
+        },
+        {
+          "group": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
+          "percent": 80.3
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 62 months, DFS time was longer in those assigned to PCb compared with CEF-T (5-year DFS, 86.5% vs 80.3%, hazard ratio [HR] = 0.65; 95% CI, 0.44-0.96; P = .03)."
+      }
+    },
+    {
+      "id": "wave10h-pattern-febrile-neutropenia",
+      "cohort": "wave10h-pattern-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Febrile neutropenia",
+      "endpointType": "safety",
+      "population": "PATTERN participants who received at least one cycle",
+      "groupBasis": "assigned-strategy",
+      "analysisSet": "safety",
+      "assessment": "During chemotherapy",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
+          "percent": 9.4,
+          "numerator": 30,
+          "denominator": 320
+        },
+        {
+          "group": "Paclitaxel and carboplatin",
+          "percent": 0.9,
+          "numerator": 3,
+          "denominator": 322
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement 2, eTable 3",
+        "text": "Febrile neutropaenia 30 (9.4%) 3 (0.9%) <0.001"
+      },
+      "context": {
+        "location": "Supplement 2, eTable 3",
+        "text": "eTable 3. Grade 3 to 4 Treatment-Related Adverse Events Adverse events CEF-T (n=320) PCb (n=322) P"
+      }
+    },
+    {
+      "id": "wave10h-pattern-neuropathy",
+      "cohort": "wave10h-pattern-treated",
+      "kind": "reported-percentage",
+      "endpoint": "Peripheral sensory neuropathy",
+      "endpointType": "safety",
+      "population": "PATTERN participants who received at least one cycle",
+      "groupBasis": "assigned-strategy",
+      "analysisSet": "safety",
+      "assessment": "During chemotherapy",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Cyclophosphamide, epirubicin and fluorouracil followed by docetaxel",
+          "percent": 0.9,
+          "numerator": 3,
+          "denominator": 320
+        },
+        {
+          "group": "Paclitaxel and carboplatin",
+          "percent": 3.7,
+          "numerator": 12,
+          "denominator": 322
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Supplement 2, eTable 3",
+        "text": "Peripheral sensory neuropathy 3 (0.9%) 12 (3.7%) 0.02"
+      },
+      "context": {
+        "location": "Supplement 2, eTable 3",
+        "text": "eTable 3. Grade 3 to 4 Treatment-Related Adverse Events Adverse events CEF-T (n=320) PCb (n=322) P"
+      }
+    },
+    {
+      "id": "wave10h-pattern-dfs-brca-interaction",
+      "cohort": "wave10h-pattern-brca-assessed",
+      "kind": "interaction-test",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "population": "PATTERN participants with known germline BRCA1/2 status",
+      "groupBasis": "assigned-strategy",
+      "analysis": "exploratory",
+      "contrast": "Paclitaxel and carboplatin versus CEF-T",
+      "modifier": "Germline BRCA1/2 variant status",
+      "strata": [
+        "Variant detected",
+        "Variant not detected"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.37,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "text": "with an interaction P value of 0.37, indicating that this difference could be attributed to chance given the small number of participants with BRCA variants (n = 66)."
+      }
+    }
+  ],
+  "36791159": [
+    {
+      "id": "wave10h-prime-local-hr",
+      "cohort": "brt-prime",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Local breast cancer recurrence",
+      "endpointType": "clinical",
+      "population": "Women age 65 years or older with low-risk hormone receptor-positive node-negative cancer on endocrine therapy after conservation",
+      "groupBasis": "assigned-strategy",
+      "timeOrigin": "not-stated",
+      "analysis": "primary",
+      "group": "No radiotherapy",
+      "referenceGroup": "Whole-breast radiotherapy",
+      "estimate": 10.4,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.1,
+        "upper": 26.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "The cumulative incidence of local breast cancer recurrence within 10 years was 9.5% (95% confidence interval [CI], 6.8 to 12.3) in the no-radiotherapy group and 0.9% (95% CI, 0.1 to 1.7) in the radiotherapy group (hazard ratio, 10.4; 95% CI, 4.1 to 26.1; P<0.001)."
+      }
+    }
+  ],
+  "37585627": [
+    {
+      "id": "wave10h-lumina-contralateral",
+      "cohort": "brt-lumina",
+      "kind": "landmark-rate",
+      "endpoint": "Contralateral breast cancer",
+      "endpointType": "clinical",
+      "population": "Women with centrally confirmed luminal A cancer who omitted radiotherapy",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "registration",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 1.9,
+          "confidenceInterval": {
+            "levelPercent": 90,
+            "lower": 1.1,
+            "upper": 3.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Breast cancer occurred in the contralateral breast in 1.9% of the patients (90% CI, 1.1 to 3.2), and recurrence of any type was observed in 2.7% (90% CI, 1.6 to 4.1)."
+      },
+      "context": {
+        "text": "At 5 years after enrollment, recurrence was reported in 2.3% of the patients (90% confidence interval [CI], 1.3 to 3.8; 95% CI, 1.2 to 4.1), a result that met the prespecified boundary."
+      }
+    }
+  ],
+  "37133584": [
+    {
+      "id": "wave10h-positive-safety-events",
+      "cohort": "bsurv-positive",
+      "kind": "event-count",
+      "endpoint": "Breast cancer events at the prespecified safety assessment",
+      "endpointType": "clinical",
+      "population": "POSITIVE participants attempting pregnancy after stopping endocrine therapy temporarily",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Temporary endocrine interruption",
+          "events": 44
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At 1638 patient-years of follow-up (median follow-up, 41 months), 44 patients had a breast cancer event, a result that did not exceed the safety threshold."
+      },
+      "context": {
+        "text": "The prespecified safety threshold was the occurrence of 46 breast cancer events during this period."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 41,
+        "unit": "months"
+      }
+    }
+  ],
+  "31161975": [
+    {
+      "id": "wave10h-bcsc-biopsy-by-examination",
+      "cohort": "bsurv-bcsc",
+      "kind": "reported-percentage",
+      "endpoint": "Biopsy after a surveillance imaging examination",
+      "endpointType": "clinical",
+      "population": "Surveillance imaging examinations in women with prior breast cancer in the Breast Cancer Surveillance Consortium",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Per surveillance imaging examination",
+      "groups": [
+        {
+          "group": "Breast MRI",
+          "percent": 10.1,
+          "numerator": 253,
+          "denominator": 2506,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.9,
+            "upper": 11.3
+          }
+        },
+        {
+          "group": "Mammography",
+          "percent": 4.0,
+          "numerator": 1343,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 4.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "Raw performance measures for breast MRI versus mammography were as follows, respectively: cancer detection rates, 10.8 (95% confidence interval [CI]: 6.7, 14.8) versus 8.2 (95% CI: 7.3, 9.2) per 1000 examinations; sensitivity, 61.4% (27 of 44; 95% CI: 46.5%, 76.2%) versus 70.3% (279 of 397; 95% CI: 65.8%, 74.8%); and biopsy rate, 10.1% (253 of 2506; 95% CI: 8.9%, 11.3%) versus 4.0% (1343 of 33 938; 95% CI: 3.7%, 4.2%)."
+      }
+    }
+  ],
+  "32275467": [
+    {
+      "id": "wave10h-cbcsg010-ddfs",
+      "cohort": "cbcsg010-mitt",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "population": "Women with early triple-negative breast cancer treated after upfront surgery in CBCSG010",
+      "groupBasis": "assigned-strategy",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "group": "Capecitabine regimen",
+      "referenceGroup": "Fluorouracil regimen",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 1.0
+      },
+      "hypothesisTest": {
+        "pValue": 0.048,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "text": "For secondary end points, treatment with capecitabine was associated with improvement in 5-year RFS (89.5%) compared with control (83.1%; HR, 0.59; 95% CI, 0.38 to 0.93; P = .02) and in 5-year DDFS (89.8% v 84.2%; HR, 0.63; 95% CI, 0.39 to 1.0; P = .048)."
+      },
+      "analysisSet": "modified-intention-to-treat"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
 import { absenceClaims } from "./claims-absence";
+import { regulatoryClaims } from "./claims-regulatory";
 import {
   anyFirst, fitFirst, fitIntactFirst, olderFirst, olderIntactFirst, olderIntactMutatedFirst, olderIntactUnmutatedFirst, olderTp53First,
   olderUnmutatedFirst, postBtk, relapsedBtkNaive, relapsedBtkNaiveTp53, relapsedVenetoclaxNaive, relapsedVenetoclaxNaiveTp53,
@@ -115,7 +116,7 @@ export const claims: ClaimInput[] = [
     evidence: [line("sequoia-c-neutropenia-2022", {}, undefined, "rate-description"), line("sequoia-c-ae-death-2022", {}, sameAnalysis, "rate-description")],
   },
   {
-    id: "cll-sequoia-af", kind: "safety", situation: olderIntactFirst, intervention: arms.sequoiaSingle.intervention, comparator: [],
+    id: "cll-sequoia-af", kind: "safety", situation: olderFirst, intervention: arms.sequoiaSingle.intervention, comparator: [],
     statement: "The rate of atrial fibrillation in zanubrutinib-treated patients was 7.1% at 61.2 months of follow-up.",
     outcome: { endpoint: ae },
     evidence: [line("sequoia-af-2025", {}, undefined, "rate-description")],
@@ -245,5 +246,6 @@ export const claims: ClaimInput[] = [
     "Grade 3 or higher tumour lysis syndrome occurred in 1% with pirtobrutinib added and 4% with venetoclax plus rituximab, grade 3 or higher adverse events in 79% and 73%, and atrial fibrillation or flutter in 3% in each group.",
     line("bruin-322-tls-2026", {}, undefined, "rate-description"), line("bruin-322-ae-grade3-2026", {}, sameAnalysis, "rate-description"), line("bruin-322-af-2026", { endpoint: "Atrial fibrillation or flutter is one of the cardiac events within the adverse events." }, sameAnalysis, "rate-description")),
 
+  ...regulatoryClaims,
   ...absenceClaims,
 ];

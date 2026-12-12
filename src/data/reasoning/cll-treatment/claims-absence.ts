@@ -63,4 +63,17 @@ export const absenceClaims: ClaimInput[] = [
         "The two records are BRUIN CLL-322, where pirtobrutinib is added to venetoclax with rituximab, and the four-year MURANO report, which compares venetoclax with rituximab against bendamustine with rituximab."),
     ],
   },
+  {
+    id: "cll-no-randomised-double-exposed", kind: "absence", situation: { ...relapsed, cllPriorTargeted: ["btk-inhibitor-and-venetoclax-exposed"] },
+    intervention: [{ kind: "strategy", id: "any-treatment-after-btk-inhibitor-and-venetoclax" }], comparator: [{ kind: "strategy", id: "investigator-choice-after-btk-inhibitor-and-venetoclax" }],
+    statement: "These searches found no completed randomised comparison of treatments in chronic lymphocytic leukaemia after both a BTK inhibitor and venetoclax. No option here applies to that situation, and the evidence cited for neighbouring groups does not cover it.",
+    searches: [
+      registry({ "query.term": "(prior OR previously) AND venetoclax AND (BTK OR ibrutinib OR acalabrutinib OR zanubrutinib) AND (refractory OR relapsed)" }, 6,
+        "None of the six records, read by title and eligibility, compares treatments in people given both drug classes. The three first-line trials are CLL13 (NCT02950051), CLL17 (NCT04608318) and GLOW (NCT02910583). NCT05091424 requires progression on a BTK inhibitor and excludes venetoclax in the previous twelve months. NCT06708897 has a part for people given a BTK inhibitor and venetoclax, but its title names one new drug and no comparator, and NCT07014917 concerns first-line venetoclax with acalabrutinib."),
+      registry({ "query.intr": "pirtobrutinib OR lisocabtagene maraleucel OR liso-cel" }, 11,
+        "The one record that requires both a BTK inhibitor and venetoclax before randomisation, a trial of lisocabtagene maraleucel against investigator's choice (NCT06205290), is withdrawn. The trials that require a covalent BTK inhibitor (NCT04666038, NCT06973187, NCT07516093, NCT07342478, NCT06588478) do not, in the criteria read, require earlier venetoclax. NCT04965493 is BRUIN CLL-322, which compares pirtobrutinib added to venetoclax with rituximab against venetoclax with rituximab. The other four concern, by title, Richter transformation, advanced blood cancers, untreated disease, or pirtobrutinib against ibrutinib."),
+      pubmed('(venetoclax[tiab] AND (ibrutinib[tiab] OR acalabrutinib[tiab] OR zanubrutinib[tiab] OR "BTK inhibitor"[tiab])) AND (double-refractory[tiab] OR "double exposed"[tiab] OR "double-exposed"[tiab] OR "double refractory"[tiab] OR "BTK inhibitor and venetoclax"[tiab] OR "BTKi and BCL2i"[tiab]) AND (chronic lymphocytic leukemia[tiab] OR CLL[tiab])', 0,
+        "No randomised trial report was found for this population."),
+    ],
+  },
 ];

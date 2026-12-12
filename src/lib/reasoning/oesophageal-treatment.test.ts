@@ -112,7 +112,8 @@ describe("oesophageal and junction cancer", () => {
     expect(reasoningSlices.find(s => s.slice === "oesophageal-treatment")?.decisionIds).toEqual([model.id]);
     const ids = Object.values(results).flat().map(r => r.id).sort();
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
-    expect(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).sort()).toEqual(ids);
+    // A null stratum is cited a second time, as a disputing line under the positive claim, so the set is compared.
+    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
     for (const input of g.inputs.filter(i => i.use === model.id)) expect(g.inputStanding(input).verdict, input.id).toBe("traceable");
     for (const p of papers.entities) {
       if (p.kind !== "paper") continue;

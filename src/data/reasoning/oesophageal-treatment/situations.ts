@@ -16,6 +16,10 @@ export const first: Situation = {
 };
 export const escc: Situation = { ...first, oesophagealHistology: ["squamous"] };
 export const high: Situation = { ...first, oesophagealCps: ["10-or-more"] };
+// Any histology with a combined positive score of 1 or more, the US label's threshold, and advanced adenocarcinoma with a
+// score of 10 or more, the group KEYNOTE-590 reports across histologies and the EU authorisation and NICE cover.
+export const cpsOne: Situation = { ...first, oesophagealCps: ["1-to-9", "10-or-more"] };
+export const highAdeno: Situation = { ...high, oesophagealHistology: ["adenocarcinoma"] };
 export const highSq: Situation = { ...escc, oesophagealCps: high.oesophagealCps };
 export const positiveSq: Situation = { ...escc, oesophagealCps: ["1-to-9", "10-or-more"] };
 export const lowSq: Situation = { ...escc, oesophagealCps: ["below-1"] };

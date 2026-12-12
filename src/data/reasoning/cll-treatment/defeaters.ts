@@ -6,6 +6,24 @@ const glowCardiac = {
   text: "The GLOW trial of ibrutinib plus the Bcl-2 inhibitor venetoclax as the first-line, fixed-duration treatment of CLL in elderly patients reported a number of cardiac and sudden deaths; these have been cited by many to downplay the otherwise unprecedented efficacy of this treatment.",
 };
 
+const glowEligibility = {
+  label: "ClinicalTrials.gov NCT03462719 (GLOW), exclusion criteria", checkedOn: "2026-12-11",
+  url: "https://clinicaltrials.gov/study/NCT03462719",
+  text: "Presence of deletion of the short arm of chromosome 17 (del17p) or known TP53 mutation",
+};
+const alpineEligibility = {
+  label: "ClinicalTrials.gov NCT03734016 (ALPINE), exclusion criteria", checkedOn: "2026-12-11",
+  url: "https://clinicaltrials.gov/study/NCT03734016",
+  text: "Prior treatment with a (Burton's Kinase) BTK inhibitor",
+};
+const cll13Comparator = {
+  label: "ClinicalTrials.gov NCT02950051 (CLL13), standard chemoimmunotherapy arm", checkedOn: "2026-12-11",
+  url: "https://clinicaltrials.gov/study/NCT02950051",
+  text: "Patients older than 65 years: 6 cycles (q28d) of Bendamustine + Rituximab (BR)",
+};
+const cll13Statement = (what: string) =>
+  `CLL13's control arm was fludarabine, cyclophosphamide and rituximab for patients up to a set age and bendamustine with rituximab for older patients, and the reports pool them as chemoimmunotherapy. The ${what} therefore compares against a mixed control, and it does not isolate the comparison with fludarabine, cyclophosphamide and rituximab alone.`;
+
 export const defeaters: Defeater[] = [
   {
     id: "cll-glow-cardiac-deaths", kind: "undercutting", status: "open", target: { claim: "cll-glow-safety" },
@@ -71,5 +89,40 @@ export const defeaters: Defeater[] = [
     id: "cll-bruin-322-venetoclax-control", kind: "undercutting", status: "residual", target: { claim: "cll-bruin-322-pfs" },
     statement: "BRUIN CLL-322 compares pirtobrutinib added to venetoclax with rituximab against venetoclax with rituximab, not against a continuous BTK inhibitor. It does not show that the three-drug regimen is better than continuing a BTK inhibitor.",
     basis: { result: "cll-bruin-322-pfs-hr-2026" },
+  },
+  {
+    id: "cll-glow-tp53-excluded", kind: "undermining", status: "residual", target: { claim: "cll-glow-pfs" },
+    statement: "GLOW excluded people with deletion 17p or a known TP53 mutation, so the progression-free survival advantage over chlorambucil with obinutuzumab does not describe them. It is read here as covering older or comorbid patients with intact TP53 only.",
+    basis: { quote: glowEligibility },
+  },
+  {
+    id: "cll-glow-os-tp53-excluded", kind: "undermining", status: "residual", target: { claim: "cll-glow-os" },
+    statement: "GLOW excluded people with deletion 17p or a known TP53 mutation, so the overall survival estimate does not describe them either.",
+    basis: { quote: glowEligibility },
+  },
+  {
+    id: "cll-alpine-venetoclax-exposed", kind: "undermining", status: "open", target: { claim: "cll-alpine-pfs" },
+    statement: "ALPINE excluded patients previously given a BTK inhibitor, and the registry criteria read here neither exclude nor require earlier venetoclax, so the share of venetoclax-exposed patients is not known from the sources read. The estimate against ibrutinib is therefore indirect for people whose disease returned after venetoclax, and it says nothing about people who had received both a BTK inhibitor and venetoclax.",
+    basis: { quote: alpineEligibility },
+  },
+  {
+    id: "cll-alpine-cardiac-venetoclax-exposed", kind: "undermining", status: "open", target: { claim: "cll-alpine-cardiac" },
+    statement: "The cardiac comparison comes from ALPINE, which excluded a previous BTK inhibitor and whose registry criteria neither exclude nor require earlier venetoclax. It is indirect for venetoclax-exposed patients and does not measure first-line risk.",
+    basis: { quote: alpineEligibility },
+  },
+  {
+    id: "cll-elevate-rr-af-relapsed-only", kind: "undermining", status: "residual", target: { claim: "cll-elevate-rr-af" },
+    statement: "The atrial fibrillation comparison comes from relapsed or refractory disease with del(17p) or del(11q), not from people starting treatment. It is cited against first-line ibrutinib as indirect evidence only, and no first-line comparison of cardiac events was read here.",
+    basis: { result: "cll-elevate-rr-af-2021" },
+  },
+  {
+    id: "cll-cll13-comparator-mixed-gv", kind: "undercutting", status: "residual", target: { claim: "cll-cll13-gv-pfs" },
+    statement: cll13Statement("venetoclax with obinutuzumab estimate"),
+    basis: { quote: cll13Comparator },
+  },
+  {
+    id: "cll-cll13-comparator-mixed-giv", kind: "undercutting", status: "residual", target: { claim: "cll-cll13-giv-pfs" },
+    statement: cll13Statement("triplet estimate"),
+    basis: { quote: cll13Comparator },
   },
 ];

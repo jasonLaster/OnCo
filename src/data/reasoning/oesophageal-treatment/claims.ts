@@ -2,6 +2,7 @@ import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
 import { absenceClaims } from "./claims-absence";
+import { regulatoryClaims } from "./claims-regulatory";
 import { adeno, escc, first, high, highSq, lowSq, peri, positiveSq, residual, squamous, stained, tap } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
@@ -15,6 +16,9 @@ const landmark = (id: string) => line(id, "randomized-comparison", {}, "Survival
 const exploratory = { analysis: "This extended analysis was exploratory. Its nominal test adds no independent confirmation." };
 const interim = { immature: "This was an interim analysis that crossed the trial's planned superiority boundary." };
 const subgroup = { subgroup: "The report does not establish that this subgroup analysis was planned in advance." };
+// A stratum of the same randomised participants whose interval includes no difference, cited against the pooled claim.
+const dispute = (id: string, notes: Notes): Line =>
+  ({ ...line(id, "randomized-subgroup", notes), direction: "disputes", overlapNote: "A subgroup of the same randomised participants. Its interval includes no difference." });
 const postHoc = { analysis: "The tumour area analysis was exploratory.", subgroup: "The subgroup was defined post hoc." };
 const imprecise = { imprecise: "The interval includes no difference and allows both benefit and harm." };
 const os = "overall-survival";
@@ -64,9 +68,10 @@ export const claims: ClaimInput[] = [
   claim("adj", residual, stop, "adj-stop", "Treatment-related events led to stopping nivolumab in 9% and placebo in 3%."),
 
   claim("key", first, os, "key-os", "Across tumour types, five-year survival was 10.6% with pembrolizumab plus chemotherapy and 3.0% with placebo plus chemotherapy.",
-    line("key-os"), landmark("key-five"), prior("key-initial", false, interim)),
+    line("key-os"), landmark("key-five"), prior("key-initial", false, interim), dispute("key-low-os", { ...subgroup, ...imprecise })),
   claim("key", first, pfs, "key-pfs", "Pembrolizumab prolonged progression-free survival across the trial (hazard ratio 0.64).", line("key-pfs"), prior("key-pfs-initial")),
-  claim("key", escc, os, "key-sq-os", "In squamous cancer, pembrolizumab added to chemotherapy improved survival at the initial analysis (hazard ratio 0.72).", sub("key-sq-os", interim)),
+  claim("key", escc, os, "key-sq-os", "In squamous cancer, pembrolizumab added to chemotherapy improved survival at the initial analysis (hazard ratio 0.72).",
+    sub("key-sq-os", interim), dispute("key-low-os", { ...subgroup, ...imprecise })),
   claim("key", escc, pfs, "key-sq-pfs", "Pembrolizumab delayed progression or death in squamous cancer (hazard ratio 0.65).", sub("key-sq-pfs")),
   claim("key", high, os, "key-high-os", "Across tumour types with a combined positive score of at least ten, survival favoured adding pembrolizumab (hazard ratio 0.62).", sub("key-high-os", interim)),
   claim("key", high, pfs, "key-high-pfs", "With a combined positive score of at least ten, pembrolizumab delayed progression or death across tumour types (hazard ratio 0.51).", sub("key-high-pfs")),
@@ -99,5 +104,6 @@ export const claims: ClaimInput[] = [
   claim("rat", tap, os, "rat-tap-os", "In the subgroup with tumour area positivity of at least five percent, survival favoured adding tislelizumab (hazard ratio 0.61).", sub("rat-tap-os", postHoc)),
   claim("rat", tap, pfs, "rat-tap-pfs", "The same subgroup had longer progression-free survival with tislelizumab (hazard ratio 0.50).", sub("rat-tap-pfs", postHoc)),
   claim("rat", tap, ae, "rat-tap-ae", "In this subgroup, severe treatment-related events occurred in 70.2% with tislelizumab and 66.5% with placebo alongside chemotherapy."),
+  ...regulatoryClaims,
   ...absenceClaims,
 ];

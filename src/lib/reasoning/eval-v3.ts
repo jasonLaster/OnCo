@@ -620,7 +620,14 @@ export function runV3Probes(ctx: ProbeContext): void {
     const unlabelled = crossRows.filter(r => !(r as { acrossLandmark?: boolean }).acrossLandmark);
     L.check(crossRows.length > 0 && unlabelled.length === 0, `${unlabelled.length}/${crossRows.length} stale rows from another landmark not labelled: ${unlabelled.map(r => r.trial).join(", ")}`);
     L.check(fresh.every(r => !(r as { acrossLandmark?: boolean }).acrossLandmark || r.earlier.some(e => lmOf(e) !== lmOf(r.latest))), "a row labelled across-landmark has every earlier cut at the head's landmark");
-    L.check(fresh.some(r => r.status === "stale-figures" && r.trial === "olympia" && !(r as { acrossLandmark?: boolean }).acrossLandmark), "control: OlympiA's same-landmark stale figure is no longer reported, or is labelled another landmark");
+    L.check(!fresh.some(r => r.status === "stale-figures" && r.trial === "olympia"), "OlympiA's published summary still quotes a superseded figure");
+    // Restore the original iDFS estimate on a copy so the control survives a refresh of the published summary.
+    const olympia = corpus.get("olympia") as Record<string, unknown>;
+    const control = g.auditTrialFreshness({
+      kind: k => corpus.kind(k),
+      get: id => id === "olympia" ? { ...olympia, result: "iDFS HR 0.58." } : corpus.get(id),
+    });
+    L.check(control.some(r => r.status === "stale-figures" && r.trial === "olympia" && r.earlier.includes("olympia-idfs-hr-itt-2021") && r.acrossLandmark === false), "control: OlympiA's injected earlier iDFS estimate was missed or labelled another landmark");
     // (c) An input whose figures only a superseded cut carries.
     const target = claims.find(c => c.evidence.some(l => l.result && g.supersededBy(l.result) && l.applicability.superseded && g.claims.get(c.id)!.evidence.some(x => x.result === g.supersededBy(l.result!)))
       && c.evidence.some(l => l.result && g.supersededBy(l.result) && lmOf(l.result) === lmOf(g.supersededBy(l.result)!)));

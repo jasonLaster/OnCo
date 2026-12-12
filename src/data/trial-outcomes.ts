@@ -137,9 +137,10 @@ const RAW: Record<string, TrialOutcomeIn> = {
     enrolledBasis: "randomised",
     enrolledNote: "The 2026 primary publication reports 1836 randomised participants; registry total and reported analysis populations are distinct.",
     outcomes: [
-      { endpoint: "Invasive disease-free survival at 3 years", primary: true, unit: "%", arms: [{ name: "Olaparib", n: 921, value: 85.9 }, { name: "Placebo", n: 915, value: 77.1 }], hr: 0.58, ci: [0.41, 0.82], p: "<0.001", source: nejm("NEJMoa2105215") },
-      { endpoint: "Overall survival at 4 years", unit: "%", arms: [{ name: "Olaparib", value: 89.8 }, { name: "Placebo", value: 86.4 }], hr: 0.68, ci: [0.47, 0.97], p: "0.009", source: "https://www.annalsofoncology.org/article/S0923-7534(22)04165-7/fulltext" },
+      { endpoint: "Invasive disease-free survival at 6 years", primary: true, unit: "%", arms: [{ name: "Olaparib", n: 921, value: 79.6 }, { name: "Placebo", n: 915, value: 70.3 }], hr: 0.65, ci: [0.53, 0.78], source: "https://pubmed.ncbi.nlm.nih.gov/42636977/" },
       { endpoint: "Overall survival at 6 years", unit: "%", arms: [{ name: "Olaparib", value: 87.5 }, { name: "Placebo", value: 83.2 }], hr: 0.72, ci: [0.56, 0.93], source: "https://doi.org/10.1016/j.annonc.2026.08.002" },
+      { endpoint: "Invasive disease-free survival at 3 years", unit: "%", arms: [{ name: "Olaparib", n: 921, value: 85.9 }, { name: "Placebo", n: 915, value: 77.1 }], hr: 0.58, ci: [0.41, 0.82], p: "<0.001", source: nejm("NEJMoa2105215") },
+      { endpoint: "Overall survival at 4 years", unit: "%", arms: [{ name: "Olaparib", value: 89.8 }, { name: "Placebo", value: 86.4 }], hr: 0.68, ci: [0.47, 0.97], p: "0.009", source: "https://www.annalsofoncology.org/article/S0923-7534(22)04165-7/fulltext" },
     ],
     replication: "Single pivotal adjuvant trial with a sustained OS benefit at 6 years; consistent with the metastatic-setting PFS benefit of olaparib (OlympiAD) and talazoparib (EMBRACA).",
   },
@@ -149,7 +150,8 @@ const RAW: Record<string, TrialOutcomeIn> = {
     enrolled: 524,
     outcomes: [
       { endpoint: "Progression-free survival (BICR)", primary: true, unit: "months", arms: [{ name: "Trastuzumab deruxtecan", n: 261, value: 28.8 }, { name: "Trastuzumab emtansine", n: 263, value: 6.8 }], hr: 0.33, ci: [0.26, 0.43], p: "<0.0001", source: "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(22)02420-5/fulltext" },
-      { endpoint: "Overall survival", unit: "months", arms: [{ name: "Trastuzumab deruxtecan", value: 52.6 }, { name: "Trastuzumab emtansine", value: 42.7 }], hr: 0.73, ci: [0.56, 0.94], source: ct("NCT03529110") },
+      { endpoint: "Overall survival (long-term follow-up)", unit: "months", arms: [{ name: "Trastuzumab deruxtecan", value: 52.6 }, { name: "Trastuzumab emtansine", value: 42.7 }], hr: 0.73, ci: [0.56, 0.94], source: "https://pubmed.ncbi.nlm.nih.gov/38825627/" },
+      { endpoint: "Progression-free survival (investigator assessment, long-term follow-up)", unit: "months", arms: [{ name: "Trastuzumab deruxtecan", value: 29.0 }, { name: "Trastuzumab emtansine", value: 7.2 }], hr: 0.30, ci: [0.24, 0.38], source: "https://pubmed.ncbi.nlm.nih.gov/38825627/" },
       { endpoint: "Objective response rate", unit: "%", arms: [{ name: "Trastuzumab deruxtecan", value: 78.5 }, { name: "Trastuzumab emtansine", value: 35.0 }], source: nejm("NEJMoa2115022") },
     ],
     replication: "Head-to-head ADC trial; consistent with the single-arm DESTINY-Breast01 (ORR 61%) and with DESTINY-Breast02 versus treatment of physician's choice.",
@@ -192,7 +194,9 @@ const RAW: Record<string, TrialOutcomeIn> = {
   natalee: {
     enrolled: 5101,
     outcomes: [
-      { endpoint: "Invasive disease-free survival at 3 years", primary: true, unit: "%", arms: [{ name: "Ribociclib + NSAI", n: 2549, value: 90.4 }, { name: "NSAI alone", n: 2552, value: 87.1 }], hr: 0.75, ci: [0.62, 0.91], p: "0.003", source: nejm("NEJMoa2305488") },
+      { endpoint: "Invasive disease-free survival (6-year update)", primary: true, arms: [{ name: "Ribociclib + NSAI", n: 2549 }, { name: "NSAI alone", n: 2552 }], hr: 0.741, ci: [0.646, 0.849], p: "<0.0001 (nominal, one-sided)", source: "https://pubmed.ncbi.nlm.nih.gov/42918423/" },
+      { endpoint: "Overall survival (descriptive 6-year analysis)", arms: [{ name: "Ribociclib + NSAI" }, { name: "NSAI alone" }], hr: 0.809, ci: [0.661, 0.989], p: "0.019 (nominal, one-sided)", source: "https://pubmed.ncbi.nlm.nih.gov/42918423/" },
+      { endpoint: "Invasive disease-free survival at 3 years", unit: "%", arms: [{ name: "Ribociclib + NSAI", n: 2549, value: 90.4 }, { name: "NSAI alone", n: 2552, value: 87.1 }], hr: 0.75, ci: [0.62, 0.91], p: "0.003", source: nejm("NEJMoa2305488") },
       { endpoint: "Invasive disease-free survival at 4 years", unit: "%", arms: [{ name: "Ribociclib + NSAI", value: 88.5 }, { name: "NSAI alone", value: 83.6 }], hr: 0.715, ci: [0.609, 0.840], source: ct("NCT03701334") },
     ],
     replication: "Consistent with monarchE (abemaciclib) in a broader, lower-risk population; PALLAS and PENELOPE-B (palbociclib) were negative, so the effect is not a uniform class effect.",
@@ -200,7 +204,9 @@ const RAW: Record<string, TrialOutcomeIn> = {
   monarche: {
     enrolled: 5637,
     outcomes: [
-      { endpoint: "Invasive disease-free survival at 2 years", primary: true, unit: "%", arms: [{ name: "Abemaciclib + endocrine therapy", n: 2808, value: 92.2 }, { name: "Endocrine therapy alone", n: 2829, value: 88.7 }], hr: 0.75, ci: [0.60, 0.93], p: "0.01", source: "https://ascopubs.org/doi/10.1200/JCO.20.02514" },
+      { endpoint: "Invasive disease-free survival at 7 years", primary: true, unit: "%", arms: [{ name: "Abemaciclib + endocrine therapy", n: 2808, value: 77.4 }, { name: "Endocrine therapy alone", n: 2829, value: 70.9 }], hr: 0.734, ci: [0.657, 0.82], source: "https://pubmed.ncbi.nlm.nih.gov/41110697/" },
+      { endpoint: "Overall survival at 7 years", unit: "%", arms: [{ name: "Abemaciclib + endocrine therapy", value: 86.8 }, { name: "Endocrine therapy alone", value: 85.0 }], hr: 0.842, ci: [0.722, 0.981], p: "0.027", source: "https://pubmed.ncbi.nlm.nih.gov/41110697/" },
+      { endpoint: "Invasive disease-free survival at 2 years", unit: "%", arms: [{ name: "Abemaciclib + endocrine therapy", n: 2808, value: 92.2 }, { name: "Endocrine therapy alone", n: 2829, value: 88.7 }], hr: 0.75, ci: [0.60, 0.93], p: "0.01", source: "https://ascopubs.org/doi/10.1200/JCO.20.02514" },
       { endpoint: "Invasive disease-free survival at 5 years", unit: "%", arms: [{ name: "Abemaciclib + endocrine therapy", value: 83.6 }, { name: "Endocrine therapy alone", value: 76.0 }], hr: 0.68, ci: [0.60, 0.77], source: "https://doi.org/10.1200/JCO.23.01994" },
       { endpoint: "Distant relapse-free survival at 5 years", unit: "%", arms: [{ name: "Abemaciclib + endocrine therapy", value: 86.0 }, { name: "Endocrine therapy alone", value: 79.2 }], hr: 0.675, source: "https://doi.org/10.1200/JCO.23.01994" },
     ],
@@ -220,10 +226,11 @@ const RAW: Record<string, TrialOutcomeIn> = {
     enrolled: 682,
     outcomes: [
       { endpoint: "Disease-free survival, stage II to IIIA", primary: true, unit: "months", arms: [{ name: "Osimertinib", n: 233 }, { name: "Placebo", n: 237, value: 19.6 }], hr: 0.17, ci: [0.11, 0.26], p: "<0.001", note: "Median DFS not reached with osimertinib at the primary analysis", source: nejm("NEJMoa2027071") },
-      { endpoint: "Overall survival at 5 years, stage II to IIIA", unit: "%", arms: [{ name: "Osimertinib", value: 85 }, { name: "Placebo", value: 73 }], hr: 0.49, ci: [0.33, 0.73], p: "<0.001", source: nejm("NEJMoa2304594") },
-      { endpoint: "Overall survival at 5 years, stage IB to IIIA", unit: "%", arms: [{ name: "Osimertinib", value: 88 }, { name: "Placebo", value: 78 }], hr: 0.49, ci: [0.34, 0.70], source: nejm("NEJMoa2304594") },
+      { endpoint: "Disease-free survival at 4 years, stage IB to IIIA (exploratory)", unit: "%", arms: [{ name: "Osimertinib", value: 73 }, { name: "Placebo", value: 38 }], hr: 0.27, ci: [0.21, 0.34], source: "https://pubmed.ncbi.nlm.nih.gov/36720083/" },
       { endpoint: "8-year overall survival, stage II to IIIA", unit: "%", arms: [{ name: "Osimertinib", value: 74 }, { name: "Placebo", value: 58 }], hr: 0.53, ci: [0.38, 0.75], note: "Post hoc exploratory update, data cut-off 4 May 2026", source: "https://doi.org/10.1016/j.jtho.2026.104179" },
       { endpoint: "8-year overall survival, stage IB to IIIA", unit: "%", arms: [{ name: "Osimertinib", value: 79 }, { name: "Placebo", value: 64 }], hr: 0.52, ci: [0.39, 0.71], note: "Post hoc exploratory update, data cut-off 4 May 2026", source: "https://doi.org/10.1016/j.jtho.2026.104179" },
+      { endpoint: "Overall survival at 5 years, stage II to IIIA", unit: "%", arms: [{ name: "Osimertinib", value: 85 }, { name: "Placebo", value: 73 }], hr: 0.49, note: "95.03% CI 0.33 to 0.73", p: "<0.001", source: nejm("NEJMoa2304594") },
+      { endpoint: "Overall survival at 5 years, stage IB to IIIA", unit: "%", arms: [{ name: "Osimertinib", value: 88 }, { name: "Placebo", value: 78 }], hr: 0.49, note: "95.03% CI 0.34 to 0.70", source: nejm("NEJMoa2304594") },
     ],
     replication: "Single pivotal adjuvant trial with an OS benefit; consistent with the adjuvant ALK result (ALINA) and with earlier-generation adjuvant EGFR TKI trials that improved DFS.",
   },
@@ -294,11 +301,11 @@ const RAW: Record<string, TrialOutcomeIn> = {
   "ev-302": {
     enrolled: 886,
     outcomes: [
-      { endpoint: "Progression-free survival (BICR)", primary: true, unit: "months", arms: [{ name: "Enfortumab vedotin + pembrolizumab", n: 442, value: 12.5 }, { name: "Platinum + gemcitabine", n: 444, value: 6.3 }], hr: 0.45, ci: [0.38, 0.54], p: "<0.001", source: nejm("NEJMoa2312117") },
-      { endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Enfortumab vedotin + pembrolizumab", value: 31.5 }, { name: "Platinum + gemcitabine", value: 16.1 }], hr: 0.47, ci: [0.38, 0.58], p: "<0.001", source: nejm("NEJMoa2312117") },
-      { endpoint: "Objective response rate", unit: "%", arms: [{ name: "Enfortumab vedotin + pembrolizumab", value: 67.7 }, { name: "Platinum + gemcitabine", value: 44.4 }], source: nejm("NEJMoa2312117") },
+      { endpoint: "Progression-free survival (blinded central review, 2025 update)", primary: true, unit: "months", arms: [{ name: "Enfortumab vedotin + pembrolizumab", n: 442, value: 12.5 }, { name: "Platinum + gemcitabine", n: 444, value: 6.3 }], hr: 0.48, ci: [0.41, 0.57], source: "https://pubmed.ncbi.nlm.nih.gov/40460988/" },
+      { endpoint: "Overall survival (2025 update)", primary: true, unit: "months", arms: [{ name: "Enfortumab vedotin + pembrolizumab", value: 33.8 }, { name: "Platinum + gemcitabine", value: 15.9 }], hr: 0.51, ci: [0.43, 0.61], source: "https://pubmed.ncbi.nlm.nih.gov/40460988/" },
+      { endpoint: "Objective response rate (initial analysis)", unit: "%", arms: [{ name: "Enfortumab vedotin + pembrolizumab", value: 67.7 }, { name: "Platinum + gemcitabine", value: 44.4 }], source: nejm("NEJMoa2312117") },
     ],
-    replication: "Confirms EV-103 (phase 1b/2, ORR 68%); the extended follow-up in 2025 maintained the OS hazard ratio.",
+    replication: "Confirms EV-103 (phase 1b/2, ORR 68%); the extended follow-up in 2025 confirmed longer overall survival.",
   },
   imvigor011: {
     enrolled: 761,
@@ -320,8 +327,9 @@ const RAW: Record<string, TrialOutcomeIn> = {
   psmafore: {
     enrolled: 469,
     outcomes: [
-      { endpoint: "Radiographic progression-free survival", primary: true, unit: "months", arms: [{ name: "177Lu-PSMA-617", n: 234, value: 12.0 }, { name: "ARPI switch", n: 234, value: 5.6 }], hr: 0.41, ci: [0.29, 0.56], p: "<0.0001", source: "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)01653-2/fulltext" },
-      { endpoint: "Overall survival (crossover-adjusted)", unit: "months", arms: [{ name: "177Lu-PSMA-617" }, { name: "ARPI switch" }], hr: 0.59, note: "Unadjusted OS HR 0.98 with 84% crossover from control", source: "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(24)01653-2/fulltext" },
+      { endpoint: "Radiographic progression-free survival (post hoc update)", primary: true, unit: "months", arms: [{ name: "177Lu-PSMA-617", n: 234, value: 11.6 }, { name: "ARPI switch", n: 234, value: 5.59 }], hr: 0.49, ci: [0.39, 0.61], source: "https://pubmed.ncbi.nlm.nih.gov/39293462/" },
+      { endpoint: "Overall survival (intention to treat, final analysis)", unit: "months", arms: [{ name: "177Lu-PSMA-617", value: 24.48 }, { name: "ARPI switch", value: 23.13 }], hr: 0.91, ci: [0.72, 1.14], p: "0.20", source: "https://pubmed.ncbi.nlm.nih.gov/40680993/" },
+      { endpoint: "Overall survival (adjusted for crossover, full IPCW model)", arms: [{ name: "177Lu-PSMA-617", note: "Modelled estimate. The randomised comparison includes patients who switched treatment." }, { name: "ARPI switch" }], hr: 0.59, ci: [0.38, 0.91], source: "https://pubmed.ncbi.nlm.nih.gov/40680993/" },
     ],
     replication: "Confirms VISION in the pre-chemotherapy line; SPLASH (177Lu-PSMA-I&T) showed a smaller rPFS effect and no OS benefit, so agent and setting details matter.",
   },
@@ -409,8 +417,10 @@ const RAW: Record<string, TrialOutcomeIn> = {
   "keynote-671": {
     enrolled: 797,
     outcomes: [
-      { endpoint: "Event-free survival", primary: true, unit: "months", arms: [{ name: "Pembrolizumab + chemotherapy → pembrolizumab", n: 397, value: 47.2 }, { name: "Placebo + chemotherapy → placebo", n: 400, value: 18.3 }], hr: 0.59, ci: [0.48, 0.72], source: nejm("NEJMoa2302983") },
-      { endpoint: "Overall survival at 36 months", primary: true, unit: "%", arms: [{ name: "Pembrolizumab arm", value: 71.3 }, { name: "Placebo arm", value: 64.0 }], hr: 0.72, ci: [0.56, 0.93], p: "0.005", source: "https://doi.org/10.1016/S0140-6736(24)01756-2" },
+      { endpoint: "Event-free survival at 5 years", primary: true, unit: "%", arms: [{ name: "Pembrolizumab + chemotherapy → pembrolizumab", n: 397, value: 49.9 }, { name: "Placebo + chemotherapy → placebo", n: 400, value: 26.5 }], hr: 0.58, ci: [0.48, 0.69], source: "https://pubmed.ncbi.nlm.nih.gov/42628840/" },
+      { endpoint: "Overall survival at 5 years", primary: true, unit: "%", arms: [{ name: "Pembrolizumab + chemotherapy → pembrolizumab", value: 64.6 }, { name: "Placebo + chemotherapy → placebo", value: 53.6 }], hr: 0.74, ci: [0.59, 0.92], source: "https://pubmed.ncbi.nlm.nih.gov/42628840/" },
+      { endpoint: "Event-free survival (second interim analysis)", unit: "months", arms: [{ name: "Pembrolizumab + chemotherapy → pembrolizumab", n: 397, value: 47.2 }, { name: "Placebo + chemotherapy → placebo", n: 400, value: 18.3 }], hr: 0.59, ci: [0.48, 0.72], source: "https://pubmed.ncbi.nlm.nih.gov/39288781/" },
+      { endpoint: "Overall survival at 36 months", unit: "%", arms: [{ name: "Pembrolizumab arm", value: 71.3 }, { name: "Placebo arm", value: 64.0 }], hr: 0.72, ci: [0.56, 0.93], p: "0.005", source: "https://doi.org/10.1016/S0140-6736(24)01756-2" },
     ],
     replication: "Consistent with CheckMate 816, AEGEAN, CheckMate 77T, and NEOTORCH; the first perioperative regimen with an OS benefit.",
   },
@@ -511,7 +521,10 @@ const RAW: Record<string, TrialOutcomeIn> = {
   },
   chaarted: {
     enrolled: 790,
-    outcomes: [{ endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "ADT + docetaxel", n: 397, value: 57.6 }, { name: "ADT alone", n: 393, value: 44.0 }], hr: 0.61, ci: [0.47, 0.80], p: "<0.001", source: nejm("NEJMoa1503747") }],
+    outcomes: [
+      { endpoint: "Overall survival at 10 years", primary: true, unit: "%", arms: [{ name: "ADT + docetaxel", n: 397, value: 25.9 }, { name: "ADT alone", n: 393, value: 22.5 }], hr: 0.78, ci: [0.66, 0.93], p: "0.004", source: "https://pubmed.ncbi.nlm.nih.gov/40854410/" },
+      { endpoint: "Overall survival at 10 years, high-volume subgroup", unit: "%", arms: [{ name: "ADT + docetaxel", value: 20.9 }, { name: "ADT alone", value: 11.4 }], hr: 0.67, ci: [0.55, 0.82], p: "<0.0001", source: "https://pubmed.ncbi.nlm.nih.gov/40854410/" },
+    ],
     replication: "Replicated by STAMPEDE arm C; benefit concentrated in high-volume disease.",
   },
   latitude: {
@@ -523,7 +536,7 @@ const RAW: Record<string, TrialOutcomeIn> = {
     enrolled: 1150,
     outcomes: [
       { endpoint: "Radiographic progression-free survival", primary: true, unit: "months", arms: [{ name: "ADT + enzalutamide", n: 574, note: "Median not reached" }, { name: "ADT + placebo", n: 576, value: 19.0 }], hr: 0.39, ci: [0.30, 0.50], p: "<0.001", source: "https://ascopubs.org/doi/10.1200/JCO.19.00799" },
-      { endpoint: "Overall survival", unit: "months", arms: [{ name: "ADT + enzalutamide" }, { name: "ADT + placebo" }], hr: 0.66, ci: [0.53, 0.81], note: "Medians not reached at the final analysis", source: "https://ascopubs.org/doi/10.1200/JCO.22.00193" },
+      { endpoint: "Overall survival at 5 years (post hoc)", unit: "%", arms: [{ name: "ADT + enzalutamide", value: 66 }, { name: "ADT + placebo", value: 53 }], hr: 0.7, ci: [0.58, 0.85], p: "<0.001", source: "https://pubmed.ncbi.nlm.nih.gov/41633900/" },
     ],
     replication: "Replicated by ENZAMET (enzalutamide) and TITAN (apalutamide).",
   },
@@ -634,7 +647,10 @@ const RAW: Record<string, TrialOutcomeIn> = {
   },
   "prodige-24": {
     enrolled: 493,
-    outcomes: [{ endpoint: "Disease-free survival", primary: true, unit: "months", arms: [{ name: "Adjuvant mFOLFIRINOX", n: 247, value: 21.6 }, { name: "Adjuvant gemcitabine", n: 246, value: 12.8 }], hr: 0.58, ci: [0.46, 0.73], p: "<0.001", source: nejm("NEJMoa1809775") }, { endpoint: "Overall survival (5-year update)", unit: "months", arms: [{ name: "Adjuvant mFOLFIRINOX", value: 53.5 }, { name: "Adjuvant gemcitabine", value: 35.5 }], hr: 0.68, source: "https://jamanetwork.com/journals/jamaoncology/fullarticle/2795896" }],
+    outcomes: [
+      { endpoint: "Disease-free survival (5-year update)", primary: true, unit: "months", arms: [{ name: "Adjuvant mFOLFIRINOX", n: 247, value: 21.4 }, { name: "Adjuvant gemcitabine", n: 246, value: 12.8 }], hr: 0.66, ci: [0.54, 0.82], p: "<0.001", source: "https://pubmed.ncbi.nlm.nih.gov/36048453/" },
+      { endpoint: "Overall survival (5-year update)", unit: "months", arms: [{ name: "Adjuvant mFOLFIRINOX", value: 53.5 }, { name: "Adjuvant gemcitabine", value: 35.5 }], hr: 0.68, ci: [0.54, 0.85], p: "0.001", source: "https://pubmed.ncbi.nlm.nih.gov/36048453/" },
+    ],
     replication: "Consistent with APACT (gemcitabine/nab-paclitaxel, smaller effect) and with the neoadjuvant PREOPANC-2 comparison.",
   },
   preopanc: {
@@ -667,7 +683,10 @@ const RAW: Record<string, TrialOutcomeIn> = {
   // Glioma
   "eortc-26981": {
     enrolled: 575,
-    outcomes: [{ endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Radiotherapy + temozolomide", n: 287, value: 14.6 }, { name: "Radiotherapy alone", n: 286, value: 12.1 }], hr: 0.63, ci: [0.52, 0.75], p: "<0.001", source: nejm("NEJMoa043330") }, { endpoint: "Overall survival at 5 years", unit: "%", arms: [{ name: "Radiotherapy + temozolomide", value: 9.8 }, { name: "Radiotherapy alone", value: 1.9 }], source: "https://www.thelancet.com/journals/lanonc/article/PIIS1470-2045(09)70025-7/fulltext" }],
+    outcomes: [
+      { endpoint: "Overall survival at 5 years", primary: true, unit: "%", arms: [{ name: "Radiotherapy + temozolomide", n: 287, value: 9.8 }, { name: "Radiotherapy alone", n: 286, value: 1.9 }], hr: 0.6, ci: [0.5, 0.7], p: "<0.0001", source: "https://pubmed.ncbi.nlm.nih.gov/19269895/" },
+      { endpoint: "Overall survival (median, initial analysis)", unit: "months", arms: [{ name: "Radiotherapy + temozolomide", n: 287, value: 14.6 }, { name: "Radiotherapy alone", n: 286, value: 12.1 }], hr: 0.63, ci: [0.52, 0.75], p: "<0.001", source: nejm("NEJMoa043330") },
+    ],
     replication: "The Stupp regimen has been the control arm of every glioblastoma trial since; the MGMT-methylated benefit was confirmed repeatedly.",
   },
   "ef-14": {

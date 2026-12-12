@@ -451,10 +451,19 @@ describe("semi-formal reasoner", () => {
   });
 
   it("finds corpus trial records that print a superseded cut or do not list the latest cut's paper", () => {
-    const behind = g.auditTrialFreshness(corpus);
+    const earlier = new Map([
+      ["monarche", "iDFS HR 0.68."],
+      ["natalee", "iDFS HR 0.75."],
+      ["scot", "Disease-free survival HR 1.006."],
+      ["mosaic", "Disease-free survival HR 0.77."],
+    ]);
+    const behind = g.auditTrialFreshness({
+      kind: (kind) => corpus.kind(kind),
+      get: (id) => earlier.has(id) ? { ...corpus.must(id), result: earlier.get(id) } : corpus.get(id),
+    });
     const trials = new Set(behind.filter(r => r.status === "stale-figures").map(r => r.trial));
-    // monarchE, NATALEE, SCOT and MOSAIC print a hazard ratio only an earlier cut reported.
-    for (const t of ["monarche", "natalee", "scot", "mosaic"]) expect(trials.has(t), t).toBe(true);
+    for (const t of earlier.keys()) expect(trials.has(t), t).toBe(true);
+    expect(g.auditTrialFreshness(corpus).filter(r => earlier.has(r.trial))).toEqual([]);
     // IDEA and DYNAMIC list the latest cut's paper and print no superseded figure. The figure-silence rule that used
     // to report them is gone: a record that prints no figure points to its papers, and is not stale for that alone.
     for (const t of ["idea-collaboration", "dynamic"]) expect(behind.some(r => r.trial === t), t).toBe(false);

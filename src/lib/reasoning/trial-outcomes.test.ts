@@ -11,11 +11,23 @@ import { auditTrialProseAlignment, headlineFor, supersessionChainsFor, tracedTri
 
 const g = argumentGraph();
 const corpus = graph() as unknown as OutcomeCorpus;
+// Keep the real papers and supersession chains, but simulate trial summaries written before the updates.
+const earlierResults = new Map([
+  ["adaura", "OS HR 0.49."],
+  ["ev-302", "OS HR 0.47."],
+  ["chaarted", "OS HR 0.61 initially and 0.72 at longer follow-up."],
+  ["katherine", "iDFS HR 0.50 and OS HR 0.66."],
+]);
+const earlierCorpus: OutcomeCorpus = {
+  kind: (kind) => corpus.kind(kind),
+  get: (id) => earlierResults.has(id) ? { kind: "trial", result: earlierResults.get(id) } : corpus.get(id),
+};
+
 // The Lancet prints a decimal point as a middle dot (HR 0·55), and a source may set `decimalSeparator: ","`.
 const numbersIn = (text: string) => [...text.replace(/(\d)·(?=\d)/g, "$1.").replace(/(\d),(?=\d{3}\b)/g, "$1").matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 
 describe("headlineFor: the head cuts of the trials Waves 6F and 6H named", () => {
-  it("ADAURA: overall survival is HR 0.52 from 2026, replacing the 2023 HR 0.49 that the trial summary still prints", () => {
+  it("ADAURA: overall survival is HR 0.52 from 2026, replacing the 2023 HR 0.49 in the earlier report", () => {
     const h = headlineFor("adaura");
     expect(h.traced).toBe(true);
     const os = h.cuts.find((c) => c.endpoint === "Overall survival")!;
@@ -25,6 +37,13 @@ describe("headlineFor: the head cuts of the trials Waves 6F and 6H named", () =>
     expect(os.replaces).toEqual([{ label: "HR 0.49 (95.03% CI 0.34 to 0.7), 2023", resultId: "adaura-os-hr-itt-2023", year: 2023, pmid: "37272535" }]);
     // The primary endpoint (disease-free survival) comes first, overall survival after it.
     expect(h.cuts[0]).toMatchObject({ endpoint: "Disease-free survival", primary: true });
+    expect(h.supersededInProse).toBe(false);
+    expect(h.prose).toContain("HR 0.52");
+    expect(h.staleFigures).toEqual([]);
+  });
+
+  it("recognises the earlier ADAURA estimate in a stale summary", () => {
+    const h = headlineFor("adaura", { g, corpus: earlierCorpus });
     expect(h.supersededInProse).toBe(true);
     expect(h.staleFigures).toEqual([{ figure: 0.49, resultId: "adaura-os-hr-itt-2023", year: 2023, head: "adaura-os-hr-itt-2026" }]);
   });
@@ -37,7 +56,8 @@ describe("headlineFor: the head cuts of the trials Waves 6F and 6H named", () =>
     ]);
     expect(h.cuts[0].replaces?.map((r) => r.resultId)).toEqual(["katherine-idfs-hr-itt-2019"]);
     expect(h.cuts[1].replaces).toBeUndefined();
-    expect(h.staleFigures.map((s) => s.figure)).toEqual([0.5]);
+    expect(h.staleFigures).toEqual([]);
+    expect(headlineFor("katherine", { g, corpus: earlierCorpus }).staleFigures.map((s) => s.figure)).toEqual([0.5]);
   });
 
   it("CHAARTED: overall survival 0.78 at ten years replaced 0.72 (2018) and 0.61 (2015), nearest first", () => {
@@ -58,7 +78,8 @@ describe("headlineFor: the head cuts of the trials Waves 6F and 6H named", () =>
       ["Overall survival", "HR 0.51 (95% CI 0.43 to 0.61)", true],
       ["Progression-free survival", "HR 0.48 (95% CI 0.41 to 0.57)", true],
     ]);
-    expect(h.staleFigures).toEqual([{ figure: 0.47, resultId: "uro-ev-os-initial", year: 2024, head: "uro-ev-os" }]);
+    expect(h.staleFigures).toEqual([]);
+    expect(headlineFor("ev-302", { g, corpus: earlierCorpus }).staleFigures).toEqual([{ figure: 0.47, resultId: "uro-ev-os-initial", year: 2024, head: "uro-ev-os" }]);
   });
 
   it("a trial the graph holds no result for is not traced and has no cuts", () => {
@@ -117,9 +138,42 @@ describe("every head cut, for every traced trial", () => {
 
 describe("auditTrialProseAlignment", () => {
   const rows = auditTrialProseAlignment(g, corpus);
-  const row = (t: string) => rows.find((r) => r.trial === t)!;
+  it("keeps published trial results free of superseded estimates", () => {
+    expect(rows.filter((r) => r.status === "stale" || r.status === "mixed").map((r) => r.detail)).toEqual([]);
+  });
+
+  it("shows a current estimate in each refreshed summary and cites every head cut in its outcome table", () => {
+    // The prose audit alone would pass if every number disappeared. Check the source too, since
+    // a different endpoint or subgroup can have the same hazard ratio as the latest report.
+    const refreshed = [
+      "adaura", "arches", "bilcap", "chaarted", "checkmate-214", "checkmate-238", "checkmate-274",
+      "destiny-breast03", "eortc-26981", "espac-4", "ev-302", "her2climb", "javelin-bladder-100",
+      "katherine", "keynote-564", "keynote-671", "monarche", "mosaic", "natalee", "olympia",
+      "pallas-penelope-b", "paola-1", "polarix", "postmonarch", "preopanc", "prodige-24", "psmafore",
+      "relativity-047", "scot", "solo-1", "starglo", "sysucc-001", "transform",
+    ];
+    for (const id of refreshed) {
+      const trial = graph().must(id);
+      if (trial.kind !== "trial") throw new Error(id);
+      const stated = numbersIn(trial.result ?? "");
+      const estimates = headlineFor(id).cuts.map((cut) => {
+        const result = g.results.get(cut.resultId)!.result;
+        if (result.kind !== "relative-effect" || result.measure !== "hazard-ratio") throw new Error(cut.resultId);
+        const row = trial.outcomes.find((o) => o.hr === result.estimate && (
+          o.source === cut.pubmedUrl || (cut.doi && o.source?.toLowerCase().endsWith("/" + cut.doi.toLowerCase()))
+        ));
+        expect(row, cut.resultId).toBeDefined();
+        const ci = result.confidenceInterval;
+        if (ci?.levelPercent === 95) expect(row?.ci, cut.resultId).toEqual([ci.lower, ci.upper]);
+        return result.estimate;
+      });
+      expect(estimates.some((estimate) => stated.includes(estimate)), id).toBe(true);
+    }
+  });
 
   it("names the trial summaries still quoting a replaced cut, with the figure, the cut and the latest", () => {
+    const simulated = auditTrialProseAlignment(g, earlierCorpus);
+    const row = (t: string) => simulated.find((r) => r.trial === t)!;
     expect(row("adaura")).toMatchObject({ status: "stale" });
     expect(row("adaura").detail).toContain("prints 0.49 from adaura-os-hr-itt-2023 (2023); the latest cut is adaura-os-hr-itt-2026 (HR 0.52 (95% CI 0.39 to 0.71))");
     expect(row("ev-302").status).toBe("stale");
@@ -129,7 +183,7 @@ describe("auditTrialProseAlignment", () => {
   });
 
   it("reads a summary that prints no replaced figure as aligned", () => {
-    expect(row("keynote-522").status).toBe("aligned");
+    expect(rows.find((r) => r.trial === "keynote-522")?.status).toBe("aligned");
     for (const r of rows) expect(r.status === "aligned" || r.status === "no-prose", r.trial).toBe(r.staleFigures.length === 0);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { breastSurgeryChoiceCompiledConfig as breastConfig } from "@/data/compiled-tools/breast-surgery-choice";
-import { tnbcAfterChemotherapyCompiledConfig as tnbcConfig } from "@/data/compiled-tools/tnbc-after-chemotherapy";
+import { TNBC_REWORDED, tnbcAfterChemotherapyCompiledConfig as tnbcConfig } from "@/data/compiled-tools/tnbc-after-chemotherapy";
 import { breastSurgeryChoiceTool as breastReference } from "@/data/decision-tools/breast-surgery-choice";
 import { tnbcAfterChemotherapyTool as tnbcReference } from "@/data/decision-tools/tnbc-after-chemotherapy";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
@@ -9,6 +9,7 @@ import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { tnbcResidual } from "@/data/reasoning/tnbc-residual";
 import { compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, toolById, type DecisionTool } from "@/lib/decision-tools";
+import { statementNumbers } from "./argument";
 import { buildCardEvidenceMeta, compileDecisionModelToTool, lineageHref, type CompileConfig } from "./decision-compiler";
 import { actionEvidenceFailures, inspectToolSafety } from "./eval-v4-tool-safety";
 import { buildLineageContext, traceLineage } from "./lineage";
@@ -20,9 +21,9 @@ import { TOOL_ADAPTERS, diffToolAgainst } from "./tool-differential";
  * WAVE 20B AND 21A: THE BREAST SURGERY AND TNBC-AFTER-CHEMOTHERAPY AIDS, COMPILED.
  *
  * src/data/compiled-tools/breast-surgery-choice.ts and tnbc-after-chemotherapy.ts compile the breast surgery and
- * residual triple-negative decision models into aids under the hand-written aids' ids. The breast surgery aid is
- * registered in COMPILED_TOOL_CONFIGS and served in the hand-written aid's place (Wave 21A); the TNBC aid is not yet,
- * so its hand-written aid stays served (Wave 21B adds the NICE claims it waits on). This file proves each compiled aid against its
+ * residual triple-negative decision models into aids under the hand-written aids' ids. Both are registered in
+ * COMPILED_TOOL_CONFIGS and served in the hand-written aids' places: breast surgery since Wave 21A, TNBC since Wave 22A,
+ * once every figure its cards print was carried by the graph. This file proves each compiled aid against its
  * hand-written reference on everything a reader sees or the audits read: the cards on every combination of answers
  * (108 and 24), each applying, in the browser as on the server; card by card the words, certainty, claims and papers;
  * a proof for every card that verifies with no broken hop; and every Eval v4 guard the reference passes.
@@ -38,6 +39,13 @@ import { TOOL_ADAPTERS, diffToolAgainst } from "./tool-differential";
  *  - SELF ROW (TNBC, 2 quotes): OnCo's own NCCN-derived standard-of-care row, which the graph holds as no evidence.
  *  - SOURCE (TNBC, 1 quote): Breast Cancer Now no longer prints the sentence the reference quotes on testing after
  *    triple-negative disease under 60; the compiled card quotes the page's list as it reads on 12 December 2026.
+ *  - ADDED (TNBC, 2 quotes): a line the reference did not quote, carrying a figure its words print without a source:
+ *    Breast Cancer Now's "1 to 3 months" for a germline result, and Cancer Research UK's "1 in 2 chance" that a child
+ *    inherits a parent's gene change. The Cancer Research UK page is listed among the aid's sources for it.
+ *
+ * Words. A card's words are the reference's except where TNBC_REWORDED (src/data/compiled-tools/tnbc-after-chemotherapy.ts)
+ * replaces a passage that printed a figure no claim or quote carries: CREATE-X's survival rates as the abstract gives
+ * them, not rounded, and "before NICE recommended it" for a month no quote names.
  */
 
 const g = argumentGraph();
@@ -91,6 +99,12 @@ type Case = {
   substitutes: Record<string, number[]>;
   /** Cards whose quotes are not yet all the reference's. */
   quoteGaps: string[];
+  /** Compiled quotes (1-based) beyond the reference's, each carrying a figure the card's words print. */
+  added: Record<string, number[]>;
+  /** Sources the compiled aid lists beyond the reference's: those of added quotes. */
+  addedSources: string[];
+  /** Passages of a reference meaning the compiled card replaces, so it prints no figure the graph does not carry. */
+  reworded: Record<string, { from: string; to: string }>;
 };
 
 const CASES: Case[] = [
@@ -101,9 +115,12 @@ const CASES: Case[] = [
     folded: { "mastectomy-indicated": [1], "radiotherapy-after-bcs": [3] },
     substitutes: {},
     quoteGaps: [],
+    added: {},
+    addedSources: [],
+    reworded: {},
   },
   {
-    name: "TNBC after chemotherapy", served: false, reference: tnbcReference, config: tnbcConfig, modelId: "tnbc-residual-adjuvant-decision", vectors: 24,
+    name: "TNBC after chemotherapy", served: true, reference: tnbcReference, config: tnbcConfig, modelId: "tnbc-residual-adjuvant-decision", vectors: 24,
     consumers: tnbcResidual.consumers,
     slots: {
       olaparib: [1, 2, 3, "self-row"],
@@ -112,7 +129,10 @@ const CASES: Case[] = [
     },
     folded: {},
     substitutes: {},
-    quoteGaps: ["olaparib", "capecitabine", "get-tested"],
+    quoteGaps: ["olaparib", "capecitabine", "get-tested", "brca-family"],
+    added: { "get-tested": [4], "brca-family": [3] },
+    addedSources: ["https://www.cancerresearchuk.org/about-cancer/causes-of-cancer/inherited-cancer-genes-and-increased-cancer-risk/family-history-and-inherited-cancer-genes"],
+    reworded: TNBC_REWORDED,
   },
 ];
 
@@ -153,7 +173,8 @@ for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, ${k.serve
   it("keeps the reference's presentation", () => {
     expect(reference.compiled).toBeUndefined();
     for (const f of ["cancerId", "entityIds", "title", "short", "lede", "icon", "guideline", "questions", "notes", "links", "asOf"] as const) expect(aid[f], f).toEqual(reference[f]);
-    expect(aid.sources).toEqual(reference.sources);
+    expect(aid.sources.slice(0, reference.sources.length)).toEqual(reference.sources);
+    expect(aid.sources.slice(reference.sources.length).map((s) => s.url)).toEqual(k.addedSources);
   });
 
   it("asks the same questions, with the same answers, hints, 'not known' answers and high-risk marks", () => {
@@ -188,9 +209,16 @@ for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, ${k.serve
     expect(aid.cards.map((c) => c.id)).toEqual(reference.cards.map((c) => c.id));
     const folded: Record<string, number[]> = {};
     const substitutes: Record<string, number[]> = {};
+    const added: Record<string, number[]> = {};
     for (const c of reference.cards) {
       const s = aid.cards.find((x) => x.id === c.id)!;
-      for (const f of ["title", "tone", "action", "intensity", "subject", "qualifies", "supportingClaim", "meaning", "questions", "links"] as const) expect(s[f], `${c.id}.${f}`).toEqual(c[f]);
+      for (const f of ["title", "tone", "action", "intensity", "subject", "qualifies", "supportingClaim", "questions", "links"] as const) expect(s[f], `${c.id}.${f}`).toEqual(c[f]);
+      const reword = k.reworded[c.id];
+      if (reword) {
+        // The passage replaced is the reference's own, once, and the card's figures all come from its claims or quotes.
+        expect(c.meaning.split(reword.from), c.id).toHaveLength(2);
+        expect(s.meaning, c.id).toBe(c.meaning.replace(reword.from, reword.to));
+      } else expect(s.meaning, `${c.id}.meaning`).toEqual(c.meaning);
       for (const [i, q] of s.quotes.entries()) {
         expect(graphWords(q.text), `${c.id} compiled quote ${i + 1} is the graph's words`).toBe(true);
         expect(q.grade, `${c.id} compiled quote ${i + 1}`).toBeUndefined();
@@ -227,10 +255,19 @@ for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, ${k.serve
         }
       }
       const extra = s.quotes.map((_, i) => i + 1).filter((n) => !used.has(n));
-      if (extra.length) substitutes[c.id] = extra;
+      // An added quote carries a figure the card's words print; any other extra quote stands in for a classic one.
+      const grounds = extra.filter((n) => (k.added[c.id] ?? []).includes(n));
+      for (const n of grounds) {
+        const printed = new Set(statementNumbers(s.meaning));
+        expect(statementNumbers(s.quotes[n - 1].text).some((x) => printed.has(x)), `${c.id} added quote ${n}`).toBe(true);
+      }
+      if (grounds.length) added[c.id] = grounds;
+      const rest = extra.filter((n) => !grounds.includes(n));
+      if (rest.length) substitutes[c.id] = rest;
     }
     expect(folded).toEqual(k.folded);
     expect(substitutes).toEqual(k.substitutes);
+    expect(added).toEqual(k.added);
     for (const [card, ns] of Object.entries(k.substitutes)) for (const n of ns) expect(aid.cards.find((c) => c.id === card)!.quotes[n - 1].source.url).toMatch(/^https:\/\/doi\.org\//);
   });
 
@@ -296,13 +333,13 @@ for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, ${k.serve
   });
 });
 
-describe("Wave 20B: what the compiled TNBC aid still lacks to be served", () => {
-  it("quotes 22 of 25 passages verbatim and one from the updated charity page, omitting the two OnCo rows", () => {
+describe("Wave 20B and 22A: how far the compiled aids quote the references", () => {
+  it("quotes 22 of 25 TNBC passages verbatim and one from the updated charity page, omits the two OnCo rows, and adds two that carry printed figures", () => {
     const aid = compile(tnbcConfig, "tnbc-residual-adjuvant-decision");
     const ref = tnbcReference.cards.reduce((n, c) => n + c.quotes.length, 0);
     const got = aid.cards.reduce((n, c) => n + c.quotes.length, 0);
     const exact = tnbcReference.cards.reduce((n, c) => n + c.quotes.filter((q) => aid.cards.find((x) => x.id === c.id)!.quotes.some((x) => x.text === q.text && x.source.url === q.source.url)).length, 0);
-    expect({ ref, got, exact }).toEqual({ ref: 25, got: 23, exact: 22 });
+    expect({ ref, got, exact }).toEqual({ ref: 25, got: 25, exact: 22 });
   });
 
   it("quotes every one of the 38 breast surgery passages: 36 word for word and 2 folded", () => {

@@ -384,7 +384,7 @@ export function runEvalV9(g: ArgumentGraph = argumentGraph()) {
   probe("D", "v9-classic-tools-compiled-live", HAND_WRITTEN_DECISION_TOOLS.map(({ id }) => {
     const served = toolById(id);
     return check(id, !!served?.compiled && isCompiledTool(served) && COMPILED_DECISION_TOOLS.includes(served));
-  }), "Several classic routes still serve hand-written aids, including those with shadow compiles.");
+  }));
 
   const tracks = V9_TRACKS.map(track => {
     const rows = probes.filter(p => p.track === track);

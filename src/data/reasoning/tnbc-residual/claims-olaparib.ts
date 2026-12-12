@@ -44,6 +44,9 @@ export const olaparibClaims: ClaimInput[] = [
         "Among patients with high-risk, HER2-negative early breast cancer and germline BRCA1 or BRCA2 pathogenic or likely pathogenic variants, adjuvant olaparib after completion of local treatment and neoadjuvant or adjuvant chemotherapy was associated with significantly longer survival free of invasive or distant disease than was placebo."),
       abstract("Tutt et al., OlympiA (NEJM 2021)", "34081848",
         "We conducted a phase 3, double-blind, randomized trial involving patients with human epidermal growth factor receptor 2 (HER2)-negative early breast cancer with BRCA1 or BRCA2 germline pathogenic or likely pathogenic variants and high-risk clinicopathological factors who had received local treatment and neoadjuvant or adjuvant chemotherapy."),
+      // The whole trial's 4-year rates, which the aid's olaparib card prints; the claim's own estimates are the subgroups'.
+      abstract("Geyer et al., OlympiA overall survival (Annals of Oncology 2022)", "36228963",
+        "Four-year IDFS for the olaparib group versus placebo group was 82.7% versus 75.4% (Δ 7.3%, 95% CI 3.0% to 11.5%) and 4-year DDFS was 86.5% versus 79.1% (Δ 7.4%, 95% CI 3.6% to 11.3%), respectively."),
     ],
   },
   {

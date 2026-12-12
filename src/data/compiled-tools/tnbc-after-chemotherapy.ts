@@ -5,17 +5,24 @@ import type { CardSpec, CompileConfig, CompiledQuestion, QuoteRef } from "@/lib/
 import type { Dimension } from "@/lib/reasoning/situation";
 
 /**
- * THE AID FOR TRIPLE-NEGATIVE DISEASE AFTER CHEMOTHERAPY, COMPILED FROM THE ARGUMENT GRAPH: built in shadow, not
- * registered, and not yet ready to serve.
+ * THE AID FOR TRIPLE-NEGATIVE DISEASE AFTER CHEMOTHERAPY, COMPILED FROM THE ARGUMENT GRAPH, served in the hand-written
+ * aid's place.
  *
- * Compiled from `tnbc-residual-adjuvant-decision` (src/data/reasoning/tnbc-residual/decision.ts) to stand in for the
- * hand-written aid in src/data/decision-tools/tnbc-after-chemotherapy.ts, which stays live and is the reference this
- * is tested against (src/lib/reasoning/decision-compiler-batch3.test.ts). It shows the same 11 cards in the same order
- * on all 24 combinations of answers, each applying, with the reference's words, claims, certainty and papers.
+ * Compiled from `tnbc-residual-adjuvant-decision` (src/data/reasoning/tnbc-residual/decision.ts) to replace the
+ * hand-written aid in src/data/decision-tools/tnbc-after-chemotherapy.ts, which stays as the reference this is tested
+ * against (src/lib/reasoning/decision-compiler-batch3.test.ts). It shows the same 11 cards in the same order on all 24
+ * combinations of answers, each applying, with the reference's claims, certainty and papers.
  *
  * All eight NICE passages come from five graph quotes. The two OnCo standard-of-care rows are not independent
  * evidence. Breast Cancer Now's current testing criteria differ from the classic quote. The parity test pins
  * those three remaining differences.
+ *
+ * Every figure a card prints is carried by the claims under it or a quote on it. Two cards quote one more line than the
+ * reference, to carry a figure it printed without a source: Breast Cancer Now's "1 to 3 months" for a test result, and
+ * Cancer Research UK's "1 in 2 chance" that a child inherits a parent's gene change. Two meanings differ from the
+ * reference's: the capecitabine card prints CREATE-X's survival rates as the abstract gives them (78.8% and 70.3%), not
+ * rounded to "79 in 100" and "70 in 100", and the card for pembrolizumab not given says "before NICE recommended it"
+ * rather than naming a month no quote carries (TA851 was published on 14 December 2022).
  *
  * What the graph decides here: every card but the last is a companion, shown on the answers the classic aid shows it
  * on. The closing follow-up card stands for the model's options together, so it shows wherever any of them is open.
@@ -26,13 +33,17 @@ import type { Dimension } from "@/lib/reasoning/situation";
 /** A line of a claim: `line` indexes its evidence, and `more` adds an excerpt or a join. */
 const at = (claim: string, line = 0, more: Omit<QuoteRef, "claim" | "line"> = {}): QuoteRef => ({ claim, line, ...more });
 
-/** The classic card's words and safety annotations, with the claims it rests on (none where no consumer names it). */
-const card = (id: string, quotes: QuoteRef[]): Pick<CardSpec, "id" | "title" | "meaning" | "questions" | "links" | "safety" | "claims" | "quotes"> => {
+/**
+ * The classic card's words and safety annotations, with the claims it rests on (none where no consumer names it).
+ * `reword` replaces one passage of the reference's meaning, which must hold it once.
+ */
+const card = (id: string, quotes: QuoteRef[], reword?: { from: string; to: string }): Pick<CardSpec, "id" | "title" | "meaning" | "questions" | "links" | "safety" | "claims" | "quotes"> => {
   const c = reference.cards.find((x) => x.id === id);
   if (!c) throw new Error(`tnbc-after-chemotherapy: no reference card ${id}`);
+  if (reword && c.meaning.split(reword.from).length !== 2) throw new Error(`tnbc-after-chemotherapy: ${id} does not say "${reword.from}" once`);
   const consumer = tnbcResidual.consumers.find((u) => u.card === id);
   return {
-    id, title: c.title, meaning: c.meaning, ...(c.questions ? { questions: c.questions } : {}), ...(c.links ? { links: c.links } : {}),
+    id, title: c.title, meaning: reword ? c.meaning.replace(reword.from, reword.to) : c.meaning, ...(c.questions ? { questions: c.questions } : {}), ...(c.links ? { links: c.links } : {}),
     safety: { tone: c.tone, action: c.action, ...(c.intensity ? { intensity: c.intensity } : {}), ...(c.subject ? { subject: c.subject } : {}), ...(c.qualifies ? { qualifies: c.qualifies } : {}), ...(c.supportingClaim ? { supportingClaim: c.supportingClaim } : {}) },
     claims: consumer ? consumer.claims : [],
     quotes,
@@ -58,6 +69,12 @@ const doi = (d: string) => {
 const RESPONSE: Record<string, string[]> = { pcr: ["pcr"], rcb1: ["rcb-i"], rcb23: ["rcb-ii", "rcb-iii"], unknown: ["residual-class-not-stated"] };
 const BRCA: Record<string, string[]> = { variant: ["pathogenic-variant"], none: ["no-variant"] };
 const RESIDUAL = ["rcb1", "rcb23", "unknown"];
+
+/** Where a compiled meaning departs from the reference's, so that it prints no figure the graph does not carry. */
+export const TNBC_REWORDED: Record<string, { from: string; to: string }> = {
+  capecitabine: { from: "about 79 in 100 with capecitabine and 70 in 100 without it", to: "78.8% with capecitabine and 70.3% without it" },
+  "no-pembro": { from: "or treatment before December 2022", to: "or treatment before NICE recommended it" },
+};
 
 /** Symmans's abstract on 10-year relapse-free survival by RCB class, triple-negative figures only. */
 const SYMMANS_TNBC = at("her2-rcb-separates-outcome-on-trastuzumab", 0, {
@@ -86,17 +103,18 @@ export const TNBC_AFTER_CHEMOTHERAPY_CARDS: CardSpec[] = [
     companion: { response: RESIDUAL, brca: ["variant"] },
   },
   // Not yet quoted: the OnCo standard-of-care row (third).
-  { ...card("capecitabine", [at("capecitabine-dfs-residual-tnbc-without-io"), at("capecitabine-hand-foot-syndrome-create-x")]), companion: { response: RESIDUAL, brca: ["none"] } },
-  // The middle passage uses the current Breast Cancer Now page.
-  { ...card("get-tested", [at("tnbc-ng101-brca-testing"), at(GERMLINE, 2, { join: [at(GERMLINE, 3)], joinWith: " … " }), TA886]), companion: { brca: ["not-tested"] } },
+  { ...card("capecitabine", [at("capecitabine-dfs-residual-tnbc-without-io"), at("capecitabine-hand-foot-syndrome-create-x")], TNBC_REWORDED.capecitabine), companion: { response: RESIDUAL, brca: ["none"] } },
+  // The middle passage uses the current Breast Cancer Now page; the last carries the "1 to 3 months" the card prints.
+  { ...card("get-tested", [at("tnbc-ng101-brca-testing"), at(GERMLINE, 2, { join: [at(GERMLINE, 3)], joinWith: " … " }), TA886, at(GERMLINE, 4)]), companion: { brca: ["not-tested"] } },
   { ...card("rcb-class", [SYMMANS_TNBC, at("rcb-separates-outcome-without-io", 2)]), companion: { response: ["rcb1", "rcb23"] } },
   { ...card("pcr-brca", [at(OLAPARIB_IDFS, 4), TA886]), companion: { response: ["pcr"], brca: ["variant"] } },
-  { ...card("brca-family", [at(GERMLINE), at(GERMLINE, 1)]), companion: { brca: ["variant"] } },
+  // The last quote carries the "1 in 2 chance" the card prints.
+  { ...card("brca-family", [at(GERMLINE), at(GERMLINE, 1), at(GERMLINE, 5)]), companion: { brca: ["variant"] } },
   {
     ...card("pembro-continues", [TA851, at(PEMBRO_OS, 1), at(PEMBRO_OS, 0, { excerpt: "The estimated overall survival at 60 months was 86.6% (95% confidence interval [CI], 84.0 to 88.8) in the pembrolizumab-chemotherapy group, as compared with 81.7% (95% CI, 77.5 to 85.2) in the placebo-chemotherapy group" })]),
     companion: { pembro: ["yes"] },
   },
-  { ...card("no-pembro", [TA851]), companion: { pembro: ["no"] } },
+  { ...card("no-pembro", [TA851], TNBC_REWORDED["no-pembro"]), companion: { pembro: ["no"] } },
   // The card stands for the model's options together.
   {
     ...card("follow-up", [at(FOLLOW_UP), at(FOLLOW_UP, 1)]),
@@ -110,7 +128,7 @@ export const TNBC_AFTER_CHEMOTHERAPY_CARDS: CardSpec[] = [
 
 export const tnbcAfterChemotherapyCompiledConfig: CompileConfig = {
   toolId: reference.id,
-  status: "shadow",
+  status: "served",
   cancerId: reference.cancerId,
   entityIds: reference.entityIds,
   title: reference.title,

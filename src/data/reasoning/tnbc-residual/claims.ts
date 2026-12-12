@@ -27,19 +27,23 @@ const cardiacSafety: ClaimInput[] = [
   },
 ];
 
-// What a germline result means for the person and their relatives, as a patient charity explains it. Read on the live
-// page on 12 December 2026; the page lists triple-negative disease before 60 among its reasons for testing.
+// What a germline result means for the person and their relatives, as patient charities explain it. Read on the live
+// pages on 12 December 2026: Breast Cancer Now lists triple-negative disease before 60 among its reasons for testing and
+// says how long results take; Cancer Research UK gives the chance that a child inherits a parent's gene change.
 const BCN = { label: "Breast Cancer Now, genetic testing for altered breast cancer genes", url: "https://breastcancernow.org/about-breast-cancer/awareness/breast-cancer-in-families/genetic-testing-for-altered-breast-cancer-genes", checkedOn: "2026-12-12" };
 const bcn = (text: string) => ({ direction: "supports" as const, inference: "guideline" as const, quote: { ...BCN, text } });
+const CRUK = { label: "Cancer Research UK, family history and inherited cancer genes", url: "https://www.cancerresearchuk.org/about-cancer/causes-of-cancer/inherited-cancer-genes-and-increased-cancer-risk/family-history-and-inherited-cancer-genes", checkedOn: "2026-12-12" };
 const germlineTesting: ClaimInput[] = [
   {
     id: "tnbc-germline-testing-and-relatives", kind: "practice", situation: { cancer: "breast-cancer", receptorStatus: ["triple-negative"] },
-    statement: "Breast Cancer Now lists triple-negative breast cancer diagnosed before the age of 60 among the reasons for genetic testing, and explains that once an altered gene is found, relatives can be tested for the same alteration.",
+    statement: "Breast Cancer Now lists triple-negative breast cancer diagnosed before the age of 60 among the reasons for genetic testing, says results are usually available within 1 to 3 months, and explains that once an altered gene is found, relatives can be tested for the same alteration; Cancer Research UK explains that each child of a parent with a gene change has a 1 in 2 chance of inheriting it.",
     evidence: [
       bcn("If an altered gene is found (a positive result), this confirms your chances of developing breast cancer are higher than the general population. You may also have a higher chance of developing other types of cancer."),
       bcn("Your genetics team will know which altered gene runs in your family. They can then search for the alteration more easily in other family members, who can be tested to see if they also carry it (predictive genetic testing)."),
       bcn("You have or have had breast or ovarian cancer and meet at least one of the following:"),
       bcn("You were diagnosed with triple negative breast cancer before the age of 60"),
+      bcn("Your results will usually be available within 1 to 3 months."),
+      { direction: "supports" as const, inference: "guideline" as const, quote: { ...CRUK, text: "If a parent has a gene change, then each child has a 1 in 2 chance (50%) of inheriting it." } },
     ],
   },
 ];

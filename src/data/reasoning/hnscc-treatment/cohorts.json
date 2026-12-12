@@ -1,0 +1,19 @@
+[
+  { "id": "hn-k048", "description": "KEYNOTE-048 (NCT02358031), untreated recurrent or metastatic head and neck squamous cell carcinoma, all randomised participants.", "n": 882, "trial": "keynote-048" },
+  { "id": "hn-k048-cps1", "description": "KEYNOTE-048 participants with a PD-L1 combined positive score of 1 or more.", "n": 754, "containedIn": "hn-k048", "trial": "keynote-048" },
+  { "id": "hn-k048-cps20", "description": "KEYNOTE-048 participants with a PD-L1 combined positive score of 20 or more.", "n": 381, "containedIn": "hn-k048-cps1", "trial": "keynote-048" },
+  { "id": "hn-k048-cps119", "description": "KEYNOTE-048 participants with a PD-L1 combined positive score of 1 to 19, a post hoc subgroup.", "n": 373, "containedIn": "hn-k048-cps1", "trial": "keynote-048" },
+  { "id": "hn-k048-cps0", "description": "KEYNOTE-048 participants with a PD-L1 combined positive score below 1, a post hoc subgroup.", "n": 128, "containedIn": "hn-k048", "trial": "keynote-048" },
+  { "id": "hn-k048-recon", "description": "The two pembrolizumab arms of KEYNOTE-048 with a combined positive score of 1 or more, rebuilt from published survival curves.", "n": 499, "containedIn": "hn-k048-cps1" },
+  { "id": "hn-extreme", "description": "EXTREME (NCT00122460), untreated recurrent or metastatic squamous-cell carcinoma of the head and neck.", "n": 442, "trial": "extreme" },
+  { "id": "hn-cm141", "description": "CheckMate 141 (NCT02105636), recurrent squamous-cell carcinoma of the head and neck progressing within six months of platinum.", "n": 361, "trial": "checkmate-141" },
+  { "id": "hn-cm141-pdl1-pos", "description": "CheckMate 141 participants with tumour PD-L1 expression of 1% or more.", "containedIn": "hn-cm141", "trial": "checkmate-141" },
+  { "id": "hn-cm141-pdl1-neg", "description": "CheckMate 141 participants with tumour PD-L1 expression below 1%.", "containedIn": "hn-cm141", "trial": "checkmate-141" },
+  { "id": "hn-k040", "description": "KEYNOTE-040 (NCT02252042), recurrent or metastatic head-and-neck squamous cell carcinoma that progressed after platinum.", "n": 495 },
+  { "id": "hn-rtog1016", "description": "RTOG 1016 (NCT01302834), p16-positive oropharyngeal carcinoma, all randomised patients.", "n": 849, "trial": "rtog-1016" },
+  { "id": "hn-rtog1016-eligible", "description": "RTOG 1016 patients who were eligible after randomisation, the primary analysis population.", "n": 805, "containedIn": "hn-rtog1016", "trial": "rtog-1016" },
+  { "id": "hn-escalate", "description": "De-ESCALaTE HPV (ISRCTN33522080), low-risk HPV-positive oropharyngeal cancer.", "n": 334, "trial": "de-escalate" },
+  { "id": "hn-k689", "description": "KEYNOTE-689 (NCT03765918), locally advanced head and neck squamous cell carcinoma, all randomised participants.", "n": 714, "trial": "keynote-689" },
+  { "id": "hn-k689-cps1", "description": "KEYNOTE-689 participants with a PD-L1 combined positive score of 1 or more.", "n": 682, "containedIn": "hn-k689", "trial": "keynote-689" },
+  { "id": "hn-k689-cps10", "description": "KEYNOTE-689 participants with a PD-L1 combined positive score of 10 or more.", "n": 465, "containedIn": "hn-k689-cps1", "trial": "keynote-689" }
+]

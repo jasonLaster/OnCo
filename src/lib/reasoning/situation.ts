@@ -625,6 +625,17 @@ export const DIMENSIONS = {
   osteosarcomaMtpGroup: ["age-2-to-30-complete-resection", "outside-group"],
   /** Progressive disease populations in the two targeted therapy studies. */
   boneSarcomaAge: ["under-12", "12-to-17", "adult"],
+  // IDH-mutant astrocytoma and oligodendroglioma (src/data/reasoning/idh-mutant-glioma).
+  /** WHO CNS grade. No trial in the slice enrolled grade 4 astrocytoma. */
+  idhgGrade: ["2", "3", "4"],
+  /** Treatment since diagnosis. The trials in the slice enrolled people who had had surgery or biopsy only. */
+  idhgPriorTherapy: ["surgery-only", "radiotherapy-or-chemotherapy"],
+  /** Whether tumour remains or has come back after surgery, which INDIGO required. */
+  idhgTumourRemaining: ["residual-or-recurrent", "none-visible"],
+  /** Whether the treating team judges that radiotherapy or chemotherapy can wait. */
+  idhgTreatmentNeed: ["can-wait", "needed-now"],
+  /** High risk as RTOG 9802 drew it: 40 or over, or under 40 without a gross total removal. */
+  idhgRisk: ["high-risk", "lower-risk"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1017,6 +1028,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   osteosarcomaResponse: { cancers: ["osteosarcoma"] },
   osteosarcomaMtpGroup: { cancers: ["osteosarcoma"] },
   boneSarcomaAge: { cancers: ["osteosarcoma", "ewing-sarcoma"] },
+  idhgGrade: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgPriorTherapy: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgTumourRemaining: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgTreatmentNeed: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgRisk: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

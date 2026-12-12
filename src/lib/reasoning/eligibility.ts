@@ -126,6 +126,7 @@ const dimensions = [
   "tgctSetting", "tgctLvi", "tgctNodeSize", "tgctIgcccg", "tgctMarkerDecline", "tgctBleomycin", "tgctFirstLineResponse",
   "anticoagulation", "bleedingRisk",
   "boneSarcomaSetting", "osteosarcomaResponse", "osteosarcomaMtpGroup", "boneSarcomaAge",
+  "idhgGrade", "idhgPriorTherapy", "idhgTumourRemaining", "idhgTreatmentNeed", "idhgRisk",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

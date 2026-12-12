@@ -959,6 +959,46 @@ boundaries.push(
     single(boneModel, { cancer: "synovial-sarcoma" }, { excludes: [...osteoOptions, ...ewingOptions] })],
 );
 
+// IDH-mutant glioma. Astrocytoma (1p/19q intact) and oligodendroglioma (1p/19q codeleted) options never cross.
+const idhgModel = "idh-mutant-glioma-decision";
+const idhgAstro = "idh-mutant-astrocytoma", idhgOligo = "oligodendroglioma";
+const idhgGrade2 = (key: string) => ["vorasidenib", "surveillance", "rt-pcv", "rt-alone", "tmz-alone"].map(o => `idhg-${o}-${key}`);
+const idhgAstro3 = ["idhg-rt-adjuvant-tmz-grade3-astrocytoma", "idhg-rt-alone-grade3-astrocytoma"];
+const idhgOligo3 = ["idhg-rt-pcv-grade3-oligodendroglioma", "idhg-rt-alone-grade3-oligodendroglioma", "idhg-tmz-alone-grade3-oligodendroglioma"];
+const idhgWait: Omit<Situation, "cancer"> = { idhgGrade: ["2"], idhgPriorTherapy: ["surgery-only"], idhgTumourRemaining: ["residual-or-recurrent"], idhgTreatmentNeed: ["can-wait"] };
+const idhgNow: Omit<Situation, "cancer"> = { idhgGrade: ["2"], idhgPriorTherapy: ["surgery-only"], idhgTreatmentNeed: ["needed-now"], idhgRisk: ["high-risk"] };
+
+boundaries.push(
+  ["idhg-grade-two-can-wait", "Residual grade 2 IDH-mutant glioma that does not yet need radiotherapy or chemotherapy: vorasidenib or active surveillance?",
+    single(idhgModel, { cancer: idhgAstro, ...idhgWait },
+      { pair: ["idhg-vorasidenib-astrocytoma", "idhg-surveillance-astrocytoma", "idhg-indigo-pfs-astrocytoma"],
+        excludes: [...idhgGrade2("astrocytoma").slice(2), ...idhgGrade2("oligodendroglioma"), ...idhgAstro3, ...idhgOligo3] }),
+    single(idhgModel, { cancer: idhgOligo, ...idhgWait },
+      { pair: ["idhg-vorasidenib-oligodendroglioma", "idhg-surveillance-oligodendroglioma", "idhg-indigo-pfs-oligodendroglioma"],
+        excludes: [...idhgGrade2("oligodendroglioma").slice(2), ...idhgGrade2("astrocytoma"), ...idhgAstro3, ...idhgOligo3] })],
+  ["idhg-high-risk-grade-two", "High-risk grade 2 IDH-mutant glioma that needs treatment now: does adding PCV to radiotherapy beat radiotherapy alone?",
+    single(idhgModel, { cancer: idhgAstro, ...idhgNow },
+      { applies: ["idhg-tmz-alone-astrocytoma"], pair: ["idhg-rt-pcv-astrocytoma", "idhg-rt-alone-astrocytoma", "idhg-r9802-os-astrocytoma"],
+        excludes: ["idhg-vorasidenib-astrocytoma", "idhg-surveillance-astrocytoma", ...idhgGrade2("oligodendroglioma"), ...idhgAstro3] }),
+    single(idhgModel, { cancer: idhgOligo, ...idhgNow },
+      { applies: ["idhg-tmz-alone-oligodendroglioma"], pair: ["idhg-rt-pcv-oligodendroglioma", "idhg-rt-alone-oligodendroglioma", "idhg-r9802-os-oligodendroglioma"],
+        excludes: ["idhg-vorasidenib-oligodendroglioma", "idhg-surveillance-oligodendroglioma", ...idhgGrade2("astrocytoma"), ...idhgOligo3] })],
+  ["idhg-grade-three-astrocytoma", "Grade 3 IDH-mutant astrocytoma after surgery: radiotherapy then temozolomide, and not the codeleted-tumour regimens?",
+    single(idhgModel, { cancer: idhgAstro, idhgGrade: ["3"], idhgPriorTherapy: ["surgery-only"] },
+      { pair: ["idhg-rt-adjuvant-tmz-grade3-astrocytoma", "idhg-rt-alone-grade3-astrocytoma", "idhg-catnon-adjuvant-os"],
+        excludes: [...idhgOligo3, ...idhgGrade2("astrocytoma"), ...idhgGrade2("oligodendroglioma")] }),
+    single(idhgModel, { cancer: idhgAstro, idhgGrade: ["4"], idhgPriorTherapy: ["surgery-only"] },
+      { excludes: [...idhgAstro3, ...idhgOligo3, ...idhgGrade2("astrocytoma")] })],
+  ["idhg-grade-three-oligodendroglioma", "Grade 3 1p/19q-codeleted oligodendroglioma: radiotherapy with PCV, radiotherapy alone, or temozolomide alone?",
+    single(idhgModel, { cancer: idhgOligo, idhgGrade: ["3"], idhgPriorTherapy: ["surgery-only"] },
+      { applies: ["idhg-tmz-alone-grade3-oligodendroglioma"],
+        pair: ["idhg-rt-pcv-grade3-oligodendroglioma", "idhg-rt-alone-grade3-oligodendroglioma", "idhg-pcv-codeleted-os"],
+        excludes: [...idhgAstro3, ...idhgGrade2("oligodendroglioma"), ...idhgGrade2("astrocytoma")] }),
+    // PCV has not been compared with temozolomide alone, so that pair must not read as a direct comparison.
+    single(idhgModel, { cancer: idhgOligo, idhgGrade: ["3"], idhgPriorTherapy: ["surgery-only"] },
+      { pair: ["idhg-rt-pcv-grade3-oligodendroglioma", "idhg-tmz-alone-grade3-oligodendroglioma"] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

@@ -616,6 +616,15 @@ export const DIMENSIONS = {
   anticoagulation: ["none", "prophylactic", "therapeutic"],
   /** Bleeding risk as the treating team judges it (a recent major bleed, a bleeding disorder, very low platelets). */
   bleedingRisk: ["standard", "high"],
+  // Bone sarcomas. The two post-VIDE randomisations had different eligibility and control treatments.
+  boneSarcomaSetting: ["localised-at-diagnosis", "metastatic-at-diagnosis", "localised-after-map-and-surgery",
+    "high-risk-localised-after-vide", "lung-or-pleura-only-after-vide-vai", "progressive-metastatic-after-chemotherapy", "other"],
+  /** Viable tumour in the resection specimen after preoperative MAP, as classified in EURAMOS-1. */
+  osteosarcomaResponse: ["under-10-percent-viable", "at-least-10-percent-viable"],
+  /** Age at diagnosis and completeness of resection for a mifamurtide discussion. */
+  osteosarcomaMtpGroup: ["age-2-to-30-complete-resection", "outside-group"],
+  /** Progressive disease populations in the two targeted therapy studies. */
+  boneSarcomaAge: ["under-12", "12-to-17", "adult"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -1004,6 +1013,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   tgctFirstLineResponse: { cancers: ["testicular"] },
   anticoagulation: { cancers: "all", reservedReason: SAFETY_RESERVED },
   bleedingRisk: { cancers: "all", reservedReason: SAFETY_RESERVED },
+  boneSarcomaSetting: { cancers: ["osteosarcoma", "ewing-sarcoma"] },
+  osteosarcomaResponse: { cancers: ["osteosarcoma"] },
+  osteosarcomaMtpGroup: { cancers: ["osteosarcoma"] },
+  boneSarcomaAge: { cancers: ["osteosarcoma", "ewing-sarcoma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

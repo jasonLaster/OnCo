@@ -125,6 +125,7 @@ const dimensions = [
   "analExtent", "analPriorPd1", "analHsilPopulation",
   "tgctSetting", "tgctLvi", "tgctNodeSize", "tgctIgcccg", "tgctMarkerDecline", "tgctBleomycin", "tgctFirstLineResponse",
   "anticoagulation", "bleedingRisk",
+  "boneSarcomaSetting", "osteosarcomaResponse", "osteosarcomaMtpGroup", "boneSarcomaAge",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

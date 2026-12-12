@@ -1,0 +1,750 @@
+{
+ "26033801": [
+  {
+   "id": "bone-sarcoma-ifn-efs",
+   "cohort": "bone-sarcoma-good",
+   "population": "Resectable high-grade osteosarcoma with a good response to preoperative MAP",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.83,
+   "group": "MAP followed by pegylated interferon",
+   "referenceGroup": "MAP alone",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 1.12
+   },
+   "hypothesisTest": {
+    "pValue": 0.214
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26033801/",
+    "text": "Hazard ratio was 0.83 (95% CI, 0.61 to 1.12; P = .214) from an adjusted Cox model."
+   }
+  }
+ ],
+ "27569442": [
+  {
+   "id": "bone-sarcoma-mapie-efs",
+   "cohort": "bone-sarcoma-poor",
+   "population": "Resectable high-grade osteosarcoma with a poor response to preoperative chemotherapy",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.98,
+   "group": "MAPIE",
+   "referenceGroup": "MAP",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.78,
+    "upper": 1.23
+   },
+   "hazards": "non-proportional",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27569442/",
+    "text": "Event-free survival did not differ between treatment groups (hazard ratio [HR] 0·98 [95% CI 0·78-1·23]); hazards were non-proportional (p=0·0003)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-mapie-toxicity",
+   "cohort": "bone-sarcoma-poor",
+   "population": "Resectable high-grade osteosarcoma with a poor response to preoperative chemotherapy",
+   "endpoint": "Grade 4 non-haematological toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During postoperative treatment",
+   "groups": [
+    {
+     "group": "MAPIE",
+     "percent": 24,
+     "numerator": 71,
+     "denominator": 298
+    },
+    {
+     "group": "MAP",
+     "percent": 12,
+     "numerator": 35,
+     "denominator": 301
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27569442/",
+    "text": "MAPIE was associated with more frequent grade 4 non-haematological toxicity than MAP (35 [12%] of 301 in the MAP group vs 71 [24%] of 298 in the MAPIE group)."
+   }
+  }
+ ],
+ "18235123": [
+  {
+   "id": "bone-sarcoma-mtp-os",
+   "cohort": "bone-sarcoma-mtp",
+   "population": "Resectable osteosarcoma without detectable metastases",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Chemotherapy with muramyl tripeptide",
+     "percent": 78
+    },
+    {
+     "group": "Chemotherapy without muramyl tripeptide",
+     "percent": 70
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.03
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18235123/",
+    "text": "The addition of MTP to chemotherapy improved 6-year overall survival from 70% to 78% (P = .03)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-mtp-hr",
+   "cohort": "bone-sarcoma-mtp",
+   "population": "Resectable osteosarcoma without detectable metastases",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.71,
+   "group": "Chemotherapy with muramyl tripeptide",
+   "referenceGroup": "Chemotherapy without muramyl tripeptide",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.96
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18235123/",
+    "text": "The hazard ratio for overall survival with the addition of MTP was 0.71 (95% CI, 0.52 to 0.96)."
+   }
+  }
+ ],
+ "30477937": [
+  {
+   "id": "bone-sarcoma-rego-control",
+   "cohort": "bone-sarcoma-rego-evaluable",
+   "population": "Adults with progressive metastatic osteosarcoma after chemotherapy",
+   "endpoint": "Non-progression",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "At eight weeks",
+   "groups": [
+    {
+     "group": "Regorafenib",
+     "percent": 65,
+     "numerator": 17,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30477937/",
+    "text": "17 of 26 patients (65%; one-sided 95% CI 47%) in the regorafenib group were non-progressive at 8 weeks compared with no patients in the placebo group."
+   }
+  },
+  {
+   "id": "bone-sarcoma-rego-serious",
+   "cohort": "bone-sarcoma-rego",
+   "population": "Adults with progressive metastatic osteosarcoma after chemotherapy",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Regorafenib",
+     "numerator": 7,
+     "denominator": 29
+    },
+    {
+     "group": "Placebo",
+     "numerator": 0,
+     "denominator": 14
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30477937/",
+    "text": "13 treatment-related serious adverse events occurred in seven (24%) of 29 patients in the regorafenib group versus none of 14 patients in the placebo group."
+   }
+  }
+ ],
+ "31013172": [
+  {
+   "id": "bone-sarcoma-sarc-pfs",
+   "cohort": "bone-sarcoma-sarc024",
+   "population": "Progressive metastatic osteosarcoma after prior therapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Regorafenib",
+     "median": 3.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 7.6
+     }
+    },
+    {
+     "group": "Placebo",
+     "median": 1.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.2,
+      "upper": 1.8
+     }
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31013172/",
+    "text": "Median PFS was significantly improved with regorafenib versus placebo: 3.6 months (95% CI, 2.0 to 7.6 months) versus 1.7 months (95% CI, 1.2 to 1.8 months), respectively (hazard ratio, 0.42; 95% CI, 0.21 to 0.85; P = .017)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-sarc-hr",
+   "cohort": "bone-sarcoma-sarc024",
+   "population": "Progressive metastatic osteosarcoma after prior therapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.42,
+   "group": "Regorafenib",
+   "referenceGroup": "Placebo",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.21,
+    "upper": 0.85
+   },
+   "hypothesisTest": {
+    "pValue": 0.017
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31013172/",
+    "text": "Median PFS was significantly improved with regorafenib versus placebo: 3.6 months (95% CI, 2.0 to 7.6 months) versus 1.7 months (95% CI, 1.2 to 1.8 months), respectively (hazard ratio, 0.42; 95% CI, 0.21 to 0.85; P = .017)."
+   }
+  }
+ ],
+ "32078813": [
+  {
+   "id": "bone-sarcoma-cabo-osteo-orr",
+   "cohort": "bone-sarcoma-cabo-osteo-evaluable",
+   "population": "Advanced progressive osteosarcoma assessable for response",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "By six months",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 12,
+     "numerator": 5,
+     "denominator": 42,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4,
+      "upper": 26
+     }
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32078813/",
+    "text": "In patients with Ewing sarcoma, ten (26%; 95% CI 13-42) of 39 patients had an objective response (all partial responses) by 6 months; in patients with osteosarcoma, five (12%; 4-26) of 42 patients had an objective response (all partial responses) and 14 (33%; 20-50) had 6-month non-progression."
+   }
+  },
+  {
+   "id": "bone-sarcoma-cabo-osteo-lung",
+   "cohort": "bone-sarcoma-cabo-osteo",
+   "population": "Advanced progressive osteosarcoma",
+   "endpoint": "Grade 3 or 4 pneumothorax",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 9,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32078813/",
+    "text": "The most common grade 3 or 4 adverse events were hypophosphataemia (five [11%] for Ewing sarcoma, three [7%] for osteosarcoma), aspartate aminotransferase increase (two [4%] for Ewing sarcoma, three [7%] for osteosarcoma), palmar-plantar syndrome (three [7%] for Ewing sarcoma, two [4%] for osteosarcoma), pneumothorax (one [2%] for Ewing sarcoma, four [9%] for osteosarcoma), and neutropenia (two [4%] for Ewing sarcoma, four [9%] for osteosarcoma)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-cabo-ewing-orr",
+   "cohort": "bone-sarcoma-cabo-ewing-evaluable",
+   "population": "Advanced progressive Ewing sarcoma assessable for response",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "By six months",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 26,
+     "numerator": 10,
+     "denominator": 39,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13,
+      "upper": 42
+     }
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32078813/",
+    "text": "In patients with Ewing sarcoma, ten (26%; 95% CI 13-42) of 39 patients had an objective response (all partial responses) by 6 months; in patients with osteosarcoma, five (12%; 4-26) of 42 patients had an objective response (all partial responses) and 14 (33%; 20-50) had 6-month non-progression."
+   }
+  },
+  {
+   "id": "bone-sarcoma-cabo-ewing-lung",
+   "cohort": "bone-sarcoma-cabo-ewing",
+   "population": "Advanced progressive Ewing sarcoma",
+   "endpoint": "Grade 3 or 4 pneumothorax",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Cabozantinib",
+     "percent": 2,
+     "numerator": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32078813/",
+    "text": "The most common grade 3 or 4 adverse events were hypophosphataemia (five [11%] for Ewing sarcoma, three [7%] for osteosarcoma), aspartate aminotransferase increase (two [4%] for Ewing sarcoma, three [7%] for osteosarcoma), palmar-plantar syndrome (three [7%] for Ewing sarcoma, two [4%] for osteosarcoma), pneumothorax (one [2%] for Ewing sarcoma, four [9%] for osteosarcoma), and neutropenia (two [4%] for Ewing sarcoma, four [9%] for osteosarcoma)."
+   }
+  }
+ ],
+ "12594313": [
+  {
+   "id": "bone-sarcoma-int-efs",
+   "cohort": "bone-sarcoma-int-local",
+   "population": "Nonmetastatic Ewing sarcoma or related primitive bone tumours",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Standard four drugs alternating with ifosfamide and etoposide",
+     "percent": 69
+    },
+    {
+     "group": "Standard four drugs",
+     "percent": 54
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.005
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12594313/",
+    "text": "Among the 398 patients with nonmetastatic disease, the mean (+/-SE) five-year event-free survival among the 198 patients in the experimental-therapy group was 69+/-3 percent, as compared with 54+/-4 percent among the 200 patients in the standard-therapy group (P=0.005)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-int-os",
+   "cohort": "bone-sarcoma-int-local",
+   "population": "Nonmetastatic Ewing sarcoma or related primitive bone tumours",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": "time-not-stated",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Standard four drugs alternating with ifosfamide and etoposide",
+     "percent": 72
+    },
+    {
+     "group": "Standard four drugs",
+     "percent": 61
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.01
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12594313/",
+    "text": "Overall survival was also significantly better among patients in the experimental-therapy group (72+/-3.4 percent vs. 61+/-3.6 percent in the standard-therapy group, P=0.01)."
+   }
+  }
+ ],
+ "23091096": [
+  {
+   "id": "bone-sarcoma-interval-efs",
+   "cohort": "bone-sarcoma-interval-eligible",
+   "population": "Newly diagnosed localised extradural Ewing sarcoma",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": "time-not-stated",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "VDC/IE planned every two weeks",
+     "percent": 73
+    },
+    {
+     "group": "VDC/IE planned every three weeks",
+     "percent": 65
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.048
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23091096/",
+    "text": "EFS at a median of 5 years was 65% in the standard arm and 73% in the intensified arm (P=.048)."
+   }
+  }
+ ],
+ "36522207": [
+  {
+   "id": "bone-sarcoma-euro-efs",
+   "cohort": "bone-sarcoma-euro",
+   "population": "Newly diagnosed Ewing or Ewing-like sarcoma across disease stages",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "VDC/IE strategy",
+     "percent": 67
+    },
+    {
+     "group": "VIDE strategy",
+     "percent": 61
+    }
+   ],
+   "sourceConflict": {
+    "location": "Abstract, findings",
+    "text": "adjusted hazard ratio [HR] 0·71 [95% credible interval 0·55-0·92 in favour of group 1).",
+    "note": "The direction printed beside the hazard ratio conflicts with the arm rates and conclusion. Only the labelled rates are used."
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36522207/",
+    "text": "Event-free survival at 3 years was 61% with group 1 and 67% with group 2"
+   }
+  },
+  {
+   "id": "bone-sarcoma-euro-fever",
+   "cohort": "bone-sarcoma-euro",
+   "population": "Newly diagnosed Ewing or Ewing-like sarcoma across disease stages",
+   "endpoint": "Grade 3 to 5 febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "VDC/IE strategy",
+     "percent": 58,
+     "numerator": 183
+    },
+    {
+     "group": "VIDE strategy",
+     "percent": 74,
+     "numerator": 234
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36522207/",
+    "text": "Febrile neutropenia as a grade 3-5 treatment toxicity occurred in 234 (74%) patients in group 1 and in 183 (58%) patients in group 2."
+   }
+  }
+ ],
+ "34652968": [
+  {
+   "id": "bone-sarcoma-vtc-efs",
+   "cohort": "bone-sarcoma-vtc-eligible",
+   "population": "Previously untreated nonmetastatic Ewing sarcoma",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Interval-compressed treatment including VTC",
+     "percent": 79
+    },
+    {
+     "group": "Standard interval-compressed treatment",
+     "percent": 78
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.192
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34652968/",
+    "text": "There was no difference in survival outcomes between randomized groups (5-year EFS regimen A v regimen B, 78% v 79%; P = .192; 5-year OS 86% v 88%; P = .159)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-vtc-os",
+   "cohort": "bone-sarcoma-vtc-eligible",
+   "population": "Previously untreated nonmetastatic Ewing sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Interval-compressed treatment including VTC",
+     "percent": 88
+    },
+    {
+     "group": "Standard interval-compressed treatment",
+     "percent": 86
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.159
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34652968/",
+    "text": "There was no difference in survival outcomes between randomized groups (5-year EFS regimen A v regimen B, 78% v 79%; P = .192; 5-year OS 86% v 88%; P = .159)."
+   }
+  }
+ ],
+ "30188789": [
+  {
+   "id": "bone-sarcoma-high-risk-efs",
+   "cohort": "bone-sarcoma-high-risk",
+   "population": "Localised high-risk Ewing sarcoma after VIDE induction",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.64,
+   "group": "Busulfan and melphalan with stem cell rescue",
+   "referenceGroup": "VAI",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.95
+   },
+   "hypothesisTest": {
+    "pValue": 0.026
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30188789/",
+    "text": "In an intent-to-treat analysis, the risk of event was significantly decreased by BuMel compared with VAI: HR, 0.64 (95% CI, 0.43 to 0.95; P = .026)"
+   }
+  },
+  {
+   "id": "bone-sarcoma-high-risk-os",
+   "cohort": "bone-sarcoma-high-risk",
+   "population": "Localised high-risk Ewing sarcoma after VIDE induction",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.63,
+   "group": "Busulfan and melphalan with stem cell rescue",
+   "referenceGroup": "VAI",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.95
+   },
+   "hypothesisTest": {
+    "pValue": 0.028
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30188789/",
+    "text": "Overall survival (OS) also favored BuMel: HR, 0.63 (95% CI, 0.41 to 0.95; P = .028)"
+   }
+  },
+  {
+   "id": "bone-sarcoma-high-risk-deaths",
+   "cohort": "bone-sarcoma-high-risk",
+   "population": "Localised high-risk Ewing sarcoma after VIDE induction",
+   "endpoint": "Deaths from treatment toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Busulfan and melphalan with stem cell rescue",
+     "events": 2
+    },
+    {
+     "group": "VAI",
+     "events": 1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30188789/",
+    "text": "Two patients died as a result of BuMel-related toxicity, one after standard chemotherapy."
+   }
+  }
+ ],
+ "31553693": [
+  {
+   "id": "bone-sarcoma-pulmonary-efs",
+   "cohort": "bone-sarcoma-pulmonary",
+   "population": "Ewing sarcoma with only pulmonary or pleural metastases after VIDE and VAI",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.79,
+   "group": "Busulfan and melphalan with stem cell rescue",
+   "referenceGroup": "VAI with whole-lung irradiation",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 1.1
+   },
+   "hypothesisTest": {
+    "pValue": 0.16
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31553693/",
+    "text": "Event-free survival was 50.6% versus 56.6% at 3 years and 43.1% versus 52.9% at 8 years, for VAI plus WLI and BuMel patients, respectively, resulting in an HR of 0.79 (95% CI, 0.56 to 1.10; P = .16)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-pulmonary-os",
+   "cohort": "bone-sarcoma-pulmonary",
+   "population": "Ewing sarcoma with only pulmonary or pleural metastases after VIDE and VAI",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 1,
+   "group": "Busulfan and melphalan with stem cell rescue",
+   "referenceGroup": "VAI with whole-lung irradiation",
+   "timeOrigin": "not-stated",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.7,
+    "upper": 1.44
+   },
+   "hypothesisTest": {
+    "pValue": 0.99
+   },
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31553693/",
+    "text": "For overall survival, the HR was 1.00 (95% CI, 0.70 to 1.44; P = .99)."
+   }
+  },
+  {
+   "id": "bone-sarcoma-pulmonary-deaths",
+   "cohort": "bone-sarcoma-pulmonary",
+   "population": "Ewing sarcoma with only pulmonary or pleural metastases after VIDE and VAI",
+   "endpoint": "Deaths from treatment toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Busulfan and melphalan with stem cell rescue",
+     "events": 4
+    },
+    {
+     "group": "VAI with whole-lung irradiation",
+     "events": 0
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31553693/",
+    "text": "Four patients died as a result of BuMel-related toxicity, and none died after VAI plus WLI."
+   }
+  }
+ ]
+}

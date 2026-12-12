@@ -14,6 +14,8 @@ export const defeaters: Defeater[] = [
   limit("mapie-efs", "os", "The relative hazard changed over time. A lack of event-free survival benefit does not prove equal overall survival."),
   limit("ifn-efs", "os", "This analysis cannot establish an overall survival benefit. Many people assigned to interferon never started it or stopped early.", "open",
     abstract("26033801", "EURAMOS-1 good response", "A considerable proportion of patients never started IFN-α-2b or stopped prematurely. Long-term follow-up for events and survival continues.")),
+  limit("mtp-os", "age", "The European assessment covers ages two to 30 at diagnosis. The survival result does not establish benefit for people diagnosed after age 30.", "open",
+    { claim: "bone-reg-eu-mifamurtide" }),
   limit("mtp-os", "factorial", "The analysis pooled chemotherapy groups with and without ifosfamide. Event-free survival showed only a trend. The result cannot establish the benefit with MAP alone.", "open",
     abstract("18235123", "INT-0133 factorial analysis", "In the current analysis, there was no evidence of interaction, and we were able to examine each intervention separately. The chemotherapy regimens resulted in similar EFS and overall survival. There was a trend toward better EFS with the addition of MTP (P = .08).")),
   limit("rego-control", "os", "REGOBONE was a non-comparative phase II study despite random allocation. Short-term control cannot establish an overall survival benefit.", "open",

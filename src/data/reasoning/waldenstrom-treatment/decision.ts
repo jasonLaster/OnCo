@@ -37,13 +37,16 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [reason("wm-innovate-pfs", "Adding ibrutinib delayed progression compared with placebo and rituximab. Overall survival benefit remains unproven.")],
       argumentsAgainst: [
         reason("wm-innovate-af", "Severe atrial fibrillation was more frequent with the combination."),
+        reason("wm-innovate-flare", "IgM levels can rise suddenly with rituximab. This flare was less common when ibrutinib was added."),
         reason("wm-innovate-bleeding", "Major bleeding occurred in both groups at the same reported rate."),
       ],
     },
     {
       id: "wm-bendamustine-rituximab", label: "Fixed-duration bendamustine and rituximab", appliesTo: first, intervention: arms.stil.intervention,
-      argumentsFor: [reason("wm-br-practice", "The consensus panel lists this as a first treatment with a planned end date.")],
-      argumentsAgainst: [reason("wm-stil-pfs", "StiL favoured this regimen over R-CHOP across several lymphomas. Its abstract gives no Waldenström-specific estimate.")],
+      argumentsFor: [
+        reason("wm-br-practice", "The consensus panel lists this as a first treatment with a planned end date."),
+        reason("wm-stil-pfs", "StiL favoured this regimen over R-CHOP across several lymphomas. Its abstract gives no Waldenström-specific estimate."),
+      ],
     },
     {
       id: "wm-zanubrutinib-wild", label: "Zanubrutinib for MYD88 wild-type disease", appliesTo: wild, intervention: arms.wild.intervention,
@@ -58,7 +61,7 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "wm-pirtobrutinib", label: "Pirtobrutinib after a covalent BTK inhibitor", appliesTo: bruin, intervention: arms.bruin.intervention,
       argumentsFor: [reason("wm-bruin-response", "The single-arm BRUIN study recorded responses after prior covalent BTK inhibition.")],
-      argumentsAgainst: [reason("wm-bruin-toxicity", "Severe adverse events were common across the whole Waldenström cohort.")],
+      argumentsAgainst: [reason("wm-bruin-toxicity", "Severe adverse events were common. One death from necrotising pneumonia was attributed to treatment.")],
     },
     {
       id: "wm-venetoclax", label: "Venetoclax after a covalent BTK inhibitor in MYD88 L265P disease", appliesTo: venetoclax, intervention: arms.venetoclax.intervention,

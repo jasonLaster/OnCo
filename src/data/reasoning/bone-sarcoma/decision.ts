@@ -37,7 +37,7 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [arg("ifn-efs", "Maintenance interferon did not clearly improve event-free survival.")],
     },
     {
-      id: id("mtp"), label: "Discuss adding mifamurtide to MAP after complete resection of high-grade osteosarcoma where available",
+      id: id("mtp"), label: "Discuss adding mifamurtide to MAP after complete resection of high-grade osteosarcoma (ages 2 to 30 at diagnosis)",
       appliesTo: s.mtp, intervention: ["methotrexate", "doxorubicin", "cisplatin", "mifamurtide"],
       argumentsFor: [arg("mtp-os", "Overall survival favoured mifamurtide in an analysis pooling two chemotherapy regimens. Check local access.")],
     },

@@ -11,6 +11,14 @@ const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === "bone-sarcoma-decision")!;
 
 describe("Bone sarcoma", () => {
+  it("shows the age at diagnosis limit even when the mifamurtide group is unknown", () => {
+    const option = model.options.find(o => o.id === id("mtp"))!;
+    expect(option.label).toContain("ages 2 to 30 at diagnosis");
+    expect(graph.defeatersOn(id("mtp-os"))).toContainEqual(expect.objectContaining({ id: id("mtp-os-age"), status: "open" }));
+    const outside = evaluateDecision(graph, model, { ...s.postoperative, osteosarcomaMtpGroup: ["outside-group"] });
+    expect(outside.find(o => o.id === option.id)?.applies).toBe(false);
+  });
+
   it("favours continuing MAP after poor response and interval-compressed VDC/IE for localised Ewing sarcoma", () => {
     for (const [patient, a, b] of [[s.poor, "map-poor", "mapie"], [s.local, "vdc-ie", "vide"], [s.local, "vdc-ie", "three-week"]] as const) {
       const pair = compareOptions(graph, model, patient).pairs.find(p => [p.a, p.b].includes(id(a)) && [p.a, p.b].includes(id(b)));

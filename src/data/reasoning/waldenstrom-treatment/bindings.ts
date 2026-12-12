@@ -24,7 +24,7 @@ export const bindings: ResultBindingInput[] = [
   ...bind("aspen", mutated, "adverse-event", "wm-aspen-af", "wm-aspen-neutropenia"),
   ...bind("wild", wild, "objective-response", "wm-aspen-wild-major", "wm-aspen-wild-deep"),
   ...bind("innovate", symptomatic, "progression-free-survival", "wm-innovate-pfs", "wm-innovate-landmark"),
-  ...bind("innovate", symptomatic, "adverse-event", "wm-innovate-af", "wm-innovate-bleeding"),
+  ...bind("innovate", symptomatic, "adverse-event", "wm-innovate-af", "wm-innovate-bleeding", "wm-innovate-flare"),
   ...bind("stil", { cancer: "non-hodgkin-lymphoma", clinicalStage: ["III", "IV"] }, "progression-free-survival", "wm-stil-pfs"),
   ...bind("drc", first, "objective-response", "wm-drc-response"),
   ...bind("drc", first, "adverse-event", "wm-drc-neutropenia"),

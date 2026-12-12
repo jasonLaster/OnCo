@@ -153,10 +153,6 @@ const direct: Record<string, Resolution> = {
   "mm-imroz-response": imroz,
   "mm-cepheus-pfs": cepheus,
   "mm-cepheus-response": cepheus,
-  "nsclc-alectinib-dfs-alk": {
-    basis: { claim: "nsclc-no-reported-os-benefit-adjuvant-alectinib" },
-    statement: "ALINA assessed overall survival separately. The data were immature, so the disease-free survival benefit cannot establish that people lived longer.",
-  },
   "rectal-prospect-dfs": {
     basis: { quote: {
       label: "PROSPECT, Results", url: "https://pubmed.ncbi.nlm.nih.gov/37272534/", checkedOn: "2026-12-12",
@@ -216,7 +212,13 @@ const reports: Record<string, string> = {
   "gyn-gy018-p-pfs": "gyn-gy018-os-p",
 };
 
+const singleArmSurvival = "A single-arm study can describe survival but cannot establish an overall survival benefit over another treatment.";
 const scope: Record<string, string> = {
+  "neopact-anthracycline-free": singleArmSurvival,
+  "dlbcl-epcoritamab-single-arm": singleArmSurvival,
+  "mm-magnetismm-response": singleArmSurvival,
+  "iml-zuma2-orr": singleArmSurvival,
+  "csccm-neo-efs-54m": singleArmSurvival,
   "pembrolizumab-efs-rcb2": "The whole trial's overall survival result does not isolate the effect of continuing treatment after surgery in this subgroup.",
   "geparnuevo-neoadjuvant-only-after-pcr": "The trial's overall survival result covers the whole study population. It does not answer the question for people with a complete response alone.",
   "gist-meta-exon9": "The pooled overall survival result does not settle the question for the KIT exon 9 subgroup.",
@@ -238,6 +240,13 @@ export function surrogateClosureBackfill(name: string, claims: readonly ClaimInp
     const limit = `${measure} alone does not establish that people live longer.`;
     const common = { id: `${id}-survival-limit`, kind: "undermining", target: { claim: id }, basis } as const;
 
+    if (id === "nsclc-alectinib-dfs-alk") return {
+      ...common, status: "open", statement: `Overall survival data were immature in the ALINA report. ${limit}`,
+      basis: { quote: {
+        label: "ALINA, Results", url: "https://pubmed.ncbi.nlm.nih.gov/38598794/", checkedOn: "2026-12-12",
+        text: "Data for overall survival were immature.",
+      } },
+    };
     let resolution = direct[id];
     if (reports[id]) {
       const report = existing.find(d => d.id === reports[id]);

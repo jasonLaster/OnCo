@@ -19,6 +19,7 @@ const expected = [
   "anal-scc-podium", "anal-scc-interaact", "anal-scc-act-ii", "tgct-getug13-randomised",
   "bone-sarcoma-euramos", "bone-sarcoma-vtc", "idhg-indigo-itt", "idhg-catnon-itt",
   "wm-aspen-mutated", "wm-innovate", "wm-stil", "um-202", "um-scandium", "um-focus",
+  "tcl-echelon", "tcl-ro", "tcl-alcanza-enrolled", "tcl-mavoric", "acc-firmact-itt", "acc-adiuvo-itt",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -41,7 +42,7 @@ describe("Wave 16 enrolment envelopes", () => {
     // Only ASCENT has two populations with distinct CNS criteria under the same registration.
     const repeated = rows.filter((r, i) => rows.findIndex(other => other.nctId === r.nctId) !== i);
     expect(repeated.map(r => r.nctId)).toEqual(["NCT02574455"]);
-    expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBe(66);
+    expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBe(72);
     for (const row of rows) {
       expect(Wave16EnvelopeSchema.parse(row)).toEqual(row);
       const cohort = g.cohorts.get(row.cohortId);
@@ -121,6 +122,45 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(rowFor("um-scandium").unverified?.ageMin).toContain("above 18");
   });
 
+  it("applies the lymphoma and adrenal trial criteria to their analysis populations", () => {
+    const g = envelopeGraph(argumentGraph());
+    for (const [id, ceiling, cns] of [
+      ["tcl-echelon", 2, "outside"], ["tcl-ro", 2, "outside"], ["tcl-mavoric", 1, "outside"],
+      // Both ALCANZA analyses inherit the randomised cohort's protocol.
+      ["tcl-alcanza", 2, "not-stated"], ["tcl-alcanza-safety", 2, "not-stated"],
+      ["acc-firmact-itt", 2, "not-stated"], ["acc-adiuvo-itt", 2, "outside"],
+    ] as const) {
+      const ecog = (ecogScore: number) => evaluateEnrolmentEnvelope(g, id, {}, { ecogScore })
+        .findings.find(f => f.criterion === "ecog")?.fit;
+      expect([ceiling, ceiling + 1].map(ecog), id).toEqual(["inside", "outside"]);
+      expect(evaluateEnrolmentEnvelope(g, id, { cnsMetastasisStatus: ["stable-treated"] })
+        .findings.find(f => f.criterion === "cns")?.fit, id).toBe(cns);
+    }
+    const age = (id: string, ageYears: number) => evaluateEnrolmentEnvelope(g, id, {}, { ageYears })
+      .findings.find(f => f.criterion === "age")?.fit;
+    expect([17, 18, 80, 81].map(n => age("tcl-ro", n))).toEqual(["outside", "inside", "inside", "outside"]);
+    expect(rowFor("tcl-mavoric").notes?.ageMin).toContain("20 years");
+    expect(age("acc-adiuvo-itt", 18)).toBe("not-stated");
+    expect(rowFor("acc-adiuvo-itt").unverified?.ageMin).toContain("over 18");
+    expect(rowFor("tcl-alcanza-enrolled").unverified?.cns).toContain("active");
+  });
+
+  it("distinguishes strict clearance limits, cardiac alternatives and conditional exclusions", () => {
+    const g = envelopeGraph(argumentGraph());
+    const renal = (id: string, creatinineClearanceMlMin: number) => evaluateEnrolmentEnvelope(g, id, {}, { creatinineClearanceMlMin })
+      .findings.find(f => f.criterion === "renal")?.fit;
+    expect([50, 51].map(n => renal("acc-firmact-itt", n))).toEqual(["outside", "inside"]);
+    expect([39, 40].map(n => renal("acc-adiuvo-itt", n))).toEqual(["outside", "inside"]);
+    expect(renal("tcl-ro", 30)).toBe("not-stated");
+    const cardiac = (id: string, lvefPercent: number) => evaluateEnrolmentEnvelope(g, id, {}, { lvefPercent })
+      .findings.find(f => f.criterion === "cardiac")?.fit;
+    expect([44, 45].map(n => cardiac("tcl-ro", n))).toEqual(["outside", "inside"]);
+    expect(rowFor("tcl-ro").qtcFMaxMs).toEqual({ male: 480, female: 480, exclusive: false });
+    expect(cardiac("acc-firmact-itt", 49)).toBe("not-stated");
+    expect([49, 50].map(n => cardiac("bone-sarcoma-euramos", n))).toEqual(["outside", "inside"]);
+    expect(cardiac("bone-sarcoma-vtc", 49)).toBe("not-stated");
+  });
+
   it("keeps ASCENT's primary-analysis caveat without excluding treated stable brain metastases from the trial", () => {
     const id = "mtnbc-later-sg";
     const model = decisionModels.find(m => m.options.some(o => o.id === id))!;
@@ -186,6 +226,7 @@ describe("Wave 16 enrolment envelopes", () => {
     expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
       "npc-jup-itt", "npc-cap-itt", "cml-optic", "anal-scc-podium", "tgct-getug13-randomised",
       "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt", "wm-aspen-mutated", "wm-stil",
+      "tcl-alcanza-enrolled", "acc-firmact-itt",
     ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);

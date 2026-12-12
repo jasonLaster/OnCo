@@ -15,6 +15,17 @@ const metastatic: Situation = {
 const open = (patient: Situation) => evaluateDecision(graph, model, patient).filter(o => o.eligibility === "applies").map(o => o.id).sort();
 
 describe("Uveal melanoma", () => {
+  it("keeps the FOCUS response denominator separate from safety and both arms of the discontinuation comparison", () => {
+    expect(graph.cohorts.get(id("focus"))?.n).toBe(91);
+    expect(graph.cohorts.get(id("focus-safety"))?.n).toBeUndefined();
+    for (const key of ["focus-thrombocytopenia", "focus-neutropenia"]) {
+      expect(graph.results.get(id(key))?.result).toMatchObject({ cohort: id("focus-safety") });
+    }
+    expect(graph.results.get(id("202-stopped"))?.result).toMatchObject({ groups: [{ percent: 2 }, { percent: 5 }] });
+    expect(graph.bindings.get(id("202-stopped"))?.comparatorKind).toBe("active");
+    expect(graph.claims.get(id("chopin-safety"))?.statement).toContain("triple M syndrome");
+  });
+
   it("keeps tebentafusp to HLA-A*02:01-positive disease and asks for the test when it is unknown", () => {
     expect(open({ ...metastatic, umHlaA0201: ["positive"] })).toContain(id("tebentafusp"));
     expect(open({ ...metastatic, umHlaA0201: ["negative"] })).toEqual(

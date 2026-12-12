@@ -59,10 +59,10 @@ export const claims: ClaimInput[] = [
   claim("202-pfs", "The hazard ratio for progression or death with tebentafusp was 0.73; at six months, 31% and 19% were alive without progression.",
     { result: "202-pfs-hr", more: [{ key: "202-pfs-6m" }] }),
   {
-    ...claim("202-safety", "With tebentafusp, treatment-related rash occurred in 83%, fever in 76% and low blood pressure in 38% of people; 2% stopped treatment because of side effects.",
+    ...claim("202-safety", "With tebentafusp, treatment-related rash occurred in 83%, fever in 76% and low blood pressure in 38% of people. At the three-year analysis, 2% stopped because of side effects with tebentafusp compared with 5% in the control group.",
       { result: "202-rash", inference: "rate-description", more: [
         { key: "202-fever" }, { key: "202-hypotension" },
-        { key: "202-stopped", note: { endpoint: "This line counts stopping treatment because of side effects." } },
+        { key: "202-stopped", note: { endpoint: "This line counts stopping treatment because of side effects.", comparator: "Only discontinuation is reported here for both tebentafusp and investigator’s choice." } },
       ] }),
   },
   {
@@ -81,11 +81,11 @@ export const claims: ClaimInput[] = [
     "There were 11 treatment-related serious adverse events in the IHP group compared with seven in the control group. There was one treatment-related death in the IHP group."),
   claim("focus-orr", "In FOCUS, a study without a comparison group, 36.3% of 91 treated people had their tumours shrink after melphalan by percutaneous hepatic perfusion, and responses lasted a median of 14 months.",
     { result: "focus-orr", inference: "single-arm", more: [{ key: "focus-dor" }] }),
-  claim("focus-safety", "In FOCUS, serious thrombocytopenia (low platelets) occurred in 15.8% and serious neutropenia (low white cells) in 10.5% of people.",
+  claim("focus-safety", "In FOCUS, serious thrombocytopenia (low platelets) occurred in 15.8% and serious neutropenia (low white cells) in 10.5%. The abstract does not specify how many people were included in the safety analysis.",
     { result: "focus-thrombocytopenia", inference: "single-arm", more: [{ key: "focus-neutropenia" }] }),
   claim("chopin-pfs", "One-year survival without progression was 54.7% with ipilimumab and nivolumab added to percutaneous hepatic perfusion and 15.8% with perfusion alone (hazard ratio 0.34).",
     { result: "chopin-pfs-hr", more: [{ key: "chopin-pfs-1y" }] }),
-  claim("chopin-safety", "Grade 3 to 4 treatment-related side effects occurred in 82% with the combination and 41% with perfusion alone.",
+  claim("chopin-safety", "Grade 3 to 4 treatment-related side effects occurred in 82% with the combination and 41% with perfusion alone. One person in the combination group died from treatment-related triple M syndrome.",
     { result: "chopin-g34" }),
   claim("gem-os", "In GEM-1402, a study without a comparison group, 51.9% of people given first-line nivolumab and ipilimumab were alive at 12 months and median survival was 12.7 months.",
     { result: "gem-os-12m", inference: "single-arm", more: [{ key: "gem-os-median" }] }),

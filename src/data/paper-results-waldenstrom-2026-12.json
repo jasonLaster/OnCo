@@ -227,6 +227,30 @@
           "percent": 4
         }
       ]
+    },
+    {
+      "id": "wm-innovate-flare",
+      "cohort": "wm-innovate",
+      "endpoint": "IgM flare of any grade",
+      "population": "Symptomatic Waldenström macroglobulinaemia, untreated or recurrent",
+      "source": {
+        "section": "abstract",
+        "text": "Events of grade 3 or higher that occurred more frequently with ibrutinib-rituximab than with placebo-rituximab included atrial fibrillation (12% vs. 1%) and hypertension (13% vs. 4%); those that occurred less frequently included infusion reactions (1% vs. 16%) and any grade of IgM flare (8% vs. 47%)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "During study treatment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Ibrutinib plus rituximab",
+          "percent": 8
+        },
+        {
+          "group": "Placebo plus rituximab",
+          "percent": 47
+        }
+      ]
     }
   ],
   "34606378": [
@@ -251,7 +275,12 @@
         "pValue": 0.0001,
         "relation": "less-than"
       },
-      "analysis": "primary"
+      "maturity": {
+        "final": true
+      },
+      "context": {
+        "text": "Here, we present the final analysis from iNNOVATE."
+      }
     }
   ],
   "23433739": [
@@ -379,6 +408,9 @@
       ],
       "adverseEventGrade": {
         "minimum": 3
+      },
+      "context": {
+        "text": "Treatment-emergent deaths were reported in five (6%) patients (bacterial sepsis, intracranial haemorrhage, COVID-19 pneumonia, hypertensive cardiomegaly and pneumonia [n=1 each unrelated to treatment], and treatment-related necrotising pneumonia [n=1])."
       }
     }
   ],

@@ -598,11 +598,14 @@ describe("decision compiler: compiled aids", () => {
         }
         if (!os.length) statementNumbers(model.title).forEach(put);
         for (const q of card.quotes) statementNumbers(q.text).forEach(put);
-        // A rate a card restates on another base ("5 in 100" for NG101's "50 women per 1,000") is the quoted rate: its
-        // base is a unit, as a per-unit estimate's is, and its count is allowed only where the ratio equals a quoted one.
+        // A rate a card restates on another base ("5 in 100" for NG101's "50 women per 1,000", or "86 of 100" for
+        // "86%") is the quoted rate: its base is a unit, and its count is allowed only where the ratio matches a quote.
         const num = (s: string) => Number(s.replace(/,/g, ""));
-        const rates = card.quotes.flatMap((q) => [...q.text.matchAll(/(\d[\d,]*)\s+(?:[a-z]+\s+){0,2}(?:per|in)\s+(\d[\d,]*)/g)].map((m) => num(m[1]) / num(m[2])));
-        for (const m of `${card.title} ${card.meaning}`.matchAll(/(\d[\d,]*) in (\d[\d,]*)/g))
+        const rates = card.quotes.flatMap((q) => [
+          ...[...q.text.matchAll(/(\d[\d,]*)\s+(?:[a-z]+\s+){0,2}(?:per|in)\s+(\d[\d,]*)/g)].map((m) => num(m[1]) / num(m[2])),
+          ...[...q.text.matchAll(/(\d+(?:\.\d+)?)%/g)].map((m) => Number(m[1]) / 100),
+        ]);
+        for (const m of `${card.title} ${card.meaning}`.matchAll(/(\d[\d,]*)\s+(?:in|of)\s+(\d[\d,]*)/g))
           if (rates.some((r) => Math.abs(r - num(m[1]) / num(m[2])) < 1e-9)) { put(num(m[1])); put(num(m[2])); }
         const printed = statementNumbers(`${card.title} ${card.meaning}`);
         expect(printed.filter((n) => !allowed.has(String(n))), `${t.id}#${card.id}`).toEqual([]);

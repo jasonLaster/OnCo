@@ -48,8 +48,8 @@ export const decisions: DecisionModelInput[] = [{
       // Safety screening uses the concurrent platinum alternatives documented in the PACIFIC-2
       // protocol (see siii-early in nsclc-stage3/decision.ts). NG122 1.6.16 does not choose a regimen.
       coAdministered: [["cisplatin", "etoposide"], ["carboplatin", "paclitaxel"], ["pemetrexed", "cisplatin"], ["pemetrexed", "carboplatin"]],
-      argumentsFor: [reason("nsclc-ng122-chemoradiotherapy", "NICE asks teams to consider combined treatment if surgery is unsuitable or declined.")],
-      argumentsAgainst: [reason("nsclc-ng122-chemoradiotherapy", "Weigh the possible survival benefit against the extra side effects of combining treatments.")],
+      argumentsFor: [reason("nsclc-ng122-chemoradiotherapy", "NICE asks teams to consider combined treatment if surgery is unsuitable or declined, weighing survival benefit against extra side effects.")],
+      argumentsAgainst: [reason("nsclc-ng122-lung-assessment", "Check lung function and general suitability with a thoracic oncologist before combining chemotherapy and radiotherapy.")],
       conflictsWith: ["nsclc-early-radical-rt"],
     },
     {

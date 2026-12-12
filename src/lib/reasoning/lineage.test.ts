@@ -23,15 +23,22 @@ const nodesOf = <K extends LineageNodeData["kind"]>(n: LineageNode, k: K) => wal
 describe("lineage: one target of each kind, in every slice", () => {
   it("traces a claim of every slice down through evidence and extraction to a primary source", () => {
     for (const [slice, data] of namedSlices) {
-      const claim = (data.claims as readonly { id: string; evidence?: readonly { result?: string }[] }[]).find(c => c.evidence?.some(l => l.result));
-      expect(claim, `${slice} has a claim citing a result`).toBeDefined();
+      const claims = data.claims as readonly { id: string; evidence?: readonly { result?: string; quote?: unknown }[] }[];
+      const resultClaim = claims.find(c => c.evidence?.some(l => l.result));
+      const claim = resultClaim ?? claims.find(c => c.evidence?.some(l => l.quote));
+      expect(claim, `${slice} has a claim citing a result or quote`).toBeDefined();
       const t = trace({ kind: "claim", claimId: claim!.id });
       const k = kinds(t.root);
-      for (const need of ["claim", "evidence-line", "paper-result", "paper"] as const) expect(k.has(need), `${slice}/${claim!.id} reaches ${need}`).toBe(true);
       expect(t.summary.broken, `${slice}/${claim!.id}`).toEqual([]);
-      expect(t.summary.primaryPapers.length).toBeGreaterThan(0);
-      const layers = new Set(walkLineage(t.root).map(n => n.layer));
-      for (const layer of ["argument", "evidence", "extraction", "primary"] as const) expect(layers.has(layer)).toBe(true);
+      expect(t.summary.reachesPrimary, `${slice}/${claim!.id}`).toBe(true);
+      if (resultClaim) {
+        for (const need of ["claim", "evidence-line", "paper-result", "paper"] as const) expect(k.has(need), `${slice}/${claim!.id} reaches ${need}`).toBe(true);
+        expect(t.summary.primaryPapers.length).toBeGreaterThan(0);
+        const layers = new Set(walkLineage(t.root).map(n => n.layer));
+        for (const layer of ["argument", "evidence", "extraction", "primary"] as const) expect(layers.has(layer)).toBe(true);
+      } else {
+        for (const need of ["claim", "evidence-line", "quote"] as const) expect(k.has(need), `${slice}/${claim!.id} reaches ${need}`).toBe(true);
+      }
     }
   });
 

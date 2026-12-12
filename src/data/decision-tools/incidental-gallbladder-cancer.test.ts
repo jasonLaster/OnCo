@@ -3,8 +3,8 @@ import { incidentalGallbladderCompiledConfig as config } from "@/data/compiled-t
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { incidentalGallbladder } from "@/data/reasoning/incidental-gallbladder";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
-import { DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type DecisionTool } from "@/lib/decision-tools";
-import { buildCardEvidenceMeta, compileDecisionModelToTool, lineageHref, type QuoteRef } from "@/lib/reasoning/decision-compiler";
+import { DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type DecisionTool } from "@/lib/decision-tools";
+import { buildCardEvidenceMeta, lineageHref, type QuoteRef } from "@/lib/reasoning/decision-compiler";
 import { actionEvidenceFailures, inspectToolSafety } from "@/lib/reasoning/eval-v4-tool-safety";
 import { buildLineageContext, traceLineage } from "@/lib/reasoning/lineage";
 import { lineageCorpus } from "@/lib/reasoning/lineage-export";
@@ -37,7 +37,7 @@ import { incidentalGallbladderCancerTool as reference } from "./incidental-gallb
 
 const graph = argumentGraph();
 const model = decisionModels.find(m => m.id === "incidental-gallbladder-decision")!;
-const aid = compileDecisionModelToTool(graph, model, config);
+const aid = toolById(reference.id)!;
 const answers = enumerateAnswers(reference);
 const ids = reference.cards.map(c => c.id);
 const consumerClaims = (card: string) => incidentalGallbladder.consumers.find(u => u.card === card)!.claims;
@@ -64,11 +64,15 @@ const ctx = buildLineageContext(graph, {
 });
 
 describe("compiled incidental gallbladder cancer aid against the hand-written reference", () => {
-  it("compiles under the reference's id in shadow, with the reference's presentation and questions", () => {
-    expect(config.status).toBe("shadow");
-    expect(toolById(reference.id)).toBe(reference);
+  it("serves one compiled aid in the original slot with the reference's presentation and questions", () => {
+    expect(config.status).toBe("served");
+    expect(REFERENCE_DECISION_TOOLS).toContain(reference);
+    expect(DECISION_TOOLS.filter(t => t.id === reference.id)).toEqual([aid]);
+    expect(DECISION_TOOLS.indexOf(aid)).toBe(HAND_WRITTEN_DECISION_TOOLS.indexOf(reference));
+    expect(toolById(model.id)).toBeUndefined();
     expect(aid.id).toBe(reference.id);
-    expect(aid.compiled).toMatchObject({ model: model.id, space: 180, shadow: true });
+    expect(aid.compiled).toMatchObject({ model: model.id, space: 180 });
+    expect(aid.compiled!.shadow).toBeUndefined();
     expect(aid.compiled!.gapCard).toBeUndefined();
     expect(aid.cards.map(c => c.id)).toEqual(ids);
     for (const k of ["cancerId", "entityIds", "title", "short", "lede", "icon", "guideline", "inputs", "questions", "links", "asOf"] as const)

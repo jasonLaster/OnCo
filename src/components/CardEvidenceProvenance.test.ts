@@ -32,7 +32,7 @@ const g = argumentGraph();
 const ctx = corpusLineageContext(g);
 const gapTool = DECISION_TOOLS.find(t => t.compiled?.gapCard)!;
 const compiledTool = DECISION_TOOLS.find(t => t.compiled && t.id !== gapTool.id)!;
-const TOOLS = [CLASSIC_DECISION_TOOLS.find(t => t.id === "tnbc-after-chemotherapy")!, CLASSIC_DECISION_TOOLS.find(t => t.id === "incidental-gallbladder-cancer")!, gapTool, compiledTool];
+const TOOLS = [CLASSIC_DECISION_TOOLS.find(t => t.id === "tnbc-after-chemotherapy")!, CLASSIC_DECISION_TOOLS.find(t => t.id === "colorectal-adjuvant-chemotherapy")!, gapTool, compiledTool];
 
 type Rendered = { toolId: string; doc: Document; html: string };
 let manifest: ProofManifest;

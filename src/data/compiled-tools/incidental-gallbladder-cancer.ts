@@ -4,7 +4,7 @@ import type { ToolSource } from "@/lib/decision-tool-core";
 import type { CardSpec, CompileConfig, CompiledAnswer, QuoteRef } from "@/lib/reasoning/decision-compiler";
 
 /**
- * THE INCIDENTAL GALLBLADDER CANCER AID, COMPILED FROM THE ARGUMENT GRAPH (shadow).
+ * THE INCIDENTAL GALLBLADDER CANCER AID, COMPILED FROM THE ARGUMENT GRAPH (served).
  *
  * Compiles `incidental-gallbladder-decision` into an aid under the hand-written aid's id. It is proved equal to the
  * hand-written aid in src/data/decision-tools/incidental-gallbladder-cancer.ts by
@@ -79,9 +79,7 @@ export const INCIDENTAL_GALLBLADDER_CARDS: CardSpec[] = [
 ];
 
 export const incidentalGallbladderCompiledConfig: CompileConfig = {
-  // Proved at parity; not yet served. src/components/CardEvidenceProvenance.test.ts renders this id as its example of
-  // a classic aid, so serving it moves that fixture to another classic aid first.
-  status: "shadow", toolId: reference.id, cancerId: reference.cancerId, entityIds: reference.entityIds,
+  status: "served", toolId: reference.id, cancerId: reference.cancerId, entityIds: reference.entityIds,
   title: reference.title, short: reference.short, lede: reference.lede, icon: reference.icon, guideline: reference.guideline,
   toolQuestions: reference.questions, links: reference.links, asOf: reference.asOf,
   // The third note described the OnCo care rows the reference quotes. The compiled cards quote guideline lines instead.

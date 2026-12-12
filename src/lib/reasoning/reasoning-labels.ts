@@ -118,6 +118,7 @@ const DIMENSION_NAME: Record<string, string> = {
   her2LowStatus: "HER2-low status",
   her2Expression: "HER2 expression",
   nsclcHistology: "NSCLC histology",
+  lorlatinibProgression: "Progression on lorlatinib",
   psmaPet: "PSMA PET",
   hrrAlteration: "HRR alteration",
   priorArpi: "Prior ARPI",

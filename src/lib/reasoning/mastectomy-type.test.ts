@@ -54,7 +54,13 @@ describe("breast surgery and contralateral prevention", () => {
         expect(claim.evidence[0].inference).toBe("single-arm");
         continue;
       }
-      expect(["observational-comparison", "observational-rate", "systematic-review"]).toContain(claim.evidence[0].inference);
+      if (id === "mst-distance-letter") {
+        expect(claim.kind).toBe("prognosis");
+        expect(claim.evidence[0].inference).toBe("prognostic-association");
+        expect(g.shareCohort(id, "mst-mri-distance")).toBe(true);
+      } else {
+        expect(["observational-comparison", "observational-rate", "systematic-review"]).toContain(claim.evidence[0].inference);
+      }
       expect(["low", "very-low"], id).toContain(g.gradeClaim(id).tier);
     }
     expect(g.gradeClaim("mst-cochrane-os").tier).toBe("very-low");

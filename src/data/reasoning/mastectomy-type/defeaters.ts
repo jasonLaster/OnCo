@@ -5,6 +5,17 @@ const pubmed = (pmid: string, label: string, text: string) => quote(label, `http
 
 export const defeaters: Defeater[] = [
   {
+    id: "mst-distance-small-group", target: { claim: "mst-distance-letter" }, kind: "undermining", status: "residual",
+    statement: "Only four patients were in the closer group. A single recurrence can change the percentage substantially, and the original regression analysis found no significant predictors.",
+    basis: { quote: { label: "Frey and colleagues, original MRI analysis", url: "https://pubmed.ncbi.nlm.nih.gov/30907805/",
+      text: "No factors were significant in regression analysis.", checkedOn: "2026-12-12" } },
+  },
+  {
+    id: "mst-distance-transfer", target: { claim: "mst-distance-letter" }, kind: "undercutting", status: "residual",
+    statement: "The letter discusses patients with MRI measurements who already had nipple preservation. The series cannot predict how removing the nipple would change recurrence risk.",
+    basis: { result: "mst-mri-distance" },
+  },
+  {
     id: "mst-direct-selection", target: { claim: "mst-direct" }, kind: "undermining", status: "residual",
     statement: "The conservation group had specific imaging and distance requirements. These criteria limit comparisons with the endoscopic group and transfer to patients with multiple foci.",
     basis: quote("Direct comparison, inclusion criteria", "https://pmc.ncbi.nlm.nih.gov/articles/PMC5374499/",

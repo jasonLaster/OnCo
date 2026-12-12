@@ -1,6 +1,7 @@
 import type { DecisionModelInput, DecisionOptionInput } from "@/lib/reasoning/decision";
 import { arms } from "./bindings";
-import { ALK, EGFR, EGFR_NON_SQUAMOUS, FIRST, HIGH, NEGATIVE, NEITHER, NON_SQUAMOUS, POSITIVE, SQUAMOUS } from "./situations";
+import { platinumPemetrexed } from "./claims";
+import { AFTER_LORLATINIB, ALK, EGFR, EGFR_NON_SQUAMOUS, FIRST, HIGH, NEGATIVE, NEITHER, NON_SQUAMOUS, POSITIVE, SQUAMOUS } from "./situations";
 
 const argument = (claim: string, summary: string) => ({ claim, summary });
 const alkLimit = argument("mnsclc-alk-comparison", "A common crizotinib control cannot establish which ALK inhibitor works better.");
@@ -8,7 +9,7 @@ const egfrLimit = argument("mnsclc-egfr-comparison", "The two intensification st
 
 // These are alternative starting strategies supported by trial evidence. A match does not establish
 // regulatory eligibility, exclude other drivers or determine whether someone can tolerate the regimen.
-const options: DecisionOptionInput[] = [
+const firstLine: DecisionOptionInput[] = [
   {
     id: "opt-mnsclc-osimertinib", label: "Osimertinib alone for EGFR exon 19 deletion or L858R",
     appliesTo: EGFR, intervention: arms.flaura.intervention,
@@ -108,7 +109,16 @@ const options: DecisionOptionInput[] = [
 
 export const decisions: DecisionModelInput[] = [{
   id: "metastatic-nsclc-1l-decision",
-  title: "First-line systemic treatment evidence for stage IV non-small-cell lung cancer",
-  situation: FIRST,
-  options: options.map(option => ({ ...option, conflictsWith: options.filter(o => o !== option).map(o => o.id) })),
+  title: "Stage IV non-small-cell lung cancer at first treatment and after progression on lorlatinib",
+  situation: { ...FIRST, phase: ["metastatic-first-line", "metastatic-later-line"] },
+  options: [
+    ...firstLine.map(option => ({ ...option, conflictsWith: firstLine.filter(o => o !== option).map(o => o.id) })),
+    {
+      id: "opt-mnsclc-platinum-after-lorlatinib",
+      label: "Pemetrexed with a platinum drug after progression on lorlatinib",
+      appliesTo: AFTER_LORLATINIB, requiresPrior: ["lorlatinib"], intervention: platinumPemetrexed,
+      argumentsFor: [argument("mnsclc-platinum-after-lorlatinib",
+        "The Pan-Asian adapted ESMO guideline recommends this chemotherapy combination. The recommendation gives no estimate of how much it helps after lorlatinib.")],
+    },
+  ],
 }];

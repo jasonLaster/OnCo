@@ -70,7 +70,7 @@ export const defeaters: Defeater[] = [
     id: "hrpos-natalee-os-descriptive-only",
     target: { claim: "hrpos-ribociclib-os-stage-ii-iii" },
     kind: "undermining",
-    statement: "NATALEE's 6-year overall survival hazard ratio of 0.809 (95% CI 0.661 to 0.989, nominal one-sided P = 0.019) is described by its authors as a prespecified descriptive analysis rather than a formal alpha-controlled boundary crossing, and the published abstract reports only the 2.1-point 6-year difference without the arm-level survival percentages.",
+    statement: "NATALEE’s authors describe the 6-year overall survival result (hazard ratio 0.809, 95% CI 0.661 to 0.989, nominal one-sided P = 0.019) as a prespecified descriptive analysis and make no claim of crossing a formal alpha-controlled threshold. The published abstract gives the 2.1-point difference at 6 years but omits the survival percentage for each group.",
     basis: { result: "natalee-os-hr-itt-6y" },
     status: "open",
   },

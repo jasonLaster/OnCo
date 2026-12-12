@@ -245,6 +245,8 @@ export const DIMENSIONS = {
   her2Expression: ["zero", "low"],
   /** First-line NSCLC chemotherapy backbones differ by histology. */
   nsclcHistology: ["non-squamous", "squamous"],
+  /** A later line alone does not establish progression on this ALK inhibitor. */
+  lorlatinibProgression: ["progressed", "no-progression"],
   // CE.6 used 65 for eligibility. Fitness is a separate clinical assessment.
   mgmtMethylation: ["methylated", "unmethylated", "indeterminate"],
   gbmAgeGroup: ["under-65", "65-or-older"],
@@ -913,6 +915,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   checkpointEligibility: { cancers: "all" },
   her2Expression: { cancers: BREAST },
   nsclcHistology: { cancers: LUNG },
+  lorlatinibProgression: { cancers: LUNG },
   mgmtMethylation: { cancers: GBM },
   gbmAgeGroup: { cancers: GBM, exhaustive: true },
   gbmSetting: { cancers: GBM },

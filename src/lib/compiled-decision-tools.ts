@@ -357,12 +357,18 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
   "metastatic-nsclc-1l-decision": {
     cancerId: "nsclc",
     entityIds: ["nsclc", "egfr-mutant-nsclc", "alk-positive-nsclc", "pdl1-high-nsclc"],
-    title: "First-line treatment for stage IV non-small-cell lung cancer by EGFR, ALK, PD-L1 and histology",
-    short: "Stage IV NSCLC first line",
-    lede: `For stage IV non-small-cell lung cancer before any treatment: the first-line options trials studied by EGFR or ALK result, PD-L1 and histology, each with the trial results quoted and how certain the evidence is. Compiled from OnCo's argument graph. ${LEDE_END}`,
+    title: "Stage IV non-small-cell lung cancer at first treatment and after progression on lorlatinib",
+    short: "Stage IV NSCLC treatment",
+    lede: `First-line options depend on EGFR or ALK results, PD-L1 and histology. For later treatment, this aid covers only ALK-positive non-squamous disease that has grown on lorlatinib. ${LEDE_END}`,
     icon: "compass",
     guideline: model("metastatic-nsclc", "metastatic-nsclc-1l-decision"),
     questions: [
+      { id: "setting", label: "Treatment for stage IV disease", icon: "layers", options: [
+        { value: "first", label: "Choosing the first treatment", set: { phase: ["metastatic-first-line"] } },
+        { value: "after-lorlatinib", label: "The cancer grew on lorlatinib", set: { phase: ["metastatic-later-line"], lorlatinibProgression: ["progressed"] }, drugs: ["lorlatinib"] },
+        { value: "other", label: "Later treatment without progression on lorlatinib", set: { phase: ["metastatic-later-line"], lorlatinibProgression: ["no-progression"] } },
+        { ...NOT_KNOWN, priorUnknown: true },
+      ] },
       ...NSCLC_MARKERS,
       { id: "histology", label: "Histology", icon: "shape", options: [
         { value: "non-squamous", label: "Non-squamous (such as adenocarcinoma)", set: { nsclcHistology: ["non-squamous"] } },
@@ -377,8 +383,8 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
       "What are the most common serious side effects of each option, and how are they managed?",
     ],
     notes: [
-      "A matching card means the trial studied people like you; it does not establish licensing, funding or whether you can tolerate the regimen.",
-      "Options for EGFR and ALK were each compared with an older drug, so their survival figures cannot be ranked against each other.",
+      "A matching card shows trial evidence or guideline advice for this setting. Your team can check licensing, funding and whether you can tolerate the regimen.",
+      "First-line options for EGFR and ALK were each compared with an older drug, so their survival figures cannot be ranked against each other.",
     ],
     links: [
       { label: "Non-small-cell lung cancer", href: "/cancers/nsclc/" },
@@ -386,7 +392,7 @@ const INLINE_CONFIGS: Record<string, CompileConfig> = {
       { label: "Osimertinib", href: "/drugs/osimertinib/" },
       { label: "Pembrolizumab", href: "/drugs/pembrolizumab/" },
     ],
-    asOf: ASOF,
+    asOf: "2026-12-12",
   },
 
   "breast-axilla-nodal-rt-decision": {

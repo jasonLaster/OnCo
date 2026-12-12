@@ -90,6 +90,22 @@ const papers = [
     summary: "Only some patients had MRI available to measure the distance from tumour to nipple. The authors examined several distance thresholds.",
     whatItMeans: "No factor reached statistical significance in the regression analysis. The study cannot set a universal distance rule.",
   }),
+  {
+    kind: "paper", id: "paper-nsm-distance-wu-letter-2021", asOf: "2026-12-12",
+    name: "Tumor-to-Nipple Distance and the Safety of Nipple-Sparing Mastectomy",
+    authors: "Wu ZY, Han HH, Eom JS, Ahn SH, Ko B", journal: "Plast Reconstr Surg", year: 2021,
+    doi: "10.1097/PRS.0000000000008011", pmid: "34110325", paperType: "review",
+    cancers: ["breast-cancer"], tags: ["reasoning-pilot", "letter"], related: ["paper-nsm-mri-2019"],
+    tldr: "This letter explains why a small group of people with tumours close to the nipple cannot establish a safe distance for surgery.",
+    summary: "Wu and colleagues discuss the MRI series by Frey and colleagues. Only four patients had tumours within one centimetre of the nipple. The letter reports the same patients as the original study. PubMed has no abstract for the letter. The passage was checked in the text indexed by OpenAlex and the recurrence rates were checked against the original report.",
+    whatItMeans: "Distance alone cannot tell someone their chance of recurrence or whether removing the nipple would change that chance.",
+    links: [
+      { label: "Plastic and Reconstructive Surgery", url: "https://doi.org/10.1097/PRS.0000000000008011" },
+      { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/34110325/" },
+      { label: "Letter text indexed by OpenAlex", url: "https://openalex.org/W3169092184" },
+      { label: "Frey and colleagues, original cohort", url: "https://pubmed.ncbi.nlm.nih.gov/30907805/" },
+    ],
+  } satisfies PaperInput,
   paper({
     id: "paper-nsm-radiation-2015", name: "Breast reconstruction outcomes after nipple-sparing mastectomy and radiation therapy",
     authors: "Reish RG, Lin A, Phillips NA, et al.", journal: "Plast Reconstr Surg", year: 2015,

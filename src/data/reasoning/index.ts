@@ -33,6 +33,7 @@ import { melanomaIo } from "./melanoma-io";
 import { dlbclTreatment } from "./dlbcl-treatment";
 import { urothelialTreatment } from "./urothelial-treatment";
 import { myelomaTreatment } from "./myeloma-treatment";
+import { hccTreatment } from "./hcc-treatment";
 import { ingestionBackfill } from "./ingestion-backfill-2026-12";
 
 /**
@@ -66,6 +67,7 @@ const rawSlices = [
   ["dlbcl-treatment", dlbclTreatment],
   ["urothelial-treatment", urothelialTreatment],
   ["myeloma-treatment", myelomaTreatment],
+  ["hcc-treatment", hccTreatment],
   ["mastectomy-type", mastectomyType],
   ["breast-radiotherapy", breastRadiotherapy],
   ["breast-survivorship", breastSurvivorship],

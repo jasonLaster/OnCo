@@ -40,6 +40,7 @@ const dimensions = [
   "dlbclLine", "dlbclIpi", "dlbclRelapseTiming", "transplantEligibility", "dlbclCellOfOrigin", "priorCarT",
   "myelomaSetting", "myelomaTransplant", "myelomaAge", "myelomaFrailty", "priorMyelomaLines",
   "lenalidomideRefractory", "myelomaExposure", "lastRegimenRefractory", "priorBcma",
+  "hccSetting", "childPugh", "hccVarices", "hccGiBleeding",
   "menopausalStatus", "fertilityGoal", "surveillanceContext",
 ];
 

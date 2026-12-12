@@ -88,10 +88,23 @@ describe("trial views", () => {
     });
   }
 
-  it("katherine: the freshness audit names what the record prints against the latest cut", () => {
-    const v = trialReasoningView("katherine")!;
-    expect(v.freshnessAlerts.length).toBeGreaterThan(0);
-    for (const a of v.freshnessAlerts) { expect(a.trial).toBe("katherine"); expect(["stale-figures", "missing-head-paper"]).toContain(a.status); expect(a.detail.length).toBeGreaterThan(0); }
+  it("KATHERINE has no alert now, but the earlier iDFS estimate triggers one", () => {
+    expect(trialReasoningView("katherine")!.freshnessAlerts).toEqual([]);
+    const corpus = graph();
+    const alerts = argumentGraph().auditTrialFreshness({
+      kind: (kind) => corpus.kind(kind),
+      get: (id) => id === "katherine" ? { ...corpus.must(id), result: "iDFS HR 0.50 and OS HR 0.66." } : corpus.get(id),
+    });
+    expect(alerts.filter((a) => a.trial === "katherine")).toMatchObject([{
+      status: "stale-figures", latest: "katherine-idfs-hr-itt-2025", detail: expect.stringContaining("0.5 from katherine-idfs-hr-itt-2019"),
+    }]);
+  });
+
+  it("projects the freshness audit onto the corresponding trial views", () => {
+    const alerts = argumentGraph().auditTrialFreshness(graph());
+    for (const id of modeledEntities().trials) {
+      expect(trialReasoningView(id)!.freshnessAlerts, id).toEqual(alerts.filter((a) => a.trial === id));
+    }
   });
 
   it("a trial's uncited null strata come from the closure audit and name this trial", () => {

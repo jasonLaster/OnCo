@@ -50,9 +50,9 @@ const trials: TrialInput[] = [
     setting: "High-risk muscle-invasive urothelial carcinoma after radical surgery: adjuvant nivolumab 1 year vs placebo",
     tldr: "A year of nivolumab after bladder or upper-tract surgery reduces recurrence. At five years median survival was longer with nivolumab, but the difference was not statistically significant.",
     summary: "CheckMate 274, trial NCT02632409 sponsored by Bristol Myers Squibb and reported in 2021, showed that a year of adjuvant nivolumab after radical surgery for high-risk muscle-invasive urothelial carcinoma of the bladder or upper tract reduces recurrence. It randomised 709 patients to nivolumab or placebo and met its primary disease-free survival endpoint, leading to FDA approval in August 2021. With at least five years of follow-up, median overall survival was 75.0 months with nivolumab against 50.1 months with placebo (hazard ratio 0.83, 95% CI 0.67 to 1.02), a difference that is not statistically significant; the earlier interim analyses had not crossed the pre-set boundary for significance either. OnCo links it to bladder cancer, nivolumab and Dean F. Bajorin. It now competes with perioperative approaches from NIAGARA and EV-303 and EV-304 and with ctDNA-guided adjuvant therapy, and where adjuvant nivolumab fits among them is the open question.",
-    result: "DFS HR 0.71 (95% CI 0.58 to 0.86) at 3 years; 5-year OS HR 0.83 (95% CI 0.67 to 1.02, not statistically significant), median 75.0 vs 50.1 months.",
+    result: "At the five-year update, median disease-free survival was 21.9 months with nivolumab versus 11.0 with placebo (HR 0.74). Overall survival did not differ significantly (HR 0.83, 95% CI 0.67 to 1.02).",
     outcomes: [
-      { endpoint: "Disease-free survival", primary: true, unit: "months", arms: [{ name: "Nivolumab", n: 353, value: 22.0 }, { name: "Placebo", n: 356, value: 10.9 }], hr: 0.71, ci: [0.58, 0.86], source: "https://ascopubs.org/doi/10.1200/JCO.24.00340" },
+      { endpoint: "Disease-free survival (5-year update)", primary: true, unit: "months", arms: [{ name: "Nivolumab", n: 353, value: 21.9 }, { name: "Placebo", n: 356, value: 11.0 }], hr: 0.74, ci: [0.61, 0.9], source: "https://pubmed.ncbi.nlm.nih.gov/41110694/" },
       { endpoint: "Overall survival (ITT, 5-year minimum follow-up; not statistically significant)", unit: "months", arms: [{ name: "Nivolumab", value: 75 }, { name: "Placebo", value: 50.1 }], hr: 0.83, ci: [0.67, 1.02], source: "https://doi.org/10.1016/j.annonc.2025.09.139" },
     ],
     replication: "IMvigor010 (adjuvant atezolizumab, all-comers) was negative, but its ctDNA-positive subgroup led to IMvigor011, which was positive; AMBASSADOR (adjuvant pembrolizumab) improved DFS.",
@@ -99,10 +99,12 @@ const trials: TrialInput[] = [
     drugs: ["erdafitinib"], cancers: ["urothelial"], terms: ["fgfr3"], targets: ["fgfr2"], links: [ct("NCT03390504")] }),
   t({ id: "javelin-bladder-100", technologies: ["checkpoint-inhibitor"], name: "JAVELIN Bladder 100", nct: "NCT02603432", phase: "3", status: "positive", yearReported: 2020, sponsor: "Merck KGaA / Pfizer", enrolled: 700,
     setting: "Advanced urothelial cancer without progression after 4-6 cycles of platinum chemotherapy: avelumab maintenance + best supportive care vs BSC",
-    tldr: "Starting immunotherapy right after chemotherapy, rather than waiting for relapse, lengthened survival by about seven months.",
+    tldr: "People whose bladder cancer had not progressed on platinum chemotherapy lived longer when avelumab was added to supportive care.",
     summary: "JAVELIN Bladder 100, trial NCT02603432 sponsored by Merck KGaA and Pfizer and reported in 2020, showed that starting avelumab immunotherapy immediately after platinum chemotherapy, rather than waiting for relapse, lengthened survival in advanced urothelial cancer. It randomised 700 patients without progression after four to six cycles of platinum chemotherapy to avelumab maintenance with best supportive care or supportive care alone and met its primary overall survival endpoint, making avelumab maintenance the standard after platinum for four years. OnCo links it to bladder cancer, avelumab and Thomas Powles. It was superseded rather than contradicted when EV-302 displaced platinum from first-line treatment for most patients, and it remains relevant where enfortumab vedotin plus pembrolizumab is unavailable or contraindicated.",
-    result: "OS 21.4 vs 14.3 months, HR 0.69.",
-    outcomes: [{ endpoint: "Overall survival", primary: true, unit: "months", arms: [{ name: "Avelumab + BSC", n: 350, value: 21.4 }, { name: "BSC", n: 350, value: 14.3 }], hr: 0.69, ci: [0.56, 0.86], p: "0.001", source: "https://doi.org/10.1056/NEJMoa2002788" }],
+    result: "At longer follow-up, median overall survival was 23.8 months with avelumab plus supportive care versus 15.0 with supportive care alone (HR 0.76).",
+    outcomes: [
+      { endpoint: "Overall survival (extended follow-up)", primary: true, unit: "months", arms: [{ name: "Avelumab + BSC", n: 350, value: 23.8 }, { name: "BSC", n: 350, value: 15.0 }], hr: 0.76, ci: [0.63, 0.91], p: "0.0036", source: "https://pubmed.ncbi.nlm.nih.gov/37071838/" },
+    ],
     replication: "Consistent with real-world maintenance series; superseded rather than contradicted by EV-302.",
     drugs: ["avelumab"], cancers: ["urothelial"], links: [ct("NCT02603432")], people: ["thomas-powles"] }),
 ];

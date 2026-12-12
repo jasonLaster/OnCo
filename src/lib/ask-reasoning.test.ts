@@ -435,8 +435,30 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
       ["CHAARTED overall survival", "chaarted", "HR 0.78 (95% CI 0.66 to 0.93)"],
       ["EV-302 survival", "ev-302", "HR 0.51 (95% CI 0.43 to 0.61)"],
     ];
+    const corpus = graph() as unknown as ReasoningCorpus;
+    const earlier = new Map([
+      ["adaura", "OS HR 0.49."],
+      ["katherine", "iDFS HR 0.50 and OS HR 0.66."],
+      ["chaarted", "OS HR 0.61."],
+      ["ev-302", "OS HR 0.47."],
+    ]);
+    const staleIndex = buildReasoningAskIndex(g, decisionModels, {
+      kind: (kind) => corpus.kind(kind),
+      get(id) {
+        const entity = corpus.get(id);
+        return entity && earlier.has(id) ? { ...entity, result: earlier.get(id) } : entity;
+      },
+    });
+    const staleCard = (q: string) => matchReasoningForQuestion(q, [], staleIndex)!;
     for (const [q, trial, figure] of expected) {
-      const card = must(q);
+      const current = must(q);
+      const outcome = current.outcomes?.find((x) => x.trialId === trial);
+      expect(outcome?.cuts.map((c) => c.figure), q).toContain(figure);
+      expect(outcome?.updatedNote, q).toBeUndefined();
+      expect(html(current), q).toContain(figure);
+      expect(html(current), q).not.toContain("Updated data cut");
+
+      const card = staleCard(q);
       const o = card.outcomes?.find((x) => x.trialId === trial);
       expect(o, q).toBeDefined();
       expect(o!.cuts.map((c) => c.figure), q).toContain(figure);
@@ -445,9 +467,9 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
       expect(out, q).toContain(figure);
       expect(out, q).toContain("Updated data cut");
     }
-    expect(must("ADAURA overall survival").outcomes![0].updatedNote).toBe("Updated data cut: OnCo's summary of ADAURA still quotes 0.49 (2023 report), where the latest cut gives overall survival HR 0.52 (95% CI 0.39 to 0.71) in 2026.");
+    expect(staleCard("ADAURA overall survival").outcomes![0].updatedNote).toBe("Updated data cut: OnCo's summary of ADAURA still quotes 0.49 (2023 report), where the latest cut gives overall survival HR 0.52 (95% CI 0.39 to 0.71) in 2026.");
     // Every outcome in the index is the engine's head cut, with what it replaced.
-    for (const [trial, o] of Object.entries(index.outcomes ?? {})) {
+    for (const [trial, o] of Object.entries(index.outcomes ?? {}).concat(Object.entries(staleIndex.outcomes ?? {}))) {
       expect(o.cuts.some((c) => c.replaces?.length), trial).toBe(true);
       for (const s of o.stale ?? []) expect(o.cuts[s.head], trial).toBeDefined();
     }

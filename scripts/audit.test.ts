@@ -56,6 +56,7 @@ describe("audit helpers", () => {
     expect(nearDuplicateCandidates("checkmate 141", "checkmate 214")).toBe(false); // digits differ
     expect(nearDuplicateCandidates("trastuzumab deruxtecan", "trastuzumab deruxtecen")).toBe(true);
     expect(nearDuplicateCandidates("b cell", "t cell")).toBe(false);
+    expect(nearDuplicateCandidates("precursor b cell acute lymphoblastic leukemia", "precursor t cell acute lymphoblastic leukemia")).toBe(false); // one-letter word differs
   });
 });
 

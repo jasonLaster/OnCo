@@ -78,7 +78,8 @@ const RULES: Array<[RegExp, string]> = [
 
   // Skin, hair, nails, hands and feet.
   [/hand-foot|palmar-plantar/i, "Hand-foot syndrome"],
-  [/nail|onycholysis/i, "Nail changes"],
+  // Anchored: "hobnail haemangioma" is a vascular tumour, not a nail change.
+  [/\bnail|fingernail|toenail|onycholysis/i, "Nail changes"],
   [/alopecia|hair/i, "Hair loss"],
   [/rash|cutaneous|dermatolog|skin|pruritus|photosens|desquamation|rccep/i, "Rash, itching or skin reactions"],
   [/wound/i, "Poor wound healing"],

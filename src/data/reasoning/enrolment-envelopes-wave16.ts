@@ -5,6 +5,11 @@ import { envelopesWave23GuMelanomaHnscc } from "./envelopes-wave23-gu-melanoma-h
 import { envelopesWave23HemeLymphoid } from "./envelopes-wave23-heme-lymphoid";
 import { envelopesWave23MyeloidCnsSarcoma } from "./envelopes-wave23-myeloid-cns-sarcoma";
 import { envelopesWave23Thoracic } from "./envelopes-wave23-thoracic";
+import { envelopesWave24CnsSarcomaRare } from "./envelopes-wave24-cns-sarcoma-rare";
+import { envelopesWave24Gi } from "./envelopes-wave24-gi";
+import { envelopesWave24GuMelHnscc } from "./envelopes-wave24-gu-mel-hnscc";
+import { envelopesWave24Heme } from "./envelopes-wave24-heme";
+import { envelopesWave24ThoracicBreastGynae } from "./envelopes-wave24-thoracic-breast-gynae";
 
 export { registry, Wave16EnvelopeSchema, type Wave16Envelope };
 
@@ -964,4 +969,9 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
   ...envelopesWave23GuMelanomaHnscc,
   ...envelopesWave23HemeLymphoid,
   ...envelopesWave23MyeloidCnsSarcoma,
+  ...envelopesWave24ThoracicBreastGynae,
+  ...envelopesWave24Gi,
+  ...envelopesWave24GuMelHnscc,
+  ...envelopesWave24Heme,
+  ...envelopesWave24CnsSarcomaRare,
 ];

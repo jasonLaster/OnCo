@@ -2,6 +2,7 @@ import type { ClaimInput, Endpoint } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import { arms } from "./bindings";
 import { absenceClaims } from "./claims-absence";
+import { regulatoryClaims } from "./claims-regulatory";
 import {
   cps0, cps1, cps119, cps20, first, hpv, lowRiskHpv, perioperative, perioperativeCps1, perioperativeCps10, refractory,
   refractoryNegative, refractoryPositive,
@@ -12,6 +13,9 @@ type Notes = Record<string, string>;
 const line = (id: string, applicability: Notes = {}, overlapNote?: string, inference: Line["inference"] = "randomized-comparison"): Line =>
   ({ result: "hn-" + id, direction: "supports", inference, applicability, overlapNote });
 const subgroup = (id: string, notes: Notes = {}) => line(id, notes, undefined, "randomized-subgroup");
+// A null stratum of the same trial, cited against the claim so the page shows where benefit was not seen.
+const nullStratum = (id: string, notes: Notes, overlapNote: string): Line =>
+  ({ ...line(id, notes, overlapNote, "randomized-subgroup"), direction: "disputes" });
 const earlier = (id: string, superseded: string, notes: Notes = {}, inference: Line["inference"] = "randomized-comparison") =>
   line(id, { ...notes, superseded }, "Earlier follow-up of the same participants.", inference);
 const os = "overall-survival";
@@ -42,15 +46,23 @@ export const claims: ClaimInput[] = [
   claim("mono", cps1, os, "k048-mono-cps1",
     "With a PD-L1 combined positive score of 1 or more, pembrolizumab alone prolonged survival compared with cetuximab, platinum and fluorouracil after five years of follow-up (hazard ratio 0.74, 95% CI 0.61 to 0.89).",
     subgroup("k048-mono-os-cps1-2025"), earlier("k048-mono-os-cps1-2023", later5, postHoc, "randomized-subgroup"),
-    earlier("k048-mono-os-cps1-2019", later4, interim, "randomized-subgroup")),
+    earlier("k048-mono-os-cps1-2019", later4, interim, "randomized-subgroup"),
+    nullStratum("k048-mono-os-cps119", { ...subgroupPostHoc, imprecise },
+      "A post hoc subgroup of the same participants. It lies inside the score 1 or more group and its interval includes no difference.")),
   claim("mono", first, os, "k048-mono-total",
-    "Across all participants, survival with pembrolizumab alone was similar to cetuximab with chemotherapy after five years (hazard ratio 0.82, 95% CI 0.69 to 0.97), and five-year survival was 14.4% versus 6.5%.",
+    "Across all participants, the five-year hazard ratio for survival with pembrolizumab alone against cetuximab with chemotherapy was 0.82 (95% CI 0.69 to 0.97), a smaller difference than with a score of 1 or more, and five-year survival was 14.4% versus 6.5%.",
     line("k048-mono-os-total-2025"), line("k048-mono-os-5y", {}, shared5),
-    earlier("k048-mono-os-total-2023", later5, postHoc), earlier("k048-mono-os-total-2019", later4, { ...interim, imprecise })),
+    earlier("k048-mono-os-total-2023", later5, postHoc), earlier("k048-mono-os-total-2019", later4, { ...interim, imprecise }),
+    nullStratum("k048-mono-os-cps0", { ...subgroupPostHoc, imprecise },
+      "A post hoc subgroup of the same participants, with a combined positive score below 1. Its interval includes no difference and its point estimate favoured cetuximab with chemotherapy."),
+    nullStratum("k048-mono-os-cps119", { ...subgroupPostHoc, imprecise },
+      "A post hoc subgroup of the same participants. Its interval includes no difference.")),
   claim("combo", first, os, "k048-combo-total",
     "Across all participants, pembrolizumab with chemotherapy prolonged survival compared with cetuximab and chemotherapy after five years (hazard ratio 0.72, 95% CI 0.60 to 0.86), and five-year survival was 16.0% versus 5.2%.",
     line("k048-combo-os-total-2025"), line("k048-combo-os-5y", {}, shared5),
-    earlier("k048-combo-os-total-2023", later5, postHoc), earlier("k048-combo-os-total-2019", later4, interim)),
+    earlier("k048-combo-os-total-2023", later5, postHoc), earlier("k048-combo-os-total-2019", later4, interim),
+    nullStratum("k048-combo-os-cps0", { ...subgroupPostHoc, imprecise },
+      "A post hoc subgroup of the same participants, with a combined positive score below 1. Its interval includes no difference.")),
   claim("combo", cps20, os, "k048-combo-cps20",
     "With a combined positive score of 20 or more, pembrolizumab with chemotherapy prolonged survival compared with cetuximab and chemotherapy after five years (hazard ratio 0.63, 95% CI 0.47 to 0.84).",
     subgroup("k048-combo-os-cps20-2025"), earlier("k048-combo-os-cps20-2023", later5, postHoc, "randomized-subgroup"),
@@ -96,7 +108,9 @@ export const claims: ClaimInput[] = [
   claim("nivolumab", refractory, os, "cm141-os",
     "After platinum, nivolumab prolonged survival compared with methotrexate, docetaxel or cetuximab (hazard ratio 0.68, 95% CI 0.54 to 0.86 at two years), and estimated 24-month survival was 16.9% versus 6.0%.",
     line("cm141-os-2018"), line("cm141-os-24m", {}, shared5),
-    earlier("cm141-os-2016", "The two-year report updates the primary analysis.", { immature: "The primary analysis was the first report of survival in this trial." })),
+    earlier("cm141-os-2016", "The two-year report updates the primary analysis.", { immature: "The primary analysis was the first report of survival in this trial." }),
+    nullStratum("cm141-os-pdl1-neg", { subgroup: "The PD-L1 subgroup analyses of the two-year report were exploratory.", imprecise },
+      "A subgroup of the same participants, with tumour PD-L1 expression below 1%. Its interval includes no difference.")),
   claim("nivolumab", refractoryPositive, os, "cm141-pdl1-pos",
     "With tumour PD-L1 expression of 1% or more, nivolumab prolonged survival compared with standard single-agent treatment (hazard ratio 0.55, 95% CI 0.39 to 0.78).",
     subgroup("cm141-os-pdl1-pos", { subgroup: "The PD-L1 subgroup analyses of the two-year report were exploratory." })),
@@ -154,4 +168,5 @@ export const claims: ClaimInput[] = [
   claim("perioperative", perioperative, ae, "k689-immune",
     "Potentially immune-mediated events of grade 3 or higher occurred in 10.0% of participants given pembrolizumab."),
   ...absenceClaims,
+  ...regulatoryClaims,
 ];

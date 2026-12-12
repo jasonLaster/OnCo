@@ -386,13 +386,14 @@ describe("probe 10: the regulatory chain", () => {
     expect(swap([...rest, { ...base, effectiveDate: "2027-01-01" }, prior]).some(p => p.includes("after it was read"))).toBe(true);
   });
 
-  it("replays 2026-09-24 against 2026-12-11: the KEYTRUDA label, and nothing else", () => {
+  it("replays 2026-09-24 against 2026-12-11: the four DailyMed labels revised in that window, and nothing else", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
-    expect(replay.transitions.map(t => t.recordId)).toEqual(["fda-keytruda-label-2026-10-16"]);
+    const revised = ["fda-keytruda-label-2026-10-16", "fda-jemperli-label-2026-10-19", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13"];
+    expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
     expect(replay.transitions[0]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-10-16", to: "active-label" });
-    expect(replay.affectedClaims).toEqual(byId.get("fda-keytruda-label-2026-10-16")!.affectedClaims);
-    expect(replay.affectedToolCards).toEqual([]);
-    expect(replay.statusChanges).toEqual([{ recordId: "fda-keytruda-label-2026-10-16", asOf: "not-recorded", current: "active-label" }]);
+    expect(replay.affectedClaims).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedClaims))].sort());
+    expect(replay.affectedToolCards).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedToolCards))].sort());
+    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
@@ -401,7 +402,7 @@ describe("probe 10: the regulatory chain", () => {
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
-      "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",
+      "fda-keytruda-hnscc-perioperative-2025-06-12:published:certain", "nice-ng101-2025-04:supersession:certain", "nice-ta1052-2025-04-02:terminated:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

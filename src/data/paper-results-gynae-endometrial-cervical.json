@@ -405,6 +405,60 @@
         "section": "abstract",
         "text": "Prespecified, exploratory subgroup analyses showed PFS benefit in dMMR (HR [durvalumab v control], 0.42 [95% CI, 0.22 to 0.80]; HR [durvalumab + olaparib v control], 0.41 [95% CI, 0.21 to 0.75]) and pMMR subgroups (HR [durvalumab v control], 0.77 [95% CI, 0.60 to 0.97]; HR [durvalumab + olaparib v control] 0.57; [95% CI, 0.44 to 0.73])"
       }
+    },
+    {
+      "id": "gyn-duo-os",
+      "cohort": "gyn-duo",
+      "endpoint": "Overall survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and placebo",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.56,
+        "upper": 1.07,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "maturity approximately 28%"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Interim overall survival results (maturity approximately 28%) were supportive of the primary outcomes (durvalumab v control: HR, 0.77 [95% CI, 0.56 to 1.07]; P = .120; durvalumab + olaparib v control: HR, 0.59 [95% CI, 0.42 to 0.83]; P = .003)."
+      }
+    },
+    {
+      "id": "gyn-duo-ola-os",
+      "cohort": "gyn-duo",
+      "endpoint": "Overall survival",
+      "population": "DUO-E, newly diagnosed advanced or recurrent endometrial cancer",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab with carboplatin and paclitaxel, then durvalumab and olaparib",
+      "referenceGroup": "Placebo with carboplatin and paclitaxel, then placebo",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "lower": 0.42,
+        "upper": 0.83,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "note": "maturity approximately 28%"
+      },
+      "source": {
+        "section": "abstract",
+        "text": "Interim overall survival results (maturity approximately 28%) were supportive of the primary outcomes (durvalumab v control: HR, 0.77 [95% CI, 0.56 to 1.07]; P = .120; durvalumab + olaparib v control: HR, 0.59 [95% CI, 0.42 to 0.83]; P = .003)."
+      }
     }
   ],
   "35045221": [

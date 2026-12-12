@@ -85,7 +85,8 @@ describe("endometrial and cervical trial evidence", () => {
     }
     const ids = Object.values(batch).flat().map(r => r.id).sort();
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
-    expect(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).sort()).toEqual(ids);
+    // A result may also be cited under a second claim as a null stratum, and a quoted label cites no result.
+    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
     for (const i of g.inputs.filter(i => i.use === "gynae-endometrial-cervical-plan")) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");
   });
 });

@@ -46,7 +46,8 @@ export const decisions: DecisionModelInput[] = [{
       intervention: arms.fight.intervention,
       argumentsFor: [reason("fight-orr", "Some tumours shrank in a single-arm trial. Comparative benefit is unknown.")],
       argumentsAgainst: [reason("fight-stop", "Some people stopped treatment because of adverse events."),
-        reason("fight-os", "Survival was measured without a chemotherapy control.")],
+        reason("fight-os", "Survival was measured without a chemotherapy control."),
+        reason("us-label-pemigatinib", "The US approval is accelerated, based on response rate and duration of response.")],
     },
     {
       id: "btc-zanidatamab", label: "Zanidatamab for HER2-amplified IHC 3+ disease after gemcitabine", appliesTo: ductOrGallbladder(high),
@@ -54,7 +55,8 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [reason("herizon-high-orr", "Confirmed responses in the strongly staining subgroup of a single-arm trial.")],
       argumentsAgainst: [reason("herizon-orr", "The broader response cohort includes this subgroup and provides no independent control."),
         reason("herizon-high-os", "Survival in this subgroup cannot establish a treatment effect."),
-        reason("herizon-safety", "Treatment-related events were common in the broader cohort.")],
+        reason("herizon-safety", "Treatment-related events were common in the broader cohort."),
+        reason("us-label-zanidatamab", "The US approval is accelerated, based on response rate and duration of response.")],
     },
   ],
 }];

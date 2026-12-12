@@ -54,7 +54,8 @@ describe("hepatocellular carcinoma", () => {
     expect(g.results.get("hcc-im050-rfs-interim")?.result).toMatchObject({ estimate: 0.72 });
     expect(g.results.get("hcc-im050-rfs")?.result).toMatchObject({ estimate: 0.90, confidenceInterval: { lower: 0.72, upper: 1.12 } });
     expect(g.results.get("hcc-im050-os")?.result).toMatchObject({ maturity: { final: false } });
-    for (const value of adjuvant.hccSetting!) expect(eligible({ ...adjuvant, hccSetting: [value] })).toEqual(["hcc-surveillance"]);
+    // Adjuvant atezolizumab with bevacizumab stays on the list as an option argued against, beside surveillance.
+    for (const value of adjuvant.hccSetting!) expect(eligible({ ...adjuvant, hccSetting: [value] })).toEqual(["hcc-surveillance", "hcc-adjuvant-atezo-bev"]);
   });
 
   it("uses the published non-inferiority margins without requiring an invented p-value", () => {
@@ -105,7 +106,8 @@ describe("hepatocellular carcinoma", () => {
     }
     const ids = Object.values(batch).flatMap(rows => rows.map(r => r.id)).sort();
     expect(slice.bindings.map(b => b.result).sort()).toEqual(ids);
-    expect(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).sort()).toEqual(ids);
+    // A result may also be cited under a second claim as a null stratum, and a quoted label cites no result.
+    expect([...new Set(slice.claims.flatMap(c => c.evidence?.map(l => l.result) ?? []).filter(Boolean))].sort()).toEqual(ids);
     const inputs = g.inputs.filter(i => i.use === "hcc-treatment-plan");
     expect(inputs).toHaveLength(20);
     for (const i of inputs) expect(g.inputStanding(i).verdict, i.id).toBe("traceable");

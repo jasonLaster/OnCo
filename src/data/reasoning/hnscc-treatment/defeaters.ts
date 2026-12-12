@@ -65,6 +65,24 @@ export const defeaters: Defeater[] = [
     statement: "Event-free survival came from the first interim analysis. Survival results and later follow-up were not reported in the abstract, so the effect on survival is unproven here.",
     basis: { result: "hn-k689-efs-cps10" },
   },
+  ...[["cps1", "k689-efs-cps1"], ["total", "k689-efs-total"]].map(([name, result]): Defeater => ({
+    id: "hn-k689-interim-" + name, kind: "undermining", status: "residual", target: { claim: "hn-k689-" + name },
+    statement: "Event-free survival came from the first interim analysis. Survival results and later follow-up were not reported in the abstract, so the effect on survival is unproven here.",
+    basis: { result: "hn-" + result },
+  })),
+  {
+    id: "hn-k689-cps0", kind: "undercutting", status: "open", target: { claim: "hn-k689-total" },
+    statement: "The abstract reports no result for participants whose score was below 1, and the US and EU approvals cover only a score of 1 or more. The all-participant estimate cannot be read as showing benefit at a score below 1.",
+    basis: { claim: "hn-fda-perioperative-cps1" },
+  },
+  {
+    id: "hn-k048-total-similar", kind: "undercutting", status: "residual", target: { claim: "hn-k048-mono-total" },
+    statement: "The five-year report calls the all-participant result similar, although its interval excludes no difference. It averages score groups that did not behave alike and is not a separate finding for people with any score.",
+    basis: { quote: {
+      label: "KEYNOTE-048 five-year report, abstract", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/40262400/",
+      text: "Median OS remained longer for pembrolizumab versus EXTREME in the programmed cell death ligand 1 (PD-L1) combined positive score (CPS) ≥ 20 (HR, 0.61; 95 % CI, 0.46-0.81) and CPS ≥ 1 populations (HR, 0.74; 95 % CI, 0.61-0.89), and similar in the total population (HR, 0.82; 95 % CI, 0.69-0.97).",
+    } },
+  },
   {
     id: "hn-k689-hpv-stage", kind: "undercutting", status: "residual", target: { claim: "hn-k689-total" },
     statement: "The registry admitted only a narrow group of HPV-positive oropharyngeal cancers. The total population is not every locally advanced head and neck cancer.",

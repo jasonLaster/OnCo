@@ -1,6 +1,7 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
 import { arms } from "./bindings";
 import { headToHead } from "./claims-absence";
+import { regulatoryClaims } from "./claims-regulatory";
 import { amplified, biliary, fgfr, fightAll, first, gemcis, high, idh, second } from "./situations";
 
 type Line = NonNullable<ClaimInput["evidence"]>[number];
@@ -140,4 +141,5 @@ export const claims: ClaimInput[] = [
       line("igbc-bilcap-sensitivity", {}, "The planned adjustment used the same randomised participants."),
     ],
   },
+  ...regulatoryClaims,
 ];

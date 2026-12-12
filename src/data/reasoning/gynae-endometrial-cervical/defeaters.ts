@@ -42,4 +42,32 @@ export const defeaters: Defeater[] = [
     basis: { quote: { label: "KEYNOTE-A18, Methods", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/39288779/",
       text: "with concurrent chemoradiotherapy, followed by 15 cycles of pembrolizumab (400 mg) or placebo every 6 weeks." } },
   },
+  ...["d", "p"].map((band): Defeater => ({
+    id: "gyn-duo-control-" + band, kind: "undercutting", status: "residual", target: { claim: "gyn-duo-ola-" + band + "-pfs" },
+    statement: "The primary comparisons share a control arm. Neither isolates the benefit of adding olaparib to maintenance durvalumab.",
+    basis: { quote: { label: "DUO-E, Methods", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/37864337/",
+      text: "The primary end points were progression-free survival (PFS) in the durvalumab arm versus control and the durvalumab + olaparib arm versus control." } },
+  })),
+  ...[["d", "deficient"], ["p", "proficient"]].map(([band, repair]): Defeater => ({
+    id: "gyn-gy018-os-" + band, kind: "undercutting", status: "residual", target: { claim: "gyn-gy018-" + band + "-pfs" },
+    statement: `The trial's report of survival calls it immature, and its interval for ${repair} repair disease includes no difference. A delay in progression alone cannot establish longer life.`,
+    basis: { quote: { label: "NRG-GY018, key secondary endpoints", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/40044930/",
+      text: "Overall survival data were immature; hazard ratios favored pembrolizumab (mismatch repair-proficient: 0.79 (0.53-1.17); 1-sided nominal P = 0.1157; mismatch repair-deficient: 0.55 (0.25-1.19); 1-sided nominal P = 0.0617)." } },
+  })),
+  ...[["duo-os", "durvalumab"], ["duo-ola-os", "durvalumab and olaparib"]].map(([id, regimen]): Defeater => ({
+    id: "gyn-" + id + "-interim", kind: "undermining", status: "residual", target: { claim: "gyn-" + id },
+    statement: `Overall survival with ${regimen} is an interim estimate, and the report describes its maturity as about 28%. The final survival result may differ.`,
+    basis: { quote: { label: "DUO-E, Results", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/37864337/",
+      text: "Interim overall survival results (maturity approximately 28%) were supportive of the primary outcomes (durvalumab v control: HR, 0.77 [95% CI, 0.56 to 1.07]; P = .120; durvalumab + olaparib v control: HR, 0.59 [95% CI, 0.42 to 0.83]; P = .003)." } },
+  })),
+  {
+    id: "gyn-a18-calla", kind: "rebutting", status: "residual", target: { claim: "gyn-a18-pfs" },
+    statement: "Another PD-L1 antibody, durvalumab, added to chemoradiotherapy in locally advanced cervical cancer did not significantly improve progression-free survival in an unselected population. The KEYNOTE-A18 result cannot be read as an effect of every checkpoint inhibitor.",
+    basis: { quote: { label: "CALLA, abstract", checkedOn: "2026-12-11", url: "https://pubmed.ncbi.nlm.nih.gov/38039991/",
+      text: "Durvalumab concurrent with chemoradiotherapy was well tolerated in participants with locally advanced cervical cancer, however it did not significantly improve progression-free survival in a biomarker unselected, all-comers population." } },
+  },
+  {
+    id: "gyn-a18-label-stage", kind: "undercutting", status: "residual", target: { claim: "gyn-a18-os" }, basis: { claim: "gyn-label-a18-stage" },
+    statement: "The trial also enrolled node-positive disease at earlier stages. The US and EU authorisations cover stage III to IVA only, so the survival estimate is not a basis for treating the earlier stages on the label.",
+  },
 ];

@@ -1,6 +1,6 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
 import { arms } from "./bindings";
-import { cps20, refractory } from "./situations";
+import { cps20, perioperativeCps1, refractory } from "./situations";
 
 const on = "2026-12-11";
 const randomized = " AND (randomized[tiab] OR randomised[tiab] OR randomized controlled trial[pt])";
@@ -18,6 +18,8 @@ function registry(params: Record<string, string>, found: number, reading: string
     url: "https://clinicaltrials.gov/api/v2/studies?" + paramsString, found, reading, ongoingTrials,
   };
 }
+
+const perioperativeQuery = '("KEYNOTE-689"[tiab] OR NCT03765918[si]) AND ("overall survival"[tiab])';
 
 export const absenceClaims: ClaimInput[] = [
   {
@@ -40,6 +42,22 @@ export const absenceClaims: ClaimInput[] = [
         "The titles describe network meta-analyses, systematic reviews, safety pooling and narrative reviews. None reports assigning patients between nivolumab and pembrolizumab."),
       registry({ "query.intr": "pembrolizumab AND nivolumab" }, 6,
         "None of the six records compares the two antibodies: they cover radiotherapy with or without an anti-PD-1 antibody, a dosing-frequency study, a phase 1 study, route of administration, an anti-PD-1 add-on and treatment duration."),
+    ],
+  },
+  {
+    id: "hn-no-perioperative-os", kind: "absence", situation: perioperativeCps1,
+    intervention: arms.perioperative.intervention, comparator: arms.perioperative.comparator,
+    statement: "These searches found no report of overall survival for neoadjuvant and adjuvant pembrolizumab in resectable locally advanced head and neck cancer.",
+    searches: [
+      {
+        registry: "pubmed", on, query: perioperativeQuery, found: 5, url: "https://pubmed.ncbi.nlm.nih.gov/?term=" + encodeURIComponent(perioperativeQuery),
+        reading: "The records are reviews, a meta-analysis of phase 3 trials and a comparison of KEYNOTE-689 with NIVOPOSTOP, judged from their titles. None is the trial's own report of survival.",
+      },
+      {
+        registry: "clinicaltrials.gov", on, query: "NCT03765918", url: "https://clinicaltrials.gov/api/v2/studies/NCT03765918", found: 1,
+        reading: "The registry lists overall survival, in all participants and by score, as a secondary outcome, with no results posted for it. The study is active and no longer recruiting.",
+        ongoingTrials: ["NCT03765918"],
+      },
     ],
   },
 ];

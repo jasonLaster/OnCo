@@ -74,13 +74,15 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "fields", label: "Consider tumour treating fields during maintenance after chemoradiation if Karnofsky score is at least 70",
       appliesTo: { ...MAINTENANCE, treatmentFitness: ["fit", "less-fit"] }, intervention: tmz, requiresPrior: tmz,
-      argumentsFor: [reason("ef-os", "EF-14 found longer survival from maintenance randomisation."), reason("ef-pfs", "Time without progression also increased.")],
+      argumentsFor: [reason("ef-os", "EF-14 found longer survival from maintenance randomisation."), reason("ef-pfs", "Time without progression also increased."),
+        reason("ef-eligibility", "The trial enrolled only people whose Karnofsky score was at least 70, the group this option is written for.")],
       argumentsAgainst: [reason("ef-skin", "The device requires prolonged daily wear and can irritate the scalp.")],
     },
     {
       id: "lomustine", label: "Discuss the investigational CeTeG schedule for ages 18 to 70 with Karnofsky score at least 70",
       appliesTo: { ...M, treatmentFitness: ["fit"] }, intervention: ["lomustine", ...tmz], conflictsWith: ["standard"],
-      argumentsFor: [reason("ceteg-os", "The small trial suggested a survival advantage.")],
+      argumentsFor: [reason("ceteg-os", "The small trial suggested a survival advantage."),
+        reason("ceteg-eligibility", "The trial enrolled adults aged 18 to 70 whose Karnofsky score was at least 70, the group this option is written for.")],
       argumentsAgainst: [reason("ceteg-tox", "Severe adverse events were common on both schedules.")],
       uncertainties: ["gbm-lomustine-pending"],
     },

@@ -104,7 +104,10 @@ const RECORDED: Array<{ id: string; total: number; label: string }> = [
   // 2,419 to 3,094 on 11 November 2026: the papers behind the country deep dives (registry reports, screening and
   // survival studies) and the rounds since the last recording. They are key papers, the kind this gauge asks about,
   // so the denominator grows; their counts come from the Europe PMC fetch run in the same change.
-  { id: "citations", total: 3094, label: "Key papers with a citation count" },
+  // 3,094 to 3,951 on 11 December 2026: the papers curated for the 33 structured clinical reasoning slices, the
+  // article-ingestion backfills and the full-text evidence rounds. All are key papers, the population this gauge asks
+  // about, so the denominator grows; the label, target and drift threshold are unchanged.
+  { id: "citations", total: 3951, label: "Key papers with a citation count" },
   // 11 November 2026: the supportive care gap round (src/data/supportive-care-gaps-2026-11.ts) added 43 medicines used in cancer
   // care (anticoagulants, antiemetics, opioids, antibiotics, anaesthetics). They are approved products, the kind these gauges ask
   // about, so the denominators grow with them; no target changed.

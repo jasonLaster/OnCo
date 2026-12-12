@@ -1,6 +1,6 @@
 import { graph as corpusGraph } from "@/lib/graph";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
-import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
+import { argumentGraph, decisionModels, namedSlices, reasoningSlices } from "@/data/reasoning";
 import type { PaperResult } from "@/lib/paper-result";
 // Namespace imports on purpose: a probe that calls an API the engine does not have fails as that probe, with the name
 // of what is missing, instead of failing the whole run at load time. That is how the v2 baseline was measured.
@@ -64,16 +64,33 @@ export type EvalReport = {
 };
 
 /**
- * One decisions probe per decision model, named for the slice that holds it (`reasoningSlices`), so a slice added to
- * src/data/reasoning/index.ts is probed without editing this file. A slice with several models numbers them.
+ * Enumerates per-slice decision probes directly from `namedSlices` in src/data/reasoning/index.ts so every registered
+ * slice is covered automatically and no future slice (even one accidentally added without a decision model) can ever be
+ * silently omitted from Eval v4. A slice with several decision models numbers them.
  */
-function sliceProbes(): { slice: string; decisionId: string }[] {
-  return decisionModels.map(m => {
-    const owner = reasoningSlices.find(r => r.decisionIds.includes(m.id));
-    if (!owner) throw new Error(`decision model ${m.id} is in no registered slice`);
-    const n = owner.decisionIds.length > 1 ? `-${owner.decisionIds.indexOf(m.id) + 1}` : "";
-    return { slice: `${owner.slice}${n}`, decisionId: m.id };
-  });
+function sliceProbes(): { slice: string; sliceName: string; claimsCount: number; decisionId?: string }[] {
+  const out: { slice: string; sliceName: string; claimsCount: number; decisionId?: string }[] = [];
+  const seenModels = new Set<string>();
+  for (const [sliceName, sliceData] of namedSlices) {
+    const decisions = "decisions" in sliceData && Array.isArray(sliceData.decisions)
+      ? (sliceData.decisions as readonly { id: string }[])
+      : [];
+    if (decisions.length === 0) {
+      out.push({ slice: sliceName, sliceName, claimsCount: sliceData.claims.length });
+      continue;
+    }
+    decisions.forEach((d, idx) => {
+      seenModels.add(d.id);
+      const n = decisions.length > 1 ? `-${idx + 1}` : "";
+      out.push({ slice: `${sliceName}${n}`, sliceName, claimsCount: sliceData.claims.length, decisionId: d.id });
+    });
+  }
+  for (const m of decisionModels) {
+    if (!seenModels.has(m.id)) {
+      out.push({ slice: `unowned-${m.id}`, sliceName: "", claimsCount: 0, decisionId: m.id });
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -472,12 +489,16 @@ export function runReasoningEval(): EvalReport {
   });
 
   // =====================================================================================================================
-  // AXIS 2: DECISIONS (all nine slices)
+  // AXIS 2: DECISIONS (every registered slice in namedSlices)
   // =====================================================================================================================
 
   const SLICES = sliceProbes();
-  for (const { slice, decisionId } of SLICES) {
+  for (const { slice, sliceName, claimsCount, decisionId } of SLICES) {
     probe("decisions", `dec-${slice}`, `Decision model for ${slice} evaluates, resolves every claim, and each branch applies to itself`, L => {
+      L.check(Boolean(sliceName), `decision model ${decisionId} is in no registered slice of namedSlices`);
+      L.check(claimsCount > 0, `slice ${sliceName || slice} registers ${claimsCount} claims`);
+      L.check(Boolean(decisionId), `slice ${sliceName} in namedSlices registers no decision model`);
+      if (!decisionId) return;
       const m = model(decisionId);
       const evaluated = D.evaluateDecision(g, m, m.situation);
       L.check(evaluated.length >= 2, `${evaluated.length} options`);
@@ -1024,6 +1045,6 @@ export function runReasoningEval(): EvalReport {
     compositePct: Math.round((totalPassed / checks.length) * 100),
     assertionPct: at ? Math.round((ap / at) * 100) : 0,
     elapsedMs: Math.round(performance.now() - startedAt),
-    summary: { slices: reasoningSlices.length, claims: g.claims.size, defeaters: g.defeaters.length, inputs: g.inputs.length, decisions: decisionModels.length, patternGaps: pat.gaps.length },
+    summary: { slices: namedSlices.length, claims: g.claims.size, defeaters: g.defeaters.length, inputs: g.inputs.length, decisions: decisionModels.length, patternGaps: pat.gaps.length },
   };
 }

@@ -56,6 +56,7 @@ export const TAG_DESCRIPTIONS: Readonly<Record<string, string>> = {
   "colorectal-evidence": "Papers, roadmap and ideas added by the September 2026 colorectal cancer deep dive, each checked against Europe PMC or ClinicalTrials.gov on the date recorded.",
   "lymphoma-evidence": "Trials, papers, roadmap and ideas added by the autumn 2026 lymphoma deep dive, each resolved against Europe PMC or ClinicalTrials.gov on the date recorded.",
   "dipg-evidence": "Trials, papers, a roadmap and ideas added by the November 2026 diffuse intrinsic pontine glioma deep dive, with one glossary term that lists every trial, each resolved against Europe PMC or a trial registry on the date recorded.",
+  "reasoning-pilot": "Papers curated for the structured clinical reasoning slices, each resolved against PubMed or Crossref and linked to the quantitative results the argument graph cites.",
   pipeline: "Trials and products still moving through development for a cancer: recruiting, active or recently completed studies and the drugs they test.",
   leadership: "People who lead a cancer centre, department, programme or society, as recorded on their record.",
   "clinician-scientist": "People who both treat patients and run research programmes.",

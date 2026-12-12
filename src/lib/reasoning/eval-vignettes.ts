@@ -1212,6 +1212,62 @@ comparisons.push(
         open: [["acc-edp-mitotane", "acc-firmact-pfs-not-survival"]] })],
 );
 
+// Primary CNS lymphoma. The regimen and response determine which consolidation comparisons apply.
+const pcnslModel = "pcnsl-treatment-decision";
+const pcnslFirst: Situation = { cancer: "primary-cns-lymphoma", pcnslSetting: ["untreated"], pcnslFitness: ["transplant-fit"], pcnslAge: ["18-59"] };
+const pcnslAfter: Situation = { ...pcnslFirst, pcnslSetting: ["consolidation"], pcnslInduction: ["matrix"], pcnslResponse: ["partial-or-complete"] };
+const pcnslOlder: Situation = { ...pcnslFirst, pcnslAge: ["71-75"], performanceStatus: ["0-1"] };
+const pcnslInitialOptions = ["pcnsl-matrix", "pcnsl-triplet", "pcnsl-doublet", "pcnsl-mtx", "pcnsl-r-mbvp"];
+const pcnslLaterOptions = ["pcnsl-asct", "pcnsl-r-devic", "pcnsl-other-asct", "pcnsl-wbrt", "pcnsl-precis-asct", "pcnsl-precis-wbrt",
+  "pcnsl-alliance-asct", "pcnsl-ea", "pcnsl-low-dose", "pcnsl-omit-wbrt"];
+const pcnslOlderOptions = ["pcnsl-mpva", "pcnsl-mtx-tmz"];
+
+boundaries.push(
+  ["pcnsl-induction", "Which initial regimens did the trial compare directly, and does adding rituximab help with every combination?",
+    single(pcnslModel, pcnslFirst, {
+      pair: ["pcnsl-matrix", "pcnsl-doublet", "pcnsl-matrix-doublet"], applies: ["pcnsl-triplet", "pcnsl-r-mbvp", "pcnsl-mtx"],
+      excludes: [...pcnslLaterOptions, ...pcnslOlderOptions, "pcnsl-marta", "pcnsl-ibrutinib"],
+      against: [["pcnsl-r-mbvp", "pcnsl-hovon-efs"]], open: [["pcnsl-doublet", "pcnsl-cytarabine-cr-surrogate"]],
+    }),
+    single(pcnslModel, pcnslFirst, { pair: ["pcnsl-matrix", "pcnsl-triplet", "pcnsl-matrix-triplet"] }),
+    single(pcnslModel, { ...pcnslFirst, pcnslAge: ["66-70"] }, { unknown: { "pcnsl-matrix": ["performanceStatus"] } })],
+  ["pcnsl-consolidation", "Which consolidation data apply after response to MATRix, after stable disease or after a different induction?",
+    single(pcnslModel, pcnslAfter, {
+      pair: ["pcnsl-asct", "pcnsl-r-devic", "pcnsl-ielsg43-pfs"], applies: ["pcnsl-wbrt"],
+      against: [["pcnsl-wbrt", "pcnsl-ielsg32-cognition"], ["pcnsl-asct", "pcnsl-ielsg43-harm"]],
+      excludes: [...pcnslInitialOptions, "pcnsl-other-asct", "pcnsl-low-dose", "pcnsl-ea", "pcnsl-ibrutinib"],
+    }),
+    single(pcnslModel, { ...pcnslAfter, pcnslResponse: ["stable"] }, {
+      pair: ["pcnsl-other-asct", "pcnsl-wbrt", "pcnsl-ielsg32-pfs"], excludes: ["pcnsl-asct", "pcnsl-r-devic"],
+    }),
+    single(pcnslModel, { ...pcnslAfter, pcnslInduction: ["r-mbvp-r-ara-c"] }, {
+      applies: ["pcnsl-precis-asct", "pcnsl-precis-wbrt"], against: [["pcnsl-precis-wbrt", "pcnsl-precis-cognition"]],
+      excludes: ["pcnsl-low-dose", "pcnsl-asct"],
+    }),
+    single(pcnslModel, { ...pcnslAfter, pcnslInduction: ["r-mpv"] }, {
+      applies: ["pcnsl-low-dose"], against: [["pcnsl-low-dose", "pcnsl-rtog-os"]], excludes: ["pcnsl-precis-wbrt", "pcnsl-wbrt"],
+    }),
+    single(pcnslModel, { ...pcnslAfter, pcnslInduction: ["mtr-ara-c"] }, {
+      pair: ["pcnsl-alliance-asct", "pcnsl-ea", "pcnsl-alliance-pfs"], against: [["pcnsl-alliance-asct", "pcnsl-alliance-landmark"]],
+    }),
+    single(pcnslModel, { ...pcnslAfter, pcnslInduction: ["mtx-with-or-without-ifosfamide"] }, {
+      applies: ["pcnsl-omit-wbrt"], open: [["pcnsl-omit-wbrt", "pcnsl-g-final-os-noninferiority"]],
+    })],
+  ["pcnsl-older", "Does transplant fitness change which evidence applies to an older adult?",
+    single(pcnslModel, { ...pcnslOlder, pcnslFitness: ["methotrexate-without-transplant"] }, {
+      applies: pcnslOlderOptions, excludes: [...pcnslInitialOptions, ...pcnslLaterOptions, "pcnsl-marta", "pcnsl-ibrutinib"],
+      open: [["pcnsl-mpva", "pcnsl-anocef-pfs-surrogate"]],
+    }),
+    single(pcnslModel, pcnslOlder, { applies: ["pcnsl-marta"], excludes: [...pcnslOlderOptions, ...pcnslInitialOptions],
+      open: [["pcnsl-marta", "pcnsl-marta-pfs-no-control"]], against: [["pcnsl-marta", "pcnsl-marta-deaths"]] }),
+    single(pcnslModel, { ...pcnslOlder, pcnslFitness: ["unfit-for-methotrexate"] }, { excludes: [...pcnslOlderOptions, "pcnsl-marta"] })],
+  ["pcnsl-relapse", "After relapse, can the uncontrolled ibrutinib study establish comparative benefit?",
+    single(pcnslModel, { cancer: "primary-cns-lymphoma", pcnslSetting: ["relapsed-refractory"], pcnslAge: ["61-64"] }, {
+      applies: ["pcnsl-ibrutinib"], excludes: [...pcnslInitialOptions, ...pcnslLaterOptions, ...pcnslOlderOptions, "pcnsl-marta"],
+      open: [["pcnsl-ibrutinib", "pcnsl-iloc-cr-no-control"]], against: [["pcnsl-ibrutinib", "pcnsl-iloc-infection"]],
+    })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

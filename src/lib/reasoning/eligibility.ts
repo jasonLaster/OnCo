@@ -149,6 +149,7 @@ const dimensions = [
   "lungSurgeryStance", "lungFunctionAssessment",
   "tclSetting", "tclCd30", "tclAge", "tclTransplant", "tclHistology", "tclSkinStage", "tclBexarotene",
   "accSetting", "accResectionMargin", "accKi67", "accStage", "accPriorPlatinum",
+  "pcnslSetting", "pcnslAge", "pcnslFitness", "pcnslInduction", "pcnslResponse",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

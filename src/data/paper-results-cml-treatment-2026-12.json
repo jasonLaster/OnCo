@@ -477,9 +477,10 @@
    "timeOrigin": "not-stated",
    "analysis": "secondary",
    "source": {
-    "section": "abstract",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/36717654/",
-    "text": "The major molecular response (MMR) rate at week 96 (key secondary endpoint) was 37.6% with asciminib vs 15.8% with bosutinib; the MMR rate difference between the arms, after adjusting for baseline MCyR, was 21.7% (95% CI, 10.53-32.95; two-sided p = 0.001)."
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9991909/",
+    "text": "The MMR rate at week 96 was 37.6% with asciminib compared with 15.8% with bosutinib (Fig. 1A). The MMR rate difference between the two arms, after adjusting for baseline MCyR status, was 21.74% (95% CI, 10.53–32.95; two-sided p = 0.001), meeting the key secondary objective of the study.",
+    "location": "Results, Figure 1A"
    },
    "kind": "reported-percentage",
    "assessment": "At week 96",
@@ -492,7 +493,19 @@
      "group": "Bosutinib",
      "percent": 15.8
     }
-   ]
+   ],
+   "analysisSet": "intention-to-treat",
+   "difference": {
+    "percentagePoints": 21.74,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 10.53,
+     "upper": 32.95
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.001
+   }
   },
   {
    "id": "cml-ascembl-os",
@@ -501,7 +514,7 @@
    "endpoint": "Overall survival",
    "endpointType": "clinical",
    "groupBasis": "assigned-treatment",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "analysis": "secondary",
    "source": {
     "section": "full-text",
@@ -516,13 +529,33 @@
    "groups": [
     {
      "group": "Asciminib",
-     "percent": 97.3
+     "percent": 97.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 92.9,
+      "upper": 99
+     }
     },
     {
      "group": "Bosutinib",
-     "percent": 98.6
+     "percent": 98.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 90.2,
+      "upper": 99.8
+     }
     }
-   ]
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 2.3,
+    "unit": "years"
+   },
+   "context": {
+    "location": "Results",
+    "text": "The median follow-up for the current analysis was 2.3 years (120 weeks)."
+   },
+   "endpointDefinition": "Overall survival was defined as the time from the date of randomization to the date of death"
   },
   {
    "id": "cml-ascembl-stop",

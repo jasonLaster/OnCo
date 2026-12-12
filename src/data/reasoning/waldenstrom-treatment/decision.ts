@@ -67,7 +67,10 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "wm-venetoclax", label: "Venetoclax after a covalent BTK inhibitor in MYD88 L265P disease", appliesTo: venetoclax, intervention: arms.venetoclax.intervention,
       argumentsFor: [reason("wm-venetoclax-response", "The single-arm study recorded responses in a group with mixed prior BTK inhibitor exposure.")],
-      argumentsAgainst: [reason("wm-venetoclax-neutropenia", "Severe neutropenia was a recurring side effect.")],
+      argumentsAgainst: [
+        reason("wm-venetoclax-neutropenia", "Severe neutropenia was a recurring side effect."),
+        reason("wm-venetoclax-os", "Everyone was alive at the cutoff, but the study had no comparison group to establish a survival benefit."),
+      ],
     },
   ],
 }];

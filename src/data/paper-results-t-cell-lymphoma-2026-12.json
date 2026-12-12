@@ -1,0 +1,683 @@
+{
+ "30522922": [
+  {
+   "id": "tcl-echelon-pfs-median",
+   "cohort": "tcl-echelon",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously untreated CD30-positive peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Brentuximab vedotin plus CHP",
+     "median": 48.2
+    },
+    {
+     "group": "CHOP",
+     "median": 20.8
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 48·2 months (95% CI 35·2-not evaluable) in the A+CHP group and 20·8 months (12·7-47·6) in the CHOP group (hazard ratio 0·71 [95% CI 0·54-0·93], p=0·0110).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30522922/"
+   }
+  },
+  {
+   "id": "tcl-echelon-pfs-hr",
+   "cohort": "tcl-echelon",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously untreated CD30-positive peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "estimate": 0.71,
+   "group": "Brentuximab vedotin plus CHP",
+   "referenceGroup": "CHOP",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.54,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median progression-free survival was 48·2 months (95% CI 35·2-not evaluable) in the A+CHP group and 20·8 months (12·7-47·6) in the CHOP group (hazard ratio 0·71 [95% CI 0·54-0·93], p=0·0110).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30522922/"
+   },
+   "hypothesisTest": {
+    "pValue": 0.011
+   }
+  }
+ ],
+ "34921960": [
+  {
+   "id": "tcl-echelon-os",
+   "cohort": "tcl-echelon",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously untreated CD30-positive peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Brentuximab vedotin plus CHP",
+     "percent": 70.1
+    },
+    {
+     "group": "CHOP",
+     "percent": 61
+    }
+   ],
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "At median follow-up of 47.6 months, 5-year PFS rates were 51.4% [95% confidence interval (CI): 42.8% to 59.4%] with A+CHP versus 43.0% (95% CI: 35.8% to 50.0%) with CHOP (hazard ratio = 0.70; 95% CI: 0.53-0.91), and 5-year overall survival (OS) rates were 70.1% (95% CI: 63.3% to 75.9%) with A+CHP versus 61.0% (95% CI: 54.0% to 67.3%) with CHOP (hazard ratio = 0.72; 95% CI: 0.53-0.99).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34921960/"
+   }
+  },
+  {
+   "id": "tcl-echelon-os-hr",
+   "cohort": "tcl-echelon",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously untreated CD30-positive peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "estimate": 0.72,
+   "group": "Brentuximab vedotin plus CHP",
+   "referenceGroup": "CHOP",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.53,
+    "upper": 0.99
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "abstract",
+    "text": "At median follow-up of 47.6 months, 5-year PFS rates were 51.4% [95% confidence interval (CI): 42.8% to 59.4%] with A+CHP versus 43.0% (95% CI: 35.8% to 50.0%) with CHOP (hazard ratio = 0.70; 95% CI: 0.53-0.91), and 5-year overall survival (OS) rates were 70.1% (95% CI: 63.3% to 75.9%) with A+CHP versus 61.0% (95% CI: 54.0% to 67.3%) with CHOP (hazard ratio = 0.72; 95% CI: 0.53-0.99).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34921960/"
+   }
+  }
+ ],
+ "34843406": [
+  {
+   "id": "tcl-ro-pfs-median",
+   "cohort": "tcl-ro",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously untreated peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Romidepsin plus CHOP",
+     "median": 12
+    },
+    {
+     "group": "CHOP",
+     "median": 10.2
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "The median PFS for Ro-CHOP versus CHOP was 12.0 months (95% CI, 9.0 to 25.8) versus 10.2 months (95% CI, 7.4 to 13.2) with a hazard ratio of 0.81 (P = .096).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34843406/"
+   }
+  },
+  {
+   "id": "tcl-ro-pfs-hr",
+   "cohort": "tcl-ro",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously untreated peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "estimate": 0.81,
+   "group": "Romidepsin plus CHOP",
+   "referenceGroup": "CHOP",
+   "source": {
+    "section": "abstract",
+    "text": "The median PFS for Ro-CHOP versus CHOP was 12.0 months (95% CI, 9.0 to 25.8) versus 10.2 months (95% CI, 7.4 to 13.2) with a hazard ratio of 0.81 (P = .096).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34843406/"
+   },
+   "hypothesisTest": {
+    "pValue": 0.096
+   }
+  },
+  {
+   "id": "tcl-ro-platelets",
+   "cohort": "tcl-ro",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or 4 thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously untreated peripheral T-cell lymphoma",
+   "groups": [
+    {
+     "group": "Romidepsin plus CHOP",
+     "percent": 50
+    },
+    {
+     "group": "CHOP",
+     "percent": 10
+    }
+   ],
+   "assessment": "During treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Grade 3 or 4 treatment-emergent adverse events occurring in ≥ 30% of patients in the Ro-CHOP arm included thrombocytopenia (50% v 10% in the Ro-CHOP v CHOP arms, respectively), neutropenia (49% v 33%), anemia (47% v 17%), and leukopenia (32% v 20%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34843406/"
+   }
+  }
+ ],
+ "32382083": [
+  {
+   "id": "tcl-act-efs",
+   "cohort": "tcl-act",
+   "kind": "landmark-rate",
+   "endpoint": "Event-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Peripheral T-cell lymphoma at ages 61 to 80",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Alemtuzumab plus CHOP",
+     "percent": 27
+    },
+    {
+     "group": "CHOP",
+     "percent": 24
+    }
+   ],
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Three-year-EFS, PFS and OS were 27% [15%-39%], 28% [15%-40%], and 37% ([23%-50%] for A-CHOP, and 24% [12%-35%], 29% [17%-41%], and 56% [44%-69%] for CHOP, respectively, showing no significant differences.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32382083/"
+   }
+  },
+  {
+   "id": "tcl-act-os",
+   "cohort": "tcl-act",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Peripheral T-cell lymphoma at ages 61 to 80",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Alemtuzumab plus CHOP",
+     "percent": 37
+    },
+    {
+     "group": "CHOP",
+     "percent": 56
+    }
+   ],
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Three-year-EFS, PFS and OS were 27% [15%-39%], 28% [15%-40%], and 37% ([23%-50%] for A-CHOP, and 24% [12%-35%], 29% [17%-41%], and 56% [44%-69%] for CHOP, respectively, showing no significant differences.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32382083/"
+   }
+  },
+  {
+   "id": "tcl-act-infection",
+   "cohort": "tcl-act",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher infection",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Peripheral T-cell lymphoma at ages 61 to 80",
+   "groups": [
+    {
+     "group": "Alemtuzumab plus CHOP",
+     "percent": 40
+    },
+    {
+     "group": "CHOP",
+     "percent": 21
+    }
+   ],
+   "assessment": "During treatment",
+   "source": {
+    "section": "abstract",
+    "text": "Hematotoxicity was increased with A-CHOP resulting in more grade ≥3 infections (40% versus 21%) and 4 versus 1 death due to infections, respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32382083/"
+   }
+  }
+ ],
+ "39270145": [
+  {
+   "id": "tcl-aatt-os",
+   "cohort": "tcl-aatt",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Younger adults with peripheral T-cell lymphoma assigned to first-line consolidation",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Donor stem cells",
+     "percent": 55
+    },
+    {
+     "group": "Own stem cells",
+     "percent": 61
+    }
+   ],
+   "landmark": {
+    "value": 7,
+    "unit": "years"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Seven-year EFS of patients randomly assigned to alloSCT was 38% (95% CI, 25 to 52) compared with 34% (95% CI, 22 to 47) for patients randomly assigned to autologous transplantation of hematopoietic stem cells (autoSCT); OS was 55% (95% CI, 41 to 69) and 61% (95% CI, 47 to 74).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39270145/"
+   }
+  }
+ ],
+ "22851556": [
+  {
+   "id": "tcl-nlg-os",
+   "cohort": "tcl-nlg",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "Previously untreated systemic peripheral T-cell lymphoma excluding ALK-positive anaplastic large cell lymphoma",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Induction then autologous transplant in responders",
+     "percent": 51
+    }
+   ],
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Consolidated 5-year overall and progression-free survival (PFS) were 51% (95% CI, 43% to 59%) and 44% (95% CI, 36% to 52%), respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22851556/"
+   }
+  }
+ ],
+ "30707661": [
+  {
+   "id": "tcl-lumiere-pfs-median",
+   "cohort": "tcl-lumiere",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Relapsed or refractory peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Alisertib",
+     "median": 115
+    },
+    {
+     "group": "Investigator's choice",
+     "median": 104
+    }
+   ],
+   "unit": "days",
+   "source": {
+    "section": "abstract",
+    "text": "Median PFS was 115 days for alisertib and 104 days for the comparator arm (hazard ratio, 0.87; 95% CI, 0.637 to 1.178).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30707661/"
+   }
+  },
+  {
+   "id": "tcl-lumiere-pfs-hr",
+   "cohort": "tcl-lumiere",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Relapsed or refractory peripheral T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "estimate": 0.87,
+   "group": "Alisertib",
+   "referenceGroup": "Investigator's choice",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.637,
+    "upper": 1.178
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Median PFS was 115 days for alisertib and 104 days for the comparator arm (hazard ratio, 0.87; 95% CI, 0.637 to 1.178).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30707661/"
+   }
+  },
+  {
+   "id": "tcl-lumiere-orr",
+   "cohort": "tcl-lumiere",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Relapsed or refractory peripheral T-cell lymphoma",
+   "groups": [
+    {
+     "group": "Alisertib",
+     "percent": 33
+    },
+    {
+     "group": "Investigator's choice",
+     "percent": 45
+    }
+   ],
+   "assessment": "During the study",
+   "source": {
+    "section": "abstract",
+    "text": "Centrally assessed overall response rate was 33% for alisertib and 45% for the comparator arm (odds ratio, 0.60; 95% CI, 0.33 to 1.08).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30707661/"
+   }
+  }
+ ],
+ "38796193": [
+  {
+   "id": "tcl-oracle-pfs-median",
+   "cohort": "tcl-oracle",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Relapsed or refractory follicular helper T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Oral azacitidine",
+     "median": 5.6
+    },
+    {
+     "group": "Investigator's choice",
+     "median": 2.8
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 27·4 months (IQR 20·2-32·9), the median progression-free survival was 5·6 months (95% CI 2·7 -8·1) in the azacitidine group versus 2·8 months (1·9-4·8) in the ICT group (hazard ratio of 0·63 (95% CI 0·38-1·07); 1-sided p=0·042).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38796193/"
+   }
+  },
+  {
+   "id": "tcl-oracle-pfs-hr",
+   "cohort": "tcl-oracle",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Relapsed or refractory follicular helper T-cell lymphoma",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "estimate": 0.63,
+   "group": "Oral azacitidine",
+   "referenceGroup": "Investigator's choice",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.38,
+    "upper": 1.07
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With a median follow-up of 27·4 months (IQR 20·2-32·9), the median progression-free survival was 5·6 months (95% CI 2·7 -8·1) in the azacitidine group versus 2·8 months (1·9-4·8) in the ICT group (hazard ratio of 0·63 (95% CI 0·38-1·07); 1-sided p=0·042).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38796193/"
+   },
+   "hypothesisTest": {
+    "pValue": 0.042,
+    "sidedness": "one-sided"
+   }
+  }
+ ],
+ "21245435": [
+  {
+   "id": "tcl-propel-orr",
+   "cohort": "tcl-propel",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Relapsed or refractory peripheral T-cell lymphoma",
+   "groups": [
+    {
+     "group": "Pralatrexate",
+     "percent": 29,
+     "numerator": 32,
+     "denominator": 109
+    }
+   ],
+   "assessment": "During the study",
+   "source": {
+    "section": "abstract",
+    "text": "The response rate in 109 evaluable patients was 29% (32 of 109), including 12 complete responses (11%) and 20 partial responses (18%), with a median DoR of 10.1 months.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21245435/"
+   }
+  }
+ ],
+ "22271479": [
+  {
+   "id": "tcl-romidepsin-orr",
+   "cohort": "tcl-romidepsin",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Relapsed or refractory peripheral T-cell lymphoma",
+   "groups": [
+    {
+     "group": "Romidepsin",
+     "percent": 25,
+     "numerator": 33,
+     "denominator": 130
+    }
+   ],
+   "assessment": "During the study",
+   "source": {
+    "section": "abstract",
+    "text": "The objective response rate was 25% (33 of 130), including 15% (19 of 130) with CR/CRu.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22271479/"
+   }
+  }
+ ],
+ "26101246": [
+  {
+   "id": "tcl-belief-orr",
+   "cohort": "tcl-belief",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Relapsed or refractory peripheral T-cell lymphoma",
+   "groups": [
+    {
+     "group": "Belinostat",
+     "percent": 25.8,
+     "numerator": 31,
+     "denominator": 120
+    }
+   ],
+   "assessment": "During the study",
+   "source": {
+    "section": "abstract",
+    "text": "Overall response rate in the 120 evaluable patients was 25.8% (31 of 120), including 13 complete (10.8%) and 18 partial responses (15%).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26101246/"
+   }
+  }
+ ],
+ "28600132": [
+  {
+   "id": "tcl-alcanza-orr4",
+   "cohort": "tcl-alcanza",
+   "kind": "reported-percentage",
+   "endpoint": "Objective global response lasting at least four months",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large cell lymphoma",
+   "groups": [
+    {
+     "group": "Brentuximab vedotin",
+     "percent": 56.3,
+     "numerator": 36,
+     "denominator": 64
+    },
+    {
+     "group": "Methotrexate or bexarotene",
+     "percent": 12.5,
+     "numerator": 8,
+     "denominator": 64
+    }
+   ],
+   "assessment": "Independent review of responses lasting at least four months",
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 22·9 months (95% CI 18·4-26·1), the proportion of patients achieving an objective global response lasting at least 4 months was 56·3% (36 of 64 patients) with brentuximab vedotin versus 12·5% (eight of 64) with physician's choice, resulting in a between-group difference of 43·8% (95% CI 29·1-58·4; p<0·0001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28600132/"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   }
+  },
+  {
+   "id": "tcl-alcanza-neuropathy",
+   "cohort": "tcl-alcanza-safety",
+   "kind": "reported-percentage",
+   "endpoint": "Peripheral neuropathy",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Previously treated CD30-positive mycosis fungoides or primary cutaneous anaplastic large cell lymphoma",
+   "groups": [
+    {
+     "group": "Brentuximab vedotin",
+     "percent": 67,
+     "numerator": 44,
+     "denominator": 66
+    },
+    {
+     "group": "Methotrexate or bexarotene",
+     "percent": 6,
+     "numerator": 4,
+     "denominator": 62
+    }
+   ],
+   "assessment": "Among treated participants",
+   "source": {
+    "section": "abstract",
+    "text": "Peripheral neuropathy was seen in 44 (67%) of 66 patients in the brentuximab vedotin group (n=21 grade 2, n=6 grade 3) and four (6%) of 62 patients in the physician's choice group.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28600132/"
+   }
+  }
+ ],
+ "30100375": [
+  {
+   "id": "tcl-mavoric-pfs-median",
+   "cohort": "tcl-mavoric",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Relapsed or refractory mycosis fungoides or Sézary syndrome after systemic therapy",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Mogamulizumab",
+     "median": 7.7
+    },
+    {
+     "group": "Vorinostat",
+     "median": 3.1
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "abstract",
+    "text": "Mogamulizumab therapy resulted in superior investigator-assessed progression-free survival compared with vorinostat therapy (median 7·7 months [95% CI 5·7-10·3] in the mogamulizumab group vs 3·1 months [2·9-4·1] in the vorinostat group; hazard ratio 0·53, 95% CI 0·41-0·69; stratified log-rank p<0·0001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30100375/"
+   }
+  },
+  {
+   "id": "tcl-mavoric-pfs-hr",
+   "cohort": "tcl-mavoric",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Relapsed or refractory mycosis fungoides or Sézary syndrome after systemic therapy",
+   "timeOrigin": "randomization",
+   "measure": "hazard-ratio",
+   "estimate": 0.53,
+   "group": "Mogamulizumab",
+   "referenceGroup": "Vorinostat",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.41,
+    "upper": 0.69
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Mogamulizumab therapy resulted in superior investigator-assessed progression-free survival compared with vorinostat therapy (median 7·7 months [95% CI 5·7-10·3] in the mogamulizumab group vs 3·1 months [2·9-4·1] in the vorinostat group; hazard ratio 0·53, 95% CI 0·41-0·69; stratified log-rank p<0·0001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30100375/"
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   }
+  }
+ ],
+ "17577020": [
+  {
+   "id": "tcl-vorinostat-orr",
+   "cohort": "tcl-vorinostat",
+   "kind": "reported-percentage",
+   "endpoint": "Objective skin response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Stage IB to IVA mycosis fungoides or Sézary syndrome after at least two systemic therapies",
+   "groups": [
+    {
+     "group": "Vorinostat",
+     "percent": 29.7
+    }
+   ],
+   "assessment": "Modified severity weighted assessment tool",
+   "source": {
+    "section": "abstract",
+    "text": "The ORR was 29.7% overall; 29.5% in stage IIB or higher patients.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17577020/"
+   }
+  }
+ ]
+}

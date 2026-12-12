@@ -75,6 +75,7 @@ import { ingestionBackfillWave8 } from "./ingestion-backfill-wave8-2026-12";
 import { wave9hBackfill } from "./ingestion-backfill-wave9-gi-gu-2026-12";
 import { wave10hBreastBackfill } from "./ingestion-backfill-wave10-breast-2026-12";
 import { wave11iBreastBackfill } from "./ingestion-backfill-wave11-breast-2026-12";
+import { myeloidCnsSarcomaBackfill } from "./ingestion-backfill-myeloid-cns-sarcoma-2026-12";
 import { ingestionBackfillWave9HemeGynae } from "./ingestion-backfill-wave9-heme-gynae-2026-12";
 
 /**
@@ -153,7 +154,7 @@ const rawSlices = [
  * own files so that a backfill never rewrites a slice's hand-built claims.
  */
 function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters: Readonly<SliceAddition["defeaters"]>; bindings: readonly unknown[]; cohorts: readonly unknown[] }>(name: string, slice: S): S {
-  const adds = [ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name], wave10hBreastBackfill[name], wave11iBreastBackfill[name]].filter((a): a is NonNullable<typeof a> => Boolean(a));
+  const adds = [ingestionBackfill[name], ingestionBackfillWave8[name], wave9hBackfill[name], ingestionBackfillWave9HemeGynae[name], myeloidCnsSarcomaBackfill[name], wave10hBreastBackfill[name], wave11iBreastBackfill[name]].filter((a): a is NonNullable<typeof a> => Boolean(a));
   const claims = [...slice.claims, ...adds.flatMap(a => a.claims)];
   const closure = surrogateClosureBackfill(name, claims, slice.defeaters);
   if (closure) adds.push(closure);

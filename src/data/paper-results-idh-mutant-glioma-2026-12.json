@@ -329,7 +329,7 @@
    "endpointType": "surrogate",
    "groupBasis": "assigned-treatment",
    "population": "High-risk low-grade (grade II) glioma",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "measure": "hazard-ratio",
    "estimate": 1.16,
    "group": "Dose-dense temozolomide",
@@ -340,7 +340,9 @@
     "upper": 1.5
    },
    "hypothesisTest": {
-    "pValue": 0.22
+    "pValue": 0.22,
+    "test": "log-rank",
+    "sidedness": "two-sided"
    },
    "source": {
     "section": "abstract",
@@ -349,7 +351,10 @@
    },
    "context": {
     "text": "Between Dec 6, 2005, and Dec 21, 2012, we randomly assigned 477 patients to receive either radiotherapy (n=240) or temozolomide chemotherapy (n=237)."
-   }
+   },
+   "endpointDefinition": "The primary endpoint was progression-free survival (PFS) defined as the time between the date of randomization and the date of clinical or radiological progression or death.",
+   "analysis": "primary",
+   "analysisSet": "intention-to-treat"
   },
   {
    "id": "idhg-e22033-pfs-noncodel-hr",
@@ -359,7 +364,7 @@
    "endpointType": "surrogate",
    "groupBasis": "assigned-treatment",
    "population": "IDH-mutant, 1p/19q non-codeleted high-risk grade 2 glioma",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "measure": "hazard-ratio",
    "estimate": 1.86,
    "group": "Dose-dense temozolomide",
@@ -385,7 +390,8 @@
    },
    "context": {
     "text": "Exploratory analyses in 318 molecularly-defined patients confirmed the significantly different prognosis for progression-free survival in the three recently defined molecular low-grade glioma subgroups (IDHmt, with or without 1p/19q co-deletion [IDHmt/codel], or IDH wild type [IDHwt]; p=0·013)."
-   }
+   },
+   "endpointDefinition": "The primary endpoint was progression-free survival (PFS) defined as the time between the date of randomization and the date of clinical or radiological progression or death."
   }
  ],
  "28801186": [

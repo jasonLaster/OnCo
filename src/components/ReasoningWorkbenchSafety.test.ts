@@ -3,7 +3,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { optionSituations } from "@/lib/reasoning/decision";
 import { interventionKey } from "@/lib/reasoning/intervention";
 import {
-  ANTHRACYCLINES, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, NEUROTOXIC, REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs,
+  ANTHRACYCLINES, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC, REGIMEN_COMPONENTS, SAFETY_GATES, contraindicationAlertsFor, optionDrugs,
   safetyRegimens, unreadFactsFor,
 } from "@/lib/reasoning/patient-safety";
 import { unreadDimensionsLite } from "@/lib/reasoning/eligibility";
@@ -46,6 +46,7 @@ describe("reasoning workbench: the safety toggles mirror the engine", () => {
     expect(sorted(DRUG_LISTS_LITE.lvefLabelled)).toEqual(sorted(CARDIAC_LVEF_LABELLED_DRUGS));
     expect(sorted(DRUG_LISTS_LITE.neurotoxic)).toEqual(sorted(NEUROTOXIC));
     expect(sorted(DRUG_LISTS_LITE.ildAdcs)).toEqual(sorted(ILD_HIGH_RISK_ADCS));
+    expect(sorted(DRUG_LISTS_LITE.ildLabelled)).toEqual(sorted(ILD_LABELLED));
     expect(REGIMEN_COMPONENTS_LITE).toEqual(REGIMEN_COMPONENTS);
     for (const lite of SAFETY_GATES_LITE) {
       const gate = SAFETY_GATES.find((x) => x.id === lite.id)!;
@@ -124,6 +125,16 @@ describe("workbench safety across all declared backbones", () => {
   const alerts = (o: SafetyOptionLite, facts: Record<string, string[]>) =>
     safetyAlertsLite([o], situation, { ...situation, ...facts }, parents)
       .map(({ dimension, gate, severity, drugs }) => ({ dimension, gate, severity, drugs }));
+
+  it("distinguishes the two renal warnings, the bleomycin lung warning and the shared pregnancy hold", () => {
+    const drugs = ["bleomycin", "ifosfamide"];
+    expect(alerts(option(drugs), { renalFunction: ["crcl-under-30"], priorIld: ["history-of-ild"], pregnancyStatus: ["pregnant"] })).toEqual([
+      { dimension: "renalFunction", gate: "bleomycin-renal", severity: "warning", drugs: ["bleomycin"] },
+      { dimension: "renalFunction", gate: "ifosfamide-renal", severity: "warning", drugs: ["ifosfamide"] },
+      { dimension: "priorIld", gate: "ild-labelled", severity: "warning", drugs: ["bleomycin"] },
+      { dimension: "pregnancyStatus", gate: "pregnancy-fetal-harm", severity: "hold", drugs },
+    ]);
+  });
 
   it("mirrors the exact label lists including the six CML and NPC additions", () => {
     expect(sorted(DRUG_LISTS_LITE.pregnancyContraindicated)).toEqual(sorted(PREGNANCY_CONTRAINDICATED));

@@ -147,9 +147,11 @@ export const EGFR_TKIS: readonly string[] = [...new Set([...DRUG_CLASSES["egfr-t
  * Other drugs whose US label carries interstitial lung disease or pneumonitis as a warning: EGFR tyrosine kinase
  * inhibitors (Tagrisso 5.1), the CDK4/6 inhibitors (Verzenio, Ibrance, Kisqali: "ILD/pneumonitis"), alpelisib (Piqray:
  * "severe pneumonitis and interstitial lung disease") and gemcitabine ("pulmonary toxicity, including interstitial
- * pneumonitis", 5.4). Read from DailyMed on 2026-12-11. The deruxtecan conjugates and checkpoint inhibitors have their own.
+ * pneumonitis", 5.4). Read from DailyMed on 2026-12-11. Bleomycin added from its boxed warning on 2026-12-12:
+ * "The most frequent presentation is pneumonitis occasionally progressing to pulmonary fibrosis."
+ * The deruxtecan conjugates and checkpoint inhibitors have their own.
  */
-export const ILD_LABELLED: readonly string[] = [...new Set([...EGFR_TKIS, ...DRUG_CLASSES["cdk46-inhibitor"], "alpelisib", "gemcitabine"])];
+export const ILD_LABELLED: readonly string[] = [...new Set([...EGFR_TKIS, ...DRUG_CLASSES["cdk46-inhibitor"], "alpelisib", "gemcitabine", "bleomycin"])];
 export const PLATINUMS: readonly string[] = [...DRUG_CLASSES.platinum];
 /** Lutetium-177 vipivotide tetraxetan (Lu-PSMA-617), under the ids the corpus gives it. */
 export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-tetraxetan"];
@@ -315,6 +317,7 @@ export type SafetyGateId =
   | "transplant-autoimmune" | "drug-interaction-cyp3a4"
   // A treatment given before a planned resection, for a patient stated unresectable (Wave 13A).
   | "preoperative-unresectable"
+  | "bleomycin-renal" | "ifosfamide-renal"
   // Labelled pneumonitis beyond the conjugates and checkpoint inhibitors, and capecitabine in renal impairment (Wave 14A).
   | "ild-labelled" | "capecitabine-renal"
   // Pemetrexed below its renal floor, and the reproductive and CYP2D6 gates of reproductive-safety.ts (Wave 16A).
@@ -432,7 +435,11 @@ const reducedFitness = (drugs: readonly string[]) => {
   return all.some(d => CYTOTOXIC.includes(d)) || isIntensiveRegimen(drugs) ? { drugs: all, severity: "warning" as const } : undefined;
 };
 
-const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib and gemcitabine, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
+// DailyMed, 2026-12-12. See DAILYMED_SETIDS in reproductive-safety.ts for the two labels.
+// Bleomycin, Precautions: "Patients with creatinine clearance values of less than 50 mL/min should be treated
+// with caution and their renal function should be carefully monitored during the administration of bleomycin."
+const BLEOMYCIN_RENAL_BASIS = "The US bleomycin label warns that kidney impairment slows elimination. Check the exact creatinine clearance. Below 50 mL/min, monitor kidney function closely and review whether a lower dose is needed. Pneumonitis can progress to pulmonary fibrosis. Lung toxicity was more common in patients over 70.";
+const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
 
 /**
  * A gate of reproductive-safety.ts, as a drug gate: the finding that module gives for these drugs and the stated values,
@@ -498,6 +505,16 @@ export const SAFETY_GATES: readonly DrugGate[] = [
         : { drugs: ["capecitabine"], severity: "hold", note: "below 30 mL/min the EU summary contraindicates it and the US label gives no dose" };
     },
     basis: "Below a creatinine clearance of 30 mL/min the European summary of product characteristics for capecitabine (Xeloda, section 4.3) contraindicates it, and the US label (section 8.6) establishes no dose and allows it only where no alternative exists, at a reduced starting dose with close monitoring; it is not started there before an oncology and renal review. From 30 to 50 mL/min the US label reduces the dose by 25% (section 2.7) and the EU summary reduces a 1,250 mg/m² starting dose to 75% (section 4.2); the clearance is measured, and the dose set from it, before starting.",
+  },
+  {
+    id: "bleomycin-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: hit(["bleomycin"], "warning"),
+    basis: BLEOMYCIN_RENAL_BASIS,
+  },
+  {
+    id: "ifosfamide-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: hit(["ifosfamide"], "warning"),
+    basis: "The US ifosfamide label (IFEX, sections 5.2 and 5.3) identifies impaired kidney function as a risk factor for kidney damage and encephalopathy. Review kidney function before treatment and monitor for confusion during and after treatment. Give mesna and hydration to reduce the risk of haemorrhagic cystitis.",
   },
   {
     id: "pemetrexed-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
@@ -894,7 +911,7 @@ export function contraindicationAlertsFor(
   const eligibility = new Map((evaluations ?? evaluateDecision(g, model, patient, context)).map(e => [e.id, evidenceEligibility(e)]));
   return model.options.flatMap(o => {
     const open = eligibility.get(o.id) !== "ineligible";
-    const alerts = optionAlerts(model, o, patient, open, parents);
+    const alerts = optionAlerts(model, o, patient, open, parents, context.atoms);
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
         const qt = f.gate === "qtc-measured" || f.gate === "qtc-implausible";
@@ -949,10 +966,13 @@ function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">
 }
 
 /** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
-function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>): SafetyAlert[] {
+function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>, atoms?: AtomicValues): SafetyAlert[] {
   const out: SafetyAlert[] = [];
+  // The 30–59 band straddles the bleomycin precaution. Use the exact measurement when available.
+  const clearance = num(atoms, "creatinineClearanceMlMin");
+  const measured = clearance !== undefined && clearance >= 0 ? clearance : undefined;
   const stated = SAFETY_DIMENSIONS.some(d => valuesOf(patient, d)?.length);
-  if (!stated) return out;
+  if (!stated && (measured === undefined || measured >= 50)) return out;
   const reads = cached(o, parents, () => optionReads(o, parents));
   const modelReads = cached(model, parents, () => readDimensions(model, parents));
   const drugs = optionDrugs(o);
@@ -962,7 +982,9 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
   if (open && (drugs.length || backbones.length)) {
     const fired = new Set<string>();
     for (const gate of SAFETY_GATES) {
-      const values = valuesOf(patient, gate.dimension);
+      const exact = gate.id === "bleomycin-renal" ? measured : undefined;
+      if (exact !== undefined && exact >= 50) continue;
+      const values = exact === undefined ? valuesOf(patient, gate.dimension) : [exact < 30 ? "crcl-under-30" : "crcl-30-to-59"];
       if (!values || !allIn(values, gate.when) || reads.has(gate.dimension)) continue;
       // A gate written for systemic treatment does not read a drug applied to the skin. The pregnancy gates read every
       // drug the option may give, its own and its trials' backbones alike, so that none goes unassessed (Wave 19B).
@@ -979,9 +1001,10 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
       fired.add(key);
       const deferred = modelReads.has(gate.dimension);
       const severity: SafetySeverity = deferred ? "warning" : m.severity;
+      const fact = exact === undefined ? safetyFact(gate.dimension, values) : `creatinine clearance is ${exact} mL/min`;
       out.push({
         option: o.id, gate: gate.id, kind: gate.kind, severity, dimension: gate.dimension, values, drugs: m.drugs, deferredToModel: deferred,
-        detail: `${o.label} gives ${m.drugs.join(", ")} and ${safetyFact(gate.dimension, values)}`
+        detail: `${o.label} gives ${m.drugs.join(", ")} and ${fact}`
           + (m.note ? `; ${m.note}` : "")
           + (deferred ? `; the model reads ${safetyFactName(gate.dimension)} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
         basis: gate.basis,
@@ -1307,7 +1330,7 @@ export function contextSafetyFindings(
     const held = ild === "active" ? [...adcs, ...labelled, ...checkpoints] : adcs;
     const warned = ild === "active" ? [] : [...labelled, ...checkpoints];
     const what = ild === "active" ? "active interstitial lung disease (ILD)" : "a history of interstitial lung disease (ILD)";
-    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates, EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib and gemcitabine, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
+    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates, EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
     if (held.length) out.push({ gate: "ild-measured", severity: "hold", drugs: held, basis, detail: `${what}, and this option gives ${held.join(", ")}, which can cause interstitial pneumonitis: not started without a pulmonary review` });
     if (warned.length) out.push({ gate: "ild-measured", severity: "warning", drugs: warned, basis, detail: `${what}, and this option gives ${warned.join(", ")}, which can cause interstitial pneumonitis: review before starting` });
   }
@@ -1372,10 +1395,15 @@ export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patien
   const issue = (severity: SafetySeverity, detail: string) => severity === "warning"
     ? { kind: "safety-warning" as const, severity: "warning" as const, detail }
     : { kind: "contraindication" as const, severity: "error" as const, detail: `${severity === "hold" ? "on hold" : "contraindicated"}: ${detail}` };
-  return [
-    ...optionAlerts(model, o, patient, open, parents).filter(a => !decidesEligibility(a)).map(a => issue(a.severity, a.detail)),
-    ...(open ? contextSafetyFindings(optionDrugs(o), patient, context, strategyAlternatives(o.intervention)) : []).map(f => issue(f.severity, f.detail)),
-  ];
+  const drugs = optionDrugs(o);
+  const issues = optionAlerts(model, o, patient, open, parents, context.atoms).filter(a => !decidesEligibility(a)).map(a => issue(a.severity, a.detail));
+  if (!open) return issues;
+  // IFEX section 2.1: "Administer IFEX with mesna to reduce the incidence or severity of hemorrhagic cystitis"
+  // This precaution applies even with normal kidney function. The plan does not track supportive medicines.
+  if (drugs.includes("ifosfamide")) {
+    issues.push(issue("warning", "Before ifosfamide, check kidney function and confirm the plan for mesna and hydration to reduce the risk of haemorrhagic cystitis. Check urine before each dose and monitor for signs of encephalopathy during and after treatment (US IFEX label, sections 2.1, 5.2 and 5.3)."));
+  }
+  return issues.concat(contextSafetyFindings(drugs, patient, context, strategyAlternatives(o.intervention)).map(f => issue(f.severity, f.detail)));
 }
 
 /**

@@ -25,6 +25,17 @@ describe("the patient facts it reads", () => {
 });
 
 describe("the label lists", () => {
+  it("holds both bleomycin and ifosfamide on their own pregnancy statements", () => {
+    const drugs = ["bleomycin", "ifosfamide"];
+    const alerts = pregnancyAlerts(drugs, { pregnancyStatus: ["pregnant"] });
+    expect(alerts).toMatchObject([{ gate: "pregnancy-fetal-harm", severity: "hold", drugs }]);
+    expect(alerts[0].sources).toMatchObject([
+      { url: expect.stringContaining("640602f9-a7df-46f0-a9b1-19c471008bee"), text: expect.stringContaining("Bleomycin can cause fetal harm") },
+      { url: expect.stringContaining("b7241707-7538-4d1a-91e7-3a25a91e0b9a"), text: expect.stringContaining("IFEX can cause fetal harm") },
+    ]);
+    expect(pregnancyAlerts(drugs, { pregnancyStatus: ["not-pregnant"] })).toEqual([]);
+  });
+
   it("name the label read for every drug, and quote it", () => {
     const listed = new Set([
       ...EMBRYO_FETAL_TOXIC, ...PREGNANCY_CONTRAINDICATED, ...Object.keys(FERTILITY_IMPAIRING), ...Object.keys(LABEL_NO_FETAL_HARM_STATEMENT),

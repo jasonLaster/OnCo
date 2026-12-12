@@ -23,6 +23,8 @@ function disjointValues(values: string | readonly string[] | undefined, allowed:
  * stage or numerical grade fits. Kept dependency-free here so the browser eligibility bundle stays isolated.
  */
 export function excludesSubtype(branch: SubtypeBranch, cancer: string, parents?: ReadonlyMap<string, string>): boolean {
+  // WHO CNS5 defines glioblastoma as IDH-wildtype. These IDH-mutant diagnoses share its navigation parent only.
+  if (branch.cancer === "glioblastoma" && (cancer === "idh-mutant-astrocytoma" || cancer === "oligodendroglioma")) return true;
   // Bowen's disease is in situ, even if a conflicting invasive treatment setting is supplied.
   if (branch.cancer === "cutaneous-scc" && (branch as SituationLite).csccSetting && cancer === "bowens-disease") return true;
   if (branch.cancer === "gist") {

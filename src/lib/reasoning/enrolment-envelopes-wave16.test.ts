@@ -16,6 +16,8 @@ const expected = [
   "sts-eortc", "sts-lms", "sts-spear", "csccm-cpost-itt",
   "npc-gem2012-itt", "npc-cont-itt", "npc-dipper-itt", "npc-jup-itt", "npc-cap-itt", "npc-r309-itt",
   "cml-asc4first", "cml-optic",
+  "anal-scc-podium", "anal-scc-interaact", "anal-scc-act-ii", "tgct-getug13-randomised",
+  "bone-sarcoma-euramos", "bone-sarcoma-vtc", "idhg-indigo-itt", "idhg-catnon-itt",
 ];
 
 const rowFor = (id: string) => rows.find(row => row.cohortId === id)!;
@@ -38,13 +40,52 @@ describe("Wave 16 enrolment envelopes", () => {
     // Only ASCENT has two populations with distinct CNS criteria under the same registration.
     const repeated = rows.filter((r, i) => rows.findIndex(other => other.nctId === r.nctId) !== i);
     expect(repeated.map(r => r.nctId)).toEqual(["NCT02574455"]);
-    expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBe(52);
+    expect(new Set([...enrolmentEnvelopesWave15, ...rows].map(r => r.nctId)).size).toBe(60);
     for (const row of rows) {
       expect(Wave16EnvelopeSchema.parse(row)).toEqual(row);
       const cohort = g.cohorts.get(row.cohortId);
       expect(cohort?.trial, row.cohortId).toBeDefined();
-      expect(graph().get(cohort!.trial!), row.cohortId).toMatchObject({ kind: "trial", nct: row.nctId });
+      const trial = graph().get(cohort!.trial!);
+      // ACT II's trial record links ISRCTN26715889. Its participation capture carries the matching NCT.
+      if (row.cohortId === "anal-scc-act-ii") {
+        expect(row.nctId).toBe("NCT00025090");
+        expect(trial).toMatchObject({
+          kind: "trial", id: "act-ii", participation: expect.arrayContaining([expect.objectContaining({ nct: row.nctId })]),
+          links: expect.arrayContaining([expect.objectContaining({ label: "ISRCTN26715889" })]),
+        });
+      } else expect(trial, row.cohortId).toMatchObject({ kind: "trial", nct: row.nctId });
     }
+  });
+
+  it("preserves strict InterAACT and GETUG 13 clearance limits and the inclusive EURAMOS-1 limit", () => {
+    const g = envelopeGraph(argumentGraph());
+    const renal = (id: string, creatinineClearanceMlMin: number) =>
+      evaluateEnrolmentEnvelope(g, id, {}, { creatinineClearanceMlMin }).findings.find(f => f.criterion === "renal")?.fit;
+    for (const [id, floor] of [["anal-scc-interaact", 50], ["tgct-getug13-randomised", 60]] as const) {
+      expect([renal(id, floor), renal(id, floor + 1)], id).toEqual(["outside", "inside"]);
+    }
+    expect([69, 70].map(n => renal("bone-sarcoma-euramos", n))).toEqual(["outside", "inside"]);
+    // Neither GFR nor a body-surface-adjusted threshold establishes a floor in mL/min.
+    for (const id of ["anal-scc-act-ii", "bone-sarcoma-vtc", "idhg-catnon-itt"]) expect(renal(id, 30), id).toBe("not-stated");
+  });
+
+  it("uses only supported age bounds and preserves performance scales across the new cohorts", () => {
+    const g = envelopeGraph(argumentGraph());
+    const age = (id: string, ageYears: number) =>
+      evaluateEnrolmentEnvelope(g, id, {}, { ageYears }).findings.find(f => f.criterion === "age")?.fit;
+    expect([4, 5, 40, 41].map(n => age("bone-sarcoma-euramos", n))).toEqual(["outside", "inside", "inside", "outside"]);
+    expect([50, 51].map(n => age("bone-sarcoma-vtc", n))).toEqual(["inside", "outside"]);
+    expect([11, 12].map(n => age("idhg-indigo-itt", n))).toEqual(["outside", "inside"]);
+    expect(age("anal-scc-act-ii", 17)).toBe("not-stated");
+    expect(age("tgct-getug13-randomised", 16)).toBe("not-stated");
+    expect(Wave16EnvelopeSchema.safeParse({ ...rowFor("anal-scc-podium"), ageMin: undefined }).success).toBe(false);
+    expect(rowFor("anal-scc-podium")).toMatchObject({ ageMin: 18, ecogMax: 1 });
+    expect(rowFor("anal-scc-interaact")).toMatchObject({ ageMin: 18, ecogMax: 2, cns: "excluded" });
+    expect(rowFor("anal-scc-act-ii").ecogMax).toBeUndefined();
+    expect(rowFor("idhg-indigo-itt").kpsMin).toBe(80);
+    expect(rowFor("idhg-indigo-itt").ecogMax).toBeUndefined();
+    expect(rowFor("idhg-catnon-itt")).toMatchObject({ ageMin: 18, ecogMax: 2 });
+    for (const id of ["idhg-indigo-itt", "idhg-catnon-itt"]) expect(rowFor(id).cns).toBeUndefined();
   });
 
   it("keeps ASCENT's primary-analysis caveat without excluding treated stable brain metastases from the trial", () => {
@@ -109,7 +150,10 @@ describe("Wave 16 enrolment envelopes", () => {
 
   it("grounds every bound in a quote for that field and passes the graph audit", () => {
     // Only these summaries lack a CNS rule the board can express. Every other cohort still needs a quote.
-    expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual(["npc-jup-itt", "npc-cap-itt", "cml-optic"]);
+    expect(rows.filter(r => !r.cns).map(r => r.cohortId)).toEqual([
+      "npc-jup-itt", "npc-cap-itt", "cml-optic", "anal-scc-podium", "tgct-getug13-randomised",
+      "bone-sarcoma-euramos", "idhg-indigo-itt", "idhg-catnon-itt",
+    ]);
     for (const row of rows) {
       expect(envelopeNumberGrounding(row), row.cohortId).toEqual([]);
       expect(unsupported(row), row.cohortId).toEqual([]);

@@ -8,6 +8,7 @@ import { JSDOM } from "jsdom";
 import ToolPage from "@/app/tools/[id]/page";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { CLASSIC_DECISION_TOOLS, DECISION_TOOLS, clientTool } from "@/lib/decision-tools";
+import { compiledModelIds } from "@/lib/reasoning/decision-compiler";
 import { corpusLineageContext } from "@/lib/reasoning/lineage-export";
 import { buildProofBundle, buildProofManifest, type ProofManifest } from "@/lib/reasoning/proof";
 import { proofBundleHref, SHORT_ROOT_LENGTH, toolCardProofHandle, toolProofHandles } from "@/lib/reasoning/proof-handle";
@@ -32,7 +33,8 @@ const g = argumentGraph();
 const ctx = corpusLineageContext(g);
 const gapTool = DECISION_TOOLS.find(t => t.compiled?.gapCard)!;
 const compiledTool = DECISION_TOOLS.find(t => t.compiled && t.id !== gapTool.id)!;
-const TOOLS = [CLASSIC_DECISION_TOOLS.find(t => t.id === "tnbc-after-chemotherapy")!, CLASSIC_DECISION_TOOLS.find(t => t.id === "colorectal-adjuvant-chemotherapy")!, gapTool, compiledTool];
+// The two classic aids still served (colorectal adjuvant chemotherapy is compiled since Wave 21A), then two compiled ones.
+const TOOLS = [CLASSIC_DECISION_TOOLS.find(t => t.id === "tnbc-after-chemotherapy")!, CLASSIC_DECISION_TOOLS.find(t => t.id === "lung-early-stage")!, gapTool, compiledTool];
 
 type Rendered = { toolId: string; doc: Document; html: string };
 let manifest: ProofManifest;
@@ -42,7 +44,8 @@ const pages: Rendered[] = [];
 function internalIds(toolId: string): string[] {
   const tool = DECISION_TOOLS.find(t => t.id === toolId)!;
   const ids = new Set<string>([tool.id, ...tool.cards.map(c => c.id)]);
-  if (tool.compiled) { ids.add(tool.compiled.model); for (const o of decisionModels.find(m => m.id === tool.compiled!.model)!.options) ids.add(o.id); }
+  // Every model the aid reads: one, or several for an aid compiled from several (G4).
+  if (tool.compiled) for (const id of compiledModelIds(tool.compiled)) { ids.add(id); for (const o of decisionModels.find(m => m.id === id)!.options) ids.add(o.id); }
   for (const c of tool.cards) {
     const b = buildProofBundle(g, { kind: "tool-card", toolId, cardId: c.id }, ctx);
     for (const x of [...b.claims, ...b.results, ...b.statements]) ids.add(x.id);

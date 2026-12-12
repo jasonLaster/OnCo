@@ -7,6 +7,20 @@ import { STAGE_II_DMMR, STAGE_III, STAGE_III_DMMR, STAGE_III_OLDER } from "./sit
  */
 const ON = "2026-12-11";
 const NG151_URL = "https://www.nice.org.uk/guidance/ng151/chapter/Recommendations";
+/**
+ * NG151's information recommendations (1.2.5 to 1.2.7), quoted on the colorectal aid's cards since it was written. Read
+ * for the hand-written aid (src/data/decision-tools/colorectal-adjuvant-chemotherapy.ts) on 24 September 2026, and read
+ * again word for word on the live page on 12 December 2026 (Wave 21A), unchanged. Dated to the first reading: the NG151
+ * record in src/data/reasoning/regulatory.ts is dated 11 December 2026 and is not edited here. A bulleted
+ * recommendation is held as one line per item, its stem with the first, so an aid can print the list as a sentence
+ * (`joinWith: ", "`) without a word added.
+ */
+const READ = "2026-09-24";
+const info = (rec: string, text: string, item?: number) => ({
+  quote: { label: `NICE NG151, recommendation ${rec}${item ? `, list item ${item}` : ""}`, url: NG151_URL, checkedOn: READ, text },
+  direction: "supports" as const, inference: "guideline" as const, applicability: {},
+});
+const list = (rec: string, lines: string[]) => lines.map((text, i) => info(rec, text, i ? i + 1 : undefined));
 const ctgov = (cond: string, intr: string, term: string) =>
   `https://clinicaltrials.gov/api/v2/studies?query.cond=${encodeURIComponent(cond)}&query.intr=${encodeURIComponent(intr)}&query.term=${encodeURIComponent(term)}&filter.advanced=${encodeURIComponent("AREA[DesignAllocation]RANDOMIZED")}&pageSize=100`;
 const pubmed = (term: string) => `https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(term)}`;
@@ -36,7 +50,7 @@ export const practiceAndAbsenceClaims: ClaimInput[] = [
   },
   {
     id: "colon-practice-ng151-stage3-offer",
-    statement: "NICE NG151 recommends offering 3 months of CAPOX for stage 3 colon cancer, or if unsuitable either 3 to 6 months of FOLFOX or 6 months of a single-agent fluoropyrimidine, choosing by histopathology (pT1-T3 and pN1, and pT4 and/or pN2), performance status, personal preferences, comorbidities and age.",
+    statement: "NICE NG151 recommends offering 3 months of CAPOX for stage 3 colon cancer, or if unsuitable either 3 to 6 months of FOLFOX or 6 months of a single-agent fluoropyrimidine, choosing by histopathology (pT1-T3 and pN1, and pT4 and/or pN2), performance status, personal preferences, comorbidities and age, and asks teams to stress monitoring side effects such as prolonged sensory symptoms after platinum-based chemotherapy.",
     kind: "practice",
     situation: STAGE_III,
     intervention: ["oxaliplatin", "capecitabine"],
@@ -47,6 +61,7 @@ export const practiceAndAbsenceClaims: ClaimInput[] = [
       { quote: { label: "NICE NG151, recommendation 1.3.18 (choice factors)", url: NG151_URL, checkedOn: ON,
           text: "Base the choice on the person's histopathology (for example pT1-T3 and pN1, and pT4 and/or pN2), performance status, personal preferences, any comorbidities and age." },
         direction: "supports", inference: "guideline", applicability: {} },
+      info("1.2.5", "Emphasise to people the importance of monitoring and managing side effects during non-surgical treatment to try to prevent permanent damage (for example, monitoring prolonged sensory symptoms after platinum-based chemotherapy treatment, which can be a sign that the dose needs to be reduced to minimise future permanent peripheral neuropathy)."),
     ],
   },
   {
@@ -63,13 +78,26 @@ export const practiceAndAbsenceClaims: ClaimInput[] = [
   },
   {
     id: "colon-practice-ng151-followup",
-    statement: "NICE NG151 recommends follow-up for the first 3 years after potentially curative resection of non-metastatic colorectal cancer, including serum CEA and CT of the chest, abdomen and pelvis.",
+    statement: "NICE NG151 recommends follow-up for the first 3 years after potentially curative resection of non-metastatic colorectal cancer, including serum CEA and CT of the chest, abdomen and pelvis, with information about short-term, long-term and late side effects and advice to prepare for discharge.",
     kind: "practice",
     situation: { cancer: "colorectal", primarySite: ["colon", "rectum"], phase: ["adjuvant-after-primary-surgery"] },
     evidence: [
       { quote: { label: "NICE NG151, recommendation 1.6.1 (follow-up)", url: NG151_URL, checkedOn: ON,
           text: "For people who have had potentially curative surgical treatment for non-metastatic colorectal cancer, offer follow-up for detection of local recurrence and distant metastases for the first 3 years. Follow-up should include serum carcinoembryonic antigen (CEA) and CT scan of the chest, abdomen and pelvis." },
         direction: "supports", inference: "guideline", applicability: {} },
+      ...list("1.2.6", [
+        "Give people who have had treatments for colorectal cancer information about possible short-term, long-term, permanent and late side effects which can affect quality of life, including: pain",
+        "altered bowel, urinary or sexual function",
+        "nerve damage and neuropathy",
+        "mental and emotional changes, including anxiety, depression, chemotherapy-related cognitive impairment, and changes to self-perception and social identity.",
+      ]),
+      ...list("1.2.7", [
+        "Help people prepare for discharge after treatment for colorectal cancer by giving them advice on: adapting physical activity to maintain their quality of life",
+        "diet, including advice on foods that can cause or contribute to bowel problems such as diarrhoea, flatulence, incontinence and difficulty in emptying the bowels",
+        "stopping smoking (see the NICE guideline on tobacco: preventing uptake, promoting quitting and treating dependence)",
+        "how long their recovery might take",
+        "how, when and where to seek help if side effects become problematic.",
+      ]),
     ],
   },
   {

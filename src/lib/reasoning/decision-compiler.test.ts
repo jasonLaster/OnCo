@@ -6,7 +6,7 @@ import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-
 import { allowedNumbers, statementNumbers } from "./argument";
 import { evaluateDecision, optionSituations } from "./decision";
 import {
-  EXHAUSTIVE_LIMIT, GAP_CARD_ID, bindingOptions, buildCardEvidenceMeta, compileDecisionModelToTool, distinguishingDimensions, incomparablePairs, lineageHref, priorDrugsFor, priorsMet,
+  EXHAUSTIVE_LIMIT, GAP_CARD_ID, bindingModel, bindingOptions, buildCardEvidenceMeta, compiledModelIds, compileDecisionModelToTool, distinguishingDimensions, incomparablePairs, lineageHref, priorDrugsFor, priorsMet,
   situationFor, toolInputs, type CompiledCardBinding, type CompileConfig, type CompiledQuestion,
 } from "./decision-compiler";
 import { compareOptions, gradeClaim, validatePlan } from "./reasoner";
@@ -28,8 +28,10 @@ import { TOOL_ADAPTERS } from "./tool-differential";
 
 const g = argumentGraph();
 const modelOf = (t: DecisionTool) => decisionModels.find((m) => m.id === t.compiled?.model);
-// As the page reads it: a tool compiled with card specs passes its bindings.
-const metaFor = (t: DecisionTool) => buildCardEvidenceMeta(g, t.id, t.cards.map((c) => c.id), modelOf(t), t.compiled?.cards);
+/** Every model a compiled aid reads, primary first: one, or several for an aid compiled from several (G4). */
+const modelsOf = (t: DecisionTool) => (t.compiled ? compiledModelIds(t.compiled).map((id) => decisionModels.find((m) => m.id === id)!) : []);
+// As the page reads it: a tool compiled with card specs passes its bindings, and one compiled from several models all of them.
+const metaFor = (t: DecisionTool) => buildCardEvidenceMeta(g, t.id, t.cards.map((c) => c.id), t.compiled ? modelsOf(t) : undefined, t.compiled?.cards);
 /**
  * The compiled aids whose cards are the model's options, one each. An aid compiled with card specs (facets, companions,
  * cards naming their own claims) is held to the same rule card by card in decision-compiler-batch2.test.ts and to the
@@ -119,26 +121,26 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 57 compiled and four classic aids covering 61 of 63 decision models", () => {
+  it("serves 59 compiled and two classic aids covering 61 of 63 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
-      "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-survivorship-decision",
-      "cll-treatment-decision", "cml-treatment-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
+      "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
       "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
       "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "testicular-gct-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "urothelial-treatment-decision",
     ]);
-    // Gallbladder polyp, localised prostate, basal cell carcinoma, pancreatic first treatment and incidental gallbladder
-    // cancer are compiled and served under the hand-written aids' ids, in their slots.
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(57);
+    // Gallbladder polyp, localised prostate, basal cell carcinoma, pancreatic first treatment, incidental gallbladder
+    // cancer, breast surgery and colorectal adjuvant chemotherapy are compiled and served under the hand-written aids'
+    // ids, in their slots. The colorectal aid reads the colon and the rectal models (G4), keyed by the colon one.
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(59);
     expect(DECISION_TOOLS).toHaveLength(61);
-    expect(CLASSIC_DECISION_TOOLS).toHaveLength(4);
-    expect(CLASSIC_DECISION_TOOLS.map((t) => t.id).sort()).toEqual([
-      "breast-surgery-choice", "colorectal-adjuvant-chemotherapy", "lung-early-stage", "tnbc-after-chemotherapy",
-    ]);
+    expect(CLASSIC_DECISION_TOOLS).toHaveLength(2);
+    expect(CLASSIC_DECISION_TOOLS.map((t) => t.id).sort()).toEqual(["lung-early-stage", "tnbc-after-chemotherapy"]);
+    expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(DECISION_TOOLS.slice(0, 9).map((t) => t.id)).toEqual(HAND_WRITTEN_DECISION_TOOLS.map((t) => t.id));
-    // A count alone could hide a missing model. The classic colorectal aid maps to different models by answer.
+    // A count alone could hide a missing model. The colorectal aid maps to different models by answer.
     const covered = new Set(COMPILED_MODEL_IDS);
     for (const t of AUDITED_DECISION_TOOLS) {
       for (const a of enumerateAnswers(t)) covered.add(TOOL_ADAPTERS[t.id].adapt(a).modelId);
@@ -168,19 +170,22 @@ describe("decision compiler: compiled aids", () => {
       const derived = (config.derived ?? []).flatMap((d) => d.answers.flatMap((x) => Object.keys(x.set)));
       for (const u of config.unstated ?? []) expect(u.reason.length, `${t.id}: ${u.dimension}`).toBeGreaterThan(20);
       const covered = new Set([...asked, ...derived, ...(config.unstated ?? []).map((u) => u.dimension), ...config.unasked.map((u) => u.dimension)]);
-      expect(distinguishingDimensions(modelOf(t)!).filter((d) => !covered.has(d)), t.id).toEqual([]);
+      expect(modelsOf(t).flatMap((m) => distinguishingDimensions(m)).filter((d) => !covered.has(d)), t.id).toEqual([]);
       for (const u of config.unasked) expect(u.reason.length, `${t.id}: ${u.dimension}`).toBeGreaterThan(20);
     }
   });
 
   it("keeps graph identifiers out of aid questions, cards and source labels", () => {
+    // A hyphenated option id that a source itself writes as a word is a clinical word too: NG101's "whole-breast
+    // radiotherapy" is the breast surgery model's option `whole-breast`, and the aid quotes NG101 word for word.
+    const sourceWords = new Set([...g.claims.values()].flatMap(c => c.evidence.flatMap(e => e.quote?.text.match(/[\w-]+/g) ?? [])));
     for (const t of COMPILED_DECISION_TOOLS) {
-      const model = modelOf(t)!;
+      const models = modelsOf(t);
       // Some option ids are ordinary clinical words like "boost" and "bevacizumab".
       // Match complete slugs and camelCase dimensions so those words remain usable in trial quotes.
-      const ids = new Set([model.id, ...Object.keys(DIMENSIONS).filter(d => /[A-Z]/.test(d)), ...model.options.flatMap(o => [
+      const ids = new Set([...models.map(m => m.id), ...Object.keys(DIMENSIONS).filter(d => /[A-Z]/.test(d)), ...models.flatMap(m => m.options).flatMap(o => [
         ...o.argumentsFor.map(a => a.claim), ...o.argumentsAgainst.map(a => a.claim), ...o.uncertainties,
-        ...(o.id.includes("-") ? [o.id] : []),
+        ...(o.id.includes("-") && !sourceWords.has(o.id) ? [o.id] : []),
       ])]);
       const prose = [
         t.title, t.short, t.lede, ...t.questions, ...t.notes, ...t.links.map(l => l.label), ...t.sources.map(s => s.label),
@@ -572,9 +577,9 @@ describe("decision compiler: compiled aids", () => {
 
   it("never prints a number that the claims under a card do not carry", () => {
     for (const t of COMPILED_DECISION_TOOLS) {
-      const model = modelOf(t)!;
       for (const card of t.cards) {
-        // The options a card shows: by its binding when compiled with card specs, else the option of its id.
+        // The options a card shows, of its home model: by its binding when compiled with card specs, else the option of its id.
+        const model = decisionModels.find((m) => m.id === bindingModel(t.compiled!, card.id))!;
         const binding = t.compiled!.cards?.[card.id] as CompiledCardBinding | undefined;
         const os = (binding ? bindingOptions(binding) : [card.id]).flatMap((id) => model.options.filter((x) => x.id === id));
         const allowed = new Set<string>();
@@ -592,6 +597,12 @@ describe("decision compiler: compiled aids", () => {
         }
         if (!os.length) statementNumbers(model.title).forEach(put);
         for (const q of card.quotes) statementNumbers(q.text).forEach(put);
+        // A rate a card restates on another base ("5 in 100" for NG101's "50 women per 1,000") is the quoted rate: its
+        // base is a unit, as a per-unit estimate's is, and its count is allowed only where the ratio equals a quoted one.
+        const num = (s: string) => Number(s.replace(/,/g, ""));
+        const rates = card.quotes.flatMap((q) => [...q.text.matchAll(/(\d[\d,]*)\s+(?:[a-z]+\s+){0,2}(?:per|in)\s+(\d[\d,]*)/g)].map((m) => num(m[1]) / num(m[2])));
+        for (const m of `${card.title} ${card.meaning}`.matchAll(/(\d[\d,]*) in (\d[\d,]*)/g))
+          if (rates.some((r) => Math.abs(r - num(m[1]) / num(m[2])) < 1e-9)) { put(num(m[1])); put(num(m[2])); }
         const printed = statementNumbers(`${card.title} ${card.meaning}`);
         expect(printed.filter((n) => !allowed.has(String(n))), `${t.id}#${card.id}`).toEqual([]);
       }
@@ -749,7 +760,8 @@ describe("decision compiler v2: large answer spaces, incomparable pairs, the nar
     for (const t of COMPILED_DECISION_TOOLS) {
       const meta = metaFor(t);
       for (const m of Object.values(meta)) {
-        if (m.claims.length) expect(m.lineage, `${t.id}#${m.card}`).toBe(`/reasoning/?decision=${t.compiled!.model}`);
+        // A card links to its options' home model: the primary, or the one its binding names (G4).
+        if (m.claims.length) expect(m.lineage, `${t.id}#${m.card}`).toBe(`/reasoning/?decision=${bindingModel(t.compiled!, m.card)}`);
         else expect(m.lineage).toBeUndefined();
       }
     }

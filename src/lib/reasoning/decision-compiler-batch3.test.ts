@@ -8,7 +8,7 @@ import { breastSurgery } from "@/data/reasoning/breast-surgery";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { tnbcResidual } from "@/data/reasoning/tnbc-residual";
 import { compiledToolConfig } from "@/lib/compiled-decision-tools";
-import { DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, toolById, type DecisionTool } from "@/lib/decision-tools";
+import { DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, REFERENCE_DECISION_TOOLS, clientTool, decideClient, enumerateAnswers, toolById, type DecisionTool } from "@/lib/decision-tools";
 import { buildCardEvidenceMeta, compileDecisionModelToTool, lineageHref, type CompileConfig } from "./decision-compiler";
 import { actionEvidenceFailures, inspectToolSafety } from "./eval-v4-tool-safety";
 import { buildLineageContext, traceLineage } from "./lineage";
@@ -17,11 +17,12 @@ import { buildProofBundle, verifyProofBundle } from "./proof";
 import { TOOL_ADAPTERS, diffToolAgainst } from "./tool-differential";
 
 /**
- * WAVE 20B: THE BREAST SURGERY AND TNBC-AFTER-CHEMOTHERAPY AIDS, COMPILED IN SHADOW.
+ * WAVE 20B AND 21A: THE BREAST SURGERY AND TNBC-AFTER-CHEMOTHERAPY AIDS, COMPILED.
  *
  * src/data/compiled-tools/breast-surgery-choice.ts and tnbc-after-chemotherapy.ts compile the breast surgery and
- * residual triple-negative decision models into aids under the hand-written aids' ids. Neither is registered in
- * COMPILED_TOOL_CONFIGS, so both hand-written aids stay served. This file proves each compiled aid against its
+ * residual triple-negative decision models into aids under the hand-written aids' ids. The breast surgery aid is
+ * registered in COMPILED_TOOL_CONFIGS and served in the hand-written aid's place (Wave 21A); the TNBC aid is not yet,
+ * so its hand-written aid stays served (Wave 21B adds the NICE claims it waits on). This file proves each compiled aid against its
  * hand-written reference on everything a reader sees or the audits read: the cards on every combination of answers
  * (108 and 24), each applying, in the browser as on the server; card by card the words, certainty, claims and papers;
  * a proof for every card that verifies with no broken hop; and every Eval v4 guard the reference passes.
@@ -29,9 +30,10 @@ import { TOOL_ADAPTERS, diffToolAgainst } from "./tool-differential";
  * Quote text. Every compiled quote is the graph's words: a line, a run of a line's words (`excerpt`), or lines of one
  * source read on as one passage (`join`). Where the hand-written aid's quote differs, the difference is pinned here:
  *
- *  - FOLDED (breast surgery, 2 quotes): the same words, set differently. The reference prints Macmillan's bulleted
- *    reasons for a mastectomy as one sentence with commas, and turns its en dash before "this is called multicentric
- *    breast cancer" into a comma; it ends the EBCTCG sentence at "year 10" with a full stop of its own.
+ *  - FOLDED (breast surgery, 2 quotes): the same words, set differently. The compiled aid prints Macmillan's bulleted
+ *    reasons for a mastectomy as the reference does, one sentence with commas (`joinWith: ", "`), but keeps the en dash
+ *    before "this is called multicentric breast cancer" that the reference turns into a comma; the reference ends the
+ *    EBCTCG sentence at "year 10" with a full stop of its own.
  *  - TNBC now quotes all eight NICE passages verbatim from TA851, TA886 and NG101.
  *  - SELF ROW (TNBC, 2 quotes): OnCo's own NCCN-derived standard-of-care row, which the graph holds as no evidence.
  *  - SOURCE (TNBC, 1 quote): Breast Cancer Now no longer prints the sentence the reference quotes on testing after
@@ -63,6 +65,7 @@ const graphWords = (text: string): boolean => {
     if (l.length >= text.length || !text.startsWith(l)) continue;
     const rest = text.slice(l.length);
     if (rest.startsWith(" … ") && graphWords(rest.slice(3))) return true;
+    if (rest.startsWith(", ") && graphWords(rest.slice(2))) return true;
     if (rest.startsWith(" ") && graphWords(rest.slice(1))) return true;
   }
   return false;
@@ -73,6 +76,8 @@ type Slot = number | "regulatory" | "self-row" | "source";
 
 type Case = {
   name: string;
+  /** Served in the hand-written aid's place (registered with `status: "served"`), or compiled in shadow. */
+  served: boolean;
   reference: DecisionTool;
   config: CompileConfig;
   modelId: string;
@@ -90,7 +95,7 @@ type Case = {
 
 const CASES: Case[] = [
   {
-    name: "breast surgery choice", reference: breastReference, config: breastConfig, modelId: "breast-surgery-decision", vectors: 108,
+    name: "breast surgery choice", served: true, reference: breastReference, config: breastConfig, modelId: "breast-surgery-decision", vectors: 108,
     consumers: breastSurgery.consumers,
     slots: {},
     folded: { "mastectomy-indicated": [1], "radiotherapy-after-bcs": [3] },
@@ -98,7 +103,7 @@ const CASES: Case[] = [
     quoteGaps: [],
   },
   {
-    name: "TNBC after chemotherapy", reference: tnbcReference, config: tnbcConfig, modelId: "tnbc-residual-adjuvant-decision", vectors: 24,
+    name: "TNBC after chemotherapy", served: false, reference: tnbcReference, config: tnbcConfig, modelId: "tnbc-residual-adjuvant-decision", vectors: 24,
     consumers: tnbcResidual.consumers,
     slots: {
       olaparib: [1, 2, 3, "self-row"],
@@ -111,9 +116,10 @@ const CASES: Case[] = [
   },
 ];
 
-for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, in shadow, against the hand-written reference`, () => {
+for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, ${k.served ? "served" : "in shadow"}, against the hand-written reference`, () => {
   const { reference, config } = k;
-  const aid = compile(config, k.modelId);
+  // A served aid is the registry's own; a shadow one is compiled here.
+  const aid = k.served ? toolById(reference.id)! : compile(config, k.modelId);
   const answers = enumerateAnswers(reference);
   const slotsOf = (card: string, n: number): Slot[] => k.slots[card] ?? [...Array(n).keys()].map((i) => i + 1);
   const consumerClaims = (card: string) => k.consumers.find((u) => u.card === card)?.claims ?? [];
@@ -121,7 +127,19 @@ for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, in shadow
     models: decisionModels, tools: DECISION_TOOLS.map((t) => (t.id === aid.id ? aid : t)), corpus: lineageCorpus(), regulatory: REGULATORY_RECORDS,
   });
 
-  it("compiles in shadow under the reference's id, while the hand-written aid stays the one served", () => {
+  if (k.served) it("is served under the reference's id, in the reference's slot, with the hand-written aid kept as its reference", () => {
+    expect(config.status).toBe("served");
+    expect(compiledToolConfig(k.modelId)).toBe(config);
+    expect(aid.id).toBe(reference.id);
+    expect(aid).not.toBe(reference);
+    expect(aid.compiled).toMatchObject({ model: k.modelId, space: k.vectors });
+    expect(aid.compiled!.shadow).toBeUndefined();
+    expect(DECISION_TOOLS.filter((t) => t.id === reference.id)).toEqual([aid]);
+    expect(DECISION_TOOLS.indexOf(aid)).toBe(HAND_WRITTEN_DECISION_TOOLS.indexOf(reference));
+    expect(REFERENCE_DECISION_TOOLS).toContain(reference);
+    expect(toolById(k.modelId)).toBeUndefined();
+  });
+  else it("compiles in shadow under the reference's id, while the hand-written aid stays the one served", () => {
     expect(config.status).toBe("shadow");
     expect(aid.id).toBe(reference.id);
     expect(aid.compiled).toMatchObject({ model: k.modelId, shadow: true, space: k.vectors });
@@ -130,6 +148,9 @@ for (const k of CASES) describe(`Wave 20B: the compiled ${k.name} aid, in shadow
     expect(toolById(reference.id)).toBe(reference);
     expect(DECISION_TOOLS.filter((t) => t.id === reference.id)).toEqual([reference]);
     expect(REFERENCE_DECISION_TOOLS).not.toContain(reference);
+  });
+
+  it("keeps the reference's presentation", () => {
     expect(reference.compiled).toBeUndefined();
     for (const f of ["cancerId", "entityIds", "title", "short", "lede", "icon", "guideline", "questions", "notes", "links", "asOf"] as const) expect(aid[f], f).toEqual(reference[f]);
     expect(aid.sources).toEqual(reference.sources);

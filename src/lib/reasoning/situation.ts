@@ -611,6 +611,17 @@ export const DIMENSIONS = {
   tgctBleomycin: ["suitable", "unsuitable"],
   /** Best response to first-line chemotherapy, which the second-line TIP study selected on. */
   tgctFirstLineResponse: ["complete-response", "other"],
+  // IDH-mutant astrocytoma and oligodendroglioma (src/data/reasoning/idh-mutant-glioma).
+  /** WHO CNS grade. No trial in the slice enrolled grade 4 astrocytoma. */
+  idhgGrade: ["2", "3", "4"],
+  /** Treatment since diagnosis. The trials in the slice enrolled people who had had surgery or biopsy only. */
+  idhgPriorTherapy: ["surgery-only", "radiotherapy-or-chemotherapy"],
+  /** Whether tumour remains or has come back after surgery, which INDIGO required. */
+  idhgTumourRemaining: ["residual-or-recurrent", "none-visible"],
+  /** Whether the treating team judges that radiotherapy or chemotherapy can wait. */
+  idhgTreatmentNeed: ["can-wait", "needed-now"],
+  /** High risk as RTOG 9802 drew it: 40 or over, or under 40 without a gross total removal. */
+  idhgRisk: ["high-risk", "lower-risk"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -997,6 +1008,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   tgctMarkerDecline: { cancers: ["testicular"] },
   tgctBleomycin: { cancers: ["testicular"] },
   tgctFirstLineResponse: { cancers: ["testicular"] },
+  idhgGrade: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgPriorTherapy: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgTumourRemaining: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgTreatmentNeed: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
+  idhgRisk: { cancers: ["idh-mutant-astrocytoma", "oligodendroglioma"] },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

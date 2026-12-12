@@ -124,6 +124,7 @@ const dimensions = [
   "npcSetting", "npcRiskGroup", "npcPriorSystemic", "npcPriorPd1",
   "analExtent", "analPriorPd1", "analHsilPopulation",
   "tgctSetting", "tgctLvi", "tgctNodeSize", "tgctIgcccg", "tgctMarkerDecline", "tgctBleomycin", "tgctFirstLineResponse",
+  "idhgGrade", "idhgPriorTherapy", "idhgTumourRemaining", "idhgTreatmentNeed", "idhgRisk",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

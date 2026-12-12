@@ -1,0 +1,797 @@
+{
+ "37272516": [
+  {
+   "id": "idhg-indigo-pfs-median",
+   "cohort": "idhg-indigo-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Residual or recurrent grade 2 IDH-mutant glioma, surgery only",
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Vorasidenib",
+     "median": 27.7
+    },
+    {
+     "group": "Placebo",
+     "median": 11.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Progression-free survival was significantly improved in the vorasidenib group as compared with the placebo group (median progression-free survival, 27.7 months vs. 11.1 months; hazard ratio for disease progression or death, 0.39; 95% confidence interval [CI], 0.27 to 0.56; P<0.001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37272516/"
+   },
+   "context": {
+    "text": "A total of 331 patients were assigned to receive vorasidenib (168 patients) or placebo (163 patients)."
+   }
+  },
+  {
+   "id": "idhg-indigo-pfs-hr",
+   "cohort": "idhg-indigo-itt",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Residual or recurrent grade 2 IDH-mutant glioma, surgery only",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.39,
+   "group": "Vorasidenib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.27,
+    "upper": 0.56
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Progression-free survival was significantly improved in the vorasidenib group as compared with the placebo group (median progression-free survival, 27.7 months vs. 11.1 months; hazard ratio for disease progression or death, 0.39; 95% confidence interval [CI], 0.27 to 0.56; P<0.001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37272516/"
+   },
+   "context": {
+    "text": "A total of 331 patients were assigned to receive vorasidenib (168 patients) or placebo (163 patients)."
+   }
+  },
+  {
+   "id": "idhg-indigo-ttni-hr",
+   "cohort": "idhg-indigo-itt",
+   "kind": "relative-effect",
+   "endpoint": "Time to next anticancer intervention",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Residual or recurrent grade 2 IDH-mutant glioma, surgery only",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.26,
+   "group": "Vorasidenib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.15,
+    "upper": 0.43
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The time to the next intervention was significantly improved in the vorasidenib group as compared with the placebo group (hazard ratio, 0.26; 95% CI, 0.15 to 0.43; P<0.001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37272516/"
+   },
+   "context": {
+    "text": "A total of 331 patients were assigned to receive vorasidenib (168 patients) or placebo (163 patients)."
+   }
+  },
+  {
+   "id": "idhg-indigo-ae-grade3",
+   "cohort": "idhg-indigo-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Residual or recurrent grade 2 IDH-mutant glioma, surgery only",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Vorasidenib",
+     "percent": 22.8
+    },
+    {
+     "group": "Placebo",
+     "percent": 13.5
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Adverse events of grade 3 or higher occurred in 22.8% of the patients who received vorasidenib and in 13.5% of those who received placebo.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37272516/"
+   },
+   "context": {
+    "text": "A total of 331 patients were assigned to receive vorasidenib (168 patients) or placebo (163 patients)."
+   }
+  },
+  {
+   "id": "idhg-indigo-alt-grade3",
+   "cohort": "idhg-indigo-itt",
+   "kind": "reported-percentage",
+   "endpoint": "Raised alanine aminotransferase of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Residual or recurrent grade 2 IDH-mutant glioma, surgery only",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Vorasidenib",
+     "percent": 9.6
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "An increased alanine aminotransferase level of grade 3 or higher occurred in 9.6% of the patients who received vorasidenib and in no patients who received placebo.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37272516/"
+   },
+   "context": {
+    "text": "A total of 331 patients were assigned to receive vorasidenib (168 patients) or placebo (163 patients)."
+   }
+  }
+ ],
+ "41175888": [
+  {
+   "id": "idhg-indigo-update-pfs-hr",
+   "cohort": "idhg-indigo-itt",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Residual or recurrent grade 2 IDH-mutant glioma, surgery only",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.35,
+   "group": "Vorasidenib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.25,
+    "upper": 0.49
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With an additional 6 months of follow-up, median progression-free survival (not reached [95% CI 22·1 to not estimated] vs 11·4 months [95% CI 11·1 to 13·9]; hazard ratio [HR] 0·35 [95% CI 0·25 to 0·49]) and time to next intervention (not estimated [not estimated to not estimated] vs 20·1 months [17·5 to 27·1]; HR 0·25 [0·16 to 0·40]) remained substantially improved with vorasidenib versus placebo.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41175888/"
+   },
+   "context": {
+    "text": "Between Jan 9, 2020, and Feb 22, 2022, 331 patients were enrolled and randomly assigned to vorasidenib (n=168) or placebo (n=163)."
+   }
+  },
+  {
+   "id": "idhg-indigo-update-ttni-hr",
+   "cohort": "idhg-indigo-itt",
+   "kind": "relative-effect",
+   "endpoint": "Time to next anticancer intervention",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Residual or recurrent grade 2 IDH-mutant glioma, surgery only",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.25,
+   "group": "Vorasidenib",
+   "referenceGroup": "Placebo",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.16,
+    "upper": 0.4
+   },
+   "source": {
+    "section": "abstract",
+    "text": "With an additional 6 months of follow-up, median progression-free survival (not reached [95% CI 22·1 to not estimated] vs 11·4 months [95% CI 11·1 to 13·9]; hazard ratio [HR] 0·35 [95% CI 0·25 to 0·49]) and time to next intervention (not estimated [not estimated to not estimated] vs 20·1 months [17·5 to 27·1]; HR 0·25 [0·16 to 0·40]) remained substantially improved with vorasidenib versus placebo.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41175888/"
+   },
+   "context": {
+    "text": "Between Jan 9, 2020, and Feb 22, 2022, 331 patients were enrolled and randomly assigned to vorasidenib (n=168) or placebo (n=163)."
+   }
+  }
+ ],
+ "27050206": [
+  {
+   "id": "idhg-r9802-os-median",
+   "cohort": "idhg-r9802-all",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "High-risk grade 2 glioma: under 40 with subtotal resection or biopsy, or 40 and over",
+   "timeOrigin": "not-stated",
+   "unit": "years",
+   "groups": [
+    {
+     "group": "Radiotherapy then PCV",
+     "median": 13.3
+    },
+    {
+     "group": "Radiotherapy alone",
+     "median": 7.8
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Patients who received radiation therapy plus chemotherapy had longer median overall survival than did those who received radiation therapy alone (13.3 vs. 7.8 years; hazard ratio for death, 0.59; P=0.003).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27050206/"
+   },
+   "context": {
+    "text": "A total of 251 eligible patients were enrolled from 1998 through 2002. The median follow-up was 11.9 years; 55% of the patients died."
+   }
+  },
+  {
+   "id": "idhg-r9802-os-hr",
+   "cohort": "idhg-r9802-all",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "High-risk grade 2 glioma: under 40 with subtotal resection or biopsy, or 40 and over",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.59,
+   "group": "Radiotherapy then PCV",
+   "referenceGroup": "Radiotherapy alone",
+   "hypothesisTest": {
+    "pValue": 0.003
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients who received radiation therapy plus chemotherapy had longer median overall survival than did those who received radiation therapy alone (13.3 vs. 7.8 years; hazard ratio for death, 0.59; P=0.003).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27050206/"
+   },
+   "context": {
+    "text": "A total of 251 eligible patients were enrolled from 1998 through 2002. The median follow-up was 11.9 years; 55% of the patients died."
+   }
+  }
+ ],
+ "32706640": [
+  {
+   "id": "idhg-r9802-os-noncodel",
+   "cohort": "idhg-r9802-noncodel",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "IDH-mutant, 1p/19q non-codeleted high-risk grade 2 glioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.38,
+   "group": "Radiotherapy then PCV",
+   "referenceGroup": "Radiotherapy alone",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "IDH-mutant/non-codeleted",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "hypothesisTest": {
+    "pValue": 0.013
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Notably, treatment with postradiation chemotherapy (PCV; procarbazine, lomustine (CCNU), and vincristine) was associated with longer PFS (HR, 0.32; P = .003; HR, 0.13; P < .001) and OS (HR, 0.38; P = .013; HR, 0.21; P = .029) in the IDH-mutant/non-codeleted and IDH-mutant/codeleted subgroups, respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32706640/"
+   },
+   "context": {
+    "text": "Of the eligible patients successfully profiled for the WHO-defined molecular groups (n = 106/251), 26 (24%) were IDH-wild type, 43 (41%) were IDH-mutant/non-codeleted, and 37(35%) were IDH-mutant/codeleted."
+   }
+  },
+  {
+   "id": "idhg-r9802-os-codel",
+   "cohort": "idhg-r9802-codel",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "IDH-mutant, 1p/19q codeleted high-risk grade 2 glioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.21,
+   "group": "Radiotherapy then PCV",
+   "referenceGroup": "Radiotherapy alone",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "IDH-mutant/codeleted",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "hypothesisTest": {
+    "pValue": 0.029
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Notably, treatment with postradiation chemotherapy (PCV; procarbazine, lomustine (CCNU), and vincristine) was associated with longer PFS (HR, 0.32; P = .003; HR, 0.13; P < .001) and OS (HR, 0.38; P = .013; HR, 0.21; P = .029) in the IDH-mutant/non-codeleted and IDH-mutant/codeleted subgroups, respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32706640/"
+   },
+   "context": {
+    "text": "Of the eligible patients successfully profiled for the WHO-defined molecular groups (n = 106/251), 26 (24%) were IDH-wild type, 43 (41%) were IDH-mutant/non-codeleted, and 37(35%) were IDH-mutant/codeleted."
+   }
+  }
+ ],
+ "27686946": [
+  {
+   "id": "idhg-e22033-pfs-hr",
+   "cohort": "idhg-e22033-itt",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "High-risk low-grade (grade II) glioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 1.16,
+   "group": "Dose-dense temozolomide",
+   "referenceGroup": "Radiotherapy",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.9,
+    "upper": 1.5
+   },
+   "hypothesisTest": {
+    "pValue": 0.22
+   },
+   "source": {
+    "section": "abstract",
+    "text": "At a median follow-up of 48 months (IQR 31-56), median progression-free survival was 39 months (95% CI 35-44) in the temozolomide group and 46 months (40-56) in the radiotherapy group (unadjusted hazard ratio [HR] 1·16, 95% CI 0·9-1·5, p=0·22).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27686946/"
+   },
+   "context": {
+    "text": "Between Dec 6, 2005, and Dec 21, 2012, we randomly assigned 477 patients to receive either radiotherapy (n=240) or temozolomide chemotherapy (n=237)."
+   }
+  },
+  {
+   "id": "idhg-e22033-pfs-noncodel-hr",
+   "cohort": "idhg-e22033-noncodel",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "IDH-mutant, 1p/19q non-codeleted high-risk grade 2 glioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 1.86,
+   "group": "Dose-dense temozolomide",
+   "referenceGroup": "Radiotherapy",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "IDH-mutant, 1p/19q non-codeleted",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.21,
+    "upper": 2.87
+   },
+   "hypothesisTest": {
+    "pValue": 0.0043
+   },
+   "source": {
+    "section": "abstract",
+    "text": "Patients with IDHmt/non-codel tumours treated with radiotherapy had a longer progression-free survival than those treated with temozolomide (HR 1·86 [95% CI 1·21-2·87], log-rank p=0·0043), whereas there were no significant treatment-dependent differences in progression-free survival for patients with IDHmt/codel and IDHwt tumours.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27686946/"
+   },
+   "context": {
+    "text": "Exploratory analyses in 318 molecularly-defined patients confirmed the significantly different prognosis for progression-free survival in the three recently defined molecular low-grade glioma subgroups (IDHmt, with or without 1p/19q co-deletion [IDHmt/codel], or IDH wild type [IDHwt]; p=0·013)."
+   }
+  }
+ ],
+ "28801186": [
+  {
+   "id": "idhg-catnon-interim-adj-hr",
+   "cohort": "idhg-catnon-interim",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.65,
+   "group": "Adjuvant temozolomide",
+   "referenceGroup": "No adjuvant temozolomide",
+   "analysis": "interim",
+   "confidenceInterval": {
+    "levelPercent": 99.145,
+    "lower": 0.45,
+    "upper": 0.93
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The hazard ratio for overall survival with use of adjuvant temozolomide was 0·65 (99·145% CI 0·45-0·93).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28801186/"
+   },
+   "context": {
+    "text": "At the time of the interim analysis, 745 (99%) of the planned 748 patients had been enrolled."
+   }
+  },
+  {
+   "id": "idhg-catnon-interim-adj-5y",
+   "cohort": "idhg-catnon-interim",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
+   "timeOrigin": "not-stated",
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant temozolomide",
+     "percent": 55.9
+    },
+    {
+     "group": "No adjuvant temozolomide",
+     "percent": 44.1
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "Overall survival at 5 years was 55·9% (95% CI 47·2-63·8) with and 44·1% (36·3-51·6) without adjuvant temozolomide.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28801186/"
+   },
+   "context": {
+    "text": "At the time of the interim analysis, 745 (99%) of the planned 748 patients had been enrolled."
+   }
+  }
+ ],
+ "34000245": [
+  {
+   "id": "idhg-catnon-adj-os-median",
+   "cohort": "idhg-catnon-itt",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Adjuvant temozolomide",
+     "median": 82.3
+    },
+    {
+     "group": "No adjuvant temozolomide",
+     "median": 46.9
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "By contrast, adjuvant temozolomide improved overall survival compared with no adjuvant temozolomide (median overall survival 82·3 months [95% CI 67·2-116·6] vs 46·9 months [37·9-56·9]; HR 0·64 [95% CI 0·52-0·79], p<0·0001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34000245/"
+   },
+   "context": {
+    "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
+   }
+  },
+  {
+   "id": "idhg-catnon-adj-os-hr",
+   "cohort": "idhg-catnon-itt",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.64,
+   "group": "Adjuvant temozolomide",
+   "referenceGroup": "No adjuvant temozolomide",
+   "analysis": "interim",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.52,
+    "upper": 0.79
+   },
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "abstract",
+    "text": "By contrast, adjuvant temozolomide improved overall survival compared with no adjuvant temozolomide (median overall survival 82·3 months [95% CI 67·2-116·6] vs 46·9 months [37·9-56·9]; HR 0·64 [95% CI 0·52-0·79], p<0·0001).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34000245/"
+   },
+   "context": {
+    "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
+   }
+  },
+  {
+   "id": "idhg-catnon-concurrent-os-hr",
+   "cohort": "idhg-catnon-itt",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.97,
+   "group": "Concurrent temozolomide",
+   "referenceGroup": "No concurrent temozolomide",
+   "analysis": "interim",
+   "confidenceInterval": {
+    "levelPercent": 99.1,
+    "lower": 0.73,
+    "upper": 1.28
+   },
+   "hypothesisTest": {
+    "pValue": 0.76
+   },
+   "source": {
+    "section": "abstract",
+    "text": "The second interim analysis declared futility of concurrent temozolomide (median overall survival was 66·9 months [95% CI 45·7-82·3] with concurrent temozolomide vs 60·4 months [45·7-71·5] without concurrent temozolomide; hazard ratio [HR] 0·97 [99·1% CI 0·73-1·28], p=0·76).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34000245/"
+   },
+   "context": {
+    "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
+   }
+  },
+  {
+   "id": "idhg-catnon-adj-haem-tox",
+   "cohort": "idhg-catnon-itt",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or 4 haematological toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "Newly diagnosed 1p/19q non-codeleted anaplastic (grade 3) glioma",
+   "assessment": "during treatment",
+   "groups": [
+    {
+     "group": "Both groups given adjuvant temozolomide",
+     "numerator": 55,
+     "denominator": 368
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "The most frequent grade 3 and 4 toxicities were haematological, occurring in no patients in the radiotherapy only group, 16 (9%) of 185 patients in the concurrent temozolomide group, and 55 (15%) of 368 patients in both groups with adjuvant temozolomide.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34000245/"
+   },
+   "context": {
+    "text": "Between Dec 4, 2007, and Sept 11, 2015, 751 patients were randomly assigned (189 to radiotherapy alone, 188 to radiotherapy with concurrent temozolomide, 186 to radiotherapy and adjuvant temozolomide, and 188 to radiotherapy with concurrent and adjuvant temozolomide)."
+   }
+  }
+ ],
+ "23071247": [
+  {
+   "id": "idhg-r9402-codel-os-2013",
+   "cohort": "idhg-r9402-codel",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "1p/19q codeleted anaplastic oligodendroglial tumours",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.59,
+   "group": "PCV then radiotherapy",
+   "referenceGroup": "Radiotherapy alone",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "1p/19q codeleted",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.95
+   },
+   "hypothesisTest": {
+    "pValue": 0.03
+   },
+   "source": {
+    "section": "abstract",
+    "text": "and the median survival of those with codeleted tumors treated with PCV plus RT was twice that of patients receiving RT (14.7 v 7.3 years; HR = 0.59; 95% CI, 0.37 to 0.95; P = .03).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23071247/"
+   }
+  }
+ ],
+ "23071237": [
+  {
+   "id": "idhg-e26951-codel-os-2013",
+   "cohort": "idhg-e26951-codel",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "1p/19q codeleted anaplastic oligodendroglial tumours",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.56,
+   "group": "Radiotherapy then PCV",
+   "referenceGroup": "Radiotherapy alone",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "1p/19q codeleted",
+    "basis": "measured-characteristic"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.31,
+    "upper": 1.03
+   },
+   "source": {
+    "section": "abstract",
+    "text": "In the 80 patients with a 1p/19q codeletion, OS was increased, with a trend toward more benefit from adjuvant PCV (OS not reached in the RT/PCV group v 112 months in the RT group; HR, 0.56; 95% CI, 0.31 to 1.03).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23071237/"
+   }
+  }
+ ],
+ "35731991": [
+  {
+   "id": "idhg-e26951-codel-os-final",
+   "cohort": "idhg-e26951-codel",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "1p/19q codeleted anaplastic oligodendroglial tumours",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.6,
+   "group": "Radiotherapy then PCV",
+   "referenceGroup": "Radiotherapy alone",
+   "subgroup": {
+    "definition": "1p/19q codeleted",
+    "basis": "measured-characteristic"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.35,
+    "upper": 1.03
+   },
+   "hypothesisTest": {
+    "pValue": 0.063
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For European Organization for the Research and Treatment of Cancer 26951, median, 14-year, and probable 20-year overall survival rates without versus with PCV were 2.6 years, 13.4%, and 10.1% versus 3.5 years, 25.1%, and 16.8% (N = 368 overall; hazard ratio [HR] 0.78; 95% CI, 0.63 to 0.98; P = .033), with 1p19q codeletion 9.3 years, 26.2%, and 13.6% versus 14.2 years, 51.0%, and 37.1% (n = 80; HR 0.60; 95% CI, 0.35 to 1.03; P = .063), respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35731991/"
+   }
+  },
+  {
+   "id": "idhg-e26951-codel-os-median",
+   "cohort": "idhg-e26951-codel",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "1p/19q codeleted anaplastic oligodendroglial tumours",
+   "timeOrigin": "not-stated",
+   "unit": "years",
+   "subgroup": {
+    "definition": "1p/19q codeleted",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Radiotherapy then PCV",
+     "median": 14.2
+    },
+    {
+     "group": "Radiotherapy alone",
+     "median": 9.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "For European Organization for the Research and Treatment of Cancer 26951, median, 14-year, and probable 20-year overall survival rates without versus with PCV were 2.6 years, 13.4%, and 10.1% versus 3.5 years, 25.1%, and 16.8% (N = 368 overall; hazard ratio [HR] 0.78; 95% CI, 0.63 to 0.98; P = .033), with 1p19q codeletion 9.3 years, 26.2%, and 13.6% versus 14.2 years, 51.0%, and 37.1% (n = 80; HR 0.60; 95% CI, 0.35 to 1.03; P = .063), respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35731991/"
+   }
+  },
+  {
+   "id": "idhg-r9402-codel-os-final",
+   "cohort": "idhg-r9402-codel",
+   "kind": "relative-effect",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "1p/19q codeleted anaplastic oligodendroglial tumours",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 0.61,
+   "group": "PCV then radiotherapy",
+   "referenceGroup": "Radiotherapy alone",
+   "subgroup": {
+    "definition": "1p/19q codeleted",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.4,
+    "upper": 0.94
+   },
+   "hypothesisTest": {
+    "pValue": 0.02
+   },
+   "source": {
+    "section": "abstract",
+    "text": "For Radiation Therapy Oncology Group 9402, analogous results were 4.8 years, 16.5%, and 11.2% versus 4.8 years, 29.1%, and 24.6% (N = 289 overall; HR 0.79; 95% CI, 0.61 to 1.03; P = .08), with codeletion 7.3 years, 25.0%, and 14.9% versus 13.2 years, 46.1%, and 37% (n = 125; HR 0.61; 95% CI, 0.40 to 0.94; P = .02), respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35731991/"
+   }
+  },
+  {
+   "id": "idhg-r9402-codel-os-median",
+   "cohort": "idhg-r9402-codel",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "1p/19q codeleted anaplastic oligodendroglial tumours",
+   "timeOrigin": "not-stated",
+   "unit": "years",
+   "subgroup": {
+    "definition": "1p/19q codeleted",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "groups": [
+    {
+     "group": "PCV then radiotherapy",
+     "median": 13.2
+    },
+    {
+     "group": "Radiotherapy alone",
+     "median": 7.3
+    }
+   ],
+   "source": {
+    "section": "abstract",
+    "text": "For Radiation Therapy Oncology Group 9402, analogous results were 4.8 years, 16.5%, and 11.2% versus 4.8 years, 29.1%, and 24.6% (N = 289 overall; HR 0.79; 95% CI, 0.61 to 1.03; P = .08), with codeletion 7.3 years, 25.0%, and 14.9% versus 13.2 years, 46.1%, and 37% (n = 125; HR 0.61; 95% CI, 0.40 to 0.94; P = .02), respectively.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35731991/"
+   }
+  }
+ ],
+ "32678879": [
+  {
+   "id": "idhg-codel-tmz-pfs-hr",
+   "cohort": "idhg-codel-initial",
+   "kind": "relative-effect",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "population": "Newly diagnosed 1p/19q codeleted grade 3 oligodendroglioma",
+   "timeOrigin": "not-stated",
+   "measure": "hazard-ratio",
+   "estimate": 3.12,
+   "group": "Temozolomide alone",
+   "referenceGroup": "Radiotherapy, alone or with temozolomide",
+   "analysis": "secondary",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.26,
+    "upper": 7.69
+   },
+   "hypothesisTest": {
+    "pValue": 0.014
+   },
+   "source": {
+    "section": "abstract",
+    "text": "PFS was significantly shorter in TMZ-alone patients compared with RT patients (hazard ratio [HR] = 3.12; 95% CI: 1.26, 7.69; P = 0.014).",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32678879/"
+   },
+   "context": {
+    "text": "At median follow-up of 7.5 years, 83.3% (10/12) TMZ-alone patients progressed, versus 37.5% (9/24) on the RT arms."
+   }
+  }
+ ]
+}

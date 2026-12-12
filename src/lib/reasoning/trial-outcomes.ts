@@ -2,7 +2,8 @@ import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
 import { routeFor, type Kind } from "@/lib/kinds";
 import type { PaperResult } from "@/lib/paper-result";
-import type { ArgumentGraph } from "./argument";
+import { landmarkOf, type ArgumentGraph } from "./argument";
+import { extractStatementNumbers } from "./number-parser";
 import { headlineNumbers } from "./reasoner";
 
 /**
@@ -14,8 +15,8 @@ import { headlineNumbers } from "./reasoner";
  * chains itself, and the trial record's `result` sentence, written once by hand, went on quoting the first report after a
  * later cut had replaced it (ADAURA's overall-survival hazard ratio 0.49, replaced by 0.52 in 2026).
  *
- * A head cut is a result on the trial's root cohort (its whole randomized population, not a subgroup) that no later cut
- * replaces, for the trial's primary endpoint and then overall survival. It carries the verbatim span the figure was read
+ * Root-cohort primary and overall survival results lead. Every additional chain follows with its own population,
+ * including sub-cohorts and other endpoints. It carries the verbatim span the figure was read
  * from and the paper it came from, and the earlier cuts it replaced, so a reader can see both what the trial found and
  * how the number moved. Nothing here is estimated or rounded: every figure is the result's own field.
  */
@@ -51,6 +52,9 @@ export type ChainView = { endpoint: string; /** The people the latest cut counts
 export type ReplacedCut = { label: string; resultId: string; year?: number; pmid: string };
 
 export type HeadCut = CutView & {
+  scope: "root" | "sub-cohort";
+  /** The original root-cohort primary/OS selection, before appending the other chains. */
+  headline: boolean;
   /** True for the trial's primary endpoint (as its papers label it, or as its first report led with it). */
   primary: boolean;
   /** The year of the cut's paper, when the corpus records it. */
@@ -63,8 +67,11 @@ export type HeadCut = CutView & {
   replaces?: ReplacedCut[];
 };
 
+export const PROSE_FIELDS = ["result", "summary", "tldr"] as const;
+export type ProseField = typeof PROSE_FIELDS[number];
+
 /** A figure the trial record's prose prints that only an earlier cut reported. */
-export type StaleFigure = { figure: number; resultId: string; year?: number; head: string };
+export type StaleFigure = { field: ProseField; acrossLandmark?: true; figure: number; resultId: string; year?: number; head: string };
 
 export type TrialHeadline = {
   trialId: string;
@@ -73,11 +80,15 @@ export type TrialHeadline = {
   cuts: HeadCut[];
   /** The supersession chain of every head cut that replaced an earlier one, earliest cut first. */
   history: ChainView[];
-  /** True when the trial record's `result` sentence prints a figure that only a replaced cut reported. */
+  /** True when any audited field prints a figure that only a replaced cut reported. */
   supersededInProse: boolean;
   /** The trial record's own `result` sentence, as written. */
   prose?: string;
+  fields: Partial<Record<ProseField, string>>;
+  /** One warning per printed number for Ask, which cannot display field attribution. */
   staleFigures: StaleFigure[];
+  /** Every match, including equal figures in parallel cohorts and repeated fields. */
+  staleMatches: StaleFigure[];
 };
 
 export type HeadlineOptions = { g?: ArgumentGraph; corpus?: OutcomeCorpus };
@@ -245,10 +256,24 @@ export function supersessionChainsFor(trialId: string, opts?: HeadlineOptions): 
 const isOverallSurvival = (key: string) => key === "overall-survival" || /^overall survival$/i.test(key);
 const endpointKey = (g: ArgumentGraph, rid: string) => g.endpointOf(rid) ?? (clinical(g, rid)?.endpoint ?? "").toLowerCase().trim();
 
+// When prose explicitly identifies the endpoint, do not mistake a current PFS HR for
+// a superseded OS HR with the same digits. Do not infer the endpoint from distant prose.
+const HR_ENDPOINTS: Record<string, string> = {
+  os: "overall-survival", pfs: "progression-free-survival", dfs: "disease-free-survival",
+  idfs: "invasive-disease-free-survival", efs: "event-free-survival", rfs: "recurrence-free-survival",
+};
+const labelledHR = /\b(OS|PFS|DFS|iDFS|EFS|RFS|overall survival|progression-free survival)\s*:?\s*(?:HR|hazard ratio)\s*(?:of|was|=|:)?\s*(\d+[.·]\d+)\b/gi;
+
+function statedFor(text: string, endpoint: string) {
+  return extractStatementNumbers(text.replace(labelledHR, (match, label: string) => {
+    const key = label.toLowerCase();
+    return (HR_ENDPOINTS[key] ?? key.replaceAll(" ", "-")) === endpoint ? match : " ";
+  }));
+}
+
 /**
- * The trial's headline results at their latest cut: for its primary endpoint, then overall survival, the result on its
- * root cohort that no later cut replaces. A ratio of the randomized comparison is the headline; a crossover-adjusted
- * or per-protocol re-estimate, a subgroup, a landmark rate or a median is not.
+ * Keep the trial-wide primary and OS estimates first. Append every remaining chain by result id:
+ * two arms or sub-cohorts can share an endpoint without sharing an estimate.
  */
 export function headlineFor(trialId: string, opts?: HeadlineOptions): TrialHeadline {
   const ix = resolve(opts);
@@ -281,15 +306,29 @@ export function headlineFor(trialId: string, opts?: HeadlineOptions): TrialHeadl
   const keys = [...byEndpoint.keys()].filter((k) => primaryKeys.has(k) || isOverallSurvival(k))
     .sort((a, b) => Number(primaryKeys.has(b)) - Number(primaryKeys.has(a)) || Number(isOverallSurvival(b)) - Number(isOverallSurvival(a)) || a.localeCompare(b));
 
-  const cuts: HeadCut[] = keys.map((k) => {
-    const rid = byEndpoint.get(k)!;
+  const headlineIds = new Set(keys.map(k => byEndpoint.get(k)!));
+  const chainIds = all.filter(id => !g.supersededBy(id) && earlierOf(g, id).length);
+  // Some trials (Neo-AEGIS) only report a comparison on a nested analysis population.
+  const nested = !headlineIds.size ? all.filter(id => {
+    const r = clinical(g, id)!;
+    return r.kind === "relative-effect" && !g.supersededBy(id) && !onRootCohort(g, id, trialId)
+      && (primaryKeys.has(endpointKey(g, id)) || isOverallSurvival(endpointKey(g, id)));
+  }) : [];
+  const cuts: HeadCut[] = [...new Set([...headlineIds, ...chainIds, ...nested])].map((rid) => {
+    const k = endpointKey(g, rid);
     const view = cutView(ix, rid, true);
     const r = clinical(g, rid)!;
     const earlier = earlierOf(g, rid);
     const doi = ix.dois.get(view.pmid);
     const year = yearOf(rid);
+    const headline = headlineIds.has(rid);
+    // Ask renders only endpoint and figure. Carry the population and comparison on extra
+    // cuts so an additional arm or sub-cohort cannot read as another trial-wide estimate.
+    const qualifier = [r.kind === "relative-effect" ? r.group : undefined, view.population].filter(Boolean).join(", ");
     return {
-      ...view, primary: primaryKeys.has(k), ...(year ? { year } : {}),
+      ...view, headline, endpoint: headline || !qualifier ? view.endpoint : `${view.endpoint} (${qualifier})`,
+      scope: onRootCohort(g, rid, trialId) && !r.subgroup ? "root" : "sub-cohort",
+      primary: primaryKeys.has(k), ...(year ? { year } : {}),
       sourceSpan: { section: r.source?.section ?? "abstract", ...(r.source?.location ? { location: r.source.location } : {}), text: r.source?.text ?? "" },
       ...(doi ? { doi, doiUrl: `https://doi.org/${doi}` } : {}),
       ...(earlier.length ? {
@@ -302,35 +341,41 @@ export function headlineFor(trialId: string, opts?: HeadlineOptions): TrialHeadl
   });
   const history = cuts.filter((c) => c.replaces).map((c) => chainOf(ix, c.resultId));
 
-  // The trial record's own sentence: a figure it prints that a replaced cut reported, and the head cut did not, is stale.
-  const record = ix.corpus.get(trialId) as { kind?: string; result?: string } | undefined;
-  const prose = record?.kind === "trial" && record.result ? record.result : undefined;
-  const stated = prose ? numbersIn(prose) : [];
-  const staleFigures: StaleFigure[] = [];
-  for (const c of cuts) {
-    const headResult = g.results.get(c.resultId)!.result;
-    // Include the head cut's own interval endpoints so a record printing e.g. "HR 0.90 (95% CI 0.72 to 1.12)" does not
-    // misflag its own lower bound as an earlier cut's point estimate.
-    const current = [
-      ...headlineNumbers(headResult),
-      ...(headResult.kind === "relative-effect" && headResult.confidenceInterval ? [headResult.confidenceInterval.lower, headResult.confidenceInterval.upper] : []),
-      ...(headResult.kind === "relative-effect" && headResult.credibleInterval ? [headResult.credibleInterval.lower, headResult.credibleInterval.upper] : []),
-    ];
-    for (const e of c.replaces ?? []) {
-      for (const n of headlineNumbers(g.results.get(e.resultId)!.result)) {
-        if (current.some((m) => same(m, n)) || !stated.some((s) => same(s, n)) || staleFigures.some((x) => same(x.figure, n))) continue;
-        staleFigures.push({ figure: n, resultId: e.resultId, ...(e.year ? { year: e.year } : {}), head: c.resultId });
+  const record = ix.corpus.get(trialId) as { kind?: string } & Partial<Record<ProseField, string>> | undefined;
+  const fields: TrialHeadline["fields"] = {};
+  const staleMatches: StaleFigure[] = [];
+  for (const field of PROSE_FIELDS) {
+    const text = record?.kind === "trial" && record[field];
+    if (!text) continue;
+    fields[field] = text;
+    const stated = extractStatementNumbers(text);
+    for (const c of cuts) {
+      if (!c.replaces) continue;
+      const head = g.results.get(c.resultId)!.result;
+      const current = headlineNumbers(head);
+      const relevant = head.kind === "relative-effect" ? statedFor(text, endpointKey(g, c.resultId)) : stated;
+      if (head.kind === "relative-effect") {
+        const interval = head.confidenceInterval ?? head.credibleInterval;
+        if (interval) current.push(interval.lower, interval.upper);
+        if (head.confidenceBound) current.push(head.confidenceBound.value);
+      }
+      for (const e of c.replaces) {
+        const earlier = g.results.get(e.resultId)!.result;
+        const from = landmarkOf(earlier), to = landmarkOf(head);
+        const acrossLandmark = from && to && from !== to;
+        for (const n of headlineNumbers(earlier)) {
+          if (current.includes(n) || !relevant.includes(n)) continue;
+          if (staleMatches.some(x => x.field === field && x.head === c.resultId && x.figure === n)) continue;
+          staleMatches.push({ field, ...(acrossLandmark ? { acrossLandmark: true } : {}), figure: n, resultId: e.resultId, ...(e.year ? { year: e.year } : {}), head: c.resultId });
+        }
       }
     }
   }
-  const view: TrialHeadline = { trialId, traced: all.length > 0, cuts, history, supersededInProse: staleFigures.length > 0, ...(prose ? { prose } : {}), staleFigures };
+  const staleFigures = staleMatches.filter((s, index) => staleMatches.findIndex(other => other.figure === s.figure) === index);
+  const view: TrialHeadline = { trialId, traced: all.length > 0, cuts, history, supersededInProse: !!staleFigures.length,
+    fields, ...(fields.result ? { prose: fields.result } : {}), staleFigures, staleMatches };
   ix.headlines.set(trialId, view);
   return view;
-}
-
-const same = (a: number, b: number) => Math.abs(a - b) < 1e-9;
-function numbersIn(text: string): number[] {
-  return [...text.replace(/(\d),(?=\d{3}\b)/g, "$1").matchAll(/\d+(?:\.\d+)?/g)].map((m) => Number(m[0]));
 }
 
 /** Every corpus trial the graph holds a result for, sorted. */
@@ -343,39 +388,71 @@ export function tracedTrials(opts?: HeadlineOptions): string[] {
 // ---------------------------------------------------------------------------------------------------------------------
 
 export type ProseAlignment = {
+  field: ProseField;
   trial: string;
   /**
    * aligned: the record prints a head cut's figure, or prints no figure a replaced cut reported.
    * stale: the record prints a figure only a replaced cut reported, and no head-cut figure.
    * mixed: the record prints a replaced cut's figure beside a head cut's (KATHERINE's iDFS 0.50 beside its OS 0.66).
-   * no-prose: the record has no result sentence to compare.
+   * no-prose: the field is absent.
    */
   status: "aligned" | "stale" | "mixed" | "no-prose";
   prose?: string;
-  heads: { resultId: string; endpoint: string; figure: string; year?: number }[];
+  heads: Pick<HeadCut, "resultId" | "endpoint" | "figure" | "year" | "scope" | "headline">[];
   staleFigures: StaleFigure[];
   detail: string;
 };
 
-/**
- * Every traced trial with at least one head cut, its record's `result` sentence read against the head cuts, so that a
- * record still quoting an earlier cut is named with the figure, the cut it came from and the cut that replaced it.
- */
-export function auditTrialProseAlignment(g: ArgumentGraph, corpus: OutcomeCorpus): ProseAlignment[] {
+/** One row per trial and field, including fields with no prose. Never mix figures across fields. */
+export function auditTrialProseAlignment(g: ArgumentGraph, corpus: OutcomeCorpus, legacy = false): ProseAlignment[] {
   const opts = { g, corpus };
   const out: ProseAlignment[] = [];
   for (const trial of tracedTrials(opts)) {
     const h = headlineFor(trial, opts);
-    if (!h.cuts.length) continue;
-    const heads = h.cuts.map((c) => ({ resultId: c.resultId, endpoint: c.endpoint, figure: c.figure, ...(c.year ? { year: c.year } : {}) }));
-    if (!h.prose) { out.push({ trial, status: "no-prose", heads, staleFigures: [], detail: "the trial record has no result sentence" }); continue; }
-    const stated = numbersIn(h.prose);
-    const printsHead = h.cuts.some((c) => headlineNumbers(g.results.get(c.resultId)!.result).some((n) => stated.some((s) => same(s, n))));
-    const status: ProseAlignment["status"] = !h.staleFigures.length ? "aligned" : printsHead ? "mixed" : "stale";
-    const detail = h.staleFigures.length
-      ? h.staleFigures.map((s) => `prints ${s.figure} from ${s.resultId}${s.year ? ` (${s.year})` : ""}; the latest cut is ${s.head} (${h.cuts.find((c) => c.resultId === s.head)!.figure})`).join("; ")
-      : "prints no figure that a later cut replaced";
-    out.push({ trial, status, prose: h.prose, heads, staleFigures: h.staleFigures, detail });
+    const selected = legacy ? h.cuts.filter(c => c.headline) : h.cuts;
+    if (!selected.length) continue;
+    const heads = selected.map(({ resultId, endpoint, figure, year, scope, headline }) =>
+      ({ resultId, endpoint, figure, year, scope, headline }));
+    const estimates = heads.flatMap(c => headlineNumbers(g.results.get(c.resultId)!.result));
+    for (const field of PROSE_FIELDS) {
+      if (legacy && field !== "result") continue;
+      const prose = h.fields[field];
+      const staleFigures = h.staleMatches.filter(s => s.field === field && heads.some(c => c.resultId === s.head));
+      const base = { trial, field, heads, staleFigures };
+      if (!prose) {
+        out.push({ ...base, status: "no-prose", detail: `the trial record has no ${field}` });
+        continue;
+      }
+      const printsHead = extractStatementNumbers(prose).some(n => estimates.includes(n));
+      const status = !staleFigures.length ? "aligned" : printsHead ? "mixed" : "stale";
+      const detail = staleFigures.length
+        ? staleFigures.map(s => `prints ${s.figure} from ${s.resultId}${s.year ? ` (${s.year})` : ""}; the latest cut is ${s.head} (${heads.find(c => c.resultId === s.head)!.figure})`).join("; ")
+        : "prints no figure that a later cut replaced";
+      out.push({ ...base, status, prose, detail });
+    }
   }
   return out;
+}
+
+/** Beyond stale figures: an explicit endpoint/HR pair opposing a unique latest HR, or
+ * an explicitly labelled latest estimate that disagrees. Never guess among parallel arms. */
+export function conflictingHeadFigures(g: ArgumentGraph, row: ProseAlignment) {
+  const conflicts: { head: string; figure: number; expected: number }[] = [];
+  if (!row.prose) return conflicts;
+  for (const m of row.prose.matchAll(labelledHR)) {
+    const key = m[1].toLowerCase();
+    const endpoint = HR_ENDPOINTS[key] ?? key.replaceAll(" ", "-");
+    const heads = row.heads.filter(h => {
+      const r = clinical(g, h.resultId);
+      return endpointKey(g, h.resultId) === endpoint && r?.kind === "relative-effect" && r.measure === "hazard-ratio";
+    });
+    if (heads.length !== 1) continue;
+    const head = heads[0].resultId;
+    const figure = Number(m[2].replace("·", "."));
+    const [expected] = headlineNumbers(g.results.get(head)!.result);
+    if (figure === expected || row.staleFigures.some(s => s.head === head && s.figure === figure)) continue;
+    const latest = /\b(?:latest|updated|final)\s*$/i.test(row.prose.slice(0, m.index));
+    if (latest || (figure - 1) * (expected - 1) < 0) conflicts.push({ head, figure, expected });
+  }
+  return conflicts;
 }

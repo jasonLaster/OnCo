@@ -7,7 +7,7 @@ if (process.argv.includes("--json")) {
   console.log(JSON.stringify(report, null, 2));
 } else {
   console.log(report.provenance);
-  console.log(report.modelCount, "decision models. Small samples. Descriptive 95% Wilson intervals only. No estimate of clinical benefit.");
+  console.log(report.overall.total, "question families across", report.groups.length, "groups and", report.modelCount, "decision models.");
   console.log("Group | passed | pooled (95% interval) | equally weighted by specialty | specialties | knownGaps | unexpectedFailures | criticalSafetyMisses");
   for (const r of [...report.groups, { group: "All", ...report.overall }]) {
     console.log([r.group, r.passed + "/" + r.total, pct(r.pooled) + " (" + r.interval.map(pct).join("–") + ")",
@@ -18,6 +18,7 @@ if (process.argv.includes("--json")) {
     console.log(axis, checks.filter(c => c.pass).length + "/" + checks.length, "checks");
   }
   console.log("Server/browser alert parity", report.parity.matched + "/" + report.parity.total, "option visits including negative controls");
+  console.log("Stale or changed gaps", report.staleGaps.length);
   if (report.overall.criticalSafetyMisses) console.log("BLOCKED. No critical safety misses are allowed, including known gaps.");
   console.log("Failures are shown as check | expected | observed. Known gaps still score zero.");
   for (const r of report.results.filter(r => !r.passed)) {

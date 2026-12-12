@@ -267,7 +267,7 @@
    "measure": "hazard-ratio",
    "id": "adaura-dfs-hr-stage-ii-iiia-2022",
    "cohort": "adaura-stage-ii-iiia",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
@@ -283,18 +283,24 @@
     "upper": 0.3
    },
    "source": {
-    "section": "abstract",
-    "text": "in stage II-IIIA disease, median follow-up was 44.2 months (osimertinib) and 19.6 months (placebo); the DFS HR was 0.23 (95% CI, 0.18 to 0.30); 4-year DFS rate was 70% (osimertinib) and 29% (placebo)."
+    "section": "full-text",
+    "text": "In patients with stage II-IIIA disease, the median duration of follow-up for DFS was 44.2 months (range, 0-67 months) among the 233 patients on osimertinib and 19.6 months (range, 0-70 months) among the 237 patients on placebo. In the osimertinib group, 75 DFS events occurred (32% maturity) and 167 events occurred in the placebo group (70% maturity); overall DFS maturity was 51%. The DFS HR was 0.23 (95% CI, 0.18 to 0.30; Fig 1A).",
+    "location": "Results, DFS, Figure 1A",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/"
    },
    "context": {
     "text": "We report an updated exploratory analysis of final DFS data."
+   },
+   "maturity": {
+    "final": true,
+    "note": "Final exploratory disease-free survival analysis. The overall survival analysis was still to come."
    }
   },
   {
    "kind": "landmark-rate",
    "id": "adaura-dfs-4y-stage-ii-iiia-2022",
    "cohort": "adaura-stage-ii-iiia",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage II to IIIA non-small-cell lung cancer (ADAURA primary-endpoint population)",
@@ -307,16 +313,30 @@
    "groups": [
     {
      "group": "Osimertinib",
-     "percent": 70
+     "percent": 70,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 62,
+      "upper": 76
+     }
     },
     {
      "group": "Placebo",
-     "percent": 29
+     "percent": 29,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23,
+      "upper": 35
+     }
     }
    ],
    "source": {
     "section": "abstract",
     "text": "in stage II-IIIA disease, median follow-up was 44.2 months (osimertinib) and 19.6 months (placebo); the DFS HR was 0.23 (95% CI, 0.18 to 0.30); 4-year DFS rate was 70% (osimertinib) and 29% (placebo)."
+   },
+   "context": {
+    "location": "Results, DFS, Figure 1A",
+    "text": "The percentage of patients alive and disease-free at 48 months was 70% (95% CI, 62 to 76) for osimertinib and 29% (95% CI, 23 to 35) for placebo."
    }
   },
   {
@@ -324,7 +344,7 @@
    "measure": "hazard-ratio",
    "id": "adaura-dfs-hr-itt-2022",
    "cohort": "adaura-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
@@ -340,15 +360,25 @@
     "upper": 0.34
    },
    "source": {
-    "section": "abstract",
-    "text": "In the overall population, DFS HR was 0.27 (95% CI, 0.21 to 0.34); 4-year DFS rate was 73% (osimertinib) and 38% (placebo)."
+    "section": "full-text",
+    "text": "In the overall population of 682 patients with stage IB-IIIA disease, 94 patients in the osimertinib group (28% maturity) and 211 in the placebo group had DFS events (62% maturity; overall maturity 45%). The DFS HR was 0.27 (95% CI, 0.21 to 0.34; Fig 1B).",
+    "location": "Results, DFS, Figure 1B",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/"
+   },
+   "maturity": {
+    "final": true,
+    "note": "Final exploratory disease-free survival analysis. The overall survival analysis was still to come."
+   },
+   "context": {
+    "location": "Discussion, overall survival still pending",
+    "text": "Future data of interest from ADAURA include long-term safety, subsequent treatment patterns, and overall survival."
    }
   },
   {
    "kind": "landmark-rate",
    "id": "adaura-dfs-4y-itt-2022",
    "cohort": "adaura-itt",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "Completely resected EGFR mutation-positive stage IB to IIIA non-small-cell lung cancer (ADAURA overall population)",
@@ -361,16 +391,30 @@
    "groups": [
     {
      "group": "Osimertinib",
-     "percent": 73
+     "percent": 73,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 67,
+      "upper": 78
+     }
     },
     {
      "group": "Placebo",
-     "percent": 38
+     "percent": 38,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 32,
+      "upper": 43
+     }
     }
    ],
    "source": {
     "section": "abstract",
     "text": "In the overall population, DFS HR was 0.27 (95% CI, 0.21 to 0.34); 4-year DFS rate was 73% (osimertinib) and 38% (placebo)."
+   },
+   "context": {
+    "location": "Results, DFS, Figure 1B",
+    "text": "At 48 months, the percentage of patients alive and disease-free was 73% (95% CI, 67 to 78) for osimertinib and 38% (95% CI, 32 to 43) for placebo."
    }
   },
   {
@@ -378,7 +422,7 @@
    "measure": "hazard-ratio",
    "id": "adaura-dfs-hr-stage-ib-2022",
    "cohort": "adaura-stage-ib",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "ADAURA patients with stage IB disease (AJCC/UICC seventh edition)",
@@ -408,7 +452,7 @@
    "kind": "landmark-rate",
    "id": "adaura-dfs-48m-stage-ib-2022",
    "cohort": "adaura-stage-ib",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "ADAURA patients with stage IB disease (AJCC/UICC seventh edition)",
@@ -455,7 +499,7 @@
    "measure": "hazard-ratio",
    "id": "adaura-dfs-hr-stage-ii-2022",
    "cohort": "adaura-stage-ii",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "ADAURA patients with stage II disease (AJCC/UICC seventh edition)",
@@ -485,7 +529,7 @@
    "kind": "landmark-rate",
    "id": "adaura-dfs-48m-stage-ii-2022",
    "cohort": "adaura-stage-ii",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "ADAURA patients with stage II disease (AJCC/UICC seventh edition)",
@@ -532,7 +576,7 @@
    "measure": "hazard-ratio",
    "id": "adaura-dfs-hr-stage-iiia-2022",
    "cohort": "adaura-stage-iiia",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "ADAURA patients with stage IIIA disease (AJCC/UICC seventh edition)",
@@ -562,7 +606,7 @@
    "kind": "landmark-rate",
    "id": "adaura-dfs-48m-stage-iiia-2022",
    "cohort": "adaura-stage-iiia",
-   "timeOrigin": "not-stated",
+   "timeOrigin": "randomization",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
    "population": "ADAURA patients with stage IIIA disease (AJCC/UICC seventh edition)",

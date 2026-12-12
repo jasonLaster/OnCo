@@ -16,8 +16,7 @@ function claim(kind: NonNullable<ClaimInput["kind"]>, id: string, situation: Cla
 
 const same = "Both results come from the same randomised patients, so together they count once.";
 const pooled = { cancer: "The figure pools astrocytoma and oligodendroglioma; it is not a figure for this tumour type alone." };
-/** CATNON's survival lines come from its two interim analyses. */
-const interim = { immature: "An interim analysis; the trial had not reported its final survival figures in these abstracts." };
+const interim = { immature: "These estimates come from the second interim analysis." };
 const posthoc = {
   analysis: "Exploratory or after the fact, not the trial's primary analysis.",
   subgroup: "A molecular group defined from stored tumour tissue after the trial.",
@@ -57,12 +56,11 @@ export const claims: ClaimInput[] = [
     [line("e22033-pfs-hr", "randomized-comparison", { ...pooled, imprecise: "The interval includes no difference, which is what the claim says." })]),
 
   claim("effect", "catnon-adjuvant-os", s.grade3("idh-mutant-astrocytoma"), "catnonAdjuvant", "overall-survival",
-    "In grade 3 glioma without the chromosome codeletion, temozolomide after radiotherapy lengthened overall survival: median 82.3 against 46.9 months (hazard ratio 0.64). CATNON reports that the benefit depended on IDH mutation.",
+    "At the second interim analysis, median survival across non-codeleted gliomas was 82.3 months with temozolomide after radiotherapy and 46.9 months without it (hazard ratio 0.64).",
     [line("catnon-adj-os-hr", "randomized-comparison", interim), line("catnon-adj-os-median", "randomized-comparison", {}, same),
-      line("catnon-interim-adj-hr", "randomized-comparison", interim, same),
-      line("catnon-interim-adj-5y", "randomized-comparison", {}, same)]),
+      line("catnon-adj-five", "randomized-comparison", interim, same)]),
   claim("effect", "catnon-concurrent-os", s.grade3("idh-mutant-astrocytoma"), "catnonConcurrent", "overall-survival",
-    "In grade 3 glioma without the chromosome codeletion, adding temozolomide during radiotherapy did not lengthen overall survival (hazard ratio 0.97), and the trial declared it futile.",
+    "At the second interim analysis, the trial found no clear survival benefit from adding temozolomide during radiotherapy across non-codeleted gliomas (hazard ratio 0.97).",
     [line("catnon-concurrent-os-hr", "randomized-comparison", {
       ...interim, imprecise: "The interval includes no difference, which is what the claim says.",
     })]),

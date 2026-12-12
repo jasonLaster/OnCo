@@ -53,6 +53,7 @@ const dimensions = [
   "hnsccCps", "hnsccPlatinumStatus", "hnsccPathway", "hnsccCisplatinFitness", "hnsccSmokingRisk",
   "oesophagealHistology", "oesophagealPretreatment", "oesophagealMargins", "oesophagealPathology", "oesophagealCps", "oesophagealTap",
   "cllLine", "cllFitness", "cllTp53Status", "cllIghvStatus", "cllPriorTargeted",
+  "amlSetting", "amlOrigin", "flt3Status", "kmt2aNpm1Status", "amlTransplantCandidate",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */

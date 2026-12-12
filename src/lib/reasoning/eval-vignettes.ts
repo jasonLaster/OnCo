@@ -63,6 +63,7 @@ const mcrc = "metastatic-colorectal-decision";
 const crcFirst: Situation = { cancer: "colorectal", phase: ["metastatic-first-line"] };
 const wildCrc: Situation = { ...crcFirst, mismatchRepair: ["proficient"], rasStatus: ["wild-type"], brafStatus: ["wild-type"] };
 const cllModel = "cll-treatment-decision";
+const amlModel = "aml-mds-treatment-decision";
 
 const residual: Situation = {
   cancer: "breast-cancer", receptorStatus: ["her2-positive"], clinicalStage: ["II"], phase: ["post-neoadjuvant"],
@@ -379,6 +380,15 @@ const comparisons: Case[] = [
     single("breast-survivorship-decision", { cancer: "breast-cancer", clinicalStage: ["II"], phase: ["adjuvant-after-primary-surgery"],
       receptorStatus: ["hr-positive-her2-negative"], hormoneReceptor: ["positive"], menopausalStatus: ["premenopausal"] },
       { pair: ["bsurv-exemestane", "bsurv-tamoxifen", "bsurv-combined-dfs"] })],
+  ["aml-ivosidenib-vs-venetoclax", "No trial randomised ivosidenib with azacitidine against venetoclax with azacitidine in IDH1-mutated AML, though each was compared with azacitidine alone",
+    single(amlModel, { cancer: "aml", amlSetting: ["newly-diagnosed"], treatmentFitness: ["not-fit"], idh1Mutation: ["mutant"] },
+      { pair: ["aml-venetoclax-azacitidine-unfit", "aml-ivosidenib-azacitidine"], uncertainty: ["aml-ivosidenib-azacitidine", "aml-no-ivosidenib-azacitidine-vs-venetoclax-azacitidine"] })],
+  ["aml-midostaurin-vs-quizartinib", "No trial randomised midostaurin against quizartinib in newly diagnosed FLT3-ITD-positive AML, though each was compared with placebo",
+    single(amlModel, { cancer: "aml", amlSetting: ["newly-diagnosed"], treatmentFitness: ["fit"], flt3Status: ["itd-positive"] },
+      { pair: ["aml-midostaurin-chemotherapy", "aml-quizartinib-chemotherapy"], uncertainty: ["aml-quizartinib-chemotherapy", "aml-no-midostaurin-vs-quizartinib"] })],
+  ["aml-venetoclax-azacitidine-vs-induction", "Only a randomised phase II trial compared azacitidine with venetoclax against induction chemotherapy, in fit adults without FLT3 mutation",
+    single(amlModel, { cancer: "aml", amlSetting: ["newly-diagnosed"], treatmentFitness: ["fit"], flt3Status: ["wild-type"] },
+      { applies: ["aml-venetoclax-azacitidine-fit"], uncertainty: ["aml-venetoclax-azacitidine-fit", "aml-no-phase-iii-venetoclax-azacitidine-vs-induction"] })],
 ];
 
 const dreamseq: Episode = {
@@ -455,6 +465,27 @@ const sequencing: Case[] = [
   ["surveillance-conflict", "Routine clinical follow-up and scheduled intensive systemic imaging conflict in asymptomatic survivorship",
     conflict("breast-survivorship-decision", { cancer: "breast-cancer", clinicalStage: ["II"], surveillanceContext: ["asymptomatic-curative-follow-up"] },
       "bsurv-standard", "bsurv-intensive")],
+  ["aml-unfit-idh1-first-line", "Newly diagnosed IDH1-mutated AML in a person not fit for intensive chemotherapy fits the three lower-intensity regimens and excludes the induction, relapse and fit-adult options",
+    single(amlModel, { cancer: "aml", amlSetting: ["newly-diagnosed"], treatmentFitness: ["not-fit"], idh1Mutation: ["mutant"] },
+      { applies: ["aml-venetoclax-azacitidine-unfit", "aml-ivosidenib-azacitidine", "aml-venetoclax-low-dose-cytarabine"],
+        excludes: ["aml-midostaurin-chemotherapy", "aml-quizartinib-chemotherapy", "aml-liposomal-chemotherapy", "aml-venetoclax-azacitidine-fit", "aml-gilteritinib"] })],
+  ["aml-fit-flt3-itd-first-line", "A fit adult with newly diagnosed FLT3-ITD-positive AML fits midostaurin and quizartinib with chemotherapy and excludes the lower-intensity options and venetoclax with azacitidine, which excluded FLT3 mutations",
+    single(amlModel, { cancer: "aml", amlSetting: ["newly-diagnosed"], treatmentFitness: ["fit"], flt3Status: ["itd-positive"] },
+      { applies: ["aml-midostaurin-chemotherapy", "aml-quizartinib-chemotherapy"],
+        excludes: ["aml-venetoclax-azacitidine-fit", "aml-venetoclax-azacitidine-unfit", "aml-ivosidenib-azacitidine", "aml-venetoclax-low-dose-cytarabine"] })],
+  ["aml-relapsed-flt3", "Relapsed FLT3-mutated AML fits gilteritinib and leaves the menin inhibitor options undetermined until KMT2A and NPM1 status is known",
+    single(amlModel, { cancer: "aml", amlSetting: ["relapsed-refractory"], flt3Status: ["itd-positive"] },
+      { applies: ["aml-gilteritinib"], excludes: ["aml-midostaurin-chemotherapy", "aml-venetoclax-azacitidine-unfit", "aml-oral-azacitidine-maintenance"],
+        unknown: { "aml-revumenib-kmt2a": ["kmt2aNpm1Status"], "aml-revumenib-npm1": ["kmt2aNpm1Status"] } })],
+  ["aml-missing-fitness", "Newly diagnosed AML with no fitness assessment leaves every first-line option undetermined and keeps the relapse and remission options out",
+    single(amlModel, { cancer: "aml", amlSetting: ["newly-diagnosed"] },
+      { excludes: ["aml-oral-azacitidine-maintenance", "aml-gilteritinib", "aml-revumenib-kmt2a", "aml-revumenib-npm1"],
+        unknown: {
+          "aml-venetoclax-azacitidine-unfit": ["treatmentFitness"], "aml-venetoclax-low-dose-cytarabine": ["treatmentFitness"],
+          "aml-ivosidenib-azacitidine": ["treatmentFitness", "idh1Mutation"], "aml-midostaurin-chemotherapy": ["treatmentFitness", "flt3Status"],
+          "aml-quizartinib-chemotherapy": ["treatmentFitness", "flt3Status"], "aml-liposomal-chemotherapy": ["treatmentFitness", "amlOrigin"],
+          "aml-venetoclax-azacitidine-fit": ["treatmentFitness", "flt3Status"],
+        } })],
 ];
 
 // A visit is a fresh assessment. Only drugs selected at earlier visits (and

@@ -16,6 +16,7 @@ import { hnsccTreatment } from "./hnscc-treatment";
 import { oesophagealTreatment } from "./oesophageal-treatment";
 import { metastaticColorectal } from "./metastatic-colorectal";
 import { cllTreatment } from "./cll-treatment";
+import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
 import { metastaticNsclc } from "./metastatic-nsclc";
@@ -90,6 +91,7 @@ const rawSlices = [
   ["oesophageal-treatment", oesophagealTreatment],
   ["cll-treatment", cllTreatment],
   ["metastatic-colorectal", metastaticColorectal],
+  ["aml-mds-treatment", amlMdsTreatment],
 ] as const;
 
 /**

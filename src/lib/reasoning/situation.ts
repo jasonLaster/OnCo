@@ -429,6 +429,18 @@ export const DIMENSIONS = {
   cllIghvStatus: ["mutated", "unmutated"],
   /** What the person has already had: ALPINE and ELEVATE-RR excluded a prior BTK inhibitor, MURANO and BRUIN CLL-322 excluded prior venetoclax. */
   cllPriorTargeted: ["targeted-therapy-naive", "btk-inhibitor-exposed", "venetoclax-exposed", "btk-inhibitor-and-venetoclax-exposed"],
+
+  // Acute myeloid leukaemia. Fitness for intensive induction reuses `treatmentFitness`; IDH1 reuses `idh1Mutation`.
+  /** Where in treatment the person is: VIALE-A, AGILE and QuANTUM-First began at diagnosis, QUAZAR AML-001 in first remission, ADMIRAL and AUGMENT-101 at relapse or refractory disease. */
+  amlSetting: ["newly-diagnosed", "first-remission", "relapsed-refractory"],
+  /** CPX-351 Study 301 enrolled newly diagnosed high-risk or secondary disease; the other first-line trials did not select on it. */
+  amlOrigin: ["de-novo", "high-risk-or-secondary"],
+  /** RATIFY enrolled FLT3 ITD or tyrosine kinase domain mutations, QuANTUM-First only ITD, and PARADIGM excluded FLT3 mutations. */
+  flt3Status: ["itd-positive", "tkd-only", "wild-type"],
+  /** AUGMENT-101 enrolled relapsed or refractory KMT2A-rearranged acute leukaemia in one cohort and NPM1-mutated AML in another. */
+  kmt2aNpm1Status: ["kmt2a-rearranged", "npm1-mutated", "neither"],
+  /** QUAZAR AML-001 enrolled people in first remission who were not candidates for stem-cell transplantation. */
+  amlTransplantCandidate: ["candidate", "not-candidate"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -494,6 +506,7 @@ const MYELOMA = ["multiple-myeloma"] as const;
 const HCC = ["hcc"] as const;
 const HEAD_NECK = ["head-and-neck"] as const;
 const CLL = ["cll"] as const;
+const AML = ["aml"] as const;
 /** BRCA and homologous recombination testing is used in breast, ovarian, pancreatic and prostate cancer. */
 const BRCA_HRD = ["breast-cancer", "ovarian", "pancreatic", "prostate"] as const;
 
@@ -658,7 +671,7 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   surveillanceContext: { cancers: BREAST },
   biliaryProgression: { cancers: ["biliary-tract-cancer"] },
   priorBiliaryLines: { cancers: ["biliary-tract-cancer"] },
-  idh1Mutation: { cancers: ["cholangiocarcinoma"] },
+  idh1Mutation: { cancers: ["cholangiocarcinoma", "aml"] },
   fgfr2Alteration: { cancers: ["cholangiocarcinoma"] },
   biliaryHer2: { cancers: ["biliary-tract-cancer"] },
   priorIdhInhibitor: { cancers: ["cholangiocarcinoma"] },
@@ -695,6 +708,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   cllTp53Status: { cancers: CLL },
   cllIghvStatus: { cancers: CLL },
   cllPriorTargeted: { cancers: CLL },
+  amlSetting: { cancers: AML },
+  amlOrigin: { cancers: AML },
+  flt3Status: { cancers: AML },
+  kmt2aNpm1Status: { cancers: AML },
+  amlTransplantCandidate: { cancers: AML },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

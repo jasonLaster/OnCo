@@ -2,6 +2,11 @@ import type { Defeater } from "@/lib/reasoning/argument";
 
 export const defeaters: Defeater[] = [
   {
+    id: "mher2-db12-no-control", target: { claim: "mher2-db12-brain" }, kind: "undermining", status: "open",
+    statement: "Everyone in the DESTINY-Breast12 brain metastasis cohort received T-DXd. With no randomised control group, differences in who entered the study could distort comparisons with another treatment.",
+    basis: { result: "mher2-db12-brain-pfs" },
+  },
+  {
     id: "mher2-local-treatment", target: { claim: "mher2-active-cns" }, kind: "undercutting", status: "residual",
     statement: "HER2CLIMB cannot tell us whether to delay urgent local treatment. People needing it received it before enrollment.",
     basis: { quote: { label: "HER2CLIMB follow-up, Methods", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9716438/", checkedOn: "2026-12-11",

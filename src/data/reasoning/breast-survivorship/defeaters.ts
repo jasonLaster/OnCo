@@ -4,6 +4,11 @@ function limit(id: string, claim: string, statement: string, basis: Defeater["ba
   return { id: "bsurv-" + id, target: { claim: "bsurv-" + claim }, kind, status: "residual", statement, basis };
 }
 export const defeaters: Defeater[] = [
+  {
+    id: "bsurv-positive-no-control", target: { claim: "bsurv-positive-birth" }, kind: "undermining", status: "open",
+    statement: "POSITIVE was a single-arm study. The live birth rate describes participants who paused endocrine therapy. With no randomised comparison group, it cannot show how the pause changed their chance of a live birth.",
+    basis: { result: "bsurv-positive-birth" },
+  },
   limit("missing-data", "ovarian-protection",
     "Only 135 evaluable POEMS participants had complete primary end-point data for ovarian failure. Missing measurements weaken the estimate.",
     { result: "bsurv-poems-failure" }, "undermining"),

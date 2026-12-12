@@ -4,6 +4,7 @@ import type {
 } from "@/lib/decision-tool-core";
 import type { ArgumentGraph, Claim, EvidenceLine } from "./argument";
 import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionOption, type MissingDimension } from "./decision";
+import { excludesSubtype } from "./subtype-exclusions";
 import { assayResolvedPatient } from "./patient-safety";
 import { projectClaim } from "./projection";
 import { compareOptions } from "./reasoner";
@@ -952,7 +953,8 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     let open = false;
     if (cancer) {
       const c = cancerRelation(branch.cancer, patient.cancer, graph.cancerParents);
-      if (c === "differs") return "d";
+      // A navigation parent can include diagnoses outside its treatment population, such as skin lymphomas.
+      if (c === "differs" || (c === "narrower" && excludesSubtype(branch, patient.cancer, graph.cancerParents))) return "d";
       if (c === "broader") open = true;
     }
     for (const d of dims) {

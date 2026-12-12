@@ -110,7 +110,13 @@ describe("breast survivorship", () => {
   it("registers the model, binds every result and gives each new paper an incoming link", () => {
     expect(reasoningSlices.find(s => s.slice === "breast-survivorship")?.decisionIds).toEqual([model.id]);
     expect([...graph.bindings.keys()].filter(id => id.startsWith("bsurv-")).sort()).toEqual(Object.values(batch).flat().map(r => r.id).sort());
-    for (const input of graph.inputs.filter(i => i.use === model.id)) expect(graph.inputStanding(input).verdict, input.id).toBe("traceable");
+    expect(graph.gradeClaim("bsurv-positive-birth").tier).toBe("moderate");
+    for (const input of graph.inputs.filter(i => i.use === model.id)) {
+      const standing = graph.inputStanding(input);
+      if (input.id === "bsurv-input-positive-birth") {
+        expect(standing).toMatchObject({ verdict: "contested", unsourcedValues: [], open: ["bsurv-positive-birth: defeater bsurv-positive-no-control"] });
+      } else expect(standing.verdict, input.id).toBe("traceable");
+    }
     for (const { id } of papers.entities) expect(corpus().incoming(id).size, id).toBeGreaterThan(0);
   });
 });

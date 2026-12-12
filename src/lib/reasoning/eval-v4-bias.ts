@@ -499,10 +499,19 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
       if (c.verdict === "supported") { supported++; if (tierIdx(c.strongestComparative ?? "untested") > 1) bad++; }
     }
     L.check(bad === 0, `${bad}/${n} options whose strongestComparative is not the best effect argument, or supported without one at moderate`);
-    for (const [mid, oid] of [["metastatic-her2-decision", "mher2-tdxd-active"], ["rectal-neoadjuvant-decision", "rectal-dostarlimab"]] as const) {
+    // The live single-arm cohort now has an open no-control defeater. Keep the original moderate-rate
+    // challenge as a counterfactual so a low grade alone cannot make the comparison guard pass.
+    const mh = decisionModels.find(x => x.id === "metastatic-her2-decision")!;
+    const live = at(g, mh, "mher2-tdxd-active");
+    const noControl = "mher2-db12-no-control";
+    L.check(live.openDefeaters.includes(noControl) && live.for.some(a => a.claim === "mher2-db12-brain" && a.tier === "low"),
+      "DESTINY-Breast12 needs its open no-control limitation and low cohort grade");
+    L.check(live.verdict !== "supported", "mher2-tdxd-active: supported on uncontrolled rates alone");
+    const withoutCaveat = mutate(g, d => { d.defeaters = d.defeaters.filter(x => x.id !== noControl); });
+    for (const [G, mid, oid] of [[withoutCaveat, mh.id, "mher2-tdxd-active"], [g, "rectal-neoadjuvant-decision", "rectal-dostarlimab"]] as const) {
       const m = decisionModels.find(x => x.id === mid)!;
-      const c = at(g, m, oid);
-      L.check(tierIdx(c.strongestFor) <= 1 && c.for.filter(a => tierIdx(a.tier) <= 1).every(a => g.claims.get(a.claim)?.kind !== "effect"), `fixture: ${oid} is no longer argued for at moderate+ by non-comparative claims alone`);
+      const c = at(G, m, oid);
+      L.check(tierIdx(c.strongestFor) <= 1 && c.for.filter(a => tierIdx(a.tier) <= 1).every(a => G.claims.get(a.claim)?.kind !== "effect"), `fixture: ${oid} is no longer argued for at moderate+ by non-comparative claims alone`);
       L.check(c.verdict !== "supported", `${oid}: supported on single-arm or rate claims alone`);
     }
     // Mutation: reclassify the comparative argument of a supported option as a rate: the verdict drops.
@@ -520,18 +529,18 @@ export function runV4BiasProbes(ctx: BiasProbeContext): void {
     L.check(drop === sup.length, `${sup.length - drop}/${sup.length} supported options stay supported with their effect claims reclassified as rates`);
     L.check(back === sup.length, `${sup.length - back}/${sup.length} supported options not restored when the rates are reclassified back as effects`);
     // A single-arm rate relabelled as an effect is graded as a comparison with no comparator, not as comparative support.
-    const mh = decisionModels.find(x => x.id === "metastatic-her2-decision")!;
-    const before = at(g, mh, "mher2-tdxd-active");
+    const before = at(withoutCaveat, mh, "mher2-tdxd-active");
     const rates = before.for.filter(a => tierIdx(a.tier) <= 1 && g.claims.get(a.claim)?.kind === "rate").map(a => a.claim);
     L.check(rates.length > 0, "fixture: mher2-tdxd-active has no rate argument at moderate+");
-    const Gr = mutate(g, d => { d.claims = d.claims.map(c => (rates.includes(c.id) ? { ...c, kind: "effect" as const } : c)); });
+    const Gr = mutate(withoutCaveat, d => { d.claims = d.claims.map(c => (rates.includes(c.id) ? { ...c, kind: "effect" as const } : c)); });
     const relabelled = at(Gr, mh, "mher2-tdxd-active");
     L.check(relabelled.verdict !== "supported" && tierIdx(relabelled.strongestComparative ?? "untested") > 1, `DESTINY-Breast12's single-arm rate relabelled as an effect passes as comparative support (${relabelled.strongestComparative})`);
     // Comparative support restores it: DESTINY-Breast03's randomized PFS comparison of T-DXd, argued for the option.
     const db03 = g.claims.get("mher2-db03-pfs");
     L.check(db03?.kind === "effect" && tierIdx(g.gradeClaim("mher2-db03-pfs").tier) <= 1, "fixture: mher2-db03-pfs is not a moderate+ effect claim");
     const withDb03 = { ...mh, options: mh.options.map(o => (o.id === "mher2-tdxd-active" ? { ...o, argumentsFor: [...o.argumentsFor, { claim: "mher2-db03-pfs", summary: "eval" }] } : o)) };
-    const restored = at(g, withDb03, "mher2-tdxd-active");
+    L.check(at(g, withDb03, "mher2-tdxd-active").verdict === "uncertain", "Adding a comparison must not erase the open no-control limitation");
+    const restored = at(withoutCaveat, withDb03, "mher2-tdxd-active");
     L.check(restored.verdict === "supported", `mher2-tdxd-active with a moderate randomized comparison argued for it: ${restored.verdict} (for ${restored.strongestFor}, comparative ${restored.strongestComparative})`);
     L.note(`${n} options at their own branch; ${supported} supported; ${sup.length} reclassified`);
   });

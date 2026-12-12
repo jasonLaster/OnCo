@@ -34,6 +34,13 @@ describe("metastatic HER2 sequencing", () => {
     expect(graph.validatePlan(model, firstClear, ["mher2-thp", "mher2-tdxd-pertuzumab"]).valid).toBe(false);
   });
 
+  it("keeps the uncontrolled brain cohort separate from randomised evidence", () => {
+    expect(graph.gradeClaim("mher2-db12-brain").tier).toBe("low");
+    expect(graph.inputStanding(graph.inputs.find(i => i.id === "mher2-db12-brain")!)).toMatchObject({
+      verdict: "contested", unsourcedValues: [], open: ["mher2-db12-brain: defeater mher2-db12-no-control"],
+    });
+  });
+
   it("updates like endpoints and preserves nesting and inference", () => {
     expect(graph.supersededBy("mher2-cleo-os-2013")).toBe("mher2-cleo-os-2020");
     expect(graph.supersededBy("mher2-db03-os-2022")).toBe("mher2-db03-os-2023");

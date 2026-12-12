@@ -106,14 +106,14 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: ksId("immunosuppression-reduction"), label: "Lowering anti-rejection medicines after a transplant, led by the transplant team",
       appliesTo: s.transplant, intervention: [reduceImmunosuppression], uncertainties: [noTransplantRct.id],
-      argumentsFor: [reason("edf-transplant-taper", "Guideline practice.")],
+      argumentsFor: [reason("edf-transplant-taper", "The European guideline describes gradually reducing medicines that suppress immunity after a transplant.")],
       argumentsAgainst: [],
     },
     {
       id: ksId("sirolimus-switch"), label: "Changing to sirolimus after a kidney transplant",
       appliesTo: s.kidneyGraft, intervention: ["sirolimus"], uncertainties: [noTransplantRct.id],
       argumentsFor: [
-        reason("edf-transplant-mtor", "Guideline practice."),
+        reason("edf-transplant-mtor", "The European guideline describes switching to an mTOR inhibitor after a transplant."),
         reason("stallone-remission", "Skin lesions cleared in a small series with no comparison group."),
       ],
       argumentsAgainst: [

@@ -121,20 +121,20 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 61 compiled aids and no classic one, covering 62 of 68 decision models", () => {
+  it("serves 67 compiled aids and no classic one, covering all 68 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
-      "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
+      "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
-      "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
+      "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
-      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
-      "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "testicular-gct-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision",
+      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "t-cell-lymphoma-decision", "testicular-gct-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision", "uveal-melanoma-decision", "waldenstrom-treatment-decision",
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(61);
-    expect(DECISION_TOOLS).toHaveLength(61);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(67);
+    expect(DECISION_TOOLS).toHaveLength(67);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -145,11 +145,9 @@ describe("decision compiler: compiled aids", () => {
       for (const a of enumerateAnswers(t)) covered.add(TOOL_ADAPTERS[t.id].adapt(a).modelId);
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
-    expect(notYet).toEqual([
-      "adrenocortical-carcinoma-decision", "kaposi-sarcoma-decision", "pcnsl-treatment-decision", "t-cell-lymphoma-decision", "uveal-melanoma-decision", "waldenstrom-treatment-decision",
-    ]);
+    expect(notYet).toEqual([]);
     expect(decisionModels).toHaveLength(68);
-    expect(covered.size).toBe(62);
+    expect(covered.size).toBe(68);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -553,6 +551,72 @@ describe("decision compiler: compiled aids", () => {
     expect(cited("rt-adjuvant-tmz-grade3-astrocytoma").every((p) => CATNON.includes(p))).toBe(true);
     expect(cited("rt-pcv-grade3-oligodendroglioma").every((p) => CODELETED.includes(p))).toBe(true);
     for (const key of ["vorasidenib-astrocytoma", "rt-pcv-astrocytoma", "rt-adjuvant-tmz-grade3-astrocytoma", "rt-pcv-grade3-oligodendroglioma"]) expect(cited(key).length, key).toBeGreaterThan(0);
+  });
+
+  it("separates monitoring, MYD88 groups and prior BTK inhibition in Waldenström disease", () => {
+    const t = toolById("waldenstrom-treatment-decision")!;
+    const a = { setting: "before-btk", myd88: "l265p", ecog: "2" };
+    expect(t.decide({ ...a, setting: "monitoring" })).toEqual(["wm-watchful-waiting"]);
+    expect(t.decide(a)).toEqual(["wm-zanubrutinib", "wm-ibrutinib"]);
+    expect(t.decide({ ...a, myd88: "wild" })).toEqual(["wm-zanubrutinib-wild"]);
+    expect(t.compiled!.status({ ...a, myd88: "unknown" })["wm-zanubrutinib-wild"].eligibility).toBe("undetermined");
+    expect(t.decide({ ...a, setting: "after-btk" })).toEqual(["wm-pirtobrutinib", "wm-venetoclax"]);
+  });
+
+  it("separates eye treatment, HLA type and the limits of liver perfusion", () => {
+    const t = toolById("uveal-melanoma-decision")!;
+    const a = { setting: "spread", size: "medium", prior: "first", hla: "positive", spread: "liver", amount: "half", ecog: "0-1" };
+    expect(t.decide({ ...a, setting: "local" })).toEqual(["um-plaque-brachytherapy", "um-enucleation"]);
+    expect(t.decide(a)).toContain("um-isolated-perfusion");
+    expect(t.decide({ ...a, spread: "mainly" })).not.toContain("um-isolated-perfusion");
+    expect(t.decide({ ...a, amount: "more" })).toEqual(["um-tebentafusp", "um-investigators-choice"]);
+    expect(t.decide({ ...a, amount: "more", hla: "negative" })).toEqual(["um-nivolumab-ipilimumab"]);
+    expect(t.compiled!.status({ ...a, hla: "unknown" })["um-tebentafusp"].eligibility).toBe("undetermined");
+  });
+
+  it("keeps skin lymphoma separate from systemic disease and checks earlier radiation alone by subtype", () => {
+    const t = toolById("t-cell-lymphoma-decision")!;
+    const a = { type: "skin-alcl", setting: "radiation", age: "18-60", cd30: "positive", transplant: "yes", stage: "ib-iva", bexarotene: "no", ecog: "0-1" };
+    const skin = ["tcl-bv-skin", "tcl-skin-choice"];
+    expect(t.decide(a)).toEqual(skin);
+    expect(t.decide({ ...a, type: "mf" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...a, type: "sezary", setting: "one" })).toEqual(["tcl-mogamulizumab", "tcl-vorinostat-control"]);
+    expect(t.decide({ ...a, setting: "unknown" })).toEqual(skin);
+    expect(decideClient(clientTool(t), { ...a, setting: "unknown" }).map(d => d.card.id)).toEqual(skin);
+    expect(t.decide({ ...a, type: "tfh", setting: "unknown" })).not.toContain("tcl-bv-skin");
+    expect(t.decide({ ...a, type: "tfh", setting: "consolidation" })).toEqual(["tcl-allo", "tcl-auto"]);
+  });
+
+  it("recognises overlapping adrenal risk groups and prior platinum exposure", () => {
+    const t = toolById("adrenocortical-carcinoma-decision")!;
+    const a = { setting: "surgery", margin: "clear", ki67: "low", stage: "i-ii", platinum: "no" };
+    const lower = ["acc-surveillance-low-risk", "acc-mitotane-low-risk"];
+    expect(t.decide(a)).toEqual(lower);
+    expect(t.decide({ ...a, stage: "iii" })).toEqual([...lower, "acc-mitotane-high-risk"]);
+    expect(t.decide({ ...a, margin: "positive" })).toEqual(["acc-mitotane-high-risk"]);
+    expect(t.decide({ ...a, setting: "later" })).not.toContain("acc-avelumab");
+    expect(t.decide({ ...a, setting: "later", platinum: "yes" })).toContain("acc-avelumab");
+  });
+
+  it("checks response, age and fitness independently for primary CNS lymphoma", () => {
+    const t = toolById("pcnsl-treatment-decision")!;
+    const a = { setting: "consolidation", age: "66-70", fitness: "transplant", ecog: "2", induction: "matrix", response: "response" };
+    expect(t.decide(a)).toEqual(["pcnsl-asct", "pcnsl-r-devic", "pcnsl-wbrt"]);
+    expect(t.decide({ ...a, response: "stable" })).toEqual(["pcnsl-other-asct", "pcnsl-wbrt"]);
+    expect(t.decide({ ...a, ecog: "3-4" })).toEqual([GAP_CARD_ID]);
+    expect(t.decide({ ...a, fitness: "methotrexate", setting: "first" })).toEqual(["pcnsl-mpva", "pcnsl-mtx-tmz"]);
+    expect(t.decide({ ...a, setting: "relapse" })).toEqual(["pcnsl-ibrutinib"]);
+  });
+
+  it("separates Kaposi sarcoma after transplant from HIV-associated and classic disease", () => {
+    const t = toolById("kaposi-sarcoma-decision")!;
+    const a = { type: "transplant", graft: "kidney", stage: "t0", art: "starting", extent: "local", prior: "no" };
+    expect(t.decide(a)).toEqual(["ks-immunosuppression-reduction", "ks-sirolimus-switch"]);
+    expect(t.decide({ ...a, graft: "liver" })).toEqual(["ks-immunosuppression-reduction"]);
+    expect(t.compiled!.status({ ...a, graft: "unknown" })["ks-sirolimus-switch"].eligibility).toBe("undetermined");
+    expect(t.decide({ ...a, type: "hiv" })).toEqual(["ks-art-alone", "ks-art-immediate-etoposide"]);
+    expect(t.decide({ ...a, type: "hiv", art: "persistent" })).toContain("ks-art-pld");
+    expect(t.decide({ ...a, type: "classic" })).toEqual(["ks-local-therapy"]);
   });
 
   it("makes each option a card that quotes its cited results word for word", () => {

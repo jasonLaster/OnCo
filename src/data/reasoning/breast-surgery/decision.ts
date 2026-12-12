@@ -1,6 +1,8 @@
 import type { DecisionModelInput } from "@/lib/reasoning/decision";
 import { BCS, BREAST, LIMITED, MACRO, MASTECTOMY, NEEDLE, OMISSION, PLANNING } from "./situations";
 
+const mastectomyDiscussion = { record: "nice-ng101-2025-04", branch: 0, dimension: "breastProcedure" as const, option: ["planning"], detected: ["mastectomy"] };
+
 // Options describe discussions at successive visits. Procedure and pathology are prerequisites,
 // while intervention and requiresPrior are reserved for corpus drugs.
 export const decisions: DecisionModelInput[] = [{
@@ -34,8 +36,12 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: "reconstruction", label: "Discuss immediate, delayed or no reconstruction before mastectomy", appliesTo: PLANNING,
-      argumentsFor: [{ claim: "bsurg-timing", summary: "Possible radiotherapy alone does not rule out immediate reconstruction." },
-        { claim: "bsurg-reconstruct", summary: "Declining reconstruction is also a choice." }],
+      argumentsFor: [
+        { claim: "bsurg-timing", scopeNote: mastectomyDiscussion,
+          summary: "If mastectomy is advised, discuss both timings before surgery. Possible radiotherapy alone does not rule out immediate reconstruction, though other health conditions can." },
+        { claim: "bsurg-reconstruct", scopeNote: mastectomyDiscussion,
+          summary: "The NICE offer of reconstruction concerns mastectomy. You can also choose to have a mastectomy without reconstruction." },
+      ],
       argumentsAgainst: [{ claim: "bsurg-trade", summary: "An immediate implant can be affected by radiotherapy." },
         { claim: "bsurg-delay", summary: "Complications can delay chemotherapy." }],
     },

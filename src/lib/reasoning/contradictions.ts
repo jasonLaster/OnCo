@@ -261,9 +261,15 @@ function auditOptions(g: ArgumentGraph, models: readonly DecisionModel[], record
         const split = compared.some(other => other.record.authority !== record.authority && !other.against && !other.gaps.length
           && (claim.intervention.length === 0 || claim.intervention.some(i => arm(other.claim.intervention).includes(interventionKey(i)))))
           || (/\b(?:US|FDA)\b/.test(summary) && /\b(?:EU|EMA)\b/.test(summary) && /\b(?:no score|unlike|whereas|but|only in)\b/i.test(summary));
+        // A recommendation can support an option within a narrower population. Keep the finding and the
+        // direction of support. A changed record, branch, population or additional gap needs fresh review.
+        const note = option.argumentsFor.find(a => a.claim === claim.id && a.summary === summary)?.scopeNote;
+        const reviewed = note && note.record === record.id && note.branch === branch && gaps.length === 1
+          && note.dimension === gaps[0].dimension && JSON.stringify(note.option) === JSON.stringify(gaps[0].result)
+          && JSON.stringify(note.detected) === JSON.stringify(gaps[0].claim);
         out.push({
           category: "regulatory-scope-gap", model: model.id, option: option.id, claim: claim.id, record: record.id,
-          authority: record.authority, branch, classification: split ? "cross-jurisdiction" : against ? "annotated" : "unannotated",
+          authority: record.authority, branch, classification: split ? "cross-jurisdiction" : against || reviewed ? "annotated" : "unannotated",
           dimensions: gaps.map(d => ({ dimension: d.dimension, option: d.result, permitted: d.claim })), summary,
         });
       }

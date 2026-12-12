@@ -2,6 +2,8 @@ import type { DecisionModelInput, DecisionOptionInput } from "@/lib/reasoning/de
 import { ADJUVANT, AFTER_CRT, COMPLETE, DMMR, EARLY, LOCAL, PRODIGE, PROSPECT, RAPIDO, RECTUM } from "./situations";
 
 const argument = (claim: string, summary: string) => ({ claim, summary });
+// The offer uses the stage at surgery. Both options deliberately leave the clinical stage before treatment open.
+const stageAtResection = { record: "nice-ng151-2021-12", branch: 0, dimension: "clinicalStage" as const, option: "any" as const, detected: ["III"] };
 const strategies: DecisionOptionInput[] = [
   {
     id: "rectal-standard", label: "Preoperative radiation or chemoradiotherapy, then surgery if resectable", appliesTo: LOCAL,
@@ -81,14 +83,16 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: "rectal-adjuvant", label: "Discuss CAPOX and alternatives after resection of stage III disease", appliesTo: ADJUVANT,
       intervention: ["capox"],
-      argumentsFor: [argument("rectal-adjuvant-offer", "NICE specifies durations after short-course radiation or no preoperative treatment.")],
+      argumentsFor: [{ claim: "rectal-adjuvant-offer", scopeNote: stageAtResection,
+        summary: "NICE uses stage III on the surgical pathology report after short-course radiotherapy or no preoperative treatment. The stage before treatment alone cannot establish this." }],
     },
     {
       id: "rectal-after-crt", label: "Individual review of postoperative chemotherapy after long-course chemoradiotherapy", appliesTo: AFTER_CRT,
       // RAPIDO standard arm (PMID 33301740): cytotoxics in optional postoperative CAPOX or FOLFOX.
       // This is separate from the NICE offer after short-course radiation or no preoperative treatment.
       coAdministered: [["capecitabine", "oxaliplatin"], ["fluorouracil", "oxaliplatin"]],
-      argumentsFor: [argument("rectal-after-crt-boundary", "The NICE adjuvant offer does not cover this sequence.")],
+      argumentsFor: [{ claim: "rectal-after-crt-boundary", scopeNote: stageAtResection,
+        summary: "Even with stage III on the surgical pathology report, the NICE offer does not cover long-course chemoradiotherapy before surgery. Discuss the next step individually." }],
     },
     {
       id: "rectal-early", label: "Shared choice of local excision, endoscopic dissection or total mesorectal excision", appliesTo: EARLY,

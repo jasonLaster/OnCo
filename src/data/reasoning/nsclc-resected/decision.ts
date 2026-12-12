@@ -61,7 +61,9 @@ export const decisions: DecisionModelInput[] = [
         intervention: ["alectinib"],
         argumentsFor: [
           { claim: "nsclc-alectinib-dfs-alk", summary: "ALINA showed longer disease-free survival with alectinib than with platinum chemotherapy." },
-          { claim: "nsclc-ng122-adjuvant-alectinib", summary: "NICE includes completely resected stage IB tumours at least 4 cm and stages II to IIIA." },
+          { claim: "nsclc-ng122-adjuvant-alectinib", summary: "NICE covers completely removed ALK-positive tumours at stages II to IIIA. For stage IB, check the size on the report. The tumour must be at least 4 cm.",
+            // The coarse stage parser sees II alone. The lung stage and the size requirement are both essential.
+            scopeNote: { record: "nice-ng122-2024-03", branch: 0, dimension: "clinicalStage", option: "any", detected: ["II"] } },
         ],
         uncertainties: ["nsclc-no-reported-os-benefit-adjuvant-alectinib", "nsclc-no-rct-adjuvant-checkpoint-in-egfr-alk"],
         conflictsWith: ["opt-nsclc-osimertinib", "opt-nsclc-cisplatin", ...adjuvantCheckpoint],

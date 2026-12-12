@@ -92,6 +92,25 @@ describe("cross-graph review candidates", () => {
     expect(run(["eu"])).toEqual([]);
   });
 
+  it("keeps a supporting scope note specific to its record, branch and exact gap", () => {
+    const g = fixture([claim("eu", { ...population, clinicalStage: ["III"] })]);
+    const m = model([population, population], ["eu"]);
+    const a = m.options[0].argumentsFor[0];
+    a.summary = "This guidance applies only to stage III disease.";
+    a.scopeNote = { record: "eu", branch: 0, dimension: "clinicalStage", option: "any", detected: ["III"] };
+    const r = record("eu", "EMA");
+    const run = () => auditContradictions(g, [m], [r], empty).findings;
+    expect(run()).toMatchObject([{ classification: "annotated", summary: a.summary }, { classification: "unannotated" }]);
+    r.id = "new-record";
+    expect(run()[0]).toMatchObject({ classification: "unannotated" });
+    r.id = "eu";
+    r.summary = "Only for CPS ≥5";
+    expect(run()[0]).toMatchObject({ classification: "unannotated" });
+    r.summary = "Example indication";
+    a.scopeNote.detected = ["II"];
+    expect(run()[0]).toMatchObject({ classification: "unannotated" });
+  });
+
   it("reads explicit label limits when the claim describes the whole study", () => {
     const g = fixture([claim("eu")]);
     const rows = auditContradictions(g, [model(population, ["eu"])], [record("eu", "EMA", "Only for stage IV with CPS ≥5")], empty);

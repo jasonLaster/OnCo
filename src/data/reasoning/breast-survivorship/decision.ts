@@ -45,14 +45,13 @@ export const decisions: DecisionModelInput[] = [{
       ],
       argumentsAgainst: [
         argument("positive-protocol", "The study allowed a pause of up to two years. Discuss eligibility and a plan to resume endocrine therapy with the oncology team."),
-        argument("positive-events", "Selection and late recurrence limit what this comparison can establish about safety."),
       ],
     },
     {
       id: "bsurv-carrier-counselling", label: "Discuss pregnancy after treatment with an inherited BRCA variant",
       appliesTo: { ...carrier, fertilityGoal: ["future-pregnancy"] }, intervention: pregnancy.intervention,
       argumentsFor: [argument("brca-pregnancy", "Young carriers who became pregnant had similar disease-free survival overall.")],
-      argumentsAgainst: [argument("brca-pregnancy", "Healthy-mother selection bias and the BRCA2 subgroup signal limit individual predictions.")],
+      argumentsAgainst: [],
     },
     {
       id: "bsurv-tamoxifen", label: "Adjuvant tamoxifen with ovarian suppression",

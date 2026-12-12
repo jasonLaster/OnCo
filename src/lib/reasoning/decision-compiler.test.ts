@@ -116,6 +116,10 @@ describe("decision compiler: compiled aids", () => {
     // their compiled cards carry no verbatim quotes until the slice cites a result or guideline statement on them.
     const notYet = [
       "sclc-treatment-decision",
+      "nsclc-stage3-decision",
+      "ovarian-recurrent-decision",
+      "follicular-lymphoma-decision",
+      "mantle-cell-lymphoma-decision",
     ];
     expect(decisionModels.length - COMPILED_MODEL_IDS.length - notYet.length).toBe(CLASSIC_DECISION_TOOLS.length);
     for (const id of notYet) expect(COMPILED_MODEL_IDS).not.toContain(id);

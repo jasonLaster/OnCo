@@ -184,7 +184,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "neopact-anthracycline-free", summary: "NeoPACT observed complete responses with this regimen." },
         ],
         argumentsAgainst: [
-          { claim: "neopact-anthracycline-free", summary: "NeoPACT had no comparison group. Whether omitting the anthracycline preserves survival remains uncertain." },
+          { claim: "pembrolizumab-os-5y-whole-trial", summary: "KEYNOTE-522 established its survival benefit with an anthracycline-containing backbone." },
         ],
         uncertainties: ["no-rct-anthracycline-free-pembrolizumab"],
       },

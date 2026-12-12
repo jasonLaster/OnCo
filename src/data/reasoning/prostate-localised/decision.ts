@@ -72,13 +72,13 @@ export const decisions: DecisionModelInput[] = [{
       ...option("ebrt-extended"), label: "External beam radiotherapy with androgen deprivation extended up to three years",
       appliesTo: radical(HIGH),
       argumentsFor: [high, radiation, arg("extension", "Discuss extension in CPG 4 and 5."), arg("duration-bridge", "Survival benefit in locally advanced disease informs this discussion.")],
-      argumentsAgainst: [bowel, arg("extension", "Weigh the risks of continuing hormone treatment.")],
+      argumentsAgainst: [bowel, arg("counselling", "Discuss urinary, sexual and fertility effects before treatment.")],
       uncertainties: ["prostate-predict-rt-pending"],
     },
     {
       ...option("waiting"), label: "Watchful waiting without curative intent", appliesTo: WATCHFUL_WAITING,
       argumentsFor: [arg("waiting", "When curative treatment is unsuitable or unwanted, follow symptoms and PSA.")],
-      argumentsAgainst: [arg("waiting", "This strategy forgoes an attempt at cure.")],
+      argumentsAgainst: [arg("spcg4", "In clinically detected disease, watchful waiting carried higher prostate cancer mortality than surgery in SPCG-4.")],
     },
   ],
 }];

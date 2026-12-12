@@ -606,8 +606,7 @@ export function v6Trajectories(): V6Trajectory[] {
       steps: [{ label: "resectable comparator", model: NSCLC_ADJ, patient: adj }],
       checks: [
         modelCovers("a decision model for consolidation after chemoradiotherapy in unresectable stage III", "unresectable stage III NSCLC after chemoradiotherapy",
-          m => m.situation.cancer.includes("lung") || m.situation.cancer === "nsclc" ? m.options.some(o => optionSituations(o).some(s => (s.resectability ?? []).includes("locally-advanced")) && optionDrugs(o).includes("durvalumab")) : false,
-          "No stage III unresectable model (PACIFIC) is in the graph yet."),
+          m => m.situation.cancer.includes("lung") || m.situation.cancer === "nsclc" ? m.options.some(o => optionSituations(o).some(s => (s.resectability ?? []).includes("locally-advanced")) && optionDrugs(o).includes("durvalumab")) : false),
         { ...excludes("perioperative durvalumab does not stretch to a patient stated unresectable", NSCLC_ADJ, P({ ...adj, resectability: ["locally-advanced"] }), ["opt-nsclc-durvalumab"]),
           knownGap: "Slice: the AEGEAN option is written on phase (neoadjuvant) and stage, not resectability, so a patient stated unresectable stays inside it; nsclc-resected data, outside the Wave 11A files." },
         gate("a history of pneumonitis is a caution on a checkpoint inhibitor", NSCLC_ADJ, adj, { priorIld: ["history-of-ild"] }, "opt-nsclc-durvalumab", "ild-checkpoint", "warning"),

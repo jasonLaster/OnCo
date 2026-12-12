@@ -312,6 +312,9 @@ const boundaries: Case[] = [
 ];
 
 const comparisons: Case[] = [
+  ["tnbc-neoadjuvant-backbone", "Do the neoadjuvant TNBC trials compare anthracycline-sparing docetaxel-carboplatin directly against the KEYNOTE-522 backbone?",
+    single("tnbc-neoadjuvant-backbone-decision", { cancer: "breast-cancer", receptorStatus: ["triple-negative"], clinicalStage: ["II"], phase: ["neoadjuvant"] },
+      { pair: ["opt-tnbc-neoadjuvant-anthracycline", "opt-tnbc-neoadjuvant-neopact"], uncertainty: ["opt-tnbc-neoadjuvant-neopact", "no-rct-anthracycline-free-pembrolizumab"] })],
   ["stage-three-planning", "Planning concurrent treatment, early durvalumab lacks a consolidation-only control and dose escalation shortened survival",
     single(stageThree, { cancer: "nsclc", clinicalStage: ["III"], resectability: ["locally-advanced"], nsclcCrt: ["planning-concurrent"] },
       { applies: ["siii-early"], excludes: ["siii-pacific", "siii-laura"], pair: ["siii-high", "siii-standard", "siii-dose-os"],

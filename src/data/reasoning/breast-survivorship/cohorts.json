@@ -1,0 +1,17 @@
+[
+  { "id": "bsurv-ipd", "description": "Individual participant data from five trials of temporary ovarian suppression during chemotherapy.", "n": 873 },
+  { "id": "bsurv-poems", "description": "POEMS/S0230, eligible and evaluable participants (NCT00068601).", "n": 218, "containedIn": "bsurv-ipd" },
+  { "id": "bsurv-poems-complete", "description": "POEMS participants with complete two-year ovarian failure assessments.", "n": 135, "containedIn": "bsurv-poems" },
+  { "id": "bsurv-poems-safety", "description": "POEMS participants assessed for toxic effects.", "containedIn": "bsurv-poems" },
+  { "id": "bsurv-promise", "description": "PROMISE-GIM6, randomised participants (NCT00311636).", "n": 281, "containedIn": "bsurv-ipd" },
+  { "id": "bsurv-soft", "description": "SOFT, including the tamoxifen-alone arm.", "trial": "soft-text", "n": 3047, "overlapsWith": ["bsurv-combined"] },
+  { "id": "bsurv-combined", "description": "TEXT and the two SOFT arms assigned ovarian suppression. The third SOFT arm is excluded.", "n": 4690 },
+  { "id": "bsurv-combined-safety", "description": "SOFT/TEXT ovarian suppression groups in the treated safety population.", "containedIn": "bsurv-combined" },
+  { "id": "bsurv-positive", "description": "POSITIVE (NCT02308085), single arm. The external SOFT/TEXT benchmark is separate from these participants." },
+  { "id": "bsurv-positive-fertility", "description": "POSITIVE participants followed for reproductive outcomes.", "containedIn": "bsurv-positive", "n": 497 },
+  { "id": "bsurv-brca", "description": "Retrospective international pregnancy cohort of young germline BRCA carriers.", "n": 4732 },
+  { "id": "bsurv-follow-up", "description": "The two trials of testing intensity in the Cochrane review.", "n": 2563 },
+  { "id": "bsurv-givio", "description": "GIVIO, randomised follow-up after treatment.", "n": 1320, "containedIn": "bsurv-follow-up" },
+  { "id": "bsurv-del-turco", "description": "Rosselli Del Turco and the Palli ten-year update of the same randomised trial.", "n": 1243, "containedIn": "bsurv-follow-up" },
+  { "id": "bsurv-bcsc", "description": "Women with a personal history of breast cancer in the Breast Cancer Surveillance Consortium. The analyses count examinations.", "n": 13266 }
+]

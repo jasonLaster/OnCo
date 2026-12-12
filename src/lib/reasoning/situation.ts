@@ -295,6 +295,11 @@ export const DIMENSIONS = {
   myelomaExposure: ["pi-imid-only", "triple-class", "triple-class-refractory", "other"],
   lastRegimenRefractory: ["yes", "no"],
   priorBcma: ["none", "car-t", "adc", "car-t-and-adc", "bispecific-or-other"],
+
+  // A reproductive goal and a reason for testing describe different decisions.
+  menopausalStatus: ["premenopausal", "postmenopausal"],
+  fertilityGoal: ["ovarian-protection", "future-pregnancy", "not-applicable"],
+  surveillanceContext: ["asymptomatic-curative-follow-up", "new-symptoms-or-suspicion"],
 } as const;
 
 export type Dimension = keyof typeof DIMENSIONS;
@@ -490,6 +495,9 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   myelomaExposure: { cancers: MYELOMA },
   lastRegimenRefractory: { cancers: MYELOMA },
   priorBcma: { cancers: MYELOMA },
+  menopausalStatus: { cancers: BREAST },
+  fertilityGoal: { cancers: BREAST },
+  surveillanceContext: { cancers: BREAST },
 };
 
 /** Whether a dimension may describe people with this cancer: the cancer or one of its ancestors is in its scope. */

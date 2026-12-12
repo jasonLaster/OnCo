@@ -11,6 +11,7 @@ import { breastAxillaNodalRt } from "./breast-axilla-nodal-rt";
 import { breastSurgery } from "./breast-surgery";
 import { mastectomyType } from "./mastectomy-type";
 import { breastRadiotherapy } from "./breast-radiotherapy";
+import { breastSurvivorship } from "./breast-survivorship";
 import { metastaticHer2 } from "./metastatic-her2";
 import { her2Residual } from "./her2-residual";
 import { metastaticNsclc } from "./metastatic-nsclc";
@@ -67,6 +68,7 @@ const rawSlices = [
   ["myeloma-treatment", myelomaTreatment],
   ["mastectomy-type", mastectomyType],
   ["breast-radiotherapy", breastRadiotherapy],
+  ["breast-survivorship", breastSurvivorship],
 ] as const;
 
 /**

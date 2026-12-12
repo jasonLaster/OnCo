@@ -1,0 +1,1006 @@
+{
+  "25738668": [
+    {
+      "id": "bsurv-poems-failure",
+      "cohort": "bsurv-poems-complete",
+      "population": "POEMS, complete ovarian failure data",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Ovarian failure",
+      "source": {
+        "section": "abstract",
+        "text": "Among 135 with complete primary end-point data, the ovarian failure rate was 8% in the goserelin group and 22% in the chemotherapy-alone group (odds ratio, 0.30; 95% confidence interval [CI], 0.09 to 0.97; two-sided P=0.04)."
+      },
+      "groups": [
+        {
+          "group": "Goserelin with chemotherapy",
+          "percent": 8
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 22
+        }
+      ],
+      "assessment": "At two years",
+      "analysis": "primary",
+      "nAnalysed": 135,
+      "context": {
+        "text": "The primary study end point was the rate of ovarian failure at 2 years, with ovarian failure defined as the absence of menses in the preceding 6 months and levels of follicle-stimulating hormone (FSH) in the postmenopausal range."
+      },
+      "kind": "reported-percentage"
+    },
+    {
+      "id": "bsurv-poems-pregnancy-first",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "At least one pregnancy",
+      "source": {
+        "section": "abstract",
+        "text": "Among the 218 patients who could be evaluated, pregnancy occurred in more women in the goserelin group than in the chemotherapy-alone group (21% vs. 11%, P=0.03); women in the goserelin group also had improved disease-free survival (P=0.04) and overall survival (P=0.05)."
+      },
+      "groups": [
+        {
+          "group": "Goserelin with chemotherapy",
+          "percent": 21
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 11
+        }
+      ],
+      "assessment": "Initial report",
+      "nAnalysed": 218,
+      "kind": "reported-percentage"
+    },
+    {
+      "id": "bsurv-poems-dfs-first",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "location": "Results, survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4405231/",
+        "text": "The 4-year Kaplan–Meier estimate of the rate of disease-free survival was 78% in the chemotherapy-alone group and 89% in the goserelin group (adjusted hazard ratio, 0.49; 95% CI, 0.24 to 0.97; P = 0.04)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 0.97
+      },
+      "group": "Goserelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-poems-os-first",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "location": "Results, survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4405231/",
+        "text": "The 4-year Kaplan–Meier estimate of the rate of overall survival was 82% in the chemotherapy-alone group and 92% in the goserelin group (adjusted hazard ratio, 0.43; 95% CI, 0.18 to 1.00; P = 0.05)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.43,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.18,
+        "upper": 1
+      },
+      "group": "Goserelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-poems-toxicity",
+      "cohort": "bsurv-poems-safety",
+      "population": "POEMS participants assessed for toxicity",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Grade 2 or higher toxic effects",
+      "source": {
+        "section": "full-text",
+        "location": "Toxic effects",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4405231/",
+        "text": "Thus, 5% of the patients in the chemotherapy-alone group and 7% in the goserelin group had grade 3 or higher toxic effects (P = 0.89), and 24% and 48%, respectively, had grade 2 or higher toxic effects (P<0.001) (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Goserelin with chemotherapy",
+          "percent": 48
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 24
+        }
+      ],
+      "assessment": "During treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 2
+      },
+      "kind": "reported-percentage"
+    }
+  ],
+  "30371800": [
+    {
+      "id": "bsurv-poems-pregnancy",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "At least one pregnancy",
+      "source": {
+        "section": "abstract",
+        "text": "More patients in the chemotherapy + goserelin arm reported at least one pregnancy vs the chemotherapy arm (5-year cumulative incidence = 23.1%, 95% confidence interval [CI] = 15.3% to 31.9%; and 12.2%, 95% CI = 6.8% to 19.2%, respectively; odds ratio = 2.34; 95% CI = 1.07 to 5.11; P = .03)."
+      },
+      "groups": [
+        {
+          "group": "Goserelin with chemotherapy",
+          "percent": 23.1
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 12.2
+        }
+      ],
+      "estimand": "cumulative-incidence",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-poems-pregnancy-first"
+    },
+    {
+      "id": "bsurv-poems-dfs",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "abstract",
+        "text": "Randomization to goserelin + chemotherapy was associated with a nonstatistically significant improvement in disease-free survival (hazard ratio [HR] = 0.55; 95% CI = 0.27 to 1.10; P = .09) and overall survival (HR = 0.45; 95% CI = 0.19 to 1.04; P = .06)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 1.1
+      },
+      "group": "Goserelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-poems-dfs-first"
+    },
+    {
+      "id": "bsurv-poems-os",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "abstract",
+        "text": "Randomization to goserelin + chemotherapy was associated with a nonstatistically significant improvement in disease-free survival (hazard ratio [HR] = 0.55; 95% CI = 0.27 to 1.10; P = .09) and overall survival (HR = 0.45; 95% CI = 0.19 to 1.04; P = .06)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 1.04
+      },
+      "group": "Goserelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-poems-os-first"
+    },
+    {
+      "id": "bsurv-poems-dfs-5y",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "location": "Results, five-year survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6657277/",
+        "text": "Five-year DFS is 88.1% (95% CI = 79.9% to 93.0%) and 78.6% (95% CI = 69.6% to 85.3%) in the goserelin + chemotherapy and chemotherapy groups, respectively."
+      },
+      "groups": [
+        {
+          "group": "Goserelin with chemotherapy",
+          "percent": 88.1
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 78.6
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "Kaplan-Meier curves, 5-year rates, and 95% confidence intervals (CIs) for DFS and OS were estimated (6)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-poems-os-5y",
+      "cohort": "bsurv-poems",
+      "population": "POEMS, premenopausal, hormone receptor-negative, eligible and evaluable",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "location": "Results, five-year survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6657277/",
+        "text": "Five-year OS is 91.7% (95% CI = 84.0% to 95.8%) and 83.1% (95% CI = 74.4% to 89.0%) for the goserelin + chemotherapy and chemotherapy groups, respectively."
+      },
+      "groups": [
+        {
+          "group": "Goserelin with chemotherapy",
+          "percent": 91.7
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 83.1
+        }
+      ],
+      "context": {
+        "location": "Methods",
+        "text": "Kaplan-Meier curves, 5-year rates, and 95% confidence intervals (CIs) for DFS and OS were estimated (6)."
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization"
+    }
+  ],
+  "26720025": [
+    {
+      "id": "bsurv-promise-menses",
+      "cohort": "bsurv-promise",
+      "population": "PROMISE-GIM6, premenopausal, both hormone receptor groups",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Resumption of menstruation",
+      "source": {
+        "section": "abstract",
+        "text": "The 5-year cumulative incidence estimate of menstrual resumption was 72.6% (95% CI, 65.7%-80.3%) among the 148 patients in the LHRHa group and 64.0% (95% CI, 56.2%-72.8%) among the 133 patients in the control group (hazard ratio [HR], 1.28 [95% CI, 0.98-1.68]; P = .07; age-adjusted HR, 1.48 [95% CI, 1.12-1.95]; P = .006)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.12,
+        "upper": 1.95
+      },
+      "group": "Triptorelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "adjustment": "adjusted",
+      "analysis": "post-hoc",
+      "timeOrigin": "not-stated"
+    },
+    {
+      "id": "bsurv-promise-pregnancy-first",
+      "cohort": "bsurv-promise",
+      "population": "PROMISE-GIM6, premenopausal, both hormone receptor groups",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "At least one pregnancy",
+      "source": {
+        "section": "abstract",
+        "text": "Eight pregnancies (5-year cumulative incidence estimate of pregnancy, 2.1% [95% CI, 0.7%-6.3%]) occurred in the LHRHa group and 3 (5-year cumulative incidence estimate of pregnancy, 1.6% [95% CI, 0.4%-6.2%]) in the control group (HR, 2.56 [95% CI, 0.68-9.60]; P = .14; age-adjusted HR, 2.40 [95% CI, 0.62-9.22]; P = .20)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 2.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 9.6
+      },
+      "group": "Triptorelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-promise-dfs-first",
+      "cohort": "bsurv-promise",
+      "population": "PROMISE-GIM6, premenopausal, both hormone receptor groups",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "abstract",
+        "text": "Five-year DFS was 80.5% (95% CI, 73.1%-86.1%) in the LHRHa group and 83.7% (95% CI, 76.1%-89.1%) in the control group (LHRHa vs control: HR, 1.17 [95% CI, 0.72-1.92]; P = .52)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.72,
+        "upper": 1.92
+      },
+      "group": "Triptorelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization"
+    }
+  ],
+  "34850043": [
+    {
+      "id": "bsurv-promise-dfs",
+      "cohort": "bsurv-promise",
+      "population": "PROMISE-GIM6, premenopausal, both hormone receptor groups",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "abstract",
+        "text": "No differences in 12-year DFS (65.7% [95% CI = 57.0% to 73.1%] in the GnRHa arm vs 69.2% [95% CI = 60.3% to 76.5%] in the control arm; HR = 1.16, 95% CI = 0.76 to 1.77) or in 12-year OS (81.2% [95% CI = 73.6% to 86.8%] in the GnRHa arm vs 81.3% [95% CI = 73.1% to 87.2%] in the control arm; HR = 1.17, 95% CI = 0.67 to 2.03) were observed."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.77
+      },
+      "group": "Triptorelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-promise-dfs-first"
+    },
+    {
+      "id": "bsurv-promise-os",
+      "cohort": "bsurv-promise",
+      "population": "PROMISE-GIM6, premenopausal, both hormone receptor groups",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "abstract",
+        "text": "No differences in 12-year DFS (65.7% [95% CI = 57.0% to 73.1%] in the GnRHa arm vs 69.2% [95% CI = 60.3% to 76.5%] in the control arm; HR = 1.16, 95% CI = 0.76 to 1.77) or in 12-year OS (81.2% [95% CI = 73.6% to 86.8%] in the GnRHa arm vs 81.3% [95% CI = 73.1% to 87.2%] in the control arm; HR = 1.17, 95% CI = 0.67 to 2.03) were observed."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 2.03
+      },
+      "group": "Triptorelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-promise-pregnancy",
+      "cohort": "bsurv-promise",
+      "population": "PROMISE-GIM6, premenopausal, both hormone receptor groups",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "At least one pregnancy",
+      "source": {
+        "section": "abstract",
+        "text": "In the GnRHa and control arms, 9 and 4 patients had a posttreatment pregnancy, respectively (HR = 2.14, 95% CI = 0.66 to 6.92)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 2.14,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 6.92
+      },
+      "group": "Triptorelin with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "analysis": "post-hoc",
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-promise-pregnancy-first"
+    }
+  ],
+  "29718793": [
+    {
+      "id": "bsurv-ipd-poi",
+      "cohort": "bsurv-ipd",
+      "population": "Individual participant data from five randomised trials in premenopausal early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Premature ovarian insufficiency",
+      "source": {
+        "section": "abstract",
+        "text": "POI rate was 14.1% in the GnRHa group and 30.9% in the control group (adjusted odds ratio, 0.38; 95% CI, 0.26 to 0.57; P < .001)."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "estimate": 0.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.57
+      },
+      "group": "GnRH agonist with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "bsurv-ipd-pregnancy",
+      "cohort": "bsurv-ipd",
+      "population": "Individual participant data from five randomised trials in premenopausal early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "At least one pregnancy",
+      "source": {
+        "section": "abstract",
+        "text": "A total of 37 (10.3%) patients had at least one post-treatment pregnancy in the GnRHa group and 20 (5.5%) in the control group (incidence rate ratio, 1.83; 95% CI, 1.06 to 3.15; P = .030)."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "estimate": 1.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.06,
+        "upper": 3.15
+      },
+      "group": "GnRH agonist with chemotherapy",
+      "referenceGroup": "Chemotherapy alone"
+    },
+    {
+      "id": "bsurv-ipd-os",
+      "cohort": "bsurv-ipd",
+      "population": "Individual participant data from five randomised trials in premenopausal early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "abstract",
+        "text": "No significant differences in disease-free survival (adjusted hazard ratio, 1.01; 95% CI, 0.72 to 1.42; P = .999) and overall survival (adjusted hazard ratio, 0.67; 95% CI, 0.42 to 1.06; P = .083) were observed between groups."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.06
+      },
+      "group": "GnRH agonist with chemotherapy",
+      "referenceGroup": "Chemotherapy alone",
+      "adjustment": "adjusted",
+      "timeOrigin": "randomization"
+    }
+  ],
+  "37133584": [
+    {
+      "id": "bsurv-positive-3y",
+      "cohort": "bsurv-positive",
+      "population": "POSITIVE, young women with hormone receptor-positive disease attempting pregnancy",
+      "groupBasis": "single-group",
+      "endpoint": "Breast cancer events",
+      "source": {
+        "section": "abstract",
+        "text": "The 3-year incidence of breast cancer events was 8.9% (95% confidence interval [CI], 6.3 to 11.6) in the treatment-interruption group and 9.2% (95% CI, 7.6 to 10.8) in the control cohort."
+      },
+      "groups": [
+        {
+          "group": "Temporary endocrine interruption",
+          "percent": 8.9
+        }
+      ],
+      "externalComparator": {
+        "description": "Matched external SOFT/TEXT controls",
+        "basis": "historical-cohort",
+        "value": 9.2,
+        "unit": "percent"
+      },
+      "estimand": "cumulative-incidence",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "registration"
+    }
+  ],
+  "42214557": [
+    {
+      "id": "bsurv-positive-5y",
+      "cohort": "bsurv-positive",
+      "population": "POSITIVE, young women with hormone receptor-positive disease attempting pregnancy",
+      "groupBasis": "single-group",
+      "endpoint": "Breast cancer events",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 71 months in the POSITIVE cohort and 80 months in the SOFT/TEXT cohort, the 5-year cumulative incidence of BCFI events was 12.3% in POSITIVE and 13.2% in SOFT/TEXT [-0.9% difference, 95% confidence interval (CI) -4.2% to 2.6%]."
+      },
+      "groups": [
+        {
+          "group": "Temporary endocrine interruption",
+          "percent": 12.3
+        }
+      ],
+      "externalComparator": {
+        "description": "Matched external SOFT/TEXT controls",
+        "basis": "historical-cohort",
+        "value": 13.2,
+        "unit": "percent"
+      },
+      "estimand": "cumulative-incidence",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "registration",
+      "supersedes": "bsurv-positive-3y"
+    },
+    {
+      "id": "bsurv-positive-birth",
+      "cohort": "bsurv-positive-fertility",
+      "population": "POSITIVE participants followed for reproductive outcomes",
+      "groupBasis": "single-group",
+      "endpoint": "At least one live birth",
+      "source": {
+        "section": "abstract",
+        "text": "Among 497 women followed for nondisease outcomes, 377 (76%) had ≥1 documented pregnancy on trial, and 343 of 497 (69%) had ≥1 live birth, totaling 440 offspring."
+      },
+      "groups": [
+        {
+          "group": "Temporary endocrine interruption",
+          "percent": 69
+        }
+      ],
+      "assessment": "Updated follow-up",
+      "nAnalysed": 497,
+      "kind": "reported-percentage"
+    }
+  ],
+  "38059899": [
+    {
+      "id": "bsurv-brca-dfs",
+      "cohort": "bsurv-brca",
+      "population": "Young germline BRCA carriers after invasive breast cancer",
+      "groupBasis": "observed-outcome",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "abstract",
+        "text": "No significant difference in disease-free survival was observed between patients with or without a pregnancy after breast cancer (adjusted hazard ratio, 0.99; 95% CI, 0.81-1.20)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 1.2
+      },
+      "group": "Subsequent pregnancy",
+      "referenceGroup": "No subsequent pregnancy",
+      "adjustment": "adjusted",
+      "timeOrigin": "not-stated"
+    }
+  ],
+  "29863451": [
+    {
+      "id": "bsurv-soft-dfs-first",
+      "cohort": "bsurv-soft",
+      "population": "SOFT, premenopausal hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "abstract",
+        "text": "In SOFT, the 8-year disease-free survival rate was 78.9% with tamoxifen alone, 83.2% with tamoxifen plus ovarian suppression, and 85.9% with exemestane plus ovarian suppression (P=0.009 for tamoxifen alone vs. tamoxifen plus ovarian suppression)."
+      },
+      "groups": [
+        {
+          "group": "Tamoxifen with ovarian suppression",
+          "percent": 83.2
+        },
+        {
+          "group": "Tamoxifen alone",
+          "percent": 78.9
+        }
+      ],
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 8,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-combined-dfs-first",
+      "cohort": "bsurv-combined",
+      "population": "Combined TEXT and SOFT, premenopausal hormone receptor-positive disease, both arms with ovarian suppression",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "full-text",
+        "location": "Results, combined analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6193457/",
+        "text": "The 8-year diseasefree survival rate was 86.8% among patients assigned to receive exemestane plus ovarian suppression and 82.8% among those assigned to receive tamoxifen plus ovarian suppression, a difference of 4.0 percentage points (hazard ratio for recurrence, a second invasive cancer, or death, 0.77; 95% CI, 0.67 to 0.90; P<0.001)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.9
+      },
+      "group": "Exemestane with ovarian suppression",
+      "referenceGroup": "Tamoxifen with ovarian suppression",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-combined-os-first",
+      "cohort": "bsurv-combined",
+      "population": "Combined TEXT and SOFT, premenopausal hormone receptor-positive disease, both arms with ovarian suppression",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "full-text",
+        "location": "Results, combined analysis",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6193457/",
+        "text": "The rate of overall survival at 8 years was 93.4% among patients assigned to receive exemestane plus ovarian suppression and 93.3% among those assigned to receive tamoxifen plus ovarian suppression (hazard ratio for death, 0.98; 95% CI, 0.79 to 1.22; P = 0.84)"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.79,
+        "upper": 1.22
+      },
+      "group": "Exemestane with ovarian suppression",
+      "referenceGroup": "Tamoxifen with ovarian suppression",
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "bsurv-combined-toxicity",
+      "cohort": "bsurv-combined-safety",
+      "population": "SOFT and TEXT participants who started assigned ovarian suppression regimens",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Targeted grade 3 or higher adverse events",
+      "source": {
+        "section": "full-text",
+        "location": "Treatment and adverse events",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6193457/",
+        "text": "Targeted adverse events of grade 3 or higher were reported in 24.6% of the tamoxifen group in SOFT, 31.0% of the combined tamoxifen–ovarian suppression group, and 32.3% of the combined exemestane–ovarian suppression group (Table 2)."
+      },
+      "groups": [
+        {
+          "group": "Exemestane with ovarian suppression",
+          "percent": 32.3
+        },
+        {
+          "group": "Tamoxifen with ovarian suppression",
+          "percent": 31
+        }
+      ],
+      "assessment": "During treatment",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "kind": "reported-percentage"
+    }
+  ],
+  "36493334": [
+    {
+      "id": "bsurv-soft-dfs",
+      "cohort": "bsurv-soft",
+      "population": "SOFT, premenopausal hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "abstract",
+        "text": "DFS remained significantly improved with tamoxifen plus OFS versus tamoxifen (hazard ratio, 0.82; 95% CI, 0.69 to 0.98) with a 12-year DFS of 71.9% with tamoxifen, 76.1% with tamoxifen plus OFS, and 79.0% with exemestane plus OFS."
+      },
+      "groups": [
+        {
+          "group": "Tamoxifen with ovarian suppression",
+          "percent": 76.1
+        },
+        {
+          "group": "Tamoxifen alone",
+          "percent": 71.9
+        }
+      ],
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 12,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-soft-dfs-first"
+    },
+    {
+      "id": "bsurv-soft-os",
+      "cohort": "bsurv-soft",
+      "population": "SOFT, premenopausal hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "abstract",
+        "text": "OS was improved with tamoxifen plus OFS versus tamoxifen (hazard ratio, 0.78; 95% CI, 0.60 to 1.01) and was 86.8% with tamoxifen, 89.0% with tamoxifen plus OFS, and 89.4% with exemestane plus OFS at 12 years."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.01
+      },
+      "group": "Tamoxifen with ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "timeOrigin": "randomization"
+    }
+  ],
+  "36521078": [
+    {
+      "id": "bsurv-combined-dfs",
+      "cohort": "bsurv-combined",
+      "population": "Combined TEXT and SOFT, premenopausal hormone receptor-positive disease, both arms with ovarian suppression",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Disease-free survival",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat (ITT) population, the 12-year DFS (4.6% absolute improvement, hazard ratio [HR], 0.79; 95% CI, 0.70 to 0.90; P < .001) and DRFI (1.8% absolute improvement, HR, 0.83; 95% CI, 0.70 to 0.98; P = .03), but not overall survival (90.1% v 89.1%, HR, 0.93; 95% CI, 0.78 to 1.11), continued to be significantly improved for patients assigned exemestane + OFS over tamoxifen + OFS."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 0.9
+      },
+      "group": "Exemestane with ovarian suppression",
+      "referenceGroup": "Tamoxifen with ovarian suppression",
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-combined-dfs-first"
+    },
+    {
+      "id": "bsurv-combined-os",
+      "cohort": "bsurv-combined",
+      "population": "Combined TEXT and SOFT, premenopausal hormone receptor-positive disease, both arms with ovarian suppression",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "abstract",
+        "text": "In the intention-to-treat (ITT) population, the 12-year DFS (4.6% absolute improvement, hazard ratio [HR], 0.79; 95% CI, 0.70 to 0.90; P < .001) and DRFI (1.8% absolute improvement, HR, 0.83; 95% CI, 0.70 to 0.98; P = .03), but not overall survival (90.1% v 89.1%, HR, 0.93; 95% CI, 0.78 to 1.11), continued to be significantly improved for patients assigned exemestane + OFS over tamoxifen + OFS."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 1.11
+      },
+      "group": "Exemestane with ovarian suppression",
+      "referenceGroup": "Tamoxifen with ovarian suppression",
+      "timeOrigin": "randomization",
+      "supersedes": "bsurv-combined-os-first"
+    }
+  ],
+  "42229584": [
+    {
+      "id": "bsurv-soft-bcfi",
+      "cohort": "bsurv-soft",
+      "population": "SOFT, premenopausal hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Breast cancer-free interval",
+      "source": {
+        "section": "abstract",
+        "text": "In SOFT, escalating endocrine therapy (ET) continued to reduce recurrence with 15-year BCFI of 78.6% for E+OFS, 75.7% for T+OFS, and 72.1% for T (T+OFS versus T: HR 0.82, 95% CI, 0.69-0.98, P = 0.03)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 0.98
+      },
+      "group": "Tamoxifen with ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "timeOrigin": "randomization"
+    }
+  ],
+  "8182811": [
+    {
+      "id": "bsurv-givio-deaths",
+      "cohort": "bsurv-givio",
+      "population": "GIVIO, treated stage I to III breast cancer",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Deaths during follow-up",
+      "source": {
+        "section": "abstract",
+        "text": "At a median follow-up of 71 months, no difference was apparent in overall survival with 132 deaths (20%) in the intensive group and 122 deaths (18%) in the control group."
+      },
+      "groups": [
+        {
+          "group": "Intensive surveillance",
+          "percent": 20
+        },
+        {
+          "group": "Clinical visits and mammography",
+          "percent": 18
+        }
+      ],
+      "assessment": "Median follow-up of 71 months",
+      "kind": "reported-percentage"
+    }
+  ],
+  "7848404": [
+    {
+      "id": "bsurv-del-turco-5y",
+      "cohort": "bsurv-del-turco",
+      "population": "Italian randomised trial of chest radiographs and bone scans after surgery",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Overall mortality",
+      "source": {
+        "section": "abstract",
+        "text": "No difference in 5-year overall mortality (18.6% vs 19.5%) was observed between the two follow-up groups."
+      },
+      "groups": [
+        {
+          "group": "Intensive surveillance",
+          "percent": 18.6
+        },
+        {
+          "group": "Clinical visits and mammography",
+          "percent": 19.5
+        }
+      ],
+      "estimand": "cumulative-incidence",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated"
+    }
+  ],
+  "29052503": [
+    {
+      "id": "bsurv-palli-10y",
+      "cohort": "bsurv-del-turco",
+      "population": "Italian randomised trial of chest radiographs and bone scans after surgery",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Ten-year overall mortality",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Palli 1999 (reference 38), also Table 2",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/",
+        "text": "10-year overall mortality: one trial [38], that compared intensive vs. standard follow-up in 1243 women, found a RR = 1.05 (95%CI: 0.90 to 1.22)."
+      },
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 1.22
+      },
+      "group": "Intensive surveillance",
+      "referenceGroup": "Clinical visits and mammography",
+      "supersedes": "bsurv-del-turco-5y"
+    }
+  ],
+  "27230946": [
+    {
+      "id": "bsurv-cochrane-os",
+      "cohort": "bsurv-follow-up",
+      "population": "GIVIO and Rosselli Del Turco pooled by Cochrane",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Overall survival",
+      "source": {
+        "section": "abstract",
+        "text": "Two trials involving 2563 women compared follow-up based on clinical visits and mammography with a more intensive scheme including radiological and laboratory tests. After pooling the data, no significant differences in overall survival (hazard ratio (HR) 0.98, 95% confidence interval (CI) 0.84 to 1.15, two studies, 2563 participants, high-quality evidence), or disease-free survival (HR 0.84, 95% CI 0.71 to 1.00, two studies, 2563 participants, low-quality evidence) emerged."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 1.15
+      },
+      "group": "Clinical visits and mammography",
+      "referenceGroup": "Intensive surveillance",
+      "timeOrigin": "not-stated"
+    }
+  ],
+  "31161975": [
+    {
+      "id": "bsurv-mri-detection",
+      "cohort": "bsurv-bcsc",
+      "population": "Breast Cancer Surveillance Consortium, surveillance examinations after stage 0 to III disease",
+      "groupBasis": "received-treatment",
+      "endpoint": "Detection of second breast cancers",
+      "source": {
+        "section": "abstract",
+        "text": "In multivariable models, breast MRI was associated with higher biopsy rate (odds ratio [OR], 2.2; 95% CI: 1.9, 2.7; P < .001) and cancer detection rate (OR, 1.7; 95% CI: 1.1, 2.7; P = .03) than mammography alone. However, there were no differences in sensitivity (OR, 1.1; 95% CI: 0.4, 2.9; P = .84) or interval cancer rate (OR, 1.1; 95% CI: 0.6, 2.2; P = .70)."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "estimate": 1.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.1,
+        "upper": 2.7
+      },
+      "group": "Breast MRI",
+      "referenceGroup": "Mammography alone",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "bsurv-mri-sensitivity",
+      "cohort": "bsurv-bcsc",
+      "population": "Breast Cancer Surveillance Consortium, surveillance examinations after stage 0 to III disease",
+      "groupBasis": "received-treatment",
+      "endpoint": "Sensitivity for second breast cancers",
+      "source": {
+        "section": "abstract",
+        "text": "In multivariable models, breast MRI was associated with higher biopsy rate (odds ratio [OR], 2.2; 95% CI: 1.9, 2.7; P < .001) and cancer detection rate (OR, 1.7; 95% CI: 1.1, 2.7; P = .03) than mammography alone. However, there were no differences in sensitivity (OR, 1.1; 95% CI: 0.4, 2.9; P = .84) or interval cancer rate (OR, 1.1; 95% CI: 0.6, 2.2; P = .70)."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 2.9
+      },
+      "group": "Breast MRI",
+      "referenceGroup": "Mammography alone",
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "bsurv-mri-biopsy",
+      "cohort": "bsurv-bcsc",
+      "population": "Breast Cancer Surveillance Consortium, surveillance examinations after stage 0 to III disease",
+      "groupBasis": "received-treatment",
+      "endpoint": "Biopsy rate",
+      "source": {
+        "section": "abstract",
+        "text": "In multivariable models, breast MRI was associated with higher biopsy rate (odds ratio [OR], 2.2; 95% CI: 1.9, 2.7; P < .001) and cancer detection rate (OR, 1.7; 95% CI: 1.1, 2.7; P = .03) than mammography alone. However, there were no differences in sensitivity (OR, 1.1; 95% CI: 0.4, 2.9; P = .84) or interval cancer rate (OR, 1.1; 95% CI: 0.6, 2.2; P = .70)."
+      },
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "estimate": 2.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.9,
+        "upper": 2.7
+      },
+      "group": "Breast MRI",
+      "referenceGroup": "Mammography alone",
+      "adjustment": "adjusted"
+    }
+  ]
+}

@@ -41,6 +41,7 @@ const dimensions = [
   "myelomaSetting", "myelomaTransplant", "myelomaAge", "myelomaFrailty", "priorMyelomaLines",
   "lenalidomideRefractory", "myelomaExposure", "lastRegimenRefractory", "priorBcma",
   "menopausalStatus", "fertilityGoal", "surveillanceContext",
+  "renalFunction", "cardiacFunction", "baselineNeuropathy", "priorIld", "specimenSource", "pdl1Assay",
 ];
 
 /** Exhaustive quantity dimensions whose full-domain restriction equals leaving the dimension open. */
@@ -267,4 +268,27 @@ export function minimizeMissing(input: MinimizeInput): string[] {
     if (decidesAlways(rest, input, candidates)) kept = rest;
   }
   return kept;
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+
+/**
+ * Mirror of `readDimensions` and `unreadFactsFor` in patient-safety.ts, for the browser: the dimensions a patient
+ * states that no option branch and not the model's own situation restricts, once declared implications are applied
+ * (a pancreatic stage is read by a model that reads resectability). A full-domain restriction of an exhaustive dimension
+ * states nothing and is not reported. In schema order.
+ */
+export function unreadDimensionsLite(
+  optionBranches: readonly (readonly SituationLite[])[],
+  modelSituation: SituationLite | undefined,
+  patient: SituationLite,
+  cancerParents?: ReadonlyMap<string, string>,
+): string[] {
+  const read = new Set<string>();
+  for (const s of [...(modelSituation ? [modelSituation] : []), ...optionBranches.flat()]) {
+    const n = normalizeLite(s, cancerParents);
+    for (const d of dimensions) if (n[d]) read.add(d);
+  }
+  const stated = normalizeLite(patient, cancerParents);
+  return dimensions.filter(d => Array.isArray(patient[d]) && (patient[d] as readonly string[]).length > 0 && stated[d] && !read.has(d));
 }

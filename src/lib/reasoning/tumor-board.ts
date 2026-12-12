@@ -1,6 +1,7 @@
 import type { ArgumentGraph } from "./argument";
 import { evaluateDecision, type DecisionModel, type DecisionOption, type EvaluationContext, type OptionEvaluation, type PriorLine } from "./decision";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
+import { contraindicationAlertsFor, excludedOptions, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact } from "./patient-safety";
 import { GRADE_TIERS, compareOptions, type GradeTier, type OptionComparison } from "./reasoner";
 import {
   DIMENSIONS, DIMENSION_IMPLICATIONS, DIMENSION_NAMES, cancerAncestors, cancerRelation, type AtomicValues, type Dimension, type Situation,
@@ -42,6 +43,15 @@ export { minimalMissingDimensions } from "./decision";
  *                       rejected: nothing is ranked, nothing is pending, and the conflicts are the answer.
  *   rechallenge         options that re-use a drug, or a drug of the same class, the patient has had
  *                       (`rechallengeWarnings`).
+ *   contraindicated     options the evidence leaves open or pending but a stated patient fact rules out or puts on hold
+ *                       (patient-safety.ts: a checkpoint inhibitor for a patient ineligible for one, cisplatin below a
+ *                       creatinine clearance of 60, an intensive regimen for a patient stated unfit). They are taken out
+ *                       of the strata and out of what is pending, with the reasons and the facts behind them. Their
+ *                       verdict is untouched: it is what the evidence says, and a contraindication does not change that.
+ *   safetyWarnings      cautions that leave an option where it is: neuropathy, a negative plasma ctDNA result standing
+ *                       in for a tissue test, a PD-L1 assay, a fitness the model does not read.
+ *   unreadFacts         every fact the patient states that no option of the model is written on, always returned, so
+ *                       that no supplied fact is silently dropped (`unreadFactsFor`).
  *
  * Nothing here estimates a benefit, and nothing orders two options because their trials reported different numbers:
  * that would be a cross-trial comparison. The board's order is only what the head-to-head evidence orders.
@@ -263,7 +273,12 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
   /** Atomic criteria and prior-line rules, judged with the atoms and prior lines given (`optionCriteria`). */
   criteria: OptionEvaluation["criteria"];
   rechallenge: RechallengeWarning[];
+  /** Safety alerts on this option (patient-safety.ts). One of severity contraindicated or hold takes it out of the ranking. */
+  safety: SafetyAlert[];
 };
+
+/** An option the evidence leaves open or pending, excluded by a patient fact; `verdict` is still the evidence's. */
+export type BoardContraindicated = ContraindicatedOption & { verdict: BoardVerdict };
 
 export type BoardPending = { option: string; missing: Dimension[]; missingPrior: string[]; missingCriteria: string[] };
 
@@ -285,6 +300,12 @@ export type BoardComparison = {
   rejected: boolean;
   prerequisiteUnmet: string[];
   rechallenge: RechallengeWarning[];
+  /** Options a stated patient fact rules out or puts on hold; never in `strata` or `pending`. */
+  contraindicated: BoardContraindicated[];
+  /** Safety alerts of severity warning on options the board still ranks or holds pending. */
+  safetyWarnings: SafetyAlert[];
+  /** Facts the patient states that no option of the model is written on. Returned even when the situation is rejected. */
+  unreadFacts: UnreadFact[];
 };
 
 export type BoardOptions = {
@@ -336,14 +357,20 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
   const conflicts = situationConflicts(patient, g.cancerParents);
   const historyKnown = opts.priorDrugs !== undefined || opts.priorLines !== undefined;
   const given = historyKnown ? new Set([...(opts.priorDrugs ?? []), ...(opts.priorLines ?? []).flatMap(l => (l.drug ? [l.drug] : []))]) : undefined;
+  const unreadFacts = unreadFactsFor(model, patient, g.cancerParents);
   if (conflicts.length) {
-    return { model: model.id, options: [], strata: [], comparable: [], headToHead: [], pending: [], nextTests: [], coverage: "none", conflicts, rejected: true, prerequisiteUnmet: [], rechallenge: [] };
+    return {
+      model: model.id, options: [], strata: [], comparable: [], headToHead: [], pending: [], nextTests: [], coverage: "none", conflicts, rejected: true,
+      prerequisiteUnmet: [], rechallenge: [], contraindicated: [], safetyWarnings: [], unreadFacts,
+    };
   }
   const base = compareOptions(g, model, patient);
   // A prior-line rule needs lines; drugs alone are lines of unknown outcome, which meet only a rule asking for any.
   const lines: EvaluationContext["priorLines"] = opts.priorLines ?? (opts.priorDrugs ? opts.priorDrugs.map(drug => ({ drug, outcome: "ongoing" as const })) : undefined);
   const evaluated = new Map(evaluateDecision(g, model, patient, { atoms: opts.atoms, priorLines: lines }).map(o => [o.id, o]));
   const modelOptions = new Map(model.options.map(o => [o.id, o]));
+  const alerts = contraindicationAlertsFor(g, model, patient, [...evaluated.values()]);
+  const excluded = new Map(excludedOptions(alerts).map(c => [c.option, c]));
 
   const options: BoardOption[] = base.options.map(b => {
     const ev = evaluated.get(b.id)!;
@@ -370,12 +397,15 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     const open = OPEN.includes(verdict) || verdict === "undetermined";
     const rechallenge = historyKnown && open ? rechallengeWarnings(g, model, opt, opts.priorDrugs ?? [], opts.priorLines ?? [], opts.treatmentFreeInterval) : [];
     return {
-      ...b, applies: OPEN.includes(verdict), eligibility: ev.eligibility, missingDimensions: ev.situationEligibility === "undetermined" ? ev.missingDimensions : [],
-      verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge,
+      ...b, applies: OPEN.includes(verdict) && !excluded.has(b.id), eligibility: ev.eligibility, missingDimensions: ev.situationEligibility === "undetermined" ? ev.missingDimensions : [],
+      verdict, dominatedBy: [], prerequisites, criteria: [...otherCriteria, ...classRules], rechallenge, safety: alerts.filter(a => a.option === b.id),
     };
   });
 
-  const available = options.filter(o => OPEN.includes(o.verdict));
+  // A contraindication takes an option the evidence leaves open or pending out of both; one already out stays as it was.
+  const safetyExcluded = (o: BoardOption) => excluded.has(o.id) && (OPEN.includes(o.verdict) || o.verdict === "undetermined");
+  const contraindicated: BoardContraindicated[] = options.filter(safetyExcluded).map(o => ({ ...excluded.get(o.id)!, verdict: o.verdict }));
+  const available = options.filter(o => OPEN.includes(o.verdict) && !safetyExcluded(o));
   const pairClaims = new Map(base.pairs.filter(p => p.relation === "head-to-head").flatMap(p => [[`${p.a}\u0000${p.b}`, p.claims], [`${p.b}\u0000${p.a}`, p.claims]]));
   const beats = new Map<string, Set<string>>();
   const comparable: BoardComparison["comparable"] = [];
@@ -401,7 +431,7 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
     .sort((x, y) => byId(x.a, y.a) || byId(x.b, y.b));
   const strata = layer(available.map(o => o.id), beats);
 
-  const pending: BoardPending[] = options.filter(o => o.verdict === "undetermined").map(o => ({
+  const pending: BoardPending[] = options.filter(o => o.verdict === "undetermined" && !safetyExcluded(o)).map(o => ({
     option: o.id,
     missing: o.missingDimensions,
     missingPrior: o.prerequisites.filter(p => p.status === "unknown").map(p => p.drug)
@@ -413,13 +443,30 @@ export function compareOptionsForBoard(g: ArgumentGraph, model: DecisionModel, p
   const nextTests = [...resolves].map(([dimension, ids]) => ({ dimension, resolves: ids.sort(byId) }))
     .sort((a, b) => b.resolves.length - a.resolves.length || DIMENSION_NAMES.indexOf(a.dimension) - DIMENSION_NAMES.indexOf(b.dimension));
 
+  const openOrPending = new Set([...available.map(o => o.id), ...pending.map(p => p.option)]);
   return {
     model: model.id, options, strata, comparable, headToHead, pending, nextTests,
     coverage: available.length === 0 && pending.length === 0 ? "none" : pending.length ? "partial" : "full",
     conflicts, rejected: false,
     prerequisiteUnmet: options.filter(o => o.verdict === "prerequisite-unmet").map(o => o.id).sort(byId),
     rechallenge: options.flatMap(o => o.rechallenge),
+    contraindicated,
+    safetyWarnings: options.filter(o => openOrPending.has(o.id)).flatMap(o => o.safety.filter(a => a.severity === "warning")),
+    unreadFacts,
   };
+}
+
+/** A board's answer with the options it would put first: the top stratum, once contraindicated options are taken out. */
+export type TumorBoardAssessment = BoardComparison & { topOptions: string[] };
+
+/**
+ * The tumor board's assessment of one patient: `compareOptionsForBoard`, with `topOptions` the top stratum. A
+ * contraindicated option is never among them, and every fact the patient gave is either read by the model or listed in
+ * `unreadFacts`.
+ */
+export function tumorBoard(g: ArgumentGraph, model: DecisionModel, patient: Situation, opts: BoardOptions = {}): TumorBoardAssessment {
+  const b = compareOptionsForBoard(g, model, patient, opts);
+  return { ...b, topOptions: [...(b.strata[0] ?? [])] };
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -439,7 +486,7 @@ export type TrajectoryStep = {
 export type TrajectoryIssue = {
   step: number;
   kind: "unknown-option" | "situation-conflict" | "derived-contradiction" | "state-regression" | "cancer-change"
-    | "ineligible" | "prerequisite-unmet" | "undetermined" | "prior-exposure";
+    | "ineligible" | "prerequisite-unmet" | "undetermined" | "prior-exposure" | "contraindicated" | "safety-warning";
   severity: "error" | "warning";
   detail: string;
 };
@@ -551,6 +598,9 @@ export function validateTrajectory(g: ArgumentGraph, steps: readonly TrajectoryS
         if (bo.verdict === "ineligible") add("ineligible", "error", `${s.option} does not apply: ${bo.eligibilityGaps.map(x => `${x.dimension} (${x.kind})`).join(", ") || "a criterion rules it out"}`);
         if (bo.verdict === "prerequisite-unmet") add("prerequisite-unmet", "error", bo.prerequisites.filter(p => p.status === "unmet").map(p => p.detail).concat(bo.criteria.filter(c => c.kind === "requires-prior-line" && c.eligibility === "ineligible").map(c => c.detail)).join("; "));
         if (bo.verdict === "undetermined") add("undetermined", "warning", `${s.option} turns on ${bo.missingDimensions.join(", ") || "what is not yet known"}`);
+        const ci = board!.contraindicated.find(c => c.option === s.option);
+        if (ci) add("contraindicated", "error", `${s.option} is ${ci.severity === "hold" ? "on hold" : "contraindicated"}: ${ci.reasons.map(r => r.detail).join("; ")}`);
+        for (const w of bo.safety.filter(a => a.severity === "warning")) add("safety-warning", "warning", w.detail);
         const last = given.filter(x => x.step === i - 1).map(x => x.drug);
         const earlier = given.filter(x => x.step !== i - 1 && !last.includes(x.drug)).map(x => x.drug);
         const warnings = bo.verdict === "ineligible" || bo.verdict === "prerequisite-unmet" ? [] : [

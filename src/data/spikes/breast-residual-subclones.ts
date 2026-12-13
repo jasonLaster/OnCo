@@ -472,12 +472,18 @@ const papers: PaperInput[] = [
     links: ref("Turner et al., Lancet Oncol 2026 (SERENA-6 extended analysis)", "10.1016/S1470-2045(26)00287-1", "42442380") }),
 
   p({ id: P.my6349Jci, name: "68Ga-MY6349 PET/CT imaging to assess Trop2 expression in multiple types of cancer",
-    tldr: "A new PET scan for the TROP2 protein matched what biopsies showed across 15 kinds of cancer, and showed that TROP2 levels vary between one tumour deposit and the next.",
+    tldr: "A study of 90 people found that the TROP2 PET signal could vary between tumours in the same person. Researchers compared scan uptake with TROP2 staining in 21 biopsy specimens.",
     summary: "A prospective investigator-initiated study enrolled 90 patients with 15 cancer types for 68Ga-MY6349 PET/CT; 78 also had 18F-FDG PET/CT and 12 with prostate cancer had 68Ga-PSMA-11 PET/CT. Tumour uptake was generally high but heterogeneous across lesions, patients and cancer types, and Trop2 expression by immunohistochemistry correlated closely with uptake at primary and metastatic sites. Uptake was higher than with FDG in breast (maximum standardised uptake value 7.2 against 5.4), prostate (9.2 against 3.0) and thyroid cancer (8.5 against 3.7), all p < 0.001.",
     journal: "Journal of Clinical Investigation", year: 2024, doi: "10.1172/jci185408", pmid: "39509246", authors: "Chen H, Zhao L, Pang Y, et al.", paperType: "observational", participants: 90,
+    cohorts: [
+      { name: "MY6349 PET/CT across 15 cancer types", role: "study-cohort", n: 90, unit: "patients",
+        subgroups: [{ label: "Paired FDG scans", n: 78 }, { label: "Paired PSMA scans in prostate cancer", n: 12 }] },
+      { name: "TROP2 staining compared with scan uptake", role: "reanalysis", n: 21, unit: "specimens",
+        subgroups: [{ label: "Primary tumours", n: 12 }, { label: "Metastatic lesions", n: 9 }] },
+    ],
     findings: ["Uptake correlated with Trop2 immunohistochemistry at primary and metastatic sites.", "Breast cancer SUVmax 7.2 vs 5.4 with FDG (p < 0.001)."],
-    whatItMeans: "TROP2 can be mapped across the whole body without a biopsy, and the map shows it is not the same everywhere in one person.",
-    caveats: ["Single-centre, mixed cancers.", "Whether uptake predicts response to TROP2 drugs was not tested."],
+    whatItMeans: "The scan can show differences between tumour sites that a biopsy from one site could miss.",
+    caveats: ["This was a single-centre study. The 21 biopsy specimens do not tell us how many different people contributed tissue.", "Whether uptake predicts response to TROP2 drugs was not tested."],
     drugs: ["ga68-my6349"], trials: ["nct06188468"], targets: ["trop2"], cancers: ["breast-cancer"], technologies: ["trop2-pet", "pet"], sections: ["imaging"],
     links: ref("Chen et al., J Clin Invest 2024", "10.1172/jci185408", "39509246") }),
 

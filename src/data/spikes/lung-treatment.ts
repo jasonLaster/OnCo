@@ -281,8 +281,13 @@ const lungTrialSupplements: SpikeSupplement[] = [
     trials: ["neotorch", "nct04025879", "nct03800134", "keynote-671"] },
 
   { id: "nct03093116", aka: ["TRIDENT-1"], yearReported: 2024,
-    result: "Repotrectinib produced responses in 79 percent of ROS1 inhibitor-naive patients (median progression-free survival 35.7 months) and 38 percent after one ROS1 inhibitor, including 59 percent of those with the G2032R solvent-front mutation.",
-    notes: ["In the registrational phase 1-2 TRIDENT-1 trial, the recommended dose was 160 mg daily for 14 days then 160 mg twice daily. Response occurred in 56 of 71 ROS1 inhibitor-naive patients with ROS1 fusion-positive non-small-cell lung cancer (79 percent, 95 percent confidence interval 68 to 88), with median duration of response 34.1 months and median progression-free survival 35.7 months; in 21 of 56 patients who had had one ROS1 inhibitor and no chemotherapy (38 percent, 25 to 52), median duration of response was 14.8 months and progression-free survival 9.0 months; and in 10 of 17 patients with ROS1 G2032R (59 percent, 33 to 82). Among 426 patients treated at the phase 2 dose the commonest treatment-related events were dizziness (58 percent), dysgeusia (50 percent) and paraesthesia (30 percent), with 3 percent discontinuing (New England Journal of Medicine 2024)."],
+    result: "In ROS1-positive lung cancer, 56 of 71 people (79 percent) responded to repotrectinib without prior ROS1 inhibition. This group included people who had received chemotherapy. After one ROS1 inhibitor and no chemotherapy, 21 of 56 (38 percent) responded.",
+    notes: [
+      "Among people who had never taken a ROS1 inhibitor, the 95 percent confidence interval for response was 68 to 88 percent. Median response duration was 34.1 months and median progression-free survival was 35.7 months. Among the 51 who had also never received chemotherapy, 82 percent responded.",
+      "After one ROS1 inhibitor without chemotherapy, the 95 percent confidence interval for response was 25 to 52 percent. Median response duration was 14.8 months and median progression-free survival was 9.0 months.",
+      "Across all three groups with prior ROS1 inhibitor treatment, 10 of 17 people with the ROS1 G2032R mutation responded (59 percent, 95 percent confidence interval 33 to 82).",
+      "The phase 2 dose was 160 mg daily for 14 days then 160 mg twice daily. Among 426 patients treated at this dose, the most common treatment-related effects were dizziness (58 percent), changes in taste (50 percent) and tingling or numbness (30 percent). Three percent stopped treatment because of side effects.",
+    ],
     links: [doi("TRIDENT-1 (New England Journal of Medicine 2024)", "10.1056/NEJMoa2302299")],
     trials: ["profile-1001-ros1", "nct02568267"] },
 

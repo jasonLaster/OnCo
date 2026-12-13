@@ -424,15 +424,15 @@ describe("probe 10: the regulatory chain", () => {
       "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
       "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
       "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
-      "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30",
-      "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
+      "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
+      "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
     expect(replay.transitions[2]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });
     expect(replay.transitions[1]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-09-30", to: "active-label" });
     expect(replay.affectedClaims).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedClaims))].sort());
     expect(replay.affectedToolCards).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedToolCards))].sort());
-    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[2] ? "withdrawn" : recordId === "nice-htg786-2026-11-12" ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
+    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[2] ? "withdrawn" : ["nice-htg786-2026-11-12", "nice-ta1213-2026-12-03"].includes(recordId) ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
@@ -445,7 +445,7 @@ describe("probe 10: the regulatory chain", () => {
     expect(us.status).toBe("active-label");
     expect(derivedImpact(registry, paxene)).toMatchObject({ claims: ["ks-reg-eu-paxene-withdrawn"], cards: [] });
     expect(derivedImpact(registry, us)).toMatchObject({
-      claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel", "tet-reg-us-paclitaxel", "vul-reg-us-paclitaxel"],
+      claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel", "pscc-reg-us-paclitaxel", "tet-reg-us-paclitaxel", "tgct-reg-us-paclitaxel", "vul-reg-us-paclitaxel"],
       cards: ["kaposi-sarcoma-decision#ks-art-paclitaxel"],
     });
   });
@@ -488,6 +488,32 @@ describe("probe 10: the regulatory chain", () => {
     }
   });
 
+  it("keeps penile MSI-H and TMB-H indications separate from each other and from site-specific European guidance", () => {
+    const penile = (id: string) => derivedImpact(registry, byId.get(id)!).claims.filter(c => c.startsWith("pscc-"));
+    const msi = "pscc-reg-us-pembrolizumab-msi-h", tmb = "pscc-reg-us-pembrolizumab-tmb-h";
+    expect(penile("fda-keytruda-label-2026-10-16")).toEqual([msi, tmb]);
+    expect(registry.claimsById.get(msi)!.evidence[0]!.quote!.text).toContain("microsatellite instability-high");
+    expect(registry.claimsById.get(tmb)!.evidence[0]!.quote!.text).toContain("≥13 mutations/megabase");
+    expect(penile("ema-keytruda-epar")).toEqual(["pscc-reg-eu-pembrolizumab-msi-h"]);
+    expect(penile("nice-ta914-2023-09-20")).toEqual(["pscc-reg-nice-pembrolizumab-msi-h"]);
+  });
+
+  it("replays the two NICE retifanlimab decisions independently by line of treatment", () => {
+    const records = [byId.get("nice-gid-ta10698-2022-12-21")!, byId.get("nice-ta1213-2026-12-03")!];
+    expect(replayRegulatoryAsOf(records, "2022-12-20", TODAY).transitions).toMatchObject([
+      { date: "2022-12-21", kind: "terminated", affectedClaims: ["anal-reg-nice-retifanlimab-after-platinum"] },
+      { date: "2026-12-03", kind: "published", to: "optimized", affectedClaims: ["anal-reg-nice-retifanlimab-first-line"] },
+    ]);
+  });
+
+  it("links both grade 2 gliomas to TA1147 and keeps the osteosarcoma appraisal separate from denosumab", () => {
+    expect(derivedImpact(registry, byId.get("nice-ta1147-2026-04-29")!).claims).toEqual([
+      "idhg-reg-nice-vorasidenib-astrocytoma", "idhg-reg-nice-vorasidenib-oligodendroglioma",
+    ]);
+    expect(derivedImpact(registry, byId.get("nice-ta235-2011-10-26")!).claims).toEqual(["bone-reg-nice-mifamurtide"]);
+    expect(derivedImpact(registry, byId.get("nice-ta265-2012-10-24")!).claims).toEqual(["bone-reg-nice-denosumab-metastases"]);
+  });
+
   it("replays the PCNSL approval and label separately without attributing either to an ibrutinib card", () => {
     const day = replayRegulatoryAsOf(REGULATORY_RECORDS, "2026-12-02", "2026-12-03");
     const tirabrutinib = day.transitions.filter(t => t.recordId === "fda-tirabrutinib-2026-12-03" || t.recordId === "fda-velexbru-label-2026-12-03");
@@ -512,6 +538,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-beleodaq-label-2025-04-07:published:certain",
       "fda-pomalyst-label-2025-02-26:published:certain", "fda-vinblastine-label-2025-04-15:published:certain",
       "fda-panretin-label-2025-11-25:published:certain",
+      "nice-ta1034-2025-01-22:published:certain", "fda-dexrazoxane-label-2025-08-01:published:certain", "fda-pedmark-label-2025-10-27:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

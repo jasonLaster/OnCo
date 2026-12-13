@@ -9,9 +9,6 @@ const brain = slice([
   { id: "p37-lgg-itt", n: 497, description: "SIOP-LGG 2004, children without neurofibromatosis type 1 randomised to standard or intensified induction" },
   { id: "p37-lgg-scans", containedIn: "p37-lgg-itt", description: "Children with scans available for the scheduled response assessment" },
   { id: "p37-lgg-induction", containedIn: "p37-lgg-itt", description: "Children with detailed induction treatment records" },
-  { id: "p37-bio-itt", trial: "biomede", n: 233, description: "BIOMEDE participants randomised across the biomarker-defined subtrials" },
-  { id: "p37-bio-pair", trial: "biomede", containedIn: "p37-bio-itt", description: "Participants eligible for the randomised comparison of everolimus and dasatinib" },
-  { id: "p37-bio-profile", trial: "biomede", containedIn: "p37-bio-pair", description: "Participants with biological evaluation for the exploratory comparison of everolimus and dasatinib" },
 ]);
 const prevention = slice([
   { id: "p37-ibis-itt", trial: "ibis-i", n: 7154, description: "Eligible women in the long-term IBIS-I prevention analysis, excluding prior breast cancer" },
@@ -62,18 +59,6 @@ function report(slice: SliceAddition, prefix: string, situation: Situation, cont
 const lgg = report(brain, "lgg", { cancer: "paediatric-low-grade-glioma" }, {
   intervention: ["vincristine", "carboplatin", "etoposide"], comparator: ["vincristine", "carboplatin"], comparatorKind: "active",
   regimen: "Adding etoposide to vincristine and carboplatin during induction in children without neurofibromatosis type 1",
-});
-const radiation = { kind: "radiotherapy" as const, id: "focal-radiotherapy" };
-const dipg = { cancer: "dipg-dmg" };
-const pair = report(brain, "bio", dipg, {
-  intervention: ["everolimus", radiation], comparator: ["dasatinib", radiation], comparatorKind: "active",
-  regimen: "Everolimus versus dasatinib alongside radiotherapy for diffuse intrinsic pontine glioma",
-});
-// A three-arm summary is not the protocol's biomarker-stratified pairwise comparison.
-const strategy = { kind: "strategy" as const, id: "biomarker-directed-drug-allocation" };
-const bio = report(brain, "bio", dipg, {
-  intervention: [strategy, radiation], comparator: [], comparatorKind: "none",
-  regimen: "Erlotinib, dasatinib or everolimus alongside radiotherapy, with eligibility determined by tumour markers",
 });
 const ibis = report(prevention, "ibis", { cancer: "breast-cancer" }, {
   intervention: ["tamoxifen"], comparator: [], comparatorKind: "placebo",
@@ -138,51 +123,6 @@ lgg("sensory", "adverse-event", "safety",
 lgg("radiation", "treatment-received", "rate",
   "During follow-up, 33 children on standard induction and 26 on intensified induction received radiation for progression.",
   "Salvage practice changed during the trial and other salvage treatments were incompletely documented.");
-
-pair("os-pair", "overall-survival", "effect",
-  "Median overall survival was 11.3 months with everolimus and 9.4 months with dasatinib.",
-  "Randomisation stopped for futility. The numerical difference does not establish superiority.");
-bio("os-biopsy", "overall-survival", "rate",
-  "From biopsy, median survival was 9.7 months with erlotinib, 9.9 with dasatinib and 11.9 with everolimus.",
-  "Which drugs a patient could receive depended on tumour markers. The pooled arms differ in their biomarker mix.");
-bio("os-diagnosis", "overall-survival", "rate",
-  "From radiological diagnosis, median survival was 10.3 months with erlotinib, 10.5 with dasatinib and 12.1 with everolimus.",
-  "This clock includes time before randomisation. It cannot be compared directly with survival from biopsy or treatment allocation.");
-bio("pfs", "progression-free-survival", "rate",
-  "The trial found no clear difference in progression-free survival across the three treatment arms.",
-  "The study stopped for futility on survival. Similar progression curves cannot establish equivalent activity.");
-bio("repeat-rt", "treatment-received", "rate",
-  "Repeat radiotherapy was reported in 22% with erlotinib, 22% with dasatinib and 30% with everolimus.",
-  "Clinicians selected salvage treatment after progression. The trial did not randomise patients to repeat radiotherapy.");
-const bioEyeLimit = "The groups differed in size and biomarker eligibility. The report gives a comparison across arms without a pairwise estimate of excess risk.";
-bio("eye", "adverse-event", "safety",
-  "Eye adverse events of any grade were more frequent with erlotinib.",
-  bioEyeLimit);
-bio("skin", "adverse-event", "safety",
-  "Skin adverse events of any grade were more frequent with erlotinib.",
-  bioEyeLimit);
-bio("infection", "adverse-event", "safety",
-  "Infectious adverse events of any grade were more frequent with erlotinib.",
-  bioEyeLimit);
-bio("metabolic", "adverse-event", "safety",
-  "Metabolic adverse events of any grade were more frequent with everolimus.",
-  bioEyeLimit);
-bio("stop", "treatment-discontinuation", "safety",
-  "Toxicity led to stopping treatment in 20% with erlotinib, 14% with dasatinib and 3% with everolimus.",
-  "The pooled groups had different eligibility criteria and stopping treatment depends on clinical judgement.");
-bio("severe", "adverse-event", "pooled",
-  "Across the treatment groups, 78% experienced grade 3 or 4 adverse events.",
-  "There was no control group without targeted therapy. The combined rate cannot identify the risk attributable to any individual drug or separate disease effects from treatment effects.");
-pair("selected", "overall-survival", "subset",
-  "In the exploratory biomarker subgroup, median survival was 14 months with everolimus and 9 months with dasatinib.",
-  "This subgroup combines several tumour features and the trial did not validate them as a treatment selection rule.", ["subgroup", "analysis"]);
-const bioPfsInteractionLimit = "The trial examined multiple markers in a molecularly evaluable subset using a liberal exploratory threshold. The separate expression signature interaction (P = 0.1085) did not meet that threshold. The text does not identify its survival endpoint.";
-pair("pfs-interaction", "progression-free-survival", "effect",
-  "Progression-free survival showed an exploratory interaction between treatment and PI3K pathway mutation status.",
-  bioPfsInteractionLimit, ["analysis"]);
-pair("os-interaction", "overall-survival", "effect",
-  "Overall survival showed an exploratory interaction between treatment and PI3K pathway mutation status.",
-  bioPfsInteractionLimit, ["analysis"]);
 
 const ibisIncidenceLimit = "Participants had an elevated underlying risk, usually because of family history. The absolute reduction may be smaller for women at average risk.";
 ibis("incidence", "breast-cancer-detection", "effect",

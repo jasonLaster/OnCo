@@ -4,8 +4,6 @@ import { arms as merkel } from "./cutaneous-scc-merkel/bindings";
 import { metastaticFirst } from "./cutaneous-scc-merkel/situations";
 import { arms as salivary } from "./salivary-gland/bindings";
 import { cancer, secretory } from "./salivary-gland/situations";
-import { arms as headNeck } from "./hnscc-treatment/bindings";
-import { cps0, cps119, cps20, first } from "./hnscc-treatment/situations";
 import { arms as npc } from "./nasopharyngeal-carcinoma/bindings";
 import { firstLineAntibody } from "./nasopharyngeal-carcinoma/situations";
 import results from "../paper-results-fulltext-pool45-floor-2026-12.json";
@@ -48,10 +46,6 @@ const additions: Record<string, SliceAddition> = {
       { id: "p45-ent-safety", description: "All adults and children treated with entrectinib across four studies", n: 626 },
     ],
   },
-  "hnscc-treatment": {
-    bindings: [], claims: [], defeaters: [],
-    cohorts: [],
-  },
   "nasopharyngeal-carcinoma": {
     bindings: [], claims: [], defeaters: [],
     cohorts: [
@@ -74,7 +68,6 @@ const assays = {
   burdenHigh: "Matched tumour and blood exome sequencing, at least 2 nonsynonymous somatic variants per megabase",
   burdenLow: "Matched tumour and blood exome sequencing, fewer than 2 nonsynonymous somatic variants per megabase",
   ntrk: "Tissue molecular profiling for NTRK1, NTRK2 or NTRK3 fusions, including sequencing or PCR",
-  cps: "PD-L1 IHC 22C3 pharmDx (CPS)",
   tumourCells: "Tumour cell PD-L1 expression, clone unspecified in the main text",
   expression: "EdgeSeq Precision Immuno-Oncology Panel, NextSeq 500 sequencing",
 };
@@ -96,10 +89,6 @@ const limits = {
   eAdult: "This safety group included adults across tumour types and extended beyond the smaller group assessed for response.",
   eAll: "This group includes adults and children across studies and overlaps the adult NTRK fusion-positive group. The two rates cannot be treated as independent.",
   eDeaths: "The authors described the relationship as uncertain. They did not assign a separate rate to either safety population.",
-  low: "These low score subgroups were unplanned. The analyses used nominal tests without adjustment for multiple comparisons or a test of interaction.",
-  concurrent: "These comparisons were unplanned and used only concurrently enrolled controls. The authors did not test for interaction or adjust for multiple comparisons.",
-  high: "The planned high score analysis used the final follow-up. The earlier interim analysis had already settled the progression endpoint.",
-  pattern: "This describes the authors’ reading of the subgroup estimates. They explicitly omitted an interaction term, so similarity of effects remains uncertain.",
   model: "Switching treatments after progression complicates overall survival. The adjusted estimate depends on assumptions about survival without crossover.",
   next: "This endpoint includes subsequent treatment and uses investigator assessments. It answers a different question from the first progression endpoint.",
   rMarker: "Only participants with evaluable biomarkers contributed. The report gives no interaction test establishing different treatment effects across these groups.",
@@ -122,14 +111,6 @@ function setting(pmid: string, result: string, cohort: string, singleGroup: bool
         population: cohort === "sgc-masc" ? secretory : { cancer, disease: ["solid-tumours"] },
         intervention: salivary.entre, comparatorKind: "none",
       }];
-    case "35333599": {
-      const population = cohort === "hn-k048-cps0" ? cps0 : cohort === "hn-k048-cps119" ? cps119
-        : cohort === "hn-k048-cps20" ? cps20 : { ...first, hnsccCps: [...cps0.hnsccCps!, ...cps119.hnsccCps!] };
-      return ["hnscc-treatment", {
-        population, comparatorKind: "active",
-        ...(result.startsWith("p45-k048-mono-") ? headNeck.mono : headNeck.combo),
-      }];
-    }
     case "41746630":
       return ["nasopharyngeal-carcinoma", { population: firstLineAntibody, ...npc.rationale,
         ...(singleGroup ? { comparator: [], comparatorKind: "none" as const } : {}),
@@ -235,41 +216,6 @@ const readings: Record<string, [Endpoint, string, keyof typeof limits, string?]>
   "p45-ent-all-pause": ["adverse-event", "Among all 626 people treated with entrectinib across four studies, 31.2% had a treatment interruption due to treatment-related adverse events.", "eAll"],
   "p45-ent-all-stop": ["treatment-discontinuation", "Among all 626 people treated with entrectinib across four studies, 6.5% stopped treatment because of treatment-related adverse events.", "eAll"],
   "p45-ent-possible-deaths": ["adverse-event", "The entrectinib investigators reported five deaths as possibly related to treatment and considered causation unclear.", "eDeaths"],
-
-  // PMC9287281
-  "p45-k048-mono-0-os": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, median overall survival was 7.9 months with pembrolizumab alone and 11.3 months with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-0-year": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, estimated overall survival at 12 months was 39% with pembrolizumab alone and 49% with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-0-orr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS below 1, the response rate was 4.5% with pembrolizumab alone and 42.2% with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-0-pr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS below 1, the partial response rate was 4.5% with pembrolizumab alone and 40% with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-0-pfs": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, median progression-free survival was 2.1 months with pembrolizumab alone and 6.2 months with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-0-pfs-hr": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, the hazard ratio for progression or death was 4.31 for pembrolizumab alone versus cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-119-os": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, median overall survival was 10.8 months with pembrolizumab alone and 10.1 months with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-119-year": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, estimated overall survival at 12 months was 44% with pembrolizumab alone and 42% with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-119-orr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the response rate was 14.5% with pembrolizumab alone and 33.8% with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-119-pr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the partial response rate was 11.3% with pembrolizumab alone and 31.6% with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-119-cr": ["complete-response", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the complete response rate was 3.2% with pembrolizumab alone and 2.3% with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-119-pfs": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, median progression-free survival was 2.2 months with pembrolizumab alone and 4.9 months with cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-mono-119-pfs-hr": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the hazard ratio for progression or death was 1.25 for pembrolizumab alone versus cetuximab plus chemotherapy.", "low", assays.cps],
-  "p45-k048-combo-0-os": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, median overall survival was 11.3 months with pembrolizumab plus chemotherapy and 10.7 months with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-0-year": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, estimated overall survival at 12 months was 41% with pembrolizumab plus chemotherapy and 47% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-0-orr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS below 1, the response rate was 30.8% with pembrolizumab plus chemotherapy and 39.5% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-0-pr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS below 1, the partial response rate was 28.2% with pembrolizumab plus chemotherapy and 37.2% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-0-cr": ["complete-response", "In KEYNOTE-048 with PD-L1 CPS below 1, the complete response rate was 2.6% with pembrolizumab plus chemotherapy and 2.3% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-0-pfs": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, median progression-free survival was 4.7 months with pembrolizumab plus chemotherapy and 6.2 months with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-0-pfs-hr": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS below 1, the hazard ratio for progression or death was 1.46 for pembrolizumab plus chemotherapy versus cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-119-os": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, median overall survival was 12.7 months with pembrolizumab plus chemotherapy and 9.9 months with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-119-year": ["overall-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, estimated overall survival at 12 months was 53% with pembrolizumab plus chemotherapy and 41% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-119-orr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the response rate was 29.3% with pembrolizumab plus chemotherapy and 33.6% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-119-pr": ["objective-response", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the partial response rate was 25.9% with pembrolizumab plus chemotherapy and 31.2% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-119-cr": ["complete-response", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the complete response rate was 3.4% with pembrolizumab plus chemotherapy and 2.4% with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-119-pfs": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, median progression-free survival was 4.9 months with pembrolizumab plus chemotherapy and 4.9 months with cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-combo-119-pfs-hr": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of 1 to 19, the hazard ratio for progression or death was 0.93 for pembrolizumab plus chemotherapy versus cetuximab plus chemotherapy.", "concurrent", assays.cps],
-  "p45-k048-mono-20-pfs": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of at least 20, median progression-free survival was 3.4 months with pembrolizumab alone and 5.3 months with cetuximab plus chemotherapy.", "high", assays.cps],
-  "p45-k048-mono-20-pfs-hr": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of at least 20, the hazard ratio for progression or death was 0.99 for pembrolizumab alone versus cetuximab plus chemotherapy.", "high", assays.cps],
-  "p45-k048-combo-20-pfs": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of at least 20, median progression-free survival was 5.8 months with pembrolizumab plus chemotherapy and 5.3 months with cetuximab plus chemotherapy.", "high", assays.cps],
-  "p45-k048-combo-20-pfs-hr": ["progression-free-survival", "In KEYNOTE-048 with PD-L1 CPS of at least 20, the hazard ratio for progression or death was 0.76 for pembrolizumab plus chemotherapy versus cetuximab plus chemotherapy.", "high", assays.cps],
-  "p45-k048-mono-pfs-pattern": ["progression-free-survival", "The KEYNOTE-048 authors reported no improvement in progression-free survival with pembrolizumab alone versus cetuximab plus chemotherapy in either low CPS subgroup.", "pattern", assays.cps],
-  "p45-k048-combo-pfs-pattern": ["progression-free-survival", "The KEYNOTE-048 authors reported no improvement in progression-free survival with pembrolizumab plus chemotherapy versus cetuximab plus chemotherapy in either low CPS subgroup.", "pattern", assays.cps],
 
   // PMC12947082
   "p45-r309-rank-preserving": ["overall-survival", "In RATIONALE-309 the rank-preserving model adjusting for crossover estimated a hazard ratio for death of 0.56 for tislelizumab plus chemotherapy versus placebo plus chemotherapy.", "model"],

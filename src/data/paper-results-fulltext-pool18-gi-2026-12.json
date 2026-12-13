@@ -1,0 +1,2463 @@
+{
+ "27467945": [
+  {
+   "id": "p18-gi-vac-main-1y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, surgery or radiofrequency ablation",
+   "cohort": "p18-gi-vac-eval",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 24.4
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.635
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Results",
+    "text": "The 1- and 2-y recurrence rates for the 41 patients who received the vaccine were 24.4% and 53.7%, respectively (Fig. 2); the expected corresponding recurrence rates were 20% and 45%, respectively, in this single-arm trial (p = 0.635, 0.436)."
+   },
+   "context": {
+    "location": "Methods, Evaluation of toxicity and recurrence-free survival",
+    "text": "We defined recurrence as the appearance of new lesions with radiological features typical of HCC. All time estimates were recorded with the date of curative treatment as the baseline. All patients received follow-up for at least 2 y, or until death."
+   }
+  },
+  {
+   "id": "p18-gi-vac-main-2y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, surgery or radiofrequency ablation",
+   "cohort": "p18-gi-vac-eval",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 53.7
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.436
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Results",
+    "text": "The 1- and 2-y recurrence rates for the 41 patients who received the vaccine were 24.4% and 53.7%, respectively (Fig. 2); the expected corresponding recurrence rates were 20% and 45%, respectively, in this single-arm trial (p = 0.635, 0.436)."
+   },
+   "context": {
+    "location": "Methods, Evaluation of toxicity and recurrence-free survival",
+    "text": "We defined recurrence as the appearance of new lesions with radiological features typical of HCC. All time estimates were recorded with the date of curative treatment as the baseline. All patients received follow-up for at least 2 y, or until death."
+   }
+  },
+  {
+   "id": "p18-gi-vac-history-1y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, vaccinated patients compared with historical surgery controls",
+   "cohort": "p18-gi-vac-historical",
+   "groupBasis": "received-treatment",
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 24.4
+    },
+    {
+     "group": "Historical surgery cohort",
+     "percent": 42.5
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.054
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Results",
+    "text": "The recurrence rates tended to be lower in the 41 patients treated with surgery or RFA together with vaccination compared to the 80 patients who received surgery only (24.4% and 53.7% vs. 42.5% and 66.2% at 1 and 2 y, respectively; p = 0.054, 0.198) (Fig. S1). The primary endpoint was not reached for 1- and 2-y recurrence rates."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "The primary endpoint was not attained for 1- and 2-y recurrence rates in this study. However, there were significant differences in the clinical backgrounds of the 41 patients who received the vaccine compared to the historical control group of 80 patients who underwent surgery between 2001 and 2002 (Table S1). Hence, it was difficult to evaluate the reduction in the risk of post-operative recurrence by vaccination."
+   }
+  },
+  {
+   "id": "p18-gi-vac-history-2y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, vaccinated patients compared with historical surgery controls",
+   "cohort": "p18-gi-vac-historical",
+   "groupBasis": "received-treatment",
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 53.7
+    },
+    {
+     "group": "Historical surgery cohort",
+     "percent": 66.2
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.198
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Results",
+    "text": "The recurrence rates tended to be lower in the 41 patients treated with surgery or RFA together with vaccination compared to the 80 patients who received surgery only (24.4% and 53.7% vs. 42.5% and 66.2% at 1 and 2 y, respectively; p = 0.054, 0.198) (Fig. S1). The primary endpoint was not reached for 1- and 2-y recurrence rates."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "The primary endpoint was not attained for 1- and 2-y recurrence rates in this study. However, there were significant differences in the clinical backgrounds of the 41 patients who received the vaccine compared to the historical control group of 80 patients who underwent surgery between 2001 and 2002 (Table S1). Hence, it was difficult to evaluate the reduction in the risk of post-operative recurrence by vaccination."
+   }
+  },
+  {
+   "id": "p18-gi-vac-surgery-1y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, concurrent surgical cohorts",
+   "cohort": "p18-gi-vac-concurrent",
+   "groupBasis": "received-treatment",
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Surgery plus vaccination",
+     "percent": 28.6
+    },
+    {
+     "group": "Surgery alone",
+     "percent": 39.4
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.346
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Discussion",
+    "text": "The recurrence rate tended to be lower in the 35 patients treated with surgery plus vaccination compared to 33 patients who underwent surgery alone (28.6% vs. 54.3% and 39.4% vs. 54.5% at 1 and 2 y, respectively; p = 0.346, 0.983) (Fig. 4A)."
+   },
+   "context": {
+    "location": "Methods, Evaluation of toxicity and recurrence-free survival",
+    "text": "We defined recurrence as the appearance of new lesions with radiological features typical of HCC. All time estimates were recorded with the date of curative treatment as the baseline. All patients received follow-up for at least 2 y, or until death."
+   }
+  },
+  {
+   "id": "p18-gi-vac-surgery-2y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, concurrent surgical cohorts",
+   "cohort": "p18-gi-vac-concurrent",
+   "groupBasis": "received-treatment",
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Surgery plus vaccination",
+     "percent": 54.3
+    },
+    {
+     "group": "Surgery alone",
+     "percent": 54.5
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.983
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Discussion",
+    "text": "The recurrence rate tended to be lower in the 35 patients treated with surgery plus vaccination compared to 33 patients who underwent surgery alone (28.6% vs. 54.3% and 39.4% vs. 54.5% at 1 and 2 y, respectively; p = 0.346, 0.983) (Fig. 4A)."
+   },
+   "context": {
+    "location": "Methods, Evaluation of toxicity and recurrence-free survival",
+    "text": "We defined recurrence as the appearance of new lesions with radiological features typical of HCC. All time estimates were recorded with the date of curative treatment as the baseline. All patients received follow-up for at least 2 y, or until death."
+   }
+  },
+  {
+   "id": "p18-gi-vac-positive-1y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, GPC3-positive primary tumours, concurrent surgical cohorts",
+   "cohort": "p18-gi-vac-positive",
+   "groupBasis": "received-treatment",
+   "subgroup": {
+    "definition": "GPC3 staining in primary tumour",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Surgery plus vaccination",
+     "percent": 24
+    },
+    {
+     "group": "Surgery alone",
+     "percent": 52.4
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.047
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Discussion",
+    "text": "We compared the 25 surgery plus vaccine-treated patients who were GPC3-positive in their primary tumors to the 21 GPC3-positive patients who underwent surgery only, and found that the recurrence rate was significantly lower in the former group than in the latter (24% vs. 48% and 52.4% vs. 61.9% at 1 and 2 y, respectively; p = 0.047, 0.387) (Fig. 4B)."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "We evaluated GPC3 expression by immunohistochemical analysis of specimens from 31 of the 35 patients treated with surgery plus vaccination whose tissues were available; GPC3 expression was detected in 25 of these 31 patients. On the other hand, GPC3 expression was detected in 21 of the 33 patients in the surgery-only group."
+   }
+  },
+  {
+   "id": "p18-gi-vac-positive-2y",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, GPC3-positive primary tumours, concurrent surgical cohorts",
+   "cohort": "p18-gi-vac-positive",
+   "groupBasis": "received-treatment",
+   "subgroup": {
+    "definition": "GPC3 staining in primary tumour",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "timeOrigin": "surgery",
+   "groups": [
+    {
+     "group": "Surgery plus vaccination",
+     "percent": 48
+    },
+    {
+     "group": "Surgery alone",
+     "percent": 61.9
+    }
+   ],
+   "estimand": "cumulative-incidence",
+   "endpointDefinition": "New lesions typical of hepatocellular carcinoma on imaging, timed from curative treatment",
+   "hypothesisTest": {
+    "pValue": 0.387
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Discussion",
+    "text": "We compared the 25 surgery plus vaccine-treated patients who were GPC3-positive in their primary tumors to the 21 GPC3-positive patients who underwent surgery only, and found that the recurrence rate was significantly lower in the former group than in the latter (24% vs. 48% and 52.4% vs. 61.9% at 1 and 2 y, respectively; p = 0.047, 0.387) (Fig. 4B)."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "We evaluated GPC3 expression by immunohistochemical analysis of specimens from 31 of the 35 patients treated with surgery plus vaccination whose tissues were available; GPC3 expression was detected in 25 of these 31 patients. On the other hand, GPC3 expression was detected in 21 of the 33 patients in the surgery-only group."
+   }
+  },
+  {
+   "id": "p18-gi-vac-recurrence",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma",
+   "cohort": "p18-gi-vac-eval",
+   "groupBasis": "single-group",
+   "endpoint": "Hepatocellular carcinoma recurrence",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up from curative treatment",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "numerator": 31,
+     "denominator": 41
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 40.4,
+    "unit": "months"
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "The median overall survival rate was 20.1 mo (95% confidence interval, 14.7–25.5) (Fig. 2).",
+    "note": "Figure 2 shows the overall survival curve remaining above the median throughout. The conflicting median in the prose is excluded from structured estimates and is not reassigned to recurrence-free survival."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Results",
+    "text": "The median follow-up period was 40.4 mo (range 24–60 mo). All patients were followed for 2 y or more. The median overall survival rate was 20.1 mo (95% confidence interval, 14.7–25.5) (Fig. 2). HCC recurred in 31 patients, most commonly within the liver (28/31) during follow-up."
+   },
+   "context": {
+    "location": "Results",
+    "text": "The 1- and 2-y recurrence rates for the 41 patients who received the vaccine were 24.4% and 53.7%, respectively (Fig. 2); the expected corresponding recurrence rates were 20% and 45%, respectively, in this single-arm trial (p = 0.635, 0.436)."
+   }
+  },
+  {
+   "id": "p18-gi-vac-os",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, concurrent surgical cohorts",
+   "cohort": "p18-gi-vac-concurrent",
+   "groupBasis": "received-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Surgery plus vaccination",
+     "n": 35
+    },
+    {
+     "group": "Surgery alone",
+     "n": 33
+    }
+   ],
+   "timeOrigin": "surgery",
+   "direction": "No longer overall survival with vaccination",
+   "numbersIn": "Figure 4A",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Discussion",
+    "text": "In this case-control study, patients treated with surgery and vaccination did not have longer recurrence-free or overall survival than patients who underwent surgery only."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "The recurrence rate tended to be lower in the 35 patients treated with surgery plus vaccination compared to 33 patients who underwent surgery alone (28.6% vs. 54.3% and 39.4% vs. 54.5% at 1 and 2 y, respectively; p = 0.346, 0.983) (Fig. 4A)."
+   }
+  },
+  {
+   "id": "p18-gi-vac-rfs",
+   "population": "GPC3 peptide trial after curative treatment of initial hepatocellular carcinoma, concurrent surgical cohorts",
+   "cohort": "p18-gi-vac-concurrent",
+   "groupBasis": "received-treatment",
+   "endpoint": "Recurrence-free survival",
+   "endpointType": "clinical",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Surgery plus vaccination",
+     "n": 35
+    },
+    {
+     "group": "Surgery alone",
+     "n": 33
+    }
+   ],
+   "timeOrigin": "surgery",
+   "direction": "No longer recurrence-free survival with vaccination",
+   "numbersIn": "Figure 4A",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Discussion",
+    "text": "In this case-control study, patients treated with surgery and vaccination did not have longer recurrence-free or overall survival than patients who underwent surgery only."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "The recurrence rate tended to be lower in the 35 patients treated with surgery plus vaccination compared to 33 patients who underwent surgery alone (28.6% vs. 54.3% and 39.4% vs. 54.5% at 1 and 2 y, respectively; p = 0.346, 0.983) (Fig. 4A)."
+   }
+  },
+  {
+   "id": "p18-gi-vac-severe",
+   "population": "GPC3 peptide trial, vaccine recipients with adequate toxicity follow-up",
+   "cohort": "p18-gi-vac-safety",
+   "groupBasis": "single-group",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "endpoint": "Grade 3 adverse events",
+   "kind": "reported-percentage",
+   "assessment": "During and after vaccination",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 18.2,
+     "numerator": 8,
+     "denominator": 44
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Table 2, Grade 3 adverse events",
+    "text": "Any events | 44 | (100.0) | 14 | (31.8) | 22 | (50.0) | 8 | (18.2) | 0 | (0.0)"
+   },
+   "context": {
+    "location": "Table 2, column headings and total",
+    "text": "Adverse events | Total (%) | Grade 1 | Grade 2 | Grade 3 | Grade 4\nAny events | 44 | (100.0) | 14 | (31.8) | 22 | (50.0) | 8 | (18.2) | 0 | (0.0)"
+   }
+  },
+  {
+   "id": "p18-gi-vac-grade-four",
+   "population": "GPC3 peptide trial, vaccine recipients with adequate toxicity follow-up",
+   "cohort": "p18-gi-vac-safety",
+   "groupBasis": "single-group",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "endpoint": "Grade 4 adverse events",
+   "kind": "reported-percentage",
+   "assessment": "During and after vaccination",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 44
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Table 2, Grade 4 adverse events",
+    "text": "Any events | 44 | (100.0) | 14 | (31.8) | 22 | (50.0) | 8 | (18.2) | 0 | (0.0)"
+   },
+   "context": {
+    "location": "Table 2, column headings and total",
+    "text": "Adverse events | Total (%) | Grade 1 | Grade 2 | Grade 3 | Grade 4\nAny events | 44 | (100.0) | 14 | (31.8) | 22 | (50.0) | 8 | (18.2) | 0 | (0.0)"
+   }
+  },
+  {
+   "id": "p18-gi-vac-fever",
+   "population": "GPC3 peptide trial, vaccine recipients with adequate toxicity follow-up",
+   "cohort": "p18-gi-vac-safety",
+   "groupBasis": "single-group",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "endpoint": "Drug fever",
+   "kind": "reported-percentage",
+   "assessment": "During and after vaccination",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 13.6,
+     "numerator": 6,
+     "denominator": 44
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Table 2, Drug fever",
+    "text": "Drug fever | 6 | (13.6) | 4 | (9.1) | 2 | (4.5) | 0 | (0.0) | 0 | (0.0)"
+   },
+   "context": {
+    "location": "Table 2, column headings and total",
+    "text": "Adverse events | Total (%) | Grade 1 | Grade 2 | Grade 3 | Grade 4\nAny events | 44 | (100.0) | 14 | (31.8) | 22 | (50.0) | 8 | (18.2) | 0 | (0.0)"
+   }
+  },
+  {
+   "id": "p18-gi-vac-site",
+   "population": "GPC3 peptide trial, vaccine recipients with adequate toxicity follow-up",
+   "cohort": "p18-gi-vac-safety",
+   "groupBasis": "single-group",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "endpoint": "Injection site reaction",
+   "kind": "reported-percentage",
+   "assessment": "During and after vaccination",
+   "groups": [
+    {
+     "group": "GPC3 peptide vaccination",
+     "percent": 100,
+     "numerator": 44,
+     "denominator": 44
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4910752/",
+    "location": "Table 2, Injection site reaction",
+    "text": "Injection site reaction | 44 | (100.0) | 40 | (90.9) | 4 | (9.1) | 0 | (0.0) | 0 | (0.0)"
+   },
+   "context": {
+    "location": "Table 2, column headings and total",
+    "text": "Adverse events | Total (%) | Grade 1 | Grade 2 | Grade 3 | Grade 4\nAny events | 44 | (100.0) | 14 | (31.8) | 22 | (50.0) | 8 | (18.2) | 0 | (0.0)"
+   }
+  }
+ ],
+ "33001135": [
+  {
+   "id": "p18-gi-cm-inv",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms",
+   "cohort": "p18-gi-cm-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Investigator RECIST 1.1",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 32,
+     "numerator": 16,
+     "denominator": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 47
+     }
+    },
+    {
+     "group": "Arm B",
+     "percent": 27,
+     "numerator": 13,
+     "denominator": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15,
+      "upper": 41
+     }
+    },
+    {
+     "group": "Arm C",
+     "percent": 29,
+     "numerator": 14,
+     "denominator": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 43
+     }
+    }
+   ],
+   "reader": "local",
+   "analysis": "co-primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Table, investigator RECIST",
+    "text": "Objective response rate, No. (%) [95% CI] | 16 (32) [20 to 47] | 13 (27) [15 to 41] | 14 (29) [17 to 43]"
+   },
+   "context": {
+    "location": "Table, randomised arms",
+    "text": "Arm Aa (n = 50) | Arm Bb (n = 49) | Arm Cc (n = 49)"
+   }
+  },
+  {
+   "id": "p18-gi-cm-central",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms",
+   "cohort": "p18-gi-cm-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Blinded independent central RECIST 1.1",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 32,
+     "numerator": 16,
+     "denominator": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 47
+     }
+    },
+    {
+     "group": "Arm B",
+     "percent": 31,
+     "numerator": 15,
+     "denominator": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 45
+     }
+    },
+    {
+     "group": "Arm C",
+     "percent": 31,
+     "numerator": 15,
+     "denominator": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 45
+     }
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Table, central RECIST",
+    "text": "Objective response rate, No. (%) [95% CI]d | 16 (32) [20 to 47] | 15 (31) [18 to 45] | 15 (31) [18 to 45]"
+   },
+   "context": {
+    "location": "Table, randomised arms",
+    "text": "Arm Aa (n = 50) | Arm Bb (n = 49) | Arm Cc (n = 49)"
+   }
+  },
+  {
+   "id": "p18-gi-cm-modified",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms",
+   "cohort": "p18-gi-cm-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Blinded independent central modified RECIST",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 34,
+     "numerator": 17,
+     "denominator": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21,
+      "upper": 49
+     }
+    },
+    {
+     "group": "Arm B",
+     "percent": 33,
+     "numerator": 16,
+     "denominator": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 48
+     }
+    },
+    {
+     "group": "Arm C",
+     "percent": 31,
+     "numerator": 15,
+     "denominator": 49,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18,
+      "upper": 45
+     }
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Table, central modified RECIST",
+    "text": "Objective response rate, No. (%) [95% CI]d | 17 (34) [21 to 49] | 16 (33) [20 to 48] | 15 (31) [18 to 45]"
+   },
+   "context": {
+    "location": "Table, randomised arms",
+    "text": "Arm Aa (n = 50) | Arm Bb (n = 49) | Arm Cc (n = 49)"
+   }
+  },
+  {
+   "id": "p18-gi-cm-os",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms",
+   "cohort": "p18-gi-cm-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Arm A",
+     "median": 22.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.4,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Arm B",
+     "median": 12.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.6,
+      "upper": 16.4
+     }
+    },
+    {
+     "group": "Arm C",
+     "median": 12.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.4,
+      "upper": 33
+     }
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 30.7,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "Median overall survival was 22.8 months (95% CI, 9.4-not reached) in arm A vs 12.5 months (95% CI, 7.6-16.4) in arm B and 12.7 months (95% CI, 7.4-33.0) in arm C (Figure 2A; eTable 4 in Supplement 2)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "All randomized patients were included in efficacy analyses, and 146 treated patients were included in safety and drug exposure analyses (Figure 1). At data cutoff (January 2019), the median follow-up was 30.7 months (IQR, 29.9-34.7)."
+   }
+  },
+  {
+   "id": "p18-gi-cm-a-12m",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, arm A",
+   "cohort": "p18-gi-cm-a",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 61,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 46,
+      "upper": 73
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "In arm A, the 12-month overall survival rate was 61% (95% CI, 46%-73%) and the 24-month overall survival rate was 48% (95% CI, 34%-61%)."
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Patients were randomized 1:1:1 into 3 dosing arms. Arm A was treated with nivolumab 1 mg/kg plus ipilimumab 3 mg/kg every 3 weeks (4 doses). Arm B was treated with nivolumab 3 mg/kg plus ipilimumab 1 mg/kg every 3 weeks (4 doses). Both arm A and arm B regimens were followed by nivolumab 240 mg intravenously every 2 weeks. Arm C was treated with nivolumab 3 mg/kg every 2 weeks plus ipilimumab 1 mg/kg every 6 weeks."
+   }
+  },
+  {
+   "id": "p18-gi-cm-a-24m",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, arm A",
+   "cohort": "p18-gi-cm-a",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 48,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34,
+      "upper": 61
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "In arm A, the 12-month overall survival rate was 61% (95% CI, 46%-73%) and the 24-month overall survival rate was 48% (95% CI, 34%-61%)."
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Patients were randomized 1:1:1 into 3 dosing arms. Arm A was treated with nivolumab 1 mg/kg plus ipilimumab 3 mg/kg every 3 weeks (4 doses). Arm B was treated with nivolumab 3 mg/kg plus ipilimumab 1 mg/kg every 3 weeks (4 doses). Both arm A and arm B regimens were followed by nivolumab 240 mg intravenously every 2 weeks. Arm C was treated with nivolumab 3 mg/kg every 2 weeks plus ipilimumab 1 mg/kg every 6 weeks."
+   }
+  },
+  {
+   "id": "p18-gi-cm-negative",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, Neither HBV nor HCV",
+   "cohort": "p18-gi-cm-negative",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Neither HBV nor HCV",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Arm A",
+     "median": 22.2
+    },
+    {
+     "group": "Arm B",
+     "median": 11.8
+    },
+    {
+     "group": "Arm C",
+     "median": 7.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "When evaluated by baseline etiology, the median overall survival of patients who were HBV/HCV uninfected, HBV infected, or HCV infected in arm A was 22.2 months, 22.8 months, and 14.9 months; in arm B, 11.8 months, 12.1 months, and 16.1 months; and in arm C, 7.4 months, 9.6 months, and 33.0 months, respectively (eTable 3 in Supplement 2), although small subgroups limit comparisons."
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Patients were randomized 1:1:1 into 3 dosing arms. Arm A was treated with nivolumab 1 mg/kg plus ipilimumab 3 mg/kg every 3 weeks (4 doses). Arm B was treated with nivolumab 3 mg/kg plus ipilimumab 1 mg/kg every 3 weeks (4 doses). Both arm A and arm B regimens were followed by nivolumab 240 mg intravenously every 2 weeks. Arm C was treated with nivolumab 3 mg/kg every 2 weeks plus ipilimumab 1 mg/kg every 6 weeks."
+   }
+  },
+  {
+   "id": "p18-gi-cm-hbv",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, HBV infection",
+   "cohort": "p18-gi-cm-hbv",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "HBV infection",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Arm A",
+     "median": 22.8
+    },
+    {
+     "group": "Arm B",
+     "median": 12.1
+    },
+    {
+     "group": "Arm C",
+     "median": 9.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "When evaluated by baseline etiology, the median overall survival of patients who were HBV/HCV uninfected, HBV infected, or HCV infected in arm A was 22.2 months, 22.8 months, and 14.9 months; in arm B, 11.8 months, 12.1 months, and 16.1 months; and in arm C, 7.4 months, 9.6 months, and 33.0 months, respectively (eTable 3 in Supplement 2), although small subgroups limit comparisons."
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Patients were randomized 1:1:1 into 3 dosing arms. Arm A was treated with nivolumab 1 mg/kg plus ipilimumab 3 mg/kg every 3 weeks (4 doses). Arm B was treated with nivolumab 3 mg/kg plus ipilimumab 1 mg/kg every 3 weeks (4 doses). Both arm A and arm B regimens were followed by nivolumab 240 mg intravenously every 2 weeks. Arm C was treated with nivolumab 3 mg/kg every 2 weeks plus ipilimumab 1 mg/kg every 6 weeks."
+   }
+  },
+  {
+   "id": "p18-gi-cm-hcv",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, HCV infection",
+   "cohort": "p18-gi-cm-hcv",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "HCV infection",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Arm A",
+     "median": 14.9
+    },
+    {
+     "group": "Arm B",
+     "median": 16.1
+    },
+    {
+     "group": "Arm C",
+     "median": 33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "When evaluated by baseline etiology, the median overall survival of patients who were HBV/HCV uninfected, HBV infected, or HCV infected in arm A was 22.2 months, 22.8 months, and 14.9 months; in arm B, 11.8 months, 12.1 months, and 16.1 months; and in arm C, 7.4 months, 9.6 months, and 33.0 months, respectively (eTable 3 in Supplement 2), although small subgroups limit comparisons."
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Patients were randomized 1:1:1 into 3 dosing arms. Arm A was treated with nivolumab 1 mg/kg plus ipilimumab 3 mg/kg every 3 weeks (4 doses). Arm B was treated with nivolumab 3 mg/kg plus ipilimumab 1 mg/kg every 3 weeks (4 doses). Both arm A and arm B regimens were followed by nivolumab 240 mg intravenously every 2 weeks. Arm C was treated with nivolumab 3 mg/kg every 2 weeks plus ipilimumab 1 mg/kg every 6 weeks."
+   }
+  },
+  {
+   "id": "p18-gi-cm-by-response",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms",
+   "cohort": "p18-gi-cm-itt",
+   "groupBasis": "observed-outcome",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Complete or partial response",
+     "median": "not-reached",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 33,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Stable disease",
+     "median": 14.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.4,
+      "upper": 29.6
+     }
+    },
+    {
+     "group": "Progressive disease",
+     "median": 8.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.6,
+      "upper": 10.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "the median overall survival of patients with complete/partial response was not reached at data cutoff (95% CI, 33.0-not evaluable) vs 14.5 months (95% CI, 8.4-29.6) for patients with stable disease and 8.3 months (95% CI, 6.6-10.8) for patients with progressive disease (Figure 2B; eTable 5 in Supplement 2)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analyses",
+    "text": "Survival outcomes were calculated from date of randomization. The study was not powered to detect differences between the 3 treatment arms."
+   }
+  },
+  {
+   "id": "p18-gi-cm-ae",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, treated patients",
+   "cohort": "p18-gi-cm-safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "endpoint": "Any treatment-related adverse event",
+   "kind": "reported-percentage",
+   "assessment": "Treated patients by dosing schedule",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 94,
+     "numerator": 46,
+     "denominator": 49
+    },
+    {
+     "group": "Arm B",
+     "percent": 71,
+     "numerator": 35,
+     "denominator": 49
+    },
+    {
+     "group": "Arm C",
+     "percent": 79,
+     "numerator": 38,
+     "denominator": 48
+    }
+   ],
+   "analysis": "co-primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "Any-grade treatment-related adverse events were observed in 46 patients (94%) in arm A, 35 patients (71%) in arm B, and 38 patients (79%) in arm C (eTable 6 in Supplement 2)."
+   },
+   "context": {
+    "location": "Abstract, Results",
+    "text": "Any-grade treatment-related adverse events were reported in 46 of 49 patients (94%) in arm A, 35 of 49 patients (71%) in arm B, and 38 of 48 patients (79%) in arm C; there was 1 treatment-related death (arm A; grade 5 pneumonitis)."
+   }
+  },
+  {
+   "id": "p18-gi-cm-stop",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, treated patients",
+   "cohort": "p18-gi-cm-safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "endpoint": "Discontinuation of either drug for treatment-related adverse events",
+   "kind": "reported-percentage",
+   "assessment": "Treated patients by dosing schedule",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 18,
+     "numerator": 9,
+     "denominator": 49
+    },
+    {
+     "group": "Arm B",
+     "percent": 6,
+     "numerator": 3,
+     "denominator": 49
+    },
+    {
+     "group": "Arm C",
+     "percent": 2,
+     "numerator": 1,
+     "denominator": 48
+    }
+   ],
+   "analysis": "co-primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "Investigator-reported, any-grade treatment-related adverse events led to discontinuation of either drug in 9 patients (18%) in arm A, 3 patients (6%) in arm B, and 1 patient (2%) in arm C."
+   },
+   "context": {
+    "location": "Abstract, Results",
+    "text": "Any-grade treatment-related adverse events were reported in 46 of 49 patients (94%) in arm A, 35 of 49 patients (71%) in arm B, and 38 of 48 patients (79%) in arm C; there was 1 treatment-related death (arm A; grade 5 pneumonitis)."
+   }
+  },
+  {
+   "id": "p18-gi-cm-regimen",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, treated patients",
+   "cohort": "p18-gi-cm-safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "endpoint": "Regimen discontinuation for study drug toxic effects",
+   "kind": "reported-percentage",
+   "assessment": "Treated patients by dosing schedule",
+   "groups": [
+    {
+     "group": "Arm A",
+     "percent": 22,
+     "denominator": 49
+    },
+    {
+     "group": "Arm B",
+     "percent": 6,
+     "denominator": 49
+    },
+    {
+     "group": "Arm C",
+     "percent": 2,
+     "denominator": 48
+    }
+   ],
+   "analysis": "co-primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "The percentage of patients discontinuing the treatment regimen because of study drug toxic effects was highest in arm A (22%) vs arm B (6%) and arm C (2%)."
+   },
+   "context": {
+    "location": "Abstract, Results",
+    "text": "Any-grade treatment-related adverse events were reported in 46 of 49 patients (94%) in arm A, 35 of 49 patients (71%) in arm B, and 38 of 48 patients (79%) in arm C; there was 1 treatment-related death (arm A; grade 5 pneumonitis)."
+   }
+  },
+  {
+   "id": "p18-gi-cm-severe",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, treated patients",
+   "cohort": "p18-gi-cm-safety",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "endpoint": "Grade 3 or 4 treatment-related events among those stopping either drug, as a share of treated patients",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Arm A",
+     "numerator": 5,
+     "denominator": 49
+    },
+    {
+     "group": "Arm B",
+     "numerator": 2,
+     "denominator": 49
+    },
+    {
+     "group": "Arm C",
+     "numerator": 1,
+     "denominator": 48
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "Investigator-reported, any-grade treatment-related adverse events led to discontinuation of either drug in 9 patients (18%) in arm A, 3 patients (6%) in arm B, and 1 patient (2%) in arm C. Among them, 5 patients in arm A, 2 patients in arm B, and 1 patient in arm C had grade 3-4 treatment-related adverse events."
+   },
+   "context": {
+    "location": "Abstract, Results",
+    "text": "Any-grade treatment-related adverse events were reported in 46 of 49 patients (94%) in arm A, 35 of 49 patients (71%) in arm B, and 38 of 48 patients (79%) in arm C; there was 1 treatment-related death (arm A; grade 5 pneumonitis)."
+   }
+  },
+  {
+   "id": "p18-gi-cm-fatal",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, treated patients, arm A",
+   "cohort": "p18-gi-cm-a-treated",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "endpoint": "Fatal treatment-related pneumonitis",
+   "kind": "observed-proportion",
+   "assessment": "Within 100 days of the final dose",
+   "groups": [
+    {
+     "group": "Arm A",
+     "numerator": 1,
+     "denominator": 49
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "Within 100 days of the final dose of study drug, 1 patient from arm A died of a serious treatment-related adverse event (grade 5 pneumonitis)."
+   },
+   "context": {
+    "location": "Abstract, Results",
+    "text": "Any-grade treatment-related adverse events were reported in 46 of 49 patients (94%) in arm A, 35 of 49 patients (71%) in arm B, and 38 of 48 patients (79%) in arm C; there was 1 treatment-related death (arm A; grade 5 pneumonitis)."
+   }
+  },
+  {
+   "id": "p18-gi-cm-breakthrough-hbv",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, treated patients, HBV infection",
+   "cohort": "p18-gi-cm-treated-hbv",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "subgroup": {
+    "definition": "HBV infection",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "endpoint": "Virologic breakthrough",
+   "kind": "reported-percentage",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "All schedules",
+     "percent": 9,
+     "numerator": 7,
+     "denominator": 82
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "Virologic breakthrough, conservatively defined as a 1-log increase in HBV DNA or HCV RNA from baseline, was observed in 7 of 82 HBV-infected patients (9%) and 4 of 39 HCV-infected patients (10%) overall. Changes in viral kinetics were not associated with treatment-related significant hepatic adverse events."
+   },
+   "context": {
+    "location": "Methods, Patients",
+    "text": "Eligible patients had HCC with or without hepatitis B virus (HBV) infection or hepatitis C virus (HCV) infection. Patients who had active coinfection with HBV and HCV, or HBV and hepatitis D virus, were not eligible. Hepatitis infection definition and additional eligibility criteria are in the eMethods in Supplement 2."
+   }
+  },
+  {
+   "id": "p18-gi-cm-breakthrough-hcv",
+   "population": "CheckMate 040, advanced hepatocellular carcinoma, nivolumab and ipilimumab dosing arms, treated patients, HCV infection",
+   "cohort": "p18-gi-cm-treated-hcv",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "subgroup": {
+    "definition": "HCV infection",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "endpoint": "Virologic breakthrough",
+   "kind": "reported-percentage",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "All schedules",
+     "percent": 10,
+     "numerator": 4,
+     "denominator": 39
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7530824/",
+    "location": "Results",
+    "text": "Virologic breakthrough, conservatively defined as a 1-log increase in HBV DNA or HCV RNA from baseline, was observed in 7 of 82 HBV-infected patients (9%) and 4 of 39 HCV-infected patients (10%) overall. Changes in viral kinetics were not associated with treatment-related significant hepatic adverse events."
+   },
+   "context": {
+    "location": "Methods, Patients",
+    "text": "Eligible patients had HCC with or without hepatitis B virus (HBV) infection or hepatitis C virus (HCV) infection. Patients who had active coinfection with HBV and HCV, or HBV and hepatitis D virus, were not eligible. Hepatitis infection definition and additional eligibility criteria are in the eMethods in Supplement 2."
+   }
+  }
+ ],
+ "35969830": [
+  {
+   "id": "p18-gi-neo-grade",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, dMMR or MSI-high gastric or junction adenocarcinoma, all treated patients",
+   "cohort": "gge-neo",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "Before surgery",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "percent": 19,
+     "numerator": 6,
+     "denominator": 32
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "Grade 3-4 TRAEs were recorded among six patients (19%; Table 2), five of which led to discontinuation of neoadjuvant treatment before surgery (colitis/ileitis, n = 2; gastritis, n = 1; hepatitis, n = 1; and stenosis of the pylorus in relation with a pseudoprogression with pCR at biopsy during endoscopy with vomiting, n = 1)."
+   },
+   "context": {
+    "location": "Results, Neoadjuvant Ipilimumab Plus Nivolumab",
+    "text": "Of the included 32 patients, 27 (84%) completed the planned six cycles of neoadjuvant therapy, one patient (3%) completed five cycles, two patients (6%) completed three cycles, and two patients (6%) completed two cycles (Fig 1A)."
+   }
+  },
+  {
+   "id": "p18-gi-neo-stop",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, dMMR or MSI-high gastric or junction adenocarcinoma, all treated patients",
+   "cohort": "gge-neo",
+   "endpoint": "Neoadjuvant treatment discontinuation for severe toxicity",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Before surgery",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 5,
+     "denominator": 32
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "Grade 3-4 TRAEs were recorded among six patients (19%; Table 2), five of which led to discontinuation of neoadjuvant treatment before surgery (colitis/ileitis, n = 2; gastritis, n = 1; hepatitis, n = 1; and stenosis of the pylorus in relation with a pseudoprogression with pCR at biopsy during endoscopy with vomiting, n = 1)."
+   },
+   "context": {
+    "location": "Results, Neoadjuvant Ipilimumab Plus Nivolumab",
+    "text": "Of the included 32 patients, 27 (84%) completed the planned six cycles of neoadjuvant therapy, one patient (3%) completed five cycles, two patients (6%) completed three cycles, and two patients (6%) completed two cycles (Fig 1A)."
+   }
+  },
+  {
+   "id": "p18-gi-neo-bowel",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, dMMR or MSI-high gastric or junction adenocarcinoma, all treated patients",
+   "cohort": "gge-neo",
+   "endpoint": "Grade 3 or 4 colitis or ileitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Before surgery",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 2,
+     "denominator": 32
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The most common grade 3-4 TRAEs during neoadjuvant treatment were colitis/ileitis (n = 2) and hepatitis (n = 2)."
+   },
+   "context": {
+    "location": "Results, Neoadjuvant Ipilimumab Plus Nivolumab",
+    "text": "Of the included 32 patients, 27 (84%) completed the planned six cycles of neoadjuvant therapy, one patient (3%) completed five cycles, two patients (6%) completed three cycles, and two patients (6%) completed two cycles (Fig 1A)."
+   }
+  },
+  {
+   "id": "p18-gi-neo-liver",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, dMMR or MSI-high gastric or junction adenocarcinoma, all treated patients",
+   "cohort": "gge-neo",
+   "endpoint": "Grade 3 or 4 hepatitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Before surgery",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 2,
+     "denominator": 32
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The most common grade 3-4 TRAEs during neoadjuvant treatment were colitis/ileitis (n = 2) and hepatitis (n = 2)."
+   },
+   "context": {
+    "location": "Results, Neoadjuvant Ipilimumab Plus Nivolumab",
+    "text": "Of the included 32 patients, 27 (84%) completed the planned six cycles of neoadjuvant therapy, one patient (3%) completed five cycles, two patients (6%) completed three cycles, and two patients (6%) completed two cycles (Fig 1A)."
+   }
+  },
+  {
+   "id": "p18-gi-neo-complications",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma",
+   "cohort": "gge-neo-surgery",
+   "endpoint": "Postoperative complications",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Within 90 days after surgery",
+   "groups": [
+    {
+     "group": "Resection after immunotherapy",
+     "numerator": 16,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Discussion",
+    "text": "This high frequency of dMMR/MSI-H in GEJ adenocarcinoma is unusual, compared with other studies where the majority of dMMR/MSI-H gastric/GEJ adenocarcinoma were found to arise mostly from the body of the stomach.8,34 This greater number of GEJ tumors in our series (11 patients had a Lewis-Santy procedure) may explain the high rate of surgical complication observed, in particular fistula; 16 patients experienced one or more surgical complications during a 90-day postsurgical period (Table 3). Unfortunately, the role of nivolumab and ipilimumab in these postsurgical complications could not be determined."
+   },
+   "context": {
+    "location": "Results, Surgery",
+    "text": "After neoadjuvant treatment, a total of 29 patients (91%) underwent surgery and were evaluable in mITT."
+   }
+  },
+  {
+   "id": "p18-gi-neo-death",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma",
+   "cohort": "gge-neo-surgery",
+   "endpoint": "Postoperative cardiovascular death",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Within 3 days of surgery",
+   "groups": [
+    {
+     "group": "Resection after immunotherapy",
+     "numerator": 1,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "One patient died within 3 days of surgery because of cardiovascular AE, not related to the neoadjuvant ICIs."
+   },
+   "context": {
+    "location": "Results, Surgery",
+    "text": "After neoadjuvant treatment, a total of 29 patients (91%) underwent surgery and were evaluable in mITT."
+   }
+  },
+  {
+   "id": "p18-gi-neo-adj",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma, started adjuvant nivolumab",
+   "cohort": "p18-gi-neo-adj",
+   "endpoint": "Adjuvant nivolumab discontinuation for treatment-related adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "By data cutoff",
+   "groups": [
+    {
+     "group": "Adjuvant nivolumab",
+     "numerator": 5,
+     "denominator": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "Of the 23 patients who initiated adjuvant nivolumab, five and three patients stopped treatment because of TRAEs and investigator decision, respectively. Nine patients received nine cycles of nivolumab and six were still on treatment at the data cutoff."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Among the 29 patients who underwent surgery, 23 (79%) received adjuvant nivolumab."
+   }
+  },
+  {
+   "id": "p18-gi-neo-efs",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, eligible patients excluding metastatic disease at entry",
+   "cohort": "p18-gi-neo-pp",
+   "endpoint": "Alive without recurrence or progression at data cutoff",
+   "endpointType": "clinical",
+   "kind": "reported-percentage",
+   "assessment": "At database lock, not a fixed landmark",
+   "groups": [
+    {
+     "group": "Perioperative immunotherapy study",
+     "percent": 97,
+     "numerator": 30,
+     "denominator": 31
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "per-protocol",
+   "timeOrigin": "start-of-treatment",
+   "followUp": {
+    "statistic": "median",
+    "value": 14.9,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "Thirty-one eligible patients were included in the per-protocol survival analysis (cutoff date: February 28, 2022). The patient with metastatic disease wrongly included was excluded of this survival analysis. Of the 31 eligible patients, 30 (97%) were alive and free of recurrence/progression; one patient died suddenly 3 days after surgery (severe cardiovascular comorbidity–related death)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "At data cutoff (February 28, 2022), the median duration of follow-up (time from first dose to the cutoff date) was 14.9 months (95% CI, 10.6 to 17.6; range, 3.4-25.8)."
+   }
+  },
+  {
+   "id": "p18-gi-neo-low",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma, PD-L1 CPS below 5",
+   "cohort": "p18-gi-neo-low",
+   "subgroup": {
+    "definition": "PD-L1 CPS below 5",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Complete primary tumour regression by central Becker grading",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "At resection",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 6,
+     "denominator": 10
+    }
+   ],
+   "reader": "central",
+   "endpointDefinition": "Becker grade 1a in the primary tumour, without a separate nodal criterion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The rate of Becker TRG (central) by CPS (< 5 or ≥ 5) and by Lynch syndrome or sporadic gastric/OGJ adenocarcinoma is given in Table 5."
+   },
+   "context": {
+    "location": "Table 5, central review (JATS graphic, column percentages)",
+    "text": "TRG Beker (central) | All TRG, No. (%) | TRG 1a, No. (%) | TRG 1b, No. (%) | TRG 2, No. (%) | TRG 3, No. (%)\nCPS < 5 | 10 (34) | 6 (35) | 2 (67) | 0 (0) | 2 (29)\nCPS ≥ 5 | 12 (41) | 7 (41) | 1 (33) | 2 (100) | 2 (29)\nUnknown | 7 (24) | 4 (23) | 0 (0) | 0 (0) | 3 (43)\nLynch syndrome | 7 (24) | 5 (29) | 0 (0) | 0 (0) | 2 (29)\nSporadic case | 11 (38) | 4 (23) | 2 (67) | 0 (0) | 5 (71)\nUnknown | 11 (38) | 8 (47) | 1 (33) | 2 (100) | 0 (0)"
+   }
+  },
+  {
+   "id": "p18-gi-neo-high",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma, PD-L1 CPS at least 5",
+   "cohort": "p18-gi-neo-high",
+   "subgroup": {
+    "definition": "PD-L1 CPS at least 5",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Complete primary tumour regression by central Becker grading",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "At resection",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 7,
+     "denominator": 12
+    }
+   ],
+   "reader": "central",
+   "endpointDefinition": "Becker grade 1a in the primary tumour, without a separate nodal criterion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The rate of Becker TRG (central) by CPS (< 5 or ≥ 5) and by Lynch syndrome or sporadic gastric/OGJ adenocarcinoma is given in Table 5."
+   },
+   "context": {
+    "location": "Table 5, central review (JATS graphic, column percentages)",
+    "text": "TRG Beker (central) | All TRG, No. (%) | TRG 1a, No. (%) | TRG 1b, No. (%) | TRG 2, No. (%) | TRG 3, No. (%)\nCPS < 5 | 10 (34) | 6 (35) | 2 (67) | 0 (0) | 2 (29)\nCPS ≥ 5 | 12 (41) | 7 (41) | 1 (33) | 2 (100) | 2 (29)\nUnknown | 7 (24) | 4 (23) | 0 (0) | 0 (0) | 3 (43)\nLynch syndrome | 7 (24) | 5 (29) | 0 (0) | 0 (0) | 2 (29)\nSporadic case | 11 (38) | 4 (23) | 2 (67) | 0 (0) | 5 (71)\nUnknown | 11 (38) | 8 (47) | 1 (33) | 2 (100) | 0 (0)"
+   }
+  },
+  {
+   "id": "p18-gi-neo-missing",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma, PD-L1 CPS unknown",
+   "cohort": "p18-gi-neo-missing",
+   "subgroup": {
+    "definition": "PD-L1 CPS unknown",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Complete primary tumour regression by central Becker grading",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "At resection",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 4,
+     "denominator": 7
+    }
+   ],
+   "reader": "central",
+   "endpointDefinition": "Becker grade 1a in the primary tumour, without a separate nodal criterion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The rate of Becker TRG (central) by CPS (< 5 or ≥ 5) and by Lynch syndrome or sporadic gastric/OGJ adenocarcinoma is given in Table 5."
+   },
+   "context": {
+    "location": "Table 5, central review (JATS graphic, column percentages)",
+    "text": "TRG Beker (central) | All TRG, No. (%) | TRG 1a, No. (%) | TRG 1b, No. (%) | TRG 2, No. (%) | TRG 3, No. (%)\nCPS < 5 | 10 (34) | 6 (35) | 2 (67) | 0 (0) | 2 (29)\nCPS ≥ 5 | 12 (41) | 7 (41) | 1 (33) | 2 (100) | 2 (29)\nUnknown | 7 (24) | 4 (23) | 0 (0) | 0 (0) | 3 (43)\nLynch syndrome | 7 (24) | 5 (29) | 0 (0) | 0 (0) | 2 (29)\nSporadic case | 11 (38) | 4 (23) | 2 (67) | 0 (0) | 5 (71)\nUnknown | 11 (38) | 8 (47) | 1 (33) | 2 (100) | 0 (0)"
+   }
+  },
+  {
+   "id": "p18-gi-neo-lynch",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma, Lynch syndrome",
+   "cohort": "p18-gi-neo-lynch",
+   "subgroup": {
+    "definition": "Lynch syndrome",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Complete primary tumour regression by central Becker grading",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "At resection",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 5,
+     "denominator": 7
+    }
+   ],
+   "reader": "central",
+   "endpointDefinition": "Becker grade 1a in the primary tumour, without a separate nodal criterion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The rate of Becker TRG (central) by CPS (< 5 or ≥ 5) and by Lynch syndrome or sporadic gastric/OGJ adenocarcinoma is given in Table 5."
+   },
+   "context": {
+    "location": "Table 5, central review (JATS graphic, column percentages)",
+    "text": "TRG Beker (central) | All TRG, No. (%) | TRG 1a, No. (%) | TRG 1b, No. (%) | TRG 2, No. (%) | TRG 3, No. (%)\nCPS < 5 | 10 (34) | 6 (35) | 2 (67) | 0 (0) | 2 (29)\nCPS ≥ 5 | 12 (41) | 7 (41) | 1 (33) | 2 (100) | 2 (29)\nUnknown | 7 (24) | 4 (23) | 0 (0) | 0 (0) | 3 (43)\nLynch syndrome | 7 (24) | 5 (29) | 0 (0) | 0 (0) | 2 (29)\nSporadic case | 11 (38) | 4 (23) | 2 (67) | 0 (0) | 5 (71)\nUnknown | 11 (38) | 8 (47) | 1 (33) | 2 (100) | 0 (0)"
+   }
+  },
+  {
+   "id": "p18-gi-neo-sporadic",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma, Sporadic case",
+   "cohort": "p18-gi-neo-sporadic",
+   "subgroup": {
+    "definition": "Sporadic case",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Complete primary tumour regression by central Becker grading",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "At resection",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 4,
+     "denominator": 11
+    }
+   ],
+   "reader": "central",
+   "endpointDefinition": "Becker grade 1a in the primary tumour, without a separate nodal criterion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The rate of Becker TRG (central) by CPS (< 5 or ≥ 5) and by Lynch syndrome or sporadic gastric/OGJ adenocarcinoma is given in Table 5."
+   },
+   "context": {
+    "location": "Table 5, central review (JATS graphic, column percentages)",
+    "text": "TRG Beker (central) | All TRG, No. (%) | TRG 1a, No. (%) | TRG 1b, No. (%) | TRG 2, No. (%) | TRG 3, No. (%)\nCPS < 5 | 10 (34) | 6 (35) | 2 (67) | 0 (0) | 2 (29)\nCPS ≥ 5 | 12 (41) | 7 (41) | 1 (33) | 2 (100) | 2 (29)\nUnknown | 7 (24) | 4 (23) | 0 (0) | 0 (0) | 3 (43)\nLynch syndrome | 7 (24) | 5 (29) | 0 (0) | 0 (0) | 2 (29)\nSporadic case | 11 (38) | 4 (23) | 2 (67) | 0 (0) | 5 (71)\nUnknown | 11 (38) | 8 (47) | 1 (33) | 2 (100) | 0 (0)"
+   }
+  },
+  {
+   "id": "p18-gi-neo-unknown",
+   "groupBasis": "single-group",
+   "population": "NEONIPIGA, resected gastric or junction adenocarcinoma, Lynch syndrome status unknown",
+   "cohort": "p18-gi-neo-unknown",
+   "subgroup": {
+    "definition": "Lynch syndrome status unknown",
+    "basis": "measured-characteristic"
+   },
+   "endpoint": "Complete primary tumour regression by central Becker grading",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "At resection",
+   "groups": [
+    {
+     "group": "Nivolumab and ipilimumab",
+     "numerator": 8,
+     "denominator": 11
+    }
+   ],
+   "reader": "central",
+   "endpointDefinition": "Becker grade 1a in the primary tumour, without a separate nodal criterion",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9839243/",
+    "location": "Results",
+    "text": "The rate of Becker TRG (central) by CPS (< 5 or ≥ 5) and by Lynch syndrome or sporadic gastric/OGJ adenocarcinoma is given in Table 5."
+   },
+   "context": {
+    "location": "Table 5, central review (JATS graphic, column percentages)",
+    "text": "TRG Beker (central) | All TRG, No. (%) | TRG 1a, No. (%) | TRG 1b, No. (%) | TRG 2, No. (%) | TRG 3, No. (%)\nCPS < 5 | 10 (34) | 6 (35) | 2 (67) | 0 (0) | 2 (29)\nCPS ≥ 5 | 12 (41) | 7 (41) | 1 (33) | 2 (100) | 2 (29)\nUnknown | 7 (24) | 4 (23) | 0 (0) | 0 (0) | 3 (43)\nLynch syndrome | 7 (24) | 5 (29) | 0 (0) | 0 (0) | 2 (29)\nSporadic case | 11 (38) | 4 (23) | 2 (67) | 0 (0) | 5 (71)\nUnknown | 11 (38) | 8 (47) | 1 (33) | 2 (100) | 0 (0)"
+   }
+  }
+ ],
+ "37647576": [
+  {
+   "id": "p18-gi-not-os",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "endpoint": "Overall survival",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "median": 10.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 16.3
+     }
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "median": 8.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.7,
+      "upper": 10
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "The median OS was 10.9 months (95% CI, 5.6 to 16.3) in the nimotuzumab-gemcitabine group and 8.5 months (95% CI, 5.7 to 10.0) in the placebo-gemcitabine group (Cox proportional HR, 0.66; 95% CI, 0.42 to 1.05; log-rank P = .08; Fig 2A)."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment Groups",
+    "text": "Finally, 82 patients were analyzed as part of the FAS, and 41 were included in each group. The FAS group was the modified intent-to-treat group (Fig 1)."
+   }
+  },
+  {
+   "id": "p18-gi-not-os-hr",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "endpoint": "Overall survival",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Nimotuzumab plus gemcitabine",
+   "referenceGroup": "Placebo plus gemcitabine",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 1.05
+   },
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "test": "log-rank"
+   },
+   "nEvents": 76,
+   "hazards": "non-proportional",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "The OS analysis was based on 76 deaths, including 36 deaths in the nimotuzumab-gemcitabine group and 40 deaths in the placebo-gemcitabine group. The mean follow-up time was 57.6 months and 16.6 months, respectively, for the two groups. The data cutoff was January 27, 2022. The median OS was 10.9 months (95% CI, 5.6 to 16.3) in the nimotuzumab-gemcitabine group and 8.5 months (95% CI, 5.7 to 10.0) in the placebo-gemcitabine group (Cox proportional HR, 0.66; 95% CI, 0.42 to 1.05; log-rank P = .08; Fig 2A)."
+   },
+   "context": {
+    "location": "Discussion",
+    "text": "Once the trial was completed, we observed that the survival curves overlapped until 6 months and gradually separated thereafter. In this situation, the proportional hazard assumption for the Cox regression model does not hold. Consequently, it is not a robust method."
+   }
+  },
+  {
+   "id": "p18-gi-not-os-mean",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointType": "clinical",
+   "analysis": "primary",
+   "endpoint": "Overall survival",
+   "kind": "restricted-mean-time",
+   "timeOrigin": "randomization",
+   "restriction": {
+    "value": 75,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "mean": 18.05,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.71,
+      "upper": 24.38
+     }
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "mean": 11.14,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.07,
+      "upper": 14.2
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.036,
+    "test": "RMST ratio of control versus treatment"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "When using RMST model, the RMST was 18.05 months (95% CI, 11.71 to 24.38) in the nimotuzumab-gemcitabine group and 11.14 months (95% CI, 8.07 to 14.20) in the placebo-gemcitabine group (RMST ratio of control v treatment, 0.62; 95% CI, 0.40 to 0.97; P = .036; Table 2)."
+   },
+   "context": {
+    "location": "Figure 2 legend",
+    "text": "Kaplan-Meier curves for OS and PFS, the RMST test for OS time until the end of trial (75 months)."
+   }
+  },
+  {
+   "id": "p18-gi-not-os-1y",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 43.6
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 26.8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Discussion",
+    "text": "The 1-year and 3-year OS rates were 43.6% versus 26.8% and 13.9% versus 2.7% in the investigational and control arms, respectively."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment Groups",
+    "text": "Finally, 82 patients were analyzed as part of the FAS, and 41 were included in each group. The FAS group was the modified intent-to-treat group (Fig 1)."
+   }
+  },
+  {
+   "id": "p18-gi-not-os-3y",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 13.9
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 2.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Discussion",
+    "text": "The 1-year and 3-year OS rates were 43.6% versus 26.8% and 13.9% versus 2.7% in the investigational and control arms, respectively."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment Groups",
+    "text": "Finally, 82 patients were analyzed as part of the FAS, and 41 were included in each group. The FAS group was the modified intent-to-treat group (Fig 1)."
+   }
+  },
+  {
+   "id": "p18-gi-not-pfs",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "median": 4.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.7,
+      "upper": 7.3
+     }
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "median": 3.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "PFS was significantly longer in the nimotuzumab-gemcitabine group than in the placebo-gemcitabine group, with median survival time of 4.2 months (95% CI, 2.7 to 7.3) versus 3.6 months (95% CI, 2.0 to 5.0; HR, 0.60; 95% CI, 0.37 to 0.99; log-rank P = .04), respectively (Fig 2B)."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment Groups",
+    "text": "Finally, 82 patients were analyzed as part of the FAS, and 41 were included in each group. The FAS group was the modified intent-to-treat group (Fig 1)."
+   }
+  },
+  {
+   "id": "p18-gi-not-pfs-hr",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Nimotuzumab plus gemcitabine",
+   "referenceGroup": "Placebo plus gemcitabine",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.99
+   },
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "PFS was significantly longer in the nimotuzumab-gemcitabine group than in the placebo-gemcitabine group, with median survival time of 4.2 months (95% CI, 2.7 to 7.3) versus 3.6 months (95% CI, 2.0 to 5.0; HR, 0.60; 95% CI, 0.37 to 0.99; log-rank P = .04), respectively (Fig 2B)."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment Groups",
+    "text": "Finally, 82 patients were analyzed as part of the FAS, and 41 were included in each group. The FAS group was the modified intent-to-treat group (Fig 1)."
+   }
+  },
+  {
+   "id": "p18-gi-not-pfs-mean",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "kind": "restricted-mean-time",
+   "timeOrigin": "randomization",
+   "restriction": {
+    "value": 31,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "mean": 8.08,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.2,
+      "upper": 10.94
+     }
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "mean": 4.76,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.41,
+      "upper": 6.09
+     }
+    }
+   ],
+   "difference": {
+    "value": 3.3,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 0.3,
+     "upper": 6.24
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.031,
+    "test": "Adjusted stratified comparison of restricted means"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "At a follow-up of 31 months, the restricted mean PFS time was 8.08 months (95% CI, 5.20 to 10.94) in the nimotuzumab-gemcitabine group and 4.76 months (95% CI, 3.41 to 6.09) in the placebo-gemcitabine group (RMST ratio, 0.58; 95% CI, 0.38 to 0.90; P = .036), with a difference of 3.3 months (95% CI, 0.30 to 6.24; adjusted stratification of P = .031; Fig 2D)."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment Groups",
+    "text": "Finally, 82 patients were analyzed as part of the FAS, and 41 were included in each group. The FAS group was the modified intent-to-treat group (Fig 1)."
+   }
+  },
+  {
+   "id": "p18-gi-not-orr",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set",
+   "cohort": "p18-gi-not-fas",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "endpointType": "surrogate",
+   "analysis": "secondary",
+   "endpoint": "Objective response",
+   "kind": "reported-percentage",
+   "assessment": "Investigator assessment by RECIST",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 7.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.5,
+      "upper": 19.9
+     }
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 9.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.7,
+      "upper": 23.1
+     }
+    }
+   ],
+   "statedSignificance": "not-significant",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "ORRs were 7.3% (95% CI, 1.5 to 19.9) versus 9.8% (95% CI, 2.7 to 23.1) in the investigational versus control group, and the DCRs were 68.3% (95% CI, 51.9 to 81.9) versus 63.4% (95% CI, 46.9 to 77.9), respectively. The ORR and DCR results were not significantly different between the two groups."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment Groups",
+    "text": "Finally, 82 patients were analyzed as part of the FAS, and 41 were included in each group. The FAS group was the modified intent-to-treat group (Fig 1)."
+   }
+  },
+  {
+   "id": "p18-gi-not-clear-os",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set, no previous biliary obstruction",
+   "cohort": "p18-gi-not-clear",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "subgroup": {
+    "definition": "Without previous biliary obstruction",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "median": 11.9
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "median": 8.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "In the prespecified subgroups, the results were mostly consistent with the pooled results. Compared with the placebo-gemcitabine group, the nimotuzumab-gemcitabine group showed trends of larger survival as well as progression risk reduction in several subgroups, especially for patients without previous biliary obstruction (OS, 11.9 months v 8.4 months; HR, 0.54; 95% CI, 0.33 to 0.89; log-rank P = .035; PFS, 5.5 months v 3.4 months; HR, 0.5; 95% CI, 0.29 to 0.85; log-rank P = .035; Figs 3A and 3B)."
+   },
+   "context": {
+    "location": "Statistical Analysis",
+    "text": "The primary end point was evaluated in the full analysis set (FAS; all eligible patients who received at least one dose of nimotuzumab and had one evaluation of efficacy). Secondary end points were analyzed only in the FAS. A prespecified subgroup analysis of OS and PFS was performed using the FAS. Safety analysis was performed using the safety analysis set (SS; patients received at least one antibody dose)."
+   }
+  },
+  {
+   "id": "p18-gi-not-clear-os-hr",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set, no previous biliary obstruction",
+   "cohort": "p18-gi-not-clear",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "subgroup": {
+    "definition": "Without previous biliary obstruction",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Nimotuzumab plus gemcitabine",
+   "referenceGroup": "Placebo plus gemcitabine",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.33,
+    "upper": 0.89
+   },
+   "hypothesisTest": {
+    "pValue": 0.035,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "In the prespecified subgroups, the results were mostly consistent with the pooled results. Compared with the placebo-gemcitabine group, the nimotuzumab-gemcitabine group showed trends of larger survival as well as progression risk reduction in several subgroups, especially for patients without previous biliary obstruction (OS, 11.9 months v 8.4 months; HR, 0.54; 95% CI, 0.33 to 0.89; log-rank P = .035; PFS, 5.5 months v 3.4 months; HR, 0.5; 95% CI, 0.29 to 0.85; log-rank P = .035; Figs 3A and 3B)."
+   },
+   "context": {
+    "location": "Statistical Analysis",
+    "text": "The primary end point was evaluated in the full analysis set (FAS; all eligible patients who received at least one dose of nimotuzumab and had one evaluation of efficacy). Secondary end points were analyzed only in the FAS. A prespecified subgroup analysis of OS and PFS was performed using the FAS. Safety analysis was performed using the safety analysis set (SS; patients received at least one antibody dose)."
+   }
+  },
+  {
+   "id": "p18-gi-not-clear-pfs",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set, no previous biliary obstruction",
+   "cohort": "p18-gi-not-clear",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "subgroup": {
+    "definition": "Without previous biliary obstruction",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "median": 5.5
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "median": 3.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "In the prespecified subgroups, the results were mostly consistent with the pooled results. Compared with the placebo-gemcitabine group, the nimotuzumab-gemcitabine group showed trends of larger survival as well as progression risk reduction in several subgroups, especially for patients without previous biliary obstruction (OS, 11.9 months v 8.4 months; HR, 0.54; 95% CI, 0.33 to 0.89; log-rank P = .035; PFS, 5.5 months v 3.4 months; HR, 0.5; 95% CI, 0.29 to 0.85; log-rank P = .035; Figs 3A and 3B)."
+   },
+   "context": {
+    "location": "Statistical Analysis",
+    "text": "The primary end point was evaluated in the full analysis set (FAS; all eligible patients who received at least one dose of nimotuzumab and had one evaluation of efficacy). Secondary end points were analyzed only in the FAS. A prespecified subgroup analysis of OS and PFS was performed using the FAS. Safety analysis was performed using the safety analysis set (SS; patients received at least one antibody dose)."
+   }
+  },
+  {
+   "id": "p18-gi-not-clear-pfs-hr",
+   "population": "NOTABLE, locally advanced or metastatic KRAS wild-type pancreatic cancer, full analysis set, no previous biliary obstruction",
+   "cohort": "p18-gi-not-clear",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "subgroup": {
+    "definition": "Without previous biliary obstruction",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Nimotuzumab plus gemcitabine",
+   "referenceGroup": "Placebo plus gemcitabine",
+   "estimate": 0.5,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.85
+   },
+   "hypothesisTest": {
+    "pValue": 0.035,
+    "test": "log-rank"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "In the prespecified subgroups, the results were mostly consistent with the pooled results. Compared with the placebo-gemcitabine group, the nimotuzumab-gemcitabine group showed trends of larger survival as well as progression risk reduction in several subgroups, especially for patients without previous biliary obstruction (OS, 11.9 months v 8.4 months; HR, 0.54; 95% CI, 0.33 to 0.89; log-rank P = .035; PFS, 5.5 months v 3.4 months; HR, 0.5; 95% CI, 0.29 to 0.85; log-rank P = .035; Figs 3A and 3B)."
+   },
+   "context": {
+    "location": "Statistical Analysis",
+    "text": "The primary end point was evaluated in the full analysis set (FAS; all eligible patients who received at least one dose of nimotuzumab and had one evaluation of efficacy). Secondary end points were analyzed only in the FAS. A prespecified subgroup analysis of OS and PFS was performed using the FAS. Safety analysis was performed using the safety analysis set (SS; patients received at least one antibody dose)."
+   }
+  },
+  {
+   "id": "p18-gi-not-adr",
+   "groupBasis": "received-treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "population": "NOTABLE, patients receiving at least one antibody dose",
+   "cohort": "p18-gi-not-safety",
+   "endpoint": "Adverse drug reaction",
+   "kind": "reported-percentage",
+   "assessment": "Safety analysis by treatment received",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 69,
+     "numerator": 31,
+     "denominator": 45
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 65,
+     "numerator": 29,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "The incidences of AEs in this trial are shown in Table 3. The occurrence of ADRs was similar between the two groups. There was only one case of serious ADR in the nimotuzumab-gemcitabine group. The patient was hospitalized for a CTCAE grade 3 bilirubin increase and anemia, which are listed in the nimotuzumab package insert. Neutropenia, thrombocytopenia, leukopenia, and AST or ALT increased, and rash, fatigue, and fever were comparable between the two groups. No grade 4-5 AEs were observed in this trial."
+   },
+   "context": {
+    "location": "Table 3, safety columns and adverse drug reactions (JATS graphic)",
+    "text": "AE | Nimotuzumab-Gemcitabine Group (N = 45), No. (%) | Placebo-Gemcitabine Group (N = 45), No. (%)\nADR | 31 (69) | 29 (65)\nSerious ADR | 1 (2) | 2 (4)\nDrug reduction or discontinued for ADR | 4 (9) | 6 (13)\nDeath for ADR | 0 (0) | 1 (2)\nWithdrawal for ADR | 2 (4) | 1 (2)"
+   }
+  },
+  {
+   "id": "p18-gi-not-serious",
+   "groupBasis": "received-treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "population": "NOTABLE, patients receiving at least one antibody dose",
+   "cohort": "p18-gi-not-safety",
+   "endpoint": "Serious adverse drug reaction",
+   "kind": "reported-percentage",
+   "assessment": "Safety analysis by treatment received",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 2,
+     "numerator": 1,
+     "denominator": 45
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 4,
+     "numerator": 2,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "The incidences of AEs in this trial are shown in Table 3. The occurrence of ADRs was similar between the two groups. There was only one case of serious ADR in the nimotuzumab-gemcitabine group. The patient was hospitalized for a CTCAE grade 3 bilirubin increase and anemia, which are listed in the nimotuzumab package insert. Neutropenia, thrombocytopenia, leukopenia, and AST or ALT increased, and rash, fatigue, and fever were comparable between the two groups. No grade 4-5 AEs were observed in this trial."
+   },
+   "context": {
+    "location": "Table 3, safety columns and adverse drug reactions (JATS graphic)",
+    "text": "AE | Nimotuzumab-Gemcitabine Group (N = 45), No. (%) | Placebo-Gemcitabine Group (N = 45), No. (%)\nADR | 31 (69) | 29 (65)\nSerious ADR | 1 (2) | 2 (4)\nDrug reduction or discontinued for ADR | 4 (9) | 6 (13)\nDeath for ADR | 0 (0) | 1 (2)\nWithdrawal for ADR | 2 (4) | 1 (2)"
+   }
+  },
+  {
+   "id": "p18-gi-not-reduce",
+   "groupBasis": "received-treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "population": "NOTABLE, patients receiving at least one antibody dose",
+   "cohort": "p18-gi-not-safety",
+   "endpoint": "Dose reduction or discontinuation for an adverse drug reaction",
+   "kind": "reported-percentage",
+   "assessment": "Safety analysis by treatment received",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 9,
+     "numerator": 4,
+     "denominator": 45
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 13,
+     "numerator": 6,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "The incidences of AEs in this trial are shown in Table 3. The occurrence of ADRs was similar between the two groups. There was only one case of serious ADR in the nimotuzumab-gemcitabine group. The patient was hospitalized for a CTCAE grade 3 bilirubin increase and anemia, which are listed in the nimotuzumab package insert. Neutropenia, thrombocytopenia, leukopenia, and AST or ALT increased, and rash, fatigue, and fever were comparable between the two groups. No grade 4-5 AEs were observed in this trial."
+   },
+   "context": {
+    "location": "Table 3, safety columns and adverse drug reactions (JATS graphic)",
+    "text": "AE | Nimotuzumab-Gemcitabine Group (N = 45), No. (%) | Placebo-Gemcitabine Group (N = 45), No. (%)\nADR | 31 (69) | 29 (65)\nSerious ADR | 1 (2) | 2 (4)\nDrug reduction or discontinued for ADR | 4 (9) | 6 (13)\nDeath for ADR | 0 (0) | 1 (2)\nWithdrawal for ADR | 2 (4) | 1 (2)"
+   }
+  },
+  {
+   "id": "p18-gi-not-fatal",
+   "groupBasis": "received-treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "population": "NOTABLE, patients receiving at least one antibody dose",
+   "cohort": "p18-gi-not-safety",
+   "endpoint": "Death attributed to an adverse drug reaction in the safety table",
+   "kind": "reported-percentage",
+   "assessment": "Safety analysis by treatment received",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 45
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 2,
+     "numerator": 1,
+     "denominator": 45
+    }
+   ],
+   "sourceConflict": {
+    "location": "Discussion",
+    "text": "All TRAEs were grade 1-3, and no grade 4-5 adverse reactions or events occurred.",
+    "note": "Table 3 records a death in the placebo group, but the text denies any fatal event. Attribution remains unresolved."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "The incidences of AEs in this trial are shown in Table 3. The occurrence of ADRs was similar between the two groups. There was only one case of serious ADR in the nimotuzumab-gemcitabine group. The patient was hospitalized for a CTCAE grade 3 bilirubin increase and anemia, which are listed in the nimotuzumab package insert. Neutropenia, thrombocytopenia, leukopenia, and AST or ALT increased, and rash, fatigue, and fever were comparable between the two groups. No grade 4-5 AEs were observed in this trial."
+   },
+   "context": {
+    "location": "Table 3, safety columns and adverse drug reactions (JATS graphic)",
+    "text": "AE | Nimotuzumab-Gemcitabine Group (N = 45), No. (%) | Placebo-Gemcitabine Group (N = 45), No. (%)\nADR | 31 (69) | 29 (65)\nSerious ADR | 1 (2) | 2 (4)\nDrug reduction or discontinued for ADR | 4 (9) | 6 (13)\nDeath for ADR | 0 (0) | 1 (2)\nWithdrawal for ADR | 2 (4) | 1 (2)"
+   }
+  },
+  {
+   "id": "p18-gi-not-withdraw",
+   "groupBasis": "received-treatment",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "population": "NOTABLE, patients receiving at least one antibody dose",
+   "cohort": "p18-gi-not-safety",
+   "endpoint": "Withdrawal for an adverse drug reaction",
+   "kind": "reported-percentage",
+   "assessment": "Safety analysis by treatment received",
+   "groups": [
+    {
+     "group": "Nimotuzumab plus gemcitabine",
+     "percent": 4,
+     "numerator": 2,
+     "denominator": 45
+    },
+    {
+     "group": "Placebo plus gemcitabine",
+     "percent": 2,
+     "numerator": 1,
+     "denominator": 45
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10666986/",
+    "location": "Results",
+    "text": "The incidences of AEs in this trial are shown in Table 3. The occurrence of ADRs was similar between the two groups. There was only one case of serious ADR in the nimotuzumab-gemcitabine group. The patient was hospitalized for a CTCAE grade 3 bilirubin increase and anemia, which are listed in the nimotuzumab package insert. Neutropenia, thrombocytopenia, leukopenia, and AST or ALT increased, and rash, fatigue, and fever were comparable between the two groups. No grade 4-5 AEs were observed in this trial."
+   },
+   "context": {
+    "location": "Table 3, safety columns and adverse drug reactions (JATS graphic)",
+    "text": "AE | Nimotuzumab-Gemcitabine Group (N = 45), No. (%) | Placebo-Gemcitabine Group (N = 45), No. (%)\nADR | 31 (69) | 29 (65)\nSerious ADR | 1 (2) | 2 (4)\nDrug reduction or discontinued for ADR | 4 (9) | 6 (13)\nDeath for ADR | 0 (0) | 1 (2)\nWithdrawal for ADR | 2 (4) | 1 (2)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,2179 @@
+{
+ "22395672": [
+  {
+   "id": "p19-rare-kaart-pfs",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Antiretroviral therapy plus chemotherapy",
+   "referenceGroup": "Antiretroviral therapy alone",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "lower": 0.31,
+    "upper": 0.88,
+    "levelPercent": 95
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "One year PFS in the CXT arm was 56% vs. 31% in the HAART arm, hazard ratio (HR) = 0.52 (95% CI = 0.31, 0.88; Fig. 2a). Results were similar after limiting PFS analysis to T1 patients (HR = 0.54, 95% CI = 0.31, 0.93) Furthermore, patients randomized to CXT obtained earlier tumor regression compared to HAART (TTR rate ratio 2.8 [95% CI 1.7, 4.4]; Fig. 2b)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Primary outcome was comparison between arms of the proportion of patients with a KS PR or better at month 12 compared to baseline. Secondary outcomes included comparisons between arms of progression-free survival (PFS; time from randomization to progressive disease or death), time to response (TTR; time from randomization to achievement of PR or better), OS, adverse events, including the immune reconstitution inflammatory syndrome (IRIS), immunological and virologic parameters, adherence, QOL, and evaluation of modified ACTG prognostic criteria."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-pfs-year",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "percent": 56
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "percent": 31
+    }
+   ],
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "One year PFS in the CXT arm was 56% vs. 31% in the HAART arm, hazard ratio (HR) = 0.52 (95% CI = 0.31, 0.88; Fig. 2a). Results were similar after limiting PFS analysis to T1 patients (HR = 0.54, 95% CI = 0.31, 0.93) Furthermore, patients randomized to CXT obtained earlier tumor regression compared to HAART (TTR rate ratio 2.8 [95% CI 1.7, 4.4]; Fig. 2b)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Primary outcome was comparison between arms of the proportion of patients with a KS PR or better at month 12 compared to baseline. Secondary outcomes included comparisons between arms of progression-free survival (PFS; time from randomization to progressive disease or death), time to response (TTR; time from randomization to achievement of PR or better), OS, adverse events, including the immune reconstitution inflammatory syndrome (IRIS), immunological and virologic parameters, adherence, QOL, and evaluation of modified ACTG prognostic criteria."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-ttr",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Time to partial response or better",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "rate-ratio",
+   "group": "Antiretroviral therapy plus chemotherapy",
+   "referenceGroup": "Antiretroviral therapy alone",
+   "estimate": 2.8,
+   "confidenceInterval": {
+    "lower": 1.7,
+    "upper": 4.4,
+    "levelPercent": 95
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "One year PFS in the CXT arm was 56% vs. 31% in the HAART arm, hazard ratio (HR) = 0.52 (95% CI = 0.31, 0.88; Fig. 2a). Results were similar after limiting PFS analysis to T1 patients (HR = 0.54, 95% CI = 0.31, 0.93) Furthermore, patients randomized to CXT obtained earlier tumor regression compared to HAART (TTR rate ratio 2.8 [95% CI 1.7, 4.4]; Fig. 2b)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Primary outcome was comparison between arms of the proportion of patients with a KS PR or better at month 12 compared to baseline. Secondary outcomes included comparisons between arms of progression-free survival (PFS; time from randomization to progressive disease or death), time to response (TTR; time from randomization to achievement of PR or better), OS, adverse events, including the immune reconstitution inflammatory syndrome (IRIS), immunological and virologic parameters, adherence, QOL, and evaluation of modified ACTG prognostic criteria."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-t1-orr",
+   "cohort": "p19-rare-kaart-t1",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Advanced tumour stage (T1)",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "kind": "reported-percentage",
+   "assessment": "At 12 months",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "percent": 64
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "percent": 36
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.009,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Primary outcome was KS response at month 12. In the CXT arm, nine (17%) had a CR and 26 (49%) had a PR for an ORR of 66%; 18 (34%) failed to respond. In the HAART arm, four (7%) had a CR and 19 (32%) had a PR for an ORR of 39%; 36 (61%) failed to respond. The absolute difference in ORR was 27% (95% CI 9-43%; Table 2). Limiting analysis to the 100 subjects with T1 disease, ORR was 64% in the CXT arm and 36% in the HAART arm (p=0.009, Fisher's Exact test)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-t1-pfs",
+   "cohort": "p19-rare-kaart-t1",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Advanced tumour stage (T1)",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Antiretroviral therapy plus chemotherapy",
+   "referenceGroup": "Antiretroviral therapy alone",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.31,
+    "upper": 0.93,
+    "levelPercent": 95
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "One year PFS in the CXT arm was 56% vs. 31% in the HAART arm, hazard ratio (HR) = 0.52 (95% CI = 0.31, 0.88; Fig. 2a). Results were similar after limiting PFS analysis to T1 patients (HR = 0.54, 95% CI = 0.31, 0.93) Furthermore, patients randomized to CXT obtained earlier tumor regression compared to HAART (TTR rate ratio 2.8 [95% CI 1.7, 4.4]; Fig. 2b)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Primary outcome was comparison between arms of the proportion of patients with a KS PR or better at month 12 compared to baseline. Secondary outcomes included comparisons between arms of progression-free survival (PFS; time from randomization to progressive disease or death), time to response (TTR; time from randomization to achievement of PR or better), OS, adverse events, including the immune reconstitution inflammatory syndrome (IRIS), immunological and virologic parameters, adherence, QOL, and evaluation of modified ACTG prognostic criteria."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-t1-os",
+   "cohort": "p19-rare-kaart-t1",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival at 12 months",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Advanced tumour stage (T1)",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "kind": "comparison-test",
+   "groups": [
+    "Antiretroviral therapy plus chemotherapy",
+    "Antiretroviral therapy alone"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.54,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Despite most patients being poor risk, 12-month OS was 77%, with no significant difference between arms (p=0.49; Figure 2c). This remained true after correcting for TIS risk factors (p=0.33), in a secondary as treated analysis (p=0.1), and when limiting analysis to T1 subjects (OS = 74%, p=0.54)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-adjusted-os",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival at 12 months adjusted for TIS risk factors",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "comparison-test",
+   "groups": [
+    "Antiretroviral therapy plus chemotherapy",
+    "Antiretroviral therapy alone"
+   ],
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.33,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Despite most patients being poor risk, 12-month OS was 77%, with no significant difference between arms (p=0.49; Figure 2c). This remained true after correcting for TIS risk factors (p=0.33), in a secondary as treated analysis (p=0.1), and when limiting analysis to T1 subjects (OS = 74%, p=0.54)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-treated-orr",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "kind": "reported-percentage",
+   "assessment": "At 12 months",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "percent": 69
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "percent": 38
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "By as treated analysis, the proportion of patients receiving HAART alone that achieved PR or better at month 12 month was 38%; for those receiving HAART and at least one cycle of chemotherapy, it was 69% (74% for ABV, 56% for oral etoposide). (comparison of HAART to HAART and any chemotherapy, p=0.001, Fisher's exact test)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Of patients assigned to HAART, 13 (22%) were “HAART treatment failures” and received chemotherapy, 10 between months two and six, and three after month six. Of patients randomized to CXT 15 (28%) received HAART alone. 13 of these 15 (86%) died or were lost to follow-up before receiving chemotherapy."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-treated-os",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival at 12 months",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "analysis": "secondary",
+   "analysisSet": "as-treated",
+   "kind": "comparison-test",
+   "groups": [
+    "Antiretroviral therapy plus chemotherapy",
+    "Antiretroviral therapy alone"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Despite most patients being poor risk, 12-month OS was 77%, with no significant difference between arms (p=0.49; Figure 2c). This remained true after correcting for TIS risk factors (p=0.33), in a secondary as treated analysis (p=0.1), and when limiting analysis to T1 subjects (OS = 74%, p=0.54)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Of patients assigned to HAART, 13 (22%) were “HAART treatment failures” and received chemotherapy, 10 between months two and six, and three after month six. Of patients randomized to CXT 15 (28%) received HAART alone. 13 of these 15 (86%) died or were lost to follow-up before receiving chemotherapy."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-cr",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "At 12 months",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "numerator": 9,
+     "denominator": 53
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "numerator": 4,
+     "denominator": 59
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.14,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Table 2",
+    "text": "Complete Response | 4 (7) | 9 (17) | 10 | 0.14"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Arm | HAARTa (n=59) | CXTb (n=53) | Absolute Difference | pc"
+   }
+  },
+  {
+   "id": "p19-rare-kaart-pr",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Partial response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "At 12 months",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "numerator": 26,
+     "denominator": 53
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "numerator": 19,
+     "denominator": 59
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Table 2",
+    "text": "Partial Response | 19 (32) | 26 (49) | 17 | 0.08"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Arm | HAARTa (n=59) | CXTb (n=53) | Absolute Difference | pc"
+   }
+  },
+  {
+   "id": "p19-rare-kaart-pd",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Progressive disease",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "At 12 months",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "numerator": 1,
+     "denominator": 53
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "numerator": 11,
+     "denominator": 59
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Table 2",
+    "text": "Progressive Disease | 11 (19) | 1 (2) | 17 | < 0.001"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Arm | HAARTa (n=59) | CXTb (n=53) | Absolute Difference | pc"
+   }
+  },
+  {
+   "id": "p19-rare-kaart-anaemia",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Grade 3 anaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "Worst grade per patient during follow-up",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "numerator": 3,
+     "denominator": 53
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "numerator": 9,
+     "denominator": 59
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Table 3, worst grade per patient",
+    "text": "Anemia | 9 | 3 |  | 3 | 4 |  | 0.45"
+   },
+   "context": {
+    "location": "Table 3 column headings",
+    "text": "Adverse Events | HAARTb (n=59) | CXTc (n=53) | \nGrade | 3 | 4 | 5 | 3 | 4 | 5 | Pd"
+   }
+  },
+  {
+   "id": "p19-rare-kaart-liver",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Grade 3 liver toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "Worst grade per patient during follow-up",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "numerator": 4,
+     "denominator": 53
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "numerator": 9,
+     "denominator": 59
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Table 3, worst grade per patient",
+    "text": "LFTf/Hepatotoxicity | 9 | 2 | 2 | 4 | 1 |  | 0.08"
+   },
+   "context": {
+    "location": "Table 3 column headings",
+    "text": "Adverse Events | HAARTb (n=59) | CXTc (n=53) | \nGrade | 3 | 4 | 5 | 3 | 4 | 5 | Pd"
+   }
+  },
+  {
+   "id": "p19-rare-kaart-pneumonia",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Grade 3 pneumonia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "Worst grade per patient during follow-up",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "numerator": 6,
+     "denominator": 53
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "numerator": 2,
+     "denominator": 59
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Table 3, worst grade per patient",
+    "text": "Pneumonia | 2 |  | 1 | 6 | 3 |  | 0.06"
+   },
+   "context": {
+    "location": "Table 3 column headings",
+    "text": "Adverse Events | HAARTb (n=59) | CXTc (n=53) | \nGrade | 3 | 4 | 5 | 3 | 4 | 5 | Pd"
+   }
+  },
+  {
+   "id": "p19-rare-kaart-iris",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Grade 5 Kaposi sarcoma immune reconstitution inflammatory syndrome",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "Worst grade per patient during follow-up",
+   "groups": [
+    {
+     "group": "Antiretroviral therapy plus chemotherapy",
+     "numerator": 6,
+     "denominator": 53
+    },
+    {
+     "group": "Antiretroviral therapy alone",
+     "numerator": 4,
+     "denominator": 59
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Table 3, worst grade per patient",
+    "text": "KS | 6 | 1 | 4 | 2 | 1 | 6 | 0.48"
+   },
+   "context": {
+    "location": "Table 3 column headings",
+    "text": "Adverse Events | HAARTb (n=59) | CXTc (n=53) | \nGrade | 3 | 4 | 5 | 3 | 4 | 5 | Pd"
+   }
+  },
+  {
+   "id": "p19-rare-kaart-systemic-adjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by Systemic illness (S1)",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Systemic illness (S1)",
+   "referenceGroup": "S0",
+   "estimate": 2,
+   "timeOrigin": "not-stated",
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.08,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "In this cohort in which 89% had T1 disease, S1 (including history of TB in 16 of 44 (36%) S1 patients), emerged as the most important TIS predictor of 12-month OS, with borderline statistical significance on multivariate analysis (univariate hazard ratio [HR] of death, S1 compared to S0 = 2.4, p=0.02; multivariate analysis, HR = 2.0, p=0.08)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-systemic-unadjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by Systemic illness (S1)",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Systemic illness (S1)",
+   "referenceGroup": "S0",
+   "estimate": 2.4,
+   "timeOrigin": "not-stated",
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "In this cohort in which 89% had T1 disease, S1 (including history of TB in 16 of 44 (36%) S1 patients), emerged as the most important TIS predictor of 12-month OS, with borderline statistical significance on multivariate analysis (univariate hazard ratio [HR] of death, S1 compared to S0 = 2.4, p=0.02; multivariate analysis, HR = 2.0, p=0.08)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-immune-adjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by CD4 below 150 cells per microlitre",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "CD4 below 150 cells per microlitre",
+   "referenceGroup": "CD4 at least 150 cells per microlitre",
+   "estimate": 1.6,
+   "timeOrigin": "not-stated",
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.24,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Baseline CD4 count <150 cells/μl was a less powerful predictor of 12 month OS (univariate HR of death for I1 compared to I0, = 1.9, p=0.1; multivariate analysis, HR = 1.6, p= 0.24) than using CD4 count <100 cells/uL as a cut-off (univariate HR of death for CD4 <100 cells/ul compared to ≥100 cells/uL = 2.6, p<0.01; multivariate analysis, HR = 2.74, p<0.01; TIS model using I1 = CD4 <100 cells/uL, p<0.01)(Fig 2d)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-immune-unadjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by CD4 below 150 cells per microlitre",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "CD4 below 150 cells per microlitre",
+   "referenceGroup": "CD4 at least 150 cells per microlitre",
+   "estimate": 1.9,
+   "timeOrigin": "not-stated",
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Baseline CD4 count <150 cells/μl was a less powerful predictor of 12 month OS (univariate HR of death for I1 compared to I0, = 1.9, p=0.1; multivariate analysis, HR = 1.6, p= 0.24) than using CD4 count <100 cells/uL as a cut-off (univariate HR of death for CD4 <100 cells/ul compared to ≥100 cells/uL = 2.6, p<0.01; multivariate analysis, HR = 2.74, p<0.01; TIS model using I1 = CD4 <100 cells/uL, p<0.01)(Fig 2d)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-lower-adjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by CD4 below 100 cells per microlitre",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "CD4 below 100 cells per microlitre",
+   "referenceGroup": "CD4 at least 100 cells per microlitre",
+   "estimate": 2.74,
+   "timeOrigin": "not-stated",
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Baseline CD4 count <150 cells/μl was a less powerful predictor of 12 month OS (univariate HR of death for I1 compared to I0, = 1.9, p=0.1; multivariate analysis, HR = 1.6, p= 0.24) than using CD4 count <100 cells/uL as a cut-off (univariate HR of death for CD4 <100 cells/ul compared to ≥100 cells/uL = 2.6, p<0.01; multivariate analysis, HR = 2.74, p<0.01; TIS model using I1 = CD4 <100 cells/uL, p<0.01)(Fig 2d)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-lower-unadjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by CD4 below 100 cells per microlitre",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "CD4 below 100 cells per microlitre",
+   "referenceGroup": "CD4 at least 100 cells per microlitre",
+   "estimate": 2.6,
+   "timeOrigin": "not-stated",
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Baseline CD4 count <150 cells/μl was a less powerful predictor of 12 month OS (univariate HR of death for I1 compared to I0, = 1.9, p=0.1; multivariate analysis, HR = 1.6, p= 0.24) than using CD4 count <100 cells/uL as a cut-off (univariate HR of death for CD4 <100 cells/ul compared to ≥100 cells/uL = 2.6, p<0.01; multivariate analysis, HR = 2.74, p<0.01; TIS model using I1 = CD4 <100 cells/uL, p<0.01)(Fig 2d)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-sex-adjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by Female",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Female",
+   "referenceGroup": "Male",
+   "estimate": 2.6,
+   "timeOrigin": "not-stated",
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Additionally, female sex was an independent risk factor for death in univariate analysis (HR =2.6, p=0.02), and after correcting for other TIS risk factors, (CD4 <100 cell/uL cut-off), and treatment arm. (HR 2.6, p=0.04)."
+   }
+  },
+  {
+   "id": "p19-rare-kaart-sex-unadjusted",
+   "cohort": "ks-kaart-itt",
+   "population": "Untreated HIV-associated Kaposi sarcoma without an urgent indication for chemotherapy",
+   "endpoint": "Overall survival by Female",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysis": "secondary",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Female",
+   "referenceGroup": "Male",
+   "estimate": 2.6,
+   "timeOrigin": "not-stated",
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3360837/",
+    "location": "Results",
+    "text": "Additionally, female sex was an independent risk factor for death in univariate analysis (HR =2.6, p=0.02), and after correcting for other TIS risk factors, (CD4 <100 cell/uL cut-off), and treatment arm. (HR 2.6, p=0.04)."
+   }
+  }
+ ],
+ "31969335": [
+  {
+   "id": "p19-rare-dart-orr",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "kind": "reported-percentage",
+   "assessment": "Local RECIST review",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 25,
+     "numerator": 8,
+     "denominator": 32,
+     "confidenceInterval": {
+      "lower": 13,
+      "upper": 42,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Results",
+    "text": "Among 32 patients, the ORR was 25% (95%CI 13%-42%), with 3% (N= 1) of patients achieving CR and 22% (N= 7) attaining a PR (Table 3, Figure 1A)."
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "CR + PR | 8 (25) | 8 (44) | 0 (0)"
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "The overall ORR was 25% (95% confidence interval (CI) 13-64%; CR, 3%, N= 1; PR, 22%, N= 7).",
+    "note": "The abstract gives a different upper limit. The interval here follows the Outcomes section."
+   }
+  },
+  {
+   "id": "p19-rare-dart-grade",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Objective response by tumour grade",
+   "endpointType": "surrogate",
+   "groupBasis": "measured-characteristic",
+   "analysis": "post-hoc",
+   "kind": "reported-percentage",
+   "assessment": "Local RECIST review",
+   "groups": [
+    {
+     "group": "High grade",
+     "percent": 44,
+     "numerator": 8,
+     "denominator": 18,
+     "confidenceInterval": {
+      "lower": 22,
+      "upper": 69,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Low or intermediate grade",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 14,
+     "confidenceInterval": {
+      "lower": 0,
+      "upper": 23,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Results",
+    "text": "Within the high-grade neuroendocrine cohort, 44% (95% CI 22%-69% of patients; N = 8) had an objective response, with no responses (95% CI 0%-23%) in the intermediate or low-grade tumors (Figure 1C) (p = 0.004 for ORR in high- versus low/intermediate grade)."
+   },
+   "context": {
+    "location": "Table 3: column headings",
+    "text": "Response type | All patients (n=32) N(%) | High-grade (n=18) N (%) | Low/Intermediate grade (n=14) N(%)\nCR* | 1 (3) | 1 (6) | 0 (0)"
+   }
+  },
+  {
+   "id": "p19-rare-dart-pfs",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "median": 4,
+     "confidenceInterval": {
+      "lower": 3,
+      "upper": 6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Results",
+    "text": "The overall 6-month PFS rate was 31% (19%, 52%), with a 6-month PFS rate of 44% (27-75%) in high-grade disease versus 14% (4-52%) in low-grade disease. The median PFS is 4 months 95% CI (3, 6) with ongoing responses (Appendix Figure 1) and the median OS is 11 months 95% CI (6,∞) (Appendix Figure 2)."
+   },
+   "context": {
+    "location": "Statistical Methods and Outcomes",
+    "text": "PFS was measured from the start of protocol therapy to the first date of progression by RECIST v1.1 or death by any cause, with patients last known to be alive without progression censored at the date of last contact."
+   }
+  },
+  {
+   "id": "p19-rare-dart-pfs-six",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 31,
+     "confidenceInterval": {
+      "lower": 19,
+      "upper": 52
+     }
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Results",
+    "text": "The overall 6-month PFS rate was 31% (19%, 52%), with a 6-month PFS rate of 44% (27-75%) in high-grade disease versus 14% (4-52%) in low-grade disease. The median PFS is 4 months 95% CI (3, 6) with ongoing responses (Appendix Figure 1) and the median OS is 11 months 95% CI (6,∞) (Appendix Figure 2)."
+   },
+   "context": {
+    "location": "Statistical Methods and Outcomes",
+    "text": "PFS was measured from the start of protocol therapy to the first date of progression by RECIST v1.1 or death by any cause, with patients last known to be alive without progression censored at the date of last contact."
+   }
+  },
+  {
+   "id": "p19-rare-dart-pfs-grade",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Progression-free survival by tumour grade",
+   "endpointType": "surrogate",
+   "groupBasis": "measured-characteristic",
+   "analysis": "exploratory",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "High grade",
+     "percent": 44,
+     "confidenceInterval": {
+      "lower": 27,
+      "upper": 75
+     }
+    },
+    {
+     "group": "Low grade as reported",
+     "percent": 14,
+     "confidenceInterval": {
+      "lower": 4,
+      "upper": 52
+     }
+    }
+   ],
+   "timeOrigin": "start-of-treatment",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Results",
+    "text": "The overall 6-month PFS rate was 31% (19%, 52%), with a 6-month PFS rate of 44% (27-75%) in high-grade disease versus 14% (4-52%) in low-grade disease. The median PFS is 4 months 95% CI (3, 6) with ongoing responses (Appendix Figure 1) and the median OS is 11 months 95% CI (6,∞) (Appendix Figure 2)."
+   },
+   "context": {
+    "location": "Statistical Methods and Outcomes",
+    "text": "PFS was measured from the start of protocol therapy to the first date of progression by RECIST v1.1 or death by any cause, with patients last known to be alive without progression censored at the date of last contact."
+   }
+  },
+  {
+   "id": "p19-rare-dart-os",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "median": 11,
+     "confidenceInterval": {
+      "lower": 6,
+      "upper": "not-estimable",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "registration",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Results",
+    "text": "The overall 6-month PFS rate was 31% (19%, 52%), with a 6-month PFS rate of 44% (27-75%) in high-grade disease versus 14% (4-52%) in low-grade disease. The median PFS is 4 months 95% CI (3, 6) with ongoing responses (Appendix Figure 1) and the median OS is 11 months 95% CI (6,∞) (Appendix Figure 2)."
+   },
+   "context": {
+    "location": "Statistical Methods and Outcomes",
+    "text": "PFS was measured from the start of protocol therapy to the first date of progression by RECIST v1.1 or death by any cause, with patients last known to be alive without progression censored at the date of last contact."
+   }
+  },
+  {
+   "id": "p19-rare-dart-any",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Any treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 84.4,
+     "numerator": 27,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Table 2, treatment related",
+    "text": "Any | 27 | 84.4% | 16 | 50.0%"
+   },
+   "context": {
+    "location": "Table 2. column headings",
+    "text": "Adverse Events at Least Possibly Related to Treatment (n=32 patients)\n | Any Grade |  | Grade 3-5 |"
+   }
+  },
+  {
+   "id": "p19-rare-dart-severe",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Grade 3–5 treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 50,
+     "numerator": 16,
+     "denominator": 32
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Table 2, treatment related",
+    "text": "Any | 27 | 84.4% | 16 | 50.0%"
+   },
+   "context": {
+    "location": "Table 2. column headings",
+    "text": "Adverse Events at Least Possibly Related to Treatment (n=32 patients)\n | Any Grade |  | Grade 3-5 |"
+   }
+  },
+  {
+   "id": "p19-rare-dart-serious",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Serious treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 37.5,
+     "numerator": 12,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Table 2, treatment related",
+    "text": "Serious | 12 | 37.5% | 11 | 34.4%"
+   },
+   "context": {
+    "location": "Table 2. column headings",
+    "text": "Adverse Events at Least Possibly Related to Treatment (n=32 patients)\n | Any Grade |  | Grade 3-5 |"
+   }
+  },
+  {
+   "id": "p19-rare-dart-stop",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Adverse event leading to discontinuation",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 31.3,
+     "numerator": 10,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Table 2, treatment related",
+    "text": "Led to discontinuation | 10 | 31.3% | 8 | 25.0%"
+   },
+   "context": {
+    "location": "Table 2. column headings",
+    "text": "Adverse Events at Least Possibly Related to Treatment (n=32 patients)\n | Any Grade |  | Grade 3-5 |"
+   }
+  },
+  {
+   "id": "p19-rare-dart-immune",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Grade 3–5 immune-mediated adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 37.5,
+     "numerator": 12,
+     "denominator": 32
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Table 2, immune-mediated",
+    "text": "Any | 23 | 71.9% | 12 | 37.5%"
+   },
+   "context": {
+    "location": "Table 2. column headings",
+    "text": "Adverse Events at Least Possibly Related to Treatment (n=32 patients)\n | Any Grade |  | Grade 3-5 |"
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "Overall, 72% of patients developed an immune-related AE (irAE) of any grade on treatment, with 38% (N= 10) developing grade 3-4 irAEs.",
+    "note": "The prose count differs from the immune-mediated row. The structured result follows the table and its stated grade range."
+   }
+  },
+  {
+   "id": "p19-rare-dart-alt",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Grade 3–5 immune-mediated ALT elevation",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 9.4,
+     "numerator": 3,
+     "denominator": 32
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Table 2, immune-mediated",
+    "text": "ALT increased | 4 | 12.5% | 3 | 9.4%"
+   },
+   "context": {
+    "location": "Table 2. column headings",
+    "text": "Adverse Events at Least Possibly Related to Treatment (n=32 patients)\n | Any Grade |  | Grade 3-5 |"
+   }
+  },
+  {
+   "id": "p19-rare-dart-fatal",
+   "cohort": "p19-rare-dart",
+   "population": "Non-pancreatic neuroendocrine neoplasms treated in DART",
+   "endpoint": "Treatment-related death",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 32
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231627/",
+    "location": "Table 2, treatment related",
+    "text": "Led to deatd | 0 | 0.0% | 0 | 0.0%"
+   },
+   "context": {
+    "location": "Table 2. column headings",
+    "text": "Adverse Events at Least Possibly Related to Treatment (n=32 patients)\n | Any Grade |  | Grade 3-5 |"
+   }
+  }
+ ],
+ "33199490": [
+  {
+   "id": "p19-rare-gbm-a-pfs-six",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab plus bevacizumab",
+     "percent": 26,
+     "confidenceInterval": {
+      "lower": 16.3,
+      "upper": 41.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 48.6,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "With a median follow-up for cohort A of 48.6 months [95% confidence interval (CI), 48.6–not reached], PFS-6 rate was 26% (95% CI, 16.3–41.5), while median PFS and OS were 4.1 months (95% CI, 2.8–5.5) and 8.8 months (95% CI, 7.7–14.2), respectively (Fig. 2)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "The primary endpoint for each cohort, PFS-6, and secondary endpoints of objective response rate (ORR), PFS, OS, and overall safety, were assessed on the ITT population which included patients who were randomized to receive study therapy. Time-to-event analyses used the Kaplan–Meier method. Exploratory endpoints included association of outcome with tumor PD-L1 expression, TIL density and immune activation GEP, levels of circulating cytokines, as well as changes in NANO scale (22)."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-pfs",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus bevacizumab",
+     "median": 4.1,
+     "confidenceInterval": {
+      "lower": 2.8,
+      "upper": 5.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 48.6,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "With a median follow-up for cohort A of 48.6 months [95% confidence interval (CI), 48.6–not reached], PFS-6 rate was 26% (95% CI, 16.3–41.5), while median PFS and OS were 4.1 months (95% CI, 2.8–5.5) and 8.8 months (95% CI, 7.7–14.2), respectively (Fig. 2)."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-os",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus bevacizumab",
+     "median": 8.8,
+     "confidenceInterval": {
+      "lower": 7.7,
+      "upper": 14.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 48.6,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "With a median follow-up for cohort A of 48.6 months [95% confidence interval (CI), 48.6–not reached], PFS-6 rate was 26% (95% CI, 16.3–41.5), while median PFS and OS were 4.1 months (95% CI, 2.8–5.5) and 8.8 months (95% CI, 7.7–14.2), respectively (Fig. 2)."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-stop",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Toxicity leading to discontinuation",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus bevacizumab",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 50
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Table 1",
+    "text": "Toxicity | 0 (0) | 1 (3.3) | 1 (1.2)"
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Cohort A: P+B (n = 50) | Cohort B: P alone (n = 30) | Total (n = 80)"
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-orr",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "Radiographic response by RANO criteria",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus bevacizumab",
+     "percent": 20,
+     "numerator": 10,
+     "denominator": 50
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "Ten patients, all on cohort A (20.0%), achieved a radiographic response by RANO criteria including nine partial responses and one complete response."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Cohort A: P+B (n = 50) | Cohort B: P alone (n = 30) | Total (n = 80)"
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-dor",
+   "cohort": "p19-rare-gbm-responders",
+   "population": "Radiographic responders to pembrolizumab plus bevacizumab in recurrent glioblastoma",
+   "endpoint": "Duration of radiographic response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "weeks",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus bevacizumab",
+     "median": 48
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "The median duration of radiographic response was 48 weeks (range, 10.9–174.4+)."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-htn",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Grade 3 hypertension at least possibly related to study treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab plus bevacizumab",
+     "percent": 20,
+     "numerator": 10,
+     "denominator": 50
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Table 2A",
+    "text": "Hypertension |  | 15 (30) | 10 (20) | 0 | 25 (50) | 0 | 0 | 0 | 0"
+   },
+   "context": {
+    "location": "Table 2A. column headings",
+    "text": "|  | Cohort A: P+B (n = 50) | Cohort B: P alone (n = 30)\n | Grade | 2 (%) | 3 (%) | 4 (%) | Total (%) | 2 (%) | 3 (%) | 4 (%) | Total (%)"
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-dex-hr",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Overall survival by baseline dexamethasone use",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Dexamethasone at entry",
+   "referenceGroup": "No dexamethasone at entry",
+   "estimate": 3.27,
+   "confidenceInterval": {
+    "lower": 1.6,
+    "upper": 6.7,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "Poor survival was associated with baseline dexamethasone use (HR = 3.27; 95% CI, 1.6–6.7) for cohort A and IDH1 mutation (HR = 6.4; 95% CI, 1.7–23.3) or lack of MGMT promoter methylation (HR = 3.4; 95% CI, 1.1–10.5) for cohort B. Median OS for patients on baseline dexamethasone versus not for cohort A were 6.23 months (95% CI, 4.44–NA) and 12.8 (95% CI, 8.25–17.4; P = 0.0011), respectively."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-dex-os",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Overall survival by baseline dexamethasone use",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "groups": [
+    {
+     "group": "Dexamethasone at entry",
+     "median": 6.23,
+     "confidenceInterval": {
+      "lower": 4.44,
+      "upper": "not-estimable",
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "No dexamethasone at entry",
+     "median": 12.8,
+     "confidenceInterval": {
+      "lower": 8.25,
+      "upper": 17.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0011,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "Poor survival was associated with baseline dexamethasone use (HR = 3.27; 95% CI, 1.6–6.7) for cohort A and IDH1 mutation (HR = 6.4; 95% CI, 1.7–23.3) or lack of MGMT promoter methylation (HR = 3.4; 95% CI, 1.1–10.5) for cohort B. Median OS for patients on baseline dexamethasone versus not for cohort A were 6.23 months (95% CI, 4.44–NA) and 12.8 (95% CI, 8.25–17.4; P = 0.0011), respectively."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-a-relapse",
+   "cohort": "p19-rare-gbm-a",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab plus bevacizumab",
+   "endpoint": "Overall survival by relapse at entry",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Second relapse",
+   "referenceGroup": "First relapse",
+   "estimate": 1.86,
+   "confidenceInterval": {
+    "lower": 0.97,
+    "upper": 3.59,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "A trend for worse OS was also associated with enrollment at second relapse for cohort A but did not reach statistical significance (HR = 1.86; 95% CI, 0.97–3.59)."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-pfs-six",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Pembrolizumab alone",
+     "percent": 6.7,
+     "confidenceInterval": {
+      "lower": 1.7,
+      "upper": 25.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 49.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "With a median follow-up for cohort B of 49.4 months (95% CI, 48.6–not reached), the PFS-6 rate was 6.7% (95% CI, 1.7–25.4), while the median PFS and OS were 1.43 months (95% CI, 1.4–2.7) and 10.3 months (95% CI, 8.5–12.5), respectively."
+   },
+   "context": {
+    "location": "Results",
+    "text": "The primary endpoint for each cohort, PFS-6, and secondary endpoints of objective response rate (ORR), PFS, OS, and overall safety, were assessed on the ITT population which included patients who were randomized to receive study therapy. Time-to-event analyses used the Kaplan–Meier method. Exploratory endpoints included association of outcome with tumor PD-L1 expression, TIL density and immune activation GEP, levels of circulating cytokines, as well as changes in NANO scale (22)."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-pfs",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab alone",
+     "median": 1.43,
+     "confidenceInterval": {
+      "lower": 1.4,
+      "upper": 2.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 49.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "With a median follow-up for cohort B of 49.4 months (95% CI, 48.6–not reached), the PFS-6 rate was 6.7% (95% CI, 1.7–25.4), while the median PFS and OS were 1.43 months (95% CI, 1.4–2.7) and 10.3 months (95% CI, 8.5–12.5), respectively."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-os",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pembrolizumab alone",
+     "median": 10.3,
+     "confidenceInterval": {
+      "lower": 8.5,
+      "upper": 12.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 49.4,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "With a median follow-up for cohort B of 49.4 months (95% CI, 48.6–not reached), the PFS-6 rate was 6.7% (95% CI, 1.7–25.4), while the median PFS and OS were 1.43 months (95% CI, 1.4–2.7) and 10.3 months (95% CI, 8.5–12.5), respectively."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-stop",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Toxicity leading to discontinuation",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab alone",
+     "percent": 3.3,
+     "numerator": 1,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Table 1",
+    "text": "Toxicity | 0 (0) | 1 (3.3) | 1 (1.2)"
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Cohort A: P+B (n = 50) | Cohort B: P alone (n = 30) | Total (n = 80)"
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-headache",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Grade 3 headache at least possibly related to study treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab alone",
+     "percent": 10,
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Table 2A",
+    "text": "Headache |  | 4 (8) | 4 (8) | 0 | 8 (16) | 6 (20) | 3 (10) | 0 | 9 (30)"
+   },
+   "context": {
+    "location": "Table 2A. column headings",
+    "text": "|  | Cohort A: P+B (n = 50) | Cohort B: P alone (n = 30)\n | Grade | 2 (%) | 3 (%) | 4 (%) | Total (%) | 2 (%) | 3 (%) | 4 (%) | Total (%)"
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-edema",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Grade 4 treatment-related cerebral oedema",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Pembrolizumab alone",
+     "numerator": 1,
+     "denominator": 30
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results, Safety",
+    "text": "Most treatment-related adverse events (TRAE) were low grade (Table 2A), including immune-related adverse events (AE; Table 2B). No grade 5 TRAEs occurred. For cohort A, no grade 4 TRAEs occurred and hypertension was the most common grade 3 event (20%). For cohort B, a single grade 4 TRAE occurred and was cerebral edema that developed at tumor progression during a dexamethasone taper. Headache was the most common grade 3 event (10%). One patient who was treated on cohort B discontinued study therapy due to a TRAE (grade 2 arthralgia)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Cohort A: P+B (n = 50) | Cohort B: P alone (n = 30) | Total (n = 80)"
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-dex",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Overall survival by baseline dexamethasone use",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "kind": "comparison-test",
+   "groups": [
+    "Dexamethasone at entry",
+    "No dexamethasone at entry"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.777,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "No difference in OS (P = 0.777) was observed among cohort B patients when stratified by baseline dexamethasone use."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-idh",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Overall survival by IDH1 mutation",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "IDH1 mutation",
+   "referenceGroup": "Wild-type IDH1",
+   "estimate": 6.4,
+   "confidenceInterval": {
+    "lower": 1.7,
+    "upper": 23.3,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "Poor survival was associated with baseline dexamethasone use (HR = 3.27; 95% CI, 1.6–6.7) for cohort A and IDH1 mutation (HR = 6.4; 95% CI, 1.7–23.3) or lack of MGMT promoter methylation (HR = 3.4; 95% CI, 1.1–10.5) for cohort B. Median OS for patients on baseline dexamethasone versus not for cohort A were 6.23 months (95% CI, 4.44–NA) and 12.8 (95% CI, 8.25–17.4; P = 0.0011), respectively."
+   }
+  },
+  {
+   "id": "p19-rare-gbm-b-mgmt",
+   "cohort": "p19-rare-gbm-b",
+   "population": "Adults with glioblastoma at first or second relapse receiving pembrolizumab alone",
+   "endpoint": "Overall survival by Unmethylated MGMT promoter",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "adjustment": "unadjusted",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Unmethylated MGMT promoter",
+   "referenceGroup": "Methylated MGMT promoter",
+   "estimate": 3.4,
+   "confidenceInterval": {
+    "lower": 1.1,
+    "upper": 10.5,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8284901/",
+    "location": "Results",
+    "text": "Poor survival was associated with baseline dexamethasone use (HR = 3.27; 95% CI, 1.6–6.7) for cohort A and IDH1 mutation (HR = 6.4; 95% CI, 1.7–23.3) or lack of MGMT promoter methylation (HR = 3.4; 95% CI, 1.1–10.5) for cohort B. Median OS for patients on baseline dexamethasone versus not for cohort A were 6.23 months (95% CI, 4.44–NA) and 12.8 (95% CI, 8.25–17.4; P = 0.0011), respectively."
+   }
+  }
+ ],
+ "37672694": [
+  {
+   "id": "p19-rare-asps-orr",
+   "cohort": "p19-rare-asps",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "analysis": "primary",
+   "kind": "reported-percentage",
+   "assessment": "Confirmed RECIST response by site investigators",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "percent": 37,
+     "numerator": 19,
+     "denominator": 52,
+     "confidenceInterval": {
+      "lower": 24,
+      "upper": 51,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "Among the 52 evaluable patients, an objective response occurred in 19 (37%; 95% binomial confidence interval [CI], 24 to 51), with 18 patients having a confirmed partial response as their best response and 1 patient having a confirmed complete response (Fig. 1)."
+   }
+  },
+  {
+   "id": "p19-rare-asps-cr",
+   "cohort": "p19-rare-asps",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Confirmed complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "At the analysis cutoff",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "numerator": 1,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "Among the 52 evaluable patients, an objective response occurred in 19 (37%; 95% binomial confidence interval [CI], 24 to 51), with 18 patients having a confirmed partial response as their best response and 1 patient having a confirmed complete response (Fig. 1)."
+   }
+  },
+  {
+   "id": "p19-rare-asps-ttr",
+   "cohort": "p19-rare-asps-responders",
+   "population": "Patients with a confirmed response to atezolizumab in advanced alveolar soft part sarcoma",
+   "endpoint": "Time to response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "median": 3.6,
+     "range": {
+      "lower": 2.1,
+      "upper": 19.1
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "Among the 19 patients with a confirmed response according to RECIST, version 1.1, the median time to response was 3.6 months (range, 2.1 to 19.1), the median duration of response was 24.7 months (range, 4.1 to 55.8), and the median best change from baseline in tumor size was −66.2% (range, −36.6 to −100) (Fig. 2)."
+   }
+  },
+  {
+   "id": "p19-rare-asps-dor",
+   "cohort": "p19-rare-asps-responders",
+   "population": "Patients with a confirmed response to atezolizumab in advanced alveolar soft part sarcoma",
+   "endpoint": "Duration of response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "median": 24.7,
+     "range": {
+      "lower": 4.1,
+      "upper": 55.8
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "Among the 19 patients with a confirmed response according to RECIST, version 1.1, the median time to response was 3.6 months (range, 2.1 to 19.1), the median duration of response was 24.7 months (range, 4.1 to 55.8), and the median best change from baseline in tumor size was −66.2% (range, −36.6 to −100) (Fig. 2)."
+   }
+  },
+  {
+   "id": "p19-rare-asps-pfs",
+   "cohort": "p19-rare-asps",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "median": 20.8
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "The median progression-free survival was 20.8 months (Fig. 3)."
+   }
+  },
+  {
+   "id": "p19-rare-asps-prior",
+   "cohort": "p19-rare-asps-prior",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Previous tyrosine kinase inhibitor treatment",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed RECIST response",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "percent": 36,
+     "confidenceInterval": {
+      "lower": 18,
+      "upper": 57,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "A post hoc assessment of objective response according to previous exposure to tyrosine kinase inhibitors was also performed (Fig. S1). The percentage of patients with a response was similar among patients who had previously received tyrosine kinase inhibitor treatment (36%; 95% binomial CI, 18 to 57) and among those who had not (37%; 95% binomial CI, 19 to 58)."
+   }
+  },
+  {
+   "id": "p19-rare-asps-naive",
+   "cohort": "p19-rare-asps-naive",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "analysisSet": "evaluable",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "No previous tyrosine kinase inhibitor treatment",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "kind": "reported-percentage",
+   "assessment": "Confirmed RECIST response",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "percent": 37,
+     "confidenceInterval": {
+      "lower": 19,
+      "upper": 58,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "A post hoc assessment of objective response according to previous exposure to tyrosine kinase inhibitors was also performed (Fig. S1). The percentage of patients with a response was similar among patients who had previously received tyrosine kinase inhibitor treatment (36%; 95% binomial CI, 18 to 57) and among those who had not (37%; 95% binomial CI, 19 to 58)."
+   }
+  },
+  {
+   "id": "p19-rare-asps-mild",
+   "cohort": "p19-rare-asps",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Grade 1 or 2 adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "percent": 96,
+     "numerator": 50,
+     "denominator": 52
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "A total of 50 of 52 patients (96%) had a grade 1 or 2 adverse event; grade 3 adverse events that were considered by the investigators to be potentially related to atezolizumab were reported in 8 patients (15%). No treatment-related grade 4 or 5 events were reported. None of the patients discontinued treatment because of adverse events."
+   }
+  },
+  {
+   "id": "p19-rare-asps-severe",
+   "cohort": "p19-rare-asps",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Grade 3 adverse event potentially related to atezolizumab",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "percent": 15,
+     "numerator": 8,
+     "denominator": 52
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "A total of 50 of 52 patients (96%) had a grade 1 or 2 adverse event; grade 3 adverse events that were considered by the investigators to be potentially related to atezolizumab were reported in 8 patients (15%). No treatment-related grade 4 or 5 events were reported. None of the patients discontinued treatment because of adverse events."
+   }
+  },
+  {
+   "id": "p19-rare-asps-life-threatening",
+   "cohort": "p19-rare-asps",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Grade 4 or 5 treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "numerator": 0,
+     "denominator": 52
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "A total of 50 of 52 patients (96%) had a grade 1 or 2 adverse event; grade 3 adverse events that were considered by the investigators to be potentially related to atezolizumab were reported in 8 patients (15%). No treatment-related grade 4 or 5 events were reported. None of the patients discontinued treatment because of adverse events."
+   }
+  },
+  {
+   "id": "p19-rare-asps-stop",
+   "cohort": "p19-rare-asps",
+   "population": "Advanced alveolar soft part sarcoma treated with atezolizumab",
+   "endpoint": "Discontinuation because of adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Atezolizumab",
+     "numerator": 0,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10729808/",
+    "location": "Results",
+    "text": "A total of 50 of 52 patients (96%) had a grade 1 or 2 adverse event; grade 3 adverse events that were considered by the investigators to be potentially related to atezolizumab were reported in 8 patients (15%). No treatment-related grade 4 or 5 events were reported. None of the patients discontinued treatment because of adverse events."
+   }
+  }
+ ]
+}

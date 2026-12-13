@@ -15,14 +15,19 @@ export const plain = (x: string) => decode(x.replace(/<[^>]+>/g, " ")).replace(/
 const all = (x: string, re: RegExp) => [...x.matchAll(re)].map((m) => decode(m[1].trim()));
 export const slugOf = (name: string) => name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
+/**
+ * A source that answers "no such thing" (a 404 from openFDA) gives null. A source that cannot be reached throws: on
+ * 13 December 2026 Europe PMC timed out for stretches of ring 3, every search came back empty, and diseases with
+ * hundreds of papers (pyruvate kinase deficiency, hereditary elliptocytosis) were set aside as "too little published".
+ */
 async function get(url: string): Promise<Response | null> {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i < 5; i++) {
     const r = await fetch(url, { headers: { "User-Agent": "rare-pipeline" }, signal: AbortSignal.timeout(120_000) }).catch(() => null);
     if (r?.ok) return r;
     if (r && r.status < 500 && r.status !== 429) return null;
-    await new Promise((f) => setTimeout(f, 2000 * (i + 1)));
+    await new Promise((f) => setTimeout(f, 5000 * (i + 1)));
   }
-  return null;
+  throw new Error(`source unreachable: ${new URL(url).host}`);
 }
 
 async function orphaBlock(file: string, code: string): Promise<string> {
@@ -52,6 +57,12 @@ export async function gather(code: string, labels: string[] = []): Promise<Pack>
   if (!p1) throw new Error(`ORPHA:${code} is not in Orphanet's list`);
   const name = all(p1, /<Name lang="en">([^<]+)<\/Name>/g)[0];
   const synonyms = all(p1, /<Synonym lang="en">([^<]+)<\/Synonym>/g);
+  // Orphanet names many diseases by their effect "due to" their cause ("Hemolytic anemia due to red cell pyruvate kinase
+  // deficiency"), and papers, trial registries and labels use the cause ("pyruvate kinase deficiency"): 151 of ring 3's
+  // diseases, ADA-SCID among them, were set aside as unpublished on that wording (13 December 2026). The cause is searched
+  // as well; it is Orphanet's own words, and is not added to the page's synonyms.
+  const cause = / due to /i.test(name) ? name.split(/ due to /i)[1].replace(/^(congenital|red cell|isolated)\s+/i, "") : undefined;
+  const searched = [name, ...(cause ? [cause] : []), ...synonyms];
   const sources: Source[] = [];
   const add = (kind: Source["kind"], label: string, url: string, text: string) => { if (text.length > 80 && !sources.some((s) => s.url === url)) sources.push({ id: `S${sources.length + 1}`, kind, label, url, text }); };
 
@@ -67,7 +78,7 @@ export async function gather(code: string, labels: string[] = []): Promise<Pack>
     spread.length ? `How common: ${[...new Set(spread)].join(" ")}` : "", signs.length ? `Signs and how often they occur: ${signs.join(" ")}` : "",
   ].filter(Boolean).join("\n"));
 
-  const exact = `(${[name, ...synonyms.filter((s) => s.length > 6)].slice(0, 5).map((s) => `TITLE:"${s}"`).join(" OR ")})`;
+  const exact = `(${searched.filter((s) => s.length > 6).slice(0, 5).map((s) => `TITLE:"${s}"`).join(" OR ")})`;
   // Papers seldom use Orphanet's wording: "BAP1-related tumor predisposition syndrome" is "BAP1 tumor predisposition
   // syndrome" in titles, and six pages of the first batch were written from Orphanet alone (11 December 2026). When the
   // exact names find almost nothing, every meaningful word of the name must appear in the title instead.
@@ -90,14 +101,14 @@ export async function gather(code: string, labels: string[] = []): Promise<Pack>
     let text = plain(h.abstractText ?? "");
     // Full text where it is open, for the few papers that say how to care for someone.
     if (kind !== "study" && full < 4 && h.pmcid && h.isOpenAccess === "Y") {
-      const x = await get(`https://www.ebi.ac.uk/europepmc/webservices/rest/${h.pmcid}/fullTextXML`);
+      const x = await get(`https://www.ebi.ac.uk/europepmc/webservices/rest/${h.pmcid}/fullTextXML`).catch(() => null);
       if (x) { const body = /<body>([\s\S]*?)<\/body>/.exec(await x.text())?.[1]; if (body) { text += "\n" + plain(body.replace(/<xref[^>]*>[\s\S]*?<\/xref>/g, "")).slice(0, 55_000); full++; } }
     }
     add(kind, label, h.doi ? `https://doi.org/${h.doi}` : `https://pubmed.ncbi.nlm.nih.gov/${h.pmid}/`, text);
   }
-  const ct = await get(`https://clinicaltrials.gov/api/v2/studies?${new URLSearchParams({ "query.cond": `"${name}"`, "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING,ACTIVE_NOT_RECRUITING", pageSize: "25" })}`);
+  const ct = await get(`https://clinicaltrials.gov/api/v2/studies?${new URLSearchParams({ "query.cond": `"${cause ?? name}"`, "filter.overallStatus": "RECRUITING,NOT_YET_RECRUITING,ACTIVE_NOT_RECRUITING", pageSize: "25" })}`);
   for (const s of ct ? (await ct.json()).studies : []) {
-    const p = s.protocolSection, nct = p.identificationModule.nctId, terms = [name, ...synonyms].map((x) => x.toLowerCase());
+    const p = s.protocolSection, nct = p.identificationModule.nctId, terms = searched.map((x) => x.toLowerCase());
     // The registry matches loosely: "CLOVES" also finds clove oil. Keep a study that names the disease as its condition.
     if (!(p.conditionsModule?.conditions ?? []).some((c: string) => terms.some((t) => t.length > 4 && c.toLowerCase().includes(t)))) continue;
     add("trial", `${nct}: ${p.identificationModule.briefTitle}`, `https://clinicaltrials.gov/study/${nct}`, `${p.identificationModule.briefTitle}. Status: ${p.statusModule.overallStatus}. Phase: ${p.designModule?.phases?.join("/") ?? "not a drug trial"}. Tests: ${(p.armsInterventionsModule?.interventions ?? []).map((i: { name: string }) => i.name).join(", ")}. Ages: ${p.eligibilityModule?.minimumAge ?? "any"} to ${p.eligibilityModule?.maximumAge ?? "any"}. ${plain(p.descriptionModule?.briefSummary ?? "").slice(0, 900)}`);
@@ -106,7 +117,7 @@ export async function gather(code: string, labels: string[] = []): Promise<Pack>
   // noun takes the possessive: "Von's Hippel-Lindau disease" wasted a search and crowded out a real synonym.
   const [first, ...rest] = name.split(" ");
   const eponym = /^[A-Z][a-z]+$/.test(first) && /^[a-z]/.test(rest[0] ?? "");
-  const forms = [...new Set([name, ...(eponym ? [`${first}'s ${rest.join(" ")}`] : []), ...synonyms.filter((x) => x.length >= 4)])].slice(0, 8);
+  const forms = [...new Set([name, ...(eponym ? [`${first}'s ${rest.join(" ")}`] : []), ...searched.slice(1).filter((x) => x.length >= 4)])].slice(0, 8);
   const seen = new Set<string>();
   type Label = { set_id: string; openfda?: { generic_name?: string[]; brand_name?: string[] }; spl_product_data_elements?: string[] } & Record<string, unknown>;
   const label = (l: Label) => {

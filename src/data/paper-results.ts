@@ -273,6 +273,7 @@ import supplementPool141 from "./paper-results-fulltext-pool141-unread-rcts-2026
 import supplementPool147 from "./paper-results-fulltext-pool147-pre2018-rcts-2026-12.json"; batches.push(supplementPool147);
 import supplementPool150 from "./paper-results-fulltext-pool150-floor-2026-12.json"; batches.push(supplementPool150);
 import supplementPool152 from "./paper-results-fulltext-pool152-unread-rcts-2026-12.json"; batches.push(supplementPool152);
+import supplementPool149 from "./paper-results-fulltext-pool149-heme-2026-12.json"; batches.push(supplementPool149);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {
@@ -348,6 +349,51 @@ for (const [pmid, later, earlier] of [
     throw new Error("Check the follow-up for " + later);
   }
   rows[index] = { ...cut, supersedes: earlier };
+}
+
+// Pool 149: register primary PubMed records for BRUIN CLL-313 and CANOVA.
+import { keyPapers } from "./key-papers";
+for (const { pmid, pmcid, doi, nct, ...report } of [
+  {
+    id: "paper-bruin-cll-313-jurczak-jco-2026",
+    name: "BRUIN CLL-313: Pirtobrutinib versus bendamustine plus rituximab in untreated CLL or small lymphocytic lymphoma",
+    authors: "Jurczak W, Kwiatek M, Czyz J, et al.", participants: 282,
+    pmid: "41363773", pmcid: "PMC12904224", doi: "10.1200/jco-25-02380", nct: "NCT05023980",
+    cancers: ["cll"], drugs: ["pirtobrutinib", "bendamustine", "rituximab"],
+    tldr: "People taking pirtobrutinib lived longer without their disease worsening than those given bendamustine and rituximab.",
+    summary: "This open-label phase 3 trial compared continuous pirtobrutinib with six cycles of bendamustine and rituximab. An independent committee assessed progression. People with a known deletion of chromosome 17p were excluded.",
+    findings: ["At 24 months, an estimated 93.4% with pirtobrutinib and 70.7% with bendamustine and rituximab were alive without progression."],
+    whatItMeans: "The trial showed better disease control with pirtobrutinib. Whether it helps people live longer remains uncertain.",
+    caveats: ["Few deaths had occurred at the interim analysis. Patients could switch to pirtobrutinib after progression."],
+  },
+  {
+    id: "paper-canova-popat-jco-2026",
+    name: "CANOVA: Venetoclax versus pomalidomide with dexamethasone for relapsed or refractory myeloma with t(11;14)",
+    authors: "Popat R, Beksac M, Dimopoulos MA, et al.", participants: 263,
+    pmid: "41370738", pmcid: "PMC12794717", doi: "10.1200/jco-25-00924", nct: "NCT03539744",
+    cancers: ["multiple-myeloma"], drugs: ["venetoclax", "pomalidomide", "dexamethasone"],
+    tldr: "More people responded to venetoclax, but the trial could not establish that it kept myeloma under control longer than pomalidomide.",
+    summary: "This randomised phase 3 trial enrolled people whose myeloma carried the t(11;14) chromosome change and who had received at least two lines of treatment. Both groups also received dexamethasone. Independent review assessed progression.",
+    findings: ["Median progression-free survival was 9.9 months with venetoclax and 5.8 months with pomalidomide. The difference was not statistically significant."],
+    whatItMeans: "The higher response rate leaves a survival benefit uncertain. Fatal infections occurred in the venetoclax group.",
+    caveats: ["More patients on pomalidomide started another treatment before confirmed progression. This complicates the comparison."],
+  },
+]) {
+  if (keyPapers.some(p => p.id === report.id)) continue;
+  keyPapers.push({
+    ...report, pmid, doi, kind: "paper", paperType: "rct", studyRole: "primary-report", asOf: "2026-12-12",
+    journal: "Journal of Clinical Oncology", journals: ["jco"], year: 2026, trials: [nct.toLowerCase()],
+    pubmedIndex: {
+      pmid, pmcid, doi, registrations: [nct],
+      publicationTypes: ["Journal Article", "Clinical Trial, Phase III", "Randomized Controlled Trial", "Multicenter Study", "Comparative Study", "Research Support, Non-U.S. Gov't"],
+    },
+    links: [
+      { label: "Journal of Clinical Oncology", url: `https://doi.org/${doi}` },
+      { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` },
+      { label: "PubMed Central", url: `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/` },
+      { label: "ClinicalTrials.gov", url: `https://clinicaltrials.gov/study/${nct}` },
+    ],
+  });
 }
 
 export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);

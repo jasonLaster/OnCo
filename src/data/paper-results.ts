@@ -286,6 +286,7 @@ import pool157Floor from "./paper-results-fulltext-pool157-floor-2026-12.json"; 
 import supplementPool161 from "./paper-results-fulltext-pool161-heme-2026-12.json"; batches.push(supplementPool161);
 import supplementPool159 from "./paper-results-fulltext-pool159-pre2018-rcts-2026-12.json"; batches.push(supplementPool159);
 import supplementPool164 from "./paper-results-fulltext-pool164-gu-mel-hnscc-2026-12.json"; batches.push(supplementPool164);
+import supplementPool163 from "./paper-results-fulltext-pool163-breast-2026-12.json"; batches.push(supplementPool163);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

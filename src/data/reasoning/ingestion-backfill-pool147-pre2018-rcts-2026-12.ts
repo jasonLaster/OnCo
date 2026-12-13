@@ -73,7 +73,8 @@ const brain: Design = {
 const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
   .flatMap(r => "id" in r && r.id && "endpointType" in r ? [[r.id, r] as const] : []));
 
-function cite(result: string, design: Design, endpoint: Endpoint, statement: string, limit: string, superseded?: string) {
+type HeadLine = NonNullable<SliceAddition["claims"][number]["evidence"]>[number];
+function cite(result: string, design: Design, endpoint: Endpoint, statement: string, limit: string, superseded?: string, head?: HeadLine) {
   const r = results.get(result);
   if (!r) throw new Error("Missing Pool 147 result " + result);
   const { slice, population, comparatorKind, ...contrast } = design;
@@ -92,14 +93,17 @@ function cite(result: string, design: Design, endpoint: Endpoint, statement: str
   const id = result + "-claim";
   const safety = r.endpointType === "safety";
   const descriptive = r.kind === "observed-proportion" || r.kind === "reported-percentage" || r.kind === "landmark-rate";
+  const evidence: HeadLine[] = [{
+    result, direction: "supports", applicability,
+    inference: safety && r.groupBasis === "received-treatment" ? "observational-comparison"
+      : descriptive ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
+  }];
+  if (head) evidence.push(head);
   extra.claims.push({
-    id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: r.timeOrigin },
+    id, statement, situation: population, ...contrast,
+    outcome: head ? { endpoint } : { endpoint, timeOrigin: r.timeOrigin },
     kind: safety ? "safety" : descriptive ? "rate" : "effect",
-    evidence: [{
-      result, direction: "supports", applicability,
-      inference: safety && r.groupBasis === "received-treatment" ? "observational-comparison"
-        : descriptive ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
-    }],
+    evidence,
   });
   extra.defeaters.push({
     id: id + "-limit", target: { claim: id }, basis: { result },
@@ -126,7 +130,12 @@ cite("p147-aph-nodes", aph, idfs,
   "The authors reported no clear evidence that the effect of pertuzumab differed by nodal status.", nodes);
 cite("p147-aph-positive", { ...aph, population: { ...aph.population, axillaryNodes: ["1-3", "4-or-more"] } }, idfs,
   "In node-positive disease the early hazard ratio for an invasive disease event or death with pertuzumab was 0.77.", nodes,
-  "This is the original node-positive analysis. The later APHINITY report updates the same comparison.");
+  "This is the original node-positive analysis. The later APHINITY report updates the same comparison.",
+  {
+    result: "aphinity-idfs-hr-node-positive-2024", direction: "supports", inference: "randomized-subgroup",
+    applicability: { subgroup: nodes },
+    overlapNote: "The eight-year APHINITY update follows the same node-positive participants.",
+  });
 cite("p147-aph-negative", { ...aph, population: { ...aph.population, axillaryNodes: ["none"] } }, idfs,
   "In high-risk node-negative disease the hazard ratio for an invasive disease event or death with pertuzumab was 1.13.",
   "Few events occurred and the interval includes benefit and harm. The subgroup estimate cannot establish a different effect by nodal status.");
@@ -153,7 +162,12 @@ cite("p147-soft-bcfi", soft, "breast-cancer-free-interval",
   "This secondary endpoint excludes second cancers outside the breast and deaths without recurrence. The interval includes no difference.");
 cite("p147-soft-os", soft, os,
   "In the initial analysis, the hazard ratio for death with ovarian suppression plus tamoxifen versus tamoxifen alone was 0.74.", softSurvival,
-  "This estimate records the early analysis. Later SOFT reports follow the same comparison for longer.");
+  "This estimate records the early analysis. Later SOFT reports follow the same comparison for longer.",
+  {
+    result: "p118-soft-os-hr", direction: "supports", inference: "randomized-comparison",
+    applicability: { imprecise: "The interval includes no survival difference." },
+    overlapNote: "The fifteen-year final SOFT analysis follows the same participants.",
+  });
 cite("p147-soft-os-5y", soft, os,
   "Estimated five-year overall survival was 96.7% with ovarian suppression plus tamoxifen and 95.1% with tamoxifen alone.", softSurvival);
 cite("p147-soft-her2", soft, dfs,

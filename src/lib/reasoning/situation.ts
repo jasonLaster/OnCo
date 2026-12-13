@@ -730,6 +730,12 @@ export const DIMENSIONS = {
   nmibcSurgery: ["considering", "declined", "unfit"],
   nmibcInstillation: ["safe", "avoid"],
 
+  // The CUP team establishes the pattern. A predicted primary alone cannot set it.
+  cupPattern: ["workup", "axillary", "peritoneal", "neck", "colon", "local", "midline", "nec", "net", "non-squamous", "other-unfavourable", "other"],
+  cupCourse: ["first", "controlled", "progression", "progression-no-alternative", "prior-no-alternative", "no-alternative", "unfit", "other"],
+  cupChemotherapy: ["yes", "no"],
+  cupMarker: ["msi", "tmb-high", "tmb-study", "ntrk", "ret", "braf", "her2", "protocol", "other"],
+
   // Salivary carcinoma. Local pathology, metastatic histology and tempo come from the team.
   // Keep AR and HER2 independent so that a dual-positive tumour can surface both discussions.
   salivarySetting: ["resectable", "high-risk", "close", "resected-acc", "duct", "secretory", "other-non-acc",
@@ -1199,6 +1205,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   nmibcBcgStatus: { cancers: ["non-muscle-invasive-bladder-cancer"] },
   nmibcSurgery: { cancers: ["non-muscle-invasive-bladder-cancer"] },
   nmibcInstillation: { cancers: ["non-muscle-invasive-bladder-cancer"] },
+  cupPattern: { cancers: ["cancer-of-unknown-primary"] },
+  cupCourse: { cancers: ["cancer-of-unknown-primary"] },
+  cupChemotherapy: { cancers: ["cancer-of-unknown-primary"] },
+  cupMarker: { cancers: ["cancer-of-unknown-primary"] },
   salivarySetting: { cancers: ["salivary-gland"] },
   salivaryAr: { cancers: ["salivary-gland"] },
   salivaryHer2: { cancers: ["salivary-gland"] },

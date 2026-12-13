@@ -54,6 +54,7 @@ import { salivaryGland } from "./salivary-gland";
 import { nmibcTreatment } from "./nmibc-treatment";
 import { penileCancer } from "./penile-cancer";
 import { vulvarCancer } from "./vulvar-cancer";
+import { cupTreatment } from "./cup-treatment";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
 import { metastaticHer2 } from "./metastatic-her2";
@@ -214,6 +215,7 @@ const rawSlices = [
   ["nmibc-treatment", nmibcTreatment],
   ["penile-cancer", penileCancer],
   ["vulvar-cancer", vulvarCancer],
+  ["cup-treatment", cupTreatment],
 ] as const;
 
 /**

@@ -1577,6 +1577,37 @@ boundaries.push(
     single(nmModel, nmCase("high"), { applies: ["nmibc-long"], excludes: ["nmibc-early"] })],
 );
 
+const cupModel = "cup-treatment-decision";
+const cupCase = (pattern: NonNullable<Situation["cupPattern"]>[number]): Situation =>
+  ({ cancer: "cancer-of-unknown-primary", cupPattern: [pattern] });
+const cupFirst: Situation = { ...cupCase("non-squamous"), cupCourse: ["first"] };
+const cupLater: Situation = { ...cupFirst, cupCourse: ["progression-no-alternative"], cupChemotherapy: ["yes"] };
+boundaries.push(
+  ["cup-pattern", "Which patterns need a specialist pathway before considering empirical CUP treatment?",
+    single(cupModel, cupCase("axillary"), { applies: ["cup-breast"], excludes: ["cup-pc", "cup-ovary", "cup-guided"] }),
+    single(cupModel, cupCase("midline"), { applies: ["cup-midline"], excludes: ["cup-nec", "cup-pc"] }),
+    single(cupModel, cupCase("nec"), { applies: ["cup-nec"], excludes: ["cup-net", "cup-gc", "cup-guided"] }),
+    single(cupModel, cupCase("net"), { applies: ["cup-net"], excludes: ["cup-nec"] })],
+  ["cup-induction", "When does the randomised CUPISCO comparison apply?",
+    single(cupModel, cupFirst, { applies: ["cup-profiling", "cup-pc", "cup-gc", "cup-classifier"], excludes: ["cup-guided"],
+      against: [["cup-classifier", "cup-hayashi"], ["cup-classifier", "cup-gefcapi"]] }),
+    single(cupModel, { ...cupFirst, cupCourse: ["controlled"], cupMarker: ["protocol"] }, {
+      applies: ["cup-guided", "cup-protocol"], excludes: ["cup-pc", "cup-nivo"],
+      against: [["cup-guided", "cup-survival"], ["cup-guided", "cup-toxicity"]], open: [["cup-guided", "cup-primary-selection"]] }),
+    single(cupModel, { ...cupCase("other-unfavourable"), cupCourse: ["controlled"] }, { excludes: ["cup-guided", "cup-protocol"] })],
+  ["cup-immunotherapy", "How do prior chemotherapy and the current US tumour mutational burden threshold affect discussion?",
+    single(cupModel, { ...cupLater, cupMarker: ["tmb-study"] }, { applies: ["cup-nivo"], excludes: ["cup-guided", "cup-tmb"],
+      open: [["cup-nivo", "cup-nivo-no-control"]] }),
+    single(cupModel, { ...cupLater, cupMarker: ["tmb-high"], cupChemotherapy: ["no"] }, { applies: ["cup-tmb"], excludes: ["cup-nivo", "cup-msi"] }),
+    single(cupModel, { ...cupLater, cupMarker: ["msi"] }, { applies: ["cup-msi"], excludes: ["cup-tmb", "cup-guided"] })],
+  ["cup-match", "Which labelled options require prior treatment as well as no satisfactory alternative?",
+    single(cupModel, { ...cupLater, cupMarker: ["ntrk"], cupCourse: ["progression"] }, { applies: ["cup-laro", "cup-entre"], excludes: ["cup-ret"] }),
+    single(cupModel, { ...cupLater, cupMarker: ["her2"], cupCourse: ["no-alternative"] }, { excludes: ["cup-her2"] }),
+    single(cupModel, { ...cupLater, cupMarker: ["her2"], cupCourse: ["prior-no-alternative"] }, {
+      applies: ["cup-her2"], against: [["cup-her2", "cup-lung"]], excludes: ["cup-braf"] }),
+    single(cupModel, cupLater, { unknown: { "cup-braf": ["cupMarker"], "cup-ret": ["cupMarker"] } })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

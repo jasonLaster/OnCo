@@ -1,0 +1,4234 @@
+{
+  "22152853": [
+    {
+      "id": "p66-pc-tax-rr",
+      "cohort": "p66-pc-tax",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "a taxane plus anthracycline chemotherapy",
+      "referenceGroup": "anthracycline chemotherapy without a taxane",
+      "estimate": 0.86,
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, taxane outcomes",
+        "text": "For each trial of taxane-based versus non-taxane-based chemotherapy, forest plots (webappendix pp 21–26) give results for early recurrence (years 0–4), any recurrence, breast cancer mortality (mortality with recurrence, by log-rank subtraction), mortality without recurrence (first year only, all years), and overall mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, taxane trials",
+        "text": "Averaging the results for all such trials to test for some taxane effect (by summing the trial-specific log-rank statistics; webappendix pp 7–8 and 21–26; n=44 000), the RRs were 0·87 (SE 0·03) for distant recurrence, 0·86 (SE 0·02, χ21=47·7, 2p<0·00001) for any recurrence, 0·87 (SE 0·03, χ21=22·0, 2p<0·00001) for breast cancer mortality, 0·99 (SE 0·08, no net hazard) for other mortality, and 0·89 (SE 0·03, 2p<0·00001) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-tax-bc",
+      "cohort": "p66-pc-tax",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "a taxane plus anthracycline chemotherapy",
+      "referenceGroup": "anthracycline chemotherapy without a taxane",
+      "estimate": 0.87,
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, taxane outcomes",
+        "text": "For each trial of taxane-based versus non-taxane-based chemotherapy, forest plots (webappendix pp 21–26) give results for early recurrence (years 0–4), any recurrence, breast cancer mortality (mortality with recurrence, by log-rank subtraction), mortality without recurrence (first year only, all years), and overall mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, taxane trials",
+        "text": "Averaging the results for all such trials to test for some taxane effect (by summing the trial-specific log-rank statistics; webappendix pp 7–8 and 21–26; n=44 000), the RRs were 0·87 (SE 0·03) for distant recurrence, 0·86 (SE 0·02, χ21=47·7, 2p<0·00001) for any recurrence, 0·87 (SE 0·03, χ21=22·0, 2p<0·00001) for breast cancer mortality, 0·99 (SE 0·08, no net hazard) for other mortality, and 0·89 (SE 0·03, 2p<0·00001) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-tax-os",
+      "cohort": "p66-pc-tax",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "a taxane plus anthracycline chemotherapy",
+      "referenceGroup": "anthracycline chemotherapy without a taxane",
+      "estimate": 0.89,
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, taxane outcomes",
+        "text": "For each trial of taxane-based versus non-taxane-based chemotherapy, forest plots (webappendix pp 21–26) give results for early recurrence (years 0–4), any recurrence, breast cancer mortality (mortality with recurrence, by log-rank subtraction), mortality without recurrence (first year only, all years), and overall mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, taxane trials",
+        "text": "Averaging the results for all such trials to test for some taxane effect (by summing the trial-specific log-rank statistics; webappendix pp 7–8 and 21–26; n=44 000), the RRs were 0·87 (SE 0·03) for distant recurrence, 0·86 (SE 0·02, χ21=47·7, 2p<0·00001) for any recurrence, 0·87 (SE 0·03, χ21=22·0, 2p<0·00001) for breast cancer mortality, 0·99 (SE 0·08, no net hazard) for other mortality, and 0·89 (SE 0·03, 2p<0·00001) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-tax-er",
+      "cohort": "p66-pc-tax",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "a taxane plus anthracycline chemotherapy versus anthracycline chemotherapy without a taxane",
+      "modifier": "Oestrogen receptor status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "ER-positive",
+        "ER-negative or ER-poor"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "context": {
+        "location": "Results, taxane subgroups",
+        "text": "Figure 2 shows selected subgroup analyses for breast cancer mortality in all 44 000 women."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, taxane trials",
+        "text": "Later sections, again without clear evidence of heterogeneity of treatment effect, subdivide by age (finding significant benefit even at ages 55–69 years; few were older, but their results suggest favourable effects of taxanes even in old age), nodal status before chemotherapy (4000 had node-negative disease), and ER status."
+      }
+    },
+    {
+      "id": "p66-pc-fixed-bc",
+      "cohort": "p66-pc-fixed",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "a taxane added to a fixed anthracycline regimen",
+      "referenceGroup": "the same regimen alone",
+      "estimate": 0.86,
+      "hypothesisTest": {
+        "pValue": 0.0005,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "In the unconfounded taxane trials, which all began in 1994–99, little follow-up beyond year 8 is yet available; figure 1 (left-hand side) gives absolute effects on 8-year recurrence, breast mortality, and overall mortality in these trials."
+      },
+      "maturity": {
+        "note": "Little follow-up was available beyond year eight."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, fixed background chemotherapy",
+        "text": "8-year recurrence, breast mortality, and overall mortality in these trials. Effects were moderate for recurrence, and slightly smaller (but still highly significant) for breast cancer mortality and overall mortality. 8-year breast cancer mortality was 21·1% for the taxane groups versus 23·9% for the control groups (absolute gain 2·8%, SE 0·9; RR 0·86, SE 0·04, 2p=0·0005); for overall mortality the absolute gain was similar."
+      }
+    },
+    {
+      "id": "p66-pc-fixed-bc-8y",
+      "cohort": "p66-pc-fixed",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 8,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "a taxane added to a fixed anthracycline regimen",
+          "percent": 21.1
+        },
+        {
+          "group": "the same regimen alone",
+          "percent": 23.9
+        }
+      ],
+      "difference": {
+        "percentagePoints": 2.8
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, fixed background chemotherapy",
+        "text": "8-year recurrence, breast mortality, and overall mortality in these trials. Effects were moderate for recurrence, and slightly smaller (but still highly significant) for breast cancer mortality and overall mortality. 8-year breast cancer mortality was 21·1% for the taxane groups versus 23·9% for the control groups (absolute gain 2·8%, SE 0·9; RR 0·86, SE 0·04, 2p=0·0005); for overall mortality the absolute gain was similar."
+      },
+      "context": {
+        "location": "Results, duration of follow-up",
+        "text": "In the unconfounded taxane trials, which all began in 1994–99, little follow-up beyond year 8 is yet available; figure 1 (left-hand side) gives absolute effects on 8-year recurrence, breast mortality, and overall mortality in these trials."
+      },
+      "endpointDefinition": "The reported absolute gain is mortality in the control group minus mortality with added taxane cycles."
+    },
+    {
+      "id": "p66-pc-double-bc",
+      "cohort": "p66-pc-double",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "additional taxane cycles",
+      "referenceGroup": "roughly twice as much non-taxane chemotherapy",
+      "estimate": 0.94,
+      "hypothesisTest": {
+        "pValue": 0.16,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "sourceConflict": {
+        "location": "Abstract, Findings",
+        "text": "In trials with four such extra cycles of a taxane counterbalanced in controls by extra cycles of other cytotoxic drugs, roughly doubling non-taxane dosage, there was no significant difference (RR 0·94, SE 0·06, 2p=0·33).",
+        "note": "The same rate ratio has a different two-sided P value in the abstract. The structured test follows the body."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Extra taxane cycles versus additional cycles of other drugs",
+        "text": "By contrast, in the trials of adding four cycles of a taxane versus roughly doubling the non-taxane chemotherapy, there was little net difference in recurrence, breast cancer mortality (foot of figure 2A; n=10 000; RR 0·94, SE 0·06, 2p=0·16), or overall mortality (webappendix pp 7–8 and 21–26); again, however, comparisons varied, and follow-up was short."
+      }
+    },
+    {
+      "id": "p66-pc-tax-well",
+      "cohort": "p66-pc-er-well",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, ER-positive, well differentiated tumours",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "ER-positive, well differentiated tumours",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "a taxane plus anthracycline chemotherapy",
+      "referenceGroup": "anthracycline chemotherapy without a taxane",
+      "estimate": 0.68,
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, taxane subgroups",
+        "text": "Figure 2 shows selected subgroup analyses for breast cancer mortality in all 44 000 women."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, ER-positive, well differentiated tumours",
+        "text": "Results are also given for subsets of ER-positive disease by HER2 status (generally by immunohistochemistry, classified where possible by standard criteria for definite positivity8), age, and differentiation (with a trend towards greater taxane benefit in well differentiated [RR 0·68, SE 0·16, 2p=0·04, n=3000] or moderately differentiated [RR 0·77, SE 0·07, 2p=0·001, n=11 000] ER-positive tumours than in poorly differentiated ER-positive tumours)."
+      }
+    },
+    {
+      "id": "p66-pc-tax-moderately",
+      "cohort": "p66-pc-er-moderately",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, ER-positive, moderately differentiated tumours",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "ER-positive, moderately differentiated tumours",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "a taxane plus anthracycline chemotherapy",
+      "referenceGroup": "anthracycline chemotherapy without a taxane",
+      "estimate": 0.77,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, taxane subgroups",
+        "text": "Figure 2 shows selected subgroup analyses for breast cancer mortality in all 44 000 women."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, ER-positive, moderately differentiated tumours",
+        "text": "Results are also given for subsets of ER-positive disease by HER2 status (generally by immunohistochemistry, classified where possible by standard criteria for definite positivity8), age, and differentiation (with a trend towards greater taxane benefit in well differentiated [RR 0·68, SE 0·16, 2p=0·04, n=3000] or moderately differentiated [RR 0·77, SE 0·07, 2p=0·001, n=11 000] ER-positive tumours than in poorly differentiated ER-positive tumours)."
+      }
+    },
+    {
+      "id": "p66-pc-high-rr",
+      "cohort": "p66-pc-high",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "regimens with higher cumulative anthracycline doses",
+      "referenceGroup": "CMF",
+      "estimate": 0.89,
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, anthracycline dose thresholds",
+        "text": "Figure 3 (left-hand side; n=9500) shows results from the trials with anthracycline dose per cycle at least 60 mg/m2 doxorubicin or 90 mg/m2 epirubicin and with cumulative anthracycline dosage more than 240 mg/m2 doxorubicin or 360 mg/m2 epirubicin (eg, CAF or CEF)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Higher cumulative anthracycline doses meeting both dose thresholds, approximately 9,500 women",
+        "text": "The findings for recurrence, breast cancer mortality, and overall mortality show a definite improvement over CMF. Averaging the results for all these trials, the RRs were 0·89 for recurrence (SE 0·04, 2p=0·003; this included what might have been mainly a chance excess incidence of contralateral disease), 0·80 for breast cancer mortality (SE 0·05, 2p=0·00001), and 0·84 for overall mortality (SE 0·04, χ21=9·9, 2p=0·0002)."
+      }
+    },
+    {
+      "id": "p66-pc-high-bc",
+      "cohort": "p66-pc-high",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "regimens with higher cumulative anthracycline doses",
+      "referenceGroup": "CMF",
+      "estimate": 0.8,
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, anthracycline dose thresholds",
+        "text": "Figure 3 (left-hand side; n=9500) shows results from the trials with anthracycline dose per cycle at least 60 mg/m2 doxorubicin or 90 mg/m2 epirubicin and with cumulative anthracycline dosage more than 240 mg/m2 doxorubicin or 360 mg/m2 epirubicin (eg, CAF or CEF)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Higher cumulative anthracycline doses meeting both dose thresholds, approximately 9,500 women",
+        "text": "The findings for recurrence, breast cancer mortality, and overall mortality show a definite improvement over CMF. Averaging the results for all these trials, the RRs were 0·89 for recurrence (SE 0·04, 2p=0·003; this included what might have been mainly a chance excess incidence of contralateral disease), 0·80 for breast cancer mortality (SE 0·05, 2p=0·00001), and 0·84 for overall mortality (SE 0·04, χ21=9·9, 2p=0·0002)."
+      }
+    },
+    {
+      "id": "p66-pc-high-os",
+      "cohort": "p66-pc-high",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "regimens with higher cumulative anthracycline doses",
+      "referenceGroup": "CMF",
+      "estimate": 0.84,
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, anthracycline dose thresholds",
+        "text": "Figure 3 (left-hand side; n=9500) shows results from the trials with anthracycline dose per cycle at least 60 mg/m2 doxorubicin or 90 mg/m2 epirubicin and with cumulative anthracycline dosage more than 240 mg/m2 doxorubicin or 360 mg/m2 epirubicin (eg, CAF or CEF)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Higher cumulative anthracycline doses meeting both dose thresholds, approximately 9,500 women",
+        "text": "The findings for recurrence, breast cancer mortality, and overall mortality show a definite improvement over CMF. Averaging the results for all these trials, the RRs were 0·89 for recurrence (SE 0·04, 2p=0·003; this included what might have been mainly a chance excess incidence of contralateral disease), 0·80 for breast cancer mortality (SE 0·05, 2p=0·00001), and 0·84 for overall mortality (SE 0·04, χ21=9·9, 2p=0·0002)."
+      }
+    },
+    {
+      "id": "p66-pc-highest-bc",
+      "cohort": "p66-pc-highest",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "regimens with the highest cumulative anthracycline doses",
+      "referenceGroup": "standard CMF",
+      "estimate": 0.78,
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Highest cumulative anthracycline doses including CAF and CEF",
+        "text": "The regimens with the highest cumulative anthracycline dosage include CAF and CEF (which, like standard CMF, have 14 days per cycle of oral cyclophosphamide), and were, on average, significantly better than standard CMF at reducing breast cancer mortality (RR 0·78, SE 0·06, 2p=0·0004; figure 4A)."
+      }
+    },
+    {
+      "id": "p66-pc-ac-dist",
+      "cohort": "p66-pc-ac",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "CMF",
+      "estimate": 0.88,
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, anthracycline regimens versus CMF",
+        "text": "Averaging the results for all these trials of any anthracycline-based regimen versus CMF (webappendix pp 9–10 and 31–32; n=18 000), the RRs were 0·88 (SE 0·03, χ21=14·4, 2p=0·0002) for distant recurrence, 0·93 (SE 0·03, χ21=6·5, 2p=0·01) for any recurrence, 0·89 (SE 0·03, χ21=12·0, 2p=0·0006) for breast cancer mortality, 1·02 (SE 0·09, no significant difference) for other mortality, and 0·91 (SE 0·03, χ21=9·9, 2p=0·002) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-ac-rr",
+      "cohort": "p66-pc-ac",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "CMF",
+      "estimate": 0.93,
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, anthracycline regimens versus CMF",
+        "text": "Averaging the results for all these trials of any anthracycline-based regimen versus CMF (webappendix pp 9–10 and 31–32; n=18 000), the RRs were 0·88 (SE 0·03, χ21=14·4, 2p=0·0002) for distant recurrence, 0·93 (SE 0·03, χ21=6·5, 2p=0·01) for any recurrence, 0·89 (SE 0·03, χ21=12·0, 2p=0·0006) for breast cancer mortality, 1·02 (SE 0·09, no significant difference) for other mortality, and 0·91 (SE 0·03, χ21=9·9, 2p=0·002) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-ac-bc",
+      "cohort": "p66-pc-ac",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "CMF",
+      "estimate": 0.89,
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, anthracycline regimens versus CMF",
+        "text": "Averaging the results for all these trials of any anthracycline-based regimen versus CMF (webappendix pp 9–10 and 31–32; n=18 000), the RRs were 0·88 (SE 0·03, χ21=14·4, 2p=0·0002) for distant recurrence, 0·93 (SE 0·03, χ21=6·5, 2p=0·01) for any recurrence, 0·89 (SE 0·03, χ21=12·0, 2p=0·0006) for breast cancer mortality, 1·02 (SE 0·09, no significant difference) for other mortality, and 0·91 (SE 0·03, χ21=9·9, 2p=0·002) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-ac-os",
+      "cohort": "p66-pc-ac",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "CMF",
+      "estimate": 0.91,
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, anthracycline regimens versus CMF",
+        "text": "Averaging the results for all these trials of any anthracycline-based regimen versus CMF (webappendix pp 9–10 and 31–32; n=18 000), the RRs were 0·88 (SE 0·03, χ21=14·4, 2p=0·0002) for distant recurrence, 0·93 (SE 0·03, χ21=6·5, 2p=0·01) for any recurrence, 0·89 (SE 0·03, χ21=12·0, 2p=0·0006) for breast cancer mortality, 1·02 (SE 0·09, no significant difference) for other mortality, and 0·91 (SE 0·03, χ21=9·9, 2p=0·002) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-ac-trend",
+      "cohort": "p66-pc-ac",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "anthracycline-based chemotherapy versus CMF",
+      "modifier": "Cumulative anthracycline dose across trial comparisons",
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal",
+        "test": "Trend across cumulative dose categories",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, anthracycline regimens versus CMF",
+        "text": "In these trials there was a significant trend towards greater efficacy with higher cumulative anthracycline dosage (χ21=8·0, 2p=0·005; figure 4A). This trend was not necessarily due just to the extra anthracycline, however, because higher dosage was often accompanied by other additional chemotherapy (webappendix p 29). The regimens with the highest cumulative anthracycline dosage include CAF and CEF (which, like standard CMF, have 14 days per cycle of oral cyclophosphamide), and were, on average, significantly better than standard CMF at reducing breast cancer mortality (RR 0·78, SE 0·06, 2p=0·0004; figure 4A)."
+      }
+    },
+    {
+      "id": "p66-pc-ac-er",
+      "cohort": "p66-pc-er-high",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, ER above 100 fmol/mg cytosol protein",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "ER above 100 fmol/mg cytosol protein",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "CMF",
+      "estimate": 0.69,
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, high ER subgroup",
+        "text": "This finding suggests that the extreme RR in figure 4 for disease with ER greater than 100 fmol/mg could be partly a chance subgroup finding. Combination of the breast cancer mortality results for disease with ER greater than 100 fmol/mg for any anthracycline-based regimen versus no chemotherapy and versus CMF chemotherapy (figures 4 and 6) yields an RR of 0·77 (SE 0·07, 2p=0·002, n=3000), confirming at least some benefit of anthracycline-based regimens in this high-ER subgroup."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, ER above 100 fmol/mg cytosol protein in comparisons against CMF",
+        "text": "Likewise, chance in small subgroups could well explain why anthracyclines appeared particularly effective for disease with ER greater than 100 fmol/mg cytosol protein (RR 0·69, SE 0·13, 2p=0·02)."
+      }
+    },
+    {
+      "id": "p66-pc-anil-os",
+      "cohort": "p66-pc-a-nil",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "no chemotherapy",
+      "estimate": 0.84,
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "maturity": {
+        "note": "The report describes ten-year outcomes and calls for longer follow-up."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "During years 0–4, the absolute effects on breast cancer mortality and on overall mortality were similar, suggesting little net adverse effect on other mortality, but later non-breast-cancer mortality was somewhat greater with chemotherapy, although 10-year overall mortality was still reduced (webappendix pp 42–44). Further follow-up is needed of longer-term effects on breast cancer mortality, on other mortality, and on overall mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Anthracycline versus no chemotherapy, approximately 8,500 women",
+        "text": "For any anthracycline-based regimen versus no chemotherapy (figure 5; webappendix pp 11 and 37; n=8500), RRs were 0·69 (SE 0·04) for distant recurrence, 0·73 (SE 0·03, χ21=70·3) for any recurrence, 0·79 (SE 0·04, χ21=33·7) for breast cancer mortality, 1·20 (SE 0·10, 2p=0·05 for increase) for other mortality, and 0·84 (SE 0·03, 2p<0·00001) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-anil-other",
+      "cohort": "p66-pc-a-nil",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Other mortality",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "no chemotherapy",
+      "estimate": 1.2,
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, mortality without recurrence",
+        "text": "During years 0–4, the absolute effects on breast cancer mortality and on overall mortality were similar, suggesting little net adverse effect on other mortality, but later non-breast-cancer mortality was somewhat greater with chemotherapy, although 10-year overall mortality was still reduced (webappendix pp 42–44). Further follow-up is needed of longer-term effects on breast cancer mortality, on other mortality, and on overall mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Anthracycline versus no chemotherapy, approximately 8,500 women",
+        "text": "For any anthracycline-based regimen versus no chemotherapy (figure 5; webappendix pp 11 and 37; n=8500), RRs were 0·69 (SE 0·04) for distant recurrence, 0·73 (SE 0·03, χ21=70·3) for any recurrence, 0·79 (SE 0·04, χ21=33·7) for breast cancer mortality, 1·20 (SE 0·10, 2p=0·05 for increase) for other mortality, and 0·84 (SE 0·03, 2p<0·00001) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-cmf-os",
+      "cohort": "p66-pc-cmf",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "standard or near-standard CMF",
+      "referenceGroup": "no chemotherapy",
+      "estimate": 0.84,
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "maturity": {
+        "note": "The report describes ten-year outcomes and calls for longer follow-up."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "During years 0–4, the absolute effects on breast cancer mortality and on overall mortality were similar, suggesting little net adverse effect on other mortality, but later non-breast-cancer mortality was somewhat greater with chemotherapy, although 10-year overall mortality was still reduced (webappendix pp 42–44). Further follow-up is needed of longer-term effects on breast cancer mortality, on other mortality, and on overall mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, CMF versus no chemotherapy, approximately 5,000 women",
+        "text": "For CMF versus no chemotherapy (figure 5; webappendix pp 13 and 43; n=5000), RRs were 0·66 (SE 0·05) for distant recurrence, 0·70 (SE 0·04, χ21=55·6) for any recurrence, 0·76 (SE 0·05, χ21=24·8, 2p<0·00001) for breast cancer mortality, 1·24 (SE 0·12, 2p=0·05 for increase) for other mortality, and 0·84 (SE 0·05, 2p=0·0004) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-cmf-other",
+      "cohort": "p66-pc-cmf",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Other mortality",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "standard or near-standard CMF",
+      "referenceGroup": "no chemotherapy",
+      "estimate": 1.24,
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, mortality without recurrence",
+        "text": "During years 0–4, the absolute effects on breast cancer mortality and on overall mortality were similar, suggesting little net adverse effect on other mortality, but later non-breast-cancer mortality was somewhat greater with chemotherapy, although 10-year overall mortality was still reduced (webappendix pp 42–44). Further follow-up is needed of longer-term effects on breast cancer mortality, on other mortality, and on overall mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, CMF versus no chemotherapy, approximately 5,000 women",
+        "text": "For CMF versus no chemotherapy (figure 5; webappendix pp 13 and 43; n=5000), RRs were 0·66 (SE 0·05) for distant recurrence, 0·70 (SE 0·04, χ21=55·6) for any recurrence, 0·76 (SE 0·05, χ21=24·8, 2p<0·00001) for breast cancer mortality, 1·24 (SE 0·12, 2p=0·05 for increase) for other mortality, and 0·84 (SE 0·05, 2p=0·0004) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-cmf-bc",
+      "cohort": "p66-pc-cmf",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "standard or near-standard CMF",
+      "referenceGroup": "no chemotherapy",
+      "estimate": 0.76,
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, CMF versus no chemotherapy, approximately 5,000 women",
+        "text": "For CMF versus no chemotherapy (figure 5; webappendix pp 13 and 43; n=5000), RRs were 0·66 (SE 0·05) for distant recurrence, 0·70 (SE 0·04, χ21=55·6) for any recurrence, 0·76 (SE 0·05, χ21=24·8, 2p<0·00001) for breast cancer mortality, 1·24 (SE 0·12, 2p=0·05 for increase) for other mortality, and 0·84 (SE 0·05, 2p=0·0004) for overall mortality."
+      }
+    },
+    {
+      "id": "p66-pc-er-poor",
+      "cohort": "p66-pc-er-poor",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, ER-poor disease",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "ER-poor disease",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "standard or near-standard CMF",
+      "referenceGroup": "no chemotherapy",
+      "estimate": 0.8,
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, ER-poor disease in the CMF trials",
+        "text": "In subgroup analyses for trials of standard or near-standard CMF versus no chemotherapy (webappendix pp 13–14) the proportional risk reduction appeared inversely related to age and nodal status, but again appeared independent of ER status (RR for breast cancer mortality 0·80, SE 0·10, 2p=0·05 for ER-poor disease and 0·74, SE 0·07, 2p=0·0002 for ER-positive disease)."
+      }
+    },
+    {
+      "id": "p66-pc-er-positive",
+      "cohort": "p66-pc-er-positive",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, ER-positive disease",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "ER-positive disease",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "standard or near-standard CMF",
+      "referenceGroup": "no chemotherapy",
+      "estimate": 0.74,
+      "hypothesisTest": {
+        "pValue": 0.0002,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, ER-positive disease in the CMF trials",
+        "text": "In subgroup analyses for trials of standard or near-standard CMF versus no chemotherapy (webappendix pp 13–14) the proportional risk reduction appeared inversely related to age and nodal status, but again appeared independent of ER status (RR for breast cancer mortality 0·80, SE 0·10, 2p=0·05 for ER-poor disease and 0·74, SE 0·07, 2p=0·0002 for ER-positive disease)."
+      }
+    },
+    {
+      "id": "p66-pc-endo-older",
+      "cohort": "p66-pc-older",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, women aged 55 to 69 receiving endocrine therapy",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "women aged 55 to 69 receiving endocrine therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chemotherapy plus endocrine therapy",
+      "referenceGroup": "endocrine therapy alone",
+      "estimate": 0.78,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, endocrine therapy",
+        "text": "Among both older and younger women with ER-positive disease, the effects of chemotherapy added to those of effective endocrine therapy."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, women aged 55 to 69 receiving endocrine therapy",
+        "text": "Combining (webappendix p 6, final section) these trials of CMF and the trials of anthracycline-based chemotherapy versus no chemotherapy, if both groups had 5 years of endocrine therapy then chemotherapy reduced breast cancer mortality both in women with entry age 55–69 years (chemoendocrine vs only endocrine therapy, RR 0·78, SE 0·07, 2p=0·001, n=3000) and in younger women (RR 0·72, SE 0·09, 2p=0·002, n=2000). Of these younger women, half were known to be premenopausal or perimenopausal (with RR 0·76, SE 0·13, 2p=0·06, n=1000), but information about chemotherapy-induced amenorrhoea was unavailable."
+      }
+    },
+    {
+      "id": "p66-pc-endo-younger",
+      "cohort": "p66-pc-younger",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, younger women receiving endocrine therapy",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "younger women receiving endocrine therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chemotherapy plus endocrine therapy",
+      "referenceGroup": "endocrine therapy alone",
+      "estimate": 0.72,
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, endocrine therapy",
+        "text": "Among both older and younger women with ER-positive disease, the effects of chemotherapy added to those of effective endocrine therapy."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, younger women receiving endocrine therapy",
+        "text": "Combining (webappendix p 6, final section) these trials of CMF and the trials of anthracycline-based chemotherapy versus no chemotherapy, if both groups had 5 years of endocrine therapy then chemotherapy reduced breast cancer mortality both in women with entry age 55–69 years (chemoendocrine vs only endocrine therapy, RR 0·78, SE 0·07, 2p=0·001, n=3000) and in younger women (RR 0·72, SE 0·09, 2p=0·002, n=2000). Of these younger women, half were known to be premenopausal or perimenopausal (with RR 0·76, SE 0·13, 2p=0·06, n=1000), but information about chemotherapy-induced amenorrhoea was unavailable."
+      }
+    },
+    {
+      "id": "p66-pc-endo-pre",
+      "cohort": "p66-pc-pre",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, younger women known to be premenopausal or perimenopausal receiving endocrine therapy",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "younger women known to be premenopausal or perimenopausal receiving endocrine therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chemotherapy plus endocrine therapy",
+      "referenceGroup": "endocrine therapy alone",
+      "estimate": 0.76,
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, endocrine therapy",
+        "text": "Among both older and younger women with ER-positive disease, the effects of chemotherapy added to those of effective endocrine therapy."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, younger women known to be premenopausal or perimenopausal receiving endocrine therapy",
+        "text": "Combining (webappendix p 6, final section) these trials of CMF and the trials of anthracycline-based chemotherapy versus no chemotherapy, if both groups had 5 years of endocrine therapy then chemotherapy reduced breast cancer mortality both in women with entry age 55–69 years (chemoendocrine vs only endocrine therapy, RR 0·78, SE 0·07, 2p=0·001, n=3000) and in younger women (RR 0·72, SE 0·09, 2p=0·002, n=2000). Of these younger women, half were known to be premenopausal or perimenopausal (with RR 0·76, SE 0·13, 2p=0·06, n=1000), but information about chemotherapy-induced amenorrhoea was unavailable."
+      }
+    },
+    {
+      "id": "p66-pc-cardiac",
+      "cohort": "p66-pc-cardiac",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer",
+      "endpoint": "Cardiac mortality",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "anthracycline-based chemotherapy",
+      "referenceGroup": "CMF or no chemotherapy",
+      "estimate": 1.56,
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, cause of death reporting",
+        "text": "Undue emphasis on particular regimens can, however, exaggerate any real hazards, some trials did not report causes of death, and effective follow-up duration differs greatly in different trials."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Trials comparing anthracyclines with CMF or no chemotherapy",
+        "text": "Cardiac mortality RRs for any anthracycline-based regimen were 1·50 (SE 0·38) versus CMF, 1·61 (SE 0·31) versus nil, and 1·56 (SE 0·24, 2p=0·02) versus either."
+      }
+    },
+    {
+      "id": "p66-pc-early",
+      "cohort": "p66-pc-tax-young",
+      "population": "Women in randomised trials of chemotherapy for early breast cancer, women younger than 70 years",
+      "endpoint": "Death without recurrence during the first year",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "women younger than 70 years",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "First year",
+      "groups": [
+        {
+          "group": "a taxane plus anthracycline chemotherapy",
+          "numerator": 59,
+          "denominator": 19477,
+          "percent": 0.3
+        },
+        {
+          "group": "anthracycline chemotherapy without a taxane",
+          "numerator": 40,
+          "denominator": 19386,
+          "percent": 0.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3273723/",
+        "location": "Results, Taxane comparisons before age 70",
+        "text": "To help assess any life-threatening acute toxicity, the table on webappendix p 63 describes 1-year mortality without recurrence. In trials comparing two active regimens, this early mortality depended less on treatment group than on age, and before age 70 years it was relatively low (eg, 59/19 477 [0·3%] for taxane-plus-anthracycline-based regimens vs 40/19 386 [0·2%] for anthracycline-based control regimens, 2p=0·06)."
+      }
+    }
+  ],
+  "24656685": [
+    {
+      "id": "p66-rt-dissection-rr",
+      "cohort": "p66-rt-neg",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 1.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.48
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary dissection",
+        "text": "For the 700 women who had axillary dissection, only 1·4% of unirradiated women had a locoregional recurrence before a distant recurrence (appendix p 14), and radiotherapy had no significant effect on locoregional recurrence (2p>0·1), overall recurrence (rate ratio [RR], irradiated vs not, 1·06, 95% CI 0·76–1·48, 2p>0·1), or breast cancer mortality (RR 1·18, 95% CI 0·89–1·55, 2p>0·1; figure 2A–C). Radiotherapy did, however, increase overall mortality (RR 1·23, 95% CI 1·02–1·49, 2p=0·03; appendix p 13)."
+      }
+    },
+    {
+      "id": "p66-rt-dissection-bc",
+      "cohort": "p66-rt-neg",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary dissection",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 1.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 1.55
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary dissection",
+        "text": "For the 700 women who had axillary dissection, only 1·4% of unirradiated women had a locoregional recurrence before a distant recurrence (appendix p 14), and radiotherapy had no significant effect on locoregional recurrence (2p>0·1), overall recurrence (rate ratio [RR], irradiated vs not, 1·06, 95% CI 0·76–1·48, 2p>0·1), or breast cancer mortality (RR 1·18, 95% CI 0·89–1·55, 2p>0·1; figure 2A–C). Radiotherapy did, however, increase overall mortality (RR 1·23, 95% CI 1·02–1·49, 2p=0·03; appendix p 13)."
+      }
+    },
+    {
+      "id": "p66-rt-dissection-os",
+      "cohort": "p66-rt-neg",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary dissection",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 1.23,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 1.49
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary dissection",
+        "text": "For the 700 women who had axillary dissection, only 1·4% of unirradiated women had a locoregional recurrence before a distant recurrence (appendix p 14), and radiotherapy had no significant effect on locoregional recurrence (2p>0·1), overall recurrence (rate ratio [RR], irradiated vs not, 1·06, 95% CI 0·76–1·48, 2p>0·1), or breast cancer mortality (RR 1·18, 95% CI 0·89–1·55, 2p>0·1; figure 2A–C). Radiotherapy did, however, increase overall mortality (RR 1·23, 95% CI 1·02–1·49, 2p=0·03; appendix p 13)."
+      }
+    },
+    {
+      "id": "p66-rt-dissection-lr",
+      "cohort": "p66-rt-neg",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary dissection",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "chest wall and regional radiotherapy",
+        "no radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary dissection",
+        "text": "For the 700 women who had axillary dissection, only 1·4% of unirradiated women had a locoregional recurrence before a distant recurrence (appendix p 14), and radiotherapy had no significant effect on locoregional recurrence (2p>0·1), overall recurrence (rate ratio [RR], irradiated vs not, 1·06, 95% CI 0·76–1·48, 2p>0·1), or breast cancer mortality (RR 1·18, 95% CI 0·89–1·55, 2p>0·1; figure 2A–C). Radiotherapy did, however, increase overall mortality (RR 1·23, 95% CI 1·02–1·49, 2p=0·03; appendix p 13)."
+      }
+    },
+    {
+      "id": "p66-rt-dissection-control",
+      "cohort": "p66-rt-neg",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary dissection",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "node-negative disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Before distant recurrence",
+      "groups": [
+        {
+          "group": "no radiotherapy",
+          "percent": 1.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-negative after axillary dissection",
+        "text": "For the 700 women who had axillary dissection, only 1·4% of unirradiated women had a locoregional recurrence before a distant recurrence (appendix p 14), and radiotherapy had no significant effect on locoregional recurrence (2p>0·1), overall recurrence (rate ratio [RR], irradiated vs not, 1·06, 95% CI 0·76–1·48, 2p>0·1), or breast cancer mortality (RR 1·18, 95% CI 0·89–1·55, 2p>0·1; figure 2A–C). Radiotherapy did, however, increase overall mortality (RR 1·23, 95% CI 1·02–1·49, 2p=0·03; appendix p 13)."
+      }
+    },
+    {
+      "id": "p66-rt-sampling-rr",
+      "cohort": "p66-rt-ns",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary sampling",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 0.8
+      },
+      "hypothesisTest": {
+        "pValue": 0.0003,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary sampling",
+        "text": "By contrast, for the 870 women with node-negative disease who had only axillary sampling, 16·3% of unirradiated women had a locoregional recurrence before any distant recurrence (appendix p 37), and radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·61, 95% CI 0·47–0·80, 2p=0·0003), but had no significant effect either on breast cancer mortality (RR 0·97, 95% CI 0·77–1·22, 2p>0·1) or on overall mortality (RR 1·00, 95% CI 0·84–1·18, 2p>0·1; appendix p 36)."
+      }
+    },
+    {
+      "id": "p66-rt-sampling-bc",
+      "cohort": "p66-rt-ns",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary sampling",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.97,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 1.22
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary sampling",
+        "text": "By contrast, for the 870 women with node-negative disease who had only axillary sampling, 16·3% of unirradiated women had a locoregional recurrence before any distant recurrence (appendix p 37), and radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·61, 95% CI 0·47–0·80, 2p=0·0003), but had no significant effect either on breast cancer mortality (RR 0·97, 95% CI 0·77–1·22, 2p>0·1) or on overall mortality (RR 1·00, 95% CI 0·84–1·18, 2p>0·1; appendix p 36)."
+      }
+    },
+    {
+      "id": "p66-rt-sampling-os",
+      "cohort": "p66-rt-ns",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary sampling",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 1.18
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary sampling",
+        "text": "By contrast, for the 870 women with node-negative disease who had only axillary sampling, 16·3% of unirradiated women had a locoregional recurrence before any distant recurrence (appendix p 37), and radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·61, 95% CI 0·47–0·80, 2p=0·0003), but had no significant effect either on breast cancer mortality (RR 0·97, 95% CI 0·77–1·22, 2p>0·1) or on overall mortality (RR 1·00, 95% CI 0·84–1·18, 2p>0·1; appendix p 36)."
+      }
+    },
+    {
+      "id": "p66-rt-sampling-lr",
+      "cohort": "p66-rt-ns",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary sampling",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-negative disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "chest wall and regional radiotherapy",
+        "no radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-negative disease after axillary sampling",
+        "text": "By contrast, for the 870 women with node-negative disease who had only axillary sampling, 16·3% of unirradiated women had a locoregional recurrence before any distant recurrence (appendix p 37), and radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·61, 95% CI 0·47–0·80, 2p=0·0003), but had no significant effect either on breast cancer mortality (RR 0·97, 95% CI 0·77–1·22, 2p>0·1) or on overall mortality (RR 1·00, 95% CI 0·84–1·18, 2p>0·1; appendix p 36)."
+      }
+    },
+    {
+      "id": "p66-rt-sampling-control",
+      "cohort": "p66-rt-ns",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-negative disease after axillary sampling",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "node-negative disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Before distant recurrence",
+      "groups": [
+        {
+          "group": "no radiotherapy",
+          "percent": 16.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-negative after axillary sampling",
+        "text": "By contrast, for the 870 women with node-negative disease who had only axillary sampling, 16·3% of unirradiated women had a locoregional recurrence before any distant recurrence (appendix p 37), and radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·61, 95% CI 0·47–0·80, 2p=0·0003), but had no significant effect either on breast cancer mortality (RR 0·97, 95% CI 0·77–1·22, 2p>0·1) or on overall mortality (RR 1·00, 95% CI 0·84–1·18, 2p>0·1; appendix p 36)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-sampling",
+      "cohort": "p66-rt-ps",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary sampling",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.66
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-positive disease after axillary sampling",
+        "text": "However, 29·0% of the unirradiated women with axillary sampling had a locoregional recurrence before any distant recurrence (appendix p 39) compared with only 19·4% of the unirradiated women who had axillary dissection (appendix p 16) and the proportional reduction in the rate of overall recurrence was larger after axillary sampling (RR 0·59, 95% CI 0·53–0·66; appendix p 38) than after axillary dissection (RR 0·75, 95% CI 0·67–0·83, figure 2E; 2p for difference between RRs, 0·003)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-sampling-lr",
+      "cohort": "p66-rt-ps",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary sampling",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "chest wall and regional radiotherapy",
+        "no radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-positive disease after axillary sampling",
+        "text": "Radiotherapy reduced locoregional recurrence and overall recurrence both for women who had axillary dissection and for women who had axillary sampling (2p<0·00001 for all four comparisons)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-sampling-control",
+      "cohort": "p66-rt-ps",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary sampling",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "node-positive disease after axillary sampling",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Before distant recurrence",
+      "groups": [
+        {
+          "group": "no radiotherapy",
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-positive after axillary sampling",
+        "text": "However, 29·0% of the unirradiated women with axillary sampling had a locoregional recurrence before any distant recurrence (appendix p 39) compared with only 19·4% of the unirradiated women who had axillary dissection (appendix p 16) and the proportional reduction in the rate of overall recurrence was larger after axillary sampling (RR 0·59, 95% CI 0·53–0·66; appendix p 38) than after axillary dissection (RR 0·75, 95% CI 0·67–0·83, figure 2E; 2p for difference between RRs, 0·003)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-dissection",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.83
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-positive disease after axillary dissection",
+        "text": "However, 29·0% of the unirradiated women with axillary sampling had a locoregional recurrence before any distant recurrence (appendix p 39) compared with only 19·4% of the unirradiated women who had axillary dissection (appendix p 16) and the proportional reduction in the rate of overall recurrence was larger after axillary sampling (RR 0·59, 95% CI 0·53–0·66; appendix p 38) than after axillary dissection (RR 0·75, 95% CI 0·67–0·83, figure 2E; 2p for difference between RRs, 0·003)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-dissection-lr",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "chest wall and regional radiotherapy",
+        "no radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-positive disease after axillary dissection",
+        "text": "Radiotherapy reduced locoregional recurrence and overall recurrence both for women who had axillary dissection and for women who had axillary sampling (2p<0·00001 for all four comparisons)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-dissection-control",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Before distant recurrence",
+      "groups": [
+        {
+          "group": "no radiotherapy",
+          "percent": 19.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-positive after axillary dissection",
+        "text": "However, 29·0% of the unirradiated women with axillary sampling had a locoregional recurrence before any distant recurrence (appendix p 39) compared with only 19·4% of the unirradiated women who had axillary dissection (appendix p 16) and the proportional reduction in the rate of overall recurrence was larger after axillary sampling (RR 0·59, 95% CI 0·53–0·66; appendix p 38) than after axillary dissection (RR 0·75, 95% CI 0·67–0·83, figure 2E; 2p for difference between RRs, 0·003)."
+      }
+    },
+    {
+      "id": "p66-rt-operation",
+      "cohort": "p66-rt-pn",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease with known sampling or dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease with known sampling or dissection",
+        "basis": "measured-characteristic"
+      },
+      "kind": "interaction-test",
+      "contrast": "chest wall and regional radiotherapy versus no radiotherapy",
+      "modifier": "Extent of axillary surgery",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Difference between rate ratios",
+        "sidedness": "two-sided"
+      },
+      "strata": [
+        "Axillary sampling",
+        "Axillary dissection"
+      ],
+      "context": {
+        "location": "Results, axillary surgery",
+        "text": "Of the 5821 women with node-positive disease, 3131 (54%) had axillary dissection, 2541 (44%) had axillary sampling, and for 149 (2%) the extent of axillary surgery was unknown."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-positive disease by axillary surgery",
+        "text": "However, 29·0% of the unirradiated women with axillary sampling had a locoregional recurrence before any distant recurrence (appendix p 39) compared with only 19·4% of the unirradiated women who had axillary dissection (appendix p 16) and the proportional reduction in the rate of overall recurrence was larger after axillary sampling (RR 0·59, 95% CI 0·53–0·66; appendix p 38) than after axillary dissection (RR 0·75, 95% CI 0·67–0·83, figure 2E; 2p for difference between RRs, 0·003)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-bc",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 0.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-positive after axillary dissection",
+        "text": "For these 3131 women, radiotherapy reduced breast cancer mortality (RR 0·84, 95% CI 0·76–0·94, 2p=0·001)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-os",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-positive after axillary dissection",
+        "text": "Radiotherapy also reduced overall mortality in these 3131 women with node-positive disease who had axillary dissection (RR 0·89, 95% CI 0·81–0·97, 2p=0·01; appendix p 15)."
+      }
+    },
+    {
+      "id": "p66-rt-pos-rr5",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "diagnosis",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "chest wall and regional radiotherapy",
+          "percent": 43
+        },
+        {
+          "group": "no radiotherapy",
+          "percent": 52.4
+        }
+      ],
+      "difference": {
+        "percentagePoints": 9.4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-positive outcomes",
+        "text": "Consequently, the absolute reduction with radiotherapy in the 10-year overall recurrence risk (10·6%—ie, 62·5% vs 51·9%), was only slightly greater than the 5-year absolute reduction (9·4%—ie, 52·4% vs 43·0%)."
+      },
+      "endpointDefinition": "The difference is the absolute reduction, the risk without radiotherapy minus the risk with radiotherapy."
+    },
+    {
+      "id": "p66-rt-pos-rr10",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "diagnosis",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "chest wall and regional radiotherapy",
+          "percent": 51.9
+        },
+        {
+          "group": "no radiotherapy",
+          "percent": 62.5
+        }
+      ],
+      "difference": {
+        "percentagePoints": 10.6
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, node-positive outcomes",
+        "text": "Consequently, the absolute reduction with radiotherapy in the 10-year overall recurrence risk (10·6%—ie, 62·5% vs 51·9%), was only slightly greater than the 5-year absolute reduction (9·4%—ie, 52·4% vs 43·0%)."
+      },
+      "endpointDefinition": "The difference is the absolute reduction, the risk without radiotherapy minus the risk with radiotherapy."
+    },
+    {
+      "id": "p66-rt-pos-bc20",
+      "cohort": "p66-rt-pos",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease after axillary dissection",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "diagnosis",
+      "landmark": {
+        "value": 20,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "chest wall and regional radiotherapy",
+          "percent": 58.3
+        },
+        {
+          "group": "no radiotherapy",
+          "percent": 66.4
+        }
+      ],
+      "difference": {
+        "percentagePoints": 8.1
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Discussion, node-positive outcomes",
+        "text": "This situation is illustrated by the 3131 women in these 22 trials who had axillary dissection and node-positive disease, for whom radiotherapy reduced the 10-year risk of a recurrence of any type by 10·6% (62·5% vs 51·9%) and the 20-year risk of death from breast cancer by 8·1% (66·4% vs 58·3%)."
+      },
+      "endpointDefinition": "The difference is the absolute reduction, the risk without radiotherapy minus the risk with radiotherapy."
+    },
+    {
+      "id": "p66-rt-few-rr",
+      "cohort": "axrt-pmrt",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one to three positive nodes after axillary dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one to three positive nodes after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.82
+      },
+      "hypothesisTest": {
+        "pValue": 0.00006,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, one to three positive nodes",
+        "text": "Among the 1314 women who had axillary dissection and only one to three positive nodes, radiotherapy reduced locoregional recurrence (2p<0·00001), overall recurrence (RR 0·68, 95% CI 0·57–0·82, 2p=0·00006), and breast cancer mortality (RR 0·80, 95% CI 0·67–0·95, 2p=0·01; figure 3A–C)."
+      }
+    },
+    {
+      "id": "p66-rt-few-lr",
+      "cohort": "axrt-pmrt",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one to three positive nodes after axillary dissection",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one to three positive nodes after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "chest wall and regional radiotherapy",
+        "no radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, one to three positive nodes",
+        "text": "Among the 1314 women who had axillary dissection and only one to three positive nodes, radiotherapy reduced locoregional recurrence (2p<0·00001), overall recurrence (RR 0·68, 95% CI 0·57–0·82, 2p=0·00006), and breast cancer mortality (RR 0·80, 95% CI 0·67–0·95, 2p=0·01; figure 3A–C)."
+      }
+    },
+    {
+      "id": "p66-rt-few-10y",
+      "cohort": "axrt-pmrt",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one to three positive nodes after axillary dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one to three positive nodes after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "diagnosis",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "chest wall and regional radiotherapy",
+          "percent": 34.2
+        },
+        {
+          "group": "no radiotherapy",
+          "percent": 45.7
+        }
+      ],
+      "difference": {
+        "percentagePoints": 11.5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Discussion, absolute risk with one to three positive nodes",
+        "text": "For example, for cancer recurrence, the unirradiated women in these trials with one to three positive nodes had an absolute 10-year risk of overall recurrence of 45·7%, which was reduced to 34·2% by their radiotherapy, so their absolute gain was 11·5%."
+      },
+      "endpointDefinition": "The difference is the absolute reduction, the risk without radiotherapy minus the risk with radiotherapy."
+    },
+    {
+      "id": "p66-rt-sys-rr",
+      "cohort": "p66-rt-sys",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one to three positive nodes after dissection and a policy of systemic therapy",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one to three positive nodes after dissection and a policy of systemic therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.82
+      },
+      "hypothesisTest": {
+        "pValue": 0.00009,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, One to three involved nodes, systemic treatment planned in both groups",
+        "text": "When we considered separately the 1133 women with one to three positive nodes after axillary dissection who were in trials in which the policy was to give systemic therapy, radiotherapy reduced the rates of overall recurrence by a third (RR 0·67, 95% CI 0·55–0·82, 2p=0·00009) and breast cancer mortality by slightly more than a fifth (RR 0·78, 95% CI 0·64–0·94, 2p=0·01; figure 5)."
+      }
+    },
+    {
+      "id": "p66-rt-sys-bc",
+      "cohort": "p66-rt-sys",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one to three positive nodes after dissection and a policy of systemic therapy",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one to three positive nodes after dissection and a policy of systemic therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.64,
+        "upper": 0.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, One to three involved nodes, systemic treatment planned in both groups",
+        "text": "When we considered separately the 1133 women with one to three positive nodes after axillary dissection who were in trials in which the policy was to give systemic therapy, radiotherapy reduced the rates of overall recurrence by a third (RR 0·67, 95% CI 0·55–0·82, 2p=0·00009) and breast cancer mortality by slightly more than a fifth (RR 0·78, 95% CI 0·64–0·94, 2p=0·01; figure 5)."
+      }
+    },
+    {
+      "id": "p66-rt-one-lr",
+      "cohort": "p66-rt-one",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one positive node after dissection and systemic therapy",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one positive node after dissection and systemic therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Before distant recurrence",
+      "groups": [
+        {
+          "group": "chest wall and regional radiotherapy",
+          "percent": 2.3
+        },
+        {
+          "group": "no radiotherapy",
+          "percent": 17.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Results, randomisation",
+        "text": "318 women had only one positive node, of whom 145 were randomly assigned to receive radiotherapy and 173 were randomly assigned not to receive it."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, One positive node with systemic treatment",
+        "text": "17·8% of the 173 unirradiated women with one positive node had a locoregional recurrence before any distant recurrence compared with only 2·3% of the irradiated women (2p<0·00001; appendix p 24), and radiotherapy reduced the rate of overall recurrence (0·60, 95% CI 0·39–0·92, 2p=0·02; figure 6A)."
+      }
+    },
+    {
+      "id": "p66-rt-one-rr",
+      "cohort": "p66-rt-one",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one positive node after dissection and systemic therapy",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one positive node after dissection and systemic therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.92
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, One positive node with systemic treatment",
+        "text": "17·8% of the 173 unirradiated women with one positive node had a locoregional recurrence before any distant recurrence compared with only 2·3% of the irradiated women (2p<0·00001; appendix p 24), and radiotherapy reduced the rate of overall recurrence (0·60, 95% CI 0·39–0·92, 2p=0·02; figure 6A)."
+      }
+    },
+    {
+      "id": "p66-rt-node-count",
+      "cohort": "p66-rt-known",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, one to three positive nodes with detailed node counts and systemic therapy",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "one to three positive nodes with detailed node counts and systemic therapy",
+        "basis": "measured-characteristic"
+      },
+      "kind": "interaction-test",
+      "contrast": "chest wall and regional radiotherapy versus no radiotherapy",
+      "modifier": "Positive node count",
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "test": "Difference between proportional reductions",
+        "sidedness": "two-sided"
+      },
+      "strata": [
+        "One positive node",
+        "Two to three positive nodes"
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Detailed node counts available with systemic therapy",
+        "text": "17·8% of the 173 unirradiated women with one positive node had a locoregional recurrence before any distant recurrence compared with only 2·3% of the irradiated women (2p<0·00001; appendix p 24), and radiotherapy reduced the rate of overall recurrence (0·60, 95% CI 0·39–0·92, 2p=0·02; figure 6A). This proportional reduction did not differ significantly from the corresponding reduction for the 365 women with two to three positive nodes after axillary dissection and who received systemic therapy (2p for difference >0·10)."
+      }
+    },
+    {
+      "id": "p66-rt-many-lr",
+      "cohort": "p66-rt-many",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, four or more positive nodes after axillary dissection",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "four or more positive nodes after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "comparison-test",
+      "groups": [
+        "chest wall and regional radiotherapy",
+        "no radiotherapy"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Four or more positive nodes after axillary dissection",
+        "text": "For the 1772 women who had four or more positive nodes after axillary dissection, radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·79, 95% CI 0·69–0·90, 2p=0·0003) and breast cancer mortality (RR 0·87, 95% CI 0·77–0·99, 2p=0·04; figure 3D–F)."
+      }
+    },
+    {
+      "id": "p66-rt-many-rr",
+      "cohort": "p66-rt-many",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, four or more positive nodes after axillary dissection",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "four or more positive nodes after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 0.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.0003,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Four or more positive nodes after axillary dissection",
+        "text": "For the 1772 women who had four or more positive nodes after axillary dissection, radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·79, 95% CI 0·69–0·90, 2p=0·0003) and breast cancer mortality (RR 0·87, 95% CI 0·77–0·99, 2p=0·04; figure 3D–F)."
+      }
+    },
+    {
+      "id": "p66-rt-many-bc",
+      "cohort": "p66-rt-many",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, four or more positive nodes after axillary dissection",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "four or more positive nodes after axillary dissection",
+        "basis": "measured-characteristic"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "All recurrence analyses present data only to year 10, because many trials did not follow women beyond this time for recurrence. Analyses of mortality present data to year 20."
+      },
+      "maturity": {
+        "note": "Recurrence analyses extend through year ten and mortality analyses through year twenty."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "chest wall and regional radiotherapy",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 0.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Four or more positive nodes after axillary dissection",
+        "text": "For the 1772 women who had four or more positive nodes after axillary dissection, radiotherapy reduced locoregional recurrence (2p<0·00001) and overall recurrence (RR 0·79, 95% CI 0·69–0·90, 2p=0·0003) and breast cancer mortality (RR 0·87, 95% CI 0·77–0·99, 2p=0·04; figure 3D–F)."
+      }
+    },
+    {
+      "id": "p66-rt-regional-lr",
+      "cohort": "p66-rt-regional",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease in trials of regional irradiation without chest wall treatment",
+      "endpoint": "Locoregional recurrence before distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease in trials of regional irradiation without chest wall treatment",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Before distant recurrence",
+      "groups": [
+        {
+          "group": "regional nodal irradiation alone",
+          "percent": 6.8
+        },
+        {
+          "group": "no radiotherapy",
+          "percent": 20.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-positive women in separate trials of regional irradiation without chest wall treatment",
+        "text": "Among the 1029 women with node-positive disease, 20·9% of unirradiated women had a locoregional recurrence before any distant recurrence compared with only 6·8% of irradiated women (2p<0·00001; appendix p 57) but radiotherapy had no significant effect on overall recurrence (RR 0·88, 95% CI 0·73–1·06, 2p>0·1), and no effect at all on the rate of breast cancer mortality (RR 1·00, 95% CI 0·82–1·20, 2p>0·1; appendix p 56)."
+      }
+    },
+    {
+      "id": "p66-rt-regional-rr",
+      "cohort": "p66-rt-regional",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease in trials of regional irradiation without chest wall treatment",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease in trials of regional irradiation without chest wall treatment",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "regional nodal irradiation alone",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 1.06
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-positive women in separate trials of regional irradiation without chest wall treatment",
+        "text": "Among the 1029 women with node-positive disease, 20·9% of unirradiated women had a locoregional recurrence before any distant recurrence compared with only 6·8% of irradiated women (2p<0·00001; appendix p 57) but radiotherapy had no significant effect on overall recurrence (RR 0·88, 95% CI 0·73–1·06, 2p>0·1), and no effect at all on the rate of breast cancer mortality (RR 1·00, 95% CI 0·82–1·20, 2p>0·1; appendix p 56)."
+      }
+    },
+    {
+      "id": "p66-rt-regional-bc",
+      "cohort": "p66-rt-regional",
+      "population": "Women with invasive breast cancer after mastectomy and axillary surgery, node-positive disease in trials of regional irradiation without chest wall treatment",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease in trials of regional irradiation without chest wall treatment",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "regional nodal irradiation alone",
+      "referenceGroup": "no radiotherapy",
+      "estimate": 1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.2
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "greater-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5015598/",
+        "location": "Results, Node-positive women in separate trials of regional irradiation without chest wall treatment",
+        "text": "Among the 1029 women with node-positive disease, 20·9% of unirradiated women had a locoregional recurrence before any distant recurrence compared with only 6·8% of irradiated women (2p<0·00001; appendix p 57) but radiotherapy had no significant effect on overall recurrence (RR 0·88, 95% CI 0·73–1·06, 2p>0·1), and no effect at all on the rate of breast cancer mortality (RR 1·00, 95% CI 0·82–1·20, 2p>0·1; appendix p 56)."
+      }
+    }
+  ],
+  "30739743": [
+    {
+      "id": "p66-di-recurrence",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3)."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 0.89
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "endpointDefinition": "First invasive recurrence, including distant, locoregional or new contralateral disease.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, all dose-intensification trials",
+        "text": "Combining the recurrence results for all 26 trials to test for some effect of dose intensification, the RR was 0·86 (95% CI 0·82–0·89, p<0·0001)."
+      }
+    },
+    {
+      "id": "p66-di-rr-10y",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3)."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "dose-intense chemotherapy",
+          "percent": 28
+        },
+        {
+          "group": "standard scheduling",
+          "percent": 31.4
+        }
+      ],
+      "difference": {
+        "percentagePoints": 3.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 2.2,
+          "upper": 4.5
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, all dose-intensification trials",
+        "text": "Combining data from all 37 298 women in the 26 dose-intensification studies, the 10-year risk of recurrence for the dose-intense treatment arms was 28·0% compared with 31·4% for standard treatment (gain of 3·4%, 95% CI 2·2–4·5; p<0·0001), with similar improvements in breast cancer mortality (18·9% vs 21·3%; gain of 2·4%, 1·3–3·4; p<0·0001), and all-cause mortality (22·1% vs 24·8%; gain of 2·7%, 1·6–3·8; p<0·0001; figure 4)."
+      },
+      "endpointDefinition": "The difference is the reported absolute gain, the risk on the standard schedule minus the risk on dose-intense treatment."
+    },
+    {
+      "id": "p66-di-bc-10y",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3)."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "dose-intense chemotherapy",
+          "percent": 18.9
+        },
+        {
+          "group": "standard scheduling",
+          "percent": 21.3
+        }
+      ],
+      "difference": {
+        "percentagePoints": 2.4,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.3,
+          "upper": 3.4
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, all dose-intensification trials",
+        "text": "Combining data from all 37 298 women in the 26 dose-intensification studies, the 10-year risk of recurrence for the dose-intense treatment arms was 28·0% compared with 31·4% for standard treatment (gain of 3·4%, 95% CI 2·2–4·5; p<0·0001), with similar improvements in breast cancer mortality (18·9% vs 21·3%; gain of 2·4%, 1·3–3·4; p<0·0001), and all-cause mortality (22·1% vs 24·8%; gain of 2·7%, 1·6–3·8; p<0·0001; figure 4)."
+      },
+      "endpointDefinition": "The difference is the reported absolute gain, the risk on the standard schedule minus the risk on dose-intense treatment."
+    },
+    {
+      "id": "p66-di-os-10y",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3)."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "dose-intense chemotherapy",
+          "percent": 22.1
+        },
+        {
+          "group": "standard scheduling",
+          "percent": 24.8
+        }
+      ],
+      "difference": {
+        "percentagePoints": 2.7,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.6,
+          "upper": 3.8
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, all dose-intensification trials",
+        "text": "Combining data from all 37 298 women in the 26 dose-intensification studies, the 10-year risk of recurrence for the dose-intense treatment arms was 28·0% compared with 31·4% for standard treatment (gain of 3·4%, 95% CI 2·2–4·5; p<0·0001), with similar improvements in breast cancer mortality (18·9% vs 21·3%; gain of 2·4%, 1·3–3·4; p<0·0001), and all-cause mortality (22·1% vs 24·8%; gain of 2·7%, 1·6–3·8; p<0·0001; figure 4)."
+      },
+      "endpointDefinition": "The difference is the reported absolute gain, the risk on the standard schedule minus the risk on dose-intense treatment."
+    },
+    {
+      "id": "p66-di-other",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Mortality without recurrence",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3)."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 0.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, all dose-intensification trials",
+        "text": "Unexpectedly, the 10-year risk of death without recurrence appeared to be somewhat lower in the dose-intense arms than in the standard-schedule arms (4·1% vs 4·6%; figure 4C), although this difference was only of borderline significance (RR 0·88, 95% CI 0·78–0·99; p=0·034)."
+      }
+    },
+    {
+      "id": "p66-di-other-10y",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Mortality without recurrence",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3)."
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "dose-intense chemotherapy",
+          "percent": 4.1
+        },
+        {
+          "group": "standard scheduling",
+          "percent": 4.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, all dose-intensification trials",
+        "text": "Unexpectedly, the 10-year risk of death without recurrence appeared to be somewhat lower in the dose-intense arms than in the standard-schedule arms (4·1% vs 4·6%; figure 4C), although this difference was only of borderline significance (RR 0·88, 95% CI 0·78–0·99; p=0·034)."
+      }
+    },
+    {
+      "id": "p66-di-early",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Death without recorded recurrence in the first year",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "First year after randomisation",
+      "groups": [
+        {
+          "group": "dose-intense chemotherapy",
+          "percent": 0.3
+        },
+        {
+          "group": "standard scheduling",
+          "percent": 0.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.053,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, all dose-intensification trials",
+        "text": "There was no increase in deaths without recorded recurrence during the first year after randomisation (0·3% in the dose-intense arm vs 0·4% in the standard arm, p=0·053; appendix p 22)."
+      }
+    },
+    {
+      "id": "p66-di-incomplete",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Treatment discontinuation before all planned cycles",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "End of planned chemotherapy",
+      "groups": [
+        {
+          "group": "dose-intense chemotherapy",
+          "percent": 11.9
+        },
+        {
+          "group": "standard scheduling",
+          "percent": 9.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, treatment completion",
+        "text": "There was a moderate increase in the proportion of patients who did not complete all cycles of chemotherapy in the dose-intense compared with standard-schedule arms (11·9% vs 9·2%, p<0·0001; appendix p 33), which was mainly explained by patients failing to complete the final courses of the longer sequential therapy regimens."
+      }
+    },
+    {
+      "id": "p66-di-schedule",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "interaction-test",
+      "contrast": "dose-intense chemotherapy versus standard scheduling",
+      "modifier": "Method of dose intensification across trial groups",
+      "hypothesisTest": {
+        "pValue": 0.52,
+        "relation": "equal",
+        "test": "Heterogeneity between subtotals"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, recurrence by site and schedule",
+        "text": "Despite substantial variation in chemotherapy schedules and trial designs, rate ratios for recurrence for all seven trial groupings shown in figure 1 consistently favoured the more dose-intense treatment arm (p=0·52 for heterogeneity between subtotals)."
+      }
+    },
+    {
+      "id": "p66-di-site-dist",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 0.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Primary outcomes were any recurrence of invasive breast cancer (distant, locoregional, or new primary in the contralateral breast), breast cancer mortality (by log-rank subtraction), death without recurrence, and all-cause mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, recurrence by site and schedule",
+        "text": "Distant recurrence (RR 0·87, 95% CI 0·84–0·91; p<0·0001), local recurrence (0·79, 0·71–0·88; p<0·0001), and new contralateral breast cancer (0·77, 0·65–0·91; p=0·0028) were all reduced (appendix p 17)."
+      }
+    },
+    {
+      "id": "p66-di-site-local",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Local recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 0.88
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Primary outcomes were any recurrence of invasive breast cancer (distant, locoregional, or new primary in the contralateral breast), breast cancer mortality (by log-rank subtraction), death without recurrence, and all-cause mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, recurrence by site and schedule",
+        "text": "Distant recurrence (RR 0·87, 95% CI 0·84–0·91; p<0·0001), local recurrence (0·79, 0·71–0·88; p<0·0001), and new contralateral breast cancer (0·77, 0·65–0·91; p=0·0028) were all reduced (appendix p 17)."
+      }
+    },
+    {
+      "id": "p66-di-site-contra",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Contralateral breast cancer",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.0028,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Primary outcomes were any recurrence of invasive breast cancer (distant, locoregional, or new primary in the contralateral breast), breast cancer mortality (by log-rank subtraction), death without recurrence, and all-cause mortality."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, recurrence by site and schedule",
+        "text": "Distant recurrence (RR 0·87, 95% CI 0·84–0·91; p<0·0001), local recurrence (0·79, 0·71–0·88; p<0·0001), and new contralateral breast cancer (0·77, 0·65–0·91; p=0·0028) were all reduced (appendix p 17)."
+      }
+    },
+    {
+      "id": "p66-di-years-0-1",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Recurrence in years 0-1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 99,
+        "lower": 0.76,
+        "upper": 0.92
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, recurrence by follow-up period",
+        "text": "The proportional recurrence reduction was highly significant in years 0–1 (RR 0·83, 99% CI 0·76–0·92; p<0·0001) and in years 2–4 (0·84, 0·77–0·92; p<0·0001). The reduction was less definite in years 5–9 (RR 0·91, 99% CI 0·81–1·03; p=0·049) and there were few events thereafter."
+      }
+    },
+    {
+      "id": "p66-di-years-2-4",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Recurrence in years 2-4",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 99,
+        "lower": 0.77,
+        "upper": 0.92
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, recurrence by follow-up period",
+        "text": "The proportional recurrence reduction was highly significant in years 0–1 (RR 0·83, 99% CI 0·76–0·92; p<0·0001) and in years 2–4 (0·84, 0·77–0·92; p<0·0001). The reduction was less definite in years 5–9 (RR 0·91, 99% CI 0·81–1·03; p=0·049) and there were few events thereafter."
+      }
+    },
+    {
+      "id": "p66-di-years-5-9",
+      "cohort": "p66-di-all",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Recurrence in years 5-9",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 99,
+        "lower": 0.81,
+        "upper": 1.03
+      },
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, recurrence by follow-up period",
+        "text": "The proportional recurrence reduction was highly significant in years 0–1 (RR 0·83, 99% CI 0·76–0·92; p<0·0001) and in years 2–4 (0·84, 0·77–0·92; p<0·0001). The reduction was less definite in years 5–9 (RR 0·91, 99% CI 0·81–1·03; p=0·049) and there were few events thereafter."
+      }
+    },
+    {
+      "id": "p66-di-same-rr",
+      "cohort": "p66-di-same",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "the same chemotherapy every three weeks",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 0.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, group A1",
+        "text": "The 10-year risk of recurrence was 24·0% in the dose-dense arm and 28·3% in the standard-schedule arm (RR 0·83, 95% CI 0·76–0·91; p<0·0001)."
+      }
+    },
+    {
+      "id": "p66-di-same-10y",
+      "cohort": "p66-di-same",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "two-weekly chemotherapy",
+          "percent": 24
+        },
+        {
+          "group": "the same chemotherapy every three weeks",
+          "percent": 28.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, group A1",
+        "text": "The 10-year risk of recurrence was 24·0% in the dose-dense arm and 28·3% in the standard-schedule arm (RR 0·83, 95% CI 0·76–0·91; p<0·0001)."
+      }
+    },
+    {
+      "id": "p66-di-sensitivity",
+      "cohort": "p66-di-sensitivity",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, excluding GONO and Pisa/Genoa",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "the same chemotherapy every three weeks",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 0.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, group A1",
+        "text": "Exclusion of two studies (GONO and Pisa/Genoa) that used lower doses of anthracycline than are currently standard did not affect the risk reduction (18% without these studies vs 17% with these studies; RR 0·82, 95% CI 0·75–0·91; p<0·0001)."
+      },
+      "context": {
+        "location": "Results, comparison after exclusions",
+        "text": "The cumulative risks of recurrence, breast cancer mortality, death without recurrence, and death from any cause in these seven trials are shown in figure 2. The 10-year risk of recurrence was 24·0% in the dose-dense arm and 28·3% in the standard-schedule arm (RR 0·83, 95% CI 0·76–0·91; p<0·0001)."
+      }
+    },
+    {
+      "id": "p66-di-same-bc",
+      "cohort": "p66-di-same",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "the same chemotherapy every three weeks",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.77,
+        "upper": 0.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.0054,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, group A1",
+        "text": "The proportional reductions were similar for recurrence, breast cancer mortality (RR 0·86, 95% CI 0·77–0·96; p=0·0054), and all-cause mortality (0·88, 0·80–0·97; p=0·007)."
+      }
+    },
+    {
+      "id": "p66-di-same-os",
+      "cohort": "p66-di-same",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "the same chemotherapy every three weeks",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, group A1",
+        "text": "The proportional reductions were similar for recurrence, breast cancer mortality (RR 0·86, 95% CI 0·77–0·96; p=0·0054), and all-cause mortality (0·88, 0·80–0·97; p=0·007)."
+      }
+    },
+    {
+      "id": "p66-di-er-negative",
+      "cohort": "p66-di-er-negative",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, ER-negative tumours",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "ER-negative tumours",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "the same chemotherapy every three weeks",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 0.95
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Prespecified primary subgroup investigations were by site of recurrence, method of dose intensification, use of taxane, number of escalated cycles (≤4 vs ≥6), age, ER and PR status, nodal status, tumour diameter, grade, histology (ductal, lobular), HER2 status, proliferation index (Ki-67 <10%, 10–19%, or ≥20%), and follow-up period (years 0–1, 2–4, 5–9, or ≥10)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Group A1, ER-negative tumours",
+        "text": "The proportional reduction in recurrence was similar for ER-negative and ER-positive tumours (RR 0·82, 95% CI 0·71–0·95 vs 0·83, 0·75–0·93)."
+      }
+    },
+    {
+      "id": "p66-di-er-positive",
+      "cohort": "p66-di-er-positive",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, ER-positive tumours",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "ER-positive tumours",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "the same chemotherapy every three weeks",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 0.93
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Prespecified primary subgroup investigations were by site of recurrence, method of dose intensification, use of taxane, number of escalated cycles (≤4 vs ≥6), age, ER and PR status, nodal status, tumour diameter, grade, histology (ductal, lobular), HER2 status, proliferation index (Ki-67 <10%, 10–19%, or ≥20%), and follow-up period (years 0–1, 2–4, 5–9, or ≥10)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Group A1, ER-positive tumours",
+        "text": "The proportional reduction in recurrence was similar for ER-negative and ER-positive tumours (RR 0·82, 95% CI 0·71–0·95 vs 0·83, 0·75–0·93)."
+      }
+    },
+    {
+      "id": "p66-di-dense-rr",
+      "cohort": "p66-di-a",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 0.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, groups A1 to A3",
+        "text": "Combining all trials of dose-dense versus standard-schedule chemotherapy (A1–3, n=15 512) yielded results similar to those in figure 2, but with narrower confidence intervals (recurrence RR 0·84, 95% CI 0·78–0·90; p<0·0001; breast cancer mortality 0·86, 0·79–0·93; p=0·0004; figure 3A; appendix p 13)."
+      }
+    },
+    {
+      "id": "p66-di-dense-bc",
+      "cohort": "p66-di-a",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.79,
+        "upper": 0.93
+      },
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, groups A1 to A3",
+        "text": "Combining all trials of dose-dense versus standard-schedule chemotherapy (A1–3, n=15 512) yielded results similar to those in figure 2, but with narrower confidence intervals (recurrence RR 0·84, 95% CI 0·78–0·90; p<0·0001; breast cancer mortality 0·86, 0·79–0·93; p=0·0004; figure 3A; appendix p 13)."
+      }
+    },
+    {
+      "id": "p66-di-a2",
+      "cohort": "p66-di-a2",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, trials with extra drugs in the control arm",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "trials with extra drugs in the control arm",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.03
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Dose-dense trials with extra drugs in the control arm",
+        "text": "As might be expected, the recurrence RR appeared somewhat less extreme in trials with extra drugs in the control arm (RR 0·89, 95% CI 0·76–1·03) than in trials with higher doses or extra drugs in the dose-dense arm (0·79, 0·67–0·92)."
+      }
+    },
+    {
+      "id": "p66-di-a3",
+      "cohort": "p66-di-a3",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, trials with higher doses or extra drugs in the dose-dense arm",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "trials with higher doses or extra drugs in the dose-dense arm",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 0.92
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Dose-dense trials with higher doses or extra drugs in the dose-dense arm",
+        "text": "As might be expected, the recurrence RR appeared somewhat less extreme in trials with extra drugs in the control arm (RR 0·89, 95% CI 0·76–1·03) than in trials with higher doses or extra drugs in the dose-dense arm (0·79, 0·67–0·92)."
+      }
+    },
+    {
+      "id": "p66-di-b",
+      "cohort": "p66-di-b",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "sequential anthracycline and taxane treatment",
+      "referenceGroup": "concurrent treatment",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 0.95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0016,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, sequential versus concurrent trials with the same drugs",
+        "text": "These trials compared six to eight cycles of 3-weekly treatment with an anthracycline (usually doxorubicin) followed by a taxane (all single-agent docetaxel) versus four to six cycles of 3-weekly treatment with the same agents given concurrently. The dose-intensity ratio achieved by giving drugs sequentially ranged from 1·0 to 1·5, with a weighted average of 1·23 for anthracycline and 1·32 for docetaxel, and there was a 13% proportional reduction in recurrence (RR 0·87, 95% CI 0·80–0·95; p=0·0016)."
+      }
+    },
+    {
+      "id": "p66-di-c",
+      "cohort": "p66-di-c",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly sequential treatment",
+      "referenceGroup": "three-weekly concurrent treatment",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.74,
+        "upper": 0.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "context": {
+        "location": "Results, schedules in group C",
+        "text": "Group C comprises the trials that increased dose intensity both by giving 2-weekly rather than 3-weekly treatment and by sequential rather than concurrent anthracycline and taxane usage; information was available from all six such studies (n=6532)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, trials combining sequencing with shorter intervals",
+        "text": "There was an 18% reduction in recurrence (RR 0·82, 95% CI 0·74–0·90; p<0·0001; figure 3C), again favouring the more dose-intense treatment schedule."
+      }
+    },
+    {
+      "id": "p66-di-d",
+      "cohort": "p66-di-d",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "higher doses over fewer cycles",
+      "referenceGroup": "standard doses over more cycles",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 1.04
+      },
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, trials increasing the anthracycline dose per cycle",
+        "text": "In group D, two trials (n=4226) achieved a dose-intensity ratio of 1·5 by administering a 50% higher dose of anthracycline per cycle for four rather than six cycles. The effect on recurrence rates was not significant (RR 0·93, 95% CI 0·84–1·04; p=0·19), but also did not differ significantly from that in the other groups of trials."
+      }
+    },
+    {
+      "id": "p66-di-long-ac",
+      "cohort": "p66-di-long-ac",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, trials of six to eight accelerated cycles with anthracyclines without a taxane",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "trials of six to eight accelerated cycles with anthracyclines without a taxane",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 0.95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0056,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Trials of six to eight accelerated cycles with anthracyclines without a taxane",
+        "text": "In the trials with six to eight cycles of 2-weekly versus 3-weekly treatment, 2-weekly chemotherapy was significantly better than standard schedule chemotherapy in preventing recurrence both for anthracycline-based regimens (RR 0·83, 95% CI 0·73–0·95; p=0·0056) and for regimens containing anthracycline plus taxane (0·78, 0·71–0·87; p<0·0001)."
+      }
+    },
+    {
+      "id": "p66-di-long-tax",
+      "cohort": "p66-di-long-tax",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, trials of six to eight accelerated cycles with anthracyclines and a taxane",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "trials of six to eight accelerated cycles with anthracyclines and a taxane",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 0.87
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Trials of six to eight accelerated cycles with anthracyclines and a taxane",
+        "text": "In the trials with six to eight cycles of 2-weekly versus 3-weekly treatment, 2-weekly chemotherapy was significantly better than standard schedule chemotherapy in preventing recurrence both for anthracycline-based regimens (RR 0·83, 95% CI 0·73–0·95; p=0·0056) and for regimens containing anthracycline plus taxane (0·78, 0·71–0·87; p<0·0001)."
+      }
+    },
+    {
+      "id": "p66-di-short-tax",
+      "cohort": "p66-di-short-tax",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, trials of three to four accelerated cycles with a taxane",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "trials of three to four accelerated cycles with a taxane",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.13
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Trials of three to four accelerated cycles with a taxane",
+        "text": "By contrast, in the trials with only three to four accelerated cycles, reductions in recurrence were not significant regardless of whether taxanes were included or not, although the confidence intervals were wide (RR 0·84, 95% CI 0·63–1·13 with a taxane vs 0·94, 0·82–1·09 without a taxane)."
+      }
+    },
+    {
+      "id": "p66-di-short-ac",
+      "cohort": "p66-di-short-ac",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, trials of three to four accelerated cycles without a taxane",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "trials of three to four accelerated cycles without a taxane",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "two-weekly chemotherapy",
+      "referenceGroup": "standard intervals",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.09
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Trials of three to four accelerated cycles without a taxane",
+        "text": "By contrast, in the trials with only three to four accelerated cycles, reductions in recurrence were not significant regardless of whether taxanes were included or not, although the confidence intervals were wide (RR 0·84, 95% CI 0·63–1·13 with a taxane vs 0·94, 0·82–1·09 without a taxane)."
+      }
+    },
+    {
+      "id": "p66-di-anthra",
+      "cohort": "p66-di-anthra",
+      "population": "Women with early breast cancer enrolled in randomised chemotherapy scheduling trials, trials without taxane dose intensification",
+      "endpoint": "Any breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "trials without taxane dose intensification",
+        "basis": "measured-characteristic"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "dose-intense chemotherapy",
+      "referenceGroup": "standard scheduling",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal",
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "location": "Results, Anthracycline dose intensification without taxane intensification",
+        "text": "After combining all trials of dose intensification of anthracycline regimens without a taxane dose-intensification component, including those in group D, the recurrence reduction for such regimens remained significant (RR 0·90, 95% CI 0·84–0·97; p=0·005)."
+      }
+    }
+  ],
+  "32275467": [
+    {
+      "id": "p66-cbc-withdrawal",
+      "cohort": "p66-cbc-random",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Withdrawal before study treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Between randomisation and the first dose",
+      "groups": [
+        {
+          "group": "both randomised groups combined",
+          "numerator": 25,
+          "denominator": 610
+        }
+      ],
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "Between June 2012 and December 2013, 636 patients with TNBC were screened, and 585 were randomly assigned to treatment (control, 288; capecitabine, 297).",
+        "note": "The body distinguishes all randomised women from those who started treatment."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      }
+    },
+    {
+      "id": "p66-cbc-violations",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Major protocol violations",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysisSet": "modified-intention-to-treat",
+      "context": {
+        "location": "Results, modified intention-to-treat population",
+        "text": "The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "both randomised groups combined",
+          "numerator": 21,
+          "denominator": 585
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, patient disposition",
+        "text": "Among them, 21 patients (control, 12; capecitabine, 9) had major protocol violations."
+      }
+    },
+    {
+      "id": "p66-cbc-dfs-events",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Disease-free survival events",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "At analysis cutoff",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 13.8,
+          "numerator": 41
+        },
+        {
+          "group": "the control regimen",
+          "percent": 19.8,
+          "numerator": 57
+        }
+      ],
+      "analysis": "primary",
+      "context": {
+        "location": "Methods",
+        "text": "Accordingly, 116 events were needed for a 2-sided type I error rate of 5% and a power of 80% to detect a significant difference between the 2 treatment groups."
+      },
+      "maturity": {
+        "final": true,
+        "eventsObserved": 98,
+        "eventsPlanned": 116
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, efficacy",
+        "text": "A total of 98 events (contralateral breast, second primary, distant or local relapse, and death) had occurred (control, 57 [19.8%]; capecitabine, 41 [13.8%]; Table 2)."
+      }
+    },
+    {
+      "id": "p66-cbc-rfs",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "the capecitabine regimen",
+      "referenceGroup": "the control regimen",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.93
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 67,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 61,
+          "upper": 71
+        }
+      },
+      "context": {
+        "location": "Results, data cutoff",
+        "text": "At the analysis cutoff date (March 20, 2019), median follow-up was 67 months (interquartile range, 61-71 months)."
+      },
+      "endpointDefinition": "Time from random assignment to invasive breast cancer recurrence or death.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, efficacy",
+        "text": "For secondary end points, treatment with capecitabine was associated with improvement in 5-year RFS (89.5%) compared with control (83.1%; HR, 0.59; 95% CI, 0.38 to 0.93; P = .02) and in 5-year DDFS (89.8% v 84.2%; HR, 0.63; 95% CI, 0.39 to 1.0; P = .048). There was no significant difference in OS between the 2 groups (93.3% v 90.7%; HR, 0.67; 95% CI, 0.37 to 1.22; P = .19)."
+      }
+    },
+    {
+      "id": "p66-cbc-os",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "the capecitabine regimen",
+      "referenceGroup": "the control regimen",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 1.22
+      },
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal",
+        "test": "stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 67,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 61,
+          "upper": 71
+        }
+      },
+      "context": {
+        "location": "Results, data cutoff",
+        "text": "At the analysis cutoff date (March 20, 2019), median follow-up was 67 months (interquartile range, 61-71 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, efficacy",
+        "text": "For secondary end points, treatment with capecitabine was associated with improvement in 5-year RFS (89.5%) compared with control (83.1%; HR, 0.59; 95% CI, 0.38 to 0.93; P = .02) and in 5-year DDFS (89.8% v 84.2%; HR, 0.63; 95% CI, 0.39 to 1.0; P = .048). There was no significant difference in OS between the 2 groups (93.3% v 90.7%; HR, 0.67; 95% CI, 0.37 to 1.22; P = .19)."
+      }
+    },
+    {
+      "id": "p66-cbc-rfs-5y",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Recurrence-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 89.5
+        },
+        {
+          "group": "the control regimen",
+          "percent": 83.1
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 67,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 61,
+          "upper": 71
+        }
+      },
+      "context": {
+        "location": "Results, data cutoff",
+        "text": "At the analysis cutoff date (March 20, 2019), median follow-up was 67 months (interquartile range, 61-71 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, efficacy",
+        "text": "For secondary end points, treatment with capecitabine was associated with improvement in 5-year RFS (89.5%) compared with control (83.1%; HR, 0.59; 95% CI, 0.38 to 0.93; P = .02) and in 5-year DDFS (89.8% v 84.2%; HR, 0.63; 95% CI, 0.39 to 1.0; P = .048). There was no significant difference in OS between the 2 groups (93.3% v 90.7%; HR, 0.67; 95% CI, 0.37 to 1.22; P = .19)."
+      }
+    },
+    {
+      "id": "p66-cbc-ddfs-5y",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Distant disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 89.8
+        },
+        {
+          "group": "the control regimen",
+          "percent": 84.2
+        }
+      ],
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 67,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 61,
+          "upper": 71
+        }
+      },
+      "context": {
+        "location": "Results, data cutoff",
+        "text": "At the analysis cutoff date (March 20, 2019), median follow-up was 67 months (interquartile range, 61-71 months)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, efficacy",
+        "text": "For secondary end points, treatment with capecitabine was associated with improvement in 5-year RFS (89.5%) compared with control (83.1%; HR, 0.59; 95% CI, 0.38 to 0.93; P = .02) and in 5-year DDFS (89.8% v 84.2%; HR, 0.63; 95% CI, 0.39 to 1.0; P = .048). There was no significant difference in OS between the 2 groups (93.3% v 90.7%; HR, 0.67; 95% CI, 0.37 to 1.22; P = .19)."
+      }
+    },
+    {
+      "id": "p66-cbc-interaction",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "the capecitabine regimen versus the control regimen",
+      "modifier": "Nodal status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Node-positive",
+        "Node-negative"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "exploratory",
+      "context": {
+        "location": "Methods",
+        "text": "Subgroups were analyzed according to menstrual status, nodal status, T stage, TNM, tumor grading, and protein encoded by the MKI67 gene."
+      },
+      "numbersIn": "Figure 3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, efficacy",
+        "text": "Capecitabine benefits for DFS were consistent across patient subgroups (Fig 3); treatment effect interactions were not significant for any of the subgroups considered."
+      }
+    },
+    {
+      "id": "p66-cbc-node",
+      "cohort": "p66-cbc-node",
+      "population": "Early triple-negative breast cancer after primary surgery in China, node-positive disease",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "node-positive disease",
+        "basis": "measured-characteristic"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "the capecitabine regimen",
+      "referenceGroup": "the control regimen",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Methods",
+        "text": "Exploratory subgroup analyses were performed to investigate the association between baseline characteristics and treatment efficacy."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Discussion, node-positive subgroup",
+        "text": "Treatment effect interactions were not significant for any of the subgroups considered, but the benefit of capecitabine in patients with high-risk disease was notable; for example, in node-positive disease, the HR was 0.51 (95% CI, 0.29 to 0.90; Fig 3)."
+      }
+    },
+    {
+      "id": "p66-cbc-fever",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Grade 3 or higher febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "During treatment and for 28 days after the last dose",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 16.8,
+          "numerator": 50
+        },
+        {
+          "group": "the control regimen",
+          "percent": 16,
+          "numerator": 46
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, safety",
+        "text": "The most common grade ≥ 3 hematologic toxicities were neutropenia (capecitabine, 136 [45.8%]; control, 118 [41.0%]) and febrile neutropenia (capecitabine, 50 [16.8%]; control, 46 [16.0%])."
+      }
+    },
+    {
+      "id": "p66-cbc-stomatitis",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Grade 3 or higher stomatitis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "During treatment and for 28 days after the last dose",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 5.1
+        },
+        {
+          "group": "the control regimen",
+          "percent": 1
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, safety",
+        "text": "More patients treated with capecitabine had grade ≥ 3 stomatitis (5.1% v 1.0% [control])."
+      }
+    },
+    {
+      "id": "p66-cbc-reductions",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Docetaxel or epirubicin dose reduction",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "observed-proportion",
+      "assessment": "During chemotherapy",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "numerator": 19,
+          "denominator": 297
+        },
+        {
+          "group": "the control regimen",
+          "numerator": 20,
+          "denominator": 288
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, treatment delivery",
+        "text": "Dose reductions of docetaxel and/or epirubicin were needed for 19 and 20 patients in the capecitabine and control groups, respectively."
+      }
+    },
+    {
+      "id": "p66-cbc-completed",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Completion of all planned chemotherapy cycles",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "End of six cycles",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 84.9,
+          "numerator": 252,
+          "denominator": 297
+        },
+        {
+          "group": "the control regimen",
+          "percent": 86.1,
+          "numerator": 248,
+          "denominator": 288
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, treatment delivery",
+        "text": "A similar proportion of patients completed all 6 planned chemotherapy cycles (capecitabine, 252 [84.9%] of 297; control, 248 [86.1%] of 288)."
+      }
+    },
+    {
+      "id": "p66-cbc-initial",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Noncompletion of the docetaxel phase",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "During the docetaxel phase",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 9.4,
+          "numerator": 28,
+          "denominator": 297
+        },
+        {
+          "group": "the control regimen",
+          "percent": 8.3,
+          "numerator": 24,
+          "denominator": 288
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, treatment delivery",
+        "text": "In the capecitabine group, the noncompletion rate was 9.4% (28 of 297) during XT and 14.5% (43 of 297) during XEC. In the control group, the noncompletion rate was 8.3% (24 of 288) during docetaxel and 12.5% (36 of 288) during FEC."
+      }
+    },
+    {
+      "id": "p66-cbc-later",
+      "cohort": "cbcsg010-mitt",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Noncompletion of the epirubicin and cyclophosphamide phase",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "analysisSet": "modified-intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "During the epirubicin and cyclophosphamide phase",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 14.5,
+          "numerator": 43,
+          "denominator": 297
+        },
+        {
+          "group": "the control regimen",
+          "percent": 12.5,
+          "numerator": 36,
+          "denominator": 288
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, treatment delivery",
+        "text": "In the capecitabine group, the noncompletion rate was 9.4% (28 of 297) during XT and 14.5% (43 of 297) during XEC. In the control group, the noncompletion rate was 8.3% (24 of 288) during docetaxel and 12.5% (36 of 288) during FEC."
+      }
+    },
+    {
+      "id": "p66-cbc-hfs",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Hand-foot syndrome of any grade",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment and for 28 days after the last dose",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 52.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, safety",
+        "text": "Patients who received capecitabine had a higher incidence (52.5%) of hand-foot syndrome (HFS), of which 8.4% was grade ≥ 3."
+      }
+    },
+    {
+      "id": "p66-cbc-reduced",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Capecitabine dose reduction",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Discussion, dose reductions",
+        "text": "However, capecitabine dose reduction rates increased through the 6 treatment cycles (22.4% [cycle 1] to 33.3% [cycle 6]); overall, 39.1% patients had a dose reduction, although the majority required reduction to 900 or 825 mg/m2."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Over all treatment cycles",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "numerator": 113,
+          "percent": 39.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, capecitabine dose changes",
+        "text": "Overall, 113 patients (39.1%) had capecitabine dose reductions (cycle 1, 22.5%; cycle 2, 24.7%; cycle 3, 27.3%; cycle 4, 28.8%; cycle 5, 31.5%; cycle 6, 33.3%)."
+      },
+      "endpointDefinition": "Reported percentage and count. The article does not specify the denominator for this rate and the count does not reconcile with the full capecitabine group."
+    },
+    {
+      "id": "p66-cbc-cycle-1",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Capecitabine dose reduction in cycle 1",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Cycle 1",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 22.5
+        }
+      ],
+      "sourceConflict": {
+        "location": "Discussion, dose reductions",
+        "text": "However, capecitabine dose reduction rates increased through the 6 treatment cycles (22.4% [cycle 1] to 33.3% [cycle 6]); overall, 39.1% patients had a dose reduction, although the majority required reduction to 900 or 825 mg/m2.",
+        "note": "The discussion gives 22.4% for the first cycle. The structured result follows the Results section."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, capecitabine dose changes",
+        "text": "Overall, 113 patients (39.1%) had capecitabine dose reductions (cycle 1, 22.5%; cycle 2, 24.7%; cycle 3, 27.3%; cycle 4, 28.8%; cycle 5, 31.5%; cycle 6, 33.3%)."
+      }
+    },
+    {
+      "id": "p66-cbc-cycle-2",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Capecitabine dose reduction in cycle 2",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Cycle 2",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 24.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, capecitabine dose changes",
+        "text": "Overall, 113 patients (39.1%) had capecitabine dose reductions (cycle 1, 22.5%; cycle 2, 24.7%; cycle 3, 27.3%; cycle 4, 28.8%; cycle 5, 31.5%; cycle 6, 33.3%)."
+      }
+    },
+    {
+      "id": "p66-cbc-cycle-3",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Capecitabine dose reduction in cycle 3",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Cycle 3",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 27.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, capecitabine dose changes",
+        "text": "Overall, 113 patients (39.1%) had capecitabine dose reductions (cycle 1, 22.5%; cycle 2, 24.7%; cycle 3, 27.3%; cycle 4, 28.8%; cycle 5, 31.5%; cycle 6, 33.3%)."
+      }
+    },
+    {
+      "id": "p66-cbc-cycle-4",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Capecitabine dose reduction in cycle 4",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Cycle 4",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 28.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, capecitabine dose changes",
+        "text": "Overall, 113 patients (39.1%) had capecitabine dose reductions (cycle 1, 22.5%; cycle 2, 24.7%; cycle 3, 27.3%; cycle 4, 28.8%; cycle 5, 31.5%; cycle 6, 33.3%)."
+      }
+    },
+    {
+      "id": "p66-cbc-cycle-5",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Capecitabine dose reduction in cycle 5",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Cycle 5",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 31.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, capecitabine dose changes",
+        "text": "Overall, 113 patients (39.1%) had capecitabine dose reductions (cycle 1, 22.5%; cycle 2, 24.7%; cycle 3, 27.3%; cycle 4, 28.8%; cycle 5, 31.5%; cycle 6, 33.3%)."
+      }
+    },
+    {
+      "id": "p66-cbc-cycle-6",
+      "cohort": "p66-cbc-cape",
+      "population": "Early triple-negative breast cancer after primary surgery in China",
+      "endpoint": "Capecitabine dose reduction in cycle 6",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Of the 610 randomly assigned patients, 25 withdrew consent before starting treatment. The mITT population comprised 585 patients (control, 288; capecitabine, 297)."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Cycle 6",
+      "groups": [
+        {
+          "group": "the capecitabine regimen",
+          "percent": 33.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7255982/",
+        "location": "Results, capecitabine dose changes",
+        "text": "Overall, 113 patients (39.1%) had capecitabine dose reductions (cycle 1, 22.5%; cycle 2, 24.7%; cycle 3, 27.3%; cycle 4, 28.8%; cycle 5, 31.5%; cycle 6, 33.3%)."
+      }
+    }
+  ]
+}

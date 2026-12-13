@@ -640,10 +640,35 @@ export function replayRegulatoryAsOf(records: readonly RegulatoryRecord[], asOfD
   };
 }
 
+const registryIndexCache = new WeakMap<StatementRegistry, {
+  byKey: Map<string, StatementRecord[]>;
+  defeaterById: Map<string, StatementRegistry["defeaters"][number]>;
+}>();
+
+function registryIndex(registry: StatementRegistry) {
+  let cached = registryIndexCache.get(registry);
+  if (cached) return cached;
+  const byKey = new Map<string, StatementRecord[]>();
+  const add = (key: string, st: StatementRecord) => {
+    const list = byKey.get(key);
+    if (!list) byKey.set(key, [st]);
+    else if (list[list.length - 1] !== st) list.push(st);
+  };
+  for (const r of registry.records) {
+    add(regulatoryKey(r.url), r);
+    for (const m of registry.links.get(r.id)?.mirrors ?? []) add(regulatoryKey(m), r);
+  }
+  const defeaterById = new Map<string, StatementRegistry["defeaters"][number]>();
+  for (const d of registry.defeaters) defeaterById.set(d.id, d);
+  cached = { byKey, defeaterById };
+  registryIndexCache.set(registry, cached);
+  return cached;
+}
+
 /** The statements of a registry that a regulatory record's document owns, by NICE number, DailyMed set id or URL. */
 export function statementsOfRecord(registry: StatementRegistry, record: Pick<RegulatoryRecord, "url">): StatementRecord[] {
   const key = regulatoryKey(record.url);
-  return registry.records.filter(r => regulatoryKey(r.url) === key || (registry.links.get(r.id)?.mirrors ?? []).some(m => regulatoryKey(m) === key));
+  return [...(registryIndex(registry).byKey.get(key) ?? [])];
 }
 
 // ------------------------------------------------------------------------------------------------ regulatory audit
@@ -658,12 +683,13 @@ export type RegulatoryAudit = {
 export function derivedImpact(registry: StatementRegistry, record: Pick<RegulatoryRecord, "url">): { claims: string[]; cards: string[]; checkedOn: string | undefined } {
   const claims = new Set<string>(), cards = new Set<string>();
   let checkedOn: string | undefined;
+  const { defeaterById } = registryIndex(registry);
   for (const st of statementsOfRecord(registry, record)) {
     const l = registry.links.get(st.id)!;
     l.citedByClaims.forEach(c => claims.add(c));
     l.citedByToolCards.forEach(c => cards.add(c));
     for (const d of l.citedByDefeaters) {
-      const t = registry.defeaters.find(x => x.id === d)?.target;
+      const t = defeaterById.get(d)?.target;
       if (t && "claim" in t) claims.add(t.claim);
     }
     if (!checkedOn || st.checkedOn > checkedOn) checkedOn = st.checkedOn;

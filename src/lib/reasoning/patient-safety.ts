@@ -7,6 +7,7 @@ import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
+  CABAZITAXEL_NEUROPATHY_BASIS, mediastinalRadiotherapyFinding,
   METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
 } from "@/components/ReasoningWorkbenchSafety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
@@ -140,7 +141,7 @@ export const HEART_FAILURE_BOXED_BASIS = "The ponatinib label carries a boxed wa
 export const CARDIAC_LVEF_LABELLED_DRUGS: readonly string[] = [...LVEF_LABELLED, ...HEART_FAILURE_BOXED];
 export const CARDIAC_LVEF_LABELLED_BASIS = `${LVEF_LABELLED_BASIS} ${HEART_FAILURE_BOXED_BASIS}`;
 export const NEUROTOXIC: readonly string[] = [
-  "oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin",
+  "oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "cabazitaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin",
   "polatuzumab-vedotin",
 ];
 export const ILD_HIGH_RISK_ADCS: readonly string[] = ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"];
@@ -325,10 +326,11 @@ export type SafetyGateId =
   // A platinum-free interval under six months, on the board as in the plan, the option's own platinum or a backbone's (Wave 26A).
   | "platinum-free-interval"
   // Methotrexate's renal label, and the cumulative anthracycline dose on the board as in the plan (December 2026).
-  | "methotrexate-renal" | "anthracycline-cumulative";
+  | "methotrexate-renal" | "anthracycline-cumulative" | "anthracycline-after-mediastinal-radiotherapy";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
+  | "anthracycline-after-mediastinal-radiotherapy"
   | "cisplatin-measured" | "cardiac-lvef-measured" | "ild-measured" | "neuropathy-measured" | "anthracycline-cumulative"
   | "platinum-free-interval" | "lu-psma-doses" | "fdg-psma-discordance" | "frailty-intensive" | "early-retreatment"
   // A measured QTc against each drug's own starting limit (Wave 17B1).
@@ -344,7 +346,7 @@ export type SafetyAlert = {
   severity: SafetySeverity;
   /** A stated dimension or the measured cumulative exposure that set the gate off. */
   dimension: Dimension | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin"
-    | "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2";
+    | "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2" | "priorMediastinalRadiotherapyGy";
   values: readonly string[];
   /** The option's drugs that trip the gate; empty for an assay gate. */
   drugs: string[];
@@ -998,6 +1000,9 @@ export function contraindicationAlertsFor(
   const parents = g.cancerParents;
   const rows = new Map((evaluations ?? evaluateDecision(g, model, patient, context)).map(e => [e.id, e]));
   const lowClearance = organScreen.clearance("cisplatin-renal", context.atoms?.creatinineClearanceMlMin)?.values.length;
+  // The plan already reads the numeric grade in contextSafetyFindings. The board uses the same gate as a stated grade.
+  const safetyPatient: Situation = (num(context.atoms, "neuropathyGrade") ?? 0) >= 2
+    ? { ...patient, baselineNeuropathy: ["grade-2-or-higher"] } : patient;
   return model.options.flatMap(o => {
     const row = rows.get(o.id);
     // Measured cisplatin unfitness is an atomic exclusion, so evidenceEligibility alone
@@ -1007,10 +1012,10 @@ export function contraindicationAlertsFor(
     if (!open && lowClearance && row?.situationEligibility && optionDrugs(o).includes("cisplatin")) {
       open = evidenceEligibility({ ...row, criteria: optionCriteria(o, context) }) !== "ineligible";
     }
-    const alerts = optionAlerts(model, o, patient, open, parents, context.atoms);
+    const alerts = optionAlerts(model, o, safetyPatient, open, parents, context.atoms);
     if (open && organScreen.hasInputs(patient, context.atoms))
       alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, context.atoms, alerts));
-    if (open) alerts.push(...ddiAlertsFor(g, o.id, safetyRegimens(o), patient, CYP3A4_SUBSTRATES));
+    if (open) alerts.push(...ddiAlertsFor(g, o.id, safetyRegimens(o), patient, CYP3A4_SUBSTRATES, context.atoms?.pgpComedication));
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
         const qt = f.gate === "qtc-measured" || f.gate === "qtc-implausible";
@@ -1020,7 +1025,13 @@ export function contraindicationAlertsFor(
           deferredToModel: false, detail: f.detail, basis: f.basis,
         });
       }
-      const pfi = platinumFreeIntervalFinding(optionDrugs(o), o.coAdministered?.length ? safetyRegimens(o) : [], context.atoms);
+      const backbones = o.coAdministered?.length ? safetyRegimens(o) : [];
+      const radiation = mediastinalRadiotherapyFinding(optionDrugs(o), context.atoms, backbones);
+      if (radiation) {
+        const { value, ...finding } = radiation;
+        alerts.push({ ...finding, option: o.id, kind: "contraindication", values: [String(value)], deferredToModel: false });
+      }
+      const pfi = platinumFreeIntervalFinding(optionDrugs(o), backbones, context.atoms);
       if (pfi) {
         alerts.push({
           option: o.id, gate: pfi.gate, kind: "contraindication", severity: pfi.severity, dimension: "platinumFreeMonths",
@@ -1123,7 +1134,7 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
         detail: `${o.label} gives ${m.drugs.join(", ")} and ${fact}`
           + (m.note ? `; ${m.note}` : "")
           + (deferred ? `; the model reads ${safetyFactName(gate.dimension)} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
-        basis: gate.basis,
+        basis: gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis,
       });
     }
   }
@@ -1396,12 +1407,14 @@ function platinumFreeIntervalFinding(
 function anthracyclineCumulative(drugs: readonly string[], atoms: AtomicValues | undefined):
   (ContextFinding & { gate: "anthracycline-cumulative"; atom: "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2"; value: number }) | undefined {
   const found = drugs.filter(d => ANTHRACYCLINES.includes(d));
-  const crossed = anthracyclineCumulativeLite(atoms as Parameters<typeof anthracyclineCumulativeLite>[0]);
+  const crossed = anthracyclineCumulativeLite(atoms);
   if (!found.length || !crossed.length) return undefined;
-  const given = crossed.map(c => `${c.value} mg/m² of ${c.drug}${c.drug === "doxorubicin" ? " (doxorubicin-equivalent)" : ""}`).join(" and ");
+  const given = crossed.map(c => c.atom === "priorDoxorubicinMgM2"
+    ? `${c.value} mg/m² doxorubicin-equivalent` : `${c.value} mg/m² of ${c.drug}`).join(" and ");
+  const overlap = crossed.length > 1 && crossed[0].atom === "priorDoxorubicinMgM2" ? " The equivalent may include the individual doses." : "";
   return {
-    gate: "anthracycline-cumulative", atom: crossed[0].atom as "priorDoxorubicinMgM2", value: crossed[0].value, severity: "hold", drugs: found,
-    detail: `cumulative anthracycline exposure of ${given} already given, and this option gives ${found.join(", ")}: a further course adds to a dose at which cardiomyopathy risk is high; cardiac review, and an anthracycline-free alternative considered`,
+    gate: "anthracycline-cumulative", atom: crossed[0].atom, value: crossed[0].value, severity: "hold", drugs: found,
+    detail: `Recorded cumulative anthracycline exposure meets the review threshold. Recorded totals include ${given}.${overlap} Review heart risk and consider an anthracycline-free alternative before giving ${found.join(", ")}.`,
     basis: ANTHRACYCLINE_CUMULATIVE_BASIS,
   };
 }
@@ -1488,6 +1501,8 @@ export function contextSafetyFindings(
 
   const cumulative = anthracyclineCumulative(drugs, atoms);
   if (cumulative) out.push({ gate: cumulative.gate, severity: cumulative.severity, drugs: cumulative.drugs, detail: cumulative.detail, basis: cumulative.basis });
+  const radiation = mediastinalRadiotherapyFinding(drugs, atoms, backbones);
+  if (radiation) out.push(radiation);
 
   // The measured atom and the stated dimension are one fact: a history measured here and stated as `priorIld` is
   // spoken for by the Situation gates (`ild-deruxtecan`, `ild-checkpoint`, `ild-labelled`), so it is not said twice.
@@ -1508,7 +1523,8 @@ export function contextSafetyFindings(
   if (neuropathy !== undefined && neuropathy >= 2 && neurotoxic.length) {
     out.push({ gate: "neuropathy-measured", severity: "warning", drugs: neurotoxic,
       detail: `grade ${neuropathy} peripheral neuropathy before treatment, and this option gives ${neurotoxic.join(", ")}, which causes or worsens neuropathy: drug, dose or schedule needs review`,
-      basis: "Platinum drugs, taxanes, vinca alkaloids, bortezomib and vedotin conjugates cause or worsen peripheral neuropathy; with grade 2 or worse neuropathy before treatment, the drug, dose or schedule needs review." });
+      basis: neurotoxic.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS
+        : "Platinum drugs, taxanes, vinca alkaloids, bortezomib and vedotin conjugates cause or worsen peripheral neuropathy; with grade 2 or worse neuropathy before treatment, the drug, dose or schedule needs review." });
   }
 
   const pfi = platinumFreeIntervalFinding(drugs, backbones, atoms);
@@ -1560,7 +1576,8 @@ export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patien
     ? { kind: "safety-warning" as const, severity: "warning" as const, detail }
     : { kind: "contraindication" as const, severity: "error" as const, detail: `${severity === "hold" ? "on hold" : "contraindicated"}: ${detail}` };
   const drugs = optionDrugs(o);
-  const issues = optionAlerts(model, o, patient, open, parents, context.atoms).filter(a => !decidesEligibility(a)).map(a => issue(a.severity, a.detail));
+  const alerts = optionAlerts(model, o, patient, open, parents, context.atoms).filter(a => !decidesEligibility(a));
+  const issues = alerts.map(a => issue(a.severity, a.detail));
   if (!open) return issues;
   // IFEX section 2.1: "Administer IFEX with mesna to reduce the incidence or severity of hemorrhagic cystitis"
   // This precaution applies even with normal kidney function. The plan does not track supportive medicines.
@@ -1568,7 +1585,10 @@ export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patien
     issues.push(issue("warning", "Before ifosfamide, check kidney function and confirm the plan for mesna and hydration to reduce the risk of haemorrhagic cystitis. Check urine before each dose and monitor for signs of encephalopathy during and after treatment (US IFEX label, sections 2.1, 5.2 and 5.3)."));
   }
   const backbones = o.coAdministered?.length ? safetyRegimens(o) : [];
-  return issues.concat(contextSafetyFindings(drugs, patient, context, strategyAlternatives(o.intervention), backbones).map(f => issue(f.severity, f.detail)));
+  // A timeline toxicity supplies both the stated band and the numeric grade for the same event.
+  return issues.concat(contextSafetyFindings(drugs, patient, context, strategyAlternatives(o.intervention), backbones)
+    .filter(f => f.gate !== "neuropathy-measured" || !alerts.some(a => a.gate === "neuropathy"))
+    .map(f => issue(f.severity, f.detail)));
 }
 
 /**

@@ -44,7 +44,7 @@ export type SafetyGateLiteId =
   // Clinical-safety sweep (December 2026): methotrexate's renal label, hepatitis B and transplant or autoimmune history,
   // a preoperative option for unresectable disease, the assay gates, and the cumulative-dose atoms.
   | "methotrexate-renal" | "hbv-reactivation" | "transplant-autoimmune" | "preoperative-unresectable" | "pdl1-assay" | "plasma-ctdna-negative"
-  | "anthracycline-cumulative" | "cisplatin-cumulative";
+  | "anthracycline-cumulative" | "anthracycline-after-mediastinal-radiotherapy" | "cisplatin-cumulative";
 
 export { REGIMEN_COMPONENTS_LITE };
 
@@ -68,11 +68,11 @@ export const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a
 /** Methotrexate's renal gate: the label's clearance below 90 mL/min, and its warning of acute renal failure. */
 export const METHOTREXATE_RENAL_BASIS = "The US methotrexate injection label (DailyMed, setid a63364d5-4dfa-49d7-8a5e-c8959ae1d37a, read 2026-12-12) says: \"Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault]\" (8.6). It says: \"Patients with renal impairment are at increased risk for methotrexate adverse reactions\" and \"Consider reducing the dose or discontinuing Methotrexate Injection in patients with renal impairment as appropriate.\" (8.6). It warns: \"Methotrexate can cause renal toxicity including irreversible acute renal failure.\" (5.6). Below 30 mL/min methotrexate is not started until a renal and oncology review. Below 90 mL/min the dose, hydration and monitoring are reviewed with the clearance before starting.";
 /** The cumulative anthracycline atoms and the dose at which each holds a further course of the class. */
-export const ANTHRACYCLINE_CUMULATIVE_ATOMS: readonly { atom: string; drug: string; holdAtMgM2: number }[] = [
+export const ANTHRACYCLINE_CUMULATIVE_ATOMS = [
   { atom: "priorDoxorubicinMgM2", drug: "doxorubicin", holdAtMgM2: 400 },
   { atom: "priorEpirubicinMgM2", drug: "epirubicin", holdAtMgM2: 900 },
   { atom: "priorLiposomalDoxorubicinMgM2", drug: "liposomal doxorubicin", holdAtMgM2: 450 },
-];
+] as const;
 export const ANTHRACYCLINE_CUMULATIVE_BASIS = "Anthracycline cardiomyopathy rises with the lifetime cumulative dose. A further course is not started at a cumulative doxorubicin-equivalent dose of 400 mg/m² or more without a cardiac review. The labels count the whole class together (DailyMed, read 2026-12-12). \"The risk of cardiomyopathy was 11% when the cumulative anthracycline dose was between 450 mg/m² to 550 mg/m².\" (doxorubicin hydrochloride liposome injection, boxed warning). \"Include prior use of other anthracyclines or anthracenediones in calculations of cumulative dose.\" (the same label, 5.1). \"The risk of cardiomyopathy is proportional to the cumulative exposure with incidence rates from 0.9% at a cumulative dose of 550 mg/m², 1.6% at 700 mg/m², and 3.3% at 900 mg/m².\" (Ellence, epirubicin). So a further anthracycline, liposomal anthracycline or mitoxantrone is held for a cardiac review once 400 mg/m² of doxorubicin, 900 mg/m² of epirubicin or 450 mg/m² of liposomal doxorubicin has been given. The board converts no dose of one drug into another's.";
 /** patient-safety.ts `measuredDrugFindings`: the cumulative cisplatin dose that prompts a review, and its basis. */
 export const CISPLATIN_CUMULATIVE_REVIEW_MG_M2 = 300;
@@ -82,7 +82,7 @@ export const CISPLATIN_CUMULATIVE_BASIS = "Sensory neuropathy often becomes evid
  * The cumulative anthracycline atoms an option's class drugs cross (patient-safety.ts `anthracyclineCumulative`): each
  * atom at or above its hold, with the dose given. Shared by the engine and this mirror.
  */
-export function anthracyclineCumulativeLite(atoms: SafetyAtomsLite | undefined): { atom: string; drug: string; value: number; holdAtMgM2: number }[] {
+export function anthracyclineCumulativeLite(atoms: SafetyAtomsLite | undefined) {
   return ANTHRACYCLINE_CUMULATIVE_ATOMS.flatMap((a) => {
     const value = numLite(atoms, a.atom);
     return value !== undefined && value >= a.holdAtMgM2 ? [{ ...a, value }] : [];
@@ -96,7 +96,7 @@ export const DRUG_LISTS_LITE = {
   anthracyclines: ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin", "pegylated-liposomal-doxorubicin", "liposomal-daunorubicin", "mitoxantrone"],
   her2Directed: ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "zanidatamab"],
   lvefLabelled: ["trametinib", "ripretinib", "ponatinib"],
-  neurotoxic: ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin", "polatuzumab-vedotin"],
+  neurotoxic: ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "cabazitaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin", "polatuzumab-vedotin"],
   ildAdcs: ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"],
   ildLabelled: [
     "osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine", "bleomycin",
@@ -486,6 +486,24 @@ export const SCREEN_GATES_LITE: readonly GateLite[] = [
 ];
 const SCREEN_GATE_SET = new Set<GateLite>(SCREEN_GATES_LITE);
 
+// JEVTANA §2.2 describes adverse reactions during treatment. Baseline grade ≥2 prompts review only.
+export const CABAZITAXEL_NEUROPATHY_BASIS = 'Review grade 2 or worse peripheral neuropathy before starting cabazitaxel. For grade 2 peripheral neuropathy during treatment, the label says “Delay treatment until improvement or resolution, then reduce dosage of JEVTANA by one dose level.” [FDA label JEVTANA §2.2, DailyMed de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa]';
+
+export const MEDIASTINAL_BASIS = 'Review heart risk before further anthracycline treatment, even below the cumulative dose threshold. “There is an additive or potentially synergistic increase in the risk of cardiomyopathy in patients who have received radiotherapy to the mediastinum or concomitant therapy with other known cardiotoxic agents, such as cyclophosphamide and trastuzumab.” [FDA label doxorubicin §5.1, DailyMed 00634b2b-4e48-4178-8877-28582af894ad]';
+
+/** Include possible backbones, but never assume that a particular alternative will be used. */
+export function mediastinalRadiotherapyFinding(drugs: readonly string[], atoms: SafetyAtomsLite | undefined, backbones: readonly (readonly string[])[] = []) {
+  const value = numLite(atoms, "priorMediastinalRadiotherapyGy");
+  if (value === undefined || value <= 0) return;
+  const found = among(DRUG_LISTS_LITE.anthracyclines, [...new Set([...drugs, ...backbones.flat()])]);
+  if (!found.length) return;
+  return {
+    gate: "anthracycline-after-mediastinal-radiotherapy" as const, severity: "warning" as const, drugs: found, value,
+    dimension: "priorMediastinalRadiotherapyGy" as const, basis: MEDIASTINAL_BASIS,
+    detail: `Prior radiotherapy to the mediastinum (${value} Gy) increases heart risk. Review this risk before giving ${found.join(", ")}.`,
+  };
+}
+
 /** patient-safety.ts `QTC_PLAUSIBLE_MS`, `QT_MEASURED_BASIS` and the platinum-free interval's basis, word for word. */
 export const QTC_PLAUSIBLE_MS_LITE = { min: 200, max: 900 } as const;
 const QT_MEASURED_BASIS_LITE = "Ribociclib, vandetanib and quizartinib are not started when the baseline QTcF is above 450 ms, and pacritinib is avoided above 480 ms (the US labels of Kisqali, Caprelsa, Vanflyta and Vonjo; DailyMed, read 2026-12-12); Kisqali starts treatment only below 450 ms. Other drugs that prolong the QT interval (the interaction table, src/data/interactions.ts) need review above 480 ms, and nilotinib, which the Tasigna label withholds above 480 ms and contraindicates in long QT syndrome, is held there.";
@@ -533,6 +551,11 @@ export function measuredAlertsLite(o: SafetyOptionLite, patient: Patient, atoms:
     out.push({ option: o.id, gate: "cisplatin-cumulative", severity: "warning", dimension: "priorCisplatinMgM2", drugs: ["cisplatin"], deferredToModel: false, basis: CISPLATIN_CUMULATIVE_BASIS });
   }
   const anthracyclines = among(DRUG_LISTS_LITE.anthracyclines, drugs);
+  const radiation = mediastinalRadiotherapyFinding(drugs, atoms, o.coAdministered?.length ? safetyRegimensLite(o) : []);
+  if (radiation) {
+    const { gate, severity, dimension, drugs, basis } = radiation;
+    out.push({ option: o.id, gate, severity, dimension, drugs, basis, deferredToModel: false });
+  }
   const crossed = anthracyclineCumulativeLite(atoms);
   if (anthracyclines.length && crossed.length) {
     out.push({ option: o.id, gate: "anthracycline-cumulative", severity: "hold", dimension: crossed[0].atom, drugs: anthracyclines, deferredToModel: false, basis: ANTHRACYCLINE_CUMULATIVE_BASIS });
@@ -781,6 +804,7 @@ export function safetyAlertsLite(
   atoms?: SafetyAtomsLite,
 ): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
+  const measuredNeuropathy = (numLite(atoms, "neuropathyGrade") ?? 0) >= 2;
   const out: SafetyAlertLite[] = [];
   // Keep the profile toggles separate from gates that screen externally supplied facts.
   const setting = { cancer: patient.cancer ?? situation.cancer, parents };
@@ -819,7 +843,7 @@ export function safetyAlertsLite(
       // As in the engine, the first screen gate of an id to match an option speaks for the id.
       if (SCREEN_GATE_SET.has(gate) && screened.has(gate.id)) continue;
       const reading = atoms && organScreenLite.clearance(gate.id, atoms.creatinineClearanceMlMin);
-      const values = reading?.values ?? patient[gate.dimension];
+      const values = gate.id === "neuropathy" && measuredNeuropathy ? ["grade-2-or-higher"] : reading?.values ?? patient[gate.dimension];
       if (!Array.isArray(values) || !values.length || (!reading && !values.every((v) => gate.when.includes(v)))) continue;
       if (readsDimension([branches], undefined, gate.dimension, patient.cancer, parents, String(values[0]))) continue;
       const stated = values.map(String);
@@ -832,7 +856,8 @@ export function safetyAlertsLite(
       if (gate.kind === "unverified-fitness") fitness.add(gate.dimension);
       if (SCREEN_GATE_SET.has(gate)) screened.add(gate.id);
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
-      out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis: gate.basis });
+      const basis = gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis;
+      out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis });
     }
     if (organScreenLite.hasInputs(patient, atoms))
       out.push(...organScreenLite.alerts(o.id, safetyRegimensLite(o), patient, atoms, out));
@@ -850,7 +875,7 @@ export function safetyAlertsLite(
         dimension: "pregnancyStatus", drugs: fields, deferredToModel: false, basis: RADIOTHERAPY_PREGNANCY_BASIS_LITE,
       });
     }
-    out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], patient));
+    out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], patient, undefined, atoms?.pgpComedication));
     if (atoms) out.push(...measuredAlertsLite(o, patient, atoms));
   }
   return out;

@@ -8,7 +8,7 @@ import { STRATEGY_COMPONENTS_LITE } from "@/components/ReasoningWorkbenchSafety"
 import {
   ANTHRACYCLINES, assayResolvedPatient, CHECKPOINT_INHIBITORS, contextSafetyFindings, contraindicationAlertsFor, CYP3A4_INDUCER_TARGETS,
   CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED, HER2_DIRECTED, ILD_LABELLED, isIntensiveRegimen, LVEF_LABELLED,
-  optionDrugs, QT_MONITORED, QT_PROLONGING, QT_START_LIMIT_MS, QT_START_THRESHOLD, qtcBarsStart, readDimensions, REGIMEN_COMPONENTS,
+  optionDrugs, planSafetyIssues, QT_MONITORED, QT_PROLONGING, QT_START_LIMIT_MS, QT_START_THRESHOLD, qtcBarsStart, readDimensions, REGIMEN_COMPONENTS,
   SAFETY_DIMENSIONS, SAFETY_GATES, safetyRegimens, TOPICAL_OPTIONS, topicalDrugs, unreadFactsFor,
   BLEEDING_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CYTOTOXIC, HEART_FAILURE_BOXED, implausibleQtcMs, measuredQtcMs,
   BLEEDING_HIGH_RISK_EXTRA, BLEEDING_HIGH_RISK_LABELLED, MITOMYCIN_RENAL_BASIS, VORASIDENIB_HEPATIC_BASIS,
@@ -242,6 +242,37 @@ describe("priorIld and deruxtecan conjugates", () => {
 });
 
 describe("cardiac function and neuropathy", () => {
+  it("warns on cabazitaxel for baseline grade 2 or worse without excluding the option", () => {
+    const m = model("metastatic-prostate-decision");
+    const option = "mprost-cabazitaxel";
+    const cabazitaxel = m.options.find(o => o.id === option)!;
+    const branch = optionSituations(cabazitaxel)[0];
+    const patient: Situation = { ...branch, baselineNeuropathy: ["grade-2-or-higher"] };
+    const board = tumorBoard(g, m, patient, { priorDrugs: ["docetaxel"], atoms: { neuropathyGrade: 2 } });
+    const warnings = board.safetyWarnings.filter(a => a.option === option && a.gate === "neuropathy");
+    expect(warnings).toMatchObject([{ severity: "warning", drugs: ["cabazitaxel"], basis: expect.stringContaining("[FDA label JEVTANA §2.2") }]);
+    expect(board.contraindicated.some(a => a.option === option)).toBe(false);
+    const plan = planSafetyIssues(m, cabazitaxel, patient, { atoms: { neuropathyGrade: 2 } }, true, g.cancerParents);
+    expect(plan.filter(issue => issue.detail.includes("neuropathy"))).toHaveLength(1);
+    expect(contextSafetyFindings(["cabazitaxel"], branch, { atoms: { neuropathyGrade: 3 } })).toMatchObject([
+      { gate: "neuropathy-measured", severity: "warning", basis: warnings[0].basis },
+    ]);
+    expect(contextSafetyFindings(["cabazitaxel"], branch, { atoms: { neuropathyGrade: 1 } })).toEqual([]);
+  });
+
+  it("reviews a further anthracycline after mediastinal irradiation independently of cumulative exposure", () => {
+    const m = model("dlbcl-treatment-decision");
+    const first = optionSituations(m.options.find(o => o.id === "dlbcl-r-chop")!)[0];
+    const atoms = { priorMediastinalRadiotherapyGy: 20, priorDoxorubicinMgM2: 100 };
+    const board = tumorBoard(g, m, first, { atoms });
+    const warning = board.safetyWarnings.find(a => a.option === "dlbcl-r-chop" && a.dimension === "priorMediastinalRadiotherapyGy");
+    expect(warning).toMatchObject({ severity: "warning", drugs: ["doxorubicin"], values: ["20"], basis: expect.stringContaining("[FDA label doxorubicin §5.1") });
+    expect(contextSafetyFindings(["trastuzumab"], first, { atoms })).toEqual([]);
+    for (const priorMediastinalRadiotherapyGy of [0, -2, "", "unknown", Infinity]) {
+      expect(contextSafetyFindings(["epirubicin"], first, { atoms: { priorMediastinalRadiotherapyGy } })).toEqual([]);
+    }
+  });
+
   it("holds anthracyclines and HER2-directed drugs when the ejection fraction is reduced", () => {
     const dlbcl = model("dlbcl-treatment-decision");
     const first = optionSituations(dlbcl.options.find(o => o.id === "dlbcl-r-chop")!)[0];

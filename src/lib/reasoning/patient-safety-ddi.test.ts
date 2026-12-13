@@ -64,6 +64,16 @@ describe("patient drug interaction review", () => {
     }
   });
 
+  it("checks sirolimus against a stated P-gp inhibitor without presuming its strength", () => {
+    const alerts = screen(["sirolimus"], { pgpComedication: ["inhibitor"] });
+    expect(alerts).toMatchObject([{ gate: "pgp-inhibitor", drugs: ["sirolimus"], dimension: "pgpComedication",
+      basis: expect.stringContaining("[FDA label RAPAMUNE §5.20") }]);
+    expect(alerts[0].basis).toContain("strong inducers of CYP3A4 and/or P-gp");
+    expect(screen(["sirolimus"])).toEqual([]);
+    expect(screen(["sirolimus"], { pgpComedication: ["none", "inhibitor"] })).toEqual([]);
+    expect(screen(["thiotepa"], { pgpComedication: ["inhibitor"] })).toEqual([]);
+  });
+
   it("reviews both strengths in a regimen, never pairing alternative backbones or a drug with itself", () => {
     for (const [partner, direction, strength] of [
       ["mitotane", "inducer", "strong"], ["dexamethasone", "inducer", "moderate"],

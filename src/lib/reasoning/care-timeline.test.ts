@@ -360,6 +360,35 @@ describe("red-team regressions", () => {
     expect(running.toPatientInput({ cancer: "dlbcl" }).atoms.priorDoxorubicinMgM2).toBe(450);
   });
 
+  it.each([
+    ["epirubicin", "priorEpirubicinMgM2", 900],
+    ["pegylated-liposomal-doxorubicin", "priorLiposomalDoxorubicinMgM2", 450],
+  ] as const)("forwards the actual %s dose and marks incomplete totals only when they warrant review", (drug, key, threshold) => {
+    const events = [
+      stopOf("first", drug, threshold - 50, "2025-01-02"),
+      stopOf("second", drug, 50, "2025-01-03"),
+      stopOf("unknown", drug, undefined, "2025-01-04"),
+    ];
+    const input = (history: CareEvent[]) => projectCareState(history, feb).toPatientInput({ cancer: "dlbcl" });
+    const complete = input(events.slice(0, 2));
+    expect(complete.atoms[key]).toBe(threshold);
+    expect(complete.timeline.doseFloors).toEqual([]);
+    if (drug === "epirubicin") expect(complete.atoms.priorDoxorubicinMgM2).toBe(720);
+    else expect(complete.atoms.priorDoxorubicinMgM2).toBeUndefined();
+    const partial = input(events);
+    expect(partial.atoms[key]).toBe(threshold);
+    expect(partial.timeline.doseFloors).toContain(key);
+    expect(contextSafetyFindings(["doxorubicin"], partial.patient, { atoms: partial.atoms })).toContainEqual(expect.objectContaining({
+      gate: "anthracycline-cumulative", severity: "hold", detail: expect.stringContaining(`${threshold} mg/m²`),
+    }));
+    const below = input([events[0], events[2]]);
+    expect(below.atoms[key]).toBeUndefined();
+    expect(below.timeline.doseFloors).not.toContain(key);
+    const irradiated = input([events[0], events[2], { ...day("rt"), kind: "radiotherapy-field", site: "mantle", totalGy: 20, fractions: 10 }]);
+    expect(irradiated.atoms[key]).toBe(threshold - 50);
+    expect(irradiated.timeline.doseFloors).toContain(key);
+  });
+
   it("sums anthracyclines and mitoxantrone as doxorubicin equivalents, never counting an unratioed drug as zero (P0-2)", () => {
     const mixed = projectCareState([
       stopOf("dox", "doxorubicin", 300, "2025-01-05"), stopOf("epi", "epirubicin", 200, "2025-01-10"),
@@ -480,6 +509,9 @@ describe("red-team regressions", () => {
     ];
     const input = projectCareState(events, jan).toPatientInput({ cancer: "dlbcl" });
     expect(input.atoms.priorMediastinalRadiotherapyGy).toBe(60);
+    expect(contextSafetyFindings(["epirubicin"], input.patient, { atoms: input.atoms })).toMatchObject([
+      { gate: "anthracycline-after-mediastinal-radiotherapy", severity: "warning", drugs: ["epirubicin"] },
+    ]);
     expect(input.atoms.priorDoxorubicinMgM2).toBe(250);
     expect(input.timeline.doseFloors).toEqual(["priorDoxorubicinMgM2"]);
     expect(input.timeline.clinicalFlags).toEqual([
@@ -506,6 +538,17 @@ describe("red-team regressions", () => {
     expect(brain.toPatientInput({ cancer: "cervical" }).timeline.clinicalFlags).toEqual([
       expect.objectContaining({ kind: "radiotherapy-in-pregnancy", severity: "hold" }),
     ]);
+  });
+
+  it("carries an explicit strong P-gp inducer only while active", () => {
+    const events: CareEvent[] = [
+      { ...day("on"), kind: "comorbidity-or-context", context: "comedication", drugClass: "pgpComedication", value: "strong-inducer" },
+      { ...day("off", "2025-02-01"), kind: "comorbidity-or-context", context: "comedication", drugClass: "pgpComedication", value: "stopped" },
+    ];
+    const active = projectCareState(events, jan).toPatientInput({ cancer: "kaposi-sarcoma" });
+    expect(active.atoms.pgpComedication).toBe("strong-inducer");
+    expect(active.patient.pgpComedication).toBeUndefined();
+    expect(projectCareState(events, feb).toPatientInput({ cancer: "kaposi-sarcoma" }).atoms.pgpComedication).toBeUndefined();
   });
 
   it("maps named comedications onto the interaction screens (P1-5)", () => {

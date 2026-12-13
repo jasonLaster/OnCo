@@ -1,5 +1,6 @@
 /** Local, append-only care history. No persistence, transport, or wall clock. */
 import { z } from "zod";
+import { ANTHRACYCLINE_CUMULATIVE_ATOMS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, MEDIASTINAL_BASIS } from "@/components/ReasoningWorkbenchSafety";
 import { DDI_LITE } from "@/components/ReasoningWorkbenchSafetyDdi";
 import { regimens } from "@/data/regimens";
 import type { ArgumentGraph } from "./argument";
@@ -260,9 +261,6 @@ const DOXORUBICIN_EQUIVALENCE: Readonly<Record<string, number>> = { doxorubicin:
  */
 const ANTHRACYCLINE_LIKE: readonly string[] = [...ANTHRACYCLINES, "pegylated-liposomal-doxorubicin", "mitoxantrone"];
 const DOSE_TRACKED: readonly string[] = ["cisplatin", "bleomycin", ...ANTHRACYCLINE_LIKE];
-// The cumulative-dose gates of patient-safety.ts hold at these totals. A known part of the total at or above one
-// decides that gate, whatever the courses without a recorded dose add.
-const REVIEW_FLOOR = { priorDoxorubicinMgM2: 400, priorCisplatinMgM2: 300 } as const;
 const round = (n: number) => Math.round(n * 100) / 100;
 
 type DoseTotal = {
@@ -578,7 +576,6 @@ function radiotherapyId(site: string) {
   const words = siteWords(site);
   return [...words, ...(words.some(w => RADIOTHERAPY_WORDS.includes(w)) ? [] : ["radiotherapy"])].join("-");
 }
-const MEDIASTINAL_BASIS = "The doxorubicin US label (DailyMed set id 00634b2b-4e48-4178-8877-28582af894ad, section 5.1, read 2026-12-12) says: \"There is an additive or potentially synergistic increase in the risk of cardiomyopathy in patients who have received radiotherapy to the mediastinum or concomitant therapy with other known cardiotoxic agents, such as cyclophosphamide and trastuzumab.\" It also asks for more frequent assessment of the ejection fraction once the cumulative dose exceeds 300 mg/m², and to include prior doses of other anthracyclines and anthracenediones in the total.";
 const DOXORUBICIN_DOSE_BASIS = "The doxorubicin US label (DailyMed set id 00634b2b-4e48-4178-8877-28582af894ad, section 2.2, read 2026-12-12) gives 60 to 75 mg/m² every 21 days as a single agent and 40 to 75 mg/m² every 21 to 28 days in combination.";
 
 export type ClinicalFlag = {
@@ -594,16 +591,22 @@ function treatmentInput(
   if (!rows.length) return { atoms }; // An empty log does not establish treatment-naive status.
   // A known part of a total is a floor under it. Read it where it already reaches the review dose, and, after
   // mediastinal radiotherapy, wherever any anthracycline was given, since the label describes an additive risk.
-  const read = (key: keyof typeof REVIEW_FLOOR, total: { knownTotal: number; hasUnknownCourses: boolean } | undefined, lowered = false) => {
+  const read = (key: string, total: { knownTotal: number; hasUnknownCourses: boolean } | undefined, threshold: number, lowered = false) => {
     if (!total) return;
     if (!total.hasUnknownCourses) atoms[key] = total.knownTotal;
-    else if (total.knownTotal >= REVIEW_FLOOR[key] || (lowered && total.knownTotal > 0)) {
+    else if (total.knownTotal >= threshold || (lowered && total.knownTotal > 0)) {
       atoms[key] = total.knownTotal;
       doseFloors.push(key);
     }
   };
-  read("priorDoxorubicinMgM2", anthracyclineEquivalent, mediastinal);
-  read("priorCisplatinMgM2", cumulativeDoses.cisplatin);
+  // Only the first atom is an equivalent. The other two read the actual dose of that formulation.
+  const totals = {
+    priorDoxorubicinMgM2: anthracyclineEquivalent,
+    priorEpirubicinMgM2: cumulativeDoses.epirubicin,
+    priorLiposomalDoxorubicinMgM2: cumulativeDoses["pegylated-liposomal-doxorubicin"],
+  };
+  for (const { atom, holdAtMgM2 } of ANTHRACYCLINE_CUMULATIVE_ATOMS) read(atom, totals[atom], holdAtMgM2, mediastinal);
+  read("priorCisplatinMgM2", cumulativeDoses.cisplatin, CISPLATIN_CUMULATIVE_REVIEW_MG_M2);
   const bleomycin = cumulativeDoses.bleomycin;
   if (bleomycin && !bleomycin.hasUnknownCourses) atoms.priorBleomycinUnits = bleomycin.knownTotal;
   const priorDrugs = [...new Set(rows.map(c => c.drug))];
@@ -785,6 +788,13 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       }
     }
     for (const [dimension, { values }] of comedicationFacts) {
+      // Situation has no P-gp inducer value. Preserve an explicitly recorded strong inducer for the sirolimus screen.
+      if (dimension === "pgpComedication") {
+        if (values.has("strong-inducer")) atoms.pgpComedication = "strong-inducer";
+        const inhibitors = [...values].filter(v => v !== "strong-inducer").map(v => v === "strong-inhibitor" ? "inhibitor" : v);
+        if (inhibitors.length) patient[dimension] = [...new Set(inhibitors)];
+        continue;
+      }
       // A stated anticoagulant dose is more specific than the drug's name.
       if (dimension === "anticoagulation" && patient.anticoagulation?.some(v => v !== "none")) continue;
       patient[dimension] = [...values];
@@ -800,7 +810,7 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       if (Object.hasOwn(observationDimensions, e.metric)) delete patient[observationDimensions[e.metric]];
       if (!e.stale || e.carriedForward) applyObservation(e, patient, atoms);
     }
-    const mediastinal = radiotherapyFields.filter(f => mediastinalField(f.site));
+    const mediastinal = radiotherapyFields.filter(f => f.totalGy > 0 && mediastinalField(f.site));
     if (mediastinal.length) atoms.priorMediastinalRadiotherapyGy = round(mediastinal.reduce((sum, f) => sum + f.totalGy, 0));
     const doseFloors: string[] = [];
     const options = treatmentInput(events, rows, exposure, atoms, doseFloors, mediastinal.length > 0);
@@ -812,7 +822,7 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       const given = eq ? `; ${eq.knownTotal} mg/m² doxorubicin-equivalent is recorded${eq.hasUnknownCourses ? " so far, with courses still uncounted" : ""}` : "";
       clinicalFlags.push({
         kind: "anthracycline-after-mediastinal-radiotherapy", severity: "warning", eventIds: mediastinal.map(f => f.id),
-        detail: `${atoms.priorMediastinalRadiotherapyGy} Gy to the mediastinum${given}: radiotherapy to the mediastinum adds to the heart risk of anthracyclines, so a further anthracycline has a cardiac review whatever the cumulative dose, not only at the 400 mg/m² review dose`,
+        detail: `${atoms.priorMediastinalRadiotherapyGy} Gy to the mediastinum${given}. Review heart risk before any further anthracycline, even below the cumulative dose threshold.`,
         basis: MEDIASTINAL_BASIS,
       });
     }

@@ -47,7 +47,8 @@ export type GradeEntry = {
   /**
    * What caused the entry, by key, so a reader can find it: the doubt keys of `ArgumentGraph.doubts` (including the
    * computed gap doubts behind indirectness), stated defeater ids, `<claim>/<result>/disputes` for a disputing line,
-   * premise claim ids, or `<claim>/assumption`. Every entry that lowers the claim names at least one.
+   * `<claim>/<result>/single-arm` for a design ceiling, premise claim ids, or `<claim>/assumption`.
+   * Every entry that lowers the claim names at least one.
    */
   keys: string[];
   /** open: unanswered; residual: accepted and stated by the author. A stated limitation still lowers certainty. */
@@ -72,6 +73,12 @@ const COHORT_INFERENCES = new Set<EvidenceLine["inference"]>(["prognostic-associ
 const tierIndex = (t: GradeTier): number => (t === "untested" ? GRADE_TIERS.length : GRADE_TIERS.indexOf(t));
 const tierAt = (i: number): GradeTier => GRADE_TIERS[Math.min(GRADE_TIERS.length - 1, Math.max(0, i))];
 
+/** A result can describe just one group even when it comes from a randomized trial. */
+function singleArm(g: ArgumentGraph, line: EvidenceLine): boolean {
+  const result = line.result && g.results.get(line.result)?.result;
+  return line.inference === "single-arm" || !!result && "groupBasis" in result && result.groupBasis === "single-group";
+}
+
 /**
  * Where GRADE starts a line. Randomized comparisons start high. For a prognosis or a rate, a cohort that measured it is
  * the right design and starts high too (GRADE for prognosis, Iorio 2015); for an effect, the same cohort starts low.
@@ -81,7 +88,7 @@ const tierAt = (i: number): GradeTier => GRADE_TIERS[Math.min(GRADE_TIERS.length
  */
 function lineStart(g: ArgumentGraph, claim: Claim, line: EvidenceLine): number {
   if (line.result && isModelBased(g.results.get(line.result)?.result)) return 2;
-  if (RANDOMIZED.has(line.inference)) return 0;
+  if (RANDOMIZED.has(line.inference)) return singleArm(g, line) ? 2 : 0;
   if (PROGNOSTIC_KINDS.has(claim.kind) && COHORT_INFERENCES.has(line.inference)) return 0;
   return 2;
 }
@@ -96,11 +103,25 @@ const gradeCache = new WeakMap<ArgumentGraph, Map<string, ClaimGrade>>();
 /** A route to a tier before the premise floor: a body of evidence at one design level, or the claim's premises. */
 type Candidate = { index: number; start: number; basis: ClaimGrade["basis"]; primary: string[]; ledger: GradeEntry[] };
 
+/** A ceiling, not a second penalty for a no-control objection already in the ledger. */
+function capSingleArm(candidate: Candidate, claim: Claim, lines: EvidenceLine[]): Candidate {
+  const steps = tierIndex("low") - candidate.index;
+  if (steps <= 0) return candidate;
+  const basis = [...new Set(lines.map(l => l.result!))];
+  candidate.ledger.push({
+    domain: "design", steps, basis, keys: basis.map(id => `${claim.id}/${id}/single-arm`),
+    reason: "single-arm evidence describes outcomes without a comparison group: capped at low", status: "residual",
+  });
+  candidate.index += steps;
+  return candidate;
+}
+
 /**
  * A deterministic GRADE-style certainty tier for one claim, with the ledger that reached it.
  *
  * The supporting result lines are grouped by design: randomized lines (and, for a prognosis or a rate, the cohorts that
- * measured it) start high, other lines low. Each group is graded on its own as a body of evidence, and the claim takes
+ * measured it) start high, other lines low. Single-arm observations form a separate body capped at low, even for
+ * rates and prognoses. Each group is graded on its own as a body of evidence, and the claim takes
  * the most certain, as GRADE does when randomized and observational evidence both exist; a claim that rests on
  * premises (a translation, an assumption, or a claim with no lines of its own) may also take its weakest premise,
  * lowered for the assumption that carries it across. Choosing the best route is what makes the tier monotone: a new
@@ -147,9 +168,18 @@ function computeGrade(g: ArgumentGraph, claim: Claim): ClaimGrade {
   const candidates: Candidate[] = [];
   const starts = [...new Set(supporting.map(l => lineStart(g, claim, l)))].sort((a, b) => a - b);
   const doubts = starts.length ? g.doubts(claim) : [];
-  for (const s of starts) candidates.push(gradeBody(g, claim, supporting.filter(l => lineStart(g, claim, l) === s), resultLines, s, independentCohorts, doubts));
+  // A clean single-arm line cannot answer a comparative study's doubts or lift its grade.
+  const singles = new Set(supporting.filter(l => singleArm(g, l)));
+  for (const s of starts) {
+    const lines = supporting.filter(l => lineStart(g, claim, l) === s);
+    const comparisons = lines.filter(l => !singles.has(l));
+    const uncontrolled = lines.filter(l => singles.has(l));
+    if (comparisons.length) candidates.push(gradeBody(g, claim, comparisons, resultLines, s, independentCohorts, doubts));
+    if (uncontrolled.length) candidates.push(capSingleArm(gradeBody(g, claim, uncontrolled, resultLines, s, independentCohorts, doubts), claim, uncontrolled));
+  }
   if (gradedPremises.length && (supporting.length === 0 || claim.kind === "translation" || claim.assumption !== undefined)) {
-    candidates.push(premiseRoute(g, claim, gradedPremises));
+    const route = premiseRoute(g, claim, gradedPremises);
+    candidates.push(singles.size && singles.size === supporting.length ? capSingleArm(route, claim, supporting) : route);
   }
   if (!candidates.length) return untested(claim, independentCohorts);
 

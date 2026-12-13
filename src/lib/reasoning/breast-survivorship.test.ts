@@ -110,7 +110,8 @@ describe("breast survivorship", () => {
   it("registers the model, binds every result and gives each new paper an incoming link", () => {
     expect(reasoningSlices.find(s => s.slice === "breast-survivorship")?.decisionIds).toEqual([model.id]);
     expect([...graph.bindings.keys()].filter(id => id.startsWith("bsurv-")).sort()).toEqual(Object.values(batch).flat().map(r => r.id).sort());
-    expect(graph.gradeClaim("bsurv-positive-birth").tier).toBe("moderate");
+    // POSITIVE measured live births in a single group. Its no-control objection remains open below.
+    expect(graph.gradeClaim("bsurv-positive-birth")).toMatchObject({ basis: "prognostic-cohort", tier: "low" });
     for (const input of graph.inputs.filter(i => i.use === model.id)) {
       const standing = graph.inputStanding(input);
       if (input.id === "bsurv-input-positive-birth") {

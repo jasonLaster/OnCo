@@ -106,6 +106,13 @@ describe("issuer and source kind", () => {
     expect([r.issuer, r.sourceKind]).toEqual([issuer, kind]);
   });
 
+  it("recognises FDA drug application withdrawals without attributing the whole Federal Register to FDA", () => {
+    const url = "https://www.federalregister.gov/documents/2021/11/01/2021-23729/allergan-sales-llc-et-al-withdrawal-of-approval-of-18-new-drug-applications";
+    expect(extractIssuer(url, "Federal Register")).toEqual({ issuer: "fda", jurisdiction: "US", sourceKind: "regulatory-label" });
+    expect(extractIssuer(url.replace("federalregister.gov", "federalregister.gov.example.org"), "FDA").issuer).not.toBe("fda");
+    expect(extractIssuer("https://www.federalregister.gov/documents/other-notice", "Federal Register").issuer).not.toBe("fda");
+  });
+
   it("never types a patient charity as a guideline", () => {
     expect(registry.records.filter(r => r.sourceKind === "patient-charity").every(r => ["cruk", "pancreatic-cancer-uk", "macmillan", "breast-cancer-now", "lbbc"].includes(r.issuer))).toBe(true);
     expect(registry.records.filter(r => r.sourceKind === "guideline").some(r => ["cruk", "pancreatic-cancer-uk", "macmillan", "breast-cancer-now", "lbbc", "nhs"].includes(r.issuer))).toBe(false);
@@ -346,6 +353,15 @@ describe("probe 10: the regulatory chain", () => {
   it("passes the audit against the registry", () => {
     expect(audit.problems).toEqual([]);
     expect(audit.counts.statementsOwned).toBe(audit.counts.statementsRegulatory);
+  });
+
+  it("owns all three DaunoXome quotes and replays withdrawal on the effective date", () => {
+    const record = byId.get("fda-daunoxome-withdrawn-2021-12-01")!;
+    const statements = statementsOfRecord(registry, record);
+    expect(statements.map(s => s.issuer)).toEqual(["fda", "fda", "fda"]);
+    expect(replayRegulatoryAsOf([record], "2021-11-30", "2021-12-01").transitions).toMatchObject([
+      { authority: "FDA", kind: "withdrawn", date: "2021-12-01", affectedClaims: ["ks-daunoxome-us-withdrawn"] },
+    ]);
   });
 
   it("parses every record and gives each a distinct id", () => {

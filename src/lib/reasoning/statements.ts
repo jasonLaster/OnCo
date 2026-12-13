@@ -111,6 +111,11 @@ export function extractIssuer(url: string, label: string): IssuerInfo {
   }
   if (host === "dailymed.nlm.nih.gov") return { issuer: "dailymed", jurisdiction: "US", sourceKind: "regulatory-label" };
   if (host === "fda.gov" || host.endsWith(".fda.gov")) return { issuer: "fda", jurisdiction: "US", sourceKind: "regulatory-label" };
+  // The Federal Register publishes notices for many agencies. An NDA withdrawal identifies the FDA.
+  if (host === "federalregister.gov" && path.startsWith("/documents/")
+    && /\bwithdrawal-of-approval-of-(?:\d+-)?(?:abbreviated-)?new-drug-applications?\b/i.test(path)) {
+    return { issuer: "fda", jurisdiction: "US", sourceKind: "regulatory-label" };
+  }
   if (host === "ema.europa.eu") return { issuer: "ema", jurisdiction: "EU", sourceKind: "regulatory-label" };
   if (host === "nccn.org") return { issuer: "nccn", jurisdiction: "US", sourceKind: "guideline" };
   for (const [re, issuer] of CHARITY_HOSTS) if (re.test(host)) return { issuer, jurisdiction: "UK", sourceKind: "patient-charity" };

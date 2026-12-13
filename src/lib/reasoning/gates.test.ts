@@ -608,9 +608,15 @@ describe("wave 2 engine", () => {
     for (const c of claims) {
       const gr = g.gradeClaim(c.id);
       const keys = new Set([...g.doubts(c).map(d => d.key), ...g.defeatersOn(c.id).map(d => d.id), ...c.premises, `${c.id}/assumption`, ...c.evidence.map(l => `${c.id}/${l.result}/disputes`)]);
+      // A design ceiling must trace directly to a supporting single-arm line or a one-group result.
+      const designKeys = new Set(c.evidence.flatMap(l => {
+        if (!l.result || l.direction !== "supports") return [];
+        const r = g.results.get(l.result)!.result;
+        return l.inference === "single-arm" || ("groupBasis" in r && r.groupBasis === "single-group") ? [`${c.id}/${l.result}/single-arm`] : [];
+      }));
       for (const e of gr.ledger.filter(x => x.steps > 0)) {
         expect(e.keys.length, `${c.id} ${e.domain}`).toBeGreaterThan(0);
-        for (const k of e.keys) expect(keys.has(k), `${c.id} ${e.domain} ${k}`).toBe(true);
+        for (const k of e.keys) expect((e.domain === "design" ? designKeys : keys).has(k), `${c.id} ${e.domain} ${k}`).toBe(true);
       }
       if (c.kind === "absence") expect(gr.tier).toBe("untested");
       for (const p of c.premises) {

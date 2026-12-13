@@ -45,6 +45,13 @@ describe("Wave 12D: oesophageal and junction cancer", () => {
     expect(g.results.get("oes-key-low-os")?.result).toMatchObject({ estimate: 1.05, confidenceInterval: { lower: 0.59, upper: 1.85 } });
   });
 
+  it("keeps both inconclusive RATIONALE-302 strata alongside the overall survival estimate", () => {
+    const claim = g.claims.get("oes-r302-os-hr-claim")!;
+    expect(claim.evidence.filter(l => l.direction === "disputes").map(l => l.result).sort())
+      .toEqual(["oes-r302-os-tap-low", "oes-r302-os-tap-unknown"]);
+    expect(g.independentCohorts(claim)).toBe(1);
+  });
+
   it("cites the survival claims for the pembrolizumab option that argues on progression-free survival", () => {
     const { for: pro, against } = cited(OES, "oes-pembro");
     expect([...pro, ...against]).toEqual(expect.arrayContaining(["oes-key-sq-pfs", "oes-key-os", "oes-key-sq-os", "oes-key-high-os", "oes-key-low-os"]));

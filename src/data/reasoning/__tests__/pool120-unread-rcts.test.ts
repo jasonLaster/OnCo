@@ -7,8 +7,8 @@ import { auditYield } from "@/lib/reasoning/ingestion-yield";
 import { REASONING_SOURCES } from "../../../../scripts/spike-sources";
 
 const sources = REASONING_SOURCES["ingestion-backfill-pool120-unread-rcts-2026-12"];
-// Count all wired results per paper, including the thirteen additional PAPMET results from pool 194.
-const counts: Record<keyof typeof sources, number> = { "34600602": 6, "37080223": 6, "33592176": 18, "27979383": 7 };
+// Original results first, then reviewed additions from the registry.
+const counts: Record<keyof typeof sources, number> = { "34600602": 6, "37080223": 6, "33592176": 5 + 13, "27979383": 7 + 25 };
 const g = argumentGraph();
 const result = (id: string) => g.results.get("p120-" + id)?.result;
 
@@ -65,6 +65,9 @@ describe("Pool 120 full-text randomised trials", () => {
   });
 
   it("keeps the expanded OAK safety population distinct from the initial efficacy population", () => {
+    const ids = paperResults["27979383"].map(r => "id" in r ? r.id : undefined);
+    expect(ids.slice(0, 7).every(id => id?.startsWith("p120-oak-"))).toBe(true);
+    expect(ids.slice(7).every(id => id?.startsWith("p195-oak-"))).toBe(true);
     expect(g.cohorts.get("p120-oak-itt")?.n).toBe(850);
     expect(g.cohorts.get("p120-oak-treated")?.overlapsWith).toEqual(["p120-oak-itt"]);
     expect(result("oak-related")).toMatchObject({ groups: [{ numerator: 90, denominator: 609 }, { numerator: 247, denominator: 578 }] });

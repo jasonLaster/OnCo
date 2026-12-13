@@ -1,0 +1,1376 @@
+{
+  "42224490": [
+    {
+      "id": "p195-anvil-dfs",
+      "cohort": "anvil-itt",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, intention to treat",
+      "endpoint": "Disease-free survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": 71.3
+        },
+        {
+          "group": "Observation",
+          "median": 68.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "In the intention-to-treat population, the median DFS was 71.3 months with nivolumab and 68.8 months with observation (hazard ratio [HR] for progression or death 0.97; 97% CI 0.79–1.20; 95% CI 0.81–1.17; one-sided P=.39) (Figure 2A)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "DFS was defined as the time from randomization to the earliest defined event: disease recurrence, any new lung cancer, death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-os",
+      "cohort": "anvil-itt",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, intention to treat",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "maturity": {
+        "note": "Exploratory at release for futility. Median overall survival was not reached with observation."
+      },
+      "group": "Nivolumab",
+      "referenceGroup": "Observation",
+      "measure": "hazard-ratio",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.26
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "In the intention-to-treat population, the median OS was 96 months with nivolumab and not reached with observation (HR for death 1.02; 95% CI 0.82–1.26) (Figure 3A)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "OS was a co-primary endpoint to be tested only if DFS was positive in either population. OS was defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-os-median",
+      "cohort": "anvil-itt",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, intention to treat",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": 96
+        },
+        {
+          "group": "Observation",
+          "median": "not-reached"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "In the intention-to-treat population, the median OS was 96 months with nivolumab and not reached with observation (HR for death 1.02; 95% CI 0.82–1.26) (Figure 3A)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "OS was a co-primary endpoint to be tested only if DFS was positive in either population. OS was defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-adjusted",
+      "cohort": "anvil-itt",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, intention to treat",
+      "endpoint": "Disease-free survival, adjusted for age, gender, smoking history and PD-L1 expression",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "group": "Nivolumab",
+      "referenceGroup": "Observation",
+      "measure": "hazard-ratio",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.19
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "DFS HRs comparing progression or death between patients in the nivolumab group versus observation group across the entire population did not meaningfully differ when adjusted in a post hoc multivariate analysis for age, gender, smoking history and PD-L1 expression level (DFS HR 0.99; 95% CI 0.82–1.19), or among patients with tumoral PD-L1 expression ≥50% (HR for progression or death 0.82, 95% CI 0.56–1.20)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "DFS was defined as the time from randomization to the earliest defined event: disease recurrence, any new lung cancer, death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-high-dfs",
+      "cohort": "anvil-pdl1-50",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, tumour pd-l1 expression of at least 50%",
+      "endpoint": "Disease-free survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "ANVIL intention to treat"
+      },
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": 89.8
+        },
+        {
+          "group": "Observation",
+          "median": 78.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "In patients with tumoral PD-L1 expression ≥50%, median DFS was 89.8 months with nivolumab and 78.5 months with observation (HR for progression or death 0.86; 98% CI 0.55–1.34; 95% CI 0.59–1.25; one-sided P=.22) (Figure 2B)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "DFS was defined as the time from randomization to the earliest defined event: disease recurrence, any new lung cancer, death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-high-os",
+      "cohort": "anvil-pdl1-50",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, tumour pd-l1 expression of at least 50%",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "ANVIL intention to treat"
+      },
+      "maturity": {
+        "note": "Exploratory at release for futility. Median overall survival was not reached with observation."
+      },
+      "group": "Nivolumab",
+      "referenceGroup": "Observation",
+      "measure": "hazard-ratio",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 1.28
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "In patients with tumoral PD-L1 expression ≥50%, the median OS was 96 months with nivolumab and not reached with observation (HR for death 0.82; 95% CI 0.53–1.28) (Figure 3B)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "OS was a co-primary endpoint to be tested only if DFS was positive in either population. OS was defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-high-os-median",
+      "cohort": "anvil-pdl1-50",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, tumour pd-l1 expression of at least 50%",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "ANVIL intention to treat"
+      },
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "median": 96
+        },
+        {
+          "group": "Observation",
+          "median": "not-reached"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "In patients with tumoral PD-L1 expression ≥50%, the median OS was 96 months with nivolumab and not reached with observation (HR for death 0.82; 95% CI 0.53–1.28) (Figure 3B)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "OS was a co-primary endpoint to be tested only if DFS was positive in either population. OS was defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-high-adjusted",
+      "cohort": "anvil-pdl1-50",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, tumour pd-l1 expression of at least 50%",
+      "endpoint": "Disease-free survival, adjusted for age, gender, smoking history and PD-L1 expression",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression of at least 50%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "ANVIL intention to treat"
+      },
+      "adjustment": "adjusted",
+      "group": "Nivolumab",
+      "referenceGroup": "Observation",
+      "measure": "hazard-ratio",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.2
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "DFS HRs comparing progression or death between patients in the nivolumab group versus observation group across the entire population did not meaningfully differ when adjusted in a post hoc multivariate analysis for age, gender, smoking history and PD-L1 expression level (DFS HR 0.99; 95% CI 0.82–1.19), or among patients with tumoral PD-L1 expression ≥50% (HR for progression or death 0.82, 95% CI 0.56–1.20)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "DFS was defined as the time from randomization to the earliest defined event: disease recurrence, any new lung cancer, death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-modifier",
+      "cohort": "anvil-itt",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy",
+      "endpoint": "Disease-free survival",
+      "kind": "effect-modification-claim",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "contrast": "Nivolumab versus observation",
+      "modifier": "Tumour PD-L1 expression",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "PD-L1 negative",
+        "PD-L1 1% to 49%"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Efficacy",
+        "text": "No differences in DFS were observed between patients treated with nivolumab versus observation among patients in the PD-L1 negative group or the PD-L1 1–49% group (eFigure 2 in Supplement 1)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "DFS was defined as the time from randomization to the earliest defined event: disease recurrence, any new lung cancer, death from any cause."
+      }
+    },
+    {
+      "id": "p195-anvil-severe",
+      "cohort": "p195-anvil-treated",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, patients who received nivolumab",
+      "endpoint": "Grade 3 to 5 treatment-related toxicities",
+      "kind": "reported-percentage",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During adjuvant nivolumab treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 116,
+          "percent": 25
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Exposure and safety",
+        "text": "Treatment-related grade 3–5 toxicities were reported in 116 (25%) patients: grade 3 in 103 (23%), grade 4 in 11 (2%), grade 5 in 2 (<1%) patients."
+      },
+      "context": {
+        "location": "Results, Patients and treatments",
+        "text": "A total of 935 patients were enrolled across 378 sites in the United States NCTN and randomly assigned to treatment with nivolumab (466 [50%] patients; 22 never started treatment) and observation (469 [50%] patients) (Figure 1)."
+      }
+    },
+    {
+      "id": "p195-anvil-grade3",
+      "cohort": "p195-anvil-treated",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, patients who received nivolumab",
+      "endpoint": "Grade 3 treatment-related toxicities",
+      "kind": "reported-percentage",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During adjuvant nivolumab treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 103,
+          "percent": 23
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Exposure and safety",
+        "text": "Treatment-related grade 3–5 toxicities were reported in 116 (25%) patients: grade 3 in 103 (23%), grade 4 in 11 (2%), grade 5 in 2 (<1%) patients."
+      },
+      "context": {
+        "location": "Results, Exposure and safety",
+        "text": "Safety was assessed among all patients who received at least 1 dose of nivolumab in the nivolumab group."
+      }
+    },
+    {
+      "id": "p195-anvil-grade4",
+      "cohort": "p195-anvil-treated",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, patients who received nivolumab",
+      "endpoint": "Grade 4 treatment-related toxicities",
+      "kind": "reported-percentage",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During adjuvant nivolumab treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 11,
+          "percent": 2
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Exposure and safety",
+        "text": "Treatment-related grade 3–5 toxicities were reported in 116 (25%) patients: grade 3 in 103 (23%), grade 4 in 11 (2%), grade 5 in 2 (<1%) patients."
+      },
+      "context": {
+        "location": "Results, Exposure and safety",
+        "text": "Safety was assessed among all patients who received at least 1 dose of nivolumab in the nivolumab group."
+      }
+    },
+    {
+      "id": "p195-anvil-stop",
+      "cohort": "p195-anvil-treated",
+      "population": "ANVIL, completely resected non-small-cell lung cancer after planned adjuvant therapy, patients who received nivolumab",
+      "endpoint": "Nivolumab discontinuation due to an adverse event",
+      "kind": "reported-percentage",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "During adjuvant nivolumab treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 127,
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13227333/",
+        "location": "Results, Exposure and safety",
+        "text": "The most common reasons for nivolumab discontinuation were treatment completion in 193 (44%), adverse event in 127 (29%), patient withdrawal in 49 (11%), disease progression while on treatment in 46 (10%), comorbid illness in 10 (2%), and unrelated death in 2 (<1%)."
+      },
+      "context": {
+        "location": "Results, Exposure and safety",
+        "text": "Safety was assessed among all patients who received at least 1 dose of nivolumab in the nivolumab group."
+      }
+    }
+  ],
+  "27979383": [
+    {
+      "id": "p195-oak-tc",
+      "cohort": "p195-oak-tc",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, PD-L1 detected on tumour cells only (TC1/2/3 and IC0)",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "PD-L1 detected on tumour cells only (TC1/2/3 and IC0)",
+        "basis": "measured-characteristic",
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 1.45
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "In the TC1/2/3 and IC0 subgroup, median overall survival was 13·2 months (95% CI 7·8–20·5) with atezolizumab and 12·0 months (3·7–14·7) with docetaxel (HR 0·72 [95% CI 0·36–1·45])."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-ic",
+      "cohort": "p195-oak-ic",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, PD-L1 detected on immune cells only (TC0 and IC1/2/3)",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "PD-L1 detected on immune cells only (TC0 and IC1/2/3)",
+        "basis": "measured-characteristic",
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1.02
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "In the TC0 and IC1/2/3 subgroup, median overall survival was 14·3 months (95% CI 10·6–18·4) with atezolizumab and 9·8 months (7·3–13·7) with docetaxel (HR 0·73, 95% CI 0·52–1·02)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-low",
+      "cohort": "p195-oak-low",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, Low or undetectable PD-L1 expression (TC0 and IC0)",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Low or undetectable PD-L1 expression (TC0 and IC0)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.59,
+        "upper": 0.96
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Overall survival was improved regardless of PD-L1 expression levels (figure 2C–F): patients in the PD-L1 low or undetectable subgroup (TC0 and IC0) derived benefit from atezolizumab treatment over docetaxel (median overall survival 12·6 months [95% CI 9·6–15·2] vs 8·9 months [7·7–11·5]; HR 0·75 [95% CI 0·59–0·96]; figure 2E)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-high",
+      "cohort": "p195-oak-high",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, High PD-L1 expression (TC3 or IC3)",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "High PD-L1 expression (TC3 or IC3)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.64
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Patients with high PD-L1 expression (TC3 or IC3 subgroup) derived the greatest benefit from atezolizumab (median overall survival 20·5 months [95% CI 17·5–not evaluable] vs 8·9 months [5·6–11·6]; HR 0·41 [95% CI 0·27–0·64]; figure 2D)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-sq",
+      "cohort": "p195-oak-sq",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, Squamous histology",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Squamous histology",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.98
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Overall survival HRs favoured atezolizumab across predefined subgroups, including in patients with squamous (HR 0·73 [95% CI 0·54–0·98]) or non-squamous disease (0·73 [0·60–0·89]; figure 3), patients with treated CNS metastases at baseline (0·54 [0·31–0·94]) and never smokers (0·71 [0·47–1·08]; figure 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Given the exploratory nature of subgroup analyses and potential small sample sizes in specific subgroups, the HRs from these analyses were estimated with an unstratified Cox regression analysis."
+      }
+    },
+    {
+      "id": "p195-oak-nsq",
+      "cohort": "p195-oak-nsq",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, Non-squamous histology",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Non-squamous histology",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.89
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Overall survival HRs favoured atezolizumab across predefined subgroups, including in patients with squamous (HR 0·73 [95% CI 0·54–0·98]) or non-squamous disease (0·73 [0·60–0·89]; figure 3), patients with treated CNS metastases at baseline (0·54 [0·31–0·94]) and never smokers (0·71 [0·47–1·08]; figure 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Given the exploratory nature of subgroup analyses and potential small sample sizes in specific subgroups, the HRs from these analyses were estimated with an unstratified Cox regression analysis."
+      }
+    },
+    {
+      "id": "p195-oak-never",
+      "cohort": "p195-oak-never",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, Never smokers",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Never smokers",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.47,
+        "upper": 1.08
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Overall survival HRs favoured atezolizumab across predefined subgroups, including in patients with squamous (HR 0·73 [95% CI 0·54–0·98]) or non-squamous disease (0·73 [0·60–0·89]; figure 3), patients with treated CNS metastases at baseline (0·54 [0·31–0·94]) and never smokers (0·71 [0·47–1·08]; figure 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Given the exploratory nature of subgroup analyses and potential small sample sizes in specific subgroups, the HRs from these analyses were estimated with an unstratified Cox regression analysis."
+      }
+    },
+    {
+      "id": "p195-oak-cns",
+      "cohort": "p195-oak-cns",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, Treated central nervous system metastases at baseline",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Treated central nervous system metastases at baseline",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.94
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Overall survival HRs favoured atezolizumab across predefined subgroups, including in patients with squamous (HR 0·73 [95% CI 0·54–0·98]) or non-squamous disease (0·73 [0·60–0·89]; figure 3), patients with treated CNS metastases at baseline (0·54 [0·31–0·94]) and never smokers (0·71 [0·47–1·08]; figure 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Given the exploratory nature of subgroup analyses and potential small sample sizes in specific subgroups, the HRs from these analyses were estimated with an unstratified Cox regression analysis."
+      }
+    },
+    {
+      "id": "p195-oak-egfr",
+      "cohort": "p195-oak-egfr",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, EGFR mutation-positive disease",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "EGFR mutation-positive disease",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 1.24,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 2.18
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "The exception was patients with EGFR mutation-positive status (HR 1·24 [95% CI 0·71–2·18]; figure 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Given the exploratory nature of subgroup analyses and potential small sample sizes in specific subgroups, the HRs from these analyses were estimated with an unstratified Cox regression analysis."
+      }
+    },
+    {
+      "id": "p195-oak-high-pfs",
+      "cohort": "p195-oak-high",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, High PD-L1 expression (TC3 or IC3)",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "High PD-L1 expression (TC3 or IC3)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "adjustment": "unadjusted",
+      "group": "Atezolizumab",
+      "referenceGroup": "Docetaxel",
+      "measure": "hazard-ratio",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.91
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Progression-free survival was similar in both treatment arms in PD-L1 subgroups (including the TC1/2/3 or IC1/2/3 population; table 2, appendix), with the exception of the TC3 or IC3 group, which showed a greater benefit with atezolizumab than with docetaxel (progression-free survival HR 0·63 [95% CI 0·43–0·91], appendix)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-modifier",
+      "cohort": "p120-oak-itt",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, primary intention-to-treat population",
+      "endpoint": "Overall survival",
+      "kind": "effect-modification-claim",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "contrast": "Atezolizumab versus docetaxel",
+      "modifier": "PD-L1 expression",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "TC0 and IC0",
+        "TC3 or IC3",
+        "Other evaluable expression levels"
+      ],
+      "claim": "differs",
+      "support": "statement-only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Although overall survival improvement was noted in all PD-L1 expression subgroups, including the PD-L1 low or undetectable subgroup, the interaction test analysis of mutually exclusive PD-L1 groups and treatment indicated that PD-L1 expression might be a modifier of treatment effect on overall survival (appendix); however, this finding might be attributed to the pronounced overall survival benefit at the highest expression level (TC3 or IC3; figure 2)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-pfs",
+      "cohort": "p120-oak-itt",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, primary intention-to-treat population",
+      "endpoint": "Progression-free survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 2.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.6,
+            "upper": 3.0
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "median": 4.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.3,
+            "upper": 4.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Median progression-free survival was 2·8 months (95% CI 2·6–3·0) with atezolizumab and 4·0 months (3·3–4·2) with docetaxel (table 2, appendix)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Therefore, the primary efficacy analysis population comprises the first 850 patients who were randomly assigned to a treatment group."
+      }
+    },
+    {
+      "id": "p195-oak-low-median",
+      "cohort": "p195-oak-low",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, Low or undetectable PD-L1 expression (TC0 and IC0)",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Low or undetectable PD-L1 expression (TC0 and IC0)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 12.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.6,
+            "upper": 15.2
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "median": 8.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.7,
+            "upper": 11.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Overall survival was improved regardless of PD-L1 expression levels (figure 2C–F): patients in the PD-L1 low or undetectable subgroup (TC0 and IC0) derived benefit from atezolizumab treatment over docetaxel (median overall survival 12·6 months [95% CI 9·6–15·2] vs 8·9 months [7·7–11·5]; HR 0·75 [95% CI 0·59–0·96]; figure 2E)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-high-median",
+      "cohort": "p195-oak-high",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, High PD-L1 expression (TC3 or IC3)",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "High PD-L1 expression (TC3 or IC3)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 20.5
+        },
+        {
+          "group": "Docetaxel",
+          "median": 8.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 11.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Patients with high PD-L1 expression (TC3 or IC3 subgroup) derived the greatest benefit from atezolizumab (median overall survival 20·5 months [95% CI 17·5–not evaluable] vs 8·9 months [5·6–11·6]; HR 0·41 [95% CI 0·27–0·64]; figure 2D)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-positive-median",
+      "cohort": "p120-oak-positive",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, PD-L1 on at least 1% of tumour cells or tumour-infiltrating immune cells (TC1/2/3 or IC1/2/3)",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "co-primary",
+      "subgroup": {
+        "definition": "PD-L1 on at least 1% of tumour cells or tumour-infiltrating immune cells (TC1/2/3 or IC1/2/3)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 15.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.6,
+            "upper": 18.0
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "median": 10.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.8,
+            "upper": 12.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "Overall survival was significantly longer with atezolizumab than with docetaxel (median 15·7 months [95% CI 12·6–18·0] with atezolizumab vs 10·3 months [8·8–12·0] with docetaxel; HR 0·74 [95% CI 0·58–0·93], p=0·0102; figure 2B)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-high-orr",
+      "cohort": "p195-oak-high",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, High PD-L1 expression (TC3 or IC3)",
+      "endpoint": "Objective response",
+      "kind": "observed-proportion",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "High PD-L1 expression (TC3 or IC3)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "assessment": "Tumour assessments to progression",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 22,
+          "denominator": 72
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 7,
+          "denominator": 65
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "The proportion of patients with an objective response improved with atezolizumab versus docetaxel treatment in the TC3 or IC3 subgroup (22 [31%] of 72 patients vs seven [11%] of 65 patients), and was lowest in the TC0 and IC0 population (14 [8%] of 180 patients vs 21 [11%] of 199 patients)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-low-orr",
+      "cohort": "p195-oak-low",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, Low or undetectable PD-L1 expression (TC0 and IC0)",
+      "endpoint": "Objective response",
+      "kind": "observed-proportion",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Low or undetectable PD-L1 expression (TC0 and IC0)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "assessment": "Tumour assessments to progression",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 14,
+          "denominator": 180
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 21,
+          "denominator": 199
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Results",
+        "text": "The proportion of patients with an objective response improved with atezolizumab versus docetaxel treatment in the TC3 or IC3 subgroup (22 [31%] of 72 patients vs seven [11%] of 65 patients), and was lowest in the TC0 and IC0 population (14 [8%] of 180 patients vs 21 [11%] of 199 patients)."
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-positive-orr",
+      "cohort": "p120-oak-positive",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, PD-L1 on at least 1% of tumour cells or tumour-infiltrating immune cells (TC1/2/3 or IC1/2/3)",
+      "endpoint": "Objective response",
+      "kind": "observed-proportion",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "PD-L1 on at least 1% of tumour cells or tumour-infiltrating immune cells (TC1/2/3 or IC1/2/3)",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "containedIn": "OAK primary intention-to-treat population"
+      },
+      "assessment": "Tumour assessments to progression",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 43,
+          "denominator": 241
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 36,
+          "denominator": 222
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 2, Objective response (TC1/2/3 or IC1/2/3)",
+        "text": "Objective response | 43/241 (18%) | 36/222 (16%) | .. | ..",
+        "tableHeader": "Atezolizumab (n=425) | Docetaxel (n=425)"
+      },
+      "context": {
+        "location": "Methods, Randomisation and masking",
+        "text": "TC1/2/3 or IC1/2/3 was defined as PD-L1 expression on 1% or more of tumour cells or tumour-infiltrating immune cells, TC2/3 or IC2/3 was defined as PD-L1 expression on 5% of these cells; TC3 was defined as PD-L1 expression on 50% or more of tumour cells and IC3 was defined as 10% or more of tumour-infiltrating immune cells; and TC0 as PD-L1 expression on less than 1% of tumour cells and IC0 on less than 1% of tumour-infiltrating immune cells (appendix)."
+      }
+    },
+    {
+      "id": "p195-oak-orr",
+      "cohort": "p120-oak-itt",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, primary intention-to-treat population",
+      "endpoint": "Objective response",
+      "kind": "observed-proportion",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "assessment": "Tumour assessments to progression",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 58,
+          "denominator": 425
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 57,
+          "denominator": 425
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 2, Objective response rate (ITT population)",
+        "text": "Objective response (%) | 58 (14%) | 57 (13%) | .. | .."
+      },
+      "context": {
+        "location": "Table 2, treatment groups",
+        "text": "Atezolizumab (n=425) | Docetaxel (n=425)"
+      }
+    },
+    {
+      "id": "p195-oak-cr",
+      "cohort": "p120-oak-itt",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, primary intention-to-treat population",
+      "endpoint": "Complete response",
+      "kind": "observed-proportion",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "assessment": "Tumour assessments to progression",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 6,
+          "denominator": 425
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 1,
+          "denominator": 425
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 2, Objective response rate (ITT population)",
+        "text": "Complete response (%) | 6 (1%) | 1 (<1%) | .. | .."
+      },
+      "context": {
+        "location": "Table 2, treatment groups",
+        "text": "Atezolizumab (n=425) | Docetaxel (n=425)"
+      }
+    },
+    {
+      "id": "p195-oak-serious",
+      "cohort": "p120-oak-treated",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, all treated patients across expanded enrolment",
+      "endpoint": "Serious adverse events",
+      "kind": "observed-proportion",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 194,
+          "denominator": 609
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 181,
+          "denominator": 578
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 3, Safety population",
+        "text": "Serious adverse events | 194 (32%) | 181 (31%)"
+      },
+      "context": {
+        "location": "Table 3, treatment groups",
+        "text": "Atezolizumab (n=609) | Docetaxel (n=578)"
+      }
+    },
+    {
+      "id": "p195-oak-death",
+      "cohort": "p120-oak-treated",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, all treated patients across expanded enrolment",
+      "endpoint": "Treatment-related death",
+      "kind": "observed-proportion",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 0,
+          "denominator": 609
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 1,
+          "denominator": 578
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 3, Safety population",
+        "text": "Treatment-related death | 0 | 1 (<1%)*"
+      },
+      "context": {
+        "location": "Table 3, treatment groups",
+        "text": "Atezolizumab (n=609) | Docetaxel (n=578)"
+      }
+    },
+    {
+      "id": "p195-oak-any",
+      "cohort": "p120-oak-treated",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, all treated patients across expanded enrolment",
+      "endpoint": "All adverse events",
+      "kind": "observed-proportion",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 573,
+          "denominator": 609
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 555,
+          "denominator": 578
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 3, Safety population",
+        "text": "All adverse events | 573 (94%) | 555 (96%)"
+      },
+      "context": {
+        "location": "Table 3, treatment groups",
+        "text": "Atezolizumab (n=609) | Docetaxel (n=578)"
+      }
+    },
+    {
+      "id": "p195-oak-related",
+      "cohort": "p120-oak-treated",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, all treated patients across expanded enrolment",
+      "endpoint": "Treatment-related adverse events",
+      "kind": "observed-proportion",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 390,
+          "denominator": 609
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 496,
+          "denominator": 578
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 3, Safety population",
+        "text": "Treatment-related adverse events | 390 (64%) | 496 (86%)"
+      },
+      "context": {
+        "location": "Table 3, treatment groups",
+        "text": "Atezolizumab (n=609) | Docetaxel (n=578)"
+      }
+    },
+    {
+      "id": "p195-oak-change",
+      "cohort": "p120-oak-treated",
+      "population": "OAK, previously treated stage IIIB or IV non-small-cell lung cancer, all treated patients across expanded enrolment",
+      "endpoint": "Adverse events leading to dose modification, delay, or interruption",
+      "kind": "observed-proportion",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "assessment": "Safety follow-up",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "numerator": 152,
+          "denominator": 609
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 210,
+          "denominator": 578
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6886121/",
+        "location": "Table 3, Safety population",
+        "text": "Adverse events leading to dose modification, delay, or interruption | 152 (25%) | 210 (36%)"
+      },
+      "context": {
+        "location": "Table 3, treatment groups",
+        "text": "Atezolizumab (n=609) | Docetaxel (n=578)"
+      }
+    }
+  ]
+}

@@ -44,10 +44,12 @@ const grade34 = { minimum: 3, maximum: 4 };
 
 function study(design: Design) {
   const { pmid, pmcid, slice, situation, intervention, comparator, regimen, efficacy, safety } = design;
-  // The registry loads the additional PAPMET comparisons before this module. Keep the
-  // original cabozantinib results first, and still reject any unrecognised overlap.
+  // The registry loads these reviewed additions first. Prepend the original study
+  // rows, rejecting other overlaps and accidental repeated registration.
+  const additionsByPaper: Record<string, string> = { "33592176": "p194-", "27979383": "p195-oak-" };
+  const prefix = additionsByPaper[pmid];
   const rows: PaperResult[] = paperResults[pmid] ??= [];
-  if (rows.length && (pmid !== "33592176" || !rows.every(r => "id" in r && r.id?.startsWith("p194-")))) {
+  if (rows.some(r => !prefix || !("id" in r && r.id?.startsWith(prefix)))) {
     throw new Error("Pool 120 overlaps another extraction for PMID " + pmid);
   }
   let next = 0;

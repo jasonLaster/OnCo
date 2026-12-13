@@ -9,8 +9,8 @@
  *
  * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops papers
  *          with no PMC copy, deals the rest to pools, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
- * record   reads what a finished pool cost (Codex tokens, tool calls, failed commands, Modal runs and seconds) and
- *          what it added (results new and changed per PMID), from the Codex rollout, the Modal traces and git.
+ * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
+ *          added (results new and changed per PMID), from the Codex rollout or Claude Code transcript, Modal traces and git.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
  * report   prints cost per result by pool and by wave, and every PMID that went to more than one pool.
  *
@@ -28,8 +28,10 @@ export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
 
 export type Assign = { event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
+/** input counts every prompt token, cached or not, so Codex and Claude compare on one scale. */
 export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
-  commands: number; failedCommands: number; minutes: number; sessions: number };
+  commands: number; failedCommands: number; minutes: number; sessions: number;
+  providers?: string[]; models?: string[]; cacheWrite?: number };
 export type Run = { event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
   usage?: Usage; modalRuns: number; modalSeconds: number };
@@ -122,14 +124,55 @@ export function summarizeRollout(lines: string[]): Usage {
     }
   }
   const minutes = first && last ? Math.round((Date.parse(last) - Date.parse(first)) / 600) / 100 : 0;
-  return { input, cached, output, peakContext: peak, toolCalls, commands, failedCommands: failed, minutes, sessions: 1 };
+  return { input, cached, output, peakContext: peak, toolCalls, commands, failedCommands: failed, minutes, sessions: 1,
+    providers: ["codex"] };
+}
+
+/** Cost of one Claude Code transcript. A request's usage is repeated on every content block it produced, so each
+ * message id is counted once; tool calls are tool_use blocks and failures are tool results marked is_error. */
+export function summarizeClaudeTranscript(lines: string[]): Usage {
+  const seen = new Set<string>();
+  const models = new Set<string>();
+  let input = 0, cached = 0, cacheWrite = 0, output = 0, peak = 0, toolCalls = 0, results = 0, failed = 0;
+  let first = "", last = "";
+  for (const line of lines) {
+    if (!line) continue;
+    const o = JSON.parse(line);
+    if (o.timestamp) { first ||= o.timestamp; last = o.timestamp; }
+    const m = o.message;
+    if (o.type === "assistant" && m?.usage) {
+      for (const c of Array.isArray(m.content) ? m.content : []) if (c?.type === "tool_use") toolCalls++;
+      const id = m.id ?? o.requestId ?? o.uuid;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (m.model) models.add(m.model);
+      const u = m.usage;
+      const prompt = (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0);
+      input += prompt; cached += u.cache_read_input_tokens ?? 0; cacheWrite += u.cache_creation_input_tokens ?? 0;
+      output += u.output_tokens ?? 0; peak = Math.max(peak, prompt);
+    }
+    if (o.type === "user" && Array.isArray(m?.content)) {
+      for (const c of m.content) if (c?.type === "tool_result") { results++; if (c.is_error) failed++; }
+    }
+  }
+  const minutes = first && last ? Math.round((Date.parse(last) - Date.parse(first)) / 600) / 100 : 0;
+  return { input, cached, output, peakContext: peak, toolCalls, commands: results, failedCommands: failed, minutes,
+    sessions: 1, providers: ["claude"], models: [...models].sort(), cacheWrite };
+}
+
+/** Claude Code keeps a worktree's transcripts in ~/.claude/projects/<path with / and . as ->, subagents included. */
+export function claudeTranscriptsFor(worktree: string, root = join(homedir(), ".claude", "projects")) {
+  return [...walk(join(root, worktree.replace(/[/.]/g, "-")))];
 }
 
 function sumUsage(all: Usage[]): Usage | undefined {
   if (!all.length) return undefined;
   return all.reduce((a, b) => ({ input: a.input + b.input, cached: a.cached + b.cached, output: a.output + b.output,
     peakContext: Math.max(a.peakContext, b.peakContext), toolCalls: a.toolCalls + b.toolCalls, commands: a.commands + b.commands,
-    failedCommands: a.failedCommands + b.failedCommands, minutes: a.minutes + b.minutes, sessions: a.sessions + b.sessions }));
+    failedCommands: a.failedCommands + b.failedCommands, minutes: a.minutes + b.minutes, sessions: a.sessions + b.sessions,
+    providers: [...new Set([...(a.providers ?? []), ...(b.providers ?? [])])].sort(),
+    models: [...new Set([...(a.models ?? []), ...(b.models ?? [])])].sort(),
+    cacheWrite: (a.cacheWrite ?? 0) + (b.cacheWrite ?? 0) }));
 }
 
 function* walk(dir: string): Generator<string> {
@@ -203,7 +246,11 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   }
   const modal = modalFor(opts.branch);
   const worktree = opts.worktree ?? modal.worktree;
-  const usage = worktree ? sumUsage(rolloutsFor(worktree).map(f => summarizeRollout(readFileSync(f, "utf8").split("\n")))) : undefined;
+  const read = (f: string) => readFileSync(f, "utf8").split("\n");
+  const usage = worktree ? sumUsage([
+    ...rolloutsFor(worktree).map(f => summarizeRollout(read(f))),
+    ...claudeTranscriptsFor(worktree).map(f => summarizeClaudeTranscript(read(f))),
+  ]) : undefined;
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
     ...(usage ? { usage } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds };
@@ -227,7 +274,7 @@ export function report(events: LedgerEvent[], wave?: string) {
   const rows = [...runs.values()].filter(r => !wave || waveOf.get(r.pool) === wave).map(r => {
     const results = r.resultsAdded + r.resultsChanged;
     const u = r.usage;
-    return { pool: r.pool, wave: waveOf.get(r.pool) ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
+    return { pool: r.pool, wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
       resultsChanged: r.resultsChanged, inputTokens: u?.input ?? null, uncachedInput: u ? u.input - u.cached : null,
       outputTokens: u?.output ?? null, peakContext: u?.peakContext ?? null, toolCalls: u?.toolCalls ?? null,
       failedCommandPct: u && u.commands ? Math.round(1000 * u.failedCommands / u.commands) / 10 : null,
@@ -240,9 +287,13 @@ export function report(events: LedgerEvent[], wave?: string) {
   };
   const dup = duplicates(events);
   const merges = events.filter((e): e is Merge => e.event === "merge");
-  return { rows, medians: { inputTokensPerResult: median(rows.map(r => r.inputTokensPerResult)),
-    peakContext: median(rows.map(r => r.peakContext)), failedCommandPct: median(rows.map(r => r.failedCommandPct)),
-    modalRuns: median(rows.map(r => r.modalRuns)) },
+  const mediansOf = (rs: typeof rows) => ({ pools: rs.length,
+    inputTokensPerResult: median(rs.map(r => r.inputTokensPerResult)), peakContext: median(rs.map(r => r.peakContext)),
+    failedCommandPct: median(rs.map(r => r.failedCommandPct)), modalRuns: median(rs.map(r => r.modalRuns)) });
+  const byProvider = Object.fromEntries([...new Set(rows.map(r => r.provider))].sort()
+    .map(p => [p, mediansOf(rows.filter(r => r.provider === p))]));
+  // Models differ in tokenisation and habits: compare a wave with the last one on the same provider.
+  return { rows, medians: mediansOf(rows), byProvider,
     duplicatePmids: Object.fromEntries(dup), droppedAtMerge: merges.reduce((n, m) => n + m.dropped.length, 0) };
 }
 
@@ -299,11 +350,12 @@ async function main() {
   if (cmd === "report") {
     const r = report(events, v.wave);
     if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
-    const cols = ["pool", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
+    const cols = ["pool", "provider", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
       "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult"] as const;
     console.log(cols.join("\t"));
     for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
     console.log(`\nmedians ${JSON.stringify(r.medians)}`);
+    for (const [p, m] of Object.entries(r.byProvider)) console.log(`  ${p}: ${JSON.stringify(m)}`);
     const dups = Object.entries(r.duplicatePmids);
     console.log(`PMIDs in more than one pool: ${dups.length}${dups.length ? " : " + dups.map(([p, s]) => `${p} (${s.join(", ")})`).join("; ") : ""}`);
     console.log(`duplicate PMIDs dropped at merge: ${r.droppedAtMerge}`);

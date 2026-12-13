@@ -40,7 +40,7 @@ describe("ingestion ledger", () => {
         total_token_usage: { input_tokens: 300, cached_input_tokens: 250, output_tokens: 9 }, last_token_usage: { input_tokens: 40 } } } }),
     ]);
     expect(usage).toEqual({ input: 300, cached: 250, output: 9, peakContext: 60, toolCalls: 2, commands: 2,
-      failedCommands: 1, minutes: 10, sessions: 1 });
+      failedCommands: 1, minutes: 10, sessions: 1, providers: ["codex"] });
   });
 
   it("counts results added and changed per PMID, not rows merely carried over", () => {
@@ -57,5 +57,23 @@ describe("ingestion ledger", () => {
     expect(Object.fromEntries(duplicates(events))).toEqual({ "11": ["1", "2"] });
     const r = report(events);
     expect(r.rows[0]).toMatchObject({ pool: "1", wave: "w1", inputTokensPerResult: 100, uncachedInput: 100, failedCommandPct: 25, modalMinutes: 10 });
+  });
+});
+
+describe("Claude transcripts", () => {
+  it("counts each request once, though its usage repeats on every content block, and reads tool errors", async () => {
+    const { summarizeClaudeTranscript } = await import("./ingestion-ledger");
+    const line = (o: object) => JSON.stringify(o);
+    const usage = { input_tokens: 2, cache_read_input_tokens: 100, cache_creation_input_tokens: 50, output_tokens: 7 };
+    const u = summarizeClaudeTranscript([
+      line({ timestamp: "2026-12-12T00:00:00Z", type: "assistant", message: { id: "m1", model: "claude-opus-5-5", usage, content: [{ type: "text" }] } }),
+      line({ timestamp: "2026-12-12T00:00:01Z", type: "assistant", message: { id: "m1", model: "claude-opus-5-5", usage, content: [{ type: "tool_use" }] } }),
+      line({ timestamp: "2026-12-12T00:00:02Z", type: "user", message: { content: [{ type: "tool_result", is_error: true }] } }),
+      line({ timestamp: "2026-12-12T00:03:00Z", type: "assistant", message: { id: "m2", model: "claude-opus-5-5",
+        usage: { input_tokens: 1, cache_read_input_tokens: 300, cache_creation_input_tokens: 0, output_tokens: 3 }, content: [{ type: "tool_use" }] } }),
+      line({ timestamp: "2026-12-12T00:03:01Z", type: "user", message: { content: [{ type: "tool_result" }] } }),
+    ]);
+    expect(u).toEqual({ input: 453, cached: 400, cacheWrite: 50, output: 10, peakContext: 301, toolCalls: 2, commands: 2,
+      failedCommands: 1, minutes: 3.02, sessions: 1, providers: ["claude"], models: ["claude-opus-5-5"] });
   });
 });

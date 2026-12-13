@@ -209,7 +209,7 @@ L=scripts/reasoning/ingestion-ledger.ts
 # 1. Plan. Candidates come from `ingestion-audit.ts --top-backfill 200 --json` (on Modal, pulled back).
 npx tsx $L plan --wave <id> --pools 188,189,190 --per 4 --candidates top.json --write   # prints one brief per pool
 # 2. Brief each pool with exactly the text plan printed (docs/ingestion/POOL-BRIEF.md, filled in).
-# 3. When a pool finishes, record what it cost and added (Codex rollout, Modal traces, git diff):
+# 3. When a pool finishes, record what it cost and added (Codex rollout or Claude Code transcript, Modal traces, git diff):
 npx tsx $L record --pool 188 --branch <branch> --commit <sha> --write
 # 4. At merge, note the commit that landed and any duplicate PMIDs thrown away:
 npx tsx $L merge --pool 188 --commit <integration sha> --dropped <pmid,...> --write
@@ -222,7 +222,9 @@ merged, and one with no PMC copy. The pool brief is short on purpose and says wh
 on every later step. In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
 input tokens, 98.7 per cent of them cached, with peak context near the 258,000-token window, 455,000 input tokens per
 result, and 5.5 per cent of commands failing; six PMIDs went to more than one pool. Those are the numbers to beat.
-Compare each wave's `report` medians with the last before changing the process again.
+Compare each wave's `report` medians with the last wave on the same provider before changing the process again: `report`
+splits medians by provider, because Codex and Claude count and spend tokens differently. For Claude, `input` counts
+cache reads and cache writes as well as fresh input, so the two providers share one definition of input tokens.
 
 ## Rules this workflow does not relax
 

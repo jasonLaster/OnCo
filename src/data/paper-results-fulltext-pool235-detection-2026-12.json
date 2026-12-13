@@ -1,0 +1,1835 @@
+{
+  "42773207": [
+    {
+      "id": "p235-pf-completion",
+      "cohort": "p235-pf-analyzable",
+      "endpoint": "Completed cancer status assessment",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with an evaluable test who met clinical criteria",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with an evaluable test who met clinical criteria",
+          "numerator": 32007,
+          "denominator": 35350,
+          "percent": 90.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Performance",
+        "text": "Of 35,350 analyzable participants, 32,007 (90.5%) had a completed 12-month cancer status assessment (Fig. 1)."
+      }
+    },
+    {
+      "id": "p235-pf-signals",
+      "cohort": "p235-pf-performance",
+      "endpoint": "Positive blood test",
+      "endpointType": "biomarker",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "assessment": "At enrolment in the group with 12-month follow-up",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+          "numerator": 287,
+          "denominator": 32007,
+          "percent": 0.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.8,
+            "upper": 1.01
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "MCED cancer signal detection rate, % (95% CI) ((TP + FP) / N) | 0.90% (0.80-1.01%)"
+      },
+      "context": {
+        "location": "Results, Performance",
+        "text": "Of 35,350 analyzable participants, 32,007 (90.5%) had a completed 12-month cancer status assessment (Fig. 1). In this performance analysis set, 287 (0.9%) participants had a positive MCED test result (Table 2 and Extended Data Fig. 1)."
+      }
+    },
+    {
+      "id": "p235-pf-detected",
+      "cohort": "p235-pf-performance",
+      "endpoint": "Positive blood test with a confirmed cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+          "numerator": 173,
+          "denominator": 32007,
+          "percent": 0.54,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.47,
+            "upper": 0.63
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "MCED cancer detection rate, % (95% CI) (TP / N) | 0.54% (0.47-0.63%)"
+      },
+      "context": {
+        "location": "Results, Performance",
+        "text": "Of 35,350 analyzable participants, 32,007 (90.5%) had a completed 12-month cancer status assessment (Fig. 1). In this performance analysis set, 287 (0.9%) participants had a positive MCED test result (Table 2 and Extended Data Fig. 1). Of these, 173 had true-positive test results, for a cancer detection rate of 0.54%, positive predictive value (PPV) of 60.3% and negative predictive value (NPV) of 99.2%."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 60.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54.5,
+            "upper": 65.8
+          },
+          "numerator": 173,
+          "denominator": 287
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "PPV, % (95% CI) (TP / (TP + FP)) | 60.3% (54.5-65.8%)"
+      },
+      "context": {
+        "location": "Results, Performance",
+        "text": "In this performance analysis set, 287 (0.9%) participants had a positive MCED test result (Table 2 and Extended Data Fig. 1). Of these, 173 had true-positive test results, for a cancer detection rate of 0.54%, positive predictive value (PPV) of 60.3% and negative predictive value (NPV) of 99.2%."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 99.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 99.1,
+            "upper": 99.3
+          },
+          "numerator": 31453,
+          "denominator": 31720
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "NPV, % (95% CI) (TN / (FN + TN)) | 99.2% (99.1-99.3%)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "MCED test negative, n All 31,720 Cancer diagnosed (false negative (FN)) 267 No cancer diagnosed (true negative (TN)) 31,453"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 39.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34.9,
+            "upper": 44
+          },
+          "numerator": 173,
+          "denominator": 440
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "All cancer types | 39.3% (34.9-44.0%)"
+      },
+      "context": {
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "In total, 440 participants were diagnosed with cancer during the 12-month follow-up period. Of these, 264 (60.0%) had cancer detected by any screening: 173 by MCED (that is, cancers in participants with true-positive MCED test results), 31 by USPSTF grade A/B-recommended screening and 60 by grade C screening (that is, USPSTF-detected cancers in participants with negative MCED test results) (Fig. 3a and Supplementary Table 14)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 99.64,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 99.57,
+            "upper": 99.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "Specificity, % (95% CI) (TN / (FP + TN)) | 99.64% (99.57-99.70%)"
+      },
+      "context": {
+        "location": "Results, Performance",
+        "text": "Of 35,350 analyzable participants, 32,007 (90.5%) had a completed 12-month cancer status assessment (Fig. 1)."
+      }
+    },
+    {
+      "id": "p235-pf-negative-cancer",
+      "cohort": "p235-pf-negative",
+      "endpoint": "Cancer diagnosed after a negative blood test",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants who tested negative in the performance analysis",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants who tested negative in the performance analysis",
+          "numerator": 267,
+          "denominator": 31720
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "Cancer diagnosed (false negative (FN)) | 267"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "All | 31,720"
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "subgroup": {
+        "definition": "Prespecified group of 12 cancers responsible for two thirds of US cancer deaths",
+        "basis": "measured-characteristic",
+        "containedIn": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 69.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62.8,
+            "upper": 76
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "Prespecified subgroup of 12 cancers responsible for two-thirds of US cancer deathsb | 69.8% (62.8-76.0%)"
+      },
+      "context": {
+        "location": "Results, Performance",
+        "text": "Twelve-month episode sensitivity was 39.3% across all cancers (Table 2) and higher for clinically relevant subgroups, including 69.8% in a prespecified subgroup of 12 cancers responsible for two-thirds of US cancer deaths5 and 66.2% in a prespecified subgroup of six aggressive cancers with low 5-year survival (Extended Data Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "subgroup": {
+        "definition": "Prespecified group of six aggressive cancers with low five-year survival",
+        "basis": "measured-characteristic",
+        "containedIn": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 66.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 55.1,
+            "upper": 75.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "Prespecified subgroup of six aggressive cancers with low 5-year survivalc | 66.2% (55.1-75.8%)"
+      },
+      "context": {
+        "location": "Results, Performance",
+        "text": "Twelve-month episode sensitivity was 39.3% across all cancers (Table 2) and higher for clinically relevant subgroups, including 69.8% in a prespecified subgroup of 12 cancers responsible for two-thirds of US cancer deaths5 and 66.2% in a prespecified subgroup of six aggressive cancers with low 5-year survival (Extended Data Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2), first predicted cancer origin",
+      "referenceStandard": "Clinically diagnosed cancer origin during 12-month follow-up",
+      "population": "PATHFINDER 2 participants with a true-positive result (173)",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "percent": 87.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 81.5,
+            "upper": 91.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "CSO1 prediction correct | 87.3% (81.5-91.5%)"
+      },
+      "context": {
+        "location": "Methods, Performance",
+        "text": "CSO prediction accuracy was calculated based on comparison of predicted CSO(s) with clinical CSO among participants with true-positive MCED test results."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2), either of up to two predicted cancer origins",
+      "referenceStandard": "Clinically diagnosed cancer origin during 12-month follow-up",
+      "population": "PATHFINDER 2 participants with a true-positive result (173)",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "percent": 91.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 86.2,
+            "upper": 94.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "CSO1 or CSO2 prediction correct | 91.3% (86.2-94.7%)"
+      },
+      "context": {
+        "location": "Methods, Performance",
+        "text": "CSO prediction accuracy was calculated based on comparison of predicted CSO(s) with clinical CSO among participants with true-positive MCED test results."
+      }
+    },
+    {
+      "id": "p235-pf-invasive-all",
+      "cohort": "p235-pf-safety",
+      "endpoint": "At least one invasive procedure after a positive test",
+      "endpointType": "safety",
+      "population": "PATHFINDER 2 safety analysis set",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 safety analysis set",
+          "numerator": 213,
+          "denominator": 35335,
+          "percent": 0.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 3",
+        "text": "A | Number of participants with a positive MCED test result and an invasive procedure divided by the total number of participants | 0.6% (213/35,335)"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Of 35,335 participants in the safety analysis set (Fig. 1), 290 had diagnostic evaluation(s), of whom 213 had a total of 295 invasive procedures after a positive MCED test result (Supplementary Tables 2 and 3)."
+      }
+    },
+    {
+      "id": "p235-pf-invasive-evaluated",
+      "cohort": "p235-pf-evaluated",
+      "endpoint": "At least one invasive procedure during workup",
+      "endpointType": "safety",
+      "population": "PATHFINDER 2 participants evaluated after a positive result",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants evaluated after a positive result",
+          "numerator": 213,
+          "denominator": 290,
+          "percent": 73.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 3",
+        "text": "C | Number of participants with a positive MCED test result and an invasive procedure divided by the total number of with a positive MCED test | 73.4% (213/290)"
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Of 35,335 participants in the safety analysis set (Fig. 1), 290 had diagnostic evaluation(s), of whom 213 had a total of 295 invasive procedures after a positive MCED test result (Supplementary Tables 2 and 3)."
+      }
+    },
+    {
+      "id": "p235-pf-nonsurgical",
+      "cohort": "p235-pf-procedures",
+      "endpoint": "Invasive procedures that did not involve surgery",
+      "endpointType": "safety",
+      "population": "Invasive procedures after a positive PATHFINDER 2 test",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "Invasive procedures after a positive PATHFINDER 2 test",
+          "numerator": 267,
+          "denominator": 295,
+          "percent": 90.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "Invasive procedures were mainly nonsurgical (267/295, 90.5%)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Of 35,335 participants in the safety analysis set (Fig. 1), 290 had diagnostic evaluation(s), of whom 213 had a total of 295 invasive procedures after a positive MCED test result (Supplementary Tables 2 and 3)."
+      }
+    },
+    {
+      "id": "p235-pf-guided",
+      "cohort": "p235-pf-evaluated",
+      "endpoint": "Targeted evaluation guided by predicted cancer origin",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants evaluated after a positive result",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants evaluated after a positive result",
+          "numerator": 254,
+          "denominator": 290,
+          "percent": 87.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "Targeted evaluations were mainly CSO guided (254/290, 87.6%; Supplementary Table 6)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "Of 35,335 participants in the safety analysis set (Fig. 1), 290 had diagnostic evaluation(s), of whom 213 had a total of 295 invasive procedures after a positive MCED test result (Supplementary Tables 2 and 3)."
+      }
+    },
+    {
+      "id": "p235-pf-benign",
+      "cohort": "p235-pf-false-positive",
+      "endpoint": "Benign growth or other noncancer condition found",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with false-positive results",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with false-positive results",
+          "numerator": 61,
+          "denominator": 114
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "Of 114 participants with false-positive MCED test results, 61 (53.5%) had a benign neoplasm and/or noncancer condition identified during evaluation (Supplementary Table 7)."
+      }
+    },
+    {
+      "id": "p235-pf-subsequent",
+      "cohort": "p235-pf-evaluated",
+      "endpoint": "Initially negative workup followed by a cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants evaluated after a positive result",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From diagnostic resolution through the 12-month cancer assessment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants evaluated after a positive result",
+          "numerator": 4,
+          "denominator": 290,
+          "percent": 1.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "Four of 290 (1.4%) participants were considered to have false-positive test results at the time of diagnostic resolution who were later diagnosed with cancer during the 12-month follow-up period (Fig. 1), of whom two of four had a cancer consistent with their predicted CSO(s)."
+      }
+    },
+    {
+      "id": "p235-pf-pet",
+      "cohort": "p235-pf-pet",
+      "endpoint": "Cancer found in the subsequent workup",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants who had PET/CT only after negative targeted evaluation",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "assessment": "At diagnostic resolution after PET/CT",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants who had PET/CT only after negative targeted evaluation",
+          "numerator": 7,
+          "denominator": 63,
+          "percent": 11.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Use of diagnostic PET/CT",
+        "text": "Of 63 participants who had PET/CT only after a negative targeted diagnostic evaluation, seven (11.1%) had cancer found (Supplementary Table 13)."
+      }
+    },
+    {
+      "id": "p235-pf-events",
+      "cohort": "p235-pf-evaluated",
+      "endpoint": "Any adverse event, including events unrelated to the study",
+      "endpointType": "safety",
+      "population": "PATHFINDER 2 participants evaluated after a positive result",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants evaluated after a positive result",
+          "numerator": 9,
+          "denominator": 290,
+          "percent": 3.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "During the time of diagnostic evaluation, nine of 290 (3.1%) participants experienced 10 adverse events."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "The other five adverse events were study related and occurred only in those with a cancer diagnosis; none was serious (Supplementary Table 8)."
+      }
+    },
+    {
+      "id": "p235-pf-related",
+      "cohort": "p235-pf-verified",
+      "endpoint": "At least one study-related adverse event",
+      "endpointType": "safety",
+      "population": "Consenting PATHFINDER 2 participants with verified clinical data",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "reported-percentage",
+      "assessment": "By the study data lock, including blood collection",
+      "groups": [
+        {
+          "group": "Consenting PATHFINDER 2 participants with verified clinical data",
+          "numerator": 56,
+          "denominator": 35850,
+          "percent": 0.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "Among all consented participants with cleaned data at the time of this analysis (35,850 participants with clinical data verified per study data lock plan; Fig. 1), 56 (0.2%) experienced one or more study-related adverse events; none was serious, and most occurred in the phlebotomy setting (Supplementary Table 9)."
+      }
+    },
+    {
+      "id": "p235-pf-resolution",
+      "cohort": "p235-pf-evaluated",
+      "endpoint": "Time to diagnostic resolution",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants evaluated after a positive result",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "continuous-summary",
+      "measure": "Days from telling the participant the positive result to diagnostic resolution",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "All evaluated participants (Kaplan-Meier estimate with 95% confidence interval)",
+          "summary": {
+            "statistic": "median",
+            "value": 48,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 43,
+              "upper": 56
+            }
+          },
+          "n": 290
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Time to diagnostic resolution",
+        "text": "Median (95% CI) time to diagnostic resolution for all 290 participants based on Kaplan−Meier analysis was 48 (43−56) days."
+      },
+      "context": {
+        "location": "Methods, Safety",
+        "text": "Time to diagnostic resolution was calculated from the time the MCED test result was communicated to the participant or to the date of last contact for participants who did not achieve diagnostic resolution."
+      }
+    },
+    {
+      "id": "p235-pf-resolution-status",
+      "cohort": "p235-pf-evaluated",
+      "endpoint": "Time to diagnostic resolution",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants evaluated after a positive result",
+      "groupBasis": "observed-outcome",
+      "analysis": "secondary",
+      "kind": "continuous-summary",
+      "measure": "Days from telling the participant the positive result to diagnostic resolution",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Cancer diagnosed at resolution",
+          "summary": {
+            "statistic": "median",
+            "value": 37,
+            "spread": {
+              "type": "iqr",
+              "lower": 24,
+              "upper": 61
+            }
+          }
+        },
+        {
+          "group": "No cancer diagnosed at resolution",
+          "summary": {
+            "statistic": "median",
+            "value": 70,
+            "spread": {
+              "type": "iqr",
+              "lower": 38,
+              "upper": 121
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Time to diagnostic resolution",
+        "text": "Median (Q1−Q3) time to diagnostic resolution was 37 (24−61) and 70 (38−121) days for participants with and without cancer diagnosed at the time of diagnostic resolution, respectively (Fig. 2b)."
+      },
+      "context": {
+        "location": "Methods, Safety",
+        "text": "Time to diagnostic resolution was calculated from the time the MCED test result was communicated to the participant or to the date of last contact for participants who did not achieve diagnostic resolution."
+      }
+    },
+    {
+      "id": "p235-pf-screening",
+      "cohort": "p235-pf-cancers",
+      "endpoint": "Cancer detected by any screening method",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants diagnosed with cancer within 12 months",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants diagnosed with cancer within 12 months",
+          "numerator": 264,
+          "denominator": 440,
+          "percent": 60
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "In total, 440 participants were diagnosed with cancer during the 12-month follow-up period. Of these, 264 (60.0%) had cancer detected by any screening: 173 by MCED (that is, cancers in participants with true-positive MCED test results), 31 by USPSTF grade A/B-recommended screening and 60 by grade C screening (that is, USPSTF-detected cancers in participants with negative MCED test results) (Fig. 3a and Supplementary Table 14)."
+      }
+    },
+    {
+      "id": "p235-pf-clinical",
+      "cohort": "p235-pf-cancers",
+      "endpoint": "Cancer detected clinically outside screening",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants diagnosed with cancer within 12 months",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants diagnosed with cancer within 12 months",
+          "numerator": 176,
+          "denominator": 440,
+          "percent": 40
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "The remaining 176 (40.0%) cancers were clinically detected."
+      },
+      "context": {
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "In total, 440 participants were diagnosed with cancer during the 12-month follow-up period. Of these, 264 (60.0%) had cancer detected by any screening: 173 by MCED (that is, cancers in participants with true-positive MCED test results), 31 by USPSTF grade A/B-recommended screening and 60 by grade C screening (that is, USPSTF-detected cancers in participants with negative MCED test results) (Fig. 3a and Supplementary Table 14)."
+      }
+    },
+    {
+      "id": "p235-pf-new",
+      "cohort": "p235-pf-true-positive",
+      "endpoint": "At least one new primary cancer",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with a true-positive test",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a true-positive test",
+          "numerator": 151,
+          "denominator": 173,
+          "percent": 87.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Of the 173 participants with MCED-detected cancers, 151 (87.3%) had one or more new primary cancers; 22 (12.7%) had a recurrent cancer (one participant had both a new and a recurrent cancer and, thus, is counted in both categories); and one had a cancer of unknown primary site (Supplementary Table 16)."
+      }
+    },
+    {
+      "id": "p235-pf-recurrent",
+      "cohort": "p235-pf-true-positive",
+      "endpoint": "Recurrent cancer, including a participant who also had a new primary",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with a true-positive test",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a true-positive test",
+          "numerator": 22,
+          "denominator": 173,
+          "percent": 12.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Of the 173 participants with MCED-detected cancers, 151 (87.3%) had one or more new primary cancers; 22 (12.7%) had a recurrent cancer (one participant had both a new and a recurrent cancer and, thus, is counted in both categories); and one had a cancer of unknown primary site (Supplementary Table 16)."
+      }
+    },
+    {
+      "id": "p235-pf-stage-ii",
+      "cohort": "p235-pf-primaries",
+      "endpoint": "First new primary at stage I to II",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with a new primary cancer detected by the blood test",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At diagnosis within 12 months of enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a new primary cancer detected by the blood test",
+          "numerator": 80,
+          "denominator": 151,
+          "percent": 53
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Of the first (if multiple) new primary cancers diagnosed, 80 of 151 (53.0%) were stage I−II and 107 of 151 (70.9%) were stage I−III (Fig. 3c and Supplementary Table 17)."
+      },
+      "context": {
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Of the 173 participants with MCED-detected cancers, 151 (87.3%) had one or more new primary cancers; 22 (12.7%) had a recurrent cancer (one participant had both a new and a recurrent cancer and, thus, is counted in both categories); and one had a cancer of unknown primary site (Supplementary Table 16)."
+      }
+    },
+    {
+      "id": "p235-pf-stage-iii",
+      "cohort": "p235-pf-primaries",
+      "endpoint": "First new primary at stage I to III",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with a new primary cancer detected by the blood test",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At diagnosis within 12 months of enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a new primary cancer detected by the blood test",
+          "numerator": 107,
+          "denominator": 151,
+          "percent": 70.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Of the first (if multiple) new primary cancers diagnosed, 80 of 151 (53.0%) were stage I−II and 107 of 151 (70.9%) were stage I−III (Fig. 3c and Supplementary Table 17)."
+      },
+      "context": {
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Of the 173 participants with MCED-detected cancers, 151 (87.3%) had one or more new primary cancers; 22 (12.7%) had a recurrent cancer (one participant had both a new and a recurrent cancer and, thus, is counted in both categories); and one had a cancer of unknown primary site (Supplementary Table 16)."
+      }
+    },
+    {
+      "id": "p235-pf-missed-screenable",
+      "cohort": "p235-pf-false-negative",
+      "endpoint": "Cancer type with a grade A, B or C US screening recommendation",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with cancer after a negative blood test",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with cancer after a negative blood test",
+          "numerator": 163,
+          "denominator": 267,
+          "percent": 61
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Of 267 participants with false-negative MCED test results, 163 (61.0%) had cancer types with USPSTF grade A/B/C-recommended screening, including 103 (38.6%) stage I−II breast or prostate cancers (Supplementary Table 17)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "subgroup": {
+        "definition": "Post hoc analysis. Excluding prostate cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 47.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Post hoc analyses",
+        "text": "Twelve-month episode sensitivity was 47.5% when prostate cancer was excluded and 54.9% when both breast and prostate cancers were excluded (Extended Data Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "subgroup": {
+        "definition": "Post hoc analysis. Excluding breast and prostate cancers",
+        "basis": "measured-characteristic",
+        "containedIn": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 54.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Post hoc analyses",
+        "text": "Twelve-month episode sensitivity was 47.5% when prostate cancer was excluded and 54.9% when both breast and prostate cancers were excluded (Extended Data Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "subgroup": {
+        "definition": "Post hoc analysis. Cancer types without grade A or B US screening recommendations",
+        "basis": "measured-characteristic",
+        "containedIn": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 39.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Post hoc analyses",
+        "text": "Among cancer types without USPSTF grade A/B screening recommendations, 12-month episode sensitivity was 39.9%; among those without grade A/B/C recommendations, it was 52.9%."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Galleri (MCED-V2) at enrolment",
+      "referenceStandard": "Cancer diagnosis within 12 months of enrolment, assessed by medical records or participant contact",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "subgroup": {
+        "definition": "Post hoc analysis. Cancer types without grade A, B or C US screening recommendations",
+        "basis": "measured-characteristic",
+        "containedIn": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 52.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Post hoc analyses",
+        "text": "Among cancer types without USPSTF grade A/B screening recommendations, 12-month episode sensitivity was 39.9%; among those without grade A/B/C recommendations, it was 52.9%."
+      }
+    },
+    {
+      "id": "p235-pf-targeted-invasive",
+      "cohort": "p235-pf-invasive",
+      "endpoint": "Invasive procedure during targeted evaluation",
+      "endpointType": "safety",
+      "population": "PATHFINDER 2 participants who had an invasive procedure",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Before diagnostic PET/CT if performed",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants who had an invasive procedure",
+          "numerator": 204,
+          "denominator": 213
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "Of the 213 participants with invasive procedures, 204 had one or more invasive procedures during targeted diagnostic evaluation (that is, evaluation before diagnostic positron emission tomography/computed tomography (PET/CT), if performed) (Extended Data Fig. 5 and Supplementary Table 3)."
+      }
+    },
+    {
+      "id": "p235-pf-noninvasive",
+      "cohort": "p235-pf-evaluations",
+      "endpoint": "Noninvasive evaluations",
+      "endpointType": "safety",
+      "population": "Diagnostic evaluations following a positive PATHFINDER 2 test",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "Diagnostic evaluations following a positive PATHFINDER 2 test",
+          "numerator": 1694,
+          "denominator": 1989,
+          "percent": 85.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "Most (1,694/1,989, 85.2%) evaluations performed were noninvasive (Supplementary Table 2)."
+      }
+    },
+    {
+      "id": "p235-pf-surgery",
+      "cohort": "p235-pf-surgery",
+      "endpoint": "Benign growth found at surgery",
+      "endpointType": "safety",
+      "population": "PATHFINDER 2 participants who had surgery to evaluate a false-positive test",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants who had surgery to evaluate a false-positive test",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "For the four participants with a false-positive MCED test result who had a surgical procedure (Supplementary Table 5), surgery was necessary to clear suspicion of cancer and uncovered benign neoplasms in all cases."
+      }
+    },
+    {
+      "id": "p235-pf-false-positive",
+      "cohort": "p235-pf-performance",
+      "endpoint": "Positive blood test without a cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a completed 12-month cancer assessment (32,007)",
+          "numerator": 114,
+          "denominator": 32007
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Table 2",
+        "text": "No cancer diagnosed (false positive (FP)) | 114"
+      },
+      "context": {
+        "location": "Results, Performance",
+        "text": "Of 35,350 analyzable participants, 32,007 (90.5%) had a completed 12-month cancer status assessment (Fig. 1)."
+      }
+    },
+    {
+      "id": "p235-pf-related-workup",
+      "cohort": "p235-pf-workup-events",
+      "endpoint": "Events attributed to the study",
+      "endpointType": "safety",
+      "population": "Adverse events recorded during PATHFINDER 2 diagnostic evaluations",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "observed-proportion",
+      "assessment": "Diagnostic evaluation after the participant received the positive result",
+      "groups": [
+        {
+          "group": "Adverse events recorded during PATHFINDER 2 diagnostic evaluations",
+          "numerator": 5,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Safety",
+        "text": "The other five adverse events were study related and occurred only in those with a cancer diagnosis; none was serious (Supplementary Table 8)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "During the time of diagnostic evaluation, nine of 290 (3.1%) participants experienced 10 adverse events."
+      }
+    },
+    {
+      "id": "p235-pf-no-routine-screen",
+      "cohort": "p235-pf-true-positive",
+      "endpoint": "Cancer type without a grade A or B US screening recommendation",
+      "endpointType": "clinical",
+      "population": "PATHFINDER 2 participants with a true-positive test",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "PATHFINDER 2 participants with a true-positive test",
+          "numerator": 126,
+          "denominator": 173,
+          "percent": 72.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13668646/",
+        "location": "Results, Descriptive summary of detected cancers",
+        "text": "Most (126/173, 72.8%) MCED-detected cancer types lack USPSTF grade A/B screening recommendations (Fig. 3b)."
+      }
+    }
+  ],
+  "39948555": [
+    {
+      "id": "p235-kd-completion",
+      "cohort": "p235-kd-enrolled",
+      "endpoint": "Completed follow-up and included in the analysis",
+      "endpointType": "clinical",
+      "population": "Adults enrolled in K-DETEK",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "12 months after enrolment",
+      "groups": [
+        {
+          "group": "Adults enrolled in K-DETEK",
+          "numerator": 9024,
+          "denominator": 9057,
+          "percent": 99.64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "id": "p235-kd-signals",
+      "cohort": "p235-kd-analysis",
+      "endpoint": "Positive blood test with referral for imaging",
+      "endpointType": "biomarker",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At return of results within 30 days of blood collection",
+      "groups": [
+        {
+          "group": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+          "numerator": 43,
+          "denominator": 9024,
+          "percent": 0.48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "We detected 43 cases (0.48%, Table 2 and Fig. 2) with “ctDNA signal detected” results, all of whom were referred for SOC imaging tests to confirm the presence of tumors according to our consultation protocol (Additional file 1: Table S2)."
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "id": "p235-kd-detected",
+      "cohort": "p235-kd-analysis",
+      "endpoint": "Positive blood test with a confirmed malignancy",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+          "numerator": 17,
+          "denominator": 9024,
+          "percent": 0.19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Table 2",
+        "text": "True positive | 17 | 0.19"
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "id": "p235-kd-false-positive",
+      "cohort": "p235-kd-analysis",
+      "endpoint": "Positive blood test without a confirmed malignancy",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Cancer status at 12 months after enrolment",
+      "groups": [
+        {
+          "group": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+          "numerator": 26,
+          "denominator": 9024,
+          "percent": 0.29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Table 2",
+        "text": "False positive | 26 | 0.29"
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 70.83,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50.83,
+            "upper": 85.09
+          },
+          "numerator": 17,
+          "denominator": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Table 2",
+        "text": "Sensitivity 70.83 (17/24) 50.83-85.09"
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "measures": [
+        {
+          "measure": "specificity",
+          "percent": 99.71,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 99.58,
+            "upper": 99.8
+          },
+          "numerator": 8974,
+          "denominator": 9000
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Table 2",
+        "text": "Specificity 99.71 (8974/9000) 99.58-99.80"
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 39.53,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26.37,
+            "upper": 54.42
+          },
+          "numerator": 17,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Table 2",
+        "text": "Positive predictive value 39.53 (17/43) 26.37-54.42"
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "measures": [
+        {
+          "measure": "negative-predictive-value",
+          "percent": 99.92,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 99.84,
+            "upper": 99.96
+          },
+          "numerator": 8974,
+          "denominator": 8981
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Table 2",
+        "text": "Negative predictive value 99.92 (8974/8981) 99.84-99.96"
+      },
+      "context": {
+        "location": "Results, Clinical characteristics of study participants",
+        "text": "Of the 9057 eligible participants enrolled in K-DETEK, 9024 (99.64%) completed the 12-month follow-up and were included in the study analysis, while 33 participants (0.36%) were excluded (Fig. 2)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS tissue of origin prediction",
+      "referenceStandard": "Site of malignancy established by diagnostic workup and biopsy",
+      "population": "K-DETEK participants with a positive test and biopsy-confirmed cancer (17)",
+      "measures": [
+        {
+          "measure": "accuracy",
+          "percent": 52.94,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.96,
+            "upper": 73.83
+          },
+          "numerator": 9,
+          "denominator": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Table 2",
+        "text": "Prediction accuracy of tumor origin 52.94 (9/17) 30.96-73.83"
+      },
+      "context": {
+        "location": "Results, Test performance",
+        "text": "Accurate prediction of the tumor origin was observed in 9 out of the 17 cancer cases (52.94%) (Fig. 3, Table 2)."
+      }
+    },
+    {
+      "id": "p235-kd-biopsy-advised",
+      "cohort": "p235-kd-positive",
+      "endpoint": "Suspicious imaging findings leading to a biopsy recommendation",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with a positive SPOT-MAS result",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Imaging following a positive test",
+      "groups": [
+        {
+          "group": "K-DETEK participants with a positive SPOT-MAS result",
+          "numerator": 29,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Among the 43 participants with positive test results, 29 had imaging results with lesions suspected of malignancy and were advised to perform tissue biopsies (Fig. 2)."
+      },
+      "context": {
+        "location": "Results, Test performance",
+        "text": "We detected 43 cases (0.48%, Table 2 and Fig. 2) with “ctDNA signal detected” results, all of whom were referred for SOC imaging tests to confirm the presence of tumors according to our consultation protocol (Additional file 1: Table S2)."
+      }
+    },
+    {
+      "id": "p235-kd-malignant",
+      "cohort": "p235-kd-suspicious",
+      "endpoint": "Malignant lesion",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with suspicious imaging after a positive test",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Imaging and biopsy workup following a positive test",
+      "groups": [
+        {
+          "group": "K-DETEK participants with suspicious imaging after a positive test",
+          "numerator": 17,
+          "denominator": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Of those, 25 cases had precancerous (8 cases) or cancerous lesions (17 cases), while four cases were found to have benign lesions (Fig. 2, Additional file 3: Appendix 2 and Additional file 4: Figure S1)."
+      },
+      "context": {
+        "location": "Results, Test performance",
+        "text": "Among the 43 participants with positive test results, 29 had imaging results with lesions suspected of malignancy and were advised to perform tissue biopsies (Fig. 2)."
+      }
+    },
+    {
+      "id": "p235-kd-precancer",
+      "cohort": "p235-kd-suspicious",
+      "endpoint": "Precancerous lesion",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with suspicious imaging after a positive test",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Imaging and biopsy workup following a positive test",
+      "groups": [
+        {
+          "group": "K-DETEK participants with suspicious imaging after a positive test",
+          "numerator": 8,
+          "denominator": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Of those, 25 cases had precancerous (8 cases) or cancerous lesions (17 cases), while four cases were found to have benign lesions (Fig. 2, Additional file 3: Appendix 2 and Additional file 4: Figure S1)."
+      },
+      "context": {
+        "location": "Results, Test performance",
+        "text": "Among the 43 participants with positive test results, 29 had imaging results with lesions suspected of malignancy and were advised to perform tissue biopsies (Fig. 2)."
+      }
+    },
+    {
+      "id": "p235-kd-benign",
+      "cohort": "p235-kd-suspicious",
+      "endpoint": "Benign lesion",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with suspicious imaging after a positive test",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Imaging and biopsy workup following a positive test",
+      "groups": [
+        {
+          "group": "K-DETEK participants with suspicious imaging after a positive test",
+          "numerator": 4,
+          "denominator": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Of those, 25 cases had precancerous (8 cases) or cancerous lesions (17 cases), while four cases were found to have benign lesions (Fig. 2, Additional file 3: Appendix 2 and Additional file 4: Figure S1)."
+      },
+      "context": {
+        "location": "Results, Test performance",
+        "text": "Among the 43 participants with positive test results, 29 had imaging results with lesions suspected of malignancy and were advised to perform tissue biopsies (Fig. 2)."
+      }
+    },
+    {
+      "id": "p235-kd-precancer-fp",
+      "cohort": "p235-kd-false-positive",
+      "endpoint": "Precancerous colon lesion",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with a false-positive test",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Imaging and biopsy workup following a positive test",
+      "groups": [
+        {
+          "group": "K-DETEK participants with a false-positive test",
+          "numerator": 8,
+          "denominator": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "We recorded 26 false positive cases, including eight cases (0.09%, Table 2) with precancerous lesions in the colon and 18 cases (0.20%, Table 2) with diagnostic results unable to confirm the presence of malignant or precancerous tumors."
+      }
+    },
+    {
+      "id": "p235-kd-stage",
+      "cohort": "p235-kd-true-positive",
+      "endpoint": "Stage I to IIIA cancer among confirmed positive tests",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with a positive test and biopsy-confirmed cancer",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis following a positive test",
+      "groups": [
+        {
+          "group": "K-DETEK participants with a positive test and biopsy-confirmed cancer",
+          "numerator": 12,
+          "denominator": 17
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Among the 17 cases with cancerous lesions, 12 were detected at early stages (I to IIIA)"
+      }
+    },
+    {
+      "id": "p235-kd-negative-cancer",
+      "cohort": "p235-kd-negative",
+      "endpoint": "Cancer diagnosed after a negative blood test",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants who tested negative",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Telephone follow-up at 6 and 12 months with medical records where available",
+      "groups": [
+        {
+          "group": "K-DETEK participants who tested negative",
+          "numerator": 7,
+          "denominator": 8981,
+          "percent": 0.08
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Among these participants, seven (0.08%) cases were found to develop cancer during the 12-month follow-up (Additional file 1: Table S4)."
+      },
+      "context": {
+        "location": "Results, Test performance",
+        "text": "The majority of participants (8981[99.52%] of 9024) showed “ctDNA signal not detected” results and 8974 (99.92%) of them were confirmed to be cancer-free at 12 months after enrollment, indicating a NPV of 99.92% (95%CI 99.84–99.96) and a specificity of 99.71% (95%CI 99.58–99.80) (Table 2 and Fig. 2)."
+      }
+    },
+    {
+      "id": "p235-kd-resolution",
+      "cohort": "p235-kd-positive",
+      "endpoint": "Time to diagnostic resolution",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with a positive SPOT-MAS result",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Days from result availability to the ordering physician until diagnostic resolution as determined by that physician",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "All positive tests",
+          "summary": {
+            "statistic": "median",
+            "value": 12,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 187
+            }
+          },
+          "n": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "We observed that the median time from receipt of positive SPOT-MAS results to final diagnosis confirmation was 12 days, ranging from 1 to 187 days, for all 43 cases with ctDNA signal detected (Additional file 1: Table S3 and Table S5)."
+      },
+      "context": {
+        "location": "Methods, Informing participants of test results",
+        "text": "Time to diagnostic resolution for each participant was calculated as the duration in days between the availability of test results to the ordering physicians and the date of diagnostic resolution, as determined by the ordering physicians."
+      }
+    },
+    {
+      "id": "p235-kd-resolution-status",
+      "cohort": "p235-kd-positive",
+      "endpoint": "Time to diagnostic resolution",
+      "endpointType": "clinical",
+      "population": "K-DETEK participants with a positive SPOT-MAS result",
+      "groupBasis": "observed-outcome",
+      "kind": "continuous-summary",
+      "measure": "Days from result availability to the ordering physician until diagnostic resolution as determined by that physician",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "True positive",
+          "summary": {
+            "statistic": "median",
+            "value": 1
+          }
+        },
+        {
+          "group": "False positive",
+          "summary": {
+            "statistic": "median",
+            "value": 12.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Interestingly, the true positive group had a shorter median time (1 day) compared with the false positive group (12.5 days) to achieve diagnostic resolution (Fig. 3, Additional file 1: Table S3 and Table S5)."
+      },
+      "context": {
+        "location": "Methods, Informing participants of test results",
+        "text": "Time to diagnostic resolution for each participant was calculated as the duration in days between the availability of test results to the ordering physicians and the date of diagnostic resolution, as determined by the ordering physicians."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "Moderate risk",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 36.36,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.19,
+            "upper": 53.38
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "By contrast, the PPV increased from 36.36% (95% CI 22.19–53.38), Fig. 5, Additional file 1: Table S6) in moderate-risk participants to 50.00% (95% CI 23.66–76.34, Fig. 5, Additional file 1: Table S6) in high-risk participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "High risk",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 50,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23.66,
+            "upper": 76.34
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "By contrast, the PPV increased from 36.36% (95% CI 22.19–53.38), Fig. 5, Additional file 1: Table S6) in moderate-risk participants to 50.00% (95% CI 23.66–76.34, Fig. 5, Additional file 1: Table S6) in high-risk participants."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "Over 50 years as described in the results",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 44.44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.54,
+            "upper": 60.42
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Moreover, we observed higher PPV in the group over 50 years old as compared to the younger group < 50 years old (44.44%, 95% CI 29.54–60.42 versus 14.29%, 95% CI 2.57–51.31, Additional file 1: Table S6)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "Younger than 50 years",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 14.29,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.57,
+            "upper": 51.31
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "Moreover, we observed higher PPV in the group over 50 years old as compared to the younger group < 50 years old (44.44%, 95% CI 29.54–60.42 versus 14.29%, 95% CI 2.57–51.31, Additional file 1: Table S6)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "Male participants",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 50,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.38,
+            "upper": 74.62
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "For sex, the PPV was higher in male participants than female participants (50.00%, 95%CI 25.38–74.62 versus 35.48%, 95%CI 21.12–53.05, Additional file 1: Table S6)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "Female participants",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "positive-predictive-value",
+          "percent": 35.48,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.12,
+            "upper": 53.05
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "For sex, the PPV was higher in male participants than female participants (50.00%, 95%CI 25.38–74.62 versus 35.48%, 95%CI 21.12–53.05, Additional file 1: Table S6)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "Early and non-metastatic cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 70.59,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46.87,
+            "upper": 86.72
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "The test exhibited a slightly lower sensitivity for early and non-metastatic stage cancer compared to metastatic late-stage cancer (70.59%, 95% CI 46.87–86.72 versus 71.43%, 95% CI 35.89–91.78, Additional file 1: Table S6)."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "SPOT-MAS at enrolment",
+      "referenceStandard": "Malignancy confirmed by biopsy after a positive test or diagnosed within 12 months after a negative test, with telephone follow-up at 6 and 12 months",
+      "population": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)",
+      "subgroup": {
+        "definition": "Metastatic late-stage cancer",
+        "basis": "measured-characteristic",
+        "containedIn": "K-DETEK participants in Vietnam who completed 12-month follow-up (9,024)"
+      },
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 71.43,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 35.89,
+            "upper": 91.78
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11827191/",
+        "location": "Results, Test performance",
+        "text": "The test exhibited a slightly lower sensitivity for early and non-metastatic stage cancer compared to metastatic late-stage cancer (70.59%, 95% CI 46.87–86.72 versus 71.43%, 95% CI 35.89–91.78, Additional file 1: Table S6)."
+      }
+    }
+  ]
+}

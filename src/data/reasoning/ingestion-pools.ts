@@ -62,6 +62,7 @@ import { pool231 } from "./ingestion-backfill-pool231-registry-care-2026-12"; in
 import { pool232 } from "./ingestion-backfill-pool232-pancreatic-2026-12"; ingestionPools.push(pool232);
 import { pool233 } from "./ingestion-backfill-pool233-dipg-2026-12"; ingestionPools.push(pool233);
 import { pool234 } from "./ingestion-backfill-pool234-pet-ros1-2026-12"; ingestionPools.push(pool234);
+import { pool235 } from "./ingestion-backfill-pool235-detection-2026-12"; ingestionPools.push(pool235);
 import { pool236 } from "./ingestion-backfill-pool236-tsc-2026-12"; ingestionPools.push(pool236);
 import { pool237 } from "./ingestion-backfill-pool237-registry-access-2026-12"; ingestionPools.push(pool237);
 import { pool238 } from "./ingestion-backfill-pool238-lesotho-2026-12"; ingestionPools.push(pool238);

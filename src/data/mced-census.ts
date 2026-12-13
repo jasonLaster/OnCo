@@ -36,6 +36,7 @@ const DOI = (label: string, doi: string) => ({ label, url: `https://doi.org/${do
 const PUBMED = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 const ct = (nct: string) => ({ label: `ClinicalTrials.gov ${nct}`, url: `https://clinicaltrials.gov/study/${nct}` });
 const p = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ kind: "paper", asOf, sections: ["early-detection"], ...x });
+const fullText = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ ...p(x), asOf: "2026-12-13" });
 const pass2 = "2026-11-03";
 const p2 = (x: Omit<PaperInput, "kind" | "asOf">): PaperInput => ({ ...p(x), asOf: pass2 });
 
@@ -54,13 +55,33 @@ export const mcedPapers: PaperInput[] = [
     drugs: ["galleri"], trials: ["nhs-galleri"], companies: ["grail"], technologies: ["mced", "liquid-biopsy", "cfdna-methylation-testing"], terms: ["stage-shift", "screening"], people: ["peter-sasieni", "charles-swanton"], journals: ["nejm"],
     related: ["paper-nhs-galleri-performance-nat-med-2026", "paper-nhs-galleri-design-cancers-2022"], bottlenecks: ["b-early-detection", "b-overdiagnosis"] }),
 
-  p({ id: "paper-pathfinder-2-nat-med-2026", name: "Performance and safety of a multi-cancer early detection test: the PATHFINDER 2 study",
-    tldr: "In 35,878 US adults aged 50 and over, the Galleri blood test was positive in a little over one in two hundred tested people who turned out to have cancer, six in ten positives were cancer, and it found about four in ten of the cancers diagnosed within a year.",
-    summary: "PATHFINDER 2 (NCT05155605) is GRAIL's prospective, interventional single-arm study of the Galleri test in people aged 50 or older without clinical suspicion of cancer, with co-primary endpoints of performance and safety after 12 months, analysed descriptively without hypothesis testing. Between December 2021 and July 2024, 35,878 participants were enrolled.\n\nAmong 32,007 performance-analysable participants the cancer detection rate was 0.54% (95% CI 0.47 to 0.63), positive predictive value 60.3% (54.5 to 65.8), negative predictive value 99.2% and specificity 99.64% (99.57 to 99.70). Episode sensitivity was 39.3% (34.9 to 44.0) for all cancers and 69.8% (62.8 to 76.0) for a prespecified 12-cancer subgroup; the number needed to screen to detect one cancer was 185, and cancer signal origin prediction accuracy was 91.3%. Among 35,335 safety-analysable participants, 213 (0.6%) had invasive procedures after a positive test, 90.5% of them non-surgical. The authors state that randomised trials and longer follow-up are needed to assess clinical utility.",
-    journal: "Nature Medicine", year: 2026, doi: "10.1038/s41591-026-04618-w", pmid: "42773207", authors: "Nabavizadeh N, McDonnell C, Kurbegov D, et al.", paperType: "observational", participants: 35878, changedPractice: false,
-    findings: ["Cancer detection rate 0.54%; positive predictive value 60.3%; specificity 99.64%.", "Episode sensitivity 39.3% for all cancers, 69.8% for the prespecified 12-cancer subgroup.", "Number needed to screen to find one cancer: 185; cancer signal origin correct in 91.3%.", "213 of 35,335 (0.6%) had invasive procedures after a positive result."],
-    whatItMeans: "These are the numbers GRAIL's US application rests on. Six in ten positive results were cancer and the predicted organ was usually right, but six in ten cancers diagnosed in the year were not flagged, and the study had no control group, so it cannot say whether testing changes outcomes.",
-    caveats: ["Single-arm and descriptive; no comparison group and no mortality or stage-shift endpoint.", "The abstract gives no stage I sensitivity.", "Sponsored by GRAIL."],
+  fullText({ id: "paper-pathfinder-2-nat-med-2026", name: "Performance and safety of a multi-cancer early detection test: the PATHFINDER 2 study",
+    tldr: "Of 287 people with a positive Galleri blood test, 173 were diagnosed with cancer. Another 267 people had a negative test and were diagnosed with cancer within a year.",
+    summary: "PATHFINDER 2 enrolled 35,878 adults aged 50 or older in the United States and Canada. None had suspected cancer at entry. Of 35,350 people with an evaluable result who met the clinical criteria, 32,007 had a complete assessment of cancer status at 12 months. The test flagged 173 of the 440 people diagnosed with cancer during that year. That amounts to 0.54% of those assessed (95% confidence interval 0.47 to 0.63%), or one cancer detected per 185 people screened.\n\nThe study encouraged clinicians to start by checking the part of the body where the test suggested the cancer might be. In a separate safety analysis, 290 people had follow-up tests after a positive result. Of those, 213 had at least one invasive procedure, such as an endoscopy or biopsy. The median time from telling someone their result to completing the workup was 48 days. Four people whose workup initially found no cancer received a cancer diagnosis later in the year.",
+    journal: "Nature Medicine", year: 2026, doi: "10.1038/s41591-026-04618-w", pmid: "42773207", authors: "Nabavizadeh N, McDonnell C, Kurbegov D, et al.", paperType: "nonrandomized-trial", studyRole: "primary-report", participants: 35878, changedPractice: false,
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT05155605", relation: "primary-study" }],
+    studyDesign: { allocation: { method: "non-randomized", designType: "single-arm", sites: 32, retrospective: false, period: "December 2021 to July 2024" } },
+    sampleFlow: [
+      { stage: "Enrolled", n: 35878 },
+      { stage: "Clinically eligible and evaluable with an evaluable blood test", n: 35350 },
+      { stage: "Complete assessment of cancer status at 12 months", n: 32007 },
+    ],
+    cohorts: [
+      { name: "Test performance", role: "study-cohort", from: "PATHFINDER 2", n: 32007, description: "Cancer status known at 12 months. Of 440 people diagnosed with cancer, 173 tested positive and 267 tested negative.",
+        subgroups: [{ label: "Positive blood test", n: 287 }, { label: "Negative blood test", n: 31720 }] },
+      { name: "Safety", role: "study-cohort", from: "PATHFINDER 2", n: 35335, description: "This analysis counted workups started after the test result was communicated. It used a different denominator from the performance analysis." },
+      { name: "Diagnostic workup after a positive test", role: "study-cohort", from: "PATHFINDER 2 safety analysis", n: 290, description: "213 people underwent 295 invasive procedures. Of those procedures, 267 did not involve surgery." },
+      { name: "Study-related adverse events", role: "study-cohort", from: "PATHFINDER 2", n: 35850, description: "All consenting participants with verified clinical data, including events during blood collection." },
+    ],
+    endpoints: [
+      { name: "Blood test performance", role: "co-primary", definedBy: "prespecified", clockStart: "Enrolment", assessmentWindow: "12 months", definition: "Cancer diagnoses established from medical records or contact with the participant, including new and recurrent cancers." },
+      { name: "Safety of diagnostic testing", role: "co-primary", endpointType: "safety", definedBy: "prespecified", assessmentWindow: "Diagnostic evaluation after communication of a positive result", components: ["Invasive procedures", "Adverse events during diagnostic testing"] },
+      { name: "Time to diagnostic resolution", role: "secondary", clockStart: "Participant informed of the positive test", assessmentWindow: "Until the investigation confirming cancer or the last test used to rule it out, with censoring at last contact for unresolved cases." },
+    ],
+    safetyReporting: { status: "tabulated", note: "Nine of 290 people had an adverse event during workup. Of ten events, five were study-related and none of those five was serious." },
+    findings: ["The positive predictive value was 60.3%, the negative predictive value was 99.2% and specificity was 99.64%. The false-positive rate among people without cancer was 0.36%.", "The positive likelihood ratio was 108.9 (95% confidence interval 87.6 to 135.2) and the negative likelihood ratio was 0.61 (0.56 to 0.66).", "Sensitivity over 12 months was 39.3% across all cancers and 69.8% in a prespecified group of 12 cancer types.", "Among true positives, the first predicted site was correct in 87.3%. Allowing either of two predictions raised this to 91.3%.", "Invasive procedures after a positive result affected 213 of 35,335 people in the safety analysis (0.6%) and 213 of 290 who had a workup (73.4%).", "Of 151 people with a new primary cancer detected by the test, 80 had a first primary at stage I or II."],
+    whatItMeans: "A positive result needed further tests to establish a diagnosis. A negative result did not rule out cancer. The study asked participants to continue their usual recommended screening.",
+    caveats: ["The study had no comparison group and used descriptive analyses. It cannot establish whether screening reduces late-stage cancer or deaths.", "The paper reports MCED-V2, the version used to guide workups. The separate US premarket approval analysis used MCED-I, whose results were never returned to clinicians during the study.", "The main text and Supplementary Table S7 agree that 61 of 114 people with false positives had a benign growth or other noncancer condition. They give different percentages (53.5% and 53.3%).", "GRAIL sponsored the study and covered diagnostic testing costs."],
     links: [DOI("Nature Medicine 2026: PATHFINDER 2", "10.1038/s41591-026-04618-w"), PUBMED("42773207"), ct("NCT05155605")],
     drugs: ["galleri"], trials: ["pathfinder-2"], companies: ["grail"], technologies: ["mced", "liquid-biopsy", "cfdna-methylation-testing"], terms: ["ppv", "screening"], journals: ["nature-medicine"],
     related: ["paper-pathfinder-lancet-2023"], bottlenecks: ["b-early-detection"] }),
@@ -266,13 +287,32 @@ export const mcedPapers: PaperInput[] = [
     links: [DOI("Journal of Molecular Diagnostics 2025", "10.1016/j.jmoldx.2025.04.001"), PUBMED("40311780")],
     drugs: ["seekincare"], companies: ["seekin"], technologies: ["mced", "fragmentomics", "proteomics"] }),
 
-  p({ id: "paper-spot-mas-k-detek-bmc-med-2025", name: "Prospective validation study: a non-invasive circulating tumor DNA-based assay for simultaneous early detection of multiple cancers in asymptomatic adults",
-    tldr: "In 9,024 Vietnamese adults without symptoms, the SPOT-MAS blood test was positive in about one in two hundred, and four in ten of those had cancer.",
-    summary: "K-DETEK (NCT05227261) enrolled 9,057 asymptomatic adults aged 40 or older at 75 hospitals and one research institute in Vietnam, followed for 12 months. Of 9,024 eligible, 43 (0.48%) tested positive; 17 were confirmed with cancer, 9 matching the predicted tissue of origin: positive predictive value 39.53% (95% CI 26.37 to 54.42), tissue-of-origin accuracy 52.94%. Of 8,981 negatives, 8,974 were cancer-free at 12 months (negative predictive value 99.92%). Sensitivity was 70.83% (50.83 to 85.09) and specificity 99.71% (99.58 to 99.80).",
-    journal: "BMC Medicine", year: 2025, doi: "10.1186/s12916-025-03929-y", pmid: "39948555", authors: "Nguyen LHD, Nguyen THH, Le VH, et al.", paperType: "observational", participants: 9057, changedPractice: false,
-    findings: ["43 of 9,024 positive (0.48%); 17 cancers; positive predictive value 39.5%.", "Sensitivity 70.8% (24 cancers in total), specificity 99.71%.", "Tissue of origin correct in 9 of 17."],
-    whatItMeans: "A prospective screening result in a lower-middle-income country, with a positive predictive value similar to PATHFINDER's; the sensitivity rests on 24 cancers, and the test's tissue call was right about half the time.",
-    caveats: ["Single-arm; 24 cancers in total, so wide confidence intervals.", "No stage I figure in the abstract.", "Sponsored by Gene Solutions."],
+  fullText({ id: "paper-spot-mas-k-detek-bmc-med-2025", name: "Prospective validation study: a non-invasive circulating tumor DNA-based assay for simultaneous early detection of multiple cancers in asymptomatic adults",
+    tldr: "Of 9,024 adults in Vietnam who completed follow-up, 43 had a positive SPOT-MAS blood test. Doctors confirmed cancer in 17 of them and found seven more cancers after negative tests.",
+    summary: "K-DETEK enrolled 9,057 adults aged 40 or older without suspected or previous cancer at 75 hospitals and one research institute in Vietnam. The analysis included 9,024 people who completed 12 months of follow-up. Doctors referred all 43 who tested positive for imaging and recommended a biopsy for the 29 with suspicious findings. Of these, 17 had cancer, eight had precancerous lesions and four had benign lesions. Only biopsy-confirmed cancers counted as true positives.\n\nThe median time from the result becoming available to the ordering doctor to a final diagnosis was 12 days, ranging from 1 to 187 days. Among 8,981 people with negative tests, seven were diagnosed with cancer during follow-up. Researchers checked by phone at 6 and 12 months and used medical records where available.",
+    journal: "BMC Medicine", year: 2025, doi: "10.1186/s12916-025-03929-y", pmid: "39948555", authors: "Nguyen LHD, Nguyen THH, Le VH, et al.", paperType: "observational", studyRole: "primary-report", participants: 9057, changedPractice: false,
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT05227261", relation: "primary-study", statedIn: "multiple" }],
+    studyDesign: { allocation: { method: "non-randomized", designType: "cohort", country: "Vietnam", retrospective: false, period: "April 2022 to April 2023" } },
+    sampleFlow: [
+      { stage: "Enrolled", n: 9057, excluded: [{ reason: "Cancer diagnosis", n: 1 }, { reason: "Pregnancy", n: 1 }, { reason: "High levels of red blood cell breakdown in the sample", n: 31 }] },
+      { stage: "Completed follow-up at 12 months and included in the analysis", n: 9024 },
+    ],
+    cohorts: [
+      { name: "Test performance", role: "study-cohort", from: "K-DETEK", n: 9024, description: "Asymptomatic adults with 12 months of follow-up.",
+        subgroups: [{ label: "Moderate risk", n: 5210 }, { label: "High risk", n: 3814 }] },
+      { name: "Positive blood test", role: "study-cohort", from: "K-DETEK", n: 43, description: "Imaging guided by the predicted site of origin, followed by biopsy for suspicious lesions.",
+        subgroups: [{ label: "Confirmed cancer", n: 17 }, { label: "No confirmed cancer, including precancerous lesions", n: 26 }] },
+      { name: "Negative blood test", role: "study-cohort", from: "K-DETEK", n: 8981, description: "Telephone follow-up and available medical records.",
+        subgroups: [{ label: "Cancer diagnosed within a year", n: 7 }, { label: "No cancer diagnosis recorded within a year", n: 8974 }] },
+    ],
+    endpoints: [
+      { name: "Blood test performance", clockStart: "Blood collection", assessmentWindow: "Follow-up at 6 and 12 months", definition: "Biopsy-confirmed malignant lesions counted as true positives. A cancer diagnosis within 12 months of a negative result counted as a false negative." },
+      { name: "Tissue of origin accuracy", population: "Participants with a true-positive blood test", assessmentWindow: "Diagnostic workup after a positive result", definition: "Agreement of the predicted tumour site with the site of the confirmed cancer." },
+      { name: "Time to diagnostic resolution", population: "All participants with positive results", clockStart: "Result available to the ordering physician", assessmentWindow: "Until the physician determined the final diagnosis" },
+    ],
+    findings: ["Of 43 positive tests, 17 led to a cancer diagnosis (39.53%, 95% confidence interval 26.37 to 54.42%).", "The test detected 17 of 24 cancers (70.83% sensitivity, 95% confidence interval 50.83 to 85.09%). Specificity was 99.71% and negative predictive value was 99.92%.", "The predicted site matched 9 of 17 confirmed cancers. Of the 17 cancers, 12 were at stage I to IIIA."],
+    whatItMeans: "The blood test gave doctors a starting point for further tests. The study measured how often testing identified cancer. It cannot tell us whether screening or subsequent treatment helped people live longer.",
+    caveats: ["Only 24 people were diagnosed with cancer, so the sensitivity estimate has a wide confidence interval.", "Follow-up after negative tests relied largely on self-reports and routine care, which could miss cancers without symptoms.", "Gene Solutions sponsored the study."],
     links: [DOI("BMC Medicine 2025: K-DETEK", "10.1186/s12916-025-03929-y"), PUBMED("39948555"), ct("NCT05227261")],
     drugs: ["spot-mas"], trials: ["k-detek"], companies: ["gene-solutions"], technologies: ["mced", "fragmentomics"], terms: ["ppv"] }),
 

@@ -361,6 +361,9 @@ import { supplementPool151 } from "./reasoning/ingestion-backfill-pool151-cns-ra
 import { supplementPool144 } from "./reasoning/ingestion-backfill-pool144-gu-mel-hnscc-2026-12"; supplementPool144(byPmid);
 import { supplementPool148 } from "./reasoning/ingestion-backfill-pool148-gi-2026-12"; supplementPool148(byPmid);
 import { supplementPool180 } from "./reasoning/ingestion-backfill-pool180-floor-2026-12"; supplementPool180(byPmid);
+import pool181 from "./paper-results-fulltext-pool181-thoracic-2026-12.json";
+import { registerPool181 } from "./reasoning/ingestion-backfill-pool181-thoracic-2026-12";
+registerPool181(byPmid, pool181);
 // Pool 147 supplies earlier estimates of these same contrasts. Keep the later
 // reports as the current readings and preserve the existing SOFT follow-up chain.
 for (const [pmid, later, earlier] of [
@@ -417,6 +420,36 @@ for (const { pmid, pmcid, doi, nct, ...report } of [
       { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` },
       { label: "PubMed Central", url: `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/` },
       { label: "ClinicalTrials.gov", url: `https://clinicaltrials.gov/study/${nct}` },
+    ],
+  });
+}
+
+// VIM has a PubMed registration but no separate trial page in the corpus.
+if (!keyPapers.some(p => p.pmid === "35706488")) {
+  keyPapers.push({
+    id: "paper-vim-fennell-eclinm-2022", kind: "paper", asOf: "2026-12-12",
+    name: "VIM: Oral vinorelbine with active symptom control for relapsed pleural mesothelioma",
+    authors: "Fennell DA, Porter C, Lester J, et al.", journal: "EClinicalMedicine", year: 2022,
+    pmid: "35706488", doi: "10.1016/j.eclinm.2022.101432", paperType: "rct", studyRole: "primary-report",
+    pubmedIndex: {
+      pmid: "35706488", pmcid: "PMC9124711", doi: "10.1016/j.eclinm.2022.101432",
+      registrations: ["NCT02139904"], publicationTypes: ["Journal Article"],
+    },
+    cancers: ["pleural-mesothelioma"], drugs: ["vinorelbine"], participants: 154,
+    tldr: "Adding oral vinorelbine to symptom care delayed worsening of mesothelioma after platinum chemotherapy. The trial did not show that people lived longer.",
+    summary: "This open-label phase 2 trial randomly assigned 98 people to oral vinorelbine with active symptom control and 56 to symptom control alone. The main outcome was time until the cancer grew or the person died.",
+    findings: [
+      "Median progression-free survival was 4.2 months with vinorelbine and 2.8 months with symptom control alone.",
+      "Median overall survival was 9.3 and 9.1 months, respectively.",
+      "Severe neutropenia affected 12 of 96 people assessed on vinorelbine and none of 51 assessed on symptom control alone.",
+    ],
+    whatItMeans: "A delay in progression came with a risk of a severe fall in infection-fighting white blood cells.",
+    caveats: ["The investigators knew the treatment assignments. This phase 2 screening trial used a one-sided 80% confidence bound."],
+    links: [
+      { label: "EClinicalMedicine", url: "https://doi.org/10.1016/j.eclinm.2022.101432" },
+      { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/35706488/" },
+      { label: "PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/" },
+      { label: "ClinicalTrials.gov", url: "https://clinicaltrials.gov/study/NCT02139904" },
     ],
   });
 }

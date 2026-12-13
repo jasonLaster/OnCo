@@ -5,7 +5,8 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * from its own source, read as raw text on 16 November 2026: the summary report of the July 2022 imPACT review of
  * Lao PDR by the IAEA, WHO and IARC (PDF text, iaea.org), WHO's Lao office news page of 6 October 2022 on the revised
  * National Health Insurance Strategy, WHO's 2020 cancer country profile and 2021 cervical cancer profile (PDF text),
- * and the Europe PMC record for the one paper (DOI resolved and the abstract read).
+ * and the Europe PMC record for the one paper (DOI resolved and the abstract read). The registry paper was
+ * subsequently checked against its full text and tables in PMC13281576.
  *
  * The National Cancer Center (`national-cancer-center-laos`) and the Food and Drug Department
  * (`lao-food-and-drug-department`) already exist in src/data/institutions/countries-2026-11-asia-pacific.ts and are
@@ -59,17 +60,28 @@ const institutions: InstitutionInput[] = [
 const papers: PaperInput[] = [
   p({ id: "paper-vongdala-hospital-cancer-registry-lao-bmcph-2026", name: "Cancer cases in the hospital-based registry of the National Cancer Center of Lao PDR, 2010 to 2024",
     journal: "BMC Public Health", year: 2026, doi: REGISTRY_DOI, pmid: "42050476", authors: "Vongdala C, Sahat O, Luangxay T, Chaidee A, Intuyod K, Kamsa-Ard S, Pinlaor S.", paperType: "observational", participants: 1738,
-    tldr: "The National Cancer Center in Vientiane recorded 1,738 cancers from 2010 to 2024. Cervical cancer made up 41.1% of cases in women and liver and bile duct cancer 15.1% of cases in men, and most cases came from around the capital.",
-    summary: "Published as \"Types and spatial distribution of cancer cases registered in a national hospital-based registry in the Lao People's Democratic Republic from 2010 to 2024\". A descriptive retrospective analysis of the cancer cases recorded at the National Cancer Center from 1 January 2010 to 31 December 2024, with the cases mapped by district for different periods. The authors, from the National Cancer Center and from Thailand, describe it as the first spatial analysis of hospital-based cancer data in Laos and state that the country has no national population-based cancer registry.",
-    findings: [
-      "1,738 cancer cases were analysed: 1,108 in women and 630 in men, a ratio of 1.76.",
-      "The most frequent cancer in men was liver and bile duct cancer (15.1%); in women cervical cancer accounted for 41.1% of cases.",
-      "Reported cases were concentrated in Vientiane province and the surrounding central provinces throughout; detection in northern and southern provinces improved in 2020 to 2024.",
+    tldr: "One hospital in Vientiane recorded 1,738 cancers from 2010 to 2024. Cervical cancer accounted for 455 of 1,108 cases in women. Liver and bile duct cancers together accounted for 95 of 630 cases in men.",
+    summary: "Researchers reviewed cancer records at the National Cancer Center at Mittaphab Hospital in Vientiane from 1 January 2010 to 31 December 2024. They mapped where patients lived at diagnosis in three periods, 2010 to 2014, 2015 to 2019 and 2020 to 2024. The maps show which districts had patients recorded at this hospital.",
+    cohorts: [
+      { name: "Cancer cases registered at the National Cancer Center in Laos", role: "study-cohort", from: "Mittaphab Hospital, Vientiane", n: 1738, unit: "patients", period: "2010 to 2024",
+        description: "The study used age and home district at diagnosis and grouped cancers by primary site.",
+        subgroups: [{ label: "Males", n: 630 }, { label: "Females", n: 1108 }] },
     ],
-    whatItMeans: "These are the patients who reached one hospital in the capital, not a count of cancer in Laos. The authors read the concentration around Vientiane as under-reporting elsewhere and call for a national population-based registry.",
-    caveats: ["A hospital-based registry: it counts people who reached the centre, about 116 a year on average, and cannot give incidence rates.", "Only the abstract was read."],
+    studyDesign: { eligibility: { scope: "multiple-tumor-types", inclusion: ["Cancer cases recorded in the oncology clinic registry from 1 January 2010 to 31 December 2024."], selectionRisks: ["Access to the centre varies by place of residence."] } },
+    findings: [
+      "The median age at diagnosis was 56 years for men and 48 for women. Examination of tissue from the original tumour was the basis for diagnosis in 459 of 630 male cases and 952 of 1,108 female cases.",
+      "The leading sites in men were liver and bile duct combined (95 cases) and colon and rectum combined (72). In women they were the cervix (455 cases) and breast (177).",
+      "The centre recorded cases from Vientiane and nearby provinces throughout the study. By 2020 to 2024 it also recorded cases from northern provinces that had none on earlier maps.",
+    ],
+    whatItMeans: "A district can be missing from the hospital records even when people there have cancer. The maps show where the centre reached patients. A population registry would be needed to measure how often people across Laos develop cancer.",
+    caveats: [
+      "People living far from the capital may be underrepresented. The study cannot establish whether cancer risk changed as reporting spread.",
+      "Table 2 lists 630 male cases, but the site totals add to 629. The age counts for other and unspecified sites add to 72 while the row total says 71. Some printed percentages also disagree with the counts.",
+      "Tables 1 and 2 differ by one male case in each of the age groups 25 to 29 and 30 to 34. The age distribution here follows Table 1.",
+    ],
+    studyLimitations: [{ kind: "retrospective" }, { kind: "single-centre" }, { kind: "selection-bias", detail: "Only people who reached the National Cancer Center appear in the registry." }],
     institutions: ["national-cancer-center-laos"], cancers: ["cervical", "hcc"],
-    links: [{ label: "BMC Public Health 2026", url: `https://doi.org/${REGISTRY_DOI}` }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/42050476/" }] }),
+    links: [{ label: "BMC Public Health 2026", url: `https://doi.org/${REGISTRY_DOI}` }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/42050476/" }, { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13281576/" }] }),
 ];
 
 export const recordsLA: EntityInput[] = [...institutions, ...papers];

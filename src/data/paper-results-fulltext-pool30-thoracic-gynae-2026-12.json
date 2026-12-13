@@ -1,0 +1,2291 @@
+{
+  "32460997": [
+    {
+      "id": "p30-tg-go-failure",
+      "endpoint": "Treatment failure",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275, eligible participants with low-risk gestational trophoblastic neoplasia",
+      "cohort": "p30-tg-gog-eligible",
+      "analysis": "exploratory",
+      "nAnalysed": 54,
+      "kind": "reported-percentage",
+      "assessment": "First-line treatment",
+      "groups": [
+        {
+          "group": "Pulsed dactinomycin",
+          "numerator": 4,
+          "denominator": 28,
+          "percent": 14.3
+        },
+        {
+          "group": "Multi-day methotrexate",
+          "numerator": 2,
+          "denominator": 26,
+          "percent": 7.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Table 2, disease outcome",
+        "text": "Treatment failure 4 14.3 2 7.7 6"
+      },
+      "context": {
+        "location": "Table 2, survival status",
+        "text": "Alive 28 100.0 26 100.0 54"
+      }
+    },
+    {
+      "id": "p30-tg-go-alive",
+      "endpoint": "Alive at analysis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275, eligible participants with low-risk gestational trophoblastic neoplasia",
+      "cohort": "p30-tg-gog-eligible",
+      "analysis": "exploratory",
+      "nAnalysed": 54,
+      "kind": "reported-percentage",
+      "assessment": "At analysis",
+      "groups": [
+        {
+          "group": "Pulsed dactinomycin",
+          "numerator": 28,
+          "denominator": 28,
+          "percent": 100
+        },
+        {
+          "group": "Multi-day methotrexate",
+          "numerator": 26,
+          "denominator": 26,
+          "percent": 100
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Table 2, disease outcome",
+        "text": "Alive 28 100.0 26 100.0 54"
+      },
+      "context": {
+        "location": "Results, treatment outcomes",
+        "text": "At the time of analysis all patients in this study are alive and 79% and 88% met the criteria for a complete response on the actinomycin-D and methotrexate arms respectively (Table 2)."
+      }
+    },
+    {
+      "id": "p30-tg-go-recurrence",
+      "endpoint": "Recurrence after complete response",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "population": "GOG-0275, eligible participants with low-risk gestational trophoblastic neoplasia",
+      "cohort": "p30-tg-gog-response",
+      "analysis": "exploratory",
+      "nAnalysed": 45,
+      "subgroup": {
+        "definition": "Complete response to assigned treatment",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "At analysis",
+      "groups": [
+        {
+          "group": "Pulsed dactinomycin",
+          "numerator": 2,
+          "denominator": 22,
+          "percent": 9.1
+        },
+        {
+          "group": "Multi-day methotrexate",
+          "numerator": 2,
+          "denominator": 23,
+          "percent": 8.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Table 2, disease outcome",
+        "text": "Recurrence post CR 2 9.1 2 8.7 4"
+      },
+      "context": {
+        "location": "Table 2, complete response",
+        "text": "Complete response (CR) 22 78.6 23 88.5 45"
+      }
+    },
+    {
+      "id": "p30-tg-go-severe",
+      "endpoint": "Grade 3 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275, eligible participants with low-risk gestational trophoblastic neoplasia",
+      "cohort": "p30-tg-gog-eligible",
+      "analysis": "exploratory",
+      "kind": "observed-proportion",
+      "assessment": "During chemotherapy",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Multi-day methotrexate",
+          "numerator": 10,
+          "denominator": 26
+        },
+        {
+          "group": "Pulsed dactinomycin",
+          "numerator": 6,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, adverse events",
+        "text": "Grade 3 adverse event were reported in 16 participants, 10 in the MTX arm and 6 in the ACT-D arm. No grade 4 adverse events were reported."
+      },
+      "context": {
+        "location": "Results, adverse events",
+        "text": "Grade 1 alopecia, defined as “hair loss of <50% of normal for that individual that is not obvious from a distance…” was reported in 7 of 28 ACT-D patients (25%); and 4 of 26 MTX patients, with 1 MTX patient reporting grade 2 alopecia (19%)."
+      }
+    },
+    {
+      "id": "p30-tg-go-mouth",
+      "endpoint": "Mucositis, all grades",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275, eligible participants with low-risk gestational trophoblastic neoplasia",
+      "cohort": "p30-tg-gog-eligible",
+      "analysis": "exploratory",
+      "kind": "comparison-test",
+      "groups": [
+        "Multi-day methotrexate",
+        "Pulsed dactinomycin"
+      ],
+      "referenceGroup": "Pulsed dactinomycin",
+      "direction": "More common with methotrexate",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, adverse events",
+        "text": "Considering all grades of toxicity reveals that mouth sores (mucositis), and eye disorders (mostly related to watering and dry eye) were significantly more common in the MTX arm (p = 0.001 and 0.01 respectively)."
+      }
+    },
+    {
+      "id": "p30-tg-go-eye",
+      "endpoint": "Eye disorders, all grades",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275, eligible participants with low-risk gestational trophoblastic neoplasia",
+      "cohort": "p30-tg-gog-eligible",
+      "analysis": "exploratory",
+      "kind": "comparison-test",
+      "groups": [
+        "Multi-day methotrexate",
+        "Pulsed dactinomycin"
+      ],
+      "referenceGroup": "Pulsed dactinomycin",
+      "direction": "More common with methotrexate",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, adverse events",
+        "text": "Considering all grades of toxicity reveals that mouth sores (mucositis), and eye disorders (mostly related to watering and dry eye) were significantly more common in the MTX arm (p = 0.001 and 0.01 respectively)."
+      }
+    },
+    {
+      "id": "p30-tg-go-fact",
+      "endpoint": "Overall quality of life",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "score-difference",
+      "instrument": "FACT-G",
+      "measureUnit": "points",
+      "timepoint": "Average across assessments",
+      "group": "Multi-day methotrexate",
+      "referenceGroup": "Pulsed dactinomycin",
+      "groupSizes": [
+        {
+          "group": "Multi-day methotrexate",
+          "n": 27
+        },
+        {
+          "group": "Pulsed dactinomycin",
+          "n": 27
+        }
+      ],
+      "difference": 0.95,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -4.7,
+        "upper": 6.6
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "The patients on MTX reported 0.95 (95% CI: −4.7–6.6) points higher on average across the assessment time when compared to those on ACT-D (Supplemental Fig. 1)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    },
+    {
+      "id": "p30-tg-go-fact-time",
+      "endpoint": "Overall quality of life by assessment time",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "interaction-test",
+      "contrast": "Multi-day methotrexate versus pulsed dactinomycin",
+      "modifier": "Assessment time",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.76,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "After adjustment for patient’s age, baseline score, and the country the treatment was administered, the changes of the FACT-G score over assessment time were not significantly different between the two treatment groups (p-value = 0.76 for the interaction between time and treatment groups)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    },
+    {
+      "id": "p30-tg-go-body",
+      "endpoint": "Body image",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "score-difference",
+      "instrument": "FACIT supplemental items",
+      "measureUnit": "points",
+      "timepoint": "Average across assessments",
+      "group": "Multi-day methotrexate",
+      "referenceGroup": "Pulsed dactinomycin",
+      "groupSizes": [
+        {
+          "group": "Multi-day methotrexate",
+          "n": 27
+        },
+        {
+          "group": "Pulsed dactinomycin",
+          "n": 27
+        }
+      ],
+      "difference": 1.1,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.09,
+        "upper": 2.05
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "On average across the assessment time the patients on MTX reported 1.1 points higher (95% CI: 0.09–2.05) on body image, 1.4 points higher (95% CI: 0.4–2.4) on sexual function, and 0.04 points lower (95% CI: −1.1–1.0) on treatment related side effect, when compared to those on ACT-D (Supplemental Fig. 2)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    },
+    {
+      "id": "p30-tg-go-body-time",
+      "endpoint": "Body image by assessment time",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "interaction-test",
+      "contrast": "Multi-day methotrexate versus pulsed dactinomycin",
+      "modifier": "Assessment time",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.9,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "The FACIT supplemental items were grouped into three subscales to evaluate treatment effects on body image, sexual function, treatment related side effects. After adjustment for patient’s age, baseline score, and the country the treatment was administered, the changes of the FACIT supplemental items score over assessment time were not significantly different between the two treatment groups (p = 0.9 for body image, p = 0.1 for side effects, and p = 0.6 for sexual function, for the interaction)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    },
+    {
+      "id": "p30-tg-go-sexual",
+      "endpoint": "Sexual function",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "score-difference",
+      "instrument": "FACIT supplemental items",
+      "measureUnit": "points",
+      "timepoint": "Average across assessments",
+      "group": "Multi-day methotrexate",
+      "referenceGroup": "Pulsed dactinomycin",
+      "groupSizes": [
+        {
+          "group": "Multi-day methotrexate",
+          "n": 27
+        },
+        {
+          "group": "Pulsed dactinomycin",
+          "n": 27
+        }
+      ],
+      "difference": 1.4,
+      "direction": "higher",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 2.4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "On average across the assessment time the patients on MTX reported 1.1 points higher (95% CI: 0.09–2.05) on body image, 1.4 points higher (95% CI: 0.4–2.4) on sexual function, and 0.04 points lower (95% CI: −1.1–1.0) on treatment related side effect, when compared to those on ACT-D (Supplemental Fig. 2)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    },
+    {
+      "id": "p30-tg-go-sexual-time",
+      "endpoint": "Sexual function by assessment time",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "interaction-test",
+      "contrast": "Multi-day methotrexate versus pulsed dactinomycin",
+      "modifier": "Assessment time",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.6,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "The FACIT supplemental items were grouped into three subscales to evaluate treatment effects on body image, sexual function, treatment related side effects. After adjustment for patient’s age, baseline score, and the country the treatment was administered, the changes of the FACIT supplemental items score over assessment time were not significantly different between the two treatment groups (p = 0.9 for body image, p = 0.1 for side effects, and p = 0.6 for sexual function, for the interaction)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    },
+    {
+      "id": "p30-tg-go-effects",
+      "endpoint": "Treatment-related side effects",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "score-difference",
+      "instrument": "FACIT supplemental items",
+      "measureUnit": "points",
+      "timepoint": "Average across assessments",
+      "group": "Multi-day methotrexate",
+      "referenceGroup": "Pulsed dactinomycin",
+      "groupSizes": [
+        {
+          "group": "Multi-day methotrexate",
+          "n": 27
+        },
+        {
+          "group": "Pulsed dactinomycin",
+          "n": 27
+        }
+      ],
+      "difference": 0.04,
+      "direction": "lower",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -1.1,
+        "upper": 1
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "On average across the assessment time the patients on MTX reported 1.1 points higher (95% CI: 0.09–2.05) on body image, 1.4 points higher (95% CI: 0.4–2.4) on sexual function, and 0.04 points lower (95% CI: −1.1–1.0) on treatment related side effect, when compared to those on ACT-D (Supplemental Fig. 2)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    },
+    {
+      "id": "p30-tg-go-effects-time",
+      "endpoint": "Treatment-related side effects by assessment time",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "population": "GOG-0275 participants with evaluable patient-reported outcomes",
+      "cohort": "p30-tg-gog-qol",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "nAnalysed": 54,
+      "kind": "interaction-test",
+      "contrast": "Multi-day methotrexate versus pulsed dactinomycin",
+      "modifier": "Assessment time",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7432963/",
+        "location": "Results, quality of life",
+        "text": "The FACIT supplemental items were grouped into three subscales to evaluate treatment effects on body image, sexual function, treatment related side effects. After adjustment for patient’s age, baseline score, and the country the treatment was administered, the changes of the FACIT supplemental items score over assessment time were not significantly different between the two treatment groups (p = 0.9 for body image, p = 0.1 for side effects, and p = 0.6 for sexual function, for the interaction)."
+      },
+      "context": {
+        "location": "Results, quality of life",
+        "text": "A total of 54 patients (n = 27 for each group) provided evaluable QOL/PRO assessments."
+      }
+    }
+  ],
+  "32716740": [
+    {
+      "id": "p30-tg-av-during",
+      "endpoint": "hCG normalisation during avelumab treatment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 7,
+          "denominator": 15,
+          "percent": 46.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, hCG normalisation",
+        "text": "Seven (46.7%) of 15 patients had hCG normalization during avelumab treatment (Table 2); in these patients, the median number of avelumab cycles received was 9 (range, 6-11)."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-after",
+      "endpoint": "First hCG normalisation after stopping avelumab",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "kind": "reported-percentage",
+      "assessment": "Through follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 1,
+          "denominator": 15,
+          "percent": 6.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, hCG normalisation",
+        "text": "One patient (6.7%) had a normalized hCG level after discontinuing avelumab (9 cycles received)."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-resistant",
+      "endpoint": "hCG did not normalise with avelumab",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "kind": "reported-percentage",
+      "assessment": "Through follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 7,
+          "denominator": 15,
+          "percent": 46.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, hCG normalisation",
+        "text": "In 7 patients (46.7%) whose hCG level was not normalized with avelumab (median number of cycles, 4.5 [range, 2-8])"
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-median",
+      "endpoint": "Resistance-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, resistance",
+        "text": "Median RFS was not reached (95% CI, 1.9 months to not reached), and the 4-month RFS rate was 73.3% (95% CI, 43.6% to 89.0%), with all occurrences of resistance observed within 5 months of treatment (Fig 3)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "RFS was measured from the date of inclusion to the date of resistance to avelumab (as defined earlier). OS was measured from the date of inclusion to the date of death or end of follow-up, whichever occurred first."
+      }
+    },
+    {
+      "id": "p30-tg-av-rfs",
+      "endpoint": "Resistance-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "timeOrigin": "registration",
+      "analysis": "secondary",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 4,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Avelumab",
+          "percent": 73.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.6,
+            "upper": 89
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, resistance",
+        "text": "Median RFS was not reached (95% CI, 1.9 months to not reached), and the 4-month RFS rate was 73.3% (95% CI, 43.6% to 89.0%), with all occurrences of resistance observed within 5 months of treatment (Fig 3)."
+      },
+      "context": {
+        "location": "Methods, outcomes",
+        "text": "RFS was measured from the date of inclusion to the date of resistance to avelumab (as defined earlier). OS was measured from the date of inclusion to the date of death or end of follow-up, whichever occurred first."
+      }
+    },
+    {
+      "id": "p30-tg-av-any",
+      "endpoint": "Grade 1–2 treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 14,
+          "denominator": 15,
+          "percent": 93.3
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "In total, 14 patients (93.3%) had a TRAE of any grade, which were all grade 1 or 2 (Table 3)."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-fatigue",
+      "endpoint": "Treatment-related fatigue",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 5,
+          "denominator": 15,
+          "percent": 33.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "The most common TRAEs (those occurring in ≥ 25% of patients) were fatigue (n = 5 [33.3%]), nausea/vomiting (n = 5 [33.3%]), and infusion-related reaction (n = 4 [26.7%])."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-nausea",
+      "endpoint": "Treatment-related nausea or vomiting",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 5,
+          "denominator": 15,
+          "percent": 33.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "The most common TRAEs (those occurring in ≥ 25% of patients) were fatigue (n = 5 [33.3%]), nausea/vomiting (n = 5 [33.3%]), and infusion-related reaction (n = 4 [26.7%])."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-infusion",
+      "endpoint": "Treatment-related infusion reaction",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 4,
+          "denominator": 15,
+          "percent": 26.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "The most common TRAEs (those occurring in ≥ 25% of patients) were fatigue (n = 5 [33.3%]), nausea/vomiting (n = 5 [33.3%]), and infusion-related reaction (n = 4 [26.7%])."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-serious",
+      "endpoint": "Serious adverse events unrelated to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 2,
+          "denominator": 15,
+          "percent": 13.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "Two patients (13.3%) had a serious AE: grade 2 ovarian cyst (n = 1 [6.7%]) and grade 3 uterine bleeding (n = 1 [6.7%]), which were both unrelated to treatment."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-bleeding",
+      "endpoint": "Grade 3 uterine bleeding unrelated to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 1,
+          "denominator": 15,
+          "percent": 6.7
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "Two patients (13.3%) had a serious AE: grade 2 ovarian cyst (n = 1 [6.7%]) and grade 3 uterine bleeding (n = 1 [6.7%]), which were both unrelated to treatment."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-immune",
+      "endpoint": "Immune-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 3,
+          "denominator": 15,
+          "percent": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "Immune-related AEs of any grade occurred in 3 patients (20.0%): hyperthyroidism (n = 2 [13.3%]) and hypothyroidism (n = 1 [6.7%])."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-hyper",
+      "endpoint": "Immune-related hyperthyroidism",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 2,
+          "denominator": 15,
+          "percent": 13.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "Immune-related AEs of any grade occurred in 3 patients (20.0%): hyperthyroidism (n = 2 [13.3%]) and hypothyroidism (n = 1 [6.7%])."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-av-hypo",
+      "endpoint": "Immune-related hypothyroidism",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TROPHIMMUN cohort A, gestational trophoblastic tumours resistant to single-agent chemotherapy",
+      "cohort": "gtn-you",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Avelumab",
+          "numerator": 1,
+          "denominator": 15,
+          "percent": 6.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7499607/",
+        "location": "Results, safety",
+        "text": "Immune-related AEs of any grade occurred in 3 patients (20.0%): hyperthyroidism (n = 2 [13.3%]) and hypothyroidism (n = 1 [6.7%])."
+      },
+      "context": {
+        "location": "Results, participants",
+        "text": "Between December 2016 and December 2018, 17 patients were screened, of whom 15 were enrolled and received ≥ 1 dose of avelumab (6 and 9 patients in the first and second steps, respectively). All 15 were included in efficacy and safety analyses (Fig 1)."
+      }
+    }
+  ],
+  "36306479": [
+    {
+      "id": "p30-tg-kn-pfs2-50",
+      "endpoint": "Progression-free survival on subsequent treatment (PFS2)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEYNOTE-042, advanced NSCLC with PD-L1 TPS ≥ 50%",
+      "cohort": "p30-tg-kn-50",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "PD-L1 TPS ≥ 50%",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.76
+      },
+      "endpointDefinition": "Exploratory end points included PFS2 (time from random assignment to second/subsequent PD on next-line treatment or death from any cause).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, efficacy",
+        "text": "At data cutoff, hazard ratio (HR, 95% CI; for pembrolizumab v chemotherapy) for PFS2 was 0.64 (0.54 to 0.76) in patients with PD-L1 TPS ≥ 50%, 0.67 (0.58 to 0.78) in patients with TPS ≥ 20%, and 0.74 (0.65 to 0.83) in patients with TPS ≥ 1% (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-pfs2-20",
+      "endpoint": "Progression-free survival on subsequent treatment (PFS2)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEYNOTE-042, advanced NSCLC with PD-L1 TPS ≥ 20%",
+      "cohort": "p30-tg-kn-20",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "PD-L1 TPS ≥ 20%",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.58,
+        "upper": 0.78
+      },
+      "endpointDefinition": "Exploratory end points included PFS2 (time from random assignment to second/subsequent PD on next-line treatment or death from any cause).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, efficacy",
+        "text": "At data cutoff, hazard ratio (HR, 95% CI; for pembrolizumab v chemotherapy) for PFS2 was 0.64 (0.54 to 0.76) in patients with PD-L1 TPS ≥ 50%, 0.67 (0.58 to 0.78) in patients with TPS ≥ 20%, and 0.74 (0.65 to 0.83) in patients with TPS ≥ 1% (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-pfs2-1",
+      "endpoint": "Progression-free survival on subsequent treatment (PFS2)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEYNOTE-042, advanced NSCLC with PD-L1 TPS ≥ 1%",
+      "cohort": "p30-tg-kn",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.83
+      },
+      "endpointDefinition": "Exploratory end points included PFS2 (time from random assignment to second/subsequent PD on next-line treatment or death from any cause).",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, efficacy",
+        "text": "At data cutoff, hazard ratio (HR, 95% CI; for pembrolizumab v chemotherapy) for PFS2 was 0.64 (0.54 to 0.76) in patients with PD-L1 TPS ≥ 50%, 0.67 (0.58 to 0.78) in patients with TPS ≥ 20%, and 0.74 (0.65 to 0.83) in patients with TPS ≥ 1% (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "KEYNOTE-042, advanced NSCLC with PD-L1 TPS 1%–49%",
+      "cohort": "p30-tg-kn-low",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "PD-L1 TPS 1%–49%",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 1.04
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, exploratory survival analysis",
+        "text": "In an exploratory analysis of patients with PD-L1 TPS 1%-49%, HR for OS for pembrolizumab versus chemotherapy was 0.88 (95% CI, 0.75 to 1.04). The estimated 5-year OS rates were 11.9% and 7.4% in the pembrolizumab and chemotherapy groups, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-five",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "KEYNOTE-042, advanced NSCLC with PD-L1 TPS 1%–49%",
+      "cohort": "p30-tg-kn-low",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "PD-L1 TPS 1%–49%",
+        "formedAt": "before-randomization"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 11.9
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 7.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, exploratory survival analysis",
+        "text": "In an exploratory analysis of patients with PD-L1 TPS 1%-49%, HR for OS for pembrolizumab versus chemotherapy was 0.88 (95% CI, 0.75 to 1.04). The estimated 5-year OS rates were 11.9% and 7.4% in the pembrolizumab and chemotherapy groups, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-related",
+      "endpoint": "Treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "KEYNOTE-042, advanced NSCLC with PD-L1 TPS ≥ 1%",
+      "cohort": "p30-tg-kn-treated",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 63.8
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 90.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, safety",
+        "text": "In the as-treated population (PD-L1 TPS ≥ 1%), incidence of treatment-related adverse events (AEs) was 63.8% in the pembrolizumab group and 90.2% in the chemotherapy group (Data Supplement). There were no new fatal treatment-related AEs in either treatment group; all were previously reported.1 Immune-mediated AEs and infusion reactions occurred in 27.5% and 7.6% of patients in the pembrolizumab and chemotherapy groups, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-immune",
+      "endpoint": "Immune-mediated adverse events and infusion reactions",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "KEYNOTE-042, advanced NSCLC with PD-L1 TPS ≥ 1%",
+      "cohort": "p30-tg-kn-treated",
+      "analysis": "secondary",
+      "analysisSet": "as-treated",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 27.5
+        },
+        {
+          "group": "Chemotherapy",
+          "percent": 7.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, safety",
+        "text": "In the as-treated population (PD-L1 TPS ≥ 1%), incidence of treatment-related adverse events (AEs) was 63.8% in the pembrolizumab group and 90.2% in the chemotherapy group (Data Supplement). There were no new fatal treatment-related AEs in either treatment group; all were previously reported.1 Immune-mediated AEs and infusion reactions occurred in 27.5% and 7.6% of patients in the pembrolizumab and chemotherapy groups, respectively (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-response",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "KEYNOTE-042, participants who completed 35 cycles of pembrolizumab",
+      "cohort": "p30-tg-kn-full",
+      "nAnalysed": 102,
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Completed 35 cycles of pembrolizumab",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "By data cutoff",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "denominator": 102,
+          "percent": 84.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, completed treatment",
+        "text": "Among patients randomly assigned to the pembrolizumab group, 102 (16.0%) with PD-L1 TPS ≥ 1% completed 35 cycles of treatment (Table 1). Objective response rate was 84.3% (Table 2)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    },
+    {
+      "id": "p30-tg-kn-post",
+      "endpoint": "Overall survival after completing treatment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "KEYNOTE-042, participants who completed 35 cycles of pembrolizumab",
+      "cohort": "p30-tg-kn-full",
+      "nAnalysed": 102,
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Completed 35 cycles of pembrolizumab",
+        "formedAt": "after-randomization"
+      },
+      "kind": "landmark-rate",
+      "timeOrigin": "post-treatment",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 61.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, completed treatment",
+        "text": "Median OS from the time of completing 35 cycles was not reached. The estimated 4-year OS rate after completion of 35 cycles (ie, approximately 6 years after random assignment) was 61.8%."
+      },
+      "context": {
+        "location": "Results, completion of pembrolizumab",
+        "text": "Among patients randomly assigned to the pembrolizumab group, 102 (16.0%) with PD-L1 TPS ≥ 1% completed 35 cycles of treatment (Table 1)."
+      }
+    },
+    {
+      "id": "p30-tg-kn-any",
+      "endpoint": "Treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "KEYNOTE-042, participants who completed 35 cycles of pembrolizumab",
+      "cohort": "p30-tg-kn-full",
+      "nAnalysed": 102,
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Completed 35 cycles of pembrolizumab",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "denominator": 102,
+          "percent": 81.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, completed treatment",
+        "text": "Treatment-related AEs occurred in 81.4% of patients, with grade 3-5 events in 11.8%. Immune-mediated AEs and infusion reactions occurred in 40.2% of patients. Grade 3 events occurred in 5.9% (colitis, n = 3; severe skin reaction, n = 2; hypophysitis, n = 1); none were of grade 4 or 5 severity."
+      },
+      "context": {
+        "location": "Results, completion of pembrolizumab",
+        "text": "Among patients randomly assigned to the pembrolizumab group, 102 (16.0%) with PD-L1 TPS ≥ 1% completed 35 cycles of treatment (Table 1)."
+      }
+    },
+    {
+      "id": "p30-tg-kn-severe",
+      "endpoint": "Grade 3–5 treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "KEYNOTE-042, participants who completed 35 cycles of pembrolizumab",
+      "cohort": "p30-tg-kn-full",
+      "nAnalysed": 102,
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Completed 35 cycles of pembrolizumab",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "denominator": 102,
+          "percent": 11.8
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, completed treatment",
+        "text": "Treatment-related AEs occurred in 81.4% of patients, with grade 3-5 events in 11.8%. Immune-mediated AEs and infusion reactions occurred in 40.2% of patients. Grade 3 events occurred in 5.9% (colitis, n = 3; severe skin reaction, n = 2; hypophysitis, n = 1); none were of grade 4 or 5 severity."
+      },
+      "context": {
+        "location": "Results, completion of pembrolizumab",
+        "text": "Among patients randomly assigned to the pembrolizumab group, 102 (16.0%) with PD-L1 TPS ≥ 1% completed 35 cycles of treatment (Table 1)."
+      }
+    },
+    {
+      "id": "p30-tg-kn-irae",
+      "endpoint": "Immune-mediated adverse events and infusion reactions",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "KEYNOTE-042, participants who completed 35 cycles of pembrolizumab",
+      "cohort": "p30-tg-kn-full",
+      "nAnalysed": 102,
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Completed 35 cycles of pembrolizumab",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "denominator": 102,
+          "percent": 40.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, completed treatment",
+        "text": "Treatment-related AEs occurred in 81.4% of patients, with grade 3-5 events in 11.8%. Immune-mediated AEs and infusion reactions occurred in 40.2% of patients. Grade 3 events occurred in 5.9% (colitis, n = 3; severe skin reaction, n = 2; hypophysitis, n = 1); none were of grade 4 or 5 severity."
+      },
+      "context": {
+        "location": "Results, completion of pembrolizumab",
+        "text": "Among patients randomly assigned to the pembrolizumab group, 102 (16.0%) with PD-L1 TPS ≥ 1% completed 35 cycles of treatment (Table 1)."
+      }
+    },
+    {
+      "id": "p30-tg-kn-severe-immune",
+      "endpoint": "Grade 3 immune-mediated adverse events and infusion reactions",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "KEYNOTE-042, participants who completed 35 cycles of pembrolizumab",
+      "cohort": "p30-tg-kn-full",
+      "nAnalysed": 102,
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Completed 35 cycles of pembrolizumab",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "denominator": 102,
+          "percent": 5.9
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, completed treatment",
+        "text": "Treatment-related AEs occurred in 81.4% of patients, with grade 3-5 events in 11.8%. Immune-mediated AEs and infusion reactions occurred in 40.2% of patients. Grade 3 events occurred in 5.9% (colitis, n = 3; severe skin reaction, n = 2; hypophysitis, n = 1); none were of grade 4 or 5 severity."
+      },
+      "context": {
+        "location": "Results, completion of pembrolizumab",
+        "text": "Among patients randomly assigned to the pembrolizumab group, 102 (16.0%) with PD-L1 TPS ≥ 1% completed 35 cycles of treatment (Table 1)."
+      }
+    },
+    {
+      "id": "p30-tg-kn-retreat",
+      "endpoint": "Partial response to second-course pembrolizumab",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "cohort": "p30-tg-kn-second",
+      "nAnalysed": 33,
+      "population": "KEYNOTE-042, participants receiving a second course of pembrolizumab",
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Received a second course after progression",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "During second course",
+      "groups": [
+        {
+          "group": "Second-course pembrolizumab",
+          "numerator": 5,
+          "denominator": 33,
+          "percent": 15.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082298/",
+        "location": "Results, second course",
+        "text": "Upon assessment of PD, 33 eligible patients received second-course pembrolizumab (Data Supplement). Median time from random assignment to database cutoff was 63.7 (range, 52.0-75.2) months. Five patients (15.2%) had PR and 20 (60.6%) had SD, for a disease control rate of 75.8% (Data Supplement)."
+      },
+      "context": {
+        "location": "Methods, assessments",
+        "text": "PD-L1 expression was assessed centrally using PD-L1 IHC 22C3 pharmDx (Agilent Technologies, Carpinteria, CA). No alpha was assigned to this analysis and no adjustments made for multiplicity."
+      }
+    }
+  ],
+  "38822758": [
+    {
+      "id": "p30-tg-tr-naive-orr",
+      "endpoint": "Confirmed objective response by independent review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, no previous ROS1 inhibitor",
+      "cohort": "p30-tg-tr-naive",
+      "analysis": "primary",
+      "nAnalysed": 106,
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "Confirmed response during follow-up",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 96,
+          "denominator": 106,
+          "percent": 90.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 83.33,
+            "upper": 95.38
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, response-evaluable patients",
+        "text": "Among 106 TKI-naїve patients, IRC-assessed cORR was 90.6% (95% CI, 83.33 to 95.38) with four (3.8%) patients achieving CR and 92 (86.8%) achieving PR (Table 2; Figs 2A and 2C)."
+      },
+      "context": {
+        "location": "Table 2, objective response",
+        "text": "ORR (CR + PR), No. (%) 96 (90.6) 34 (51.5)"
+      }
+    },
+    {
+      "id": "p30-tg-tr-naive-median",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, no previous ROS1 inhibitor",
+      "cohort": "p30-tg-tr-naive",
+      "analysis": "secondary",
+      "nAnalysed": 106,
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "median": "not-reached"
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, response-evaluable patients",
+        "text": "With a median follow-up of 22.1 months and 23.5 months, neither median DOR (Fig 2E) or median PFS (Fig 2F) were reached; the 24-month DOR and PFS were 78.6% (95% CI, 66.86 to 86.56) and 70.5% (95% CI, 59.17 to 79.16), respectively."
+      },
+      "context": {
+        "location": "Results, response-evaluable patients",
+        "text": "Among 106 TKI-naїve patients, IRC-assessed cORR was 90.6% (95% CI, 83.33 to 95.38) with four (3.8%) patients achieving CR and 92 (86.8%) achieving PR (Table 2; Figs 2A and 2C)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-naive-pfs",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, no previous ROS1 inhibitor",
+      "cohort": "p30-tg-tr-naive",
+      "analysis": "secondary",
+      "nAnalysed": 106,
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "percent": 70.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 59.17,
+            "upper": 79.16
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, response-evaluable patients",
+        "text": "With a median follow-up of 22.1 months and 23.5 months, neither median DOR (Fig 2E) or median PFS (Fig 2F) were reached; the 24-month DOR and PFS were 78.6% (95% CI, 66.86 to 86.56) and 70.5% (95% CI, 59.17 to 79.16), respectively."
+      },
+      "context": {
+        "location": "Results, response-evaluable patients",
+        "text": "Among 106 TKI-naїve patients, IRC-assessed cORR was 90.6% (95% CI, 83.33 to 95.38) with four (3.8%) patients achieving CR and 92 (86.8%) achieving PR (Table 2; Figs 2A and 2C)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-naive-brain",
+      "endpoint": "Intracranial objective response by independent review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, no previous ROS1 inhibitor",
+      "cohort": "p30-tg-tr-naive-brain",
+      "analysis": "secondary",
+      "nAnalysed": 8,
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Measurable brain metastases at baseline",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Measurable brain lesions at baseline, assessed during treatment",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 7,
+          "denominator": 8,
+          "percent": 87.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 47.35,
+            "upper": 99.68
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, measurable brain metastases",
+        "text": "In eight TKI-naїve patients with measurable baseline brain metastases (Table 2; Fig 2I), IRC-assessed intracranial cORR was 87.5% (95% CI, 47.35 to 99.68) with seven (87.5%) patients achieving PR, and the intracranial DCR was 100.0% (95% CI, 63.06 to 100.00)."
+      },
+      "context": {
+        "location": "Table 2, intracranial objective response",
+        "text": "ORR (CR + PR), No. (%) 7 (87.5) 11 (73.3)"
+      }
+    },
+    {
+      "id": "p30-tg-tr-prior-orr",
+      "endpoint": "Confirmed objective response by independent review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, previously treated with crizotinib",
+      "cohort": "p30-tg-tr-prior",
+      "analysis": "primary",
+      "nAnalysed": 66,
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "Confirmed response during follow-up",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 34,
+          "denominator": 66,
+          "percent": 51.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38.88,
+            "upper": 64.01
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, response-evaluable patients",
+        "text": "Among 66 crizotinib-pretreated patients, IRC-assessed cORR was 51.5% (95% CI, 38.88 to 64.01) with 34 (51.5%) patients achieving PR (Table 2; Figs 2B and 2D)."
+      },
+      "context": {
+        "location": "Table 2, objective response",
+        "text": "ORR (CR + PR), No. (%) 96 (90.6) 34 (51.5)"
+      }
+    },
+    {
+      "id": "p30-tg-tr-prior-median",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, previously treated with crizotinib",
+      "cohort": "p30-tg-tr-prior",
+      "analysis": "secondary",
+      "nAnalysed": 66,
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "median": 7.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.52,
+            "upper": 11.96
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, response-evaluable patients",
+        "text": "With 8.4 months and 9.7 months of follow-up, the median DOR was 10.6 months (95% CI, 6.31 to not reached [NR]; Fig 2G), and the median PFS was 7.6 months (95% CI, 5.52 to 11.96; Fig 2H). The 9-month DOR and PFS rates were 69.8% (95% CI, 47.94 to 83.84) and 47.4% (95% CI, 33.50 to 60.02), respectively."
+      },
+      "context": {
+        "location": "Results, response-evaluable patients",
+        "text": "Among 66 crizotinib-pretreated patients, IRC-assessed cORR was 51.5% (95% CI, 38.88 to 64.01) with 34 (51.5%) patients achieving PR (Table 2; Figs 2B and 2D)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-prior-pfs",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, previously treated with crizotinib",
+      "cohort": "p30-tg-tr-prior",
+      "analysis": "secondary",
+      "nAnalysed": 66,
+      "analysisSet": "evaluable",
+      "timeOrigin": "start-of-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "percent": 47.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 33.5,
+            "upper": 60.02
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, response-evaluable patients",
+        "text": "With 8.4 months and 9.7 months of follow-up, the median DOR was 10.6 months (95% CI, 6.31 to not reached [NR]; Fig 2G), and the median PFS was 7.6 months (95% CI, 5.52 to 11.96; Fig 2H). The 9-month DOR and PFS rates were 69.8% (95% CI, 47.94 to 83.84) and 47.4% (95% CI, 33.50 to 60.02), respectively."
+      },
+      "context": {
+        "location": "Results, response-evaluable patients",
+        "text": "Among 66 crizotinib-pretreated patients, IRC-assessed cORR was 51.5% (95% CI, 38.88 to 64.01) with 34 (51.5%) patients achieving PR (Table 2; Figs 2B and 2D)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-prior-brain",
+      "endpoint": "Intracranial objective response by independent review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC, previously treated with crizotinib",
+      "cohort": "p30-tg-tr-prior-brain",
+      "analysis": "secondary",
+      "nAnalysed": 15,
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Measurable brain metastases at baseline",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Measurable brain lesions at baseline, assessed during treatment",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 11,
+          "denominator": 15,
+          "percent": 73.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 44.9,
+            "upper": 92.21
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, measurable brain metastases",
+        "text": "In 15 crizotinib-pretreated patients with measurable baseline brain metastases (Table 2; Fig 2I), intracranial cORR was 73.3% (95% CI, 44.90 to 92.21) with 11 (73.3%) patients achieving PR, and the intracranial DCR was 93.3% (95% CI, 68.05 to 99.83)."
+      },
+      "context": {
+        "location": "Table 2, intracranial objective response",
+        "text": "ORR (CR + PR), No. (%) 7 (87.5) 11 (73.3)"
+      }
+    },
+    {
+      "id": "p30-tg-tr-mut",
+      "endpoint": "Objective response by resistance mutation status",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, previously treated with crizotinib and rebiopsied",
+      "cohort": "p30-tg-tr-mut",
+      "nAnalysed": 15,
+      "subgroup": {
+        "definition": "Acquired ROS1 resistance mutation",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Response after crizotinib",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 9,
+          "denominator": 15,
+          "percent": 60,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32.29,
+            "upper": 83.66
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, translational analyses",
+        "text": "The ORR in patients with G2032R mutations was 66.7% (8/12 patients; 95% CI, 34.89 to 90.08), 60.0% (9/15) for ROS1-acquired resistance mutations and 38.5% (5/13; 95% CI, 13.86 to 68.42) for those without ROS1-acquired resistance mutations (Table 3)."
+      },
+      "context": {
+        "location": "Table 3, acquired resistance",
+        "text": "60.0 (32.29 to 83.66)"
+      }
+    },
+    {
+      "id": "p30-tg-tr-wild",
+      "endpoint": "Objective response by resistance mutation status",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, previously treated with crizotinib and rebiopsied",
+      "cohort": "p30-tg-tr-wild",
+      "nAnalysed": 13,
+      "subgroup": {
+        "definition": "No acquired ROS1 resistance mutation detected",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Response after crizotinib",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 5,
+          "denominator": 13,
+          "percent": 38.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.86,
+            "upper": 68.42
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, translational analyses",
+        "text": "The ORR in patients with G2032R mutations was 66.7% (8/12 patients; 95% CI, 34.89 to 90.08), 60.0% (9/15) for ROS1-acquired resistance mutations and 38.5% (5/13; 95% CI, 13.86 to 68.42) for those without ROS1-acquired resistance mutations (Table 3)."
+      },
+      "context": {
+        "location": "Results, translational analyses",
+        "text": "Among crizotinib-pretreated patients, 28 patients had a fresh tumor biopsy collected after treatment failure with crizotinib and before treatment with taletrectinib. Tissue-based NGS detected ROS1 rearrangements for all 28 rebiopsy samples; 21 patients were concurrently tested by liquid-based NGS. ROS1 resistance mutations were detected by either tissue or liquid NGS in 53.6% (15/28) of crizotinib-pretreated patients."
+      }
+    },
+    {
+      "id": "p30-tg-tr-g2032r",
+      "endpoint": "Objective response by resistance mutation status",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, previously treated with crizotinib and rebiopsied",
+      "cohort": "p30-tg-tr-g2032r",
+      "nAnalysed": 12,
+      "subgroup": {
+        "definition": "G2032R mutation",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Response after crizotinib",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 8,
+          "denominator": 12,
+          "percent": 66.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34.89,
+            "upper": 90.08
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, translational analyses",
+        "text": "The ORR in patients with G2032R mutations was 66.7% (8/12 patients; 95% CI, 34.89 to 90.08), 60.0% (9/15) for ROS1-acquired resistance mutations and 38.5% (5/13; 95% CI, 13.86 to 68.42) for those without ROS1-acquired resistance mutations (Table 3)."
+      },
+      "context": {
+        "location": "Results, translational analyses",
+        "text": "Among crizotinib-pretreated patients, 28 patients had a fresh tumor biopsy collected after treatment failure with crizotinib and before treatment with taletrectinib. Tissue-based NGS detected ROS1 rearrangements for all 28 rebiopsy samples; 21 patients were concurrently tested by liquid-based NGS. ROS1 resistance mutations were detected by either tissue or liquid NGS in 53.6% (15/28) of crizotinib-pretreated patients."
+      }
+    },
+    {
+      "id": "p30-tg-tr-ast",
+      "endpoint": "Increased AST",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 132,
+          "denominator": 173,
+          "percent": 76.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "The most common TEAEs were increased AST (n = 132, 76.3%), diarrhea (n = 121, 69.9%), increased ALT (n = 117, 67.6%), vomiting (n = 92, 53.2%), and anemia (n = 85, 49.1%; Table 4); most of these events were grade 1 and 2."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-alt",
+      "endpoint": "Increased ALT",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 117,
+          "denominator": 173,
+          "percent": 67.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "The most common TEAEs were increased AST (n = 132, 76.3%), diarrhea (n = 121, 69.9%), increased ALT (n = 117, 67.6%), vomiting (n = 92, 53.2%), and anemia (n = 85, 49.1%; Table 4); most of these events were grade 1 and 2."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-diarrhoea",
+      "endpoint": "Diarrhoea",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 121,
+          "denominator": 173,
+          "percent": 69.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "The most common TEAEs were increased AST (n = 132, 76.3%), diarrhea (n = 121, 69.9%), increased ALT (n = 117, 67.6%), vomiting (n = 92, 53.2%), and anemia (n = 85, 49.1%; Table 4); most of these events were grade 1 and 2."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-vomiting",
+      "endpoint": "Vomiting",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 92,
+          "denominator": 173,
+          "percent": 53.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "The most common TEAEs were increased AST (n = 132, 76.3%), diarrhea (n = 121, 69.9%), increased ALT (n = 117, 67.6%), vomiting (n = 92, 53.2%), and anemia (n = 85, 49.1%; Table 4); most of these events were grade 1 and 2."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-anaemia",
+      "endpoint": "Anaemia",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 85,
+          "denominator": 173,
+          "percent": 49.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "The most common TEAEs were increased AST (n = 132, 76.3%), diarrhea (n = 121, 69.9%), increased ALT (n = 117, 67.6%), vomiting (n = 92, 53.2%), and anemia (n = 85, 49.1%; Table 4); most of these events were grade 1 and 2."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-dizziness",
+      "endpoint": "Dizziness",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "denominator": 173,
+          "percent": 23.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "Neurologic TEAEs reported in ≥5% of patients were dizziness (23.1%), dysgeusia (10.4%), headache (8.7%), and hypesthesia (7.5%), and most were grade 1 (88%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-taste",
+      "endpoint": "Altered taste",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "denominator": 173,
+          "percent": 10.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "Neurologic TEAEs reported in ≥5% of patients were dizziness (23.1%), dysgeusia (10.4%), headache (8.7%), and hypesthesia (7.5%), and most were grade 1 (88%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-dose",
+      "endpoint": "Adverse events leading to dose reduction",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 33,
+          "denominator": 173,
+          "percent": 19.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "TEAEs leading to dose reduction were reported in 33 (19.1%) patients, with the most common being abnormal hepatic function (4.0%), increased AST (2.9%), and diarrhea (2.9%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-stop",
+      "endpoint": "Adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 9,
+          "denominator": 173,
+          "percent": 5.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "TEAEs leading to treatment discontinuation were reported in nine (5.2%) patients, with the most common being abnormal hepatic function (1.2%) and interstitial lung disease (1.2%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-severe",
+      "endpoint": "Grade 3–4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 76,
+          "denominator": 173,
+          "percent": 43.9
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "Grade 3-4 TEAEs occurred in 76 (43.9%) patients; the most common (≥5%) were increased AST (8.1%), decreased neutrophil count (5.8%), and increased ALT (5.2%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-ast-severe",
+      "endpoint": "Grade 3–4 increased AST",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "denominator": 173,
+          "percent": 8.1
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "Grade 3-4 TEAEs occurred in 76 (43.9%) patients; the most common (≥5%) were increased AST (8.1%), decreased neutrophil count (5.8%), and increased ALT (5.2%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-neutrophils",
+      "endpoint": "Grade 3–4 decreased neutrophil count",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "denominator": 173,
+          "percent": 5.8
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "Grade 3-4 TEAEs occurred in 76 (43.9%) patients; the most common (≥5%) were increased AST (8.1%), decreased neutrophil count (5.8%), and increased ALT (5.2%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-alt-severe",
+      "endpoint": "Grade 3–4 increased ALT",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "reported-percentage",
+      "assessment": "Treatment-emergent",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "denominator": 173,
+          "percent": 5.2
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "Grade 3-4 TEAEs occurred in 76 (43.9%) patients; the most common (≥5%) were increased AST (8.1%), decreased neutrophil count (5.8%), and increased ALT (5.2%)."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    },
+    {
+      "id": "p30-tg-tr-fatal",
+      "endpoint": "Fatal adverse events attributed to treatment by investigators",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "TRUST-I, advanced ROS1-positive NSCLC",
+      "cohort": "p30-tg-tr",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 173,
+      "kind": "observed-proportion",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Taletrectinib",
+          "numerator": 3,
+          "denominator": 173
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272140/",
+        "location": "Results, safety",
+        "text": "Three patients experienced a treatment-related AE per investigator leading to death: two TKI-naїve patients (one hepatic failure, one pneumonia) and one crizotinib-pretreated patient (hepatic function abnormal). The hepatic failure-related death was not considered drug-related by sponsor because more than five half-lives elapsed before the occurrence and alternative potential etiologies involving concomitant medications were deemed more likely to be the cause."
+      },
+      "context": {
+        "location": "Results, patient characteristics",
+        "text": "As of November 29, 2023, 173 Chinese patients (106 TKI naїve; 67 crizotinib-pretreated) received taletrectinib (Fig 1)."
+      }
+    }
+  ]
+}

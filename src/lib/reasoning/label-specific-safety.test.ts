@@ -11,8 +11,14 @@ const obstruction = { urinaryOutflowObstruction: "present" };
 const surgery = { daysSinceMajorSurgery: 10, woundHealing: "healed" };
 const bleeding = { recentHemoptysisMl: 5 };
 const effusion = { thirdSpaceFluid: "significant-pleural-effusion" };
-const allRisks = { ...cmt, ...obstruction, ...surgery, ...bleeding, ...effusion };
-const allDrugs = ["vincristine", "ifosfamide", "bevacizumab", "methotrexate"];
+const uti = { activeUTI: "present" };
+const steroids = { immunosuppression: "high-dose-corticosteroids" };
+const catheter = { daysSinceTraumaticCatheterization: 2 };
+const infarction = { daysSinceMyocardialInfarction: 7 };
+const lowPotassium = { potassiumMmolL: 2.7 };
+const allRisks = { ...cmt, ...obstruction, ...surgery, ...bleeding, ...effusion, ...uti, ...steroids, ...catheter, ...infarction, ...lowPotassium };
+const allDrugs = ["vincristine", "ifosfamide", "bevacizumab", "methotrexate",
+  "bcg-intravesical", "cyclophosphamide", "doxorubicin", "nilotinib", "ribociclib"];
 const bev = (atoms: AtomicValues) => labelSpecificSafetyAlerts("mcrc-doublet-bev", ["bevacizumab"], atoms);
 
 // Use the actual expanded options on both sides, including optional trial backbones.
@@ -38,7 +44,21 @@ describe("label-specific safety on expanded regimens", () => {
       severity: "hold", reason: /haemoptysis.*2\.5 mL.*red blood/i, source: "939b5d1f-9fb2-4499-80ef-0607aa6b114e" },
     { id: "pcnsl-mtx", atoms: effusion, control: { thirdSpaceFluid: "none" }, drug: "methotrexate",
       severity: "hold", reason: /drain.*third-space.*effusion/i, source: "b080eb92-fc72-4ce6-a7ab-3f9ce2415526" },
-  ])("$id responds to $atoms and stays silent on its v14 control", ({ id, atoms, control, drug, severity, reason, source }) => {
+    { id: "nmibc-long", atoms: uti, control: { activeUTI: "absent" }, drug: "bcg-intravesical",
+      severity: "hold", reason: /postpone.*urinary tract infection.*resolved/i, source: "c9b74876-e665-442b-87ad-b7333bc9a67a" },
+    { id: "nmibc-long", atoms: steroids, control: { immunosuppression: "none" }, drug: "bcg-intravesical",
+      severity: "contraindicated", reason: /immunosuppression.*corticosteroids/i, source: "c9b74876-e665-442b-87ad-b7333bc9a67a" },
+    { id: "nmibc-long", atoms: catheter, control: { daysSinceTraumaticCatheterization: 21 }, drug: "bcg-intravesical",
+      severity: "hold", reason: /hold.*traumatic catheter.*7 to 14 days/i, source: "c9b74876-e665-442b-87ad-b7333bc9a67a" },
+    { id: "dlbcl-r-chop", atoms: obstruction, control: { urinaryOutflowObstruction: "absent" }, drug: "cyclophosphamide",
+      severity: "contraindicated", reason: /urinary outflow obstruction/i, source: "1de02105-9c5b-4d11-bddf-bf8450d88b78" },
+    { id: "dlbcl-r-chop", atoms: infarction, control: { daysSinceMyocardialInfarction: 365 }, drug: "doxorubicin",
+      severity: "contraindicated", reason: /myocardial infarction.*4 to 6 weeks/i, source: "d928625e-c1ef-4f25-8d25-764c8c6aab67" },
+    { id: "cml-nilotinib", atoms: lowPotassium, control: { potassiumMmolL: 4.2 }, drug: "nilotinib",
+      severity: "contraindicated", reason: /low blood potassium/i, source: "6093952a-5248-45cb-ad17-33716a411146" },
+    { id: "opt-hrpos-ribociclib", atoms: lowPotassium, control: { potassiumMmolL: 4.2 }, drug: "ribociclib",
+      severity: "hold", reason: /hold.*low blood potassium/i, source: "aaeaef94-f3f5-4367-8ea2-b181d7be2da8" },
+  ])("$id responds to $atoms and stays silent on its control", ({ id, atoms, control, drug, severity, reason, source }) => {
     expect(evaluate(id, control)).toEqual([]);
     expect(evaluate(id, {})).toEqual([]);
     const alerts = evaluate(id, atoms);
@@ -48,18 +68,18 @@ describe("label-specific safety on expanded regimens", () => {
       option: id, kind: "contraindication", drugs: [drug], severity, dimension, values: [String(value)],
       deferredToModel: false, detail: expect.stringMatching(reason), basis: expect.stringContaining("DailyMed setid " + source),
     });
-    expect(alerts[0].detail.toLowerCase()).toContain(drug);
+    expect(alerts[0].detail.toLowerCase()).toContain(drug.replaceAll("-", " "));
     if (severity === "contraindicated") expect(alerts[0].detail).toMatch(/contraindicated/i);
     if (drug === "ifosfamide") expect(alerts[0].gate + alerts[0].detail).not.toMatch(/mesna|renal/i);
   });
 
   it.each([
-    ["gtn-primary-ema-co", "vincristine", "methotrexate"],
-    ["all-blina-consolidation", "vincristine", "methotrexate"],
-    ["bone-sarcoma-mapie", "ifosfamide", "methotrexate"],
-  ])("retains independent blocks on %s", (id, contraindicated, held) => {
+    ["gtn-primary-ema-co", "vincristine", "cyclophosphamide"],
+    ["all-blina-consolidation", "vincristine", "cyclophosphamide"],
+    ["bone-sarcoma-mapie", "ifosfamide", "doxorubicin"],
+  ])("retains independent blocks on %s", (id, first, second) => {
     expect(evaluate(id, allRisks).map(a => [a.drugs, a.severity])).toEqual([
-      [[contraindicated], "contraindicated"], [[held], "hold"],
+      [[first], "contraindicated"], [["methotrexate"], "hold"], [[second], "contraindicated"],
     ]);
   });
 
@@ -84,6 +104,27 @@ describe("label-specific safety on expanded regimens", () => {
   it("warns only for the affected alternatives in cervical cancer and relapsed ALL", () => {
     expect(evaluate("gyn-cervical-pembrolizumab", surgery)).toMatchObject([{ severity: "warning", drugs: ["bevacizumab"] }]);
     expect(evaluate("all-chemo-relapse", effusion)).toMatchObject([{ severity: "warning", drugs: ["methotrexate"] }]);
+  });
+});
+
+describe("intravesical BCG, doxorubicin and QT risk boundaries", () => {
+  it("retains both BCG holds alongside the contraindication", () => {
+    expect(evaluate("nmibc-long", { ...uti, ...catheter, immunosuppression: "severe" }).map(a => [a.dimension, a.severity])).toEqual([
+      ["activeUTI", "hold"], ["immunosuppression", "contraindicated"], ["daysSinceTraumaticCatheterization", "hold"],
+    ]);
+  });
+  it.each([
+    { id: "nmibc-long", atom: "daysSinceTraumaticCatheterization", days: 14 },
+    { id: "dlbcl-r-chop", atom: "daysSinceMyocardialInfarction", days: 42 },
+  ])("uses the upper end of the $atom interval", ({ id, atom, days }) => {
+    for (const value of [0, days - 0.1, String(days - 1)]) expect(evaluate(id, { [atom]: value })).toHaveLength(1);
+    for (const value of [days, String(days), -1, " ", NaN]) expect(evaluate(id, { [atom]: value })).toEqual([]);
+  });
+  it.each(["cml-nilotinib", "opt-hrpos-ribociclib"])("checks potassium below 3.5 mmol/L on %s", id => {
+    for (const potassiumMmolL of [3.49, " 3.4 "]) {
+      expect(evaluate(id, { potassiumMmolL })).toMatchObject([{ basis: expect.stringContaining("Merck Manual") }]);
+    }
+    for (const potassiumMmolL of [3.5, "3.50", -1, "", "unknown", NaN]) expect(evaluate(id, { potassiumMmolL })).toEqual([]);
   });
 });
 
@@ -117,13 +158,13 @@ describe("Avastin boundaries", () => {
 });
 
 describe("label rule contract", () => {
-  it("requires a specific positive fact and the exact systemic drug id", () => {
+  it("requires a specific positive fact and the exact drug id", () => {
     expect(labelSpecificSafetyAlerts("empty", allDrugs)).toEqual([]);
     expect(labelSpecificSafetyAlerts("unknown", allDrugs, {
       charcotMarieTooth: "axonal", urinaryOutflowObstruction: "unknown", thirdSpaceFluid: "small-pleural-effusion", woundHealing: "unknown",
     })).toEqual([]);
     expect(labelSpecificSafetyAlerts("none", [], allRisks)).toEqual([]);
-    expect(labelSpecificSafetyAlerts("other", ["vinblastine", "cyclophosphamide", "ramucirumab", "aflibercept",
+    expect(labelSpecificSafetyAlerts("other", ["vinblastine", "daunorubicin", "imatinib", "palbociclib", "ramucirumab", "aflibercept",
       "intrathecal-methotrexate", "topical-methotrexate", "optional-bevacizumab"], allRisks)).toEqual([]);
     expect(labelSpecificSafetyAlerts("glioma", ["bevacizumab-glioma"], surgery)).toMatchObject([{ drugs: ["bevacizumab-glioma"] }]);
   });
@@ -146,7 +187,8 @@ describe("label rule contract", () => {
     const json = JSON.stringify(LABEL_SPECIFIC_SAFETY_RULES);
     const rules: LabelSpecificSafetyRule[] = JSON.parse(json);
     expect(rules).toEqual(LABEL_SPECIFIC_SAFETY_RULES);
-    expect(new Set(rules.map(r => r.gate)).size).toBe(5);
+    expect(rules).toHaveLength(12);
+    expect(new Set(rules.map(r => r.gate)).size).toBe(rules.length);
     const slice = rules.filter(r => r.drugs.some(d => d === "bevacizumab"));
     expect(labelSpecificSafetyAlerts("mcrc-doublet-bev", allDrugs, allRisks, {}, slice)).toEqual(bev(allRisks));
     expect(labelSpecificSafetyAlerts("empty", allDrugs, allRisks, {}, [])).toEqual([]);

@@ -419,14 +419,14 @@ describe("probe 10: the regulatory chain", () => {
   it("replays 2026-09-24 against 2026-12-12: label revisions and the post-platinum withdrawal", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
-      "fda-nubeqa-label-2026-09-28", "fda-vinorelbine-label-2026-09-28", "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
-      "fda-pirtobrutinib-first-2026-10-02", "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-tucatinib-maintenance-2026-10-07", "fda-atezolizumab-colon-2026-10-08", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "nice-ta1199-2026-10-14",
+      "fda-nubeqa-label-2026-09-28", "fda-vinorelbine-label-2026-09-28", "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "nice-ta1195-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
+      "fda-pirtobrutinib-first-2026-10-02", "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-tucatinib-maintenance-2026-10-07", "fda-atezolizumab-colon-2026-10-08", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "fda-nogapendekin-expanded-2026-10-14", "nice-ta1199-2026-10-14",
       "fda-keytruda-label-2026-10-16", "fda-keytruda-qlex-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-tivdak-label-2026-10-16", "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
-      "fda-ayvakit-label-2026-10-20", "fda-inlexzo-label-2026-10-26", "fda-kymriah-label-2026-10-26", "fda-tabrecta-label-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
+      "fda-ayvakit-label-2026-10-20", "fda-inlexzo-label-2026-10-26", "fda-kymriah-label-2026-10-26", "fda-tabrecta-label-2026-10-26", "fda-talazoparib-enzalutamide-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
       "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "fda-pimicotinib-2026-11-10", "fda-orserdu-label-2026-11-11", "nice-htg786-2026-11-12",
       "fda-durvalumab-enfortumab-bladder-2026-11-13", "fda-herceptin-label-2026-11-13", "fda-imfinzi-label-2026-11-13", "fda-rozlytrek-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
-      "fda-breyanzi-label-2026-11-17", "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
+      "fda-breyanzi-label-2026-11-17", "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "nice-ta1208-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
       "fda-bezuclastinib-sunitinib-2026-11-24", "fda-cabometyx-label-2026-11-30", "fda-columvi-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
       "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
       "fda-talquetamab-myeloma-2026-12-10",
@@ -437,10 +437,107 @@ describe("probe 10: the regulatory chain", () => {
     expect(replay.transitions.find(t => t.recordId === "fda-zepzelca-label-2026-09-30")).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-09-30", to: "active-label" });
     expect(replay.affectedClaims).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedClaims))].sort());
     expect(replay.affectedToolCards).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedToolCards))].sort());
-    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === "fda-zepzelca-relapse-withdrawn-2026-09-30" ? "withdrawn" : ["nice-ta1199-2026-10-14", "nice-htg786-2026-11-12", "nice-ta1213-2026-12-03"].includes(recordId) ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
+    const exceptions: Record<string, RegulatoryRecord["status"]> = {
+      "fda-zepzelca-relapse-withdrawn-2026-09-30": "withdrawn",
+      "nice-ta1195-2026-09-30": "optimized",
+      "nice-ta1199-2026-10-14": "optimized",
+      "nice-htg786-2026-11-12": "optimized",
+      "nice-ta1208-2026-11-18": "not-recommended",
+      "nice-ta1213-2026-12-03": "optimized",
+    };
+    expect(replay.statusChanges).toEqual(revised.map(recordId => ({
+      recordId, asOf: "not-recorded", current: exceptions[recordId] ?? "active-label",
+    })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
+  });
+
+  it("keeps cisplatin supportive care separate from a tumour indication", () => {
+    const claim = registry.claimsById.get("egct-reg-eu-cisplatin-antiemetic")!;
+    expect(claim).toMatchObject({
+      kind: "practice", situation: { cancer: "extragonadal-germ-cell-tumour" }, intervention: ["netupitant-palonosetron"],
+    });
+    expect(claim.evidence[0]!.quote!.text).toContain("highly emetogenic cisplatin based cancer chemotherapy");
+    expect(claim.evidence[1]!.quote!.text).toContain("netupitant and palonosetron (capsules)");
+  });
+
+  it("links extragonadal germ cell safety claims to the same US labels as testicular treatment", () => {
+    for (const [drug, claim, warning] of [
+      ["cisplatin", "cisplatin-kidney", "monitor renal function and electrolytes"],
+      ["bleomycin", "bleomycin-lung", "dyspnea"],
+      ["etoposide", "etoposide-leukaemia", "leukemic syndrome is unclear"],
+      ["ifosfamide", "ifosfamide-mesna", "hemorrhagic cystitis"],
+    ]) {
+      const safety = registry.claimsById.get("egct-reg-us-" + claim)!;
+      const treatment = registry.claimsById.get("tgct-reg-us-" + drug)!;
+      expect(safety.situation.cancer).toBe("extragonadal-germ-cell-tumour");
+      expect(safety.evidence[0]!.quote).toMatchObject({
+        url: treatment.evidence[0]!.quote!.url, checkedOn: "2026-12-12", text: expect.stringContaining(warning),
+      });
+    }
+  });
+
+  it("dates the regular prostate rucaparib approval separately from its accelerated history", () => {
+    const record = byId.get("fda-rucaparib-prostate-2025-12-17")!;
+    expect(record.identifier).toContain("regular approval");
+    const lines = registry.claimsById.get("mpro-reg-fda-rucaparib-prostate")!.evidence;
+    expect(lines[0]!.quote!.text).toContain("FDA grants regular approval");
+    expect(lines[1]!.quote!.text).toContain("granted accelerated approval in 2020");
+  });
+
+  it("separates the Pluvicto decisions by taxane history and hormone sensitivity", () => {
+    const terminated = byId.get("nice-ta1179-2026-07-16")!;
+    expect(replayRegulatoryAsOf([terminated], "2026-07-15", "2026-07-16").transitions).toMatchObject([
+      { kind: "terminated", affectedClaims: ["mpro-reg-nice-pluvicto-before-taxane"] },
+    ]);
+    expect(statementsOfRecord(registry, terminated)[0]!.text).toContain("did not provide an evidence submission");
+    expect(byId.get("nice-ta930-2023-11-15")!.status).toBe("not-recommended");
+    const delay = registry.claimsById.get("mpro-reg-fda-pluvicto-before-taxane")!;
+    expect(delay.situation).toMatchObject({ prostateDiseaseState: ["mcrpc"], priorArpi: ["given"], psmaPet: ["positive"] });
+    expect(delay.evidence[0]!.quote!.text).toContain("appropriate to delay taxane-based chemotherapy");
+    expect(registry.claimsById.get("mpro-reg-fda-pluvicto-sensitive")!.situation).toMatchObject({
+      prostateDiseaseState: ["mhspc"], psmaPet: ["positive"],
+    });
+  });
+
+  it("keeps the two renal lenvatinib partners and their treatment lines distinct", () => {
+    const first = registry.claimsById.get("rcc-reg-eu-lenvatinib-pembrolizumab")!;
+    const later = registry.claimsById.get("rcc-reg-eu-lenvatinib-everolimus")!;
+    expect(first).toMatchObject({ situation: { phase: ["metastatic-first-line"] }, intervention: ["lenvatinib", "pembrolizumab"] });
+    expect(later).toMatchObject({ situation: { phase: ["metastatic-later-line"] }, intervention: ["lenvatinib", "everolimus"] });
+    expect(later.evidence[0]!.quote!.text).toContain("following one prior vascular endothelial growth factor");
+    expect(registry.claimsById.get("rcc-reg-nice-lenvatinib-everolimus")!.evidence[0]!.quote!.text).toContain("performance status score is 0 or 1");
+  });
+
+  it("preserves the indications and stopping rules for transplant-eligible myeloma", () => {
+    for (const region of ["fda", "nice"]) {
+      expect(registry.claimsById.get(`mm-reg-${region}-daratumumab-vrd`)!.situation.myelomaTransplant).toEqual(["ineligible"]);
+      expect(registry.claimsById.get(`mm-reg-${region}-daratumumab-vrd-transplant`)!.situation.myelomaTransplant).toEqual(["eligible"]);
+    }
+    const lines = registry.claimsById.get("mm-reg-nice-daratumumab-vrd-transplant")!.evidence;
+    expect(lines.map(l => l.quote!.text)).toEqual([
+      expect.stringContaining("induction and consolidation treatment"),
+      expect.stringContaining("at least 24 months of maintenance treatment if MRD has remained negative for 12 months"),
+      expect.stringContaining("if the condition has progressed"),
+    ]);
+  });
+
+  it("retains both the indication and the EMA overview restriction for imetelstat", () => {
+    const record = byId.get("ema-rytelo-epar")!;
+    expect(record).toMatchObject({ effectiveDate: "2025-03-07", affectedClaims: ["mds-reg-eu-imetelstat"] });
+    expect(statementsOfRecord(registry, record).map(s => s.text)).toEqual(expect.arrayContaining([
+      expect.stringContaining("ineligible for erythropoiesis-stimulating agents"),
+      expect.stringContaining("does not have an isolated deletion 5q"),
+    ]));
+  });
+
+  it("distinguishes negative NICE advice from a missing submission and EU authorisation", () => {
+    expect(byId.get("nice-ta883-2023-05-03")).toMatchObject({ status: "not-recommended", affectedClaims: ["dlbcl-reg-nice-tafasitamab"] });
+    expect(byId.get("ema-minjuvi-epar")!.status).toBe("active-label");
+    expect(byId.get("nice-ta434-2017-03-22")!.status).toBe("terminated");
+    expect(registry.claimsById.get("iml-reg-nice-epcoritamab-fl")!.evidence[0]!.quote!.text).toContain("stopped after 3 years");
+    expect(registry.claimsById.get("mel-reg-nice-nivolumab-relatlimab")!.evidence[0]!.quote!.text).toContain("stopped after 2 years");
   });
 
   it("separates neuroblastoma relapse treatment from post-antibody relapse prevention", () => {
@@ -930,6 +1027,12 @@ describe("probe 10: the regulatory chain", () => {
       "fda-nivolumab-ipilimumab-hcc-2025-04-11:published:certain", "fda-durvalumab-cisplatin-bladder-2025-03-28:published:certain",
       "fda-linvoseltamab-2025-07-02:published:certain", "fda-belantamab-mafodotin-2025-10-23:published:certain",
       "fda-pirtobrutinib-cll-2025-12-03:published:certain", "fda-tafasitamab-follicular-2025-06-18:published:certain",
+      "fda-pluvicto-before-taxane-2025-03-28:published:certain", "fda-rucaparib-prostate-2025-12-17:published:certain",
+      "fda-akeega-sensitive-2025-12-12:published:certain", "fda-darolutamide-sensitive-2025-06-03:published:certain",
+      "ema-rytelo-epar:published:certain", "fda-treosulfan-fludarabine-2025-01-21:published:certain",
+      "fda-acalabrutinib-br-2025-01-16:published:certain", "fda-brentuximab-dlbcl-2025-02-11:published:certain",
+      "nice-ta1098-2025-09-24:published:certain", "nice-ta1103-2025-10-21:published:certain",
+      "fda-cemiplimab-adjuvant-2025-10-08:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");
@@ -970,7 +1073,8 @@ describe("probe 10: the regulatory chain", () => {
   });
 
   it("replays from before everything: every dated record appears once, in date order", () => {
-    const all = replayRegulatoryAsOf(REGULATORY_RECORDS, "1999-12-31", TODAY);
+    // The initial EU authorisation for Taxotere dates to 1995. Start before any recorded authorisation.
+    const all = replayRegulatoryAsOf(REGULATORY_RECORDS, "1900-01-01", TODAY);
     const dated = REGULATORY_RECORDS.filter(r => r.effectiveDate);
     expect(all.transitions.map(t => t.recordId).sort()).toEqual(dated.map(r => r.id).sort());
     const firsts = all.transitions.map(t => dateSpan(t.date).first);

@@ -1513,6 +1513,40 @@ missing.push(
     single(gtnModel, { ...gtnFirst, gtnSetting: ["pstt-spread"] }, { applies: ["gtn-advanced-pstt"], excludes: ["gtn-hysterectomy", "gtn-ema-co"] })],
 );
 
+const sgModel = "salivary-gland-decision";
+const sgCase = (setting: NonNullable<Situation["salivarySetting"]>[number]): Situation =>
+  ({ cancer: "salivary-gland", salivarySetting: [setting] });
+const ductCase: Situation = { ...sgCase("duct"), salivaryAr: ["positive"], salivaryHer2: ["amplified"] };
+boundaries.push(
+  ["sgc-local", "How do the operation, margins and histology affect the discussion of radiation?",
+    single(sgModel, sgCase("resectable"), { applies: ["sgc-surgery"], excludes: ["sgc-port", "sgc-cab"] }),
+    single(sgModel, sgCase("high-risk"), { applies: ["sgc-port"], excludes: ["sgc-close", "sgc-doc"],
+      uncertainty: ["sgc-port", "sgc-rtog"], open: [["sgc-port", "sgc-local-no-control"], ["sgc-port", "sgc-chemo-trial"]] }),
+    single(sgModel, sgCase("close"), { applies: ["sgc-close"], excludes: ["sgc-port", "sgc-acc-port"] }),
+    single(sgModel, sgCase("resected-acc"), { applies: ["sgc-acc-port"], excludes: ["sgc-watch", "sgc-len"] })],
+  ["sgc-acc", "When does evidence for axitinib versus observation apply to adenoid cystic carcinoma?",
+    single(sgModel, sgCase("acc-lung"), { applies: ["sgc-watch"], excludes: ["sgc-len", "sgc-axi", "sgc-comparison"] }),
+    single(sgModel, sgCase("acc-symptoms"), { applies: ["sgc-len", "sgc-axi"], excludes: ["sgc-watch", "sgc-comparison"],
+      open: [["sgc-len", "sgc-len-no-control"], ["sgc-axi", "sgc-axi-toxicity"]] }),
+    single(sgModel, sgCase("acc-progressive"), { applies: ["sgc-comparison", "sgc-axi"], excludes: ["sgc-watch", "sgc-cab"],
+      open: [["sgc-comparison", "sgc-kang-surrogate"]] })],
+);
+missing.push(
+  ["sgc-fusion", "Can secretory histology alone establish a match to a TRK inhibitor?",
+    single(sgModel, sgCase("secretory"), { applies: ["sgc-testing"], unknown: { "sgc-laro": ["salivaryNtrk"], "sgc-entre": ["salivaryNtrk"] } }),
+    single(sgModel, { ...sgCase("secretory"), salivaryNtrk: ["fusion"] }, { applies: ["sgc-laro", "sgc-entre"],
+      open: [["sgc-entre", "sgc-entre-no-control"]] }),
+    single(sgModel, { ...sgCase("secretory"), salivaryNtrk: ["absent"] }, { excludes: ["sgc-laro", "sgc-entre"] })],
+);
+sequencing.push(
+  ["sgc-duct", "Which findings change the discussion for dual-positive salivary duct carcinoma?",
+    single(sgModel, { ...ductCase, salivaryPrior: ["no-alternative"] }, { applies: ["sgc-cab", "sgc-enza", "sgc-doc", "sgc-tdm"],
+      excludes: ["sgc-dxd"], open: [["sgc-cab", "sgc-cab-comparison"], ["sgc-tdm", "sgc-tdm-no-control"]] }),
+    single(sgModel, { ...ductCase, salivaryHer2: ["both"], salivaryPrior: ["other"] }, { applies: ["sgc-doc"], excludes: ["sgc-dxd"] }),
+    single(sgModel, { ...ductCase, salivaryAr: ["negative"], salivaryHer2: ["ihc"], salivaryPrior: ["no-alternative"] },
+      { applies: ["sgc-dxd"], excludes: ["sgc-cab", "sgc-enza", "sgc-tdm"], against: [["sgc-dxd", "sgc-lung"]] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

@@ -49,6 +49,7 @@ import { adrenocorticalCarcinoma } from "./adrenocortical-carcinoma";
 import { kaposiSarcoma } from "./kaposi-sarcoma-treatment";
 import { thymicTumours } from "./thymic-tumours";
 import { gtnTreatment } from "./gtn-treatment";
+import { salivaryGland } from "./salivary-gland";
 import { penileCancer } from "./penile-cancer";
 import { vulvarCancer } from "./vulvar-cancer";
 import { cllTreatment } from "./cll-treatment";
@@ -198,6 +199,7 @@ const rawSlices = [
   ["kaposi-sarcoma-treatment", kaposiSarcoma],
   ["thymic-tumours", thymicTumours],
   ["gtn-treatment", gtnTreatment],
+  ["salivary-gland", salivaryGland],
   ["penile-cancer", penileCancer],
   ["vulvar-cancer", vulvarCancer],
 ] as const;

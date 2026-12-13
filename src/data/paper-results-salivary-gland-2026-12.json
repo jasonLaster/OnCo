@@ -1,0 +1,318 @@
+{
+  "15629600": [
+    {
+      "id": "sgc-local",
+      "cohort": "sgc-advanced",
+      "kind": "landmark-rate",
+      "endpoint": "Local control",
+      "groupBasis": "received-treatment",
+      "population": "Resected T3–4 salivary gland cancer",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Postoperative radiotherapy",
+          "percent": 84
+        },
+        {
+          "group": "Surgery alone",
+          "percent": 18
+        }
+      ],
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/15629600/",
+        "text": "Postoperative radiotherapy improved 10-year local control significantly compared with surgery alone in T(3-4) tumors (84% vs. 18%), in patients with close (95% vs. 55%) and incomplete resection (82% vs. 44%), in bone invasion (86% vs. 54%), and perineural invasion (88% vs. 60%)."
+      }
+    }
+  ],
+  "27566443": [
+    {
+      "id": "sgc-axi",
+      "cohort": "sgc-ho",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed partial response",
+      "groupBasis": "single-group",
+      "population": "Progressive or symptomatic incurable adenoid cystic carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Best response on treatment",
+      "groups": [
+        {
+          "group": "Axitinib",
+          "percent": 9.1,
+          "numerator": 3
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/27566443/",
+        "text": "Tumor shrinkage was achieved in 22 (66.7%); 3 (9.1%) had confirmed partial responses."
+      }
+    }
+  ],
+  "29211833": [
+    {
+      "id": "sgc-cab",
+      "cohort": "sgc-fushimi",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Advanced androgen receptor-positive salivary carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Best response on treatment",
+      "groups": [
+        {
+          "group": "Leuprorelin and bicalutamide",
+          "percent": 41.7,
+          "numerator": 15,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.5,
+            "upper": 59.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29211833/",
+        "text": "The best overall response rate was 41.7% [n = 15, 95% confidence interval (CI), 25.5%-59.2%], the clinical benefit rate was 75.0% (n = 27, 95% CI, 57.8%-87.9%)."
+      }
+    }
+  ],
+  "30452336": [
+    {
+      "id": "sgc-doc",
+      "cohort": "sgc-duct",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Advanced HER2-positive salivary duct carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Best response on treatment",
+      "groups": [
+        {
+          "group": "Trastuzumab and docetaxel",
+          "percent": 70.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56.6,
+            "upper": 81.6
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30452336/",
+        "text": "The overall response rate was 70.2% (95% CI, 56.6% to 81.6%), and the clinical benefit rate was 84.2% (95% CI, 72.1% to 92.5%)."
+      }
+    }
+  ],
+  "30939095": [
+    {
+      "id": "sgc-len",
+      "cohort": "sgc-len-evaluable",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed partial response",
+      "groupBasis": "single-group",
+      "population": "Evaluable patients with progressive recurrent or metastatic adenoid cystic carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Best response on treatment",
+      "groups": [
+        {
+          "group": "Lenvatinib",
+          "percent": 15.6
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/30939095/",
+        "text": "Five patients (15.6%) had a confirmed partial response, 24 patients (75%) had stable disease, two patients (6.3%) discontinued treatment as a result of toxicity before the first scan, and one patient (3.1%) had progression of disease as best response."
+      }
+    }
+  ],
+  "34315722": [
+    {
+      "id": "sgc-kang",
+      "cohort": "sgc-kang",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "groupBasis": "assigned-treatment",
+      "population": "Recurrent or metastatic adenoid cystic carcinoma with progression in the preceding nine months",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Axitinib",
+          "percent": 73
+        },
+        {
+          "group": "Observation",
+          "percent": 23
+        }
+      ],
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34315722/",
+        "text": "With a median follow-up of 25.4 months, the 6-month PFS rate was 73.0% with axitinib and 23.0% with observation."
+      }
+    }
+  ],
+  "35144967": [
+    {
+      "id": "sgc-entre",
+      "cohort": "sgc-masc",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "TRK inhibitor-naive adults with NTRK fusion-positive salivary secretory carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Blinded independent central review",
+      "groups": [
+        {
+          "group": "Entrectinib",
+          "percent": 83.3,
+          "numerator": 20,
+          "denominator": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9365368/",
+        "text": "Salivary (MASC) | 24 | 1 (4.2) | 20 (83.3) | NE | NE | NE",
+        "location": "Table 3, salivary (MASC) row"
+      }
+    }
+  ],
+  "35536733": [
+    {
+      "id": "sgc-laro",
+      "cohort": "sgc-le",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Salivary cancers with ETV6-NTRK3 fusions",
+      "endpointType": "surrogate",
+      "assessment": "Best response on treatment",
+      "groups": [
+        {
+          "group": "Larotrectinib",
+          "percent": 92,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 73,
+            "upper": 99
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35536733/",
+        "text": "The ORR was 92% (95% confidence interval, 73-99)."
+      }
+    }
+  ],
+  "35867947": [
+    {
+      "id": "sgc-enza",
+      "cohort": "sgc-alliance",
+      "kind": "reported-percentage",
+      "endpoint": "Protocol-confirmed objective response",
+      "groupBasis": "single-group",
+      "population": "Advanced androgen receptor-positive salivary carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "Within the first eight cycles",
+      "groups": [
+        {
+          "group": "Enzalutamide",
+          "percent": 4.3
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/35867947/",
+        "text": "Of seven (15.2%) partial responses (PRs), only two (4.3%) were confirmed per protocol and counted toward the primary end point."
+      }
+    }
+  ],
+  "36567082": [
+    {
+      "id": "sgc-tdm",
+      "cohort": "sgc-li",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "HER2-amplified salivary cancers in the Li basket trial as reported by ESMO",
+      "endpointType": "surrogate",
+      "assessment": "Best response on treatment",
+      "groups": [
+        {
+          "group": "Trastuzumab emtansine",
+          "numerator": 9,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9808465/",
+        "text": "An oral presentation at the American Society of Clinical Oncology congress in 2019 emphasised the potential of T-DM1 in HER2-amplified SGC, as 9 out of 10 patients (0-3 lines of prior treatment, median of 2) responded to this treatment.",
+        "location": "Salivary duct carcinoma, discussion of the Li basket trial"
+      }
+    }
+  ],
+  "38231777": [
+    {
+      "id": "sgc-dxd",
+      "cohort": "sgc-pooled",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-confirmed objective response",
+      "groupBasis": "single-group",
+      "population": "HER2-expressing salivary cancers in two early trials",
+      "endpointType": "surrogate",
+      "assessment": "Best response on treatment",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "percent": 58.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 32.9,
+            "upper": 81.6
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38231777/",
+        "text": "The investigator-assessed confirmed ORR was 58.8% (95% confidence interval [CI], 32.9-‍81.6)."
+      }
+    },
+    {
+      "id": "sgc-lung",
+      "cohort": "sgc-pooled",
+      "kind": "reported-percentage",
+      "endpoint": "Adjudicated drug-related interstitial lung disease",
+      "groupBasis": "single-group",
+      "population": "HER2-expressing salivary cancers in two early trials",
+      "endpointType": "safety",
+      "assessment": "During trial safety follow-up",
+      "groups": [
+        {
+          "group": "Trastuzumab deruxtecan",
+          "percent": 29.4,
+          "denominator": 17
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38231777/",
+        "text": "Of the 17 patients, five (29.4%) reported adjudicated drug-related interstitial lung disease (grade 1, n = 3; grade 2, n =1; grade 3, n = 1)."
+      }
+    }
+  ]
+}

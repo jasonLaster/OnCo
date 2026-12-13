@@ -724,6 +724,14 @@ export const DIMENSIONS = {
   gtnSetting: ["low", "upper-low", "adverse", "high", "induction", "pstt-local", "pstt-spread", "other"],
   gtnCourse: ["untreated", "switch-from-mtx", "switch-from-act", "primary-mtx", "escalate", "after-ema-co", "after-platinum", "other"],
   gtnInterval: ["short", "long"],
+  // Salivary carcinoma. Local pathology, metastatic histology and tempo come from the team.
+  // Keep AR and HER2 independent so that a dual-positive tumour can surface both discussions.
+  salivarySetting: ["resectable", "high-risk", "close", "resected-acc", "duct", "secretory", "other-non-acc",
+    "acc-lung", "acc-progressive", "acc-symptoms", "other"],
+  salivaryAr: ["positive", "negative"],
+  salivaryHer2: ["ihc", "amplified", "both", "negative"],
+  salivaryNtrk: ["fusion", "absent"],
+  salivaryPrior: ["no-alternative", "other"],
   // Penile SCC. The primary tumour and the groins are separate decisions even at the same visit.
   penileHistology: ["squamous", "other"],
   penileSetting: ["superficial", "invasive-glans", "extensive", "cn0-low", "cn0-intermediate", "cn0-high",
@@ -1181,6 +1189,11 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   gtnSetting: { cancers: ["gestational-trophoblastic"] },
   gtnCourse: { cancers: ["gestational-trophoblastic"] },
   gtnInterval: { cancers: ["gestational-trophoblastic"] },
+  salivarySetting: { cancers: ["salivary-gland"] },
+  salivaryAr: { cancers: ["salivary-gland"] },
+  salivaryHer2: { cancers: ["salivary-gland"] },
+  salivaryNtrk: { cancers: ["salivary-gland"] },
+  salivaryPrior: { cancers: ["salivary-gland"] },
   penileHistology: { cancers: ["penile"] },
   penileSetting: { cancers: ["penile"] },
   penilePrior: { cancers: ["penile"] },

@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { CareEventSchema, diffCareVisits, projectCareState, replayLiteratureShift, type CareEvent } from "./care-timeline";
 import { evaluateDecision } from "./decision";
+import { contextSafetyFindings } from "./patient-safety";
 import { tumorBoard } from "./tumor-board";
 
 // Synthetic histories only. The decision models, safety rules and evidence cuts are the corpus's.
@@ -145,7 +146,9 @@ describe("exposures are courses, not an inferred resistance history", () => {
     });
     expect(known.toPatientInput({ cancer: "dlbcl" }).atoms).toMatchObject({ priorDoxorubicinMgM2: 160, priorCisplatinMgM2: 250 });
     const incomplete = projectCareState(events, march);
-    expect(incomplete.cumulativeDoses.doxorubicin).toMatchObject({ total: "unknown", knownSubtotal: 160, unknownCourseIds: ["d-end"] });
+    expect(incomplete.cumulativeDoses.doxorubicin).toMatchObject({
+      total: "unknown", knownTotal: 160, hasUnknownCourses: true, unknownCourseIds: ["d-end"],
+    });
     expect(incomplete.toPatientInput({ cancer: "dlbcl" }).atoms.priorDoxorubicinMgM2).toBeUndefined();
   });
 
@@ -172,7 +175,12 @@ describe("exposures are courses, not an inferred resistance history", () => {
     const during = projectCareState(events, jan);
     expect(during.radiotherapyFields).toMatchObject([{ site: "pelvic", active: true, effectiveAt: "2025-01-01" }]);
     expect(during.activeMedicines).toEqual(["warfarin"]);
-    expect(during.toPatientInput({ cancer: "breast-cancer" }).patient.pregnancyStatus).toEqual(["pregnant"]);
+    const input = during.toPatientInput({ cancer: "breast-cancer" });
+    expect(input.patient.pregnancyStatus).toEqual(["pregnant"]);
+    expect(input.patient.anticoagulation).toEqual(["therapeutic"]);
+    expect(input.timeline.clinicalFlags).toEqual([
+      expect.objectContaining({ kind: "radiotherapy-in-pregnancy", severity: "contraindicated", eventIds: ["rt"] }),
+    ]);
     const later = projectCareState(events, feb);
     expect(later.radiotherapyFields[0].active).toBe(false);
     expect(later.activeMedicines).toEqual([]);
@@ -180,22 +188,30 @@ describe("exposures are courses, not an inferred resistance history", () => {
 });
 
 describe("two visits, one edition", () => {
-  it("ages counts and clearance at the clinical date, and keeps eGFR distinct", () => {
+  it("ages counts and clearance at the clinical date, keeps eGFR distinct, and never lets age reassure", () => {
     const events: CareEvent[] = [diagnosis, crcl("renal", 42),
       { ...day("blood"), kind: "observation", metric: "anc", value: 1.2, unit: "10^9/L" },
       { ...day("filter", "2025-02-01"), kind: "observation", metric: "egfr", value: 70, unit: "mL/min/1.73m²" },
     ];
     const day30 = projectCareState(events, { asOfClinical: "2025-01-31", asOfKnown: "2025-05-01" });
-    expect(day30.latestObservations.anc.stale).toBe(false);
+    expect(day30.latestObservations.anc).toMatchObject({ stale: true, carriedForward: true, freshnessDays: 14 });
+    expect(day30.latestObservations.crcl.stale).toBe(false);
     expect(day30.toPatientInput(uro.situation).atoms).toMatchObject({ anc: 1200, creatinineClearanceMlMin: 42 });
     const later = projectCareState(events, feb);
-    expect(later.latestObservations.anc.stale).toBe(true);
-    expect(later.latestObservations.crcl.stale).toBe(true);
-    const input = later.toPatientInput(uro.situation);
-    expect(input.atoms).toEqual({ egfr: 70 });
+    expect(later.latestObservations.crcl).toMatchObject({ stale: true, carriedForward: true });
+    expect(later.repeatRequired).toEqual(["anc", "crcl"]);
+    // A low clearance and a low count are still read until repeated, so their age alone changes nothing.
+    expect(later.toPatientInput(uro.situation).atoms).toEqual({ anc: 1200, creatinineClearanceMlMin: 42, egfr: 70 });
+    expect(diffCareVisits(events, jan, feb, uro, g).drivingEvents.map(e => e.id)).not.toContain("renal");
+    const reassuring: CareEvent[] = [diagnosis, crcl("renal", 68)];
+    const aged = projectCareState(reassuring, feb);
+    expect(aged.latestObservations.crcl).toMatchObject({ stale: true, carriedForward: false });
+    expect(aged.staleObservations).toEqual([expect.objectContaining({ metric: "crcl", repeatRequired: true, carriedForward: false })]);
+    const input = aged.toPatientInput(uro.situation);
+    expect(input.atoms).toEqual({});
     expect(input.patient.renalFunction).toBeUndefined();
-    expect(projectCareState(events, { ...feb, staleObservationDays: 31 }).latestObservations.crcl.stale).toBe(false);
-    expect(diffCareVisits(events, jan, feb, uro, g).drivingEvents.map(e => e.id)).toEqual(["renal"]);
+    expect(projectCareState(reassuring, { ...feb, staleObservationDays: 31 }).latestObservations.crcl.stale).toBe(false);
+    expect(projectCareState(reassuring, { ...feb, freshnessDays: { crcl: 31 } }).latestObservations.crcl.stale).toBe(false);
   });
 
   it("excludes cisplatin on a measured decline and identifies only the driving event, including in reverse", () => {
@@ -310,5 +326,268 @@ describe("one patient, two literature editions", () => {
     const sameYear = replayLiteratureShift(events, jan, m, g, "2023-01-01", "2023-12-31");
     expect(sameYear.changedClaims).toEqual([]);
     expect(sameYear.changedOptions).toEqual([]);
+  });
+});
+
+// Wave 26C red-team findings. Each history is synthetic; the gates, models and label cuts are the corpus's.
+describe("red-team regressions", () => {
+  const stopOf = (id: string, drug: string, mg: number | undefined, at: string): CareEvent => ({
+    ...day(id, at), kind: "treatment-stop", drugs: [drug], reason: "planned-completion",
+    ...(mg === undefined ? {} : { cumulativeDoseMgPerM2: mg }),
+  });
+
+  it("keeps a known anthracycline total when a later course has no recorded dose (P0-2)", () => {
+    const events: CareEvent[] = [
+      { ...day("dx"), kind: "diagnosis", cancerId: "dlbcl", facts: { dlbclLine: "first-line", dlbclIpi: "3-5" } },
+      { ...day("a"), kind: "treatment-start", drugs: ["doxorubicin"] },
+      { ...day("a-end", "2025-01-20"), kind: "treatment-stop", startEventId: "a", reason: "planned-completion", cumulativeDoseMgPerM2: 450 },
+      { ...day("b", "2025-01-25"), kind: "treatment-start", drugs: ["doxorubicin"] },
+      { ...day("b-end", "2025-02-01"), kind: "treatment-stop", startEventId: "b", reason: "intolerance" },
+    ];
+    const state = projectCareState(events, march);
+    expect(state.cumulativeDoses.doxorubicin).toMatchObject({
+      total: "unknown", knownTotal: 450, hasUnknownCourses: true, unknownCourseIds: ["b-end"],
+    });
+    expect(state.anthracyclineEquivalent).toMatchObject({ knownTotal: 450, hasUnknownCourses: true, unknownCourseIds: ["b-end"] });
+    const input = state.toPatientInput({ cancer: "dlbcl" });
+    expect(input.atoms.priorDoxorubicinMgM2).toBe(450);
+    expect(input.timeline.doseFloors).toEqual(["priorDoxorubicinMgM2"]);
+    expect(contextSafetyFindings(["doxorubicin"], input.patient, { atoms: input.atoms }).map(f => f.gate))
+      .toContain("anthracycline-cumulative");
+    // Still running: the course has given a dose nobody has totalled.
+    const running = projectCareState(events.slice(0, 4), { asOfClinical: "2025-01-28" });
+    expect(running.cumulativeDoses.doxorubicin).toMatchObject({ knownTotal: 450, unknownCourseIds: ["b"] });
+    expect(running.toPatientInput({ cancer: "dlbcl" }).atoms.priorDoxorubicinMgM2).toBe(450);
+  });
+
+  it("sums anthracyclines and mitoxantrone as doxorubicin equivalents, never counting an unratioed drug as zero (P0-2)", () => {
+    const mixed = projectCareState([
+      stopOf("dox", "doxorubicin", 300, "2025-01-05"), stopOf("epi", "epirubicin", 200, "2025-01-10"),
+      stopOf("mito", "mitoxantrone", 10, "2025-01-15"), stopOf("later", "epirubicin", undefined, "2025-01-20"),
+    ], feb);
+    expect(mixed.anthracyclineEquivalent).toMatchObject({
+      knownTotal: 565, hasUnknownCourses: true, unknownCourseIds: ["later"], unconvertedDrugs: [],
+      byDrug: { doxorubicin: { mgM2: 300, ratio: 1 }, epirubicin: { mgM2: 200, ratio: 0.8 }, mitoxantrone: { mgM2: 10, ratio: 10.5 } },
+    });
+    expect(mixed.priorExposures.find(e => e.drug === "mitoxantrone")?.classes).toContain("anthracenedione");
+    expect(mixed.toPatientInput({ cancer: "dlbcl" }).atoms.priorDoxorubicinMgM2).toBe(565);
+    const epirubicin = projectCareState([stopOf("epi", "epirubicin", 900, "2025-01-05")], feb);
+    expect(epirubicin.toPatientInput({ cancer: "dlbcl" }).atoms.priorDoxorubicinMgM2).toBe(720);
+    const liposomal = projectCareState([
+      stopOf("pld", "pegylated-liposomal-doxorubicin", 500, "2025-01-05"), stopOf("dox", "doxorubicin", 300, "2025-01-10"),
+    ], feb);
+    expect(liposomal.anthracyclineEquivalent).toMatchObject({
+      knownTotal: 300, hasUnknownCourses: true, unknownCourseIds: ["pld"], unconvertedDrugs: ["pegylated-liposomal-doxorubicin"],
+    });
+    expect(liposomal.toPatientInput({ cancer: "dlbcl" }).atoms.priorDoxorubicinMgM2).toBeUndefined();
+  });
+
+  it("keeps a stale abnormal clearance and asks for a repeat instead of dropping it (P0-5)", () => {
+    const visit = { asOfClinical: "2025-02-12" };
+    const state = projectCareState([diagnosis, crcl("old", 25)], visit);
+    expect(state.latestObservations.crcl).toMatchObject({ stale: true, carriedForward: true, ageDays: 42, freshnessDays: 30 });
+    expect(state.staleObservations).toEqual([
+      expect.objectContaining({ metric: "crcl", eventId: "old", value: 25, carriedForward: true, repeatRequired: true }),
+    ]);
+    expect(state.repeatRequired).toEqual(["crcl"]);
+    const { patient, ...options } = state.toPatientInput(uro.situation);
+    expect(options.atoms.creatinineClearanceMlMin).toBe(25);
+    expect(patient.renalFunction).toEqual(["crcl-under-30"]);
+    const gc = tumorBoard(g, uro, patient, options).options.find(o => o.id === "uro-nivolumab-gc")!;
+    expect(gc.eligibility).toBe("ineligible");
+    expect(gc.safety.some(a => a.gate === "cisplatin-renal" && a.severity === "contraindicated")).toBe(true);
+
+    const tet = model("thymic-tumours-decision");
+    const thymic = projectCareState([
+      { ...day("tdx"), kind: "diagnosis", cancerId: "thymic-epithelial", facts: { thymicSetting: "advanced-first-line", thymicHistology: "thymoma" } },
+      crcl("old", 25),
+    ], visit).toPatientInput(tet.situation);
+    const { patient: tp, ...topts } = thymic;
+    const cap = tumorBoard(g, tet, tp, topts).options.find(o => o.id === "tet-cap")!;
+    expect(cap.safety.some(a => a.drugs.includes("cisplatin") && a.severity !== "warning")).toBe(true);
+  });
+
+  it("ages each metric on its own window, honours overrides, and expires an old not-pregnant status (P1-3)", () => {
+    const events: CareEvent[] = [
+      { ...day("count"), kind: "observation", metric: "anc", value: 2.5, unit: "10^9/L" },
+      { ...day("echo"), kind: "observation", metric: "lvef", value: 60, unit: "%" },
+      crcl("renal", 80),
+    ];
+    const day20 = projectCareState(events, { asOfClinical: "2025-01-21" });
+    expect(day20.latestObservations.anc).toMatchObject({ stale: true, carriedForward: false, freshnessDays: 14 });
+    expect(day20.latestObservations.crcl).toMatchObject({ stale: false, freshnessDays: 30 });
+    expect(day20.latestObservations.lvef).toMatchObject({ stale: false, freshnessDays: 90 });
+    expect(day20.toPatientInput({ cancer: "breast-cancer" }).atoms).toEqual({ creatinineClearanceMlMin: 80, lvefPercent: 60 });
+    expect(projectCareState(events, { asOfClinical: "2025-01-21", freshnessDays: { anc: 21 } }).latestObservations.anc.stale).toBe(false);
+    expect(projectCareState(events, { asOfClinical: "2025-03-15" }).latestObservations.lvef.stale).toBe(false);
+
+    const negative: CareEvent[] = [{ ...day("test", "2023-08-18"), kind: "comorbidity-or-context", context: "pregnancy", value: "not-pregnant" }];
+    const old = projectCareState(negative, jan);
+    expect(old.staleObservations).toEqual([expect.objectContaining({ metric: "pregnancy", ageDays: 502, carriedForward: false })]);
+    expect(old.repeatRequired).toEqual(["pregnancy"]);
+    expect(old.toPatientInput({ cancer: "breast-cancer" }).patient.pregnancyStatus).toBeUndefined();
+    const recent = projectCareState(negative, { asOfClinical: "2023-08-25" });
+    expect(recent.toPatientInput({ cancer: "breast-cancer" }).patient.pregnancyStatus).toEqual(["not-pregnant"]);
+  });
+
+  it("resolves corrections by what was known before asking what was clinically true (P1-1)", () => {
+    const start: CareEvent = { ...day("s"), kind: "treatment-start", drugs: ["osimertinib"], line: 1 };
+    const moved = projectCareState([start,
+      { ...day("s2", "2025-03-01", "2025-01-10"), kind: "treatment-start", drugs: ["osimertinib"], line: 1, supersedesEventId: "s" },
+    ], feb);
+    expect(moved.activeMedicines).toEqual([]);
+    expect(moved.events).toEqual([]);
+    const wrongPatient = projectCareState([start,
+      { ...day("r", "2025-03-01", "2025-01-10"), kind: "retraction", supersedesEventId: "s", reason: "Wrong patient" },
+    ], feb);
+    expect(wrongPatient.activeMedicines).toEqual([]);
+    const undone: CareEvent[] = [start,
+      { ...day("r1", "2025-01-01", "2025-01-10"), kind: "retraction", supersedesEventId: "s", reason: "Wrong patient" },
+      { ...day("r2", "2025-01-01", "2025-01-20"), kind: "retraction", supersedesEventId: "r1", reason: "Right patient after all" },
+    ];
+    expect(projectCareState(undone, { ...feb, asOfKnown: "2025-01-15" }).activeMedicines).toEqual([]);
+    expect(projectCareState(undone, feb).activeMedicines).toEqual(["osimertinib"]);
+    expect(projectCareState(undone, feb).events.map(e => e.id)).toEqual(["s"]);
+    const again: CareEvent[] = [...undone,
+      { ...day("r3", "2025-01-01", "2025-01-25"), kind: "retraction", supersedesEventId: "r2", reason: "Wrong patient" },
+    ];
+    expect(projectCareState(again, feb).activeMedicines).toEqual([]);
+  });
+
+  it("gives no exposure, line or dose for a course withdrawn as never given (P1-2)", () => {
+    const events: CareEvent[] = [diagnosis,
+      { ...day("s"), kind: "treatment-start", drugs: ["cisplatin"], line: 1 },
+      { ...day("e", "2025-02-01"), kind: "treatment-stop", startEventId: "s", drugs: ["cisplatin"], reason: "planned-completion",
+        cumulativeDoseMgPerM2: 300 },
+      { ...day("never", "2025-01-01", "2025-02-10"), kind: "retraction", supersedesEventId: "s", reason: "Never given" },
+    ];
+    expect(projectCareState(events, { ...march, asOfKnown: "2025-02-05" }).toPatientInput(uro.situation).atoms.priorCisplatinMgM2).toBe(300);
+    const state = projectCareState(events, march);
+    expect(state.priorExposures).toEqual([]);
+    expect(state.cumulativeDoses).toEqual({});
+    expect(state.timelineWarnings).toEqual([expect.objectContaining({ kind: "suppressed-stop", eventIds: ["e", "s"] })]);
+    const input = state.toPatientInput(uro.situation);
+    expect(input.priorDrugs).toBeUndefined();
+    expect(input.priorLines).toBeUndefined();
+    expect(input.atoms.priorCisplatinMgM2).toBeUndefined();
+  });
+
+  it("projects radiotherapy fields into the visit: mediastinal history and pelvic fields in pregnancy (P1-4)", () => {
+    const events: CareEvent[] = [
+      { ...day("mantle", "2024-01-01"), kind: "radiotherapy-field", site: "Mediastinal", totalGy: 60, fractions: 30, endDate: "2024-02-12" },
+      stopOf("dox", "doxorubicin", 250, "2024-06-01"),
+      { ...day("dox2", "2024-09-01"), kind: "treatment-stop", drugs: ["doxorubicin"], reason: "intolerance" },
+    ];
+    const input = projectCareState(events, jan).toPatientInput({ cancer: "dlbcl" });
+    expect(input.atoms.priorMediastinalRadiotherapyGy).toBe(60);
+    expect(input.atoms.priorDoxorubicinMgM2).toBe(250);
+    expect(input.timeline.doseFloors).toEqual(["priorDoxorubicinMgM2"]);
+    expect(input.timeline.clinicalFlags).toEqual([
+      expect.objectContaining({ kind: "anthracycline-after-mediastinal-radiotherapy", severity: "warning", eventIds: ["mantle"] }),
+    ]);
+    expect(input.timeline.radiotherapyFields).toEqual([
+      expect.objectContaining({ eventId: "mantle", totalGy: 60, active: false, planned: false }),
+    ]);
+    const without = projectCareState(events.slice(1), jan).toPatientInput({ cancer: "dlbcl" });
+    expect(without.atoms.priorDoxorubicinMgM2).toBeUndefined();
+    expect(without.timeline.clinicalFlags).toEqual([]);
+
+    const pregnant: CareEvent = { ...day("preg"), kind: "comorbidity-or-context", context: "pregnancy", value: "pregnant" };
+    const planned = projectCareState([pregnant,
+      { ...day("plan", "2025-01-20", "2025-01-01"), kind: "radiotherapy-field", site: "Whole pelvis", totalGy: 45, fractions: 25 },
+    ], jan);
+    expect(planned.plannedRadiotherapyFields.map(f => f.id)).toEqual(["plan"]);
+    expect(planned.toPatientInput({ cancer: "cervical" }).timeline.clinicalFlags).toEqual([
+      expect.objectContaining({ kind: "radiotherapy-in-pregnancy", severity: "contraindicated", eventIds: ["plan"] }),
+    ]);
+    const brain = projectCareState([pregnant,
+      { ...day("brain"), kind: "radiotherapy-field", site: "brain", totalGy: 30, fractions: 10 },
+    ], jan);
+    expect(brain.toPatientInput({ cancer: "cervical" }).timeline.clinicalFlags).toEqual([
+      expect.objectContaining({ kind: "radiotherapy-in-pregnancy", severity: "hold" }),
+    ]);
+  });
+
+  it("maps named comedications onto the interaction screens (P1-5)", () => {
+    const med = (id: string, drug: string): CareEvent =>
+      ({ ...day(id), kind: "comorbidity-or-context", context: "comedication", drugId: drug, value: "active" });
+    const facts = (events: CareEvent[]) => projectCareState(events, jan).toPatientInput({ cancer: "nsclc" });
+    expect(facts([med("a", "itraconazole")]).patient).toMatchObject({
+      cyp3a4Comedication: ["strong-inhibitor"], pgpComedication: ["inhibitor"],
+    });
+    for (const inhibitor of ["ketoconazole", "clarithromycin"])
+      expect(facts([med("a", inhibitor)]).patient.cyp3a4Comedication).toEqual(["strong-inhibitor"]);
+    for (const inducer of ["rifampicin", "rifampin", "carbamazepine", "phenytoin"])
+      expect(facts([med("a", inducer)]).patient.cyp3a4Comedication).toEqual(["strong-inducer"]);
+    expect(facts([med("a", "omeprazole")]).patient.acidReducer).toEqual(["ppi"]);
+    const warfarin = facts([med("a", "warfarin")]);
+    expect(warfarin.patient.anticoagulation).toEqual(["therapeutic"]);
+    expect(warfarin.atoms.anticoagulant).toBe("warfarin");
+    expect(facts([med("a", "warfarin"),
+      { ...day("b"), kind: "comorbidity-or-context", context: "anticoagulation", value: "prophylactic" },
+    ]).patient.anticoagulation).toEqual(["prophylactic"]);
+    const both = projectCareState([med("a", "itraconazole"), med("b", "rifampicin")], jan);
+    expect(both.timelineWarnings).toEqual([
+      expect.objectContaining({ kind: "comedication-conflict", severity: "hold", eventIds: ["a", "b"] }),
+    ]);
+
+    const m = model("metastatic-nsclc-1l-decision");
+    const { patient, ...options } = projectCareState([
+      { ...day("dx"), kind: "diagnosis", cancerId: "nsclc", stage: "IV",
+        facts: { phase: "metastatic-first-line", driverAlteration: "alk-rearranged" } },
+      med("rif", "rifampicin"),
+    ], jan).toPatientInput(m.situation);
+    expect(tumorBoard(g, m, patient, options).options.flatMap(o => o.safety).some(a =>
+      a.gate === "drug-interaction-cyp3a4" && a.drugs.includes("lorlatinib") && a.severity === "contraindicated")).toBe(true);
+  });
+
+  it("keeps a tissue-positive driver when a later plasma test reads negative (P1-7)", () => {
+    const events: CareEvent[] = [
+      { ...day("dx"), kind: "diagnosis", cancerId: "nsclc", stage: "IV", facts: { phase: "metastatic-first-line" } },
+      { ...day("biopsy", "2025-01-05"), kind: "specimen", specimen: "tissue", site: "lung", findings: { driverAlteration: "egfr-sensitizing" } },
+      { ...day("liquid", "2025-02-01"), kind: "specimen", specimen: "plasma-ctdna", site: "blood", findings: { driverAlteration: "no-egfr-alk" } },
+    ];
+    const state = projectCareState(events, march);
+    expect(state.nonInformativeResults).toEqual([{
+      metric: "driverAlteration", eventId: "liquid", value: "no-egfr-alk", priorEventIds: ["biopsy"],
+      reason: "plasmaNegativeAfterTissuePositive",
+    }]);
+    expect(state.conflictingObservations).toEqual([]);
+    const input = state.toPatientInput({ cancer: "nsclc" });
+    expect(input.patient.driverAlteration).toEqual(["egfr-sensitizing"]);
+    expect(input.patient.specimenSource).toEqual(["tissue"]);
+  });
+
+  it("rejects corrections that change kind or predate their record, and flags doses and overlaps to check (P2)", () => {
+    const lab = crcl("one", 68);
+    expect(() => projectCareState([lab,
+      { ...day("two"), kind: "toxicity", toxicity: "ild", grade: 2, supersedesEventId: "one" },
+    ], jan)).toThrow(/changes kind/);
+    expect(() => projectCareState([{ ...lab, knownAt: "2025-01-05" },
+      { ...crcl("two", 42), knownAt: "2025-01-02", supersedesEventId: "one" },
+    ], jan)).toThrow(/known before/);
+    expect(projectCareState([lab,
+      { ...day("void", "2025-01-01", "2025-01-03"), kind: "retraction", supersedesEventId: "one", reason: "Wrong patient" },
+    ], { ...jan, asOfKnown: "2025-01-03" }).events).toEqual([]);
+
+    const course = (per: number, doseConfirmed?: boolean): CareEvent =>
+      ({ ...day("s"), kind: "treatment-start", drugs: ["doxorubicin"], dosePerCycleMgPerM2: per, ...(doseConfirmed ? { doseConfirmed } : {}) });
+    expect(projectCareState([course(600)], jan).timelineWarnings).toEqual([
+      expect.objectContaining({ kind: "implausible-dose", eventIds: ["s"], drugs: ["doxorubicin"] }),
+    ]);
+    expect(projectCareState([course(600, true)], jan).timelineWarnings).toEqual([]);
+    expect(projectCareState([course(75)], jan).timelineWarnings).toEqual([]);
+
+    const tkis = projectCareState([
+      { ...day("a"), kind: "treatment-start", drugs: ["osimertinib"] },
+      { ...day("b"), kind: "treatment-start", drugs: ["erlotinib"] },
+    ], jan);
+    expect(tkis.timelineWarnings).toEqual([
+      expect.objectContaining({ kind: "overlapping-same-class", drugs: ["osimertinib", "erlotinib"], eventIds: ["a", "b"] }),
+    ]);
+
+    const resistant = projectCareState([{ ...day("p"), kind: "progression", sites: ["systemic"], resistanceMutation: "synthetic-call" }], jan);
+    expect(resistant.resistanceEvidence).toEqual([{ eventId: "p", effectiveAt: "2025-01-01", mutation: "synthetic-call", sites: ["systemic"] }]);
+    expect(resistant.toPatientInput({ cancer: "nsclc" }).timeline.resistanceEvidence).toHaveLength(1);
   });
 });

@@ -322,7 +322,7 @@ export function normalise(text: string): string {
 }
 export const tokensOf = (text: string): string[] => { const n = normalise(text); return n ? n.split(" ") : []; };
 
-const STOP = new Set(("a an and are as at be by can do does for from has have how i in is it its of on or that the there this to was what when where which who why will with without would " +
+const STOP = new Set(("a an and are as at be been being by can could did do does for from had has have how i in is it its of on or should that the there this to was were what when where which who why will with without would " +
   "about after any before between compared compare comparison effect evidence found give given if into more most no not other over than then they trial trials study studies versus vs whether you your " +
   "cancer cancers patient patients people treatment treated treating therapy therapies drug drugs result results data outcome outcomes").split(" "));
 

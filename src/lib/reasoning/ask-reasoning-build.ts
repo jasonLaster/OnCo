@@ -126,12 +126,14 @@ function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
   const raw = [e?.name, ...(e?.aka ?? []), ...(e?.brand?.split(/[,;/]/) ?? []), ...(e?.code?.split(/[,;]/) ?? []), ...(ASK_ALIASES[id] ?? [])].filter((x): x is string => !!x);
   const out: string[] = [];
   for (const r of raw) {
-    out.push(r.replace(/\s*\([^)]*\)\s*/g, " ").trim());
+    const bare = r.replace(/\s*\([^)]*\)\s*/g, " ").trim();
+    out.push(bare);
     for (const m of r.matchAll(/\(([^)]+)\)/g)) {
       if (!/^phase\s*(?:[0-4]|i{1,3}|iv)(?:\s*[/\-–]\s*(?:[0-4]|i{1,3}|iv))?[a-b]?$/i.test(m[1].trim())) out.push(m[1]);
     }
     // A record that goes by several names ("KEYNOTE-024 & KEYNOTE-189", "PAOLA-1 / ENGOT-ov25") is also each of them.
-    if (/ \/ | - | & /.test(r)) out.push(...r.split(/ \/ | - | & /).map((x) => x.replace(/\s*\([^)]*\)\s*/g, " ").trim()));
+    // Split only outside parentheticals so descriptive subtitles like "(Sweden Cancerome Analysis Network - Breast)" do not leak fragments.
+    if (/ \/ | - | & /.test(bare)) out.push(...bare.split(/ \/ | - | & /).map((x) => x.trim()));
   }
   // A trial written with its cooperative group in front ("CCTG CE.6") is also asked about without it ("CE.6").
   for (const x of [...out]) { const m = x.match(GROUP_PREFIX); if (m && /\d/.test(m[1])) out.push(m[1]); }
@@ -141,8 +143,8 @@ function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
 /** Cooperative groups and networks that trial names are written with in front ("CCTG CE.6", "EORTC 26062"). */
 const GROUP_PREFIX = /^(?:CCTG|NCIC(?: CTG)?|EORTC|NRG|RTOG|SWOG|ECOG(?:-ACRIN)?|GOG|ENGOT|AGO|GBG|NSABP|CALGB|ACOSOG|JCOG|WJOG|GETUG|UNICANCER|GORTEC|TROG|ANZUP|MRC|NCRI)[ -]+(.+)$/i;
 const STOPPY = /^(?:the|a|an|of|and|or|in|for|with|to|trial|study|cancer|drug|therapy)$/;
-/** Biomarker, target and cancer abbreviations that appear in parentheticals of descriptive registry titles (e.g. "(HER2)") and never name a trial. */
-const NOT_A_TRIAL_TERM = /^(?:her2|egfr|alk|ros1|ret|met|kras|braf|brca|brca1|brca2|pdl1|pd l1|msi|msi h|mmr|dmmr|tnbc|nsclc|sclc|dlbcl|cll|aml|mds|cml|all|rcc|hcc|crc|gist|hnscc|cscc|bcc|pcnsl|gtn|nmibc|cup|hr|er|pr)$/;
+/** Biomarker, target, organ and cancer terms that appear in parentheticals or dash-split subtitles of descriptive registry titles (e.g. "(HER2)", "- Breast") and never name a trial. */
+const NOT_A_TRIAL_TERM = /^(?:her2|egfr|alk|ros1|ret|met|kras|braf|brca|brca1|brca2|pdl1|pd l1|msi|msi h|mmr|dmmr|tnbc|nsclc|sclc|dlbcl|cll|aml|mds|cml|all|rcc|hcc|crc|gist|hnscc|cscc|bcc|pcnsl|gtn|nmibc|cup|hr|er|pr|breast|lung|colon|rectal|colorectal|prostate|ovarian|cervical|endometrial|gastric|oesophageal|esophageal|pancreatic|hepatic|liver|renal|kidney|bladder|urothelial|thyroid|brain|glioma|melanoma|sarcoma|myeloma|lymphoma|leukaemia|leukemia|skin|oral|anal|vulvar|testicular|penile|biliary|mesothelioma|neuroblastoma)$/;
 /** A phrase that begins or ends on one of these is a fragment of a longer name ("and adc payloads"), not a name. */
 const CONNECTIVE = /^(?:the|a|an|of|and|or|in|for|with|to)$/;
 

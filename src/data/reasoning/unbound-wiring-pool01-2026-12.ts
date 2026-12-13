@@ -240,7 +240,8 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
 
 // PMID 41512219
 {
-  const add = study("colon-adjuvant", crc, [strategy("shorter-oxaliplatin-course")], [strategy("longer-oxaliplatin-course")], "active", []);
+  const scotWhole: Situation = { cancer: "colorectal", primarySite: ["colon", "rectum"], phase: ["adjuvant-after-primary-surgery"], clinicalStage: ["II", "III"] };
+  const add = study("colon-adjuvant", scotWhole, [strategy("shorter-oxaliplatin-course")], [strategy("longer-oxaliplatin-course")], "active", []);
   add("scot-regimen-os-subgroups", "overall-survival", "subgroup",
     "In SCOT, the authors found no obvious imbalance in prognostic factors to explain the apparent variation in overall survival by regimen with shorter treatment.",
     "Other differences between patients receiving the regimens could still explain the pattern.");

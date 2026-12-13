@@ -56,6 +56,8 @@ export type ReasoningClaim = {
   strata?: Record<string, string[]>;
   /** Evidence lines the claim rests on: a tie-break between claims of one trial. */
   lines: number;
+  /** A decision option cites this claim as an argument or an uncertainty. */
+  modelCited?: true;
   /** Corpus trial ids whose results the claim cites. */
   trials: string[];
   kind: ReasoningKind;
@@ -151,7 +153,8 @@ export type ReasoningAskIndex = {
   /** Drug classes (technologies) and the drug ids in each. */
   classes: Record<string, string[]>;
   /**
-   * The cancers whose claims carry each topic. A topic whose claims all sit in one cancer names that cancer when a
+   * The cancers whose claims carry each topic, grouped under a shared parent when it also has evidence.
+   * A topic whose claims all sit in one cancer family names that cancer when a
    * question names the topic and no cancer ("can axillary dissection be omitted"). Absent on an index built before it existed.
    */
   topicCancers?: Record<string, string[]>;
@@ -635,7 +638,14 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const receptors = new Set<string>();
   for (const [phrase, value] of RECEPTOR_PHRASES) if (phraseAt(tokens, phrase).length) receptors.add(value);
   const endpointHints = new Set<string>();
-  for (const [phrase, ids] of ENDPOINT_PHRASES) if (phraseAt(tokens, phrase).length) ids.forEach((e) => endpointHints.add(e));
+  for (const [phrase, ids] of ENDPOINT_PHRASES) {
+    // "After pCR" identifies the population for a subsequent decision. A result measuring
+    // how often pCR occurred cannot answer that question by matching the endpoint alone.
+    const positions = phraseAt(tokens, phrase);
+    if (positions.some(i => !PCR.includes(phrase) || !["after", "following", "post"].includes(tokens[i - 1]))) {
+      ids.forEach(e => endpointHints.add(e));
+    }
+  }
   const wantAbsence = ABSENCE_CUE.test(text);
   const sequence = SEQUENCE_CUE.test(text);
 
@@ -843,6 +853,10 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     if (D.length === 1 && !T.length && !trialHit) score -= Math.min(2, (c.core ?? c.drugs).filter((d) => !drugs.has(d)).length);
     // The claim that is the head-to-head comparison the pair resolved to.
     if (directClaims.has(c.id)) score += 4;
+    // A drug in a setting, or whether a procedure can be omitted, asks about a decision.
+    // For other procedure questions (distance, timing, etc.), leave the specific result first.
+    const decisionQuestion = (D.length === 1 && settingCue) || (!D.length && topicOk && omission);
+    if (c.modelCited && !T.length && decisionQuestion) score += 1.5;
     // Giving or comparing the named drugs itself, not merely mentioning them; and, between claims of one trial, the one with more lines.
     const core = c.core ?? c.drugs;
     if (D.length >= 2 && D.every((d) => core.includes(d))) score += 1.5;
@@ -894,6 +908,9 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
       if (x.c.kind === "absence" || !x.c.trials.length) continue;
       for (const y of pool) {
         if (y === x || y.c.kind !== x.c.kind || !sharesTrial(x.c, y.c) || !x.c.endpoints.some((e) => y.c.endpoints.includes(e))) continue;
+        // Fewer recorded strata cannot make a result for just one phase (e.g. after neoadjuvant
+        // therapy) broader than a result that also covers patients who had surgery first.
+        if (y.c.phase?.length && x.c.phase?.some(phase => !y.c.phase!.includes(phase))) continue;
         // When the question asks about a receptor subtype (e.g., TNBC), a broader all-comers ITT claim must not hide the subtype claim.
         if (receptors.size && x.c.receptor?.length && (y.c.receptor?.length ?? Infinity) > x.c.receptor.length) continue;
         const dims = narrowerDims(x.c.strata, y.c.strata);

@@ -33,6 +33,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
+import { inventory, digestOf } from "./region-inventory";
 import { JSDOM } from "jsdom";
 import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, matchesFullTextSpan, normalize, readTable, tableText } from "./verify-fulltext-spans";
 import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
@@ -223,7 +224,7 @@ function digest(xml: string) {
 }
 
 async function supplementMode(pmid: string, pmcid: string | undefined, values: {
-  grep?: string; page?: string; check?: string[]; ocr?: string; wide?: boolean; max: number;
+  inventory?: boolean; grep?: string; page?: string; check?: string[]; ocr?: string; wide?: boolean; max: number;
 }) {
   const id = pmcid ?? (await pmcids([pmid])).get(pmid);
   if (!id) throw new Error(`PMID ${pmid} has no PMC copy: no open-access supplement`);
@@ -245,6 +246,13 @@ async function supplementMode(pmid: string, pmcid: string | undefined, values: {
   };
   const pages = (f: SupplementFile) => pagesOf(f, "layout");
 
+  if (values.inventory) {
+    console.log(JSON.stringify(supp.files.map(f => ({
+      name: f.name, sha256: digestOf(readFileSync(f.path)), method: f.type, state: "pending",
+      pages: pages(f).map((text, i) => ({ page: i + 1, chars: textChars(text), headings: headings(text) })),
+    }))));
+    return;
+  }
   if (values.ocr) {
     const { file, page } = find(values.ocr);
     if (!page) throw new Error("Expected --ocr <file>:<pages>, e.g. supplement.pdf:9 or supplement.pdf:9-11");
@@ -332,6 +340,7 @@ export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
 
 async function main() {
   const { values } = parseArgs({ options: {
+    inventory: { type: "boolean" }, region: { type: "string" },
     "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
     grep: { type: "string" }, section: { type: "string" }, table: { type: "string" },
@@ -368,6 +377,10 @@ async function main() {
   if (values.supplement) return supplementMode(values.pmid, values.pmcid, { ...values, max });
   if (values.page || values.ocr) throw new Error("--page and --ocr read a supplement: add --supplement");
   const { pmcid, xml, cached, article } = await xmlFor(values.pmid, values.pmcid);
+  if (values.inventory || values.region) {
+    console.log(JSON.stringify({ pmid: values.pmid, pmcid, ...inventory(xml, join(CACHE, "inventory"), values.region) }));
+    return;
+  }
   const d = digest(xml);
   if (d.ids.pmid && d.ids.pmid !== values.pmid) throw new Error(`${pmcid} is PMID ${d.ids.pmid}, not ${values.pmid}`);
 

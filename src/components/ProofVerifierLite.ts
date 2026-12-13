@@ -1,7 +1,7 @@
 "use client";
 
-import { invalidProof, replayRendering, verdicts } from "../lib/reasoning/proof-v2-format";
-import type { ProofBundleV2, ReleaseManifestV2, SourceSnapshots, VerificationV2 } from "../lib/reasoning/proof-v2-format";
+import { invalidProof, manifestBody, replayRendering, verdicts, verifyManifestSignature } from "../lib/reasoning/proof-v2-format";
+import type { ProofBundleV2, ReleaseManifestV2, SourceSnapshots, TrustedPublicKey, VerificationV2 } from "../lib/reasoning/proof-v2-format";
 
 /** Independent JSON-only implementation. Arrays retain their order, keys sort by UTF-16 code unit. */
 function canonical(x: unknown): string {
@@ -38,19 +38,25 @@ async function contentRoot(b: ProofBundleV2) {
 
 /** Supply parsed public JSON and, optionally, independently obtained raw passages keyed by locator id.
  * No requests, filesystem access, server hashing code, graph or patient answers. */
-export async function verifyProofBundleLite(b: ProofBundleV2, manifest?: ReleaseManifestV2, snapshots: SourceSnapshots = {}): Promise<VerificationV2> {
+export async function verifyProofBundleLite(
+  b: ProofBundleV2, manifest?: ReleaseManifestV2, snapshots: SourceSnapshots = {}, publicKey?: TrustedPublicKey,
+): Promise<VerificationV2> {
   try {
+    b = structuredClone(b);
+    manifest = structuredClone(manifest);
     const projection = replayRendering(b);
-    const [root, manifestRoot, cardHash, visibleTextHash, passageHashes] = await Promise.all([
-      contentRoot(b), manifest && hash(canonical({ ...manifest, manifestRoot: undefined })),
+    const [root, manifestRoot, cardHash, visibleTextHash, passageHashes, verified] = await Promise.all([
+      contentRoot(b), manifest && hash(canonical(manifestBody(manifest))),
       hash(canonical(b.replay.card)), projection && hash(projection.text),
       Promise.all(b.sourceLocators.map(l => {
         const text = snapshots[l.id];
         return typeof text === "string" ? hash(text) : undefined;
       })),
+      verifyManifestSignature(manifest, publicKey, canonical),
     ]);
     const reproduced = !!projection && canonical({ ...projection.ordered, visibleTextHash }) === canonical(b.rendering);
-    return verdicts(b, manifest, root, manifestRoot, cardHash, reproduced, passageHashes);
+    return verdicts(b, manifest, root, manifestRoot, cardHash, reproduced, passageHashes,
+      publicKey === undefined ? "no-key" : verified ? "verified" : "failed");
   } catch {
     return invalidProof();
   }

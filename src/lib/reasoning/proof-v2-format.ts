@@ -11,14 +11,26 @@ export type SourceLocator = {
   pmcid?: string;
   section?: string;
   location?: string;
-  /** Null when the extraction has no recorded check date. */
+  /** Record checks are weaker than a verified passage. Never use publication or trial start dates. */
+  checkScope?: "span" | "statement" | "paper" | "trial" | "regulatory";
   checkedOn: string | null;
   rawSha256: string;
 };
 
 export type SourceSnapshots = Readonly<Record<string, string | { restricted: true }>>;
 type Caveat = { id: string; status: "open" | "residual" | "note"; text: string };
+/** Public cells from the cited result, restricted to the quote that contains its source span. */
+export type ResultCell = {
+  resultId: string;
+  resultField: string;
+  group: string | null;
+  unit: string | null;
+  timePoint: string | null;
+  number: number;
+};
+
 export type Replay = {
+  quoteCells: ResultCell[][];
   toolId: string;
   card: ToolCard;
   witness: Answers;
@@ -31,7 +43,9 @@ export type Rendering = {
   cardIds: string[];
   status: CardStatus;
   caveatIds: string[];
-  slotBindings: { field: string; offset: number; value: string }[];
+  // Keep the rendered field path separate from the source cell path. Years, IDs and
+  // ambiguous figures remain positional slots without an invented result binding.
+  slotBindings: ({ field: string; offset: number; value: string } & Partial<Omit<ResultCell, "number">>)[];
   visibleTextHash: string;
 };
 
@@ -46,7 +60,15 @@ export type ProofBundleV2 = Pick<ProofBundle, "output" | "claims" | "results" | 
   dependencies: Record<string, string>;
 };
 
+/** DER SPKI (bytes or base64) or a public JWK, distributed separately from the release. */
+export type TrustedPublicKey = ArrayBuffer | Uint8Array | string | JsonWebKey;
+
 export type ReleaseManifestV2 = {
+  compilerVersion: string;
+  projectionVersion: string;
+  safetyRulePackSha256: string;
+  sourceInventorySha256: string;
+  signature?: { algorithm: "Ed25519"; keyId: string; value: string };
   schemaVersion: "onco.release.v2";
   graphSha256: string;
   contentRoots: Record<string, string>;
@@ -54,8 +76,35 @@ export type ReleaseManifestV2 = {
   manifestRoot: string;
 };
 
+/** The self-digest excludes the signature envelope. The signature covers that digest,
+ * all API extension fields and the protected algorithm and key id, omitting only value. */
+export const manifestBody = (m: ReleaseManifestV2) => ({ ...m, signature: undefined, manifestRoot: undefined });
+export const signingPayload = (m: ReleaseManifestV2, keyId: string) => ({ ...m, signature: { algorithm: "Ed25519", keyId } });
+
+const decode = (base64: string) => Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+
+export async function verifyManifestSignature(
+  manifest: ReleaseManifestV2 | undefined, publicKey: TrustedPublicKey | undefined, canonical: (x: unknown) => string,
+): Promise<boolean> {
+  const sig = manifest?.signature;
+  if (!manifest || !publicKey || sig?.algorithm !== "Ed25519" || typeof sig.keyId !== "string" || !sig.keyId.trim()
+    || Object.keys(sig).length !== 3 || typeof sig.value !== "string" || sig.value.length !== 88) return false;
+  try {
+    const bytes = decode(sig.value);
+    if (bytes.length !== 64 || btoa(String.fromCharCode(...bytes)) !== sig.value) return false;
+    const data = new TextEncoder().encode(canonical(signingPayload(manifest, sig.keyId)));
+    const subtle = globalThis.crypto.subtle;
+    const key = typeof publicKey === "string" || publicKey instanceof ArrayBuffer || publicKey instanceof Uint8Array
+      ? await subtle.importKey("spki", typeof publicKey === "string" ? decode(publicKey) : new Uint8Array(publicKey), "Ed25519", false, ["verify"])
+      : await subtle.importKey("jwk", publicKey, "Ed25519", false, ["verify"]);
+    return await subtle.verify("Ed25519", key, bytes, data);
+  } catch {
+    return false;
+  }
+}
+
 export type VerificationV2 = {
-  bundleIntegrity: "valid" | "invalid";
+  bundleIntegrity: "valid" | "invalid" | "unverified-manifest";
   renderingReproduced: "reproduced" | "mismatch" | "not-checked";
   sourceMatched: "matched" | "mismatch" | "source-unavailable";
   /** Relative to the supplied release, never a live fetch. */
@@ -70,7 +119,7 @@ export const invalidProof = (): VerificationV2 => ({
  * A receipt covers one card's text and its position among the witness's results. Sibling text belongs to
  * sibling receipts. Preserve numeric spelling, units and position, including repeated values and denominators.
  */
-export function projectRendering({ card, caveats }: Replay, cardIds: string[], status: CardStatus) {
+export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds: string[], status: CardStatus) {
   const fields: [string, string][] = [["tone", TONE_LABEL[card.tone]]];
   if (cardIds[0] === card.id) fields.push(["headline", "Headline"]);
   if (status.eligibility === "undetermined") fields.push(["eligibility", "May apply"]);
@@ -84,8 +133,20 @@ export function projectRendering({ card, caveats }: Replay, cardIds: string[], s
   fields.push(["meaning", `What this means: ${card.meaning}`]);
   card.links?.forEach((l, i) => fields.push([`links.${i}`, l.label]));
   for (const c of caveats) fields.push([c.id, c.text]);
-  const slotBindings = fields.flatMap(([field, text]) =>
-    Array.from(text.matchAll(/\d+(?:[.,]\d+)*%?/g), m => ({ field, offset: m.index!, value: m[0] })));
+  const slotBindings = fields.flatMap(([field, text]) => {
+    const quote = /^quotes\.(\d+)\.text$/.exec(field);
+    const cells = quote ? quoteCells[Number(quote[1])] : [];
+    const tokens = [...text.matchAll(/\d+(?:[.,]\d+)*%?/g)];
+    return tokens.map(m => {
+      const slot = { field, offset: m.index!, value: m[0] };
+      if (!cells.length || tokens.some(other => other !== m && other[0] === m[0])) return slot;
+      const printed = Number(m[0].replace(/%$/, "").replace(/,(?=\d{3}\b)/g, ""));
+      const matches = cells.filter(c => c.number === printed && (!m[0].endsWith("%") || c.unit === "%"));
+      if (matches.length !== 1) return slot;
+      const { resultId, resultField, group, unit, timePoint } = matches[0];
+      return { ...slot, resultId, resultField, group, unit, timePoint };
+    });
+  });
   return {
     text: fields.map(([, text]) => text).join("\n"),
     ordered: { locale: "en" as const, cardIds, status, caveatIds: caveats.map(c => c.id), slotBindings },
@@ -107,24 +168,27 @@ export function replayRendering({ replay, output }: ProofBundleV2) {
 /** A snapshot is the exact passage at the locator, supplied separately by the auditor. */
 export function verdicts(
   b: ProofBundleV2, manifest: ReleaseManifestV2 | undefined, root: string, manifestRoot: string | undefined,
-  cardHash: string, reproduced: boolean, passageHashes: (string | undefined)[],
+  cardHash: string, reproduced: boolean, passageHashes: (string | undefined)[], signature: "verified" | "failed" | "no-key",
 ): VerificationV2 {
   const hex = (s: string) => typeof s === "string" && /^[0-9a-f]{64}$/.test(s);
   const manifestValid = manifest && manifest.schemaVersion === "onco.release.v2" && manifestRoot === manifest.manifestRoot
+    && typeof manifest.compilerVersion === "string" && !!manifest.compilerVersion.trim()
+    && typeof manifest.projectionVersion === "string" && !!manifest.projectionVersion.trim()
+    && hex(manifest.safetyRulePackSha256) && hex(manifest.sourceInventorySha256)
     && hex(manifest.graphSha256) && Object.values(manifest.contentRoots).every(hex);
   const listed = manifestValid && manifest.contentRoots[b.output.id] === root;
-  const intact = b.schemaVersion === "onco.proof.v2" && b.output.surface === "tool-card" && hex(b.graphSha256)
+  const intact = signature !== "failed" && b.schemaVersion === "onco.proof.v2" && b.output.surface === "tool-card" && hex(b.graphSha256)
     && root === b.contentRoot && cardHash === b.output.textSha256 && b.statements.every(s => s.storedCopyIntact && hex(s.sha256))
     && b.claims.every(c => hex(c.statementSha256)) && b.results.every(r => hex(r.spanSha256) && (r.contextSha256 === undefined || hex(r.contextSha256)))
     && b.sourceLocators.every(l => hex(l.rawSha256)) && Object.values(b.dependencies).every(hex)
     && (!manifest || (listed && b.graphSha256 === manifest.graphSha256));
   const mismatch = passageHashes.some((h, i) => h !== undefined && h !== b.sourceLocators[i].rawSha256);
   const complete = passageHashes.length > 0 && passageHashes.every(Boolean);
-  const superseded = manifestValid && manifest.superseded.some(id => Object.hasOwn(b.dependencies, id) && !id.startsWith("history:"));
+  const superseded = signature === "verified" && manifestValid && manifest.superseded.some(id => Object.hasOwn(b.dependencies, id) && !id.startsWith("history:"));
   return {
-    bundleIntegrity: intact ? "valid" : "invalid",
+    bundleIntegrity: !intact ? "invalid" : signature === "verified" ? "valid" : "unverified-manifest",
     renderingReproduced: reproduced ? "reproduced" : "mismatch",
     sourceMatched: mismatch ? "mismatch" : complete ? "matched" : "source-unavailable",
-    sourceCurrent: superseded ? "superseded" : listed && intact && b.sourceLocators.length ? "current" : "unknown",
+    sourceCurrent: superseded ? "superseded" : signature === "verified" && listed && intact && b.sourceLocators.length ? "current" : "unknown",
   };
 }

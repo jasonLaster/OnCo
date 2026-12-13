@@ -1,3 +1,5 @@
+import { graph } from "../graph";
+import { interventionDrugs } from "./intervention";
 import type { DecisionTool } from "../decision-tool-core";
 import type { ArgumentGraph } from "./argument";
 import { bindingModel, bindingOptions, type CompiledCardBinding } from "./decision-compiler";
@@ -29,7 +31,19 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
   const quote = (url: string, to: Node) => {
     for (const id of regulatory.get(regulatoryKey(url)) ?? []) link(`regulatory:${id}`, to);
   };
+  // A statement can also be quoted through a mirror. Index all its owners, even
+  // when the declaring record only lists cards that quote its primary URL.
+  for (const statement of ctx.registry.records) {
+    const owners = ctx.registry.links.get(statement.id)!;
+    for (const url of [statement.url, ...owners.mirrors]) {
+      if (!regulatory.has(regulatoryKey(url))) continue;
+      for (const id of owners.citedByClaims) quote(url, `claim:${id}`);
+      for (const id of owners.citedByDefeaters) quote(url, `defeater:${id}`);
+      for (const id of owners.citedByToolCards) quote(url, `card:${id}`);
+    }
+  }
   for (const [id, { result }] of g.results) {
+    if (result.source.url) quote(result.source.url, `result:${id}`);
     if ("supersedes" in result && result.supersedes) link(`result:${result.supersedes}`, `result:${id}`);
     if (g.bindings.has(id)) link(`result:${id}`, `binding:${id}`);
   }
@@ -69,6 +83,7 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
     cards.set(id, [tool.id, card.id]);
     const to: Node = `card:${id}`;
     for (const q of card.quotes) quote(q.source.url, to);
+    if (card.supportingClaim) link(`claim:${card.supportingClaim}`, to);
     if (!tool.compiled) {
       for (const u of g.consumers) if (u.tool === tool.id && u.card === card.id)
         for (const c of u.claims) link(`claim:${c}`, to);
@@ -112,6 +127,44 @@ export function impactOfRegulatoryChange(g: ArgumentGraph, tools: Tools, recordI
   const matches = exact ? [exact] : records.filter(r => `${r.authority}-${r.identifier}`.toLowerCase() === recordId.toLowerCase());
   if (!matches.length) throw new Error(`Unknown regulatory record: ${recordId}`);
   return propagate(g, tools, matches.map<Node>(r => `regulatory:${r.id}`));
+}
+
+/** Simulate withdrawal without mutating the shared registry. Roots identify
+ * receipts to revisit, not hypothetical replacements. Include cancer roll-ups. */
+export function traceRegulatoryWithdrawal(recordId: string, g: ArgumentGraph, tools: Tools) {
+  const impact = impactOfRegulatoryChange(g, tools, recordId);
+  const routes = new Set<string>();
+  const corpus = graph();
+  const addCancer = (id: string) => {
+    const seen = new Set<string>();
+    for (let c: string | undefined = id; c && !seen.has(c); c = g.cancerParents.get(c)) {
+      seen.add(c);
+      if (corpus.get(c)?.kind === "cancer") routes.add(`/cancers/${c}/`);
+    }
+  };
+  const addDrugs = (ids: string[]) => {
+    for (const id of ids) if (corpus.get(id)?.kind === "drug") routes.add(`/drugs/${id}/`);
+  };
+  for (const id of impact.claimIds) {
+    const claim = g.claims.get(id);
+    if (!claim) continue;
+    addCancer(claim.situation.cancer);
+    addDrugs(interventionDrugs(claim.intervention));
+  }
+  const options = new Set(impact.optionIds);
+  for (const model of proofContextV2(g, tools).models) for (const option of model.options) {
+    if (!options.has(`${model.id}/${option.id}`)) continue;
+    addCancer(model.situation.cancer);
+    addDrugs(interventionDrugs(option.intervention));
+  }
+  const affectedTools = new Set(impact.cardIds.map(id => id.split("#")[0]));
+  for (const tool of tools) if (affectedTools.has(tool.id)) {
+    routes.add(`/tools/${tool.id}/`);
+    addCancer(tool.cancerId);
+    for (const id of tool.entityIds) if (corpus.get(id)?.kind === "cancer") addCancer(id);
+    addDrugs(tool.entityIds);
+  }
+  return { ...impact, withdrawn: [recordId], routes: [...routes].sort() };
 }
 
 export function impactOfClaimChange(g: ArgumentGraph, tools: Tools, claimId: string) {

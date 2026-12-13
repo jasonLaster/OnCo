@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import type { ProofBundleV2, ReleaseManifestV2, SourceSnapshots, VerificationV2 } from "../lib/reasoning/proof-v2-format";
+import type { ProofBundleV2, ReleaseManifestV2, SourceSnapshots, TrustedPublicKey, VerificationV2 } from "../lib/reasoning/proof-v2-format";
 
 type Props = ({ bundle: ProofBundleV2; proofUrl?: never } | { proofUrl: string; bundle?: never }) & {
+  /** Pinned independently of both downloads. */
+  publicKey?: TrustedPublicKey;
   manifest?: ReleaseManifestV2;
   manifestUrl?: string;
   /** Independent raw passages keyed by locator. Never use the receipt itself as the reference copy. */
@@ -16,25 +18,25 @@ async function readJson<T>(url: string, signal: AbortSignal): Promise<T> {
   return response.json();
 }
 
-async function checkProof({ bundle, proofUrl, manifest, manifestUrl, snapshots }: Props, signal: AbortSignal) {
+async function checkProof({ bundle, proofUrl, manifest, manifestUrl, snapshots, publicKey = process.env.NEXT_PUBLIC_ONCO_PROOF_SPKI }: Props, signal: AbortSignal) {
   const [{ verifyProofBundleLite }, receipt, release] = await Promise.all([
     import("./ProofVerifierLite"),
     bundle ?? readJson<ProofBundleV2>(proofUrl!, signal),
     manifest ?? readJson<ReleaseManifestV2>(manifestUrl ?? "/api/v1/reasoning/proofs-v2/manifest.json", signal)
       .catch(() => undefined),
   ]);
-  const verdict = await verifyProofBundleLite(receipt, release, snapshots);
+  const verdict = await verifyProofBundleLite(receipt, release, snapshots, publicKey);
   // A different, valid card from the same release must not pass at this content address.
   const requestedRoot = proofUrl?.match(/\/([0-9a-f]{64})\.json(?:[?#]|$)/)?.[1];
   const wrongAddress = !!requestedRoot && receipt?.contentRoot !== requestedRoot;
-  const stale = !!release && verdict.bundleIntegrity === "invalid" &&
-    (await verifyProofBundleLite(receipt)).bundleIntegrity === "valid";
-  return { verdict, stale, wrongAddress, hasRelease: !!release };
+  const internallyIntact = verdict.bundleIntegrity === "invalid" &&
+    (await verifyProofBundleLite(receipt)).bundleIntegrity === "unverified-manifest";
+  return { verdict, internallyIntact, wrongAddress, hasRelease: !!release };
 }
 
 type Result = Awaited<ReturnType<typeof checkProof>>;
 
-function Verdicts({ verdict, stale, wrongAddress, hasRelease }: Result) {
+function Verdicts({ verdict, internallyIntact, wrongAddress, hasRelease }: Result) {
   const rendering: Record<VerificationV2["renderingReproduced"], string> = {
     reproduced: "Reproduced. Text, numbers, units and caveats match in order.",
     mismatch: "Mismatch. The replay differs from the recorded rendering.",
@@ -46,11 +48,13 @@ function Verdicts({ verdict, stale, wrongAddress, hasRelease }: Result) {
     "source-unavailable": "Source unavailable for live check",
   };
   const integrity = wrongAddress ? "Invalid. The file name and receipt hash differ."
-    : verdict.bundleIntegrity === "invalid" ? "Invalid. The hashes or release commitment differ."
-    : hasRelease ? "Valid. The hashes match the release." : "Internal hashes match. Release unavailable.";
+    : !hasRelease && (internallyIntact || verdict.bundleIntegrity === "unverified-manifest") ? "Unverified manifest. Release unavailable."
+    : verdict.bundleIntegrity === "invalid" ? "Invalid. The hashes or release signature could not be verified."
+    : verdict.bundleIntegrity === "unverified-manifest" ? "Unverified manifest. No trusted public key was supplied."
+    : "Valid. The hashes match the signed release.";
   const current = wrongAddress ? "Unknown. The requested receipt was not returned."
     : verdict.sourceCurrent === "superseded" ? "Superseded in this release."
-    : stale ? "Stale receipt or invalid release manifest."
+    : hasRelease && internallyIntact ? "Stale receipt or invalid release manifest."
     : verdict.sourceCurrent === "current" ? "Current in this release."
     : hasRelease ? "Unknown for this release." : "Unknown. Release unavailable.";
   return (

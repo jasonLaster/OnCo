@@ -3,11 +3,12 @@ import { webcrypto } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { act, createElement as h, type ComponentProps } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { argumentGraph } from "@/data/reasoning";
 import { traceLineage, walkLineage } from "@/lib/reasoning/lineage";
-import { sha256Hex } from "@/lib/reasoning/proof";
-import { buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "@/lib/reasoning/proof-v2";
+import { replayRendering } from "@/lib/reasoning/proof-v2-format";
+import { canonicalJson, sha256Hex } from "@/lib/reasoning/proof";
+import { buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, signReleaseManifestV2, type ReleaseManifestV2 } from "@/lib/reasoning/proof-v2";
 import { ProofVerificationDrawer } from "./ProofVerificationDrawer";
 
 const g = argumentGraph();
@@ -15,7 +16,13 @@ const toolId = "nsclc-stage3-decision";
 const cardId = "siii-pacific";
 const context = proofContextV2(g);
 const receipt = buildProofBundleV2ForToolCard(g, toolId, cardId, context);
-const manifest = buildReleaseManifestV2(g, [receipt], context);
+let manifest: ReleaseManifestV2, publicKey: string;
+beforeAll(async () => {
+  vi.stubGlobal("crypto", webcrypto);
+  const keys = await crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]);
+  publicKey = Buffer.from(await crypto.subtle.exportKey("spki", keys.publicKey)).toString("base64");
+  manifest = await signReleaseManifestV2(buildReleaseManifestV2(g, [receipt], context), keys.privateKey, "drawer");
+});
 
 // Test fixtures from recorded passages, never a claim of having fetched a live source.
 const trace = traceLineage(g, { kind: "tool-card", toolId, cardId }, { context });
@@ -42,7 +49,7 @@ afterEach(async () => {
 });
 
 async function open(props: Props) {
-  await act(async () => root.render(h(ProofVerificationDrawer, props)));
+  await act(async () => root.render(h(ProofVerificationDrawer, { publicKey, ...props })));
   const button = document.querySelector("button")!;
   expect(button.getAttribute("aria-expanded")).toBe("false");
   expect(document.querySelector("dl")).toBeNull();
@@ -69,6 +76,39 @@ describe("independent card verification", () => {
     expect(source).toContain("match the recorded hashes at every locator");
     expect(current).toBe("Current in this release.");
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it("does not trust a downloaded manifest without an independently pinned key", async () => {
+    const [integrity, rendering, , current] = await open({ bundle: receipt, manifest, publicKey: undefined });
+    expect(integrity).toMatch(/^Unverified manifest/);
+    expect(rendering).toMatch(/^Reproduced/);
+    expect(current).toMatch(/^Unknown/);
+  });
+
+  it("rejects a signature made with another key, even with the same key id", async () => {
+    const wrong = await crypto.subtle.generateKey("Ed25519", false, ["sign", "verify"]);
+    const other = await signReleaseManifestV2(manifest, wrong.privateKey, "drawer");
+    const [integrity, rendering, , current] = await open({ bundle: receipt, manifest: other });
+    expect(integrity).toMatch(/^Invalid/);
+    expect(rendering).toMatch(/^Reproduced/);
+    expect(current).not.toMatch(/^Current/);
+  });
+
+  it("rejects a forged receipt and matching self-digested manifest after a successful replay", async () => {
+    const bundle = buildProofBundleV2ForToolCard(g, toolId, "siii-alk", context);
+    const quote = bundle.replay.card.quotes.find(q => /\d/.test(q.text))!;
+    quote.text = quote.text.replace(/\d/, d => d === "0" ? "1" : "0");
+    bundle.replay.card.meaning = "Replacement";
+    expect(bundle.replay.caveats.some(c => c.status === "open")).toBe(true);
+    bundle.replay.caveats = bundle.replay.caveats.filter(c => c.status !== "open");
+    bundle.output.textSha256 = sha256Hex(canonicalJson(bundle.replay.card));
+    const projection = replayRendering(bundle)!;
+    bundle.rendering = { ...projection.ordered, visibleTextHash: sha256Hex(projection.text) };
+    bundle.contentRoot = contentRootV2(bundle);
+    const [integrity, rendering, , current] = await open({ bundle, manifest: buildReleaseManifestV2(g, [bundle], context) });
+    expect(integrity).toMatch(/^Invalid/);
+    expect(rendering).toMatch(/^Reproduced/);
+    expect(current).not.toMatch(/^Current/);
   });
 
   it.each(["swapped slots", "dropped caveat", "corrupt visible hash"])("flags %s in both verdicts", async fault => {

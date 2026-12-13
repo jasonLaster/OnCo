@@ -15,6 +15,11 @@
  *   npx tsx scripts/build-proof-api.ts --v2 --check      checks an existing v2 release in place, building only on a
  *                                                         clean output directory. Omit --check to refresh a release.
  *
+ *   For v2, pin NEXT_PUBLIC_ONCO_PROOF_SPKI (base64 DER) separately in the
+ *   verifier build. Signing requires ONCO_PROOF_PRIVATE_PKCS8 (base64 DER,
+ *   server only). A keyless --check can compare an unsigned local projection
+ *   with a fresh build. It cannot authenticate a release.
+ *
  * Run it after scripts/build-reasoning-api.ts, which clears public/api/v1/reasoning/.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -23,8 +28,8 @@ import { fileURLToPath } from "node:url";
 import { verifyProofBundleLite } from "../src/components/ProofVerifierLite";
 import type { ArgumentGraph } from "../src/lib/reasoning/argument";
 import {
-  buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2, verifyProofBundleV2,
-  type ProofBundleV2, type ReleaseManifestV2,
+  buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2, signReleaseManifestV2, verifyProofBundleV2,
+  type ProofBundleV2, type ReleaseManifestV2, type TrustedPublicKey,
 } from "../src/lib/reasoning/proof-v2";
 import { argumentGraph } from "../src/data/reasoning";
 import { corpusLineageContext } from "../src/lib/reasoning/lineage-export";
@@ -112,7 +117,7 @@ export function buildProofApiV2(g: ArgumentGraph, ctx = proofContextV2(g)): Proo
   const cards = bundles.map(({ output, contentRoot }) => ({
     cardId: output.id, contentRoot, file: `cards/${contentRoot}.json`,
   }));
-  // Both v2 verifiers hash every manifest field except manifestRoot, including the v1 claims commitment.
+  // Finish the API projection before computing the self-digest or signing.
   const body = {
     ...release, manifestRoot: undefined, formatVersion: "2" as const,
     claimsMerkleRoot: claimProofRoots(g, ctx).merkleRoot, v2CardCount: cards.length, cards,
@@ -121,17 +126,21 @@ export function buildProofApiV2(g: ArgumentGraph, ctx = proofContextV2(g)): Proo
 }
 
 /** Compare the entire projection to a fresh build, including fields outside the Merkle leaves. */
-export async function verifyProofApiV2(expected: ProofApiV2, actual: ProofApiV2): Promise<string[]> {
+export async function verifyProofApiV2(expected: ProofApiV2, actual: ProofApiV2, publicKey?: TrustedPublicKey): Promise<string[]> {
   const errors: string[] = [];
   const { manifest, bundles } = actual;
-  if (canonicalJson(manifest) !== canonicalJson(expected.manifest)) errors.push("manifest differs from the current release");
+  // A read-only auditor has the pinned public key but no signing key. Compare the
+  // unsigned projections and independently authenticate the envelope below.
+  const unsigned = (m: ProofApiV2["manifest"]) => canonicalJson({ ...m, signature: undefined });
+  if (unsigned(manifest) !== unsigned(expected.manifest)) errors.push("manifest differs from the current release");
+  if (!publicKey && (manifest.signature || expected.manifest.signature)) errors.push("signed release requires a trusted key");
   if (bundles.length !== expected.bundles.length) errors.push("receipt count differs from the current release");
   for (const [i, bundle] of bundles.entries()) {
     const id = expected.manifest.cards[i]?.cardId ?? `unexpected receipt ${i}`;
-    const server = verifyProofBundleV2(bundle, manifest);
-    const browser = await verifyProofBundleLite(bundle, manifest);
+    const server = await verifyProofBundleV2(bundle, manifest, {}, publicKey);
+    const browser = await verifyProofBundleLite(bundle, manifest, {}, publicKey);
     if (canonicalJson(server) !== canonicalJson(browser)) errors.push(`${id}: verifiers disagree`);
-    if (server.bundleIntegrity !== "valid" || server.renderingReproduced !== "reproduced")
+    if (server.bundleIntegrity !== (publicKey ? "valid" : "unverified-manifest") || server.renderingReproduced !== "reproduced")
       errors.push(`${id}: integrity ${server.bundleIntegrity}, rendering ${server.renderingReproduced}`);
     if (canonicalJson(bundle) !== canonicalJson(expected.bundles[i])) errors.push(`${id}: receipt differs from the current release`);
   }
@@ -140,13 +149,23 @@ export async function verifyProofApiV2(expected: ProofApiV2, actual: ProofApiV2)
 
 async function writeV2(out: string, check: boolean) {
   const expected = buildProofApiV2(argumentGraph());
+  const publicKey = process.env.NEXT_PUBLIC_ONCO_PROOF_SPKI;
+  const privateKey = process.env.ONCO_PROOF_PRIVATE_PKCS8;
+  const writing = !check || !existsSync(out) || !readdirSync(out).length;
+  if (writing && privateKey && publicKey) {
+    const key = await crypto.subtle.importKey("pkcs8", Buffer.from(privateKey, "base64"), "Ed25519", false, ["sign"]);
+    expected.manifest = await signReleaseManifestV2(expected.manifest, key, sha256Hex(publicKey));
+  } else if (writing && (!check || privateKey || publicKey)) {
+    throw new Error("Signing requires ONCO_PROOF_PRIVATE_PKCS8 and NEXT_PUBLIC_ONCO_PROOF_SPKI");
+  }
+  if (!publicKey) console.warn("proof api v2: unverified-manifest (no trusted public key). Local consistency check only.");
   const { manifest, bundles } = expected;
   const cardsDir = join(out, "cards");
   const manifestPath = join(out, "manifest.json");
-  if (!check || !existsSync(out) || !readdirSync(out).length) {
+  if (writing) {
     for (const b of bundles) {
-      const v = verifyProofBundleV2(b, manifest);
-      if (v.bundleIntegrity !== "valid" || v.renderingReproduced !== "reproduced")
+      const v = await verifyProofBundleV2(b, manifest, {}, publicKey);
+      if (v.bundleIntegrity !== (publicKey ? "valid" : "unverified-manifest") || v.renderingReproduced !== "reproduced")
         throw new Error(`${b.output.id} failed verification before write`);
     }
     rmSync(cardsDir, { recursive: true, force: true });
@@ -169,7 +188,7 @@ async function writeV2(out: string, check: boolean) {
   };
   const errors = await verifyProofApiV2(expected, {
     manifest: read(manifestPath), bundles: manifest.cards.map(c => read(join(out, c.file))),
-  });
+  }, publicKey);
   const index = join(out, "..", "index.json");
   const v1 = join(out, "..", "proofs", "manifest.json");
   for (const path of [index, v1]) {
@@ -180,7 +199,7 @@ async function writeV2(out: string, check: boolean) {
       errors.push(`${path} disagrees with v2 graphSha256 or claimsMerkleRoot`);
   }
   if (errors.length) throw new Error(errors.slice(0, 40).join("\n"));
-  console.log(`proof api v2 check: ${bundles.length} receipts read back, integrity and rendering verified by server and Web Crypto`);
+  console.log(`proof api v2 check: ${bundles.length} receipts read back, ${publicKey ? "signature verified" : "unverified-manifest"}, rendering reproduced by server and Web Crypto`);
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

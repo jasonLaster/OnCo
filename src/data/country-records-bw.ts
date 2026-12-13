@@ -3,15 +3,15 @@ import type { EntityInput, PaperInput } from "@/lib/schema";
 /**
  * Botswana: the papers behind /countries/bw/ (wave 15) that the corpus did not hold. The institutions the page relies
  * on already exist (src/data/institutions/countries-2026-11-east-southern-africa.ts) and are linked, not repeated.
- * Each DOI was resolved through Europe PMC on 16 November 2026 and the figures in `findings` are taken from the
- * indexed abstract; nothing here comes from a full text OnCo did not read.
+ * Each DOI was resolved through Europe PMC on 16 November 2026 against the indexed abstract.
+ * Ramogola-Masire was reviewed against the full text on 13 December 2026.
  *
  * Inbound links: the six papers list each other in `related`. No existing record links to them yet; the Botswana
  * registry and ministry records could carry them in `keyPapers`.
  */
 const asOf = "2026-11-16";
 type P = Omit<PaperInput, "kind" | "asOf">;
-const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: P & { asOf?: string }): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 
@@ -67,19 +67,43 @@ const papers: PaperInput[] = [
     institutions: ["botswana-ministry-of-health"], cancers: ["cervical"], related: [RAMOGOLA, MATHOMA],
     links: [doi("10.1016/j.gore.2022.101094", "Gynecologic Oncology Reports 2022"), pubmed("36337265")] }),
 
-  p({ id: RAMOGOLA, name: "See-and-treat cervical screening for women living with HIV in Gaborone, 2009 to 2011",
+  p({ id: RAMOGOLA, asOf: "2026-12-13", name: "See-and-treat cervical screening for women living with HIV in Gaborone, 2009 to 2011",
     journal: "Journal of Acquired Immune Deficiency Syndromes", year: 2012, doi: "10.1097/qai.0b013e3182426227", pmid: "22134146", authors: "Ramogola-Masire D, de Klerk R, Monare B, et al.", paperType: "real-world", participants: 2175,
-    tldr: "Nurses in Gaborone screened 2,175 women living with HIV by looking at the cervix after applying acetic acid, with photographs checked weekly by a specialist. About one in nine had early changes treated by freezing at the same visit.",
-    summary: "Published as \"Cervical cancer prevention in HIV-infected women using the 'see and treat' approach in Botswana\". A two-tier programme ran in community and hospital clinics in Gaborone from March 2009 to January 2011: nurses screened by visual inspection with acetic acid and enhanced digital imaging and treated low-grade lesions with cryotherapy on the same visit, and women with complex lesions were referred to a specialist clinic.",
-    findings: [
-      "Of 2,175 women screened, 253 (11.6%) had same-day cryotherapy, 1,347 were considered normal and 575 were referred for further evaluation.",
-      "Weekly review of the photographs led to 267 of the 1,347 women first considered normal being recalled.",
-      "264 cases of cervical intraepithelial neoplasia grade 2 or 3 were identified and treated, and 6 microinvasive cancers were referred on.",
+    tldr: "Nurses in Gaborone screened 2,175 women living with HIV for cervical cancer. They treated 253 by freezing early changes the same day. Of the 842 women asked to visit a specialist clinic, 709 attended.",
+    summary: "From March 2009 to January 2011, nurses examined the cervix after applying acetic acid and took photographs. They could treat small, low-grade changes at the community clinic or refer women directly to a specialist. Each week a gynaecologist reviewed the photographs with the nurses and could call women back even after a normal first examination.",
+    sampleFlow: [
+      { stage: "Screened in the community clinic", n: 2175, unit: "patients" },
+      { stage: "Recalled after review or referred directly", n: 842, unit: "patients" },
+      { stage: "Seen at the specialist clinic by the time of analysis", n: 709, unit: "patients" },
+      { stage: "Needed treatment at the specialist clinic", n: 506, unit: "patients" },
     ],
-    whatItMeans: "The authors judged the approach feasible and efficient and proposed it as an additional screening method for women with limited access to Pap testing; the health ministry's 2018 strategy records its expansion beyond Gaborone.",
-    caveats: ["One programme in one city, among women living with HIV.", "No comparison group and no long-term cancer outcomes."],
+    cohorts: [
+      { name: "Community screening in Gaborone", role: "study-cohort", n: 2175, unit: "patients", period: "March 2009 to January 2011", subgroups: [
+        { label: "Initial examination judged normal", n: 1347 }, { label: "Same-day cryotherapy", n: 253 }, { label: "Direct referral", n: 575 },
+      ] },
+      { name: "Recalled after an initially normal examination", role: "study-cohort", n: 267, unit: "patients", from: "Community screening in Gaborone", subgroups: [{ label: "Attended after recall", n: 210 }] },
+      { name: "Referred at the first visit", role: "study-cohort", n: 575, unit: "patients", from: "Community screening in Gaborone", subgroups: [{ label: "Attended after direct referral", n: 499 }, { label: "Pathology available after direct referral", n: 319 }] },
+      { name: "Loop excisions at the specialist clinic", role: "study-cohort", n: 425, subgroups: [{ label: "Pathology reports available at analysis", n: 340 }] },
+      { name: "Photographs selected for the agreement exercise", role: "study-cohort", n: 100, description: "The nurses assessed the same high-quality images twice, two weeks apart." },
+    ],
+    findings: [
+      "After photo review, the team recalled 267 of the 1,347 women whose first examination looked normal. Of these, 210 attended, and 164 needed no treatment.",
+      "Of the 575 women referred directly, 499 attended. Among the 319 with pathology results, 62 had grade 2 and 202 had grade 3 changes in the cells of the cervix.",
+      "The programme treated 264 women with these high-grade changes and referred 6 with microinvasive cancer for further care.",
+    ],
+    whatItMeans: "Nurses could screen women and treat some early changes in a single visit. Specialist review gave women a second chance to be assessed when a photograph was unclear or showed a possible lesion.",
+    caveats: [
+      "Table 2 and the overall attendance count support 499 direct referrals seen. A later sentence says 460. The printed percentage for direct referrals also disagrees with the counts.",
+      "Only 340 reports were available for 425 loop excisions. The authors give conflicting accounts of the tissue results after recall.",
+      "The study assessed how nurses decided whom to treat or refer. Counting every recall as undertreatment limits what the reported sensitivity can tell us about detecting cancer.",
+      "This single programme had no comparison group and did not measure whether fewer women developed cancer over time.",
+    ],
+    studyLimitations: [
+      { kind: "incomplete-data", detail: "Some women did not attend follow-up and some pathology reports were still outstanding." },
+      { kind: "short-follow-up", detail: "The first 23 months describe the programme's work. Individual follow-up times were not reported." },
+    ],
     institutions: ["botswana-ministry-of-health"], cancers: ["cervical"], related: [GROVER, SWART],
-    links: [doi("10.1097/qai.0b013e3182426227", "JAIDS 2012"), pubmed("22134146")] }),
+    links: [doi("10.1097/qai.0b013e3182426227", "JAIDS 2012"), pubmed("22134146"), { label: "Full text at PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/" }] }),
 
   p({ id: SWART, name: "Services at Botswana's four public oncology centres, surveyed in 2021",
     journal: "JCO Global Oncology", year: 2024, doi: "10.1200/go.24.00196", pmid: "39348622", authors: "Swart NC, Lebelonyane R, Gutterman EM, et al.", paperType: "observational",

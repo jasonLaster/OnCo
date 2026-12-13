@@ -8,7 +8,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * guideline SAHPGL-BAU-01 v4 and its 2024/25 Annual Performance Plan, the Council for Medical Schemes' annual report
  * for 2025/26, the National Health Insurance Act 20 of 2023 and the Presidency's statement of 24 February 2026, and
  * the NEMLC's tertiary and quaternary essential medicines recommendations of July 2026. DOIs were resolved through
- * Europe PMC and the abstracts read.
+ * Europe PMC and the abstracts read. Metekoua was reviewed against the full text on 13 December 2026.
  *
  * Inbound links: the five institutions link to each other through `institutions`, and each paper is named in at least
  * one institution's `keyPapers`, so none depends on the country page for a link. Where a record gives coordinates
@@ -18,7 +18,7 @@ const asOf = "2026-11-04";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
 type P = Omit<PaperInput, "kind" | "asOf">;
-const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
+const p = (x: P & { asOf?: string }): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
 
@@ -160,19 +160,42 @@ const papers: PaperInput[] = [
     cancers: ["cervical", "kaposi-sarcoma", "breast-cancer", "prostate"], institutions: ["national-cancer-registry-south-africa", "nhls-south-africa"], people: ["mazvita-muchengeti"],
     links: [doi("10.1093/cid/ciac925", "Clin Infect Dis 2023"), pubmed("36461916")] }),
 
-  p({ id: "paper-metekoua-hiv-status-cancer-registry-south-africa-cancer-med-2026", name: "Integration of HIV Status in Cancer Surveillance in South Africa: A Call for Action",
+  p({ id: "paper-metekoua-hiv-status-cancer-registry-south-africa-cancer-med-2026", asOf: "2026-12-13", name: "Integration of HIV Status in Cancer Surveillance in South Africa: A Call for Action",
     journal: "Cancer Medicine", year: 2026, doi: "10.1002/cam4.71661", pmid: "41749063", authors: "Metekoua C, Wiggill T, Tombe-Nyahuma T, Ruffieux Y, Mwansa-Kambafwile J, Kwenda S, Dhokotera TG, Bohlius J, Rohner E, Muchengeti M", paperType: "observational", participants: 496517,
-    tldr: "Of nearly half a million cancers recorded by South Africa's national registry from 2004 to 2021, only 41 per cent had a documented HIV status; among those that did, three in four people with infection-related cancers were living with HIV.",
-    summary: "The authors used natural language processing on free-text pathology reports and probabilistic record linkage to match cancers diagnosed in public laboratories between 2004 and 2021, recorded in the National Cancer Registry, to HIV-related tests in the National Health Laboratory Service's data warehouse, and assigned HIV status from the tests and their timing relative to diagnosis.",
-    findings: [
-      "Of 496,517 cancers, 203,937 (41%) had a documented HIV status, rising from 29% in 2004 to 2009 to 52% in 2016 to 2021.",
-      "Among cancers with a documented status, HIV prevalence was 75% for infection-related and 32% for infection-unrelated cancers.",
-      "Documentation was more likely for women and for infection-related cancers, and less likely in population groups other than Black Africans.",
+    tldr: "Researchers could determine HIV status for 41 per cent of cancers diagnosed in South African public laboratories from 2004 to 2021. They were more likely to find a record of a positive test than a negative one.",
+    summary: "Researchers looked for HIV information in pathology reports, then in other laboratory reports, then by matching records to HIV tests. They used test dates to assign HIV status at cancer diagnosis. For some later positive tests they estimated when infection began from immune cell counts.",
+    sampleFlow: [
+      { stage: "Public laboratory cancers reported to the national pathology registry", n: 496517, unit: "tumours" },
+      { stage: "Cancers with an assigned HIV status at diagnosis", n: 203937, unit: "tumours", excluded: [{ reason: "HIV status remained unknown", n: 292580 }] },
     ],
-    whatItMeans: "Many people diagnosed with cancer in South Africa are living with HIV, which affects their treatment, but registry records often do not say so; the authors call on clinicians and pathologists to record HIV status at diagnosis.",
-    caveats: ["Public-laboratory cancers only.", "HIV status is inferred from laboratory tests and their timing, not from a clinical record."],
+    cohorts: [
+      { name: "Public laboratory cancer diagnoses", role: "study-cohort", n: 496517, unit: "tumours", from: "South African National Cancer Registry", period: "2004 to 2021", subgroups: [
+        { label: "Infection-related cancers", n: 151737 }, { label: "Cancers unrelated to infection", n: 344780 },
+      ] },
+      { name: "Cancer records with known HIV status", role: "study-cohort", n: 203937, unit: "tumours", from: "Public laboratory cancer diagnoses", subgroups: [
+        { label: "HIV positive", n: 104473 }, { label: "HIV negative", n: 99464 },
+      ] },
+      { name: "Infection-related cancers with known HIV status", role: "study-cohort", n: 92432, unit: "tumours", from: "Cancer records with known HIV status", subgroups: [{ label: "HIV positive", n: 69039 }] },
+      { name: "Cancers unrelated to infection with known HIV status", role: "study-cohort", n: 111505, unit: "tumours", from: "Cancer records with known HIV status", subgroups: [{ label: "HIV positive", n: 35434 }] },
+    ],
+    findings: [
+      "Pathology reports alone gave HIV status for 41,943 of 496,517 cancers. Combining sources raised this to 203,937, leaving 292,580 with unknown status.",
+      "The share with known status rose from 29.2% in 2004 to 2009 to 52.0% in 2016 to 2021.",
+      "HIV status was known for 60.9% of infection-related cancers and 32.3% of other cancers. Among those with known status, 69,039 of 92,432 (74.7%) and 35,434 of 111,505 (31.8%) respectively were HIV positive.",
+      "After adjustment, the odds of finding HIV status were higher for women than men and lower in other population groups than in Black Africans.",
+    ],
+    whatItMeans: "The authors call for clinicians and pathologists to record HIV status alongside cancer diagnoses. The gaps make it hard to estimate how many people need care for both conditions.",
+    caveats: [
+      "Many primary care clinics did not send results to the database. HIV monitoring tests were easier to find, so the share living with HIV among records with known status may be higher than among all patients.",
+      "The study covered public laboratories. Record matching could miss people and the researchers could not check clinical notes.",
+      "The abstract describes 20% higher odds of documentation for women. The adjusted odds ratio in Table 3 is 1.16, with a 95% confidence interval of 1.15 to 1.18.",
+    ],
+    studyLimitations: [
+      { kind: "selection-bias", detail: "The laboratory records were more likely to capture positive HIV results." },
+      { kind: "incomplete-data", detail: "The researchers could not verify matches against clinical notes." },
+    ],
     cancers: ["kaposi-sarcoma", "cervical"], institutions: ["national-cancer-registry-south-africa", "nhls-south-africa"], people: ["mazvita-muchengeti"],
-    links: [doi("10.1002/cam4.71661", "Cancer Med 2026"), pubmed("41749063")] }),
+    links: [doi("10.1002/cam4.71661", "Cancer Med 2026"), pubmed("41749063"), { label: "Full text at PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/" }] }),
 
   p({ id: "paper-keyter-sahpra-reliance-review-frontiers-pharmacol-2021", name: "South African Regulatory Authority: The Impact of Reliance on the Review Process Leading to Improved Patient Access",
     journal: "Frontiers in Pharmacology", year: 2021, doi: "10.3389/fphar.2021.699063", pmid: "34366850", authors: "Keyter A, Salek S, Danks L, Nkambule P, Semete-Makokotlela B, Walker S", paperType: "observational",

@@ -1,0 +1,4766 @@
+{
+  "22134146": [
+    {
+      "id": "p240-bw-pap",
+      "cohort": "p240-bw-screen",
+      "kind": "reported-percentage",
+      "endpoint": "Previous Pap test",
+      "endpointType": "clinical",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At entry to screening",
+      "groups": [
+        {
+          "group": "Women living with HIV screened for cervical cancer in Gaborone",
+          "numerator": 679,
+          "denominator": 2175,
+          "percent": 31.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 1, Pap smear history",
+        "text": "Pap smear in the past | 679 | 31.2%"
+      },
+      "context": {
+        "location": "Results",
+        "text": "During the first 23 months 2175 HIV-infected women were evaluated (Figure 1)."
+      }
+    },
+    {
+      "id": "p240-bw-pap-known",
+      "cohort": "p240-bw-pap",
+      "kind": "reported-percentage",
+      "endpoint": "Knew their previous Pap test result",
+      "endpointType": "clinical",
+      "population": "Women who had a previous Pap test in the Gaborone programme",
+      "groupBasis": "single-group",
+      "assessment": "At entry to screening",
+      "groups": [
+        {
+          "group": "Women who had a previous Pap test in the Gaborone programme",
+          "numerator": 572,
+          "denominator": 679,
+          "percent": 84.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 1, Pap smear history",
+        "text": "If yes, the patient knows the results | 572 | 84.3%"
+      },
+      "context": {
+        "location": "Table 1, Pap smear history",
+        "text": "Pap smear in the past | 679 | 31.2%"
+      }
+    },
+    {
+      "id": "p240-bw-pap-normal",
+      "cohort": "p240-bw-pap-known",
+      "kind": "reported-percentage",
+      "endpoint": "Reported a normal previous Pap test",
+      "endpointType": "clinical",
+      "population": "Women who knew their previous Pap test result in the Gaborone programme",
+      "groupBasis": "single-group",
+      "assessment": "At entry to screening",
+      "groups": [
+        {
+          "group": "Women who knew their previous Pap test result in the Gaborone programme",
+          "numerator": 461,
+          "denominator": 572,
+          "percent": 80.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 1, Pap smear history",
+        "text": "If yes, the PAP smear was normal | 461 | 80.6%"
+      },
+      "context": {
+        "location": "Table 1, Pap smear history",
+        "text": "If yes, the patient knows the results | 572 | 84.3%"
+      }
+    },
+    {
+      "id": "p240-bw-cryo",
+      "cohort": "p240-bw-screen",
+      "kind": "reported-percentage",
+      "endpoint": "Same-day cryotherapy for low-grade lesions",
+      "endpointType": "clinical",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At the community screening visit",
+      "groups": [
+        {
+          "group": "Women living with HIV screened for cervical cancer in Gaborone",
+          "numerator": 253,
+          "denominator": 2175,
+          "percent": 11.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Two hundred and fifty three of 2,175 women screened (11.6%) were found to have low-grade lesions and received same-day cryotherapy."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Thus, a total of 1333 (1,347 + 253 – 267) (61.3%women received appropriate same-day screening and treatment without the need for recall or referral."
+      }
+    },
+    {
+      "id": "p240-bw-normal",
+      "cohort": "p240-bw-screen",
+      "kind": "reported-percentage",
+      "endpoint": "Initial examination judged normal",
+      "endpointType": "clinical",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At the community screening visit",
+      "groups": [
+        {
+          "group": "Women living with HIV screened for cervical cancer in Gaborone",
+          "numerator": 1347,
+          "denominator": 2175,
+          "percent": 61.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "1,347 (61.9%women were considered to have a normal examination and 575 (27.3%were referred for further treatment (Figure 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "During the first 23 months 2175 HIV-infected women were evaluated (Figure 1)."
+      }
+    },
+    {
+      "id": "p240-bw-refer",
+      "cohort": "p240-bw-screen",
+      "kind": "observed-proportion",
+      "endpoint": "Direct referral for further evaluation",
+      "endpointType": "clinical",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At the community screening visit",
+      "groups": [
+        {
+          "group": "Women living with HIV screened for cervical cancer in Gaborone",
+          "numerator": 575,
+          "denominator": 2175
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "1,347 (61.9%women were considered to have a normal examination and 575 (27.3%were referred for further treatment (Figure 1)."
+      },
+      "endpointDefinition": "Count referred at the first visit. The printed percentage is inconsistent with the counts.",
+      "context": {
+        "location": "Results",
+        "text": "During the first 23 months 2175 HIV-infected women were evaluated (Figure 1)."
+      }
+    },
+    {
+      "id": "p240-bw-recall",
+      "cohort": "p240-bw-normal",
+      "kind": "reported-percentage",
+      "endpoint": "Recall after specialist review",
+      "endpointType": "clinical",
+      "population": "Women whose initial examination was judged normal in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At weekly review of screening photographs",
+      "groups": [
+        {
+          "group": "Women whose initial examination was judged normal in Gaborone",
+          "numerator": 267,
+          "denominator": 1347,
+          "percent": 19.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Of the 1,347 women initially considered to have normal exams, 267 (19.8%were recalled when the gynaecologist was unable to confirm the initial decision of the nurse"
+      }
+    },
+    {
+      "id": "p240-bw-single-visit",
+      "cohort": "p240-bw-screen",
+      "kind": "reported-percentage",
+      "endpoint": "Screening and any necessary treatment without recall or referral",
+      "endpointType": "clinical",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At weekly review of screening photographs",
+      "groups": [
+        {
+          "group": "Women living with HIV screened for cervical cancer in Gaborone",
+          "numerator": 1333,
+          "denominator": 2175,
+          "percent": 61.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Thus, a total of 1333 (1,347 + 253 – 267) (61.3%women received appropriate same-day screening and treatment without the need for recall or referral."
+      },
+      "context": {
+        "location": "Results",
+        "text": "During the first 23 months 2175 HIV-infected women were evaluated (Figure 1)."
+      }
+    },
+    {
+      "id": "p240-bw-seen",
+      "cohort": "p240-bw-invited",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women recalled or referred after screening in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled or referred after screening in Gaborone",
+          "numerator": 709,
+          "denominator": 842,
+          "percent": 84.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%)."
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall",
+      "cohort": "p240-bw-recall",
+      "kind": "observed-proportion",
+      "endpoint": "Attended after recall",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone",
+          "numerator": 210,
+          "denominator": 267
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, Total, recall",
+        "text": "Total | 267 | 210 (78.7%) | 575 | 499 (86.8%)"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%).",
+        "note": "The text and table agree on the counts but give different percentages for attendance after recall."
+      }
+    },
+    {
+      "id": "p240-bw-seen-referral",
+      "cohort": "p240-bw-refer",
+      "kind": "reported-percentage",
+      "endpoint": "Attended after direct referral",
+      "endpointType": "clinical",
+      "population": "Women referred directly after screening in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women referred directly after screening in Gaborone",
+          "numerator": 499,
+          "denominator": 575,
+          "percent": 86.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, Total, referral",
+        "text": "Total | 267 | 210 (78.7%) | 575 | 499 (86.8%)"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Of the 460 women who were referred and followed-up, 39 required no treatment and 32 underwent cryotherapy/cautery for low-grade lesions.",
+        "note": "Table 2 and the overall follow-up count agree. A later sentence gives a different number of direct referrals seen."
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-low",
+      "cohort": "p240-bw-recall-low",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone for suspected untreated low-grade lesion",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone for suspected untreated low-grade lesion",
+          "numerator": 90,
+          "denominator": 106,
+          "percent": 84.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, recall, Suspected untreated low-grade lesion",
+        "text": "Suspicion for low grade lesion not treated at the community-based clinic | 106 | 90 (84.9%) | NA | -"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-high",
+      "cohort": "p240-bw-recall-high",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone for suspected high-grade lesion or invasive cervical cancer",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone for suspected high-grade lesion or invasive cervical cancer",
+          "numerator": 17,
+          "denominator": 17,
+          "percent": 100.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, recall, Suspected high-grade lesion or invasive cervical cancer",
+        "text": "Suspicion for high-grade lesion or icc† | 17 | 17 (100.0%) | 236 | 212 (90.0%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-refer-high",
+      "cohort": "p240-bw-refer-high",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women referred directly after screening in Gaborone for suspected high-grade lesion or invasive cervical cancer",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women referred directly after screening in Gaborone for suspected high-grade lesion or invasive cervical cancer",
+          "numerator": 212,
+          "denominator": 236,
+          "percent": 90.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, referral, Suspected high-grade lesion or invasive cervical cancer",
+        "text": "Suspicion for high-grade lesion or icc† | 17 | 17 (100.0%) | 236 | 212 (90.0%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-extent",
+      "cohort": "p240-bw-recall-extent",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone for lesion extending into the cervical opening or vaginal walls",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone for lesion extending into the cervical opening or vaginal walls",
+          "numerator": 39,
+          "denominator": 45,
+          "percent": 86.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, recall, Lesion extending into the cervical opening or vaginal walls",
+        "text": "Lesion extending into the os or vaginal walls | 45 | 39 (86.7%) | 137 | 119 (86.9%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-refer-extent",
+      "cohort": "p240-bw-refer-extent",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women referred directly after screening in Gaborone for lesion extending into the cervical opening or vaginal walls",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women referred directly after screening in Gaborone for lesion extending into the cervical opening or vaginal walls",
+          "numerator": 119,
+          "denominator": 137,
+          "percent": 86.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, referral, Lesion extending into the cervical opening or vaginal walls",
+        "text": "Lesion extending into the os or vaginal walls | 45 | 39 (86.7%) | 137 | 119 (86.9%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-size",
+      "cohort": "p240-bw-recall-size",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone for lesion too large for cryotherapy",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone for lesion too large for cryotherapy",
+          "numerator": 17,
+          "denominator": 24,
+          "percent": 70.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, recall, Lesion too large for cryotherapy",
+        "text": "Lesion too big for cryotherapy | 24 | 17 (70.8%) | 150 | 133 (88.7%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-refer-size",
+      "cohort": "p240-bw-refer-size",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women referred directly after screening in Gaborone for lesion too large for cryotherapy",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women referred directly after screening in Gaborone for lesion too large for cryotherapy",
+          "numerator": 133,
+          "denominator": 150,
+          "percent": 88.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, referral, Lesion too large for cryotherapy",
+        "text": "Lesion too big for cryotherapy | 24 | 17 (70.8%) | 150 | 133 (88.7%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-image",
+      "cohort": "p240-bw-recall-image",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone for unclear digital image",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone for unclear digital image",
+          "numerator": 45,
+          "denominator": 68,
+          "percent": 66.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, recall, Unclear digital image",
+        "text": "Digital image unclear | 68 | 45 (66.2%) | NA | -"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-other",
+      "cohort": "p240-bw-recall-other",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone for other indication",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone for other indication",
+          "numerator": 2,
+          "denominator": 7,
+          "percent": 28.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, recall, Other indication",
+        "text": "Other | 7 | 2 (28.6%) | 52 | 35 (67.3%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-seen-refer-other",
+      "cohort": "p240-bw-refer-other",
+      "kind": "reported-percentage",
+      "endpoint": "Attended the referral clinic",
+      "endpointType": "clinical",
+      "population": "Women referred directly after screening in Gaborone for other indication",
+      "groupBasis": "single-group",
+      "assessment": "Seen at the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women referred directly after screening in Gaborone for other indication",
+          "numerator": 35,
+          "denominator": 52,
+          "percent": 67.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 2, referral, Other indication",
+        "text": "Other | 7 | 2 (28.6%) | 52 | 35 (67.3%)"
+      },
+      "context": {
+        "location": "Table 2, columns",
+        "text": "Total | Followed Up | Total | Followed Up"
+      }
+    },
+    {
+      "id": "p240-bw-need",
+      "cohort": "p240-bw-seen",
+      "kind": "reported-percentage",
+      "endpoint": "Required treatment",
+      "endpointType": "clinical",
+      "population": "Women seen at the referral clinic in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women seen at the referral clinic in Gaborone",
+          "denominator": 709,
+          "percent": 71.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Five Hundred and six (71.4% of the 709 women; 210 recall plus 499 referred) required treatment."
+      }
+    },
+    {
+      "id": "p240-bw-seen-none",
+      "cohort": "p240-bw-seen",
+      "kind": "observed-proportion",
+      "endpoint": "No treatment needed",
+      "endpointType": "clinical",
+      "population": "Women seen at the referral clinic in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women seen at the referral clinic in Gaborone",
+          "numerator": 203,
+          "denominator": 709
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, total",
+        "text": "No treatment | 203 | 164 | 39"
+      },
+      "context": {
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%)."
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-none",
+      "cohort": "p240-bw-seen-recall",
+      "kind": "observed-proportion",
+      "endpoint": "No treatment needed",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone who attended",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone who attended",
+          "numerator": 164,
+          "denominator": 210
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, recalls",
+        "text": "No treatment | 203 | 164 | 39"
+      },
+      "context": {
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%)."
+      }
+    },
+    {
+      "id": "p240-bw-seen-referral-none",
+      "cohort": "p240-bw-seen-referral",
+      "kind": "observed-proportion",
+      "endpoint": "No treatment needed",
+      "endpointType": "clinical",
+      "population": "Women referred directly after screening in Gaborone who attended",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women referred directly after screening in Gaborone who attended",
+          "numerator": 39,
+          "denominator": 499
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, referrals",
+        "text": "No treatment | 203 | 164 | 39"
+      },
+      "context": {
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%)."
+      }
+    },
+    {
+      "id": "p240-bw-seen-cautery",
+      "cohort": "p240-bw-seen",
+      "kind": "observed-proportion",
+      "endpoint": "Cryotherapy or cautery",
+      "endpointType": "clinical",
+      "population": "Women seen at the referral clinic in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women seen at the referral clinic in Gaborone",
+          "numerator": 57,
+          "denominator": 709
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, total",
+        "text": "Cryotherapy/cautery | 57 | 25 | 32"
+      },
+      "context": {
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%)."
+      }
+    },
+    {
+      "id": "p240-bw-seen-recall-cautery",
+      "cohort": "p240-bw-seen-recall",
+      "kind": "observed-proportion",
+      "endpoint": "Cryotherapy or cautery",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone who attended",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone who attended",
+          "numerator": 25,
+          "denominator": 210
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, recalls",
+        "text": "Cryotherapy/cautery | 57 | 25 | 32"
+      },
+      "context": {
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%)."
+      }
+    },
+    {
+      "id": "p240-bw-seen-referral-cautery",
+      "cohort": "p240-bw-seen-referral",
+      "kind": "observed-proportion",
+      "endpoint": "Cryotherapy or cautery",
+      "endpointType": "clinical",
+      "population": "Women referred directly after screening in Gaborone who attended",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women referred directly after screening in Gaborone who attended",
+          "numerator": 32,
+          "denominator": 499
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, referrals",
+        "text": "Cryotherapy/cautery | 57 | 25 | 32"
+      },
+      "context": {
+        "location": "Results",
+        "text": "210 (78.6%) of the 267 recalled, and 499 (86.8%of the 575 referred women were seen at the referral clinic (overall follow up 709 of 842, 84.2%)."
+      }
+    },
+    {
+      "id": "p240-bw-reports",
+      "cohort": "p240-bw-leep",
+      "kind": "observed-proportion",
+      "endpoint": "Pathology report available",
+      "endpointType": "clinical",
+      "population": "Loop excision procedures at the Gaborone referral clinic",
+      "groupBasis": "single-group",
+      "assessment": "By the analysis date",
+      "groups": [
+        {
+          "group": "Loop excision procedures at the Gaborone referral clinic",
+          "numerator": 340,
+          "denominator": 425
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, footnote",
+        "text": "Pathology results of the 340 reports available at the time of analysis (of 425 LEEP procedures)."
+      }
+    },
+    {
+      "id": "p240-bw-path-cin1",
+      "cohort": "p240-bw-path",
+      "kind": "observed-proportion",
+      "endpoint": "CIN1 or changes related to human papillomavirus",
+      "endpointType": "clinical",
+      "population": "Available pathology reports after loop excision in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Available pathology reports after loop excision in Gaborone",
+          "numerator": 61,
+          "denominator": 340
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, total with pathology",
+        "text": "CIN1/HPV-related | 61 | 12 | 49"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Pathology results of the 340 reports available at the time of analysis (of 425 LEEP procedures)."
+      }
+    },
+    {
+      "id": "p240-bw-path-cin2",
+      "cohort": "p240-bw-path",
+      "kind": "observed-proportion",
+      "endpoint": "Cervical intraepithelial neoplasia grade 2",
+      "endpointType": "clinical",
+      "population": "Available pathology reports after loop excision in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Available pathology reports after loop excision in Gaborone",
+          "numerator": 62,
+          "denominator": 340
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, total with pathology",
+        "text": "CIN2 | 62 | 0 | 62"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Pathology results of the 340 reports available at the time of analysis (of 425 LEEP procedures)."
+      }
+    },
+    {
+      "id": "p240-bw-path-cin3",
+      "cohort": "p240-bw-path",
+      "kind": "observed-proportion",
+      "endpoint": "Cervical intraepithelial neoplasia grade 3",
+      "endpointType": "clinical",
+      "population": "Available pathology reports after loop excision in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Available pathology reports after loop excision in Gaborone",
+          "numerator": 202,
+          "denominator": 340
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, total with pathology",
+        "text": "CIN3 | 202 | 0 | 202"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Pathology results of the 340 reports available at the time of analysis (of 425 LEEP procedures)."
+      }
+    },
+    {
+      "id": "p240-bw-path-cancer",
+      "cohort": "p240-bw-path",
+      "kind": "observed-proportion",
+      "endpoint": "Cancer",
+      "endpointType": "clinical",
+      "population": "Available pathology reports after loop excision in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Available pathology reports after loop excision in Gaborone",
+          "numerator": 6,
+          "denominator": 340
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, total with pathology",
+        "text": "Cancer | 6 | 0 | 6"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Pathology results of the 340 reports available at the time of analysis (of 425 LEEP procedures)."
+      }
+    },
+    {
+      "id": "p240-bw-path-other",
+      "cohort": "p240-bw-path",
+      "kind": "observed-proportion",
+      "endpoint": "Other pathology findings",
+      "endpointType": "clinical",
+      "population": "Available pathology reports after loop excision in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Available pathology reports after loop excision in Gaborone",
+          "numerator": 9,
+          "denominator": 340
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Table 3, total with pathology",
+        "text": "Other | 9 | 9 | 0"
+      },
+      "context": {
+        "location": "Table 3, footnote",
+        "text": "Pathology results of the 340 reports available at the time of analysis (of 425 LEEP procedures)."
+      }
+    },
+    {
+      "id": "p240-bw-referral-cin1",
+      "cohort": "p240-bw-referral-path",
+      "kind": "observed-proportion",
+      "endpoint": "Cervical intraepithelial neoplasia grade 1",
+      "endpointType": "clinical",
+      "population": "Direct referrals in Gaborone with pathology results available",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Direct referrals in Gaborone with pathology results available",
+          "numerator": 49,
+          "denominator": 319
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Of the 319 remaining ones who were referred and had pathological results by the time of analysis, 49 had CIN1, 62 had CIN2, 202 had CIN 3 and 6 had micro-invasive cancer."
+      }
+    },
+    {
+      "id": "p240-bw-referral-cin2",
+      "cohort": "p240-bw-referral-path",
+      "kind": "observed-proportion",
+      "endpoint": "Cervical intraepithelial neoplasia grade 2",
+      "endpointType": "clinical",
+      "population": "Direct referrals in Gaborone with pathology results available",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Direct referrals in Gaborone with pathology results available",
+          "numerator": 62,
+          "denominator": 319
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Of the 319 remaining ones who were referred and had pathological results by the time of analysis, 49 had CIN1, 62 had CIN2, 202 had CIN 3 and 6 had micro-invasive cancer."
+      }
+    },
+    {
+      "id": "p240-bw-referral-cin3",
+      "cohort": "p240-bw-referral-path",
+      "kind": "observed-proportion",
+      "endpoint": "Cervical intraepithelial neoplasia grade 3",
+      "endpointType": "clinical",
+      "population": "Direct referrals in Gaborone with pathology results available",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Direct referrals in Gaborone with pathology results available",
+          "numerator": 202,
+          "denominator": 319
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Of the 319 remaining ones who were referred and had pathological results by the time of analysis, 49 had CIN1, 62 had CIN2, 202 had CIN 3 and 6 had micro-invasive cancer."
+      }
+    },
+    {
+      "id": "p240-bw-referral-cancer",
+      "cohort": "p240-bw-referral-path",
+      "kind": "observed-proportion",
+      "endpoint": "Microinvasive cancer",
+      "endpointType": "clinical",
+      "population": "Direct referrals in Gaborone with pathology results available",
+      "groupBasis": "single-group",
+      "assessment": "Pathology available at analysis",
+      "groups": [
+        {
+          "group": "Direct referrals in Gaborone with pathology results available",
+          "numerator": 6,
+          "denominator": 319
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Of the 319 remaining ones who were referred and had pathological results by the time of analysis, 49 had CIN1, 62 had CIN2, 202 had CIN 3 and 6 had micro-invasive cancer."
+      }
+    },
+    {
+      "id": "p240-bw-precancer",
+      "cohort": "p240-bw-screen",
+      "kind": "observed-proportion",
+      "endpoint": "High-grade cervical precancer identified and treated",
+      "endpointType": "clinical",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "During the first 23 months of the programme",
+      "groups": [
+        {
+          "group": "Women living with HIV screened for cervical cancer in Gaborone",
+          "numerator": 264,
+          "denominator": 2175
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Overall, our program identified and treated 264 pre-cancerous lesions (CIN 2 or 3), and identified six micro-invasive cancers which were referred for further management (Tables 2 and 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "During the first 23 months 2175 HIV-infected women were evaluated (Figure 1)."
+      }
+    },
+    {
+      "id": "p240-bw-micro",
+      "cohort": "p240-bw-screen",
+      "kind": "observed-proportion",
+      "endpoint": "Microinvasive cancer identified and referred for care",
+      "endpointType": "clinical",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "During the first 23 months of the programme",
+      "groups": [
+        {
+          "group": "Women living with HIV screened for cervical cancer in Gaborone",
+          "numerator": 6,
+          "denominator": 2175
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Overall, our program identified and treated 264 pre-cancerous lesions (CIN 2 or 3), and identified six micro-invasive cancers which were referred for further management (Tables 2 and 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "During the first 23 months 2175 HIV-infected women were evaluated (Figure 1)."
+      }
+    },
+    {
+      "id": "p240-bw-missed",
+      "cohort": "p240-bw-seen-recall",
+      "kind": "observed-proportion",
+      "endpoint": "Missed lesions reported by the authors",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone who attended",
+      "groupBasis": "single-group",
+      "assessment": "At the referral clinic by the analysis date",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone who attended",
+          "numerator": 7,
+          "denominator": 210
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Discussion",
+        "text": "It is highly reassuring that missed lesions were found only in 3.5% (7/210 who showed up) of the women recalled."
+      }
+    },
+    {
+      "kind": "diagnostic-accuracy",
+      "test": "Nurse assessment of the need for treatment or referral in Gaborone",
+      "population": "Women living with HIV screened for cervical cancer in Gaborone",
+      "referenceStandard": "Gynaecologist evaluation of initial management, counting all recalls as undertreatment",
+      "measures": [
+        {
+          "measure": "sensitivity",
+          "percent": 75.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 72.5,
+            "upper": 77.8
+          }
+        },
+        {
+          "measure": "specificity",
+          "percent": 98.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 97.6,
+            "upper": 99.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Thus, the sensitivity and specificity of the nurses’ assessment (and, therefore, of the first-tier of our program) were 75.3% (95% CI, 72.5 – 77.8%) and 98.5% (95% CI, 97.6 – 99.1%) respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Using this approach, the 267 patients recalled for evaluation were considered to be “undertreated” by the first-tier of the program."
+      }
+    },
+    {
+      "id": "p240-bw-appropriate",
+      "cohort": "p240-bw-cryo",
+      "kind": "observed-proportion",
+      "endpoint": "Same-day treatment judged appropriate",
+      "endpointType": "clinical",
+      "population": "Women given same-day cryotherapy in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At weekly review of screening photographs",
+      "groups": [
+        {
+          "group": "Women given same-day cryotherapy in Gaborone",
+          "numerator": 237,
+          "denominator": 253
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "The nurses at the community-based clinic diagnosed 1080 (1347 – 267) women were confirmed to be negative, 237 were declared appropriately diagnosed and treated, 16 were “potentially over-treated (considered “misdiagnosed” for the purpose of this analyses) and 575 were appropriately referred."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Thus, a total of 1333 (1,347 + 253 – 267) (61.3%women received appropriate same-day screening and treatment without the need for recall or referral."
+      }
+    },
+    {
+      "id": "p240-bw-potential-over",
+      "cohort": "p240-bw-cryo",
+      "kind": "observed-proportion",
+      "endpoint": "Possible overtreatment on review",
+      "endpointType": "clinical",
+      "population": "Women given same-day cryotherapy in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At weekly review of screening photographs",
+      "groups": [
+        {
+          "group": "Women given same-day cryotherapy in Gaborone",
+          "numerator": 16,
+          "denominator": 253
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "The nurses at the community-based clinic diagnosed 1080 (1347 – 267) women were confirmed to be negative, 237 were declared appropriately diagnosed and treated, 16 were “potentially over-treated (considered “misdiagnosed” for the purpose of this analyses) and 575 were appropriately referred."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Thus, a total of 1333 (1,347 + 253 – 267) (61.3%women received appropriate same-day screening and treatment without the need for recall or referral."
+      }
+    },
+    {
+      "id": "p240-bw-confirmed",
+      "cohort": "p240-bw-normal",
+      "kind": "observed-proportion",
+      "endpoint": "Initial normal assessment confirmed",
+      "endpointType": "clinical",
+      "population": "Women whose initial examination was judged normal in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At weekly review of screening photographs",
+      "groups": [
+        {
+          "group": "Women whose initial examination was judged normal in Gaborone",
+          "numerator": 1080,
+          "denominator": 1347
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "The nurses at the community-based clinic diagnosed 1080 (1347 – 267) women were confirmed to be negative, 237 were declared appropriately diagnosed and treated, 16 were “potentially over-treated (considered “misdiagnosed” for the purpose of this analyses) and 575 were appropriately referred."
+      }
+    },
+    {
+      "id": "p240-bw-recall-unclear",
+      "cohort": "p240-bw-recall",
+      "kind": "observed-proportion",
+      "endpoint": "Unclear photograph",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At weekly review of screening photographs",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone",
+          "numerator": 68,
+          "denominator": 267
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Of the 1,347 women initially considered to have normal exams, 267 (19.8%were recalled when the gynaecologist was unable to confirm the initial decision of the nurse either because the images were of poor quality (68, 25.6%; Table 2) or because a possible lesion could not be excluded (199, 74.4%; Table 2)."
+      }
+    },
+    {
+      "id": "p240-bw-recall-lesion",
+      "cohort": "p240-bw-recall",
+      "kind": "observed-proportion",
+      "endpoint": "Possible lesion could not be ruled out",
+      "endpointType": "clinical",
+      "population": "Women recalled after image review in Gaborone",
+      "groupBasis": "single-group",
+      "assessment": "At weekly review of screening photographs",
+      "groups": [
+        {
+          "group": "Women recalled after image review in Gaborone",
+          "numerator": 199,
+          "denominator": 267
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Of the 1,347 women initially considered to have normal exams, 267 (19.8%were recalled when the gynaecologist was unable to confirm the initial decision of the nurse either because the images were of poor quality (68, 25.6%; Table 2) or because a possible lesion could not be excluded (199, 74.4%; Table 2)."
+      }
+    },
+    {
+      "id": "p240-bw-agree-specialist",
+      "cohort": "p240-bw-photos",
+      "kind": "reported-percentage",
+      "endpoint": "Agreement between nurses and the gynaecologist",
+      "endpointType": "clinical",
+      "population": "Selected high-quality cervical photographs from the Gaborone screening programme",
+      "groupBasis": "single-group",
+      "assessment": "Image interpretation exercise",
+      "groups": [
+        {
+          "group": "Selected high-quality cervical photographs from the Gaborone screening programme",
+          "percent": 83.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "The level of agreement between nurses and the gynaecologist in the evaluation of digital pictures (agreement on 83.3% of the observations, kappa= 0.63, 95% CI 0.48 to 0.77, p<0.01)."
+      },
+      "context": {
+        "location": "Design and methods, Data and statistical analysis",
+        "text": "In addition, inter- and intra-subject variability was determined by asking the nurses to diagnose a selected set of 100 high-quality pictures from our patients."
+      }
+    },
+    {
+      "id": "p240-bw-agree-between",
+      "cohort": "p240-bw-photos",
+      "kind": "reported-percentage",
+      "endpoint": "Agreement between nurses",
+      "endpointType": "clinical",
+      "population": "Selected high-quality cervical photographs from the Gaborone screening programme",
+      "groupBasis": "single-group",
+      "assessment": "Image interpretation exercise",
+      "groups": [
+        {
+          "group": "Selected high-quality cervical photographs from the Gaborone screening programme",
+          "percent": 86.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "Although there were some differences in the inter-subject agreement between nurses (agreement on 86.5% of the observations, kappa= 0.69, 95% CI, 0.54 – 0.83, p<0.01)"
+      },
+      "context": {
+        "location": "Design and methods, Data and statistical analysis",
+        "text": "In addition, inter- and intra-subject variability was determined by asking the nurses to diagnose a selected set of 100 high-quality pictures from our patients."
+      }
+    },
+    {
+      "id": "p240-bw-agree-repeat",
+      "cohort": "p240-bw-photos",
+      "kind": "reported-percentage",
+      "endpoint": "Agreement when the same nurse reviewed the images again",
+      "endpointType": "clinical",
+      "population": "Selected high-quality cervical photographs from the Gaborone screening programme",
+      "groupBasis": "single-group",
+      "assessment": "Image interpretation exercise",
+      "groups": [
+        {
+          "group": "Selected high-quality cervical photographs from the Gaborone screening programme",
+          "percent": 91.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3884088/",
+        "location": "Results",
+        "text": "the intra-subject agreement was substantially higher (agreement on 91.2% of the observations, kappa= 0.72, 95% CI, 0.64 – 0.80, p<0.001)."
+      },
+      "context": {
+        "location": "Design and methods, Data and statistical analysis",
+        "text": "In addition, inter- and intra-subject variability was determined by asking the nurses to diagnose a selected set of 100 high-quality pictures from our patients."
+      }
+    }
+  ],
+  "41749063": [
+    {
+      "id": "p240-za-known",
+      "cohort": "p240-za-all",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+          "numerator": 203937,
+          "denominator": 496517,
+          "percent": 41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Results, Sources of HIV Status",
+        "text": "Combining methods and data sources, we were able to assign a known HIV status to 41% (n = 203,937) of cancer patients."
+      },
+      "context": {
+        "location": "Table 1, total",
+        "text": "Total | 496,517 (100%)"
+      }
+    },
+    {
+      "id": "p240-za-unknown",
+      "cohort": "p240-za-all",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+          "numerator": 292580,
+          "denominator": 496517
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, totals for negative, positive, known and unknown HIV status",
+        "text": "(N = 99,464) | (N = 104,473) | (N = 203,937) | (N = 292,580)"
+      },
+      "context": {
+        "location": "Table 1, total",
+        "text": "Total | 496,517 (100%)"
+      }
+    },
+    {
+      "id": "p240-za-positive",
+      "cohort": "p240-za-known",
+      "kind": "observed-proportion",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+          "numerator": 104473,
+          "denominator": 203937
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, totals for negative, positive, known and unknown HIV status",
+        "text": "(N = 99,464) | (N = 104,473) | (N = 203,937) | (N = 292,580)"
+      }
+    },
+    {
+      "id": "p240-za-negative",
+      "cohort": "p240-za-known",
+      "kind": "observed-proportion",
+      "endpoint": "HIV negative among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+          "numerator": 99464,
+          "denominator": 203937
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, totals for negative, positive, known and unknown HIV status",
+        "text": "(N = 99,464) | (N = 104,473) | (N = 203,937) | (N = 292,580)"
+      }
+    },
+    {
+      "id": "p240-za-path-alone",
+      "cohort": "p240-za-all",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status available using pathology reports alone",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "Each source assessed independently at cancer diagnosis",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+          "numerator": 41943,
+          "denominator": 496517,
+          "percent": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Results, Sources of HIV Status",
+        "text": "Using each data source independently, we assigned HIV status at cancer diagnosis to 8% (n = 41,943) of cancer patients from pathology reports, 13% (n = 64,316) from NHLS‐CDW laboratory reports, and 37% (n = 185,563) from PRL and imputation of HIV acquisition date."
+      },
+      "context": {
+        "location": "Table 1, total",
+        "text": "Total | 496,517 (100%)"
+      }
+    },
+    {
+      "id": "p240-za-path-step",
+      "cohort": "p240-za-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status attributed to pathology reports",
+      "endpointType": "clinical",
+      "population": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "Stepwise assignment at diagnosis, using the first informative source",
+      "groups": [
+        {
+          "group": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+          "numerator": 41943,
+          "denominator": 203937,
+          "percent": 21
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Results, Sources of HIV Status",
+        "text": "For 21% of cancer patients with an assigned HIV status (n = 41,943), HIV information was extracted from pathology reports, for 12% (n = 23,652) from other NHLS‐CDW laboratory reports, and for 68% (n = 138,342) from PRL and imputation of HIV acquisition date."
+      },
+      "context": {
+        "location": "Results, Sources of HIV Status",
+        "text": "Combining methods and data sources, we were able to assign a known HIV status to 41% (n = 203,937) of cancer patients."
+      }
+    },
+    {
+      "id": "p240-za-lab-alone",
+      "cohort": "p240-za-all",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status available using other laboratory reports alone",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "Each source assessed independently at cancer diagnosis",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+          "numerator": 64316,
+          "denominator": 496517,
+          "percent": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Results, Sources of HIV Status",
+        "text": "Using each data source independently, we assigned HIV status at cancer diagnosis to 8% (n = 41,943) of cancer patients from pathology reports, 13% (n = 64,316) from NHLS‐CDW laboratory reports, and 37% (n = 185,563) from PRL and imputation of HIV acquisition date."
+      },
+      "context": {
+        "location": "Table 1, total",
+        "text": "Total | 496,517 (100%)"
+      }
+    },
+    {
+      "id": "p240-za-lab-step",
+      "cohort": "p240-za-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status attributed to other laboratory reports",
+      "endpointType": "clinical",
+      "population": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "Stepwise assignment at diagnosis, using the first informative source",
+      "groups": [
+        {
+          "group": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+          "numerator": 23652,
+          "denominator": 203937,
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Results, Sources of HIV Status",
+        "text": "For 21% of cancer patients with an assigned HIV status (n = 41,943), HIV information was extracted from pathology reports, for 12% (n = 23,652) from other NHLS‐CDW laboratory reports, and for 68% (n = 138,342) from PRL and imputation of HIV acquisition date."
+      },
+      "context": {
+        "location": "Results, Sources of HIV Status",
+        "text": "Combining methods and data sources, we were able to assign a known HIV status to 41% (n = 203,937) of cancer patients."
+      }
+    },
+    {
+      "id": "p240-za-link-alone",
+      "cohort": "p240-za-all",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status available using probabilistic linkage and estimation of HIV acquisition date alone",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "Each source assessed independently at cancer diagnosis",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021",
+          "numerator": 185563,
+          "denominator": 496517,
+          "percent": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Results, Sources of HIV Status",
+        "text": "Using each data source independently, we assigned HIV status at cancer diagnosis to 8% (n = 41,943) of cancer patients from pathology reports, 13% (n = 64,316) from NHLS‐CDW laboratory reports, and 37% (n = 185,563) from PRL and imputation of HIV acquisition date."
+      },
+      "context": {
+        "location": "Table 1, total",
+        "text": "Total | 496,517 (100%)"
+      }
+    },
+    {
+      "id": "p240-za-link-step",
+      "cohort": "p240-za-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status attributed to probabilistic linkage and estimation of HIV acquisition date",
+      "endpointType": "clinical",
+      "population": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "Stepwise assignment at diagnosis, using the first informative source",
+      "groups": [
+        {
+          "group": "Cancers with known HIV status in South African public laboratories from 2004 to 2021",
+          "numerator": 138342,
+          "denominator": 203937,
+          "percent": 68
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Results, Sources of HIV Status",
+        "text": "For 21% of cancer patients with an assigned HIV status (n = 41,943), HIV information was extracted from pathology reports, for 12% (n = 23,652) from other NHLS‐CDW laboratory reports, and for 68% (n = 138,342) from PRL and imputation of HIV acquisition date."
+      },
+      "context": {
+        "location": "Results, Sources of HIV Status",
+        "text": "Combining methods and data sources, we were able to assign a known HIV status to 41% (n = 203,937) of cancer patients."
+      }
+    },
+    {
+      "id": "p240-za-age-15-known",
+      "cohort": "p240-za-age-15",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, under age 15",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, under age 15",
+          "numerator": 5481,
+          "denominator": 10026,
+          "percent": 54.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, under age 15, known",
+        "text": "< 15 | 4412 (80.5%) | 1069 (19.5%) | 5481 (54.7%) | 4545 (45.3%)"
+      },
+      "context": {
+        "location": "Table 1, under age 15",
+        "text": "< 15 | 10,026 (2.1%)"
+      }
+    },
+    {
+      "id": "p240-za-age-15-unknown",
+      "cohort": "p240-za-age-15",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, under age 15",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, under age 15",
+          "numerator": 4545,
+          "denominator": 10026,
+          "percent": 45.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, under age 15, unknown",
+        "text": "< 15 | 4412 (80.5%) | 1069 (19.5%) | 5481 (54.7%) | 4545 (45.3%)"
+      },
+      "context": {
+        "location": "Table 1, under age 15",
+        "text": "< 15 | 10,026 (2.1%)"
+      }
+    },
+    {
+      "id": "p240-za-age-15-positive",
+      "cohort": "p240-za-age-15-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, under age 15, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, under age 15, known HIV status",
+          "numerator": 1069,
+          "denominator": 5481,
+          "percent": 19.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, under age 15, positive",
+        "text": "< 15 | 4412 (80.5%) | 1069 (19.5%) | 5481 (54.7%) | 4545 (45.3%)"
+      }
+    },
+    {
+      "id": "p240-za-age-15-24-known",
+      "cohort": "p240-za-age-15-24",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 15 to 24",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 15 to 24",
+          "numerator": 5358,
+          "denominator": 9700,
+          "percent": 55.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 15 to 24, known",
+        "text": "15-24 | 2481 (46.3%) | 2877 (53.7%) | 5358 (55.2%) | 4342 (44.8%)"
+      },
+      "context": {
+        "location": "Table 1, age 15 to 24",
+        "text": "15-24 | 9700 (2.0%)"
+      }
+    },
+    {
+      "id": "p240-za-age-15-24-unknown",
+      "cohort": "p240-za-age-15-24",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 15 to 24",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 15 to 24",
+          "numerator": 4342,
+          "denominator": 9700,
+          "percent": 44.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 15 to 24, unknown",
+        "text": "15-24 | 2481 (46.3%) | 2877 (53.7%) | 5358 (55.2%) | 4342 (44.8%)"
+      },
+      "context": {
+        "location": "Table 1, age 15 to 24",
+        "text": "15-24 | 9700 (2.0%)"
+      }
+    },
+    {
+      "id": "p240-za-age-15-24-positive",
+      "cohort": "p240-za-age-15-24-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 15 to 24, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 15 to 24, known HIV status",
+          "numerator": 2877,
+          "denominator": 5358,
+          "percent": 53.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 15 to 24, positive",
+        "text": "15-24 | 2481 (46.3%) | 2877 (53.7%) | 5358 (55.2%) | 4342 (44.8%)"
+      }
+    },
+    {
+      "id": "p240-za-age-25-34-known",
+      "cohort": "p240-za-age-25-34",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 25 to 34",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 25 to 34",
+          "numerator": 24948,
+          "denominator": 38319,
+          "percent": 65.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 25 to 34, known",
+        "text": "25-34 | 5081 (20.4%) | 19,867 (79.6%) | 24,948 (65.1%) | 13,371 (34.9%)"
+      },
+      "context": {
+        "location": "Table 1, age 25 to 34",
+        "text": "25-34 | 38,319 (7.9%)"
+      }
+    },
+    {
+      "id": "p240-za-age-25-34-unknown",
+      "cohort": "p240-za-age-25-34",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 25 to 34",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 25 to 34",
+          "numerator": 13371,
+          "denominator": 38319,
+          "percent": 34.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 25 to 34, unknown",
+        "text": "25-34 | 5081 (20.4%) | 19,867 (79.6%) | 24,948 (65.1%) | 13,371 (34.9%)"
+      },
+      "context": {
+        "location": "Table 1, age 25 to 34",
+        "text": "25-34 | 38,319 (7.9%)"
+      }
+    },
+    {
+      "id": "p240-za-age-25-34-positive",
+      "cohort": "p240-za-age-25-34-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 25 to 34, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 25 to 34, known HIV status",
+          "numerator": 19867,
+          "denominator": 24948,
+          "percent": 79.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 25 to 34, positive",
+        "text": "25-34 | 5081 (20.4%) | 19,867 (79.6%) | 24,948 (65.1%) | 13,371 (34.9%)"
+      }
+    },
+    {
+      "id": "p240-za-age-35-44-known",
+      "cohort": "p240-za-age-35-44",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 35 to 44",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 35 to 44",
+          "numerator": 44985,
+          "denominator": 71595,
+          "percent": 62.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 35 to 44, known",
+        "text": "35-44 | 11,591 (25.8%) | 33,394 (74.2%) | 44,985 (62.8%) | 26,610 (37.2%)"
+      },
+      "context": {
+        "location": "Table 1, age 35 to 44",
+        "text": "35-44 | 71,595 (14.8%)"
+      }
+    },
+    {
+      "id": "p240-za-age-35-44-unknown",
+      "cohort": "p240-za-age-35-44",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 35 to 44",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 35 to 44",
+          "numerator": 26610,
+          "denominator": 71595,
+          "percent": 37.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 35 to 44, unknown",
+        "text": "35-44 | 11,591 (25.8%) | 33,394 (74.2%) | 44,985 (62.8%) | 26,610 (37.2%)"
+      },
+      "context": {
+        "location": "Table 1, age 35 to 44",
+        "text": "35-44 | 71,595 (14.8%)"
+      }
+    },
+    {
+      "id": "p240-za-age-35-44-positive",
+      "cohort": "p240-za-age-35-44-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 35 to 44, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 35 to 44, known HIV status",
+          "numerator": 33394,
+          "denominator": 44985,
+          "percent": 74.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 35 to 44, positive",
+        "text": "35-44 | 11,591 (25.8%) | 33,394 (74.2%) | 44,985 (62.8%) | 26,610 (37.2%)"
+      }
+    },
+    {
+      "id": "p240-za-age-45-54-known",
+      "cohort": "p240-za-age-45-54",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 45 to 54",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 45 to 54",
+          "numerator": 47871,
+          "denominator": 95731,
+          "percent": 50.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 45 to 54, known",
+        "text": "45-54 | 22,325 (46.6%) | 25,546 (53.4%) | 47,871 (50.0%) | 47,860 (50.0%)"
+      },
+      "context": {
+        "location": "Table 1, age 45 to 54",
+        "text": "45-54 | 95,731 (19.7%)"
+      }
+    },
+    {
+      "id": "p240-za-age-45-54-unknown",
+      "cohort": "p240-za-age-45-54",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 45 to 54",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 45 to 54",
+          "numerator": 47860,
+          "denominator": 95731,
+          "percent": 50.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 45 to 54, unknown",
+        "text": "45-54 | 22,325 (46.6%) | 25,546 (53.4%) | 47,871 (50.0%) | 47,860 (50.0%)"
+      },
+      "context": {
+        "location": "Table 1, age 45 to 54",
+        "text": "45-54 | 95,731 (19.7%)"
+      }
+    },
+    {
+      "id": "p240-za-age-45-54-positive",
+      "cohort": "p240-za-age-45-54-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 45 to 54, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 45 to 54, known HIV status",
+          "numerator": 25546,
+          "denominator": 47871,
+          "percent": 53.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 45 to 54, positive",
+        "text": "45-54 | 22,325 (46.6%) | 25,546 (53.4%) | 47,871 (50.0%) | 47,860 (50.0%)"
+      }
+    },
+    {
+      "id": "p240-za-age-55-64-known",
+      "cohort": "p240-za-age-55-64",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 55 to 64",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 55 to 64",
+          "numerator": 41846,
+          "denominator": 115042,
+          "percent": 36.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 55 to 64, known",
+        "text": "55-64 | 27,331 (65.3%) | 14,515 (34.7%) | 41,846 (36.4%) | 73,196 (63.6%)"
+      },
+      "context": {
+        "location": "Table 1, age 55 to 64",
+        "text": "55-64 | 115,042 (23.7%)"
+      }
+    },
+    {
+      "id": "p240-za-age-55-64-unknown",
+      "cohort": "p240-za-age-55-64",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 55 to 64",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 55 to 64",
+          "numerator": 73196,
+          "denominator": 115042,
+          "percent": 63.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 55 to 64, unknown",
+        "text": "55-64 | 27,331 (65.3%) | 14,515 (34.7%) | 41,846 (36.4%) | 73,196 (63.6%)"
+      },
+      "context": {
+        "location": "Table 1, age 55 to 64",
+        "text": "55-64 | 115,042 (23.7%)"
+      }
+    },
+    {
+      "id": "p240-za-age-55-64-positive",
+      "cohort": "p240-za-age-55-64-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 55 to 64, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 55 to 64, known HIV status",
+          "numerator": 14515,
+          "denominator": 41846,
+          "percent": 34.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 55 to 64, positive",
+        "text": "55-64 | 27,331 (65.3%) | 14,515 (34.7%) | 41,846 (36.4%) | 73,196 (63.6%)"
+      }
+    },
+    {
+      "id": "p240-za-age-65-known",
+      "cohort": "p240-za-age-65",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 65 or older",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 65 or older",
+          "numerator": 32868,
+          "denominator": 144743,
+          "percent": 22.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 65 or older, known",
+        "text": "≥ 65 | 26,168 (79.6%) | 6700 (20.4%) | 32,868 (22.7%) | 111,875 (77.3%)"
+      },
+      "context": {
+        "location": "Table 1, age 65 or older",
+        "text": "≥ 65 | 144,743 (29.8%)"
+      }
+    },
+    {
+      "id": "p240-za-age-65-unknown",
+      "cohort": "p240-za-age-65",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 65 or older",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 65 or older",
+          "numerator": 111875,
+          "denominator": 144743,
+          "percent": 77.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 65 or older, unknown",
+        "text": "≥ 65 | 26,168 (79.6%) | 6700 (20.4%) | 32,868 (22.7%) | 111,875 (77.3%)"
+      },
+      "context": {
+        "location": "Table 1, age 65 or older",
+        "text": "≥ 65 | 144,743 (29.8%)"
+      }
+    },
+    {
+      "id": "p240-za-age-65-positive",
+      "cohort": "p240-za-age-65-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 65 or older, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, age 65 or older, known HIV status",
+          "numerator": 6700,
+          "denominator": 32868,
+          "percent": 20.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, age 65 or older, positive",
+        "text": "≥ 65 | 26,168 (79.6%) | 6700 (20.4%) | 32,868 (22.7%) | 111,875 (77.3%)"
+      }
+    },
+    {
+      "id": "p240-za-age-missing-known",
+      "cohort": "p240-za-age-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing age",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing age",
+          "numerator": 580,
+          "denominator": 11361
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing age, known",
+        "text": "Missing | 75 | 505 | 580 | 10,781"
+      },
+      "context": {
+        "location": "Table 1, missing age",
+        "text": "Missing | 11,361"
+      }
+    },
+    {
+      "id": "p240-za-age-missing-unknown",
+      "cohort": "p240-za-age-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing age",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing age",
+          "numerator": 10781,
+          "denominator": 11361
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing age, unknown",
+        "text": "Missing | 75 | 505 | 580 | 10,781"
+      },
+      "context": {
+        "location": "Table 1, missing age",
+        "text": "Missing | 11,361"
+      }
+    },
+    {
+      "id": "p240-za-age-missing-positive",
+      "cohort": "p240-za-age-missing-known",
+      "kind": "observed-proportion",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing age, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing age, known HIV status",
+          "numerator": 505,
+          "denominator": 580
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing age, positive",
+        "text": "Missing | 75 | 505 | 580 | 10,781"
+      }
+    },
+    {
+      "id": "p240-za-sex-female-known",
+      "cohort": "p240-za-sex-female",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Female",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Female",
+          "numerator": 132245,
+          "denominator": 292164,
+          "percent": 45.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, sex Female, known",
+        "text": "Female | 62,044 (46.9%) | 70,201 (53.1%) | 132,245 (45.3%) | 159,919 (54.7%)"
+      },
+      "context": {
+        "location": "Table 1, sex Female",
+        "text": "Female | 292,164 (58.9%)"
+      }
+    },
+    {
+      "id": "p240-za-sex-female-unknown",
+      "cohort": "p240-za-sex-female",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Female",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Female",
+          "numerator": 159919,
+          "denominator": 292164,
+          "percent": 54.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, sex Female, unknown",
+        "text": "Female | 62,044 (46.9%) | 70,201 (53.1%) | 132,245 (45.3%) | 159,919 (54.7%)"
+      },
+      "context": {
+        "location": "Table 1, sex Female",
+        "text": "Female | 292,164 (58.9%)"
+      }
+    },
+    {
+      "id": "p240-za-sex-female-positive",
+      "cohort": "p240-za-sex-female-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Female, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Female, known HIV status",
+          "numerator": 70201,
+          "denominator": 132245,
+          "percent": 53.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, sex Female, positive",
+        "text": "Female | 62,044 (46.9%) | 70,201 (53.1%) | 132,245 (45.3%) | 159,919 (54.7%)"
+      }
+    },
+    {
+      "id": "p240-za-sex-male-known",
+      "cohort": "p240-za-sex-male",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Male",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Male",
+          "numerator": 71584,
+          "denominator": 203675,
+          "percent": 35.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, sex Male, known",
+        "text": "Male | 37,389 (52.2%) | 34,195 (47.8%) | 71,584 (35.1%) | 132,091 (64.9%)"
+      },
+      "context": {
+        "location": "Table 1, sex Male",
+        "text": "Male | 203,675 (41.1%)"
+      }
+    },
+    {
+      "id": "p240-za-sex-male-unknown",
+      "cohort": "p240-za-sex-male",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Male",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Male",
+          "numerator": 132091,
+          "denominator": 203675,
+          "percent": 64.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, sex Male, unknown",
+        "text": "Male | 37,389 (52.2%) | 34,195 (47.8%) | 71,584 (35.1%) | 132,091 (64.9%)"
+      },
+      "context": {
+        "location": "Table 1, sex Male",
+        "text": "Male | 203,675 (41.1%)"
+      }
+    },
+    {
+      "id": "p240-za-sex-male-positive",
+      "cohort": "p240-za-sex-male-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Male, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, sex Male, known HIV status",
+          "numerator": 34195,
+          "denominator": 71584,
+          "percent": 47.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, sex Male, positive",
+        "text": "Male | 37,389 (52.2%) | 34,195 (47.8%) | 71,584 (35.1%) | 132,091 (64.9%)"
+      }
+    },
+    {
+      "id": "p240-za-sex-missing-known",
+      "cohort": "p240-za-sex-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing sex",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing sex",
+          "numerator": 108,
+          "denominator": 678
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing sex, known",
+        "text": "Missing | 31 | 77 | 108 | 570"
+      },
+      "context": {
+        "location": "Table 1, missing sex",
+        "text": "Missing | 678"
+      }
+    },
+    {
+      "id": "p240-za-sex-missing-unknown",
+      "cohort": "p240-za-sex-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing sex",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing sex",
+          "numerator": 570,
+          "denominator": 678
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing sex, unknown",
+        "text": "Missing | 31 | 77 | 108 | 570"
+      },
+      "context": {
+        "location": "Table 1, missing sex",
+        "text": "Missing | 678"
+      }
+    },
+    {
+      "id": "p240-za-sex-missing-positive",
+      "cohort": "p240-za-sex-missing-known",
+      "kind": "observed-proportion",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing sex, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing sex, known HIV status",
+          "numerator": 77,
+          "denominator": 108
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing sex, positive",
+        "text": "Missing | 31 | 77 | 108 | 570"
+      }
+    },
+    {
+      "id": "p240-za-population-group-black-african-known",
+      "cohort": "p240-za-population-group-black-african",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Black African",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Black African",
+          "numerator": 140506,
+          "denominator": 329933,
+          "percent": 42.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Black African, known",
+        "text": "Black African | 50,741 (36.1%) | 89,765 (63.9%) | 140,506 (42.6%) | 189,427 (57.4%)"
+      },
+      "context": {
+        "location": "Table 1, population group Black African",
+        "text": "Black African | 329,933 (68.7%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-black-african-unknown",
+      "cohort": "p240-za-population-group-black-african",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Black African",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Black African",
+          "numerator": 189427,
+          "denominator": 329933,
+          "percent": 57.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Black African, unknown",
+        "text": "Black African | 50,741 (36.1%) | 89,765 (63.9%) | 140,506 (42.6%) | 189,427 (57.4%)"
+      },
+      "context": {
+        "location": "Table 1, population group Black African",
+        "text": "Black African | 329,933 (68.7%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-black-african-positive",
+      "cohort": "p240-za-population-group-black-african-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Black African, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Black African, known HIV status",
+          "numerator": 89765,
+          "denominator": 140506,
+          "percent": 63.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Black African, positive",
+        "text": "Black African | 50,741 (36.1%) | 89,765 (63.9%) | 140,506 (42.6%) | 189,427 (57.4%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-white-known",
+      "cohort": "p240-za-population-group-white",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group White",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group White",
+          "numerator": 25860,
+          "denominator": 73521,
+          "percent": 35.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group White, known",
+        "text": "White | 20,631 (79.8%) | 5229 (20.2%) | 25,860 (35.2%) | 47,661 (64.8%)"
+      },
+      "context": {
+        "location": "Table 1, population group White",
+        "text": "White | 73,521 (15.3%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-white-unknown",
+      "cohort": "p240-za-population-group-white",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group White",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group White",
+          "numerator": 47661,
+          "denominator": 73521,
+          "percent": 64.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group White, unknown",
+        "text": "White | 20,631 (79.8%) | 5229 (20.2%) | 25,860 (35.2%) | 47,661 (64.8%)"
+      },
+      "context": {
+        "location": "Table 1, population group White",
+        "text": "White | 73,521 (15.3%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-white-positive",
+      "cohort": "p240-za-population-group-white-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group White, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group White, known HIV status",
+          "numerator": 5229,
+          "denominator": 25860,
+          "percent": 20.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group White, positive",
+        "text": "White | 20,631 (79.8%) | 5229 (20.2%) | 25,860 (35.2%) | 47,661 (64.8%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-coloured-known",
+      "cohort": "p240-za-population-group-coloured",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Coloured",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Coloured",
+          "numerator": 29615,
+          "denominator": 65287,
+          "percent": 45.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Coloured, known",
+        "text": "Coloured | 23,228 (78.4%) | 6387 (21.6%) | 29,615 (45.4%) | 35,672 (54.6%)"
+      },
+      "context": {
+        "location": "Table 1, population group Coloured",
+        "text": "Coloured | 65,287 (13.6%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-coloured-unknown",
+      "cohort": "p240-za-population-group-coloured",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Coloured",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Coloured",
+          "numerator": 35672,
+          "denominator": 65287,
+          "percent": 54.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Coloured, unknown",
+        "text": "Coloured | 23,228 (78.4%) | 6387 (21.6%) | 29,615 (45.4%) | 35,672 (54.6%)"
+      },
+      "context": {
+        "location": "Table 1, population group Coloured",
+        "text": "Coloured | 65,287 (13.6%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-coloured-positive",
+      "cohort": "p240-za-population-group-coloured-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Coloured, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Coloured, known HIV status",
+          "numerator": 6387,
+          "denominator": 29615,
+          "percent": 21.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Coloured, positive",
+        "text": "Coloured | 23,228 (78.4%) | 6387 (21.6%) | 29,615 (45.4%) | 35,672 (54.6%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-indian-asian-known",
+      "cohort": "p240-za-population-group-indian-asian",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Indian/Asian",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Indian/Asian",
+          "numerator": 3066,
+          "denominator": 11833,
+          "percent": 25.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Indian/Asian, known",
+        "text": "Indian/Asian | 2286 (74.6%) | 780 (25.4%) | 3066 (25.9%) | 8767 (74.1%)"
+      },
+      "context": {
+        "location": "Table 1, population group Indian/Asian",
+        "text": "Indian/Asian | 11,833 (2.5%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-indian-asian-unknown",
+      "cohort": "p240-za-population-group-indian-asian",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Indian/Asian",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Indian/Asian",
+          "numerator": 8767,
+          "denominator": 11833,
+          "percent": 74.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Indian/Asian, unknown",
+        "text": "Indian/Asian | 2286 (74.6%) | 780 (25.4%) | 3066 (25.9%) | 8767 (74.1%)"
+      },
+      "context": {
+        "location": "Table 1, population group Indian/Asian",
+        "text": "Indian/Asian | 11,833 (2.5%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-indian-asian-positive",
+      "cohort": "p240-za-population-group-indian-asian-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Indian/Asian, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, population group Indian/Asian, known HIV status",
+          "numerator": 780,
+          "denominator": 3066,
+          "percent": 25.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, population group Indian/Asian, positive",
+        "text": "Indian/Asian | 2286 (74.6%) | 780 (25.4%) | 3066 (25.9%) | 8767 (74.1%)"
+      }
+    },
+    {
+      "id": "p240-za-population-group-missing-known",
+      "cohort": "p240-za-population-group-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing population group",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing population group",
+          "numerator": 4890,
+          "denominator": 15943
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing population group, known",
+        "text": "Missing | 2578 | 2312 | 4890 | 11,053"
+      },
+      "context": {
+        "location": "Table 1, missing population group",
+        "text": "Missing | 15,943"
+      }
+    },
+    {
+      "id": "p240-za-population-group-missing-unknown",
+      "cohort": "p240-za-population-group-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing population group",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing population group",
+          "numerator": 11053,
+          "denominator": 15943
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing population group, unknown",
+        "text": "Missing | 2578 | 2312 | 4890 | 11,053"
+      },
+      "context": {
+        "location": "Table 1, missing population group",
+        "text": "Missing | 15,943"
+      }
+    },
+    {
+      "id": "p240-za-population-group-missing-positive",
+      "cohort": "p240-za-population-group-missing-known",
+      "kind": "observed-proportion",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing population group, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing population group, known HIV status",
+          "numerator": 2312,
+          "denominator": 4890
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing population group, positive",
+        "text": "Missing | 2578 | 2312 | 4890 | 11,053"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2004-2009-known",
+      "cohort": "p240-za-diagnosis-period-2004-2009",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2004 to 2009",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2004 to 2009",
+          "numerator": 47859,
+          "denominator": 163780,
+          "percent": 29.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2004 to 2009, known",
+        "text": "2004-2009 | 26,260 (54.9%) | 21,599 (45.1%) | 47,859 (29.2%) | 115,921 (70.8%)"
+      },
+      "context": {
+        "location": "Table 1, diagnosis period 2004 to 2009",
+        "text": "2004-2009 | 163,780 (33.0%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2004-2009-unknown",
+      "cohort": "p240-za-diagnosis-period-2004-2009",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2004 to 2009",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2004 to 2009",
+          "numerator": 115921,
+          "denominator": 163780,
+          "percent": 70.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2004 to 2009, unknown",
+        "text": "2004-2009 | 26,260 (54.9%) | 21,599 (45.1%) | 47,859 (29.2%) | 115,921 (70.8%)"
+      },
+      "context": {
+        "location": "Table 1, diagnosis period 2004 to 2009",
+        "text": "2004-2009 | 163,780 (33.0%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2004-2009-positive",
+      "cohort": "p240-za-diagnosis-period-2004-2009-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2004 to 2009, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2004 to 2009, known HIV status",
+          "numerator": 21599,
+          "denominator": 47859,
+          "percent": 45.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2004 to 2009, positive",
+        "text": "2004-2009 | 26,260 (54.9%) | 21,599 (45.1%) | 47,859 (29.2%) | 115,921 (70.8%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2010-2015-known",
+      "cohort": "p240-za-diagnosis-period-2010-2015",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2010 to 2015",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2010 to 2015",
+          "numerator": 70594,
+          "denominator": 168343,
+          "percent": 41.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2010 to 2015, known",
+        "text": "2010-2015 | 32,497 (46.0%) | 38,097 (54.0%) | 70,594 (41.9%) | 97,749 (58.1%)"
+      },
+      "context": {
+        "location": "Table 1, diagnosis period 2010 to 2015",
+        "text": "2010-2015 | 168,343 (33.9%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2010-2015-unknown",
+      "cohort": "p240-za-diagnosis-period-2010-2015",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2010 to 2015",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2010 to 2015",
+          "numerator": 97749,
+          "denominator": 168343,
+          "percent": 58.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2010 to 2015, unknown",
+        "text": "2010-2015 | 32,497 (46.0%) | 38,097 (54.0%) | 70,594 (41.9%) | 97,749 (58.1%)"
+      },
+      "context": {
+        "location": "Table 1, diagnosis period 2010 to 2015",
+        "text": "2010-2015 | 168,343 (33.9%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2010-2015-positive",
+      "cohort": "p240-za-diagnosis-period-2010-2015-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2010 to 2015, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2010 to 2015, known HIV status",
+          "numerator": 38097,
+          "denominator": 70594,
+          "percent": 54.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2010 to 2015, positive",
+        "text": "2010-2015 | 32,497 (46.0%) | 38,097 (54.0%) | 70,594 (41.9%) | 97,749 (58.1%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2016-2021-known",
+      "cohort": "p240-za-diagnosis-period-2016-2021",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2016 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2016 to 2021",
+          "numerator": 85484,
+          "denominator": 164394,
+          "percent": 52.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2016 to 2021, known",
+        "text": "2016-2021 | 40,707 (47.6%) | 44,777 (52.4%) | 85,484 (52.0%) | 78,910 (48.0%)"
+      },
+      "context": {
+        "location": "Table 1, diagnosis period 2016 to 2021",
+        "text": "2016-2021 | 164,394 (33.1%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2016-2021-unknown",
+      "cohort": "p240-za-diagnosis-period-2016-2021",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2016 to 2021",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2016 to 2021",
+          "numerator": 78910,
+          "denominator": 164394,
+          "percent": 48.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2016 to 2021, unknown",
+        "text": "2016-2021 | 40,707 (47.6%) | 44,777 (52.4%) | 85,484 (52.0%) | 78,910 (48.0%)"
+      },
+      "context": {
+        "location": "Table 1, diagnosis period 2016 to 2021",
+        "text": "2016-2021 | 164,394 (33.1%)"
+      }
+    },
+    {
+      "id": "p240-za-diagnosis-period-2016-2021-positive",
+      "cohort": "p240-za-diagnosis-period-2016-2021-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2016 to 2021, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, diagnosis period 2016 to 2021, known HIV status",
+          "numerator": 44777,
+          "denominator": 85484,
+          "percent": 52.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, diagnosis period 2016 to 2021, positive",
+        "text": "2016-2021 | 40,707 (47.6%) | 44,777 (52.4%) | 85,484 (52.0%) | 78,910 (48.0%)"
+      }
+    },
+    {
+      "id": "p240-za-cancer-type-infection-related-known",
+      "cohort": "p240-za-cancer-type-infection-related",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-related",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-related",
+          "numerator": 92432,
+          "denominator": 151737,
+          "percent": 60.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, cancer type Infection-related, known",
+        "text": "Infection-related | 23,393 (25.3%) | 69,039 (74.7%) | 92,432 (60.9%) | 59,305 (39.1%)"
+      },
+      "context": {
+        "location": "Table 1, cancer type Infection-related",
+        "text": "Infectionrelated | 151,737 (30.6%)"
+      }
+    },
+    {
+      "id": "p240-za-cancer-type-infection-related-unknown",
+      "cohort": "p240-za-cancer-type-infection-related",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-related",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-related",
+          "numerator": 59305,
+          "denominator": 151737,
+          "percent": 39.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, cancer type Infection-related, unknown",
+        "text": "Infection-related | 23,393 (25.3%) | 69,039 (74.7%) | 92,432 (60.9%) | 59,305 (39.1%)"
+      },
+      "context": {
+        "location": "Table 1, cancer type Infection-related",
+        "text": "Infectionrelated | 151,737 (30.6%)"
+      }
+    },
+    {
+      "id": "p240-za-cancer-type-infection-related-positive",
+      "cohort": "p240-za-cancer-type-infection-related-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-related, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-related, known HIV status",
+          "numerator": 69039,
+          "denominator": 92432,
+          "percent": 74.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, cancer type Infection-related, positive",
+        "text": "Infection-related | 23,393 (25.3%) | 69,039 (74.7%) | 92,432 (60.9%) | 59,305 (39.1%)"
+      }
+    },
+    {
+      "id": "p240-za-cancer-type-infection-unrelated-known",
+      "cohort": "p240-za-cancer-type-infection-unrelated",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-unrelated",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-unrelated",
+          "numerator": 111505,
+          "denominator": 344780,
+          "percent": 32.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, cancer type Infection-unrelated, known",
+        "text": "Infection-unrelated | 76,071 (68.2%) | 35,434 (31.8%) | 111,505 (32.3%) | 233,275 (67.7%)"
+      },
+      "context": {
+        "location": "Table 1, cancer type Infection-unrelated",
+        "text": "Infection-unrelated | 344,780 (69.4%)"
+      }
+    },
+    {
+      "id": "p240-za-cancer-type-infection-unrelated-unknown",
+      "cohort": "p240-za-cancer-type-infection-unrelated",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-unrelated",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-unrelated",
+          "numerator": 233275,
+          "denominator": 344780,
+          "percent": 67.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, cancer type Infection-unrelated, unknown",
+        "text": "Infection-unrelated | 76,071 (68.2%) | 35,434 (31.8%) | 111,505 (32.3%) | 233,275 (67.7%)"
+      },
+      "context": {
+        "location": "Table 1, cancer type Infection-unrelated",
+        "text": "Infection-unrelated | 344,780 (69.4%)"
+      }
+    },
+    {
+      "id": "p240-za-cancer-type-infection-unrelated-positive",
+      "cohort": "p240-za-cancer-type-infection-unrelated-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-unrelated, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, cancer type Infection-unrelated, known HIV status",
+          "numerator": 35434,
+          "denominator": 111505,
+          "percent": 31.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, cancer type Infection-unrelated, positive",
+        "text": "Infection-unrelated | 76,071 (68.2%) | 35,434 (31.8%) | 111,505 (32.3%) | 233,275 (67.7%)"
+      }
+    },
+    {
+      "id": "p240-za-province-eastern-cape-known",
+      "cohort": "p240-za-province-eastern-cape",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Eastern Cape",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Eastern Cape",
+          "numerator": 18769,
+          "denominator": 60838,
+          "percent": 30.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Eastern Cape, known",
+        "text": "Eastern Cape | 9343 (49.8%) | 9426 (50.2%) | 18,769 (30.9%) | 42,069 (69.1%)"
+      },
+      "context": {
+        "location": "Table 1, province Eastern Cape",
+        "text": "Eastern Cape | 60,838 (12.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-eastern-cape-unknown",
+      "cohort": "p240-za-province-eastern-cape",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Eastern Cape",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Eastern Cape",
+          "numerator": 42069,
+          "denominator": 60838,
+          "percent": 69.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Eastern Cape, unknown",
+        "text": "Eastern Cape | 9343 (49.8%) | 9426 (50.2%) | 18,769 (30.9%) | 42,069 (69.1%)"
+      },
+      "context": {
+        "location": "Table 1, province Eastern Cape",
+        "text": "Eastern Cape | 60,838 (12.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-eastern-cape-positive",
+      "cohort": "p240-za-province-eastern-cape-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Eastern Cape, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Eastern Cape, known HIV status",
+          "numerator": 9426,
+          "denominator": 18769,
+          "percent": 50.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Eastern Cape, positive",
+        "text": "Eastern Cape | 9343 (49.8%) | 9426 (50.2%) | 18,769 (30.9%) | 42,069 (69.1%)"
+      }
+    },
+    {
+      "id": "p240-za-province-free-state-known",
+      "cohort": "p240-za-province-free-state",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Free State",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Free State",
+          "numerator": 16679,
+          "denominator": 31841,
+          "percent": 52.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Free State, known",
+        "text": "Free State | 8063 (48.3%) | 8616 (51.7%) | 16,679 (52.4%) | 15,162 (47.6%)"
+      },
+      "context": {
+        "location": "Table 1, province Free State",
+        "text": "Free State | 31,841 (6.5%)"
+      }
+    },
+    {
+      "id": "p240-za-province-free-state-unknown",
+      "cohort": "p240-za-province-free-state",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Free State",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Free State",
+          "numerator": 15162,
+          "denominator": 31841,
+          "percent": 47.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Free State, unknown",
+        "text": "Free State | 8063 (48.3%) | 8616 (51.7%) | 16,679 (52.4%) | 15,162 (47.6%)"
+      },
+      "context": {
+        "location": "Table 1, province Free State",
+        "text": "Free State | 31,841 (6.5%)"
+      }
+    },
+    {
+      "id": "p240-za-province-free-state-positive",
+      "cohort": "p240-za-province-free-state-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Free State, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Free State, known HIV status",
+          "numerator": 8616,
+          "denominator": 16679,
+          "percent": 51.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Free State, positive",
+        "text": "Free State | 8063 (48.3%) | 8616 (51.7%) | 16,679 (52.4%) | 15,162 (47.6%)"
+      }
+    },
+    {
+      "id": "p240-za-province-gauteng-known",
+      "cohort": "p240-za-province-gauteng",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Gauteng",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Gauteng",
+          "numerator": 63142,
+          "denominator": 159009,
+          "percent": 39.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Gauteng, known",
+        "text": "Gauteng | 24,636 (39.0%) | 38,506 (61.0%) | 63,142 (39.7%) | 95,867 (60.3%)"
+      },
+      "context": {
+        "location": "Table 1, province Gauteng",
+        "text": "Gauteng | 159,009 (32.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-gauteng-unknown",
+      "cohort": "p240-za-province-gauteng",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Gauteng",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Gauteng",
+          "numerator": 95867,
+          "denominator": 159009,
+          "percent": 60.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Gauteng, unknown",
+        "text": "Gauteng | 24,636 (39.0%) | 38,506 (61.0%) | 63,142 (39.7%) | 95,867 (60.3%)"
+      },
+      "context": {
+        "location": "Table 1, province Gauteng",
+        "text": "Gauteng | 159,009 (32.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-gauteng-positive",
+      "cohort": "p240-za-province-gauteng-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Gauteng, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Gauteng, known HIV status",
+          "numerator": 38506,
+          "denominator": 63142,
+          "percent": 61.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Gauteng, positive",
+        "text": "Gauteng | 24,636 (39.0%) | 38,506 (61.0%) | 63,142 (39.7%) | 95,867 (60.3%)"
+      }
+    },
+    {
+      "id": "p240-za-province-kwazulu-natal-known",
+      "cohort": "p240-za-province-kwazulu-natal",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province KwaZulu-Natal",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province KwaZulu-Natal",
+          "numerator": 16107,
+          "denominator": 55765,
+          "percent": 28.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province KwaZulu-Natal, known",
+        "text": "KwaZulu-Natal | 4763 (29.6%) | 11,344 (70.4%) | 16,107 (28.9%) | 39,658 (71.1%)"
+      },
+      "context": {
+        "location": "Table 1, province KwaZulu-Natal",
+        "text": "KwaZulu-Natal | 55,765 (11.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-kwazulu-natal-unknown",
+      "cohort": "p240-za-province-kwazulu-natal",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province KwaZulu-Natal",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province KwaZulu-Natal",
+          "numerator": 39658,
+          "denominator": 55765,
+          "percent": 71.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province KwaZulu-Natal, unknown",
+        "text": "KwaZulu-Natal | 4763 (29.6%) | 11,344 (70.4%) | 16,107 (28.9%) | 39,658 (71.1%)"
+      },
+      "context": {
+        "location": "Table 1, province KwaZulu-Natal",
+        "text": "KwaZulu-Natal | 55,765 (11.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-kwazulu-natal-positive",
+      "cohort": "p240-za-province-kwazulu-natal-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province KwaZulu-Natal, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province KwaZulu-Natal, known HIV status",
+          "numerator": 11344,
+          "denominator": 16107,
+          "percent": 70.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province KwaZulu-Natal, positive",
+        "text": "KwaZulu-Natal | 4763 (29.6%) | 11,344 (70.4%) | 16,107 (28.9%) | 39,658 (71.1%)"
+      }
+    },
+    {
+      "id": "p240-za-province-limpopo-known",
+      "cohort": "p240-za-province-limpopo",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Limpopo",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Limpopo",
+          "numerator": 7129,
+          "denominator": 21478,
+          "percent": 33.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Limpopo, known",
+        "text": "Limpopo | 1648 (23.1%) | 5481 (76.9%) | 7129 (33.2%) | 14,349 (66.8%)"
+      },
+      "context": {
+        "location": "Table 1, province Limpopo",
+        "text": "Limpopo | 21,478 (4.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-limpopo-unknown",
+      "cohort": "p240-za-province-limpopo",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Limpopo",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Limpopo",
+          "numerator": 14349,
+          "denominator": 21478,
+          "percent": 66.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Limpopo, unknown",
+        "text": "Limpopo | 1648 (23.1%) | 5481 (76.9%) | 7129 (33.2%) | 14,349 (66.8%)"
+      },
+      "context": {
+        "location": "Table 1, province Limpopo",
+        "text": "Limpopo | 21,478 (4.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-limpopo-positive",
+      "cohort": "p240-za-province-limpopo-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Limpopo, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Limpopo, known HIV status",
+          "numerator": 5481,
+          "denominator": 7129,
+          "percent": 76.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Limpopo, positive",
+        "text": "Limpopo | 1648 (23.1%) | 5481 (76.9%) | 7129 (33.2%) | 14,349 (66.8%)"
+      }
+    },
+    {
+      "id": "p240-za-province-mpumalanga-known",
+      "cohort": "p240-za-province-mpumalanga",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Mpumalanga",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Mpumalanga",
+          "numerator": 11029,
+          "denominator": 23460,
+          "percent": 47.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Mpumalanga, known",
+        "text": "Mpumalanga | 1988 (18.0%) | 9041 (82.0%) | 11,029 (47.0%) | 12,431 (53.0%)"
+      },
+      "context": {
+        "location": "Table 1, province Mpumalanga",
+        "text": "Mpumalanga | 23,460 (4.8%)"
+      }
+    },
+    {
+      "id": "p240-za-province-mpumalanga-unknown",
+      "cohort": "p240-za-province-mpumalanga",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Mpumalanga",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Mpumalanga",
+          "numerator": 12431,
+          "denominator": 23460,
+          "percent": 53.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Mpumalanga, unknown",
+        "text": "Mpumalanga | 1988 (18.0%) | 9041 (82.0%) | 11,029 (47.0%) | 12,431 (53.0%)"
+      },
+      "context": {
+        "location": "Table 1, province Mpumalanga",
+        "text": "Mpumalanga | 23,460 (4.8%)"
+      }
+    },
+    {
+      "id": "p240-za-province-mpumalanga-positive",
+      "cohort": "p240-za-province-mpumalanga-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Mpumalanga, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Mpumalanga, known HIV status",
+          "numerator": 9041,
+          "denominator": 11029,
+          "percent": 82.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Mpumalanga, positive",
+        "text": "Mpumalanga | 1988 (18.0%) | 9041 (82.0%) | 11,029 (47.0%) | 12,431 (53.0%)"
+      }
+    },
+    {
+      "id": "p240-za-province-north-west-known",
+      "cohort": "p240-za-province-north-west",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province North West",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province North West",
+          "numerator": 8430,
+          "denominator": 17882,
+          "percent": 47.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province North West, known",
+        "text": "North West | 3054 (36.2%) | 5376 (63.8%) | 8430 (47.1%) | 9452 (52.9%)"
+      },
+      "context": {
+        "location": "Table 1, province North West",
+        "text": "North West | 17,882 (3.6%)"
+      }
+    },
+    {
+      "id": "p240-za-province-north-west-unknown",
+      "cohort": "p240-za-province-north-west",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province North West",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province North West",
+          "numerator": 9452,
+          "denominator": 17882,
+          "percent": 52.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province North West, unknown",
+        "text": "North West | 3054 (36.2%) | 5376 (63.8%) | 8430 (47.1%) | 9452 (52.9%)"
+      },
+      "context": {
+        "location": "Table 1, province North West",
+        "text": "North West | 17,882 (3.6%)"
+      }
+    },
+    {
+      "id": "p240-za-province-north-west-positive",
+      "cohort": "p240-za-province-north-west-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province North West, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province North West, known HIV status",
+          "numerator": 5376,
+          "denominator": 8430,
+          "percent": 63.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province North West, positive",
+        "text": "North West | 3054 (36.2%) | 5376 (63.8%) | 8430 (47.1%) | 9452 (52.9%)"
+      }
+    },
+    {
+      "id": "p240-za-province-northern-cape-known",
+      "cohort": "p240-za-province-northern-cape",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Northern Cape",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Northern Cape",
+          "numerator": 5003,
+          "denominator": 11638,
+          "percent": 43.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Northern Cape, known",
+        "text": "Northern Cape | 3044 (60.8%) | 1959 (39.2%) | 5003 (43.0%) | 6635 (57.0%)"
+      },
+      "context": {
+        "location": "Table 1, province Northern Cape",
+        "text": "Northern Cape | 11,638 (2.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-northern-cape-unknown",
+      "cohort": "p240-za-province-northern-cape",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Northern Cape",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Northern Cape",
+          "numerator": 6635,
+          "denominator": 11638,
+          "percent": 57.0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Northern Cape, unknown",
+        "text": "Northern Cape | 3044 (60.8%) | 1959 (39.2%) | 5003 (43.0%) | 6635 (57.0%)"
+      },
+      "context": {
+        "location": "Table 1, province Northern Cape",
+        "text": "Northern Cape | 11,638 (2.4%)"
+      }
+    },
+    {
+      "id": "p240-za-province-northern-cape-positive",
+      "cohort": "p240-za-province-northern-cape-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Northern Cape, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Northern Cape, known HIV status",
+          "numerator": 1959,
+          "denominator": 5003,
+          "percent": 39.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Northern Cape, positive",
+        "text": "Northern Cape | 3044 (60.8%) | 1959 (39.2%) | 5003 (43.0%) | 6635 (57.0%)"
+      }
+    },
+    {
+      "id": "p240-za-province-western-cape-known",
+      "cohort": "p240-za-province-western-cape",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Western Cape",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Western Cape",
+          "numerator": 56392,
+          "denominator": 108274,
+          "percent": 52.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Western Cape, known",
+        "text": "Western Cape | 42,362 (75.1%) | 14,030 (24.9%) | 56,392 (52.1%) | 51,882 (47.9%)"
+      },
+      "context": {
+        "location": "Table 1, province Western Cape",
+        "text": "Western Cape | 108,274 (22.1%)"
+      }
+    },
+    {
+      "id": "p240-za-province-western-cape-unknown",
+      "cohort": "p240-za-province-western-cape",
+      "kind": "reported-percentage",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Western Cape",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Western Cape",
+          "numerator": 51882,
+          "denominator": 108274,
+          "percent": 47.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Western Cape, unknown",
+        "text": "Western Cape | 42,362 (75.1%) | 14,030 (24.9%) | 56,392 (52.1%) | 51,882 (47.9%)"
+      },
+      "context": {
+        "location": "Table 1, province Western Cape",
+        "text": "Western Cape | 108,274 (22.1%)"
+      }
+    },
+    {
+      "id": "p240-za-province-western-cape-positive",
+      "cohort": "p240-za-province-western-cape-known",
+      "kind": "reported-percentage",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Western Cape, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, province Western Cape, known HIV status",
+          "numerator": 14030,
+          "denominator": 56392,
+          "percent": 24.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, province Western Cape, positive",
+        "text": "Western Cape | 42,362 (75.1%) | 14,030 (24.9%) | 56,392 (52.1%) | 51,882 (47.9%)"
+      }
+    },
+    {
+      "id": "p240-za-province-missing-known",
+      "cohort": "p240-za-province-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing province",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing province",
+          "numerator": 1257,
+          "denominator": 6332
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing province, known",
+        "text": "Missing | 563 | 694 | 1257 | 5075"
+      },
+      "context": {
+        "location": "Table 1, missing province",
+        "text": "Missing | 6332"
+      }
+    },
+    {
+      "id": "p240-za-province-missing-unknown",
+      "cohort": "p240-za-province-missing",
+      "kind": "observed-proportion",
+      "endpoint": "HIV status unknown at cancer diagnosis",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing province",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing province",
+          "numerator": 5075,
+          "denominator": 6332
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing province, unknown",
+        "text": "Missing | 563 | 694 | 1257 | 5075"
+      },
+      "context": {
+        "location": "Table 1, missing province",
+        "text": "Missing | 6332"
+      }
+    },
+    {
+      "id": "p240-za-province-missing-positive",
+      "cohort": "p240-za-province-missing-known",
+      "kind": "observed-proportion",
+      "endpoint": "HIV positive among records with known status",
+      "endpointType": "clinical",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing province, known HIV status",
+      "groupBasis": "single-group",
+      "assessment": "HIV status assigned at cancer diagnosis using reports and linked tests",
+      "groups": [
+        {
+          "group": "Cancers diagnosed in South African public laboratories from 2004 to 2021, missing province, known HIV status",
+          "numerator": 694,
+          "denominator": 1257
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 2, missing province, positive",
+        "text": "Missing | 563 | 694 | 1257 | 5075"
+      }
+    },
+    {
+      "id": "p240-za-or-age-15",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by age",
+      "groupBasis": "measured-characteristic",
+      "group": "under age 15",
+      "referenceGroup": "age 65 or older",
+      "estimate": 4.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.49,
+        "upper": 4.92
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, age, adjusted odds ratio",
+        "text": "< 15 | 4.10 (3.94-4.28) | 4.70 (4.49-4.92)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-age-15-24",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by age",
+      "groupBasis": "measured-characteristic",
+      "group": "15 to 24",
+      "referenceGroup": "age 65 or older",
+      "estimate": 4.33,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.13,
+        "upper": 4.54
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, age, adjusted odds ratio",
+        "text": "15-24 | 4.20 (4.03-4.38) | 4.33 (4.13-4.54)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-age-25-34",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by age",
+      "groupBasis": "measured-characteristic",
+      "group": "25 to 34",
+      "referenceGroup": "age 65 or older",
+      "estimate": 5.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 5.16,
+        "upper": 5.46
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, age, adjusted odds ratio",
+        "text": "25-34 | 6.35 (6.20-6.51) | 5.31 (5.16-5.46)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-age-35-44",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by age",
+      "groupBasis": "measured-characteristic",
+      "group": "35 to 44",
+      "referenceGroup": "age 65 or older",
+      "estimate": 4.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 4.74,
+        "upper": 4.95
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, age, adjusted odds ratio",
+        "text": "35-44 | 5.75 (5.64-5.87) | 4.84 (4.74-4.95)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-age-45-54",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by age",
+      "groupBasis": "measured-characteristic",
+      "group": "45 to 54",
+      "referenceGroup": "age 65 or older",
+      "estimate": 3.21,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.15,
+        "upper": 3.28
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, age, adjusted odds ratio",
+        "text": "45-54 | 3.40 (3.34-3.47) | 3.21 (3.15-3.28)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-age-55-64",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by age",
+      "groupBasis": "measured-characteristic",
+      "group": "55 to 64",
+      "referenceGroup": "age 65 or older",
+      "estimate": 1.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.89,
+        "upper": 1.96
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, age, adjusted odds ratio",
+        "text": "55-64 | 1.95 (1.91-1.98) | 1.92 (1.89-1.96)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-sex-female",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by sex",
+      "groupBasis": "measured-characteristic",
+      "group": "Female",
+      "referenceGroup": "Male",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 1.18
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, sex, adjusted odds ratio",
+        "text": "Female | 1.53 (1.51-1.54) | 1.16 (1.15-1.18)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-population-group-white",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by population group",
+      "groupBasis": "measured-characteristic",
+      "group": "White",
+      "referenceGroup": "Black African",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 0.74
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, population group, adjusted odds ratio",
+        "text": "White | 0.73 (0.72-0.74) | 0.72 (0.71-0.74)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-population-group-coloured",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by population group",
+      "groupBasis": "measured-characteristic",
+      "group": "Coloured",
+      "referenceGroup": "Black African",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 0.86
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, population group, adjusted odds ratio",
+        "text": "Coloured | 1.12 (1.10-1.14) | 0.84 (0.82-0.86)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-population-group-indian-asian",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by population group",
+      "groupBasis": "measured-characteristic",
+      "group": "Indian/Asian",
+      "referenceGroup": "Black African",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 0.88
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, population group, adjusted odds ratio",
+        "text": "Indian/Asian | 0.47 (0.45-0.49) | 0.84 (0.80-0.88)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-diagnosis-period-2010-2015",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by diagnosis period",
+      "groupBasis": "measured-characteristic",
+      "group": "2010 to 2015",
+      "referenceGroup": "2004 to 2009",
+      "estimate": 1.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.88,
+        "upper": 1.94
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, diagnosis period, adjusted odds ratio",
+        "text": "2010-2015 | 1.75 (1.72-1.77) | 1.91 (1.88-1.94)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-diagnosis-period-2016-2021",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by diagnosis period",
+      "groupBasis": "measured-characteristic",
+      "group": "2016 to 2021",
+      "referenceGroup": "2004 to 2009",
+      "estimate": 3.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.14,
+        "upper": 3.25
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, diagnosis period, adjusted odds ratio",
+        "text": "2016-2021 | 2.62 (2.59-2.66) | 3.20 (3.14-3.25)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-cancer-type-infection-related",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by cancer type",
+      "groupBasis": "measured-characteristic",
+      "group": "Infection-related",
+      "referenceGroup": "Infection-unrelated",
+      "estimate": 2.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.77,
+        "upper": 2.86
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, cancer type, adjusted odds ratio",
+        "text": "Infection-related | 3.26 (3.22-3.30) | 2.81 (2.77-2.86)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-eastern-cape",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "Eastern Cape",
+      "referenceGroup": "Gauteng",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 0.88
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "Eastern Cape | 0.68 (0.66-0.69) | 0.86 (0.84-0.88)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-free-state",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "Free State",
+      "referenceGroup": "Gauteng",
+      "estimate": 2.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.19,
+        "upper": 2.32
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "Free State | 1.67 (1.63-1.71) | 2.26 (2.19-2.32)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-kwazulu-natal",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "KwaZulu-Natal",
+      "referenceGroup": "Gauteng",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.57
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "KwaZulu-Natal | 0.62 (0.60-0.63) | 0.55 (0.54-0.57)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-limpopo",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "Limpopo",
+      "referenceGroup": "Gauteng",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 0.76
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "Limpopo | 0.75 (0.73-0.78) | 0.74 (0.71-0.76)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-mpumalanga",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "Mpumalanga",
+      "referenceGroup": "Gauteng",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 0.92
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "Mpumalanga | 1.35 (1.31-1.38) | 0.89 (0.86-0.92)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-north-west",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "North West",
+      "referenceGroup": "Gauteng",
+      "estimate": 1.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.53,
+        "upper": 1.65
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "North West | 1.35 (1.31-1.40) | 1.59 (1.53-1.65)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-northern-cape",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "Northern Cape",
+      "referenceGroup": "Gauteng",
+      "estimate": 1.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.83,
+        "upper": 2.0
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "Northern Cape | 1.14 (1.10-1.19) | 1.91 (1.83-2.00)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    },
+    {
+      "id": "p240-za-or-province-western-cape",
+      "cohort": "p240-za-model",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "endpoint": "HIV status assigned at cancer diagnosis",
+      "endpointType": "clinical",
+      "endpointDefinition": "Odds of being able to assign HIV status, regardless of the test result",
+      "population": "Cancers diagnosed in South African public laboratories from 2004 to 2021, multivariable analysis of documentation by province",
+      "groupBasis": "measured-characteristic",
+      "group": "Western Cape",
+      "referenceGroup": "Gauteng",
+      "estimate": 2.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.65,
+        "upper": 2.76
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12945709/",
+        "location": "Table 3, province, adjusted odds ratio",
+        "text": "Western Cape | 1.65 (1.62-1.68) | 2.70 (2.65-2.76)"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Unadjusted OR (95% CI) | Adjusted OR (95% CI)"
+      }
+    }
+  ]
+}

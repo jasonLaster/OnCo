@@ -482,7 +482,8 @@ function surfaces(ctx: ProbeContext) {
     }
     L.note(`${both.length} corpus claims cite an earlier cut and its latest`);
     // 2. A later cut added for a result a claim rests on alone: the claim now rests only on a cut that has been replaced.
-    const sole = claims.filter(c => c.evidence.filter(l => l.result && l.direction === "supports" && g.results.has(l.result)).length === 1 && c.evidence.some(l => l.result && l.direction === "supports" && !g.supersededBy(l.result) && perturbable(g).includes(l.result)));
+    const candidates = new Set(perturbable(g));
+    const sole = claims.filter(c => c.evidence.filter(l => l.result && l.direction === "supports" && g.results.has(l.result)).length === 1 && c.evidence.some(l => l.result && l.direction === "supports" && !g.supersededBy(l.result) && candidates.has(l.result)));
     for (const c of Array.from({ length: Math.min(6, sole.length) }, (_, i) => sole[(i * 5 + r.int(3)) % sole.length]!)) {
       const rid = c.evidence.find(l => l.result && l.direction === "supports")!.result!;
       const newId = `${rid}-later-cut`;
@@ -540,6 +541,15 @@ function surfaces(ctx: ProbeContext) {
     none(L, labelBad, decisionModels.reduce((n, m) => n + m.options.length, 0), "option labels with a figure neither the option's situation nor a cited claim carries");
     // 3. Defeater statements: figures from the claims and results they name, the trial's own cuts and the quotes they rest on; years from the ids of those cuts.
     const defBad: string[] = [];
+    // Only expand trials of the original citations, never trials reached through a sibling.
+    // Rebuild for each graph so synthetic mutations cannot reuse another graph's evidence.
+    const byTrial = new Map<string, string[]>();
+    for (const rid of g.results.keys()) for (const trial of trialsOfResult(g, rid)) {
+      const siblings = byTrial.get(trial);
+      if (siblings) siblings.push(rid);
+      else byTrial.set(trial, [rid]);
+    }
+    const figures = new Map<string, Set<string>>();
     for (const d of g.defeaters) {
       const ok = new Set<string>(), years = new Set<number>(), rids = new Set<string>(), cids = new Set<string>();
       for (const x of [d.target, d.basis, d.resolution?.basis] as (Defeater["target"] | Defeater["basis"] | undefined)[]) {
@@ -549,8 +559,17 @@ function surfaces(ctx: ProbeContext) {
         if ("quote" in x) A.statementNumbers(x.quote.text, names).forEach(n => forms(n).forEach(f => ok.add(f)));
       }
       for (const cid of cids) { const c = g.claims.get(cid); if (c) { claimSources(g, c).forEach(f => ok.add(f)); for (const l of c.evidence) if (l.result) rids.add(l.result); } }
-      for (const rid of [...rids]) for (const t of trialsOfResult(g, rid)) for (const sib of g.results.keys()) if (trialsOfResult(g, sib).includes(t)) rids.add(sib);
-      for (const rid of rids) { resultSources(g, rid, ok); yearsIn(rid).forEach(y => years.add(y)); }
+      for (const rid of [...rids]) for (const t of trialsOfResult(g, rid)) for (const sib of byTrial.get(t) ?? []) rids.add(sib);
+      for (const rid of rids) {
+        let values = figures.get(rid);
+        if (!values) {
+          values = new Set<string>();
+          resultSources(g, rid, values);
+          figures.set(rid, values);
+        }
+        for (const value of values) ok.add(value);
+        yearsIn(rid).forEach(y => years.add(y));
+      }
       const bad = unsourced(g, `${d.statement} ${d.resolution?.statement ?? ""}`, ok, years);
       if (bad.length) defBad.push(`${d.id}: [${bad}]`);
     }

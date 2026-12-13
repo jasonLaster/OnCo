@@ -686,6 +686,25 @@ describe("probe 10: the regulatory chain", () => {
     expect(replay.statusChanges.find(c => c.recordId === "nice-ta1052-2025-04-02")).toEqual({ recordId: "nice-ta1052-2025-04-02", asOf: "not-recorded", current: "terminated" });
   });
 
+  it("activates TA851 on its publication day and keeps partial dates possible until the last day", () => {
+    const row = byId.get("nice-ta851-2022-12")!;
+    const read = (date: string, effectiveDate = row.effectiveDate) =>
+      replayRegulatoryAsOf([{ ...row, effectiveDate }], "2022-11-29", date);
+    expect(read("2022-12-13")).toMatchObject({ transitions: [], statusChanges: [] });
+    expect(read("2022-12-14")).toMatchObject({
+      transitions: [{ date: "2022-12-14", certainty: "certain", precision: "day" }],
+      statusChanges: [{ asOf: "not-recorded", current: "recommended" }],
+    });
+    for (const partial of ["2022-12", "2022"]) {
+      for (const day of ["01", "14", "30"]) {
+        expect(read("2022-12-" + day, partial)).toMatchObject({
+          transitions: [{ certainty: "possible" }], statusChanges: [], affectedClaims: row.affectedClaims,
+        });
+      }
+      expect(read("2022-12-31", partial).statusChanges).toMatchObject([{ current: "recommended" }]);
+    }
+  });
+
   it("treats a month as possible when the window cuts it, and a change on the snapshot day as already seen", () => {
     const mid = replayRegulatoryAsOf(REGULATORY_RECORDS, "2025-04-15", "2025-12-31");
     expect(mid.transitions.find(t => t.recordId === "nice-ng101-2025-04")).toMatchObject({ certainty: "possible", precision: "month" });

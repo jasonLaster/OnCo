@@ -6,8 +6,8 @@
  * at build time, into a `ReasoningAskIndex`: claims with their computed GRADE tier, the downgrades that reached it,
  * open defeaters, the latest data cut and ongoing registry trials; every pair of options in every decision model with
  * the verdict on whether any claim compares them head to head; and the lookup terms for matching a question. This file
- * holds the types and the matcher only, so it is pure and browser-safe, imports nothing at run time, and costs nothing
- * for a page that never loads an index.
+ * holds the matcher, types and small set of indication decisions shared with the approval template. It stays
+ * browser-safe and imports nothing at run time.
  *
  * The matcher is built to say nothing rather than say something doubtful. It fires only on a named trial, on two named
  * drugs, or on one named drug that the claim itself gives, together with a named cancer and a word that says what is
@@ -198,6 +198,87 @@ export type ReasoningCard = {
 };
 
 export const REASONING_INDEX_URL = "/api/v1/ask-reasoning.json";
+
+/**
+ * The small part of the regulatory chain Ask needs even without the optional evidence index.
+ * These are shared fields of the records in data/reasoning/regulatory.ts. The full registry
+ * (including all practice quotations) stays server-side. Scope is explicit because several
+ * unrelated FDA decisions can share both a URL and an affectedClaims list.
+ */
+export const ASK_INDICATIONS = {
+  "fda-zepzelca-relapse-withdrawn-2026-09-30": {
+    drug: "lurbinectedin", cancer: "sclc",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2026-09-30",
+      url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+      summary: "The FDA withdrew the accelerated approval of single-agent lurbinectedin for metastatic small-cell lung cancer progressing on or after platinum chemotherapy." },
+  },
+  "fda-zepzelca-label-2026-09-30": {
+    drug: "lurbinectedin", cancer: "extensive-stage-sclc",
+    decision: { authority: "FDA", status: "active-label", effectiveDate: "2026-09-30",
+      url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=632bb50c-3bcb-4c85-9056-fc33410550ae",
+      summary: "The US label retains maintenance with atezolizumab for adults with extensive-stage disease without progression after induction with atezolizumab, carboplatin and etoposide." },
+  },
+  "fda-ibrutinib-2023-05-18": {
+    drug: "ibrutinib", cancer: "mantle-cell-lymphoma",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2023-05-18",
+      url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+      summary: "The FDA lists the withdrawal of the accelerated ibrutinib indication for previously treated mantle cell lymphoma. This indication did not cover first-line treatment." },
+  },
+  "ema-vorinostat-msd-withdrawn-2009-02-13": {
+    drug: "vorinostat", cancer: "cutaneous-t-cell-lymphoma",
+    decision: { authority: "EMA", status: "withdrawn", effectiveDate: "2009-02-13",
+      url: "https://www.ema.europa.eu/en/medicines/human/EPAR/vorinostat-msd",
+      summary: "Merck Sharp & Dohme withdrew its EU application for vorinostat for advanced cutaneous T-cell lymphoma on 13 February 2009." },
+  },
+  "fda-romidepsin-ptcl-withdrawn-2021-07-30": {
+    drug: "romidepsin", cancer: "peripheral-t-cell-lymphoma",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2021-07-30",
+      url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+      summary: "The accelerated approval of romidepsin for peripheral T-cell lymphoma after at least one prior therapy, given on 16 June 2011, was withdrawn on 30 July 2021." },
+  },
+  "fda-daunoxome-withdrawn-2021-12-01": {
+    drug: "liposomal-daunorubicin", cancer: "kaposi-sarcoma",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2021-12-01",
+      url: "https://www.federalregister.gov/documents/2021/11/01/2021-23729/allergan-sales-llc-et-al-withdrawal-of-approval-of-18-new-drug-applications",
+      summary: "The FDA withdrew US approval of DaunoXome at the applicant’s request after the product was no longer marketed." },
+  },
+  "ema-paxene-withdrawn-2010-03-01": {
+    drug: "paclitaxel", cancer: "kaposi-sarcoma",
+    decision: { authority: "EMA", status: "withdrawn", effectiveDate: "2010-03-01",
+      url: "https://www.ema.europa.eu/en/medicines/human/EPAR/paxene",
+      summary: "The EU authorisation for Paxene covered advanced AIDS-related Kaposi’s sarcoma after failure of a liposomal anthracycline. Its holder withdrew this paclitaxel product for commercial reasons from 1 March 2010." },
+  },
+  "ema-panretin-withdrawn-2021-01-01": {
+    drug: "alitretinoin", cancer: "kaposi-sarcoma",
+    decision: { authority: "EMA", status: "withdrawn", effectiveDate: "2021-01-01",
+      url: "https://www.ema.europa.eu/en/medicines/human/EPAR/panretin",
+      summary: "The EU withdrew the authorisation for Panretin, a treatment for skin lesions in AIDS-related Kaposi’s sarcoma, on 1 January 2021 at the holder’s request for commercial reasons." },
+  },
+  "ema-lartruvo-revoked-2019-07-22": {
+    drug: "olaratumab", cancer: "sarcoma",
+    decision: { authority: "EMA", status: "withdrawn", effectiveDate: "2019-07-22",
+      url: "https://www.ema.europa.eu/en/medicines/human/EPAR/lartruvo",
+      summary: "The European Commission revoked the authorisation for olaratumab with doxorubicin for advanced soft tissue sarcoma." },
+  },
+  "ema-gavreto-thyroid-withdrawn-2022-11-03": {
+    drug: "pralsetinib", cancer: "thyroid",
+    decision: { authority: "EMA", status: "withdrawn", effectiveDate: "2022-11-03",
+      url: "https://www.ema.europa.eu/en/medicines/human/variation/gavreto",
+      summary: "The company withdrew its EU application for pralsetinib in advanced RET-mutant medullary or RET fusion-positive thyroid cancer. It had sought use from age 12 after prior treatment other than a RET inhibitor." },
+  },
+  "fda-gavreto-mtc-withdrawn-2023-07-20": {
+    drug: "pralsetinib", cancer: "medullary-thyroid-cancer",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2023-07-20",
+      url: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/213721Orig1s014ltr.pdf",
+      summary: "The FDA confirmed withdrawal of the pralsetinib indication for advanced or metastatic RET-mutant medullary thyroid cancer." },
+  },
+  "fda-gavreto-label-2026-11-19": {
+    drug: "pralsetinib", cancer: "thyroid",
+    decision: { authority: "FDA", status: "active-label", effectiveDate: "2026-11-19",
+      url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=16edd46e-28b8-f06d-e063-6394a90ae31b",
+      summary: "The US label retains accelerated approval of pralsetinib from age 12 for advanced or metastatic RET fusion-positive thyroid cancer requiring systemic treatment. If radioactive iodine is appropriate, the cancer must be resistant to it." },
+  },
+} as const;
 
 /** Questions of these kinds are about a record, not about evidence; the reasoning card stays out of them. */
 const SKIP_INTENTS = new Set(["define", "approval", "regional-approvals", "mechanism", "who", "investors", "companies", "roadmap", "journals", "cost"]);

@@ -3,9 +3,16 @@ import { describe, expect, it } from "vitest";
 import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
-import type { DecisionModel, DecisionOption } from "./decision";
+import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
+import { canonicalJson, sha256Hex } from "./proof";
+import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/components/ReasoningWorkbenchSafetyOrgan";
+import {
+  ANTHRACYCLINE_CUMULATIVE_ATOMS, ANTHRACYCLINE_CUMULATIVE_BASIS, MEDIASTINAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS,
+  measuredSafetyFacts,
+} from "@/components/ReasoningWorkbenchSafety";
 import { interventionKey, strategyAlternatives } from "./intervention";
 import {
+  ASSAY_NEGATIVE_VALUES, CYTOTOXIC, PDL1_DIMENSIONS, PLATINUMS, SAFETY_DIMENSIONS,
   ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
   CHECKPOINT_INHIBITORS, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED,
   HEPATIC_DELIVERY_PROCEDURES, HER2_DIRECTED, HORMONAL, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC, QTC_PLAUSIBLE_MS, QT_MONITORED,
@@ -19,9 +26,9 @@ import {
   COMBINATION_IDS, EMBRYO_FETAL_TOXIC, LABEL_NO_FETAL_HARM_STATEMENT, NON_DRUG_IDS, PELVIC_RADIOTHERAPY_CANCERS, PELVIC_RADIOTHERAPY_IDS,
   PREGNANCY_CONTRAINDICATED, ROUTE_LABELS, radiotherapyItems,
 } from "./reproductive-safety";
-import { DIMENSIONS, type AtomicValues, type Situation } from "./situation";
+import { DIMENSIONS, normalizeSituation, type AtomicValues, type Situation } from "./situation";
 import {
-  SAFETY_RULE_FAMILIES, auditSafetyMirrorCoverage, compileSafetyRulePack, decodeSafetyPack, digestRules, encodeSafetyPack, evaluateCompiledRules,
+  SAFETY_RULE_FAMILIES, auditSafetyMirrorCoverage, compileSafetyRulePack, decodeSafetyPack, digestRules, encodeSafetyPack, evaluateCompiledRules, evaluateCompiledSafetyPack,
   mirrorCases, packGates, sliceSafetyPack, sortFindings, validateCompiledSafetyPack,
   type CompiledOption, type CompiledPatient, type CompiledSafetyPack, type MirrorAlert, type MirrorAudit, type MirrorCase, type SafetyFinding,
   type SafetyRuleSource,
@@ -37,16 +44,24 @@ const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 600_000);
 const g = argumentGraph();
 const parents = g.cancerParents;
 
-function liveSource(): SafetyRuleSource {
+function liveSource(withBoard = true): SafetyRuleSource {
   const universe = new Set<string>(Object.values(REGIMEN_COMPONENTS).flat());
   for (const m of decisionModels) for (const o of m.options) for (const r of safetyRegimens(o)) r.forEach(d => universe.add(d));
   const bases: Record<string, string[]> = {};
   for (const gate of SAFETY_GATES) (bases[gate.id] ??= []).push(gate.basis);
+  if (withBoard) Object.assign(bases, {
+    "preoperative-unresectable": [PREOPERATIVE_BASIS], "plasma-ctdna-negative": [PLASMA_BASIS], "pdl1-assay": [PDL1_BASIS],
+    "anthracycline-cumulative": [ANTHRACYCLINE_CUMULATIVE_BASIS], "anthracycline-after-mediastinal-radiotherapy": [MEDIASTINAL_BASIS],
+  });
   const labelSources: Record<string, string> = {};
   for (const { id, dosing } of graph().kind("drug")) if (dosing?.source) labelSources[id] = dosing.source;
   for (const { id, source } of agents) if (source) labelSources[id] = source;
   const ddi = ddiIndex(g, CYP3A4_SUBSTRATES);
   return {
+    ...(withBoard ? { board: {
+      cytotoxic: CYTOTOXIC, platinums: PLATINUMS, anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS, renal: LABEL_RENAL_RULES,
+      anc: LABEL_ANC_FLOORS,
+    } } : {}),
     lists: {
       checkpoint: CHECKPOINT_INHIBITORS, anthracyclines: ANTHRACYCLINES, her2Directed: HER2_DIRECTED, lvefLabelled: CARDIAC_LVEF_LABELLED_DRUGS,
       neurotoxic: NEUROTOXIC, ildAdcs: ILD_HIGH_RISK_ADCS, ildLabelled: ILD_LABELLED, antiVegf: ANTI_VEGF, fluoropyrimidines: FLUOROPYRIMIDINES,
@@ -144,6 +159,32 @@ describe("compiled safety rules: the module is browser-safe", () => {
     expect(back).toEqual(pack);
     expect(digestRules(back.rules)).toBe(pack.digest);
     expect(() => decodeSafetyPack(JSON.stringify({ f: "other", s: [], b: {} }))).toThrow();
+    expect(() => decodeSafetyPack(JSON.stringify({ ...JSON.parse(wire), d: "stale" }))).toThrow(/dictionary/);
+    expect(encodeSafetyPack(back)).toBe(wire);
+    back.rules[0].drugs.push("changed");
+    expect(decodeSafetyPack(wire)).toEqual(pack);
+  });
+
+  it("decodes a version 1 pack and rejects changed rule data", () => {
+    const empty = sliceSafetyPack(compileSafetyRulePack(liveSource(false)), { drugs: [] });
+    const table = ["schema", empty.schema, "rules", "regimens", "topical", "routeLabels", "digest", empty.digest];
+    const legacy = { f: "onco-safety-pack/1", s: table, b: { 0: 1, 2: [], 3: {}, 4: {}, 5: {}, 6: 7 } };
+    expect(decodeSafetyPack(JSON.stringify(legacy))).toEqual(empty);
+    const changed = { ...compact, rules: compact.rules.slice(1) };
+    expect(() => decodeSafetyPack(encodeSafetyPack(changed))).toThrow(/digest/);
+  });
+
+  it("preserves the full proof manifest SHA-256 with the original source tables and with the additional board tables", () => {
+    const digest = (p: CompiledSafetyPack) => sha256Hex(canonicalJson(p));
+    for (const board of [false, true]) {
+      const a = compileSafetyRulePack(liveSource(board), { includeBasisText: true });
+      const b = compileSafetyRulePack(liveSource(board), { includeBasisText: true });
+      const wire = encodeSafetyPack(a);
+      expect(digest(b)).toBe(digest(a));
+      expect(digest(decodeSafetyPack(wire))).toBe(digest(a));
+      expect(encodeSafetyPack(b)).toBe(wire);
+      console.log("SAFETY-SHA256", { board, sha256: digest(a) });
+    }
   });
 });
 
@@ -341,8 +382,31 @@ describe("compiled safety rules: route, backbone, absence and lineage", () => {
 // ---------------------------------------------------------------------------------------------------------------------
 
 const cases = mirrorCases(pack, DIMENSION_VALUES);
+// Include every declared safety value, even where it does not appear in a compiled predicate.
+for (const d of SAFETY_DIMENSIONS) for (const value of DIMENSION_VALUES[d]) {
+  cases.push({ id: `dimension:${d}:${value}`, kind: "positive", facts: { [d]: [value] }, atoms: {} });
+}
+for (const [atom, cut] of [["lvefPercent", 50], ["neuropathyGrade", 2]] as const) {
+  for (const n of [cut - 1, cut, cut + 1]) cases.push({ id: `${atom}:${n}`, kind: "boundary", facts: {}, atoms: { [atom]: n } });
+}
+for (const [atom, value] of [["interstitialLungDisease", "active"], ["interstitialLungDisease", "history"],
+  ["anticoagulation", "therapeutic"], ["bleedingRisk", "high"]] as const) {
+  cases.push({ id: `${atom}:${value}`, kind: "positive", facts: {}, atoms: { [atom]: value } });
+}
+for (const ksType of ["hiv-associated", "classic"]) for (const anc of [999, 1000, 1499, 1500]) {
+  cases.push({ id: `${ksType}:${anc}`, kind: "boundary", facts: { ksType: [ksType] }, atoms: { anc } });
+}
+function optionEvidence(o: DecisionOption) {
+  const branches = optionSituations(o).map(branch => normalizeSituation(branch, parents));
+  const negativeAssays = Object.fromEntries(Object.entries(ASSAY_NEGATIVE_VALUES).filter(([d, negative]) =>
+    branches.some(b => (b as unknown as Record<string, string[]>)[d]?.includes(String(negative)))));
+  return {
+    preoperativeOnly: branches.length > 0 && branches.every(b => b.phase?.length && b.phase.every(v => v === "neoadjuvant")),
+    negativeAssays: negativeAssays as Record<string, string>, pdl1Dimensions: PDL1_DIMENSIONS,
+  };
+}
 const compiledOptionOf = (m: DecisionModel, o: DecisionOption): CompiledOption => ({
-  id: o.id, drugs: optionDrugs(o), ...(o.coAdministered?.length ? { regimens: safetyRegimens(o) } : {}), topical: topicalDrugs(o),
+  ...optionEvidence(o), id: o.id, drugs: optionDrugs(o), ...(o.coAdministered?.length ? { regimens: safetyRegimens(o) } : {}), topical: topicalDrugs(o),
   procedures: optionProcedures(o), radiotherapy: radiotherapyItems(o.intervention.map(interventionKey)), alternatives: strategyAlternatives(o.intervention),
   reads: [...optionReads(o, parents)], modelReads: [...readDimensions(m, parents)], modelCancer: m.situation.cancer,
 });
@@ -351,25 +415,28 @@ const patientOf = (m: DecisionModel, c: MirrorCase) => ({ ...m.situation, ...c.f
 function compiledPatientOf(m: DecisionModel, c: MirrorCase): CompiledPatient {
   const p = patientOf(m, c) as unknown as Record<string, unknown>;
   const facts = Object.fromEntries(Object.entries(p).filter(([, v]) => Array.isArray(v)).map(([k, v]) => [k, (v as unknown[]).map(String)]));
-  return { facts, atoms: c.atoms, lineage: lineageOf(typeof p.cancer === "string" ? p.cancer : m.situation.cancer) };
+  const measured = measuredSafetyFacts(c.atoms);
+  return {
+    facts: { ...facts, ...measured.facts }, activeIld: measured.activeIld, atoms: c.atoms,
+    lineage: lineageOf(typeof p.cancer === "string" ? p.cancer : m.situation.cancer),
+  };
 }
 const scopeOf = (m: DecisionModel) => {
   const options = compiledOptions.get(m.id)!;
   return {
-    drugs: [...new Set(m.options.flatMap(o => safetyRegimens(o).flat()))].sort(),
+    drugs: [...new Set(options.flatMap(o => [...o.drugs, ...(o.regimens?.flat() ?? []), ...(o.alternatives?.flat() ?? [])]))].sort(),
     options: m.options.map(o => o.id), radiotherapy: options.some(o => o.radiotherapy?.length),
   };
 };
 
-const serverCache = new Map<string, MirrorAlert[]>();
-function serverAlerts(m: DecisionModel, c: MirrorCase): MirrorAlert[] {
+const serverCache = new Map<string, ReturnType<typeof contraindicationAlertsFor>>();
+function serverAlerts(m: DecisionModel, c: MirrorCase) {
   const key = `${m.id}\u0000${c.id}`;
   let hit = serverCache.get(key);
   if (!hit) {
     // Every option open, so that the comparison is of the safety rules, not of eligibility.
     const open = m.options.map(o => ({ id: o.id, eligibility: "applies" as const }));
-    hit = contraindicationAlertsFor(g, m, patientOf(m, c), open, Object.keys(c.atoms).length ? { atoms: c.atoms as AtomicValues } : {})
-      .map(a => ({ option: a.option, gate: a.gate, severity: a.severity, drugs: a.drugs }));
+    hit = contraindicationAlertsFor(g, m, patientOf(m, c), open, Object.keys(c.atoms).length ? { atoms: c.atoms as AtomicValues } : {});
     serverCache.set(key, hit);
   }
   return hit;
@@ -413,6 +480,8 @@ describe("compiled safety rules: the board and the compiled rules agree on every
     console.log(`SAFETY-AUDIT ${JSON.stringify(summary)}`);
     expect(a.divergences.slice(0, 15), JSON.stringify(a.divergences.slice(0, 15), null, 1)).toEqual([]);
     expect(a.divergenceCount).toBe(0);
+    expect(a.uncoveredGates).toEqual({});
+    expect(a.evaluations).toBe(decisionModels.length * cases.length);
     expect(a.agreementRate).toBe(1);
     expect(a.models).toBe(decisionModels.length);
     expect(a.comparisons).toBeGreaterThan(1000);
@@ -454,39 +523,56 @@ describe("compiled safety rules: the board and the compiled rules agree on every
 });
 
 describe("compiled safety rules: a page ships only its own rules", () => {
-  it("gives the whole pack's findings from a model's slice, for every option and case", () => {
+  it("preserves every compiled finding and matches the board alert multiset, including deferred warnings", () => {
+    const key = (a: MirrorAlert & { kind: string; dimension: string; values: readonly string[]; deferredToModel: boolean }) =>
+      JSON.stringify([a.option, a.gate, a.kind, a.dimension, a.values, a.severity, [...a.drugs].sort(), a.deferredToModel]);
+    let alerts = 0;
     let evaluations = 0;
     for (const m of decisionModels) {
-      const slice = sliceSafetyPack(pack, scopeOf(m));
+      const original = sliceSafetyPack(compact, scopeOf(m));
+      const slice = decodeSafetyPack(encodeSafetyPack(original));
+      expect(slice, m.id).toEqual(original);
+      const cited = sliceSafetyPack(pack, { ...scopeOf(m), includeBasisText: true });
+      expect(decodeSafetyPack(encodeSafetyPack(cited)), m.id).toEqual(cited);
       expect(validateCompiledSafetyPack(slice), m.id).toEqual([]);
       for (const c of cases) {
         const patient = compiledPatientOf(m, c);
+        const actual: string[] = [];
         for (const o of compiledOptions.get(m.id)!) {
           evaluations++;
-          const whole = evaluateCompiledRules(o, patient, pack);
-          const part = evaluateCompiledRules(o, patient, slice);
-          if (JSON.stringify(whole) !== JSON.stringify(part)) expect(part, `${m.id} ${o.id} ${c.id}`).toEqual(whole);
+          const whole = evaluateCompiledSafetyPack(o, patient, pack);
+          const part = evaluateCompiledSafetyPack(o, patient, slice);
+          if (canonicalJson(whole) !== canonicalJson(part)) expect(part, `${m.id} ${o.id} ${c.id}`).toEqual(whole);
+          actual.push(...part.map(key));
         }
+        const expected = serverAlerts(m, c).map(key).sort();
+        alerts += expected.length;
+        if (JSON.stringify(actual.sort()) !== JSON.stringify(expected)) expect(actual, `${m.id} ${c.id}`).toEqual(expected);
       }
     }
+    console.log("SAFETY-EXACT", { models: decisionModels.length, dimensions: SAFETY_DIMENSIONS.length, cases: cases.length, evaluations, alerts });
     expect(evaluations).toBeGreaterThan(10_000);
   }, SLOW_MS);
 
-  it("keeps a single cancer's rule pack under 5 KB on the wire", () => {
-    const full = encodeSafetyPack(compact).length;
-    const rows = decisionModels.map(m => {
-      const slice = sliceSafetyPack(compact, scopeOf(m));
-      return { model: m.id, rules: slice.rules.length, wire: encodeSafetyPack(slice).length, json: JSON.stringify(slice).length };
-    }).sort((a, b) => a.wire - b.wire);
-    const median = rows[Math.floor(rows.length / 2)];
-    const withText = encodeSafetyPack(sliceSafetyPack(pack, { ...scopeOf(decisionModels.find(m => m.id === median.model)!), includeBasisText: true })).length;
-    console.log(`SAFETY-SLICES ${JSON.stringify({
-      fullRules: compact.rules.length, fullWire: full, fullJson: JSON.stringify(compact).length, models: rows.length,
-      smallest: rows[0], median, largest: rows[rows.length - 1], medianWithBasisText: withText,
-      under5k: rows.filter(r => r.wire < 5 * 1024).length,
-    })}`);
-    expect(median.wire).toBeLessThan(5 * 1024);
-    expect(rows[0].wire).toBeLessThan(5 * 1024);
-    for (const r of rows) expect(r.wire, r.model).toBeLessThan(full);
+  it("keeps every model below 5,120 UTF-8 bytes of uncompressed JSON", () => {
+    const bytes = (p: CompiledSafetyPack) => Buffer.byteLength(encodeSafetyPack(p), "utf8");
+    for (const [name, input] of [["original", compileSafetyRulePack(liveSource(false))], ["board", compact]] as const) {
+      const rows = decisionModels.map(m => {
+        const slice = sliceSafetyPack(input, scopeOf(m));
+        return { model: m.id, rules: slice.rules.length, bytes: bytes(slice) };
+      }).sort((a, b) => a.bytes - b.bytes);
+      const mid = Math.floor(rows.length / 2);
+      const median = (rows[mid].bytes + rows[Math.floor((rows.length - 1) / 2)].bytes) / 2;
+      const full = bytes(input);
+      console.log(`SAFETY-SLICES ${JSON.stringify({
+        name, models: rows.length, full, smallest: rows[0], median, largest: rows.at(-1), top5: rows.slice(-5).reverse(),
+        under5k: rows.filter(r => r.bytes < 5 * 1024).length, rows,
+      })}`);
+      expect(rows.length).toBeGreaterThanOrEqual(72);
+      for (const r of rows) {
+        expect(r.bytes, r.model).toBeLessThan(5 * 1024);
+        expect(r.bytes, r.model).toBeLessThan(full);
+      }
+    }
   }, SLOW_MS);
 });

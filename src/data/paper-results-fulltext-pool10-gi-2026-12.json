@@ -1,0 +1,3044 @@
+{
+ "39048638": [
+  {
+   "id": "p10-gi-col-orr",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response by investigator assessment",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "percent": 61.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 40.6,
+      "upper": 79.8
+     }
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "percent": 46.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.6,
+      "upper": 66.6
+     }
+    }
+   ],
+   "analysis": "primary",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "In Part 2, the confirmed ORR was 61.5% (95% CI, 40.6–79.8) in the experimental arm (including one patient with a confirmed CR) compared with 46.2% (95% CI, 26.6–66.6) in the control arm (P = 0.317; odds ratio [OR], 1.8 [95% CI, 0.6–5.6]; Table 4 and Fig. 1b)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "As of 19 May 2023, 59 patients had been enrolled and received treatment; seven patients were included in Part 1 and 52 patients in Part 2 where 26 patients each were enrolled either in the control arm (FOLFOX + bevacizumab) or the experimental arm (FOLFOX + bevacizumab + durvalumab + oleclumab) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p10-gi-col-or",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+   "referenceGroup": "FOLFOX and bevacizumab",
+   "estimate": 1.8,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 5.6
+   },
+   "hypothesisTest": {
+    "pValue": 0.317,
+    "test": "Stratified Cochran–Mantel–Haenszel",
+    "sidedness": "two-sided"
+   },
+   "analysis": "primary",
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "In Part 2, the confirmed ORR was 61.5% (95% CI, 40.6–79.8) in the experimental arm (including one patient with a confirmed CR) compared with 46.2% (95% CI, 26.6–66.6) in the control arm (P = 0.317; odds ratio [OR], 1.8 [95% CI, 0.6–5.6]; Table 4 and Fig. 1b)."
+   },
+   "context": {
+    "location": "Methods, Statistical analyses",
+    "text": "The two-sided 95% CIs for ORR were estimated using the exact binomial distribution. The primary analysis compared the experimental arm with the control arm using the Cochran–Mantel–Haenszel (CMH) test stratified by the location of the primary tumour."
+   }
+  },
+  {
+   "id": "p10-gi-col-pfs",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "median": 10.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.9,
+      "upper": 15.1
+     }
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "median": 11.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.3,
+      "upper": 16.2
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.588,
+    "test": "Stratified log-rank"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "In Part 2, there were no significant differences in median PFS between the experimental and control arms, with a median PFS of 10.9 months (95% CI, 6.9–15.1) and 11.1 months (95% CI, 7.3–16.2), respectively (P = 0.588)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "As of 19 May 2023, 59 patients had been enrolled and received treatment; seven patients were included in Part 1 and 52 patients in Part 2 where 26 patients each were enrolled either in the control arm (FOLFOX + bevacizumab) or the experimental arm (FOLFOX + bevacizumab + durvalumab + oleclumab) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p10-gi-col-pfs-year",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "percent": 36.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.1,
+      "upper": 55.5
+     }
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "percent": 38.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.6,
+      "upper": 58.3
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.866
+   },
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "The 12-month PFS rates were also similar, at 36.1% (95% CI, 17.1–55.5) and 38.6% (95% CI, 18.6–58.3), respectively (P = 0.866; Fig. 2a)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "As of 19 May 2023, 59 patients had been enrolled and received treatment; seven patients were included in Part 1 and 52 patients in Part 2 where 26 patients each were enrolled either in the control arm (FOLFOX + bevacizumab) or the experimental arm (FOLFOX + bevacizumab + durvalumab + oleclumab) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p10-gi-col-os",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "median": 22.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.6,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "median": "not-reached",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.6,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.216,
+    "test": "Stratified log-rank"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "maturity": {
+    "note": "The control median was not reached. The sponsor stopped the trial early."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "In Part 2, median OS for the experimental arm was 22.4 months (95% CI, 10.6–NE), while it was not reached (95% CI, 20.6–NE) in the control arm (P = 0.216; Fig. 2b)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "However, the decision was made in February 2022 to terminate the clinical study early based on sponsor’s decision due to a lack of improvement in PFS and OS observed in the experimental arm compared with the control arm following interim analyses."
+   }
+  },
+  {
+   "id": "p10-gi-col-high",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, CD73 on at least 50% of tumour cells",
+   "cohort": "p10-gi-col-high",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "During study follow-up",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "percent": 72.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 39,
+      "upper": 94
+     }
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "percent": 35.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.8,
+      "upper": 64.9
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "CD73 on at least 50% of tumour cells",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "The exploratory biomarker analyses showed that patients with CD73-high tumours (CD73-positive expression in ≥50% TCs) who received the experimental treatment had a numerically higher ORR of 72.7% (95% CI, 39–94) compared with those in the control arm (35.7% [95% CI, 12.8–64.9]). In patients with CD73-low tumours (CD73-positive expression in <50%), ORR was similar between the two arms: 58.3% [95% CI, 27.7–84.8] in the experimental arm and 60.0% [95% CI, 26.2–87.8] in the control arm (Supplementary Table S5)."
+   },
+   "context": {
+    "location": "Methods, Biomarker analyses",
+    "text": "Tumours with ≥50% TCs positive for CD73 expression were classified as CD73 high; and <50% TCs positive for CD73 expression as CD73 low tumours."
+   }
+  },
+  {
+   "id": "p10-gi-col-low",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, CD73 on less than 50% of tumour cells",
+   "cohort": "p10-gi-col-low",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "During study follow-up",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "percent": 58.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 27.7,
+      "upper": 84.8
+     }
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "percent": 60,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26.2,
+      "upper": 87.8
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "CD73 on less than 50% of tumour cells",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "The exploratory biomarker analyses showed that patients with CD73-high tumours (CD73-positive expression in ≥50% TCs) who received the experimental treatment had a numerically higher ORR of 72.7% (95% CI, 39–94) compared with those in the control arm (35.7% [95% CI, 12.8–64.9]). In patients with CD73-low tumours (CD73-positive expression in <50%), ORR was similar between the two arms: 58.3% [95% CI, 27.7–84.8] in the experimental arm and 60.0% [95% CI, 26.2–87.8] in the control arm (Supplementary Table S5)."
+   },
+   "context": {
+    "location": "Methods, Biomarker analyses",
+    "text": "Tumours with ≥50% TCs positive for CD73 expression were classified as CD73 high; and <50% TCs positive for CD73 expression as CD73 low tumours."
+   }
+  },
+  {
+   "id": "p10-gi-col-grade",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpoint": "Grade ≥3 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "numerator": 17,
+     "denominator": 26
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "numerator": 21,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "In Part 2, Grade ≥3 TEAEs occurred more often in the control arm (21/26 patients, 80.8%), than in the experimental arm (17/26 patients, 65.4%)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "As of 19 May 2023, 59 patients had been enrolled and received treatment; seven patients were included in Part 1 and 52 patients in Part 2 where 26 patients each were enrolled either in the control arm (FOLFOX + bevacizumab) or the experimental arm (FOLFOX + bevacizumab + durvalumab + oleclumab) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p10-gi-col-serious",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpoint": "Serious treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "numerator": 12,
+     "denominator": 26
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "numerator": 7,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Table 2",
+    "text": "Serious TEAEs, n (%) | 1 (14.3) | 19 (36.5) | 7 (26.9) | 12 (46.2)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "FOLFOX + bevacizumab + durvalumab + oleclumab (n = 7) | Total (N = 52) | Control arm: FOLFOX + bevacizumab (n = 26) | Experimental arm: FOLFOX + bevacizumab + durvalumab + oleclumab (n = 26)"
+   },
+   "sourceConflict": {
+    "location": "Abstract, Results",
+    "text": "Grade ≥3 treatment-emergent adverse events (TEAE) occurred in 80.8% and 65.4% of patients in the control and experimental arms of Part 2, respectively, with 26.9% and 46.3% experiencing serious TEAEs.",
+    "note": "The abstract gives a different experimental-arm percentage. The safety table supplies counts and denominators, and agrees with the Results text."
+   }
+  },
+  {
+   "id": "p10-gi-col-fatal",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, randomised part of COLUMBIA-1",
+   "cohort": "p10-gi-col-randomised",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "endpoint": "Fatal treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "numerator": 3,
+     "denominator": 26
+    },
+    {
+     "group": "FOLFOX and bevacizumab",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Table 2",
+    "text": "Deatha, n (%) | 0 | 4 (7.7) | 1 (3.8) | 3 (11.5)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "FOLFOX + bevacizumab + durvalumab + oleclumab (n = 7) | Total (N = 52) | Control arm: FOLFOX + bevacizumab (n = 26) | Experimental arm: FOLFOX + bevacizumab + durvalumab + oleclumab (n = 26)"
+   }
+  },
+  {
+   "id": "p10-gi-lead-orr",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, COLUMBIA-1 feasibility phase",
+   "cohort": "p10-gi-col-lead",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Confirmed response",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "percent": 71.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29,
+      "upper": 96.3
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "In Part 1, the confirmed ORR (i.e., CR + partial response [PR]) was 71.4% (95% CI, 29.0–96.3; Table 4, Fig. 1a)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "As of 19 May 2023, 59 patients had been enrolled and received treatment; seven patients were included in Part 1 and 52 patients in Part 2 where 26 patients each were enrolled either in the control arm (FOLFOX + bevacizumab) or the experimental arm (FOLFOX + bevacizumab + durvalumab + oleclumab) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p10-gi-lead-pfs",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, COLUMBIA-1 feasibility phase",
+   "cohort": "p10-gi-col-lead",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "median": 9.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.8,
+      "upper": 18.2
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "Median PFS for Part 1 was 9.5 months (95% CI, 7.8–18.2), with a 12-month PFS rate of 28.6% (95% CI, 4.1–61.2; Table 4); median OS was 30.1 months (95% CI, 11.9–NE)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "As of 19 May 2023, 59 patients had been enrolled and received treatment; seven patients were included in Part 1 and 52 patients in Part 2 where 26 patients each were enrolled either in the control arm (FOLFOX + bevacizumab) or the experimental arm (FOLFOX + bevacizumab + durvalumab + oleclumab) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p10-gi-lead-os",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, COLUMBIA-1 feasibility phase",
+   "cohort": "p10-gi-col-lead",
+   "groupBasis": "single-group",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "median": 30.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.9,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "Median PFS for Part 1 was 9.5 months (95% CI, 7.8–18.2), with a 12-month PFS rate of 28.6% (95% CI, 4.1–61.2; Table 4); median OS was 30.1 months (95% CI, 11.9–NE)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "As of 19 May 2023, 59 patients had been enrolled and received treatment; seven patients were included in Part 1 and 52 patients in Part 2 where 26 patients each were enrolled either in the control arm (FOLFOX + bevacizumab) or the experimental arm (FOLFOX + bevacizumab + durvalumab + oleclumab) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p10-gi-lead-grade",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, COLUMBIA-1 feasibility phase",
+   "cohort": "p10-gi-col-lead",
+   "groupBasis": "single-group",
+   "endpoint": "Grade ≥3 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "numerator": 6,
+     "denominator": 7
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Results",
+    "text": "All patients experienced treatment-emergent AEs (TEAEs), with 6/7 (85.7%) and 38/52 (73.1%) of patients having Grade ≥3 TEAEs in Part 1 and Part 2, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "FOLFOX + bevacizumab + durvalumab + oleclumab (n = 7) | Total (N = 52) | Control arm: FOLFOX + bevacizumab (n = 26) | Experimental arm: FOLFOX + bevacizumab + durvalumab + oleclumab (n = 26)"
+   }
+  },
+  {
+   "id": "p10-gi-lead-serious",
+   "population": "Previously untreated microsatellite-stable metastatic colorectal cancer, COLUMBIA-1 feasibility phase",
+   "cohort": "p10-gi-col-lead",
+   "groupBasis": "single-group",
+   "endpoint": "Serious treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "FOLFOX and bevacizumab plus durvalumab and oleclumab",
+     "numerator": 1,
+     "denominator": 7
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11405658/",
+    "location": "Table 2",
+    "text": "Serious TEAEs, n (%) | 1 (14.3) | 19 (36.5) | 7 (26.9) | 12 (46.2)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "FOLFOX + bevacizumab + durvalumab + oleclumab (n = 7) | Total (N = 52) | Control arm: FOLFOX + bevacizumab (n = 26) | Experimental arm: FOLFOX + bevacizumab + durvalumab + oleclumab (n = 26)"
+   }
+  }
+ ],
+ "40215429": [
+  {
+   "id": "p10-gi-cb-os",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "median": "not-reached",
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.61,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "median": 11.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.52,
+      "upper": "not-estimable"
+     }
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "median": 10.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 13.6,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Results",
+    "text": "Median OS was not reached (not estimable [NE], 95% CI, 8.61 to NE) with sotorasib 960 mg-panitumumab, and it was 11.9 months (95% CI, 7.52 to NE) with sotorasib 240 mg-panitumumab and 10.3 months (95% CI, 7.00 to NE) with investigator's choice (Fig 2 and Table 2)."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "The median duration of follow-up was 13.6 months."
+   }
+  },
+  {
+   "id": "p10-gi-cb-os-year",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "percent": 52.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.4,
+      "upper": 65.1
+     }
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "percent": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 35.6,
+      "upper": 62.7
+     }
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "percent": 45.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 31.1,
+      "upper": 59.1
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 13.6,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table 2",
+    "text": "At 12 months | 52.2 (37.4 to 65.1) | 50.0 (35.6 to 62.7) | 45.6 (31.1 to 59.1)"
+   },
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "The median duration of follow-up was 13.6 months."
+   }
+  },
+  {
+   "id": "p10-gi-cb-os-18m",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "percent": 52.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.4,
+      "upper": 65.1
+     }
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "percent": 38.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.9,
+      "upper": 56.2
+     }
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "percent": 35.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20.8,
+      "upper": 50.5
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 13.6,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table 2",
+    "text": "At 18 months | 52.2 (37.4 to 65.1) | 38.7 (20.9 to 56.2) | 35.5 (20.8 to 50.5)"
+   },
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "The median duration of follow-up was 13.6 months."
+   }
+  },
+  {
+   "id": "p10-gi-cb-pfs",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "median": 5.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 7.5
+     }
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "median": 4.01,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.7,
+      "upper": 5.9
+     }
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "median": 2.04,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.9,
+      "upper": 3.9
+     }
+    }
+   ],
+   "analysis": "primary",
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table 2",
+    "text": "Median, months (95% CI)c | 5.7 (4.2 to 7.5) | 4.01 (3.7 to 5.9) | 2.04 (1.9 to 3.9)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-orr",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "reported-percentage",
+   "assessment": "Updated blinded independent central review",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "percent": 30.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.3,
+      "upper": 44.3
+     }
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "percent": 7.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.1,
+      "upper": 18.2
+     }
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "percent": 1.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 9.9
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Results",
+    "text": "ORR (95% CI) was 30.2% (95% CI, 18.3 to 44.3), 7.5% (95% CI, 2.1 to 18.2), and 1.9% (95% CI, 0.0 to 9.9) with sotorasib 960 mg-panitumumab, sotorasib 240 mg-panitumumab, and investigator's choice, respectively. As statistical significance for OS was not achieved, ORR per BICR was not formally tested (Appendix Fig A3)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-next",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Receipt of subsequent anticancer therapy",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "After progression",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "numerator": 23,
+     "denominator": 53
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "numerator": 27,
+     "denominator": 53
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "numerator": 33,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table 2",
+    "text": "Patients with subsequent anticancer therapy | 23 (43.4) | 27 (50.9) | 33 (61.1)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-next-dual",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Subsequent KRAS G12C inhibitor plus EGFR antibody",
+   "endpointType": "clinical",
+   "kind": "observed-proportion",
+   "assessment": "After progression",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "numerator": 0,
+     "denominator": 53
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "numerator": 0,
+     "denominator": 53
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "numerator": 15,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table 2",
+    "text": "KRASG12C inhibitor plus EGFR antibodyh | 0 | 0 | 15 (27.8)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-high-pfs",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "mcrc-code",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Sotorasib 960 mg plus panitumumab",
+   "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+   "estimate": 0.45,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.72
+   },
+   "analysis": "primary",
+   "reader": "central",
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table 2",
+    "text": "HR (95% CI)a | 0.45 (0.29 to 0.72) | 0.57 (0.37 to 0.88) |"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-high-adj",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "mcrc-code",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Sotorasib 960 mg plus panitumumab",
+   "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+   "estimate": 0.65,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.28,
+    "upper": 1.37
+   },
+   "analysis": "post-hoc",
+   "adjustment": "adjusted",
+   "endpointDefinition": "Sensitivity analysis adjusting for later receipt of a KRAS G12C inhibitor plus EGFR inhibitor",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Results",
+    "text": "An ad hoc sensitivity analysis to adjust for confounding effects of initiating subsequent therapies of interest (KRASG12C inhibitor plus EGFR inhibitor) showed a stratified HR of 0.65 (95% CI, 0.28 to 1.37) for the sotorasib 960 mg-panitumumab versus investigator's choice arm and 0.84 (95% CI, 0.44 to 1.58) for the sotorasib 240 mg-panitumumab arm (Appendix Fig A2, Appendix Table A1)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-low-pfs",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-low",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Sotorasib 240 mg plus panitumumab",
+   "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.37,
+    "upper": 0.88
+   },
+   "analysis": "primary",
+   "reader": "central",
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table 2",
+    "text": "HR (95% CI)a | 0.45 (0.29 to 0.72) | 0.57 (0.37 to 0.88) |"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-low-adj",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-low",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Sotorasib 240 mg plus panitumumab",
+   "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+   "estimate": 0.84,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 1.58
+   },
+   "analysis": "post-hoc",
+   "adjustment": "adjusted",
+   "endpointDefinition": "Sensitivity analysis adjusting for later receipt of a KRAS G12C inhibitor plus EGFR inhibitor",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Results",
+    "text": "An ad hoc sensitivity analysis to adjust for confounding effects of initiating subsequent therapies of interest (KRASG12C inhibitor plus EGFR inhibitor) showed a stratified HR of 0.65 (95% CI, 0.28 to 1.37) for the sotorasib 960 mg-panitumumab versus investigator's choice arm and 0.84 (95% CI, 0.44 to 1.58) for the sotorasib 240 mg-panitumumab arm (Appendix Fig A2, Appendix Table A1)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-low-os",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment",
+   "cohort": "p10-gi-cb-low",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Sotorasib 240 mg plus panitumumab",
+   "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.49,
+    "upper": 1.39
+   },
+   "hypothesisTest": {
+    "pValue": 0.5,
+    "test": "Stratified log-rank",
+    "sidedness": "two-sided"
+   },
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 13.6,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": true
+   },
+   "adjustment": "adjusted",
+   "endpointDefinition": "Descriptive comparison of the lower dose against usual care",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Results",
+    "text": "The estimated HR for OS was 0.70 (95% CI, 0.41 to 1.18; two-sided P = .20 v statistically significance threshold 0.01875) with sotorasib 960 mg-panitumumab and 0.83 (95% CI, 0.49 to 1.39; descriptive two-sided P = .50) with sotorasib 240 mg-panitumumab (Fig 2 and Table 2)."
+   },
+   "context": {
+    "location": "Results, Patients and Treatment",
+    "text": "The median duration of follow-up was 13.6 months."
+   }
+  },
+  {
+   "id": "p10-gi-cb-grade",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment, treated patients",
+   "cohort": "p10-gi-cb-treated",
+   "groupBasis": "received-treatment",
+   "endpoint": "Grade ≥3 treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "numerator": 24,
+     "denominator": 53
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "numerator": 18,
+     "denominator": 53
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "numerator": 23,
+     "denominator": 51
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table A2",
+    "text": "Grade ≥3 | 24 (45.3) | 18 (34.0) | 23 (45.1)"
+   },
+   "context": {
+    "location": "Table A2",
+    "text": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-grade4",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment, treated patients",
+   "cohort": "p10-gi-cb-treated",
+   "groupBasis": "received-treatment",
+   "endpoint": "Grade ≥4 treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "numerator": 2,
+     "denominator": 53
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "numerator": 0,
+     "denominator": 53
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "numerator": 2,
+     "denominator": 51
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table A2",
+    "text": "Grade ≥4 | 2 (3.8) | 0 | 2 (3.9)"
+   },
+   "context": {
+    "location": "Table A2",
+    "text": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-serious",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment, treated patients",
+   "cohort": "p10-gi-cb-treated",
+   "groupBasis": "received-treatment",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "numerator": 4,
+     "denominator": 53
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "numerator": 0,
+     "denominator": 53
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "numerator": 4,
+     "denominator": 51
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table A2",
+    "text": "Serious | 4 (7.5) | 0 | 4 (7.8)"
+   },
+   "context": {
+    "location": "Table A2",
+    "text": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-fatal",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment, treated patients",
+   "cohort": "p10-gi-cb-treated",
+   "groupBasis": "received-treatment",
+   "endpoint": "Fatal treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "numerator": 0,
+     "denominator": 53
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "numerator": 0,
+     "denominator": 53
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "numerator": 0,
+     "denominator": 51
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table A2",
+    "text": "Fatal | 0 | 0 | 0"
+   },
+   "context": {
+    "location": "Table A2",
+    "text": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+   }
+  },
+  {
+   "id": "p10-gi-cb-stop",
+   "population": "Chemotherapy-refractory KRAS G12C metastatic colorectal cancer without prior KRAS G12C inhibitor treatment, treated patients",
+   "cohort": "p10-gi-cb-treated",
+   "groupBasis": "received-treatment",
+   "endpoint": "Treatment-related adverse events leading to discontinuation of any treatment",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Sotorasib 960 mg plus panitumumab",
+     "numerator": 2,
+     "denominator": 53
+    },
+    {
+     "group": "Sotorasib 240 mg plus panitumumab",
+     "numerator": 2,
+     "denominator": 53
+    },
+    {
+     "group": "Trifluridine-tipiracil or regorafenib",
+     "numerator": 1,
+     "denominator": 51
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+    "location": "Table A2",
+    "text": "Any treatment | 2 (3.8) | 2 (3.8) | 1 (2.0)"
+   },
+   "context": {
+    "location": "Table A2",
+    "text": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+   }
+  }
+ ],
+ "41264278": [
+  {
+   "id": "p10-gi-hz-os",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+ or 3+",
+   "cohort": "btc-herizon",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "median": 15.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.4,
+      "upper": 18.7
+     }
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 33.4,
+    "unit": "months"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "The cORR was 41.3% (95% CI, 30.4-52.8), the median duration of response was 14.9 months (95% CI, 7.4-24.0), and the median OS was 15.5 months (95% CI, 10.4-18.7) (Table; Figure, A)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Between September 15, 2020, and March 16, 2022, 80 patients (45 [56%] female; 35 [44%] male; median [range] age, 64 [32-79] years) with IHC 2+ or 3+ tumors were enrolled. The median (range) follow-up was 33.4 (28.0-45.0) months, an additional 21 months from the initial report."
+   }
+  },
+  {
+   "id": "p10-gi-hz-pfs",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+ or 3+",
+   "cohort": "btc-herizon",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "median": 5.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.7,
+      "upper": 7.3
+     }
+    }
+   ],
+   "timeOrigin": "not-stated",
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Table",
+    "text": "PFS, median (95% CI), mo | 5.5 (3.7-7.3) | 7.2 (5.4-9.4) | 1.7 (1.1-3.3)"
+   },
+   "context": {
+    "location": "Table",
+    "text": "All patients (n = 80) | IHC 3+ tumors (n = 62) | IHC 2+ tumors (n = 18)"
+   }
+  },
+  {
+   "id": "p10-gi-hz-diarrhoea",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+ or 3+",
+   "cohort": "btc-herizon",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 treatment-related diarrhoea",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "numerator": 4,
+     "denominator": 80
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "Overall, 61 patients (76%) experienced 1 or more treatment-related adverse event (TRAE). Grade 3 TRAEs occurring in more than 2 patients were diarrhea (4 [5.0%]), decreased ejection fraction (3 [3.8%]), and anemia (3 [3.8%]) (Figure, B). There were no treatment-related deaths. Two patients (3%) discontinued zanidatamab due to TRAEs."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Between September 15, 2020, and March 16, 2022, 80 patients (45 [56%] female; 35 [44%] male; median [range] age, 64 [32-79] years) with IHC 2+ or 3+ tumors were enrolled. The median (range) follow-up was 33.4 (28.0-45.0) months, an additional 21 months from the initial report."
+   }
+  },
+  {
+   "id": "p10-gi-hz-cardiac",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+ or 3+",
+   "cohort": "btc-herizon",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 treatment-related decrease in ejection fraction",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "numerator": 3,
+     "denominator": 80
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "Overall, 61 patients (76%) experienced 1 or more treatment-related adverse event (TRAE). Grade 3 TRAEs occurring in more than 2 patients were diarrhea (4 [5.0%]), decreased ejection fraction (3 [3.8%]), and anemia (3 [3.8%]) (Figure, B). There were no treatment-related deaths. Two patients (3%) discontinued zanidatamab due to TRAEs."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Between September 15, 2020, and March 16, 2022, 80 patients (45 [56%] female; 35 [44%] male; median [range] age, 64 [32-79] years) with IHC 2+ or 3+ tumors were enrolled. The median (range) follow-up was 33.4 (28.0-45.0) months, an additional 21 months from the initial report."
+   }
+  },
+  {
+   "id": "p10-gi-hz-anaemia",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+ or 3+",
+   "cohort": "btc-herizon",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Grade 3 treatment-related anaemia",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "numerator": 3,
+     "denominator": 80
+    }
+   ],
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "Overall, 61 patients (76%) experienced 1 or more treatment-related adverse event (TRAE). Grade 3 TRAEs occurring in more than 2 patients were diarrhea (4 [5.0%]), decreased ejection fraction (3 [3.8%]), and anemia (3 [3.8%]) (Figure, B). There were no treatment-related deaths. Two patients (3%) discontinued zanidatamab due to TRAEs."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Between September 15, 2020, and March 16, 2022, 80 patients (45 [56%] female; 35 [44%] male; median [range] age, 64 [32-79] years) with IHC 2+ or 3+ tumors were enrolled. The median (range) follow-up was 33.4 (28.0-45.0) months, an additional 21 months from the initial report."
+   }
+  },
+  {
+   "id": "p10-gi-hz-stop",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+ or 3+",
+   "cohort": "btc-herizon",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Discontinuation due to treatment-related adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "numerator": 2,
+     "denominator": 80
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "Overall, 61 patients (76%) experienced 1 or more treatment-related adverse event (TRAE). Grade 3 TRAEs occurring in more than 2 patients were diarrhea (4 [5.0%]), decreased ejection fraction (3 [3.8%]), and anemia (3 [3.8%]) (Figure, B). There were no treatment-related deaths. Two patients (3%) discontinued zanidatamab due to TRAEs."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Between September 15, 2020, and March 16, 2022, 80 patients (45 [56%] female; 35 [44%] male; median [range] age, 64 [32-79] years) with IHC 2+ or 3+ tumors were enrolled. The median (range) follow-up was 33.4 (28.0-45.0) months, an additional 21 months from the initial report."
+   }
+  },
+  {
+   "id": "p10-gi-hz-fatal",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+ or 3+",
+   "cohort": "btc-herizon",
+   "groupBasis": "single-group",
+   "analysis": "secondary",
+   "endpoint": "Treatment-related deaths",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During safety follow-up",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "numerator": 0,
+     "denominator": 80
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "Overall, 61 patients (76%) experienced 1 or more treatment-related adverse event (TRAE). Grade 3 TRAEs occurring in more than 2 patients were diarrhea (4 [5.0%]), decreased ejection fraction (3 [3.8%]), and anemia (3 [3.8%]) (Figure, B). There were no treatment-related deaths. Two patients (3%) discontinued zanidatamab due to TRAEs."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Between September 15, 2020, and March 16, 2022, 80 patients (45 [56%] female; 35 [44%] male; median [range] age, 64 [32-79] years) with IHC 2+ or 3+ tumors were enrolled. The median (range) follow-up was 33.4 (28.0-45.0) months, an additional 21 months from the initial report."
+   }
+  },
+  {
+   "id": "p10-gi-hz-high-pfs",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 3+",
+   "cohort": "btc-herizon-high",
+   "groupBasis": "single-group",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "HER2 IHC 3+",
+    "prespecified": false
+   },
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "median": 7.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.4,
+      "upper": 9.4
+     }
+    }
+   ],
+   "reader": "central",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Table",
+    "text": "PFS, median (95% CI), mo | 5.5 (3.7-7.3) | 7.2 (5.4-9.4) | 1.7 (1.1-3.3)"
+   },
+   "context": {
+    "location": "Table",
+    "text": "All patients (n = 80) | IHC 3+ tumors (n = 62) | IHC 2+ tumors (n = 18)"
+   }
+  },
+  {
+   "id": "p10-gi-hz-low-pfs",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+",
+   "cohort": "p10-gi-hz-low",
+   "groupBasis": "single-group",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "HER2 IHC 2+",
+    "prespecified": false
+   },
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "median": 1.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.1,
+      "upper": 3.3
+     }
+    }
+   ],
+   "reader": "central",
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Table",
+    "text": "PFS, median (95% CI), mo | 5.5 (3.7-7.3) | 7.2 (5.4-9.4) | 1.7 (1.1-3.3)"
+   },
+   "context": {
+    "location": "Table",
+    "text": "All patients (n = 80) | IHC 3+ tumors (n = 62) | IHC 2+ tumors (n = 18)"
+   }
+  },
+  {
+   "id": "p10-gi-hz-low-os",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+",
+   "cohort": "p10-gi-hz-low",
+   "groupBasis": "single-group",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "HER2 IHC 2+",
+    "prespecified": false
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "median": 5.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.1,
+      "upper": 10.2
+     }
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 33.4,
+    "unit": "months"
+   },
+   "timeOrigin": "not-stated",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "Among 18 patients with IHC 2+ tumors, there was 1 partial response (cORR, 5.6%; 95% CI, 0.1-27.3), and median OS was 5.2 months (95% CI, 3.1-10.2)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Between September 15, 2020, and March 16, 2022, 80 patients (45 [56%] female; 35 [44%] male; median [range] age, 64 [32-79] years) with IHC 2+ or 3+ tumors were enrolled. The median (range) follow-up was 33.4 (28.0-45.0) months, an additional 21 months from the initial report."
+   }
+  },
+  {
+   "id": "p10-gi-hz-low-orr",
+   "population": "HER2-amplified advanced biliary tract cancer after gemcitabine-based treatment, IHC 2+",
+   "cohort": "p10-gi-hz-low",
+   "groupBasis": "single-group",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "definition": "HER2 IHC 2+",
+    "prespecified": false
+   },
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "Confirmed response by independent central review",
+   "groups": [
+    {
+     "group": "Zanidatamab",
+     "numerator": 1,
+     "denominator": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.1,
+      "upper": 27.3
+     }
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12635922/",
+    "location": "Results",
+    "text": "Among 18 patients with IHC 2+ tumors, there was 1 partial response (cORR, 5.6%; 95% CI, 0.1-27.3), and median OS was 5.2 months (95% CI, 3.1-10.2)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary end point was confirmed objective response rate (cORR) by independent central review."
+   }
+  }
+ ],
+ "41981308": [
+  {
+   "id": "p10-gi-act-mitt-os",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 10.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.7,
+      "upper": 12.5
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 7.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.7,
+      "upper": 9
+     }
+    }
+   ],
+   "analysis": "primary",
+   "maturity": {
+    "note": "Overall analysis after the protocol follow-up period."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "Median OS, months (95% CI) | 10.1 (7.7 to 12.5) | 7.2 (5.7 to 9.0) | HR 0.62 (0.46 to 0.84) | 0.010"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Outcome | Elraglusib/GnPn = 155 | GnPn = 78 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-mitt-os-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 0.84
+   },
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "test": "Log-rank stratified by centre",
+    "sidedness": "two-sided"
+   },
+   "analysis": "primary",
+   "maturity": {
+    "note": "Overall analysis after the protocol follow-up period."
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "Median OS, months (95% CI) | 10.1 (7.7 to 12.5) | 7.2 (5.7 to 9.0) | HR 0.62 (0.46 to 0.84) | 0.010"
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "For all time-to-event efficacy endpoints, the log-rank test statistic was used for hypothesis testing, Kaplan–Meier methodology (including figures, median, 95% CI, number of events and number censored) for the summary of variables, and Cox proportional hazards model with treatment arm as the independent variable for HRs."
+   }
+  },
+  {
+   "id": "p10-gi-act-mitt-os-12m",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "percent": 44.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 36,
+      "upper": 51.8
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "percent": 22.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.8,
+      "upper": 32.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "12 months | 44.1 (36.0 to 51.8) | 22.3 (13.8 to 32.1) |  |"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Outcome | Elraglusib/GnPn = 155 | GnPn = 78 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-mitt-os-18m",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "percent": 20.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.4,
+      "upper": 28.8
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "percent": 4.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.5,
+      "upper": 15.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "18 months | 20.5 (13.4 to 28.8) | 4.4 (0.5 to 15.5) |  |"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Outcome | Elraglusib/GnPn = 155 | GnPn = 78 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-mitt-os-24m",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "percent": 13.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.7,
+      "upper": 21.8
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "percent": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "24 months | 13.2 (6.7 to 21.8) | 0 |  |"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Outcome | Elraglusib/GnPn = 155 | GnPn = 78 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-mitt-pfs",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 5.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.6,
+      "upper": 6.4
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 5.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.2,
+      "upper": 6.1
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "endpointDefinition": "Time from randomisation to progression or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "Median PFS, months (95% CI) | 5.6 (4.6 to 6.4) | 5.1 (3.2 to 6.1) | HR 0.90 (0.68 to 1.20) | 0.624"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Outcome | Elraglusib/GnPn = 155 | GnPn = 78 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-mitt-pfs-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.9,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.68,
+    "upper": 1.2
+   },
+   "hypothesisTest": {
+    "pValue": 0.624,
+    "test": "Log-rank",
+    "sidedness": "two-sided"
+   },
+   "analysis": "secondary",
+   "endpointDefinition": "Time from randomisation to progression or death",
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "Median PFS, months (95% CI) | 5.6 (4.6 to 6.4) | 5.1 (3.2 to 6.1) | HR 0.90 (0.68 to 1.20) | 0.624"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Outcome | Elraglusib/GnPn = 155 | GnPn = 78 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-mitt-orr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, patients who received treatment",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up, including unconfirmed partial responses",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 44,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 17,
+     "denominator": 78
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.281,
+    "test": "Cochran–Mantel–Haenszel",
+    "sidedness": "two-sided"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 2",
+    "text": "Objective response rate | 44 (28.4) | 17 (21.8) |  | 0.281"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Outcome | Elraglusib/GnPn = 155 | GnPn = 78 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-os",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 8.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.3,
+      "upper": 11.9
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 7.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.7,
+      "upper": 8.7
+     }
+    }
+   ],
+   "maturity": {
+    "note": "Overall analysis after the protocol follow-up period."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "Median OS, months (95% CI) | 8.9 (7.3 to 11.9) | 7.2 (5.7 to 8.7) | HR 0.68 (0.51 to 0.89) | 0.022"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Outcome | Once-weekly elraglusib/GnPn = 171 | GnPn = 98 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-os-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.89
+   },
+   "hypothesisTest": {
+    "pValue": 0.022,
+    "test": "Log-rank stratified by centre",
+    "sidedness": "two-sided"
+   },
+   "maturity": {
+    "note": "Overall analysis after the protocol follow-up period."
+   },
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "Median OS, months (95% CI) | 8.9 (7.3 to 11.9) | 7.2 (5.7 to 8.7) | HR 0.68 (0.51 to 0.89) | 0.022"
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "For all time-to-event efficacy endpoints, the log-rank test statistic was used for hypothesis testing, Kaplan–Meier methodology (including figures, median, 95% CI, number of events and number censored) for the summary of variables, and Cox proportional hazards model with treatment arm as the independent variable for HRs."
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-os-12m",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "percent": 42.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 34.4,
+      "upper": 49.6
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "percent": 22.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.5,
+      "upper": 31.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "12 months | 42.1 (34.4 to 49.6) | 22.3 (14.5 to 31.1) |  |"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Outcome | Once-weekly elraglusib/GnPn = 171 | GnPn = 98 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-os-18m",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 18,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "percent": 19.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.6,
+      "upper": 27.1
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "percent": 6.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 15.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "18 months | 19.3 (12.6 to 27.1) | 6.2 (1.7 to 15.2) |  |"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Outcome | Once-weekly elraglusib/GnPn = 171 | GnPn = 98 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-os-24m",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "percent": 12.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.3,
+      "upper": 20.6
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "percent": 3.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.3,
+      "upper": 12.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "24 months | 12.4 (6.3 to 20.6) | 3.1 (0.3 to 12.3) |  |"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Outcome | Once-weekly elraglusib/GnPn = 171 | GnPn = 98 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-pfs",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 5.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 6
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 5.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.6,
+      "upper": 6.3
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "endpointDefinition": "Time from randomisation to progression or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "Median PFS (months) (95% CI) | 5.5 (4.2 to 6.0) | 5.4 (3.6 to 6.3) | HR 0.99 (0.76 to 1.29) | 0.963"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Outcome | Once-weekly elraglusib/GnPn = 171 | GnPn = 98 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-pfs-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.29
+   },
+   "hypothesisTest": {
+    "pValue": 0.963,
+    "test": "Log-rank",
+    "sidedness": "two-sided"
+   },
+   "analysis": "secondary",
+   "endpointDefinition": "Time from randomisation to progression or death",
+   "adjustment": "unadjusted",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "Median PFS (months) (95% CI) | 5.5 (4.2 to 6.0) | 5.4 (3.6 to 6.3) | HR 0.99 (0.76 to 1.29) | 0.963"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Outcome | Once-weekly elraglusib/GnPn = 171 | GnPn = 98 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-itt-orr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, all randomised to weekly elraglusib or control",
+   "cohort": "p10-gi-act-itt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "timeOrigin": "randomization",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up, including unconfirmed partial responses",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 44,
+     "denominator": 171
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 17,
+     "denominator": 98
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.115,
+    "test": "Cochran–Mantel–Haenszel",
+    "sidedness": "two-sided"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 3",
+    "text": "Objective response rate | 44 (25.7) | 17 (17.3) |  | 0.115"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Outcome | Once-weekly elraglusib/GnPn = 171 | GnPn = 98 | Effect size(95% CI) | P"
+   }
+  },
+  {
+   "id": "p10-gi-act-liver-os",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, liver metastases at baseline, treated patients",
+   "cohort": "p10-gi-act-liver",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "definition": "Liver metastases at baseline"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 8.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.1,
+      "upper": 11.2
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 6.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.1,
+      "upper": 8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "The analysis of patients with liver metastases at baseline revealed a 1.7-month improvement in median OS for elraglusib/GnP in the mITT population (HR 0.62; 95% CI 0.44 to 0.87; P = 0.008; median OS of 8.3 months (95% CI 7.1 to 11.2) for elraglusib/GnP versus 6.6 months (95% CI 5.1 to 8.0) for GnP alone)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Liver | 112 (72.3) | 61 (78.2)"
+   }
+  },
+  {
+   "id": "p10-gi-act-liver-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, liver metastases at baseline, treated patients",
+   "cohort": "p10-gi-act-liver",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "definition": "Liver metastases at baseline"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.62,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 0.87
+   },
+   "hypothesisTest": {
+    "pValue": 0.008,
+    "test": "Log-rank",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "The analysis of patients with liver metastases at baseline revealed a 1.7-month improvement in median OS for elraglusib/GnP in the mITT population (HR 0.62; 95% CI 0.44 to 0.87; P = 0.008; median OS of 8.3 months (95% CI 7.1 to 11.2) for elraglusib/GnP versus 6.6 months (95% CI 5.1 to 8.0) for GnP alone)."
+   }
+  },
+  {
+   "id": "p10-gi-act-liver-year",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, liver metastases at baseline, treated patients",
+   "cohort": "p10-gi-act-liver",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "definition": "Liver metastases at baseline"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "percent": 39.2
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "percent": 15.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "The 1-year landmark survival rates were 39.2% with elraglusib/GnP versus 15.2% with GnP alone in this subpopulation (Supplementary Fig. 1)."
+   }
+  },
+  {
+   "id": "p10-gi-act-marker-os",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, CA 19-9 fell by at least half after one treatment cycle",
+   "cohort": "p10-gi-act-marker",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization",
+    "definition": "CA 19-9 decrease of at least 50% after one cycle"
+   },
+   "nAnalysed": 30,
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 32.1
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 10.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "Among patients whose CA 19-9 levels dropped by 50% or more after one treatment cycle (n = 30 patients); median OS displayed numerical benefit without statistical significance toward improvement with elraglusib/GnP versus GnP (32.1 months versus 10.6 months; HR 0.32; 95% CI 0.12 to 0.87; P = 0.089; Supplementary Fig. 2)."
+   }
+  },
+  {
+   "id": "p10-gi-act-marker-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, CA 19-9 fell by at least half after one treatment cycle",
+   "cohort": "p10-gi-act-marker",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "basis": "observed-outcome",
+    "formedAt": "after-randomization",
+    "definition": "CA 19-9 decrease of at least 50% after one cycle"
+   },
+   "nAnalysed": 30,
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.12,
+    "upper": 0.87
+   },
+   "hypothesisTest": {
+    "pValue": 0.089,
+    "test": "Log-rank",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "Among patients whose CA 19-9 levels dropped by 50% or more after one treatment cycle (n = 30 patients); median OS displayed numerical benefit without statistical significance toward improvement with elraglusib/GnP versus GnP (32.1 months versus 10.6 months; HR 0.32; 95% CI 0.12 to 0.87; P = 0.089; Supplementary Fig. 2)."
+   }
+  },
+  {
+   "id": "p10-gi-act-later-os",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, Received subsequent therapy",
+   "cohort": "p10-gi-act-later",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Received subsequent therapy",
+    "basis": "received-treatment",
+    "formedAt": "after-randomization"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 13.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.9,
+      "upper": 14.6
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 10.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9,
+      "upper": 12.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "After transitioning to subsequent therapies, numerical benefit without statistical significance for increased median OS remained in the elraglusib/GnP arm based on the exploratory analysis: 13.3 months (95% CI 11.9 to 14.6) in the elraglusib/GnP arm versus 10.6 months (95% CI 9.0 to 12.9) in the GnP arm (HR 0.68; 95% CI 0.43 to 1.07; log-rank P = 0.094) among patients with subsequent therapies and 5.8 months (95% CI 4.1 to 7.1) in the elraglusib/GnP arm versus 3.4 months (95% CI 2.8 to 6.1) in the GnP arm (HR 0.69; 95% CI 0.46 to 1.03; log-rank P = 0.064) among patients without subsequent therapies (Extended Data Fig. 3)."
+   }
+  },
+  {
+   "id": "p10-gi-act-later-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, Received subsequent therapy",
+   "cohort": "p10-gi-act-later",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Received subsequent therapy",
+    "basis": "received-treatment",
+    "formedAt": "after-randomization"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 1.07
+   },
+   "hypothesisTest": {
+    "pValue": 0.094,
+    "test": "Log-rank",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "After transitioning to subsequent therapies, numerical benefit without statistical significance for increased median OS remained in the elraglusib/GnP arm based on the exploratory analysis: 13.3 months (95% CI 11.9 to 14.6) in the elraglusib/GnP arm versus 10.6 months (95% CI 9.0 to 12.9) in the GnP arm (HR 0.68; 95% CI 0.43 to 1.07; log-rank P = 0.094) among patients with subsequent therapies and 5.8 months (95% CI 4.1 to 7.1) in the elraglusib/GnP arm versus 3.4 months (95% CI 2.8 to 6.1) in the GnP arm (HR 0.69; 95% CI 0.46 to 1.03; log-rank P = 0.064) among patients without subsequent therapies (Extended Data Fig. 3)."
+   }
+  },
+  {
+   "id": "p10-gi-act-no-later-os",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, No subsequent therapy",
+   "cohort": "p10-gi-act-no-later",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "No subsequent therapy",
+    "basis": "received-treatment",
+    "formedAt": "after-randomization"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "median": 5.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 7.1
+     }
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "median": 3.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 6.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "After transitioning to subsequent therapies, numerical benefit without statistical significance for increased median OS remained in the elraglusib/GnP arm based on the exploratory analysis: 13.3 months (95% CI 11.9 to 14.6) in the elraglusib/GnP arm versus 10.6 months (95% CI 9.0 to 12.9) in the GnP arm (HR 0.68; 95% CI 0.43 to 1.07; log-rank P = 0.094) among patients with subsequent therapies and 5.8 months (95% CI 4.1 to 7.1) in the elraglusib/GnP arm versus 3.4 months (95% CI 2.8 to 6.1) in the GnP arm (HR 0.69; 95% CI 0.46 to 1.03; log-rank P = 0.064) among patients without subsequent therapies (Extended Data Fig. 3)."
+   }
+  },
+  {
+   "id": "p10-gi-act-no-later-hr",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, No subsequent therapy",
+   "cohort": "p10-gi-act-no-later",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "modified-intention-to-treat",
+   "timeOrigin": "randomization",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "No subsequent therapy",
+    "basis": "received-treatment",
+    "formedAt": "after-randomization"
+   },
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+   "referenceGroup": "Gemcitabine and nab-paclitaxel",
+   "estimate": 0.69,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.46,
+    "upper": 1.03
+   },
+   "hypothesisTest": {
+    "pValue": 0.064,
+    "test": "Log-rank",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Results",
+    "text": "After transitioning to subsequent therapies, numerical benefit without statistical significance for increased median OS remained in the elraglusib/GnP arm based on the exploratory analysis: 13.3 months (95% CI 11.9 to 14.6) in the elraglusib/GnP arm versus 10.6 months (95% CI 9.0 to 12.9) in the GnP arm (HR 0.68; 95% CI 0.43 to 1.07; log-rank P = 0.094) among patients with subsequent therapies and 5.8 months (95% CI 4.1 to 7.1) in the elraglusib/GnP arm versus 3.4 months (95% CI 2.8 to 6.1) in the GnP arm (HR 0.69; 95% CI 0.46 to 1.03; log-rank P = 0.064) among patients without subsequent therapies (Extended Data Fig. 3)."
+   }
+  },
+  {
+   "id": "p10-gi-act-grade",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Grade ≥3 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 139,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 62,
+     "denominator": 78
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Any TEAE | 155 (100) | 139 (89.7) | 77 (98.7) | 62 (79.5)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  },
+  {
+   "id": "p10-gi-act-serious",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Serious treatment-emergent adverse events",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 86,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 44,
+     "denominator": 78
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Serious TEAE | 86 (55.5) | 81 (52.3) | 44 (56.4) | 43 (55.1)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  },
+  {
+   "id": "p10-gi-act-stop",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Treatment-emergent adverse events leading to discontinuation",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 42,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 20,
+     "denominator": 78
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Leading to treatment discontinuation | 42 (27.1) | 26 (16.8) | 20 (25.6) | 16 (20.5)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  },
+  {
+   "id": "p10-gi-act-fatal",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Treatment-emergent adverse events leading to death",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 19,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 13,
+     "denominator": 78
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Leading to death | 19 (12.3) | 19 (12.3) | 13 (16.7) | 13 (16.7)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  },
+  {
+   "id": "p10-gi-act-visual",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Visual impairment of any grade",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 105,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 7,
+     "denominator": 78
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Visual impairmenta | 105 (67.7) | 1 (0.6) | 7 (9.0) | 0"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  },
+  {
+   "id": "p10-gi-act-fatigue",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Grade ≥3 fatigue",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 26,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 4,
+     "denominator": 78
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Fatigue | 97 (62.6) | 26 (16.8) | 39 (50.0) | 4 (5.1)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  },
+  {
+   "id": "p10-gi-act-neutropenia",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Grade ≥3 neutropenia",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 81,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 24,
+     "denominator": 78
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Neutropeniab | 95 (61.3) | 81 (52.3) | 32 (41.0) | 24 (30.8)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  },
+  {
+   "id": "p10-gi-act-anaemia",
+   "population": "Previously untreated metastatic pancreatic ductal adenocarcinoma, received at least one dose",
+   "cohort": "p10-gi-act-mitt",
+   "groupBasis": "received-treatment",
+   "analysisSet": "safety",
+   "timeOrigin": "start-of-treatment",
+   "endpoint": "Grade ≥3 anaemia",
+   "endpointType": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Once-weekly elraglusib plus gemcitabine and nab-paclitaxel",
+     "numerator": 39,
+     "denominator": 155
+    },
+    {
+     "group": "Gemcitabine and nab-paclitaxel",
+     "numerator": 23,
+     "denominator": 78
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13190293/",
+    "location": "Table 4",
+    "text": "Anemiac | 71 (45.8) | 39 (25.2) | 35 (44.9) | 23 (29.5)"
+   },
+   "context": {
+    "location": "Table 4, column headings",
+    "text": "Elraglusib/GnPn = 155 | GnPn = 78\n | Any grade | Grade 3 and higher | Any grade | Grade 3 and higher"
+   }
+  }
+ ]
+}

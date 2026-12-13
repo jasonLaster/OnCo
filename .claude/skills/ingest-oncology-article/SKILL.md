@@ -64,6 +64,13 @@ thing it can ship.
 8. **Measure.** Re-run `ingestion-audit.ts --paper <pmid>` and report the before and after score and the items still
    below full credit, with the reason.
 
+## Coordinating a wave
+
+A coordinator plans, briefs, records and reports through `scripts/reasoning/ingestion-ledger.ts` (see "Running
+ingestion in parallel" in `docs/INGESTION-WORKFLOW.md`). Brief pools with the text `plan` prints, `record` each pool
+when it finishes, `merge` when it lands, and put the `report` table in the milestone changelog. Do not hand-write a pool
+brief or let a pool choose its own papers.
+
 ## Traps that have already cost a round
 
 - A result quotes the paper it is keyed under. A figure found only in a meeting abstract is not a result of the later

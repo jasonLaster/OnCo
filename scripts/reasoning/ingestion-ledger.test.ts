@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { brief, deal, duplicates, filterCandidates, openAssignments, report, resultDelta, summarizeRollout,
+  type LedgerEvent } from "./ingestion-ledger";
+
+const assign = (pool: string, pmids: string[], wave = "w1"): LedgerEvent =>
+  ({ event: "assign", at: "2026-12-12T00:00:00Z", wave, pool, pmids });
+
+describe("ingestion ledger", () => {
+  it("skips papers already ingested from full text, held by an unmerged pool, or with no PMC copy", () => {
+    const events = [assign("1", ["10"]), assign("2", ["20"]),
+      { event: "merge", at: "", pool: "2", commit: "x", dropped: [] } as LedgerEvent];
+    const { keep, skipped } = filterCandidates(["5", "10", "20", "30", "40", "40"], {
+      fullText: new Set(["5"]), open: openAssignments(events), pmc: new Map([["10", "PMC1"], ["20", "PMC2"], ["40", "PMC4"]]),
+    });
+    expect(keep).toEqual(["20", "40"]);
+    expect(skipped.map(s => [s.pmid, s.reason])).toEqual([
+      ["5", "already has full-text results"], ["10", "assigned to pool 1, not yet merged"], ["30", "no PMC copy"]]);
+  });
+
+  it("deals candidates in order and never gives a pool more than its share", () => {
+    expect(deal(["a", "b", "c", "d", "e"], ["p", "q"], 2)).toEqual({ p: ["a", "c"], q: ["b", "d"] });
+    expect(deal(["a"], ["p", "q"], 2)).toEqual({ p: ["a"], q: [] });
+  });
+
+  it("fills a brief and leaves an unknown placeholder visible", () => {
+    expect(brief("Pool {{POOL}}: {{PMIDS}} {{NOPE}}", { POOL: "9", PMIDS: "1, 2" })).toBe("Pool 9: 1, 2 {{NOPE}}");
+  });
+
+  it("reads cost from a Codex rollout: last cumulative token count, peak context, calls and failed commands", () => {
+    const line = (o: object) => JSON.stringify(o);
+    const usage = summarizeRollout([
+      line({ timestamp: "2026-12-12T00:00:00Z", type: "session_meta", payload: { cwd: "/w" } }),
+      line({ timestamp: "2026-12-12T00:01:00Z", type: "response_item", payload: { type: "custom_tool_call" } }),
+      line({ timestamp: "2026-12-12T00:01:00Z", type: "event_msg", payload: { type: "item_completed", item: { exit_code: 0 } } }),
+      line({ timestamp: "2026-12-12T00:02:00Z", type: "response_item", payload: { type: "function_call" } }),
+      line({ timestamp: "2026-12-12T00:02:00Z", type: "event_msg", payload: { type: "item_completed", item: { exit_code: 2 } } }),
+      line({ timestamp: "2026-12-12T00:03:00Z", type: "event_msg", payload: { type: "token_count", info: {
+        total_token_usage: { input_tokens: 100, cached_input_tokens: 90, output_tokens: 5 }, last_token_usage: { input_tokens: 60 } } } }),
+      line({ timestamp: "2026-12-12T00:10:00Z", type: "event_msg", payload: { type: "token_count", info: {
+        total_token_usage: { input_tokens: 300, cached_input_tokens: 250, output_tokens: 9 }, last_token_usage: { input_tokens: 40 } } } }),
+    ]);
+    expect(usage).toEqual({ input: 300, cached: 250, output: 9, peakContext: 60, toolCalls: 2, commands: 2,
+      failedCommands: 1, minutes: 10, sessions: 1 });
+  });
+
+  it("counts results added and changed per PMID, not rows merely carried over", () => {
+    const before = { "1": [{ id: "a" }, { id: "b", v: 1 }] } as never;
+    const after = { "1": [{ id: "a" }, { id: "b", v: 2 }, { id: "c" }], "2": [{ id: "d" }] } as never;
+    expect(resultDelta(before, after)).toEqual({ added: 2, changed: 1, pmids: ["1", "2"] });
+  });
+
+  it("reports every PMID that went to more than one pool, and cost per result", () => {
+    const events: LedgerEvent[] = [assign("1", ["10", "11"]), assign("2", ["11"]),
+      { event: "run", at: "", pool: "1", branch: "b", commit: "c", base: "a", pmids: ["10", "11"], resultsAdded: 8,
+        resultsChanged: 2, filesChanged: 3, modalRuns: 2, modalSeconds: 600,
+        usage: { input: 1000, cached: 900, output: 10, peakContext: 50, toolCalls: 4, commands: 4, failedCommands: 1, minutes: 5, sessions: 1 } }];
+    expect(Object.fromEntries(duplicates(events))).toEqual({ "11": ["1", "2"] });
+    const r = report(events);
+    expect(r.rows[0]).toMatchObject({ pool: "1", wave: "w1", inputTokensPerResult: 100, uncachedInput: 100, failedCommandPct: 25, modalMinutes: 10 });
+  });
+});

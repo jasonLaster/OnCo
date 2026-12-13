@@ -17,6 +17,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 import { matchesFullTextSpan, normalizeFullTextXml, readTable, tableText } from "./verify-fulltext-spans";
 
@@ -32,7 +33,7 @@ async function getJson(url: string) {
 }
 
 /** PMID → PMCID for up to 200 ids per call, from the NCBI converter. Missing means no PMC copy. */
-async function pmcids(pmids: string[]) {
+export async function pmcids(pmids: string[]) {
   const out = new Map<string, string>();
   for (let i = 0; i < pmids.length; i += 200) {
     const ids = pmids.slice(i, i + 200).join(",");
@@ -43,7 +44,7 @@ async function pmcids(pmids: string[]) {
 }
 
 /** Which corpus files already carry this PMID as a key, so two pools do not ingest one paper twice. */
-function corpusFiles(pmids: string[]) {
+export function corpusFiles(pmids: string[]) {
   const dir = resolve("src/data");
   const hits = new Map<string, string[]>(pmids.map(p => [p, []]));
   for (const file of readdirSync(dir).filter(f => /^paper-results.*\.json$|-paper-results.*\.json$/.test(f))) {
@@ -201,4 +202,6 @@ async function main() {
   }
 }
 
-main().catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; });
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; });
+}

@@ -198,6 +198,32 @@ in the pull request.
   included (write "to" for a range), and no trial or endpoint abbreviation in a `tldr` that the glossary does not
   define.
 
+## Running ingestion in parallel, and auditing what it cost
+
+A wave of pools is planned, briefed, recorded and reported through `scripts/reasoning/ingestion-ledger.ts`, which
+appends to `docs/ingestion/ledger.jsonl`. The ledger is the audit trail: which pool was given which papers, what each
+pool cost in tokens, tool calls, failed commands and Modal runs, what it added, and which duplicates were dropped.
+
+```
+L=scripts/reasoning/ingestion-ledger.ts
+# 1. Plan. Candidates come from `ingestion-audit.ts --top-backfill 200 --json` (on Modal, pulled back).
+npx tsx $L plan --wave <id> --pools 188,189,190 --per 4 --candidates top.json --write   # prints one brief per pool
+# 2. Brief each pool with exactly the text plan printed (docs/ingestion/POOL-BRIEF.md, filled in).
+# 3. When a pool finishes, record what it cost and added (Codex rollout, Modal traces, git diff):
+npx tsx $L record --pool 188 --branch <branch> --commit <sha> --write
+# 4. At merge, note the commit that landed and any duplicate PMIDs thrown away:
+npx tsx $L merge --pool 188 --commit <integration sha> --dropped <pmid,...> --write
+# 5. Report, and put the table in the milestone changelog:
+npx tsx $L report --wave <id>
+```
+
+`plan` refuses a paper that already has results quoted from beyond its abstract, one held by a pool that has not
+merged, and one with no PMC copy. The pool brief is short on purpose and says why: whatever a worker prints is re-sent
+on every later step. In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
+input tokens, 98.7 per cent of them cached, with peak context near the 258,000-token window, 455,000 input tokens per
+result, and 5.5 per cent of commands failing; six PMIDs went to more than one pool. Those are the numbers to beat.
+Compare each wave's `report` medians with the last before changing the process again.
+
 ## Rules this workflow does not relax
 
 - A source that cannot be reached is a named gap on the page, never a plausible number.

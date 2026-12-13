@@ -1,0 +1,317 @@
+/**
+ * The ingestion ledger: who was given which papers, what each pool cost, and what it yielded.
+ *
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts plan --wave 2026-12-w30 --pools 188,189 --per 4 \
+ *       (--candidates top-backfill.json | --pmids 1,2,3) [--base <sha>] [--write]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts report [--wave <id>] [--json]
+ *
+ * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops papers
+ *          with no PMC copy, deals the rest to pools, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
+ * record   reads what a finished pool cost (Codex tokens, tool calls, failed commands, Modal runs and seconds) and
+ *          what it added (results new and changed per PMID), from the Codex rollout, the Modal traces and git.
+ * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
+ * report   prints cost per result by pool and by wave, and every PMID that went to more than one pool.
+ *
+ * Without --write nothing is appended. The ledger, docs/ingestion/ledger.jsonl, holds no local paths or account
+ * details: it is published with the repository.
+ */
+import { execFileSync } from "node:child_process";
+import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { homedir } from "node:os";
+import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+
+export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
+const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
+
+export type Assign = { event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
+export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
+  commands: number; failedCommands: number; minutes: number; sessions: number };
+export type Run = { event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
+  pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
+  usage?: Usage; modalRuns: number; modalSeconds: number };
+export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[] };
+export type LedgerEvent = Assign | Run | Merge;
+
+export function readLedger(path = LEDGER): LedgerEvent[] {
+  if (!existsSync(path)) return [];
+  return readFileSync(path, "utf8").split("\n").filter(Boolean).map(line => JSON.parse(line));
+}
+const append = (e: LedgerEvent) => appendFileSync(LEDGER, JSON.stringify(e) + "\n");
+const git = (...args: string[]) =>
+  execFileSync("git", args, { encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "ignore"] }).trim();
+
+// ---------- plan ----------
+
+/** PMIDs with any result quoted from beyond the abstract, in any results file, whatever the file is called. */
+export function fullTextPmids(dir = resolve("src/data")): Set<string> {
+  const out = new Set<string>();
+  for (const f of readdirSync(dir).filter(f => /paper-results.*\.json$/.test(f))) {
+    const batch = JSON.parse(readFileSync(join(dir, f), "utf8")) as Record<string, { source?: { section?: string } }[]>;
+    for (const [pmid, rows] of Object.entries(batch)) {
+      if (Array.isArray(rows) && rows.some(r => r.source?.section && r.source.section !== "abstract")) out.add(pmid);
+    }
+  }
+  return out;
+}
+
+/** Held by a pool, assigned or recorded, that has not merged. */
+export function openAssignments(events: LedgerEvent[]): Map<string, string> {
+  const merged = new Set(events.filter(e => e.event === "merge").map(e => e.pool));
+  const open = new Map<string, string>();
+  for (const e of events) {
+    if ((e.event === "assign" || e.event === "run") && !merged.has(e.pool)) for (const p of e.pmids) open.set(p, e.pool);
+  }
+  return open;
+}
+
+export type Skip = { pmid: string; reason: string };
+export function filterCandidates(candidates: string[], ctx: { fullText: Set<string>; open: Map<string, string>; pmc: Map<string, string> }) {
+  const keep: string[] = [];
+  const skipped: Skip[] = [];
+  for (const pmid of [...new Set(candidates)]) {
+    if (ctx.fullText.has(pmid)) skipped.push({ pmid, reason: "already has full-text results" });
+    else if (ctx.open.has(pmid)) skipped.push({ pmid, reason: `assigned to pool ${ctx.open.get(pmid)}, not yet merged` });
+    else if (!ctx.pmc.has(pmid)) skipped.push({ pmid, reason: "no PMC copy" });
+    else keep.push(pmid);
+  }
+  return { keep, skipped };
+}
+
+/** Deal in candidate order, so each pool gets a share of the highest-value papers. */
+export function deal(pmids: string[], pools: string[], per: number): Record<string, string[]> {
+  const out: Record<string, string[]> = Object.fromEntries(pools.map(p => [p, []]));
+  let i = 0;
+  for (const pmid of pmids) {
+    while (i < pools.length * per && out[pools[i % pools.length]].length >= per) i++;
+    if (i >= pools.length * per) break;
+    out[pools[i % pools.length]].push(pmid);
+    i++;
+  }
+  return out;
+}
+
+export function brief(template: string, fill: Record<string, string>) {
+  return template.replace(/\{\{(\w+)\}\}/g, (_, k: string) => fill[k] ?? `{{${k}}}`);
+}
+
+// ---------- record ----------
+
+/** Cost of one Codex rollout, from its JSONL lines. Token totals are cumulative, so the last count is the total. */
+export function summarizeRollout(lines: string[]): Usage {
+  let input = 0, cached = 0, output = 0, peak = 0, toolCalls = 0, commands = 0, failed = 0;
+  let first = "", last = "";
+  for (const line of lines) {
+    if (!line) continue;
+    const o = JSON.parse(line);
+    first ||= o.timestamp ?? "";
+    last = o.timestamp ?? last;
+    const p = o.payload;
+    if (o.type === "event_msg" && p?.type === "token_count" && p.info?.total_token_usage) {
+      const t = p.info.total_token_usage;
+      input = t.input_tokens; cached = t.cached_input_tokens ?? 0; output = t.output_tokens;
+      peak = Math.max(peak, p.info.last_token_usage?.input_tokens ?? 0);
+    }
+    if (o.type === "response_item" && (p?.type === "custom_tool_call" || p?.type === "function_call")) toolCalls++;
+    if (o.type === "event_msg") {
+      const m = /"exit_code":(-?\d+)/.exec(line);
+      if (m) { commands++; if (m[1] !== "0") failed++; }
+    }
+  }
+  const minutes = first && last ? Math.round((Date.parse(last) - Date.parse(first)) / 600) / 100 : 0;
+  return { input, cached, output, peakContext: peak, toolCalls, commands, failedCommands: failed, minutes, sessions: 1 };
+}
+
+function sumUsage(all: Usage[]): Usage | undefined {
+  if (!all.length) return undefined;
+  return all.reduce((a, b) => ({ input: a.input + b.input, cached: a.cached + b.cached, output: a.output + b.output,
+    peakContext: Math.max(a.peakContext, b.peakContext), toolCalls: a.toolCalls + b.toolCalls, commands: a.commands + b.commands,
+    failedCommands: a.failedCommands + b.failedCommands, minutes: a.minutes + b.minutes, sessions: a.sessions + b.sessions }));
+}
+
+function* walk(dir: string): Generator<string> {
+  if (!existsSync(dir)) return;
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) yield* walk(p);
+    else if (name.endsWith(".jsonl")) yield p;
+  }
+}
+
+/** Every Codex rollout whose session ran in this worktree. Reads only each file's first line to match. */
+export function rolloutsFor(worktree: string, roots = [join(homedir(), ".codex", "sessions"), join(homedir(), ".codex", "archived_sessions")]) {
+  const out: string[] = [];
+  for (const root of roots) for (const f of walk(root)) {
+    const head = readFileSync(f, "utf8").slice(0, 4000);
+    if (head.includes(`"cwd":${JSON.stringify(worktree)}`)) out.push(f);
+  }
+  return out;
+}
+
+/** Modal traces for a branch: run count, wall seconds, and the worktree the runs came from. */
+export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "traces")) {
+  let runs = 0, seconds = 0;
+  let worktree: string | undefined;
+  if (!existsSync(root)) return { runs, seconds, worktree };
+  for (const run of readdirSync(root)) {
+    const meta = join(root, run, "meta.json");
+    if (!existsSync(meta)) continue;
+    const m = JSON.parse(readFileSync(meta, "utf8"));
+    if (m.branch !== branch) continue;
+    runs++;
+    worktree ??= m.worktree;
+    const events = join(root, run, "events.jsonl");
+    if (existsSync(events)) {
+      const ts = readFileSync(events, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l).t ?? 0);
+      seconds += Math.round(Math.max(0, ...ts));
+    }
+  }
+  return { runs, seconds, worktree };
+}
+
+type ResultRow = { id: string };
+/** New and changed result ids per PMID between two versions of one paper-results file. */
+export function resultDelta(before: Record<string, ResultRow[]>, after: Record<string, ResultRow[]>) {
+  let added = 0, changed = 0;
+  const pmids = new Set<string>();
+  for (const [pmid, rows] of Object.entries(after)) {
+    const old = new Map((before[pmid] ?? []).map(r => [r.id, JSON.stringify(r)]));
+    for (const r of rows) {
+      if (!old.has(r.id)) { added++; pmids.add(pmid); }
+      else if (old.get(r.id) !== JSON.stringify(r)) { changed++; pmids.add(pmid); }
+    }
+  }
+  return { added, changed, pmids: [...pmids] };
+}
+
+function gitJson(ref: string, path: string): Record<string, ResultRow[]> {
+  try { return JSON.parse(git("show", `${ref}:${path}`)); } catch { return {}; }
+}
+
+export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string }): Run {
+  const commit = git("rev-parse", opts.commit ?? opts.branch);
+  const base = opts.base ? git("rev-parse", opts.base) : git("rev-parse", `${commit}^`);
+  const files = git("diff", "--name-only", base, commit).split("\n").filter(Boolean);
+  let added = 0, changed = 0;
+  const pmids = new Set<string>();
+  for (const f of files.filter(f => /^src\/data\/.*paper-results.*\.json$/.test(f))) {
+    const d = resultDelta(gitJson(base, f), gitJson(commit, f));
+    added += d.added; changed += d.changed; d.pmids.forEach(p => pmids.add(p));
+  }
+  const modal = modalFor(opts.branch);
+  const worktree = opts.worktree ?? modal.worktree;
+  const usage = worktree ? sumUsage(rolloutsFor(worktree).map(f => summarizeRollout(readFileSync(f, "utf8").split("\n")))) : undefined;
+  return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
+    pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
+    ...(usage ? { usage } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds };
+}
+
+// ---------- report ----------
+
+export function duplicates(events: LedgerEvent[]): Map<string, string[]> {
+  const pools = new Map<string, Set<string>>();
+  for (const e of events) {
+    const ids = e.event === "assign" || e.event === "run" ? e.pmids : [];
+    for (const p of ids) pools.set(p, (pools.get(p) ?? new Set()).add(e.pool));
+  }
+  return new Map([...pools].filter(([, s]) => s.size > 1).map(([p, s]) => [p, [...s].sort()]));
+}
+
+export function report(events: LedgerEvent[], wave?: string) {
+  const waveOf = new Map(events.filter(e => e.event === "assign").map(e => [e.pool, (e as Assign).wave]));
+  const runs = new Map<string, Run>();
+  for (const e of events) if (e.event === "run") runs.set(e.pool, e);   // the latest record of a pool wins
+  const rows = [...runs.values()].filter(r => !wave || waveOf.get(r.pool) === wave).map(r => {
+    const results = r.resultsAdded + r.resultsChanged;
+    const u = r.usage;
+    return { pool: r.pool, wave: waveOf.get(r.pool) ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
+      resultsChanged: r.resultsChanged, inputTokens: u?.input ?? null, uncachedInput: u ? u.input - u.cached : null,
+      outputTokens: u?.output ?? null, peakContext: u?.peakContext ?? null, toolCalls: u?.toolCalls ?? null,
+      failedCommandPct: u && u.commands ? Math.round(1000 * u.failedCommands / u.commands) / 10 : null,
+      minutes: u?.minutes ?? null, modalRuns: r.modalRuns, modalMinutes: Math.round(r.modalSeconds / 6) / 10,
+      inputTokensPerResult: u && results ? Math.round(u.input / results) : null };
+  });
+  const median = (xs: (number | null)[]) => {
+    const v = xs.filter((x): x is number => x !== null).sort((a, b) => a - b);
+    return v.length ? v[Math.floor(v.length / 2)] : null;
+  };
+  const dup = duplicates(events);
+  const merges = events.filter((e): e is Merge => e.event === "merge");
+  return { rows, medians: { inputTokensPerResult: median(rows.map(r => r.inputTokensPerResult)),
+    peakContext: median(rows.map(r => r.peakContext)), failedCommandPct: median(rows.map(r => r.failedCommandPct)),
+    modalRuns: median(rows.map(r => r.modalRuns)) },
+    duplicatePmids: Object.fromEntries(dup), droppedAtMerge: merges.reduce((n, m) => n + m.dropped.length, 0) };
+}
+
+// ---------- cli ----------
+
+async function main() {
+  const [cmd, ...rest] = process.argv.slice(2);
+  const { values: v } = parseArgs({ args: rest, options: {
+    wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
+    pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
+    branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" },
+    json: { type: "boolean" },
+  } });
+  const events = readLedger();
+  const list = (s?: string) => (s ?? "").split(/[,\s]+/).filter(Boolean);
+
+  if (cmd === "plan") {
+    if (!v.wave || !v.pools) throw new Error("plan needs --wave and --pools");
+    const pools = list(v.pools);
+    const fromFile = v.candidates
+      ? (JSON.parse(readFileSync(v.candidates, "utf8")) as { pmid: string }[]).map(p => String(p.pmid)) : [];
+    const candidates = [...fromFile, ...list(v.pmids)];
+    const { pmcids } = await import("./fulltext-digest");
+    const pmc = await pmcids(candidates);
+    const { keep, skipped } = filterCandidates(candidates, { fullText: fullTextPmids(), open: openAssignments(events), pmc });
+    const per = Number(v.per ?? 4);
+    const plan = deal(keep, pools, per);
+    const base = v.base ? git("rev-parse", v.base) : git("rev-parse", "HEAD");
+    const template = readFileSync(BRIEF, "utf8");
+    for (const s of skipped) console.error(`skip ${s.pmid}: ${s.reason}`);
+    for (const pool of pools) {
+      const pmids = plan[pool];
+      if (pmids.length < per) console.error(`pool ${pool} has ${pmids.length} of ${per} papers: too few candidates`);
+      console.log(`\n===== POOL ${pool} =====\n` + brief(template, { POOL: pool, WAVE: v.wave, BASE: base.slice(0, 9),
+        PMIDS: pmids.map(p => `${p} (${pmc.get(p)})`).join(", ") }));
+      if (v.write && pmids.length) append({ event: "assign", at: new Date().toISOString(), wave: v.wave, pool, pmids, base });
+    }
+    return;
+  }
+  if (cmd === "record") {
+    if (!v.pool || !v.branch) throw new Error("record needs --pool and --branch");
+    const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree });
+    console.log(JSON.stringify(run, null, v.json ? 0 : 1));
+    if (v.write) append(run);
+    return;
+  }
+  if (cmd === "merge") {
+    if (!v.pool || !v.commit) throw new Error("merge needs --pool and --commit");
+    const e: Merge = { event: "merge", at: new Date().toISOString(), pool: v.pool, commit: git("rev-parse", v.commit), dropped: list(v.dropped) };
+    console.log(JSON.stringify(e));
+    if (v.write) append(e);
+    return;
+  }
+  if (cmd === "report") {
+    const r = report(events, v.wave);
+    if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
+    const cols = ["pool", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
+      "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult"] as const;
+    console.log(cols.join("\t"));
+    for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
+    console.log(`\nmedians ${JSON.stringify(r.medians)}`);
+    const dups = Object.entries(r.duplicatePmids);
+    console.log(`PMIDs in more than one pool: ${dups.length}${dups.length ? " : " + dups.map(([p, s]) => `${p} (${s.join(", ")})`).join("; ") : ""}`);
+    console.log(`duplicate PMIDs dropped at merge: ${r.droppedAtMerge}`);
+    return;
+  }
+  throw new Error("usage: ingestion-ledger.ts plan|record|merge|report (see the header)");
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch(error => { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; });
+}

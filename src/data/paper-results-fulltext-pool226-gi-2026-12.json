@@ -1,0 +1,1191 @@
+{
+  "29316426": [
+    {
+      "id": "p226-crc-side",
+      "cohort": "p226-mss-met",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy",
+      "endpoint": "Overall survival from first radiographic evidence of metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "timeOrigin": "diagnosis",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Right colon (caecum up to the distal transverse colon)",
+          "percent": 45
+        },
+        {
+          "group": "Left side (distal transverse colon or splenic flexure through rectum)",
+          "percent": 67
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "We assessed overall survival (OS) in MSS mCRC from time of diagnosis of metastasis by primary tumor site (right versus left). We found that the 5-year median OS for patients with right-sided tumors was 45% compared to 67% for patients with left-sided tumors (p<0.001, Figure 4A)."
+      },
+      "context": {
+        "location": "STAR Methods, Experimental Model and Subject Details",
+        "text": "Date of diagnosis of metastasis was the date of first radiographic evidence of metastasis."
+      }
+    },
+    {
+      "id": "p226-crc-apc",
+      "cohort": "p226-mss-met",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy",
+      "endpoint": "Overall survival from first radiographic evidence of metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "diagnosis",
+      "group": "Oncogenic APC alteration",
+      "referenceGroup": "APC wild type",
+      "estimate": 0.57,
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "Using these genes in a multivariate model correcting for primary tumor location, oncogenic alterations in APC (HR=0.57, p<0.01), BRAF (HR=2.02, p<0.001), KRAS (HR=1.40, p<0.01), and NRAS (HR 2.59, p<0.01) were predictive of survival, whereas primary site was not (HR=1.29, p=0.14) (Figure 4D)"
+      },
+      "context": {
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "A systematic per gene univariate survival analysis within MSS mCRC of all genes with at least 20 oncogenic alterations in our series comparing wild-type and altered cases showed significant differences in survival associated with mutations in the following genes: APC, BRAF, KRAS, NRAS, RNF43, SMAD4, DNMT3B, and SRC (Figure S5E)."
+      }
+    },
+    {
+      "id": "p226-crc-braf",
+      "cohort": "p226-mss-met",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy",
+      "endpoint": "Overall survival from first radiographic evidence of metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "diagnosis",
+      "group": "Oncogenic BRAF alteration",
+      "referenceGroup": "BRAF wild type",
+      "estimate": 2.02,
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "Using these genes in a multivariate model correcting for primary tumor location, oncogenic alterations in APC (HR=0.57, p<0.01), BRAF (HR=2.02, p<0.001), KRAS (HR=1.40, p<0.01), and NRAS (HR 2.59, p<0.01) were predictive of survival, whereas primary site was not (HR=1.29, p=0.14) (Figure 4D)"
+      },
+      "context": {
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "A systematic per gene univariate survival analysis within MSS mCRC of all genes with at least 20 oncogenic alterations in our series comparing wild-type and altered cases showed significant differences in survival associated with mutations in the following genes: APC, BRAF, KRAS, NRAS, RNF43, SMAD4, DNMT3B, and SRC (Figure S5E)."
+      }
+    },
+    {
+      "id": "p226-crc-kras",
+      "cohort": "p226-mss-met",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy",
+      "endpoint": "Overall survival from first radiographic evidence of metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "diagnosis",
+      "group": "Oncogenic KRAS alteration",
+      "referenceGroup": "KRAS wild type",
+      "estimate": 1.4,
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "Using these genes in a multivariate model correcting for primary tumor location, oncogenic alterations in APC (HR=0.57, p<0.01), BRAF (HR=2.02, p<0.001), KRAS (HR=1.40, p<0.01), and NRAS (HR 2.59, p<0.01) were predictive of survival, whereas primary site was not (HR=1.29, p=0.14) (Figure 4D)"
+      },
+      "context": {
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "A systematic per gene univariate survival analysis within MSS mCRC of all genes with at least 20 oncogenic alterations in our series comparing wild-type and altered cases showed significant differences in survival associated with mutations in the following genes: APC, BRAF, KRAS, NRAS, RNF43, SMAD4, DNMT3B, and SRC (Figure S5E)."
+      }
+    },
+    {
+      "id": "p226-crc-nras",
+      "cohort": "p226-mss-met",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy",
+      "endpoint": "Overall survival from first radiographic evidence of metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "diagnosis",
+      "group": "Oncogenic NRAS alteration",
+      "referenceGroup": "NRAS wild type",
+      "estimate": 2.59,
+      "adjustment": "adjusted",
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "Using these genes in a multivariate model correcting for primary tumor location, oncogenic alterations in APC (HR=0.57, p<0.01), BRAF (HR=2.02, p<0.001), KRAS (HR=1.40, p<0.01), and NRAS (HR 2.59, p<0.01) were predictive of survival, whereas primary site was not (HR=1.29, p=0.14) (Figure 4D)"
+      },
+      "context": {
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "A systematic per gene univariate survival analysis within MSS mCRC of all genes with at least 20 oncogenic alterations in our series comparing wild-type and altered cases showed significant differences in survival associated with mutations in the following genes: APC, BRAF, KRAS, NRAS, RNF43, SMAD4, DNMT3B, and SRC (Figure S5E)."
+      }
+    },
+    {
+      "id": "p226-single-site",
+      "cohort": "p226-mss-met",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy",
+      "endpoint": "Only one metastatic site at diagnosis of metastatic disease",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At first radiographic evidence of metastasis",
+      "groups": [
+        {
+          "group": "Right colon (caecum up to the distal transverse colon)",
+          "percent": 66
+        },
+        {
+          "group": "Left side (distal transverse colon or splenic flexure through rectum)",
+          "percent": 74
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "The frequency of only a single site of metastasis at the time of diagnosis of metastatic disease also significantly varied by primary tumor site (66% of right-sided tumors versus 74% of left-sided mCRC) (Figure S5B)."
+      },
+      "context": {
+        "location": "STAR Methods, Experimental Model and Subject Details",
+        "text": "Date of diagnosis of metastasis was the date of first radiographic evidence of metastasis."
+      }
+    },
+    {
+      "id": "p226-targetable",
+      "cohort": "p226-mss-met",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy",
+      "endpoint": "Potentially targetable alteration under the study’s OncoKB classification, including evidence from other cancers",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At sequencing, irrespective of treatment or response",
+      "groups": [
+        {
+          "group": "Right colon (caecum up to the distal transverse colon)",
+          "percent": 46
+        },
+        {
+          "group": "Left side (distal transverse colon or splenic flexure through rectum)",
+          "percent": 30
+        }
+      ],
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Clinical actionability of genomic alterations",
+        "text": "Forty-six percent of right-sided and 30% of left-sided MSS mCRC harbored potentially targetable oncogenic alterations, and these consisted primarily of BRAF V600E and PIK3CA mutations, both of which are currently considered actionable based on highest level data from other tumor types."
+      },
+      "context": {
+        "location": "STAR Methods, Experimental Model and Subject Details",
+        "text": "Primary tumor site was designated as right-sided for tumors from the cecum up to the distal transverse colon, and left-sided for tumors from the distal transverse colon/splenic flexure (inclusive) to the rectum."
+      }
+    },
+    {
+      "id": "p226-no-mitogenic",
+      "cohort": "p226-mss-left",
+      "population": "People with microsatellite-stable metastatic colorectal adenocarcinoma sequenced with MSK-IMPACT at Memorial Sloan Kettering, mostly referred for genotyping to guide consideration of anti-EGFR therapy with a left colon or rectal primary",
+      "endpoint": "No detectable genomic alteration in mitogenic signalling",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "On targeted sequencing",
+      "groups": [
+        {
+          "group": "Left side (distal transverse colon or splenic flexure through rectum)",
+          "percent": 37
+        }
+      ],
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "Thirty-seven percent of MSS mCRC originating in the left colon or rectum had no detectable genomic alteration in mitogenic signaling."
+      },
+      "context": {
+        "location": "Results, Genomic analysis by primary tumor site",
+        "text": "To evaluate if ligand expression may be activating mitogenic signaling in these tumors, we analyzed levels of ligand expression in TCGA non-hypermutated CRCs."
+      }
+    },
+    {
+      "id": "p226-metastatic",
+      "cohort": "p226-msk",
+      "population": "Patients with colorectal adenocarcinoma sequenced with MSK-IMPACT, including early and metastatic disease",
+      "endpoint": "Patients with metastatic disease in the sequencing cohort",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At cohort classification",
+      "groups": [
+        {
+          "group": "All patients",
+          "numerator": 979,
+          "denominator": 1099
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results",
+        "text": "We analyzed a total of 1134 colorectal adenocarcinomas, consisting of 1011 tumors (478 primaries, 533 metastases) from 979 patients with mCRC and 123 tumors from 120 patients with early stage CRC (Table 1, Figures S1A and S1B, Table S1)."
+      },
+      "context": {
+        "location": "STAR Methods, Experimental Model and Subject Details",
+        "text": "We analyzed all colorectal adenocarcinomas sequenced using the MSK-IMPACT assay in the clinical laboratories of the Molecular Diagnostics Service at Memorial Sloan Kettering Cancer Center (MSKCC) from April 2014 to September 2016. A total of 1134 clinical specimen from 1099 patients were analyzed."
+      }
+    },
+    {
+      "id": "p226-met-specimen",
+      "cohort": "p226-met-specimens",
+      "population": "Primary and metastatic tumour specimens from people with metastatic colorectal adenocarcinoma in the MSK-IMPACT series",
+      "endpoint": "Specimen taken from a metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At sampling",
+      "groups": [
+        {
+          "group": "Specimens from patients with metastatic disease",
+          "numerator": 533,
+          "denominator": 1011
+        }
+      ],
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Results",
+        "text": "We analyzed a total of 1134 colorectal adenocarcinomas, consisting of 1011 tumors (478 primaries, 533 metastases) from 979 patients with mCRC and 123 tumors from 120 patients with early stage CRC (Table 1, Figures S1A and S1B, Table S1)."
+      },
+      "context": {
+        "location": "STAR Methods, Experimental Model and Subject Details",
+        "text": "We analyzed all colorectal adenocarcinomas sequenced using the MSK-IMPACT assay in the clinical laboratories of the Molecular Diagnostics Service at Memorial Sloan Kettering Cancer Center (MSKCC) from April 2014 to September 2016. A total of 1134 clinical specimen from 1099 patients were analyzed."
+      }
+    },
+    {
+      "id": "p226-msi-agreement",
+      "cohort": "p226-msk-ihc",
+      "population": "Colorectal tumour samples with both matched tumour and normal MSK-IMPACT sequencing and mismatch repair immunohistochemistry",
+      "endpoint": "Agreement of MSIsensor and mismatch repair immunohistochemistry on microsatellite instability",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "When both assays were available",
+      "groups": [
+        {
+          "group": "Samples with both tests",
+          "percent": 98.6,
+          "numerator": 795,
+          "denominator": 806
+        }
+      ],
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "STAR Methods, Mutation Burden and MSI analysis",
+        "text": "Tumors with values ≥10 were defined as microsatellite instability-high (MSI-H) status (Hechtman et al., 2017; Middha et al., 2017). In our series there was a 98.6% concordance rate between MSIsensor score and mismatch repair (MMR) IHC; 795 of 806 samples with MMR IHC were concordant for MSI status by MMR IHC and the MSIsensor algorithm."
+      }
+    },
+    {
+      "id": "p226-patients-mss",
+      "cohort": "p226-msk",
+      "population": "Patients with colorectal adenocarcinoma sequenced with MSK-IMPACT, including early and metastatic disease",
+      "endpoint": "Microsatellite stable classification by patient",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "MSK-IMPACT study classification",
+      "groups": [
+        {
+          "group": "All patients",
+          "percent": 90.5,
+          "numerator": 995,
+          "denominator": 1099
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Table 1",
+        "text": "Total patients | 1099 | 995 (90.5%) | 96 (8.7%) | 8 (0.7%)"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "All Subjects | MSS | MSI - H/Hypermutated | POLE"
+      }
+    },
+    {
+      "id": "p226-patients-hyper",
+      "cohort": "p226-msk",
+      "population": "Patients with colorectal adenocarcinoma sequenced with MSK-IMPACT, including early and metastatic disease",
+      "endpoint": "MSI-high or hypermutated classification by patient",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "MSK-IMPACT study classification",
+      "groups": [
+        {
+          "group": "All patients",
+          "percent": 8.7,
+          "numerator": 96,
+          "denominator": 1099
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Table 1",
+        "text": "Total patients | 1099 | 995 (90.5%) | 96 (8.7%) | 8 (0.7%)"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "All Subjects | MSS | MSI - H/Hypermutated | POLE"
+      }
+    },
+    {
+      "id": "p226-patients-pole",
+      "cohort": "p226-msk",
+      "population": "Patients with colorectal adenocarcinoma sequenced with MSK-IMPACT, including early and metastatic disease",
+      "endpoint": "POLE mutant classification by patient",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "MSK-IMPACT study classification",
+      "groups": [
+        {
+          "group": "All patients",
+          "percent": 0.7,
+          "numerator": 8,
+          "denominator": 1099
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5765991/",
+        "location": "Table 1",
+        "text": "Total patients | 1099 | 995 (90.5%) | 96 (8.7%) | 8 (0.7%)"
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "All Subjects | MSS | MSI - H/Hypermutated | POLE"
+      }
+    }
+  ],
+  "24854451": [
+    {
+      "id": "p226-t2-os-3",
+      "cohort": "p226-t2",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 52.1
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 73.7
+        }
+      ],
+      "nAnalysed": 252,
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "When long-term survival was compared between patients with hepatic-side and peritoneal-side tumors, a clear prognostic difference was observed in the T2 group: 3-year and 5-year survival rates were 52.1% and 42.6%, respectively, for hepatic-side tumors (T2h) and 73.7% and 64.7%, respectively, for peritoneal-side tumors (T2p) (P=0.0006) (Figure 2)."
+      },
+      "context": {
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "The proportion of patients with hepatic-side tumors was 72% (33/46) among patients with T1 tumors, 39% (99/252) among those with T2 tumors, and 33% (43/131) among those with T3 tumors."
+      }
+    },
+    {
+      "id": "p226-t2-os-5",
+      "cohort": "p226-t2",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 42.6
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 64.7
+        }
+      ],
+      "nAnalysed": 252,
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "When long-term survival was compared between patients with hepatic-side and peritoneal-side tumors, a clear prognostic difference was observed in the T2 group: 3-year and 5-year survival rates were 52.1% and 42.6%, respectively, for hepatic-side tumors (T2h) and 73.7% and 64.7%, respectively, for peritoneal-side tumors (T2p) (P=0.0006) (Figure 2)."
+      },
+      "context": {
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "The proportion of patients with hepatic-side tumors was 72% (33/46) among patients with T1 tumors, 39% (99/252) among those with T2 tumors, and 33% (43/131) among those with T3 tumors."
+      }
+    },
+    {
+      "id": "p226-t1-os",
+      "cohort": "p226-t1",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T1 disease",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 85
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 90
+        }
+      ],
+      "nAnalysed": 46,
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "T1 tumors were associated with a good prognosis regardless of location (5-year survival rate, 85% for hepatic-side tumors and 90% for peritoneal-side tumors and; P=0.22), and T3 tumors were associated with a poor prognosis regardless of location (5-year survival rate, 29% for hepatic-side tumors and 25% for peritoneal-side tumors and; P=0.61)."
+      },
+      "context": {
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "The proportion of patients with hepatic-side tumors was 72% (33/46) among patients with T1 tumors, 39% (99/252) among those with T2 tumors, and 33% (43/131) among those with T3 tumors."
+      }
+    },
+    {
+      "id": "p226-t3-os",
+      "cohort": "p226-t3",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T3 disease",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Hepatic side (direct liver invasion)",
+          "percent": 29
+        },
+        {
+          "group": "Peritoneal side (no direct liver invasion)",
+          "percent": 25
+        }
+      ],
+      "nAnalysed": 131,
+      "hypothesisTest": {
+        "pValue": 0.61,
+        "relation": "equal",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "T1 tumors were associated with a good prognosis regardless of location (5-year survival rate, 85% for hepatic-side tumors and 90% for peritoneal-side tumors and; P=0.22), and T3 tumors were associated with a poor prognosis regardless of location (5-year survival rate, 29% for hepatic-side tumors and 25% for peritoneal-side tumors and; P=0.61)."
+      },
+      "context": {
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "The proportion of patients with hepatic-side tumors was 72% (33/46) among patients with T1 tumors, 39% (99/252) among those with T2 tumors, and 33% (43/131) among those with T3 tumors."
+      }
+    },
+    {
+      "id": "p226-t2-n0m0",
+      "cohort": "p226-t2-n0m0",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review without nodal or distant metastasis",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 66
+        },
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 52.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Prognostic Factors for Patients with T2 Gallbladder Cancer",
+        "text": "This subclassification enabled further prognostic stratification of stage IB (T2N0M0) into T2pN0M0 and T2hN0M0, which were associated with 5-year survival rates of 66.0% and 52.4 respectively (P=0.04) (Figure 4B)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "The overall survival was calculated on the basis of the time from surgery to death or last follow-up. Survival curves were generated using the Kaplan-Meier method and were compared by log-rank test."
+      }
+    },
+    {
+      "id": "p226-t2-hr-side",
+      "cohort": "p226-t2",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "surgery",
+      "group": "Hepatic side (any involvement of the wall attached to the liver)",
+      "referenceGroup": "Peritoneal side (free serosal side only)",
+      "estimate": 2.66,
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.67,
+        "upper": 4.24
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Regional nodal involvement",
+          "Radical resection",
+          "Tumour differentiation",
+          "Era of surgery",
+          "Margin status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Likelihood test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Table 2",
+        "text": "Hepatic-side location | <0.001 | 0.978 | 0.238 | 16.9 | 2.66 | 1.67 to 4.24"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "P* | Coefficient† | Standarderror | Wald chi-square | Hazardratio | 95% CI"
+      }
+    },
+    {
+      "id": "p226-t2-hr-nodes",
+      "cohort": "p226-t2",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "surgery",
+      "group": "Regional nodal involvement on imaging or pathology",
+      "referenceGroup": "No regional nodal involvement",
+      "estimate": 1.87,
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.06,
+        "upper": 3.29
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Tumour location",
+          "Radical resection",
+          "Tumour differentiation",
+          "Era of surgery",
+          "Margin status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Likelihood test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Table 2",
+        "text": "Nodal involvement a | 0.030 | 0.626 | 0.289 | 4.7 | 1.87 | 1.06 to 3.29"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "P* | Coefficient† | Standarderror | Wald chi-square | Hazardratio | 95% CI"
+      }
+    },
+    {
+      "id": "p226-t2-hr-surgery",
+      "cohort": "p226-t2",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "surgery",
+      "group": "Liver resection with regional lymphadenectomy",
+      "referenceGroup": "No radical resection",
+      "estimate": 0.49,
+      "adjustment": "adjusted",
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.79
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Tumour location",
+          "Regional nodal involvement",
+          "Tumour differentiation",
+          "Era of surgery",
+          "Margin status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Likelihood test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Table 2",
+        "text": "Radical resection (liver resection + lymphadenectomy) | 0.003 | -0.717 | 0.245 | 8.6 | 0.49 | 0.30 to 0.79"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "P* | Coefficient† | Standarderror | Wald chi-square | Hazardratio | 95% CI"
+      }
+    },
+    {
+      "id": "p226-path-nodes",
+      "cohort": "p226-t2-path",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review with evaluable histopathology for this finding",
+      "endpoint": "Nodal involvement",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At histopathologic examination",
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 40
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 17
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, T2 Tumor Location and Histopathologic Features",
+        "text": "Similarly, the rates of nodal involvement and macroscopic liver metastasis observed in histopathologic specimens were higher in T2h tumors than in T2p tumors (40% vs. 17%, P=0.002, and 9% vs. 2%, P=0.18, respectively)."
+      },
+      "context": {
+        "location": "Results, T2 Tumor Location and Histopathologic Features",
+        "text": "To investigate the histopathologic bases for the prognostic difference between T2h and T2p tumors, incidences of vascular invasion, neural invasion, nodal involvement, and liver metastases were compared between these tumor subgroups using evaluable histopathologic data."
+      }
+    },
+    {
+      "id": "p226-path-liver",
+      "cohort": "p226-t2-path",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review with evaluable histopathology for this finding",
+      "endpoint": "Macroscopic liver metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At histopathologic examination",
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 9
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.18,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, T2 Tumor Location and Histopathologic Features",
+        "text": "Similarly, the rates of nodal involvement and macroscopic liver metastasis observed in histopathologic specimens were higher in T2h tumors than in T2p tumors (40% vs. 17%, P=0.002, and 9% vs. 2%, P=0.18, respectively)."
+      },
+      "context": {
+        "location": "Results, T2 Tumor Location and Histopathologic Features",
+        "text": "To investigate the histopathologic bases for the prognostic difference between T2h and T2p tumors, incidences of vascular invasion, neural invasion, nodal involvement, and liver metastases were compared between these tumor subgroups using evaluable histopathologic data."
+      }
+    },
+    {
+      "id": "p226-completion-bed",
+      "cohort": "p226-completion",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review who underwent additional liver and lymph node resection after simple cholecystectomy",
+      "endpoint": "Residual cancer in the gallbladder bed",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At the second operation",
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 18,
+          "numerator": 7,
+          "denominator": 39
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 69
+        }
+      ],
+      "nAnalysed": 108,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, T2 Tumor Location and Histopathologic Evidence of Residual Cancer Cells after Simple Cholecystectomy",
+        "text": "Residual cancer cells were observed on the gallbladder bed at the time of additional resection in 18% (7/39) of patients with T2h tumors and 0% (0/69) in those with T2p tumors (P=0.001)."
+      },
+      "context": {
+        "location": "Results, T2 Tumor Location and Histopathologic Evidence of Residual Cancer Cells after Simple Cholecystectomy",
+        "text": "Among the 252 patients with T2 gallbladder cancer, 108 patients underwent radical resection of both liver and lymph nodes after simple cholecystectomy."
+      }
+    },
+    {
+      "id": "p226-completion-liver",
+      "cohort": "p226-completion",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review who underwent additional liver and lymph node resection after simple cholecystectomy",
+      "endpoint": "Micrometastases in adjacent liver tissue",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At the second operation",
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 33,
+          "numerator": 13,
+          "denominator": 39
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 6,
+          "numerator": 4,
+          "denominator": 69
+        }
+      ],
+      "nAnalysed": 108,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, T2 Tumor Location and Histopathologic Evidence of Residual Cancer Cells after Simple Cholecystectomy",
+        "text": "In addition, micrometastasic foci was detected in the adjacent hepatic parenchyma in 33% (13/39) of the patients with T2h tumors and 6% (4/69) of the patients with T2p tumors at the time of re-resection (P<0.001)."
+      },
+      "context": {
+        "location": "Results, T2 Tumor Location and Histopathologic Evidence of Residual Cancer Cells after Simple Cholecystectomy",
+        "text": "Among the 252 patients with T2 gallbladder cancer, 108 patients underwent radical resection of both liver and lymph nodes after simple cholecystectomy."
+      }
+    },
+    {
+      "id": "p226-completion-nodes",
+      "cohort": "p226-completion",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review who underwent additional liver and lymph node resection after simple cholecystectomy",
+      "endpoint": "Metastasis in resected lymph nodes",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At the second operation",
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 28,
+          "numerator": 11,
+          "denominator": 39
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 17,
+          "numerator": 12,
+          "denominator": 69
+        }
+      ],
+      "nAnalysed": 108,
+      "hypothesisTest": {
+        "pValue": 0.18,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, T2 Tumor Location and Histopathologic Evidence of Residual Cancer Cells after Simple Cholecystectomy",
+        "text": "The incidence of metastasis in the resected lymph nodes was also higher in patients with T2h tumors (11/39, 28%) than in those with T2p tumors (12/69, 17%) (P=0.18)."
+      },
+      "context": {
+        "location": "Results, T2 Tumor Location and Histopathologic Evidence of Residual Cancer Cells after Simple Cholecystectomy",
+        "text": "Among the 252 patients with T2 gallbladder cancer, 108 patients underwent radical resection of both liver and lymph nodes after simple cholecystectomy."
+      }
+    },
+    {
+      "id": "p226-recur-liver",
+      "cohort": "p226-liver",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review who underwent liver resection",
+      "endpoint": "Intrahepatic recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "During follow-up after liver resection",
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 23,
+          "numerator": 15,
+          "denominator": 66
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 3,
+          "numerator": 2,
+          "denominator": 61
+        }
+      ],
+      "timeOrigin": "surgery",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Surgical curability of T2p and T2h Tumors",
+        "text": "The intrahepatic recurrence rate after liver resection was significantly higher for T2h tumors (15/66, 23%) than for T2p tumors (2/61, 3%) (P=0.003)."
+      },
+      "context": {
+        "location": "Results, Surgical curability of T2p and T2h Tumors",
+        "text": "Lastly, the curability of T2p and T2h tumors was assessed on the basis of the rates of recurrence in the liver or in distant lymph nodes (i.e., lymph nodes outside of the hepatoduodenal ligament) after radical procedures including liver resection and/or regional lymphadenectomy."
+      }
+    },
+    {
+      "id": "p226-recur-nodes",
+      "cohort": "p226-nodes",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review who underwent regional lymphadenectomy",
+      "endpoint": "Recurrence in lymph nodes outside the hepatoduodenal ligament",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "During follow-up after regional lymphadenectomy",
+      "groups": [
+        {
+          "group": "Hepatic side (any involvement of the wall attached to the liver)",
+          "percent": 16,
+          "numerator": 12,
+          "denominator": 74
+        },
+        {
+          "group": "Peritoneal side (free serosal side only)",
+          "percent": 3,
+          "numerator": 2,
+          "denominator": 67
+        }
+      ],
+      "timeOrigin": "surgery",
+      "hypothesisTest": {
+        "pValue": 0.019,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Surgical curability of T2p and T2h Tumors",
+        "text": "Similarly, the distant nodal recurrence rate was significantly higher for T2h tumors (12/74, 16%) than for T2p tumors (2/67, 3%), even after regional lymphadenectomy (P=0.019)."
+      },
+      "context": {
+        "location": "Results, Surgical curability of T2p and T2h Tumors",
+        "text": "Lastly, the curability of T2p and T2h tumors was assessed on the basis of the rates of recurrence in the liver or in distant lymph nodes (i.e., lymph nodes outside of the hepatoduodenal ligament) after radical procedures including liver resection and/or regional lymphadenectomy."
+      }
+    },
+    {
+      "id": "p226-t2-location",
+      "cohort": "p226-t2",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review",
+      "endpoint": "Hepatic-side location",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At review of the resection specimen",
+      "groups": [
+        {
+          "group": "All T2 cases",
+          "percent": 39,
+          "numerator": 99,
+          "denominator": 252
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "The proportion of patients with hepatic-side tumors was 72% (33/46) among patients with T1 tumors, 39% (99/252) among those with T2 tumors, and 33% (43/131) among those with T3 tumors."
+      },
+      "context": {
+        "location": "Methods, Histopathologic Evaluation and Definition of Tumor Location",
+        "text": "For T1 or T2 tumors (i.e., tumors that did not invade beyond the whole thickness of the gallbladder wall), tumors were classified as being located on the peritoneal side when tumor infiltrated only the free serosal side of the gallbladder and on the hepatic side when at least part of a tumor infiltrated the part of the gallbladder wall attached to the liver."
+      }
+    },
+    {
+      "id": "p226-mapped",
+      "cohort": "p226-gb",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres",
+      "endpoint": "Location inferred from slides without detailed mapping",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At pathology review",
+      "groups": [
+        {
+          "group": "All tumour stages",
+          "percent": 29,
+          "numerator": 127,
+          "denominator": 437
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Tumor Location and Survival Rates",
+        "text": "Among the 437 patients, the distribution of cancer was mapped in detail at the time of histopathologic diagnosis in 310 (71%) patients, while the location of tumor was inferred from the available slides in the remaining 127 (29%) patients following the protocol described above."
+      },
+      "context": {
+        "location": "Methods, Study Cohort and Clinicopathologic Variables",
+        "text": "To evaluate the prognostic factors for gallbladder cancer, we excluded patients with insufficient clinical and/or histopathologic data (n=134) and patients in whom potentially curative resection could not be achieved (n=43), and rare histopathologic subtypes other than adenocarcinoma (n=8). The remaining 437 patients who underwent macroscopically curative resection comprised the final cohort and were studied in detail."
+      }
+    },
+    {
+      "id": "p226-gb-os",
+      "cohort": "p226-gb",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "All tumour stages",
+          "percent": 48.9
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 58.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Clinicopathologic Characteristics",
+        "text": "With a median follow-up period of 58.9 months (range, 2–270 months), 199 (46%) patients died, 168 (38%) patients lost to follow-up at 48.6 months in median, and the remaining 70 (16%) patients survived at the time of analysis. The 3-year and 5-year survival rates of the entire cohort were estimated as 56.6% and 48.9%, respectively."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "The overall survival was calculated on the basis of the time from surgery to death or last follow-up. Survival curves were generated using the Kaplan-Meier method and were compared by log-rank test."
+      }
+    },
+    {
+      "id": "p226-surgery-peritoneal",
+      "cohort": "p226-t2-peritoneal",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review on the peritoneal side",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Liver resection with regional lymphadenectomy",
+          "percent": 75.5
+        },
+        {
+          "group": "No radical resection",
+          "percent": 49.8
+        }
+      ],
+      "subgroup": {
+        "definition": "Peritoneal side (free serosal side only)",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Surgical curability of T2p and T2h Tumors",
+        "text": "Among patients with T2p tumors, the 5-year survival rate was 75.5% among patients who underwent radical resection and 49.8% among patients who did not undergo radical resection (P=0.006)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "The overall survival was calculated on the basis of the time from surgery to death or last follow-up. Survival curves were generated using the Kaplan-Meier method and were compared by log-rank test."
+      }
+    },
+    {
+      "id": "p226-surgery-hepatic",
+      "cohort": "p226-t2-hepatic",
+      "population": "People with gallbladder adenocarcinoma who had macroscopically curative resection at four centres and T2 disease classified by pathology review on the hepatic side",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Liver resection with regional lymphadenectomy",
+          "percent": 48.2
+        },
+        {
+          "group": "No radical resection",
+          "percent": 28.9
+        }
+      ],
+      "subgroup": {
+        "definition": "Hepatic side (any involvement of the wall attached to the liver)",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal",
+        "test": "Log-rank test comparing survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4800978/",
+        "location": "Results, Surgical curability of T2p and T2h Tumors",
+        "text": "Similarly, among patients with T2h tumors, the patients who underwent radical resection had a better 5-year survival rate than the patients who did not undergo radical resection (48.2% vs. 28.9%; P=0.19)."
+      },
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "The overall survival was calculated on the basis of the time from surgery to death or last follow-up. Survival curves were generated using the Kaplan-Meier method and were compared by log-rank test."
+      }
+    }
+  ]
+}

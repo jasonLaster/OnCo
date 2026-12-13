@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { argumentGraph, decisionModels, reasoningSlices } from "@/data/reasoning";
 import { AUDITED_DECISION_TOOLS, CLASSIC_DECISION_TOOLS, COMPILED_DECISION_TOOLS, DECISION_TOOLS, HAND_WRITTEN_DECISION_TOOLS, answerAt, answerSpace, clientTool, decideClient, enumerateAnswers, incomparableShown, toolById, type Answers, type DecisionTool } from "@/lib/decision-tools";
 import { COMPILED_MODEL_IDS, compiledToolConfig } from "@/lib/compiled-decision-tools";
 import { allowedNumbers, statementNumbers } from "./argument";
@@ -122,10 +122,10 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 73 compiled aids and no classic one, covering all 74 decision models", () => {
+  it("serves 74 compiled aids and no classic one, covering all 75 decision models across 70 slices", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
-      "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cup-treatment-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
@@ -135,8 +135,8 @@ describe("decision compiler: compiled aids", () => {
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(73);
-    expect(DECISION_TOOLS).toHaveLength(73);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(74);
+    expect(DECISION_TOOLS).toHaveLength(74);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -148,8 +148,9 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(decisionModels).toHaveLength(74);
-    expect(covered.size).toBe(74);
+    expect(reasoningSlices).toHaveLength(70);
+    expect(decisionModels).toHaveLength(75);
+    expect(covered.size).toBe(75);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -226,6 +227,33 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("separates CUP work-up, favourable patterns, induction control and progression", () => {
+    const tool = toolById("cup-treatment-decision")!;
+    const base = { pattern: "non-squamous", course: "first", chemo: "no", marker: "other" };
+    for (const [pattern, option] of Object.entries({
+      workup: "workup", axillary: "breast", peritoneal: "ovary", neck: "neck", colon: "colon", local: "local",
+      midline: "midline", nec: "nec", net: "net",
+    })) expect(tool.decide({ ...base, pattern })).toEqual(["cup-" + option]);
+    expect(tool.decide(base)).toEqual(["cup-profiling", "cup-pc", "cup-gc", "cup-classifier"]);
+    expect(tool.decide({ ...base, course: "unfit" })).toEqual(["cup-support"]);
+    expect(tool.decide({ ...base, course: "controlled", marker: "protocol" })).toEqual(["cup-guided", "cup-protocol"]);
+    expect(tool.compiled!.status({ ...base, course: "unknown" })["cup-guided"].eligibility).toBe("undetermined");
+    const later = { ...base, course: "progression-no-alternative", chemo: "yes" };
+    expect(tool.decide({ ...later, marker: "tmb-study" })).toEqual(["cup-nivo"]);
+    for (const [marker, option] of Object.entries({ "tmb-high": "tmb", msi: "msi", ret: "ret", braf: "braf", her2: "her2" })) {
+      expect(tool.decide({ ...later, marker })).toEqual(["cup-nivo", "cup-" + option]);
+    }
+    expect(tool.decide({ ...later, course: "progression", marker: "ntrk" })).toEqual(["cup-nivo", "cup-laro", "cup-entre"]);
+    expect(tool.decide({ ...later, course: "progression", marker: "msi" })).toEqual(["cup-nivo"]);
+    expect(tool.decide({ ...later, pattern: "colon", marker: "braf" })).toEqual(["cup-colon"]);
+    const meta = metaFor(tool);
+    expect(["low", "very-low"]).toContain(meta["cup-nivo"].tier);
+    for (const id of ["cup-nivo", "cup-nivo-pfs", "cup-nivo-os", "cup-her2", "cup-lung"]) {
+      expect(g.claims.get(id)!.evidence[0].inference).toBe("single-arm");
+      expect(g.defeatersOn(id).some(d => d.id === id + "-no-control" && d.status === "open")).toBe(true);
+    }
   });
 
   it("separates immediate treatment safety, BCG exposure and surgery decisions in NMIBC", () => {

@@ -117,6 +117,7 @@ import { pool13CnsRareBackfill } from "./ingestion-backfill-pool13-cns-rare-2026
 import { pool15HemeBackfill } from "./ingestion-backfill-pool15-heme-2026-12";
 import { pool20FloorBackfill } from "./ingestion-backfill-pool20-floor-2026-12";
 import { pool19CnsRareBackfill } from "./ingestion-backfill-pool19-cns-rare-2026-12";
+import { pool21UnreadBackfill } from "./ingestion-backfill-pool21-unread-2026-12";
 import { wave26BreastBackfill } from "./ingestion-backfill-wave26-breast-2026-12";
 import { wave26ThoracicGynaeBackfill } from "./ingestion-backfill-wave26-thoracic-gynae-2026-12";
 import { pool02ThoracicGynaeBackfill } from "./ingestion-backfill-pool02-thoracic-gynae-2026-12";
@@ -239,6 +240,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     pool12ThoracicGynaeBackfill[name],
     pool13CnsRareBackfill[name],
     pool20FloorBackfill[name],
+    pool21UnreadBackfill[name],
     pool02Unbound[name],
     pool15HemeBackfill[name],
     pool16ThoracicGynaeBackfill[name],

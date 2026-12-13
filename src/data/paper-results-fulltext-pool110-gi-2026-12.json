@@ -1,0 +1,2186 @@
+{
+ "20842054": [
+  {
+   "id": "p110-royal-orr",
+   "cohort": "p110-ipi",
+   "endpoint": "Objective response by RECIST",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "endpointDefinition": "Complete or partial response by RECIST",
+   "endpointType": "surrogate",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 0,
+     "denominator": 27
+    }
+   ],
+   "context": {
+    "location": "Results",
+    "text": "Twenty-seven subjects were enrolled in the trial, 20 with metastatic disease and 7 with locally advanced disease. The target of 21 patients per cohort was not fulfilled due to the low response rate by established criteria. Subject accrual to the metastatic cohort was halted when 0/20 patients responded by RECIST criteria (It was clear 2/21 could not respond so a 21st subject was not enrolled)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "By RECIST criteria, there were no responders to single agent Ipilimumab (Fig. 1). Two patients with locally advanced disease showed a minor response."
+   }
+  },
+  {
+   "id": "p110-royal-orr-met",
+   "cohort": "p110-ipi-met",
+   "endpoint": "Objective response by RECIST",
+   "population": "Royal trial participants with metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "endpointDefinition": "Complete or partial response by RECIST",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Metastatic disease at enrolment",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 0,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "Twenty-seven subjects were enrolled in the trial, 20 with metastatic disease and 7 with locally advanced disease. The target of 21 patients per cohort was not fulfilled due to the low response rate by established criteria. Subject accrual to the metastatic cohort was halted when 0/20 patients responded by RECIST criteria (It was clear 2/21 could not respond so a 21st subject was not enrolled)."
+   }
+  },
+  {
+   "id": "p110-royal-orr-local",
+   "cohort": "p110-ipi-local",
+   "endpoint": "Objective response by RECIST",
+   "population": "Royal trial participants with locally advanced unresectable pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "analysis": "primary",
+   "endpointDefinition": "Complete or partial response by RECIST",
+   "endpointType": "surrogate",
+   "subgroup": {
+    "definition": "Locally advanced disease at enrolment",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 0,
+     "denominator": 7
+    }
+   ],
+   "context": {
+    "location": "Results",
+    "text": "Twenty-seven subjects were enrolled in the trial, 20 with metastatic disease and 7 with locally advanced disease. The target of 21 patients per cohort was not fulfilled due to the low response rate by established criteria. Subject accrual to the metastatic cohort was halted when 0/20 patients responded by RECIST criteria (It was clear 2/21 could not respond so a 21st subject was not enrolled)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "By RECIST criteria, there were no responders to single agent Ipilimumab (Fig. 1). Two patients with locally advanced disease showed a minor response."
+   }
+  },
+  {
+   "id": "p110-royal-minor",
+   "cohort": "p110-ipi-local",
+   "endpoint": "Minor regression outside RECIST response criteria",
+   "population": "Royal trial participants with locally advanced unresectable pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Locally advanced disease at enrolment",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 2,
+     "denominator": 7
+    }
+   ],
+   "context": {
+    "location": "Results",
+    "text": "Twenty-seven subjects were enrolled in the trial, 20 with metastatic disease and 7 with locally advanced disease."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "By RECIST criteria, there were no responders to single agent Ipilimumab (Fig. 1). Two patients with locally advanced disease showed a minor response."
+   }
+  },
+  {
+   "id": "p110-royal-delayed",
+   "cohort": "p110-ipi-met",
+   "endpoint": "Delayed regression after RECIST progression",
+   "population": "Royal trial participants with metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Metastatic disease at enrolment",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "After initial progression on ipilimumab",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 20
+    }
+   ],
+   "context": {
+    "location": "Results",
+    "text": "Twenty-seven subjects were enrolled in the trial, 20 with metastatic disease and 7 with locally advanced disease."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Discussion, delayed regression",
+    "text": "In the current study of 27 patients, we documented a significant delayed regression of metastatic pancreas cancer in one of the subjects."
+   }
+  },
+  {
+   "id": "p110-royal-course",
+   "cohort": "p110-ipi-met",
+   "endpoint": "Completion of a course of ipilimumab",
+   "population": "Royal trial participants with metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Metastatic disease at enrolment",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "First course of four doses",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 8,
+     "denominator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "The majority of patients experienced severe side effects from disease progression that limited the number of doses of Ipilimumab administered in the trial (Table 2). In the 20 subjects with metastatic disease only 8 completed a single course (4 doses) of treatment."
+   }
+  },
+  {
+   "id": "p110-royal-immune",
+   "cohort": "p110-ipi",
+   "endpoint": "Grade 3 to 4 immune-mediated adverse events",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "events": 3
+    }
+   ],
+   "nAnalysed": 27,
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death."
+   }
+  },
+  {
+   "id": "p110-royal-fatal",
+   "cohort": "p110-ipi",
+   "endpoint": "Treatment-related death",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 27
+    }
+   ],
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death. A patient with locally advanced pancreatic cancer developed colitis after 2 doses of Ipilimumab. The sole measurable disease was a locally advanced tumor, which showed a maximal regression of 29% (near PR). The colitis was treated unsuccessfully with steroids mandating treatment with antitumor necrosis factor antibody. Thereafter, a mixed Aspergillus and staphylococcal pneumonia developed that was fatal."
+   }
+  },
+  {
+   "id": "p110-royal-colitis",
+   "cohort": "p110-ipi",
+   "endpoint": "Grade 3 to 4 immune-mediated colitis",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 27
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "context": {
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death. A patient with locally advanced pancreatic cancer developed colitis after 2 doses of Ipilimumab. The sole measurable disease was a locally advanced tumor, which showed a maximal regression of 29% (near PR)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Table 2, immune-mediated adverse events",
+    "tableHeader": "Total Doses | No. Patients",
+    "text": "Colitis | 1"
+   }
+  },
+  {
+   "id": "p110-royal-stop-colitis",
+   "cohort": "p110-ipi",
+   "endpoint": "Ipilimumab discontinuation for colitis",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 27
+    }
+   ],
+   "endpointType": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Table 2, footnote *",
+    "text": "1 stopped for colitis, 1 stopped for encephalitis."
+   }
+  },
+  {
+   "id": "p110-royal-hypophysitis",
+   "cohort": "p110-ipi",
+   "endpoint": "Grade 3 to 4 immune-mediated hypophysitis",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 27
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "context": {
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Table 2, immune-mediated adverse events",
+    "tableHeader": "Total Doses | No. Patients",
+    "text": "Hypophysitis | 1"
+   }
+  },
+  {
+   "id": "p110-royal-stop-hypophysitis",
+   "cohort": "p110-ipi",
+   "endpoint": "Ipilimumab discontinuation for hypophysitis",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 27
+    }
+   ],
+   "endpointType": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Table 2, footnote †",
+    "text": "1 stopped for hypophysitis."
+   }
+  },
+  {
+   "id": "p110-royal-encephalitis",
+   "cohort": "p110-ipi",
+   "endpoint": "Grade 3 to 4 immune-mediated encephalitis",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 27
+    }
+   ],
+   "endpointType": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "context": {
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Table 2, immune-mediated adverse events",
+    "tableHeader": "Total Doses | No. Patients",
+    "text": "Encephalitis | 1"
+   }
+  },
+  {
+   "id": "p110-royal-stop-encephalitis",
+   "cohort": "p110-ipi",
+   "endpoint": "Ipilimumab discontinuation for encephalitis",
+   "population": "Royal trial participants with locally advanced unresectable or metastatic pancreatic adenocarcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During ipilimumab treatment",
+   "groups": [
+    {
+     "group": "Ipilimumab",
+     "numerator": 1,
+     "denominator": 27
+    }
+   ],
+   "endpointType": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Three episodes of grade 3 to 4 immune-mediated adverse events were noted in the 27 subjects, one of which culminated in treatment-related death."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Table 2, footnote *",
+    "text": "1 stopped for colitis, 1 stopped for encephalitis."
+   }
+  },
+  {
+   "id": "p110-royal-case-primary",
+   "cohort": "p110-ipi-delayed",
+   "endpoint": "Primary tumour progression after delayed regression",
+   "population": "Reported course with delayed regression in the metastatic pancreatic cancer cohort",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Time from first dose to renewed progression of the primary tumour",
+   "measureUnit": "months",
+   "timeOrigin": "start-of-treatment",
+   "groups": [
+    {
+     "group": "Reported course with delayed regression",
+     "summary": {
+      "statistic": "observed",
+      "value": 9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "Nine weeks after the last dose of the drug, 9 months after the initiation of Ipilimumab, both CA19–9 and CEA levels increased. At that time, cross-sectional imaging showed the primary tumor progressed and new disease was evident in the small bowel mesentery."
+   }
+  },
+  {
+   "id": "p110-royal-case-hepatic",
+   "cohort": "p110-ipi-delayed",
+   "endpoint": "Hepatic progression after delayed regression",
+   "population": "Reported course with delayed regression in the metastatic pancreatic cancer cohort",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Time from last dose to hepatic progression",
+   "measureUnit": "weeks",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Reported course with delayed regression",
+     "summary": {
+      "statistic": "observed",
+      "value": 20
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "The hepatic metastases progressed 20 weeks after the last dose of the drug and the patient died of disease 30 weeks after Ipilimumab treatment."
+   }
+  },
+  {
+   "id": "p110-royal-case-death",
+   "cohort": "p110-ipi-delayed",
+   "endpoint": "Death after delayed regression",
+   "population": "Reported course with delayed regression in the metastatic pancreatic cancer cohort",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Reported time to death after ipilimumab",
+   "measureUnit": "weeks",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Reported course with delayed regression",
+     "summary": {
+      "statistic": "observed",
+      "value": 30
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "The hepatic metastases progressed 20 weeks after the last dose of the drug and the patient died of disease 30 weeks after Ipilimumab treatment."
+   }
+  },
+  {
+   "id": "p110-royal-case-follow-up",
+   "cohort": "p110-ipi-hypophysitis",
+   "endpoint": "Death after subsequent treatment",
+   "population": "Reported course with hypophysitis in the metastatic pancreatic cancer cohort",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Reported time to death after ipilimumab",
+   "measureUnit": "months",
+   "timeOrigin": "post-treatment",
+   "groups": [
+    {
+     "group": "Reported course with hypophysitis",
+     "summary": {
+      "statistic": "observed",
+      "value": 22
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7322622/",
+    "location": "Results",
+    "text": "A subsequent experimental treatment (percutaneous hepatic perfusion with melphalan) resulted in disease stabilization, and the patient remained on hormonal replacement until death 22 months after Ipilimumab treatment."
+   }
+  }
+ ],
+ "26690310": [
+  {
+   "id": "p110-richman-quasar-recurrence",
+   "cohort": "p110-quasar",
+   "endpoint": "Recurrence by HER2 expression",
+   "population": "QUASAR stage II–III colorectal cancer tissue study with clinical data",
+   "groupBasis": "measured-characteristic",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Strong HER2 membrane staining"
+    },
+    {
+     "group": "No HER2 overexpression"
+    }
+   ],
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "statedSignificance": "not-significant",
+   "direction": "No significant association",
+   "testNamed": "Cox proportional hazards model",
+   "numbersIn": "Figure 3",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Clinical data was available in 1767 QUASAR cases. There were no significant correlations between membranous HER2 overexpression and either recurrence or overall survival (OS) (Figure 3). There appears to be a greater difference in recurrence between those cases with HER2 overexpression and those showing no overexpression, although this is not significant in the group receiving chemotherapy."
+   }
+  },
+  {
+   "id": "p110-richman-quasar-os",
+   "cohort": "p110-quasar",
+   "endpoint": "Overall survival by HER2 expression",
+   "population": "QUASAR stage II–III colorectal cancer tissue study with clinical data",
+   "groupBasis": "measured-characteristic",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Strong HER2 membrane staining"
+    },
+    {
+     "group": "No HER2 overexpression"
+    }
+   ],
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "statedSignificance": "not-significant",
+   "direction": "No significant association",
+   "testNamed": "Cox proportional hazards model",
+   "numbersIn": "Figure 3",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Clinical data was available in 1767 QUASAR cases. There were no significant correlations between membranous HER2 overexpression and either recurrence or overall survival (OS) (Figure 3). There appears to be a greater difference in recurrence between those cases with HER2 overexpression and those showing no overexpression, although this is not significant in the group receiving chemotherapy."
+   }
+  },
+  {
+   "id": "p110-richman-quasar-treated",
+   "cohort": "p110-quasar-chemo",
+   "endpoint": "Recurrence by HER2 expression",
+   "population": "QUASAR tissue study participants in the adjuvant chemotherapy group",
+   "groupBasis": "measured-characteristic",
+   "kind": "stated-comparison",
+   "groups": [
+    {
+     "group": "Strong HER2 membrane staining"
+    },
+    {
+     "group": "No HER2 overexpression"
+    }
+   ],
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "statedSignificance": "not-significant",
+   "direction": "No significant association",
+   "testNamed": "Cox proportional hazards model",
+   "numbersIn": "Figure 3",
+   "subgroup": {
+    "definition": "Participants receiving chemotherapy",
+    "basis": "received-treatment"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Clinical data was available in 1767 QUASAR cases. There were no significant correlations between membranous HER2 overexpression and either recurrence or overall survival (OS) (Figure 3). There appears to be a greater difference in recurrence between those cases with HER2 overexpression and those showing no overexpression, although this is not significant in the group receiving chemotherapy."
+   }
+  },
+  {
+   "id": "p110-richman-focus-os",
+   "cohort": "p110-focus",
+   "endpoint": "Overall survival by HER2 expression",
+   "population": "FOCUS first-line metastatic colorectal cancer tissue study",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.81,
+   "confidenceInterval": {
+    "lower": 0.5,
+    "upper": 1.32,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "cox"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Associations of HER2 expression with OS and progression‐free survival (PFS) were first assessed in the two stage IV trial datasets separately. In neither trial was there a significant association. In FOCUS, comparing patients with HER2 strongly positive tumours (n = 18) versus those with no visible membrane staining (n = 826) gave a hazard ratio (HR) for OS of 0.81 [95% confidence interval (CI) 0.50, 1.32; the HR for PFS was 0.68, CI 0.42, 1.12]. Corresponding estimates from the PICCOLO trial (n = 11 versus n = 434) were 0.98, 95% CI 0.54, 1.78 for OS and 0.80, 95% CI 0.44, 1.46 for PFS."
+   },
+   "endpointDefinition": "Survival comparison of 18 strongly positive and 826 unstained tumours in FOCUS"
+  },
+  {
+   "id": "p110-richman-focus-pfs",
+   "cohort": "p110-focus",
+   "endpoint": "Progression-free survival by HER2 expression",
+   "population": "FOCUS first-line metastatic colorectal cancer tissue study",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.68,
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 1.12,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "cox"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Associations of HER2 expression with OS and progression‐free survival (PFS) were first assessed in the two stage IV trial datasets separately. In neither trial was there a significant association. In FOCUS, comparing patients with HER2 strongly positive tumours (n = 18) versus those with no visible membrane staining (n = 826) gave a hazard ratio (HR) for OS of 0.81 [95% confidence interval (CI) 0.50, 1.32; the HR for PFS was 0.68, CI 0.42, 1.12]. Corresponding estimates from the PICCOLO trial (n = 11 versus n = 434) were 0.98, 95% CI 0.54, 1.78 for OS and 0.80, 95% CI 0.44, 1.46 for PFS."
+   },
+   "endpointDefinition": "Survival comparison of 18 strongly positive and 826 unstained tumours in FOCUS"
+  },
+  {
+   "id": "p110-richman-piccolo-os",
+   "cohort": "p110-piccolo",
+   "endpoint": "Overall survival by HER2 expression",
+   "population": "PICCOLO second-line metastatic colorectal cancer tissue study",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.98,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 1.78,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "cox"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Associations of HER2 expression with OS and progression‐free survival (PFS) were first assessed in the two stage IV trial datasets separately. In neither trial was there a significant association. In FOCUS, comparing patients with HER2 strongly positive tumours (n = 18) versus those with no visible membrane staining (n = 826) gave a hazard ratio (HR) for OS of 0.81 [95% confidence interval (CI) 0.50, 1.32; the HR for PFS was 0.68, CI 0.42, 1.12]. Corresponding estimates from the PICCOLO trial (n = 11 versus n = 434) were 0.98, 95% CI 0.54, 1.78 for OS and 0.80, 95% CI 0.44, 1.46 for PFS."
+   },
+   "endpointDefinition": "Survival comparison of 11 strongly positive and 434 unstained tumours in PICCOLO"
+  },
+  {
+   "id": "p110-richman-piccolo-pfs",
+   "cohort": "p110-piccolo",
+   "endpoint": "Progression-free survival by HER2 expression",
+   "population": "PICCOLO second-line metastatic colorectal cancer tissue study",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.8,
+   "confidenceInterval": {
+    "lower": 0.44,
+    "upper": 1.46,
+    "levelPercent": 95
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "cox"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Associations of HER2 expression with OS and progression‐free survival (PFS) were first assessed in the two stage IV trial datasets separately. In neither trial was there a significant association. In FOCUS, comparing patients with HER2 strongly positive tumours (n = 18) versus those with no visible membrane staining (n = 826) gave a hazard ratio (HR) for OS of 0.81 [95% confidence interval (CI) 0.50, 1.32; the HR for PFS was 0.68, CI 0.42, 1.12]. Corresponding estimates from the PICCOLO trial (n = 11 versus n = 434) were 0.98, 95% CI 0.54, 1.78 for OS and 0.80, 95% CI 0.44, 1.46 for PFS."
+   },
+   "endpointDefinition": "Survival comparison of 11 strongly positive and 434 unstained tumours in PICCOLO"
+  },
+  {
+   "id": "p110-richman-crc-os",
+   "cohort": "p110-crc",
+   "endpoint": "Overall survival by HER2 expression",
+   "population": "FOCUS and PICCOLO participants with stage IV colorectal cancer and tissue tested for HER2",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.87,
+   "confidenceInterval": {
+    "lower": 0.6,
+    "upper": 1.27,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.48,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "other",
+    "name": "Fixed effects meta-analysis of trial-specific Cox estimates"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Combining the two datasets, there remains no evidence for an effect on outcome [HR for OS, 0.87, 95% CI 0.60, 1.27; p = 0.48; HR for PFS, 0.73, 95% CI 0.50, 1.07; p = 0.11], with no evidence for heterogeneity between the studies in either analysis (Figure 4). Restricting these survival analyses to patients with KRAS WT tumours, very similar results were obtained [HR for OS from meta‐analysis of the two trials, 0.99, 95% CI 0.65, 1.51; p = 0.95; HR for PFS, 0.83, 95% CI 0.54, 1.28; p = 0.40], with no evidence for heterogeneity between studies."
+   }
+  },
+  {
+   "id": "p110-richman-crc-pfs",
+   "cohort": "p110-crc",
+   "endpoint": "Progression-free survival by HER2 expression",
+   "population": "FOCUS and PICCOLO participants with stage IV colorectal cancer and tissue tested for HER2",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.73,
+   "confidenceInterval": {
+    "lower": 0.5,
+    "upper": 1.07,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.11,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "other",
+    "name": "Fixed effects meta-analysis of trial-specific Cox estimates"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Combining the two datasets, there remains no evidence for an effect on outcome [HR for OS, 0.87, 95% CI 0.60, 1.27; p = 0.48; HR for PFS, 0.73, 95% CI 0.50, 1.07; p = 0.11], with no evidence for heterogeneity between the studies in either analysis (Figure 4). Restricting these survival analyses to patients with KRAS WT tumours, very similar results were obtained [HR for OS from meta‐analysis of the two trials, 0.99, 95% CI 0.65, 1.51; p = 0.95; HR for PFS, 0.83, 95% CI 0.54, 1.28; p = 0.40], with no evidence for heterogeneity between studies."
+   }
+  },
+  {
+   "id": "p110-richman-crc-wt-os",
+   "cohort": "p110-crc-wt",
+   "endpoint": "Overall survival by HER2 expression",
+   "population": "FOCUS and PICCOLO participants with KRAS wild-type metastatic colorectal cancer in the survival analysis",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 1.51,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.95,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "other",
+    "name": "Fixed effects meta-analysis of trial-specific Cox estimates"
+   },
+   "subgroup": {
+    "definition": "KRAS wild-type tumours",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Combining the two datasets, there remains no evidence for an effect on outcome [HR for OS, 0.87, 95% CI 0.60, 1.27; p = 0.48; HR for PFS, 0.73, 95% CI 0.50, 1.07; p = 0.11], with no evidence for heterogeneity between the studies in either analysis (Figure 4). Restricting these survival analyses to patients with KRAS WT tumours, very similar results were obtained [HR for OS from meta‐analysis of the two trials, 0.99, 95% CI 0.65, 1.51; p = 0.95; HR for PFS, 0.83, 95% CI 0.54, 1.28; p = 0.40], with no evidence for heterogeneity between studies."
+   }
+  },
+  {
+   "id": "p110-richman-crc-wt-pfs",
+   "cohort": "p110-crc-wt",
+   "endpoint": "Progression-free survival by HER2 expression",
+   "population": "FOCUS and PICCOLO participants with KRAS wild-type metastatic colorectal cancer in the survival analysis",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Strong HER2 membrane staining",
+   "referenceGroup": "No visible HER2 membrane staining",
+   "estimate": 0.83,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 1.28,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.4,
+    "relation": "equal"
+   },
+   "timeOrigin": "not-stated",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "model": {
+    "type": "other",
+    "name": "Fixed effects meta-analysis of trial-specific Cox estimates"
+   },
+   "subgroup": {
+    "definition": "KRAS wild-type tumours",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "Statistical analysis was carried out using STATA v. 12. The proportion of tumours with strong HER2 overexpression was compared between KRAS/BRAF WT and mutated tumours, using Fisher's exact test. Cox's proportional hazards models were used to test for the effect of HER2 strongly positive versus negative tumours on recurrence rates, progression‐free survival (PFS) and overall survival (OS), separately for each trial. Combined estimates were obtained by fixed effects meta‐analysis, testing for heterogeneity, in the two stage IV trials."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4785607/",
+    "location": "Results",
+    "text": "Combining the two datasets, there remains no evidence for an effect on outcome [HR for OS, 0.87, 95% CI 0.60, 1.27; p = 0.48; HR for PFS, 0.73, 95% CI 0.50, 1.07; p = 0.11], with no evidence for heterogeneity between the studies in either analysis (Figure 4). Restricting these survival analyses to patients with KRAS WT tumours, very similar results were obtained [HR for OS from meta‐analysis of the two trials, 0.99, 95% CI 0.65, 1.51; p = 0.95; HR for PFS, 0.83, 95% CI 0.54, 1.28; p = 0.40], with no evidence for heterogeneity between studies."
+   }
+  }
+ ],
+ "29961768": [
+  {
+   "id": "p110-yurgelun-any-os",
+   "cohort": "p110-pdac-survival",
+   "endpoint": "Overall survival",
+   "population": "Resected pancreatic cancer survival cohort excluding metastases at surgery and early postoperative deaths",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pathogenic or likely pathogenic germline variant",
+   "referenceGroup": "Non-carriers",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 0.91,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal"
+   },
+   "timeOrigin": "surgery",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age at surgery",
+     "Sex",
+     "Tumour location",
+     "Resection margin status",
+     "Perioperative chemotherapy",
+     "Perioperative radiotherapy",
+     "Institution",
+     "Year of surgery"
+    ]
+   },
+   "adjustment": "adjusted",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "endpointDefinition": "Surgery to death",
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "We evaluated the associated of P/LP germline variants with DFS and OS using multivariable-adjusted Cox proportional hazards regression, calculating hazard ratios (HR) and 95% confidence intervals (CI). Cox regression models were adjusted for prognostic factors and potential confounding covariates, including age at surgery, sex, tumor location (head/uncinate, body, tail, other), resection margin status (R0, R1, R2, Rx), perioperative chemotherapy (yes, no), perioperative radiotherapy (yes, no), institution (DF/BWCC, URMC, SCI), and year of surgery."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "In multivariable adjusted Cox proportional hazards models, individuals with any P/LP germline variant had superior OS (adjusted HR 0.54; 95% CI 0.32–0.91; P=0.02), compared to non-carriers (Figure 2)."
+   }
+  },
+  {
+   "id": "p110-yurgelun-repair-os",
+   "cohort": "p110-pdac-survival",
+   "endpoint": "Overall survival",
+   "population": "Resected pancreatic cancer survival cohort excluding metastases at surgery and early postoperative deaths",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pathogenic or likely pathogenic germline double-strand DNA repair variant",
+   "referenceGroup": "Non-carriers",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.3,
+    "upper": 0.99,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "relation": "equal"
+   },
+   "timeOrigin": "surgery",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age at surgery",
+     "Sex",
+     "Tumour location",
+     "Resection margin status",
+     "Perioperative chemotherapy",
+     "Perioperative radiotherapy",
+     "Institution",
+     "Year of surgery"
+    ]
+   },
+   "adjustment": "adjusted",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "endpointDefinition": "Surgery to death",
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "We evaluated the associated of P/LP germline variants with DFS and OS using multivariable-adjusted Cox proportional hazards regression, calculating hazard ratios (HR) and 95% confidence intervals (CI). Cox regression models were adjusted for prognostic factors and potential confounding covariates, including age at surgery, sex, tumor location (head/uncinate, body, tail, other), resection margin status (R0, R1, R2, Rx), perioperative chemotherapy (yes, no), perioperative radiotherapy (yes, no), institution (DF/BWCC, URMC, SCI), and year of surgery."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "This association appeared to be driven primarily by individuals carrying P/LP germline dsDDR gene variants, who had significantly longer OS compared to non-carriers (HR 0.54; 95% CI 0.30–0.99; P=0.05) with a median OS of 34.4 months versus 19.1 months for non-carriers, and a 2-year OS rate of 65.0% versus 39.5% for non-carriers."
+   }
+  },
+  {
+   "id": "p110-yurgelun-repair-dfs",
+   "cohort": "p110-pdac-survival",
+   "endpoint": "Disease-free survival",
+   "population": "Resected pancreatic cancer survival cohort excluding metastases at surgery and early postoperative deaths",
+   "groupBasis": "measured-characteristic",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Pathogenic or likely pathogenic germline double-strand DNA repair variant",
+   "referenceGroup": "Non-carriers",
+   "estimate": 0.78,
+   "confidenceInterval": {
+    "lower": 0.42,
+    "upper": 1.44,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.43,
+    "relation": "equal"
+   },
+   "timeOrigin": "surgery",
+   "model": {
+    "type": "cox",
+    "covariates": [
+     "Age at surgery",
+     "Sex",
+     "Tumour location",
+     "Resection margin status",
+     "Perioperative chemotherapy",
+     "Perioperative radiotherapy",
+     "Institution",
+     "Year of surgery"
+    ]
+   },
+   "adjustment": "adjusted",
+   "biomarkerRole": {
+    "supports": "prognostic"
+   },
+   "endpointDefinition": "Surgery to first recurrence, censoring deaths without confirmed recurrence at last contact",
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "We evaluated the associated of P/LP germline variants with DFS and OS using multivariable-adjusted Cox proportional hazards regression, calculating hazard ratios (HR) and 95% confidence intervals (CI). Cox regression models were adjusted for prognostic factors and potential confounding covariates, including age at surgery, sex, tumor location (head/uncinate, body, tail, other), resection margin status (R0, R1, R2, Rx), perioperative chemotherapy (yes, no), perioperative radiotherapy (yes, no), institution (DF/BWCC, URMC, SCI), and year of surgery."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "No significant difference was identified in DFS for those with P/LP germline dsDDR gene variants, compared to non-carriers (HR 0.78; 95% CI 0.42–1.44; P=0.43)."
+   }
+  },
+  {
+   "id": "p110-yurgelun-median",
+   "cohort": "p110-pdac-survival",
+   "endpoint": "Median overall survival",
+   "population": "Resected pancreatic cancer survival cohort excluding metastases at surgery and early postoperative deaths",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "surgery",
+   "kind": "median-time-to-event",
+   "estimator": "kaplan-meier",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Pathogenic or likely pathogenic germline double-strand DNA repair variant",
+     "median": 34.4
+    },
+    {
+     "group": "Non-carriers",
+     "median": 19.1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "This association appeared to be driven primarily by individuals carrying P/LP germline dsDDR gene variants, who had significantly longer OS compared to non-carriers (HR 0.54; 95% CI 0.30–0.99; P=0.05) with a median OS of 34.4 months versus 19.1 months for non-carriers, and a 2-year OS rate of 65.0% versus 39.5% for non-carriers."
+   }
+  },
+  {
+   "id": "p110-yurgelun-landmark",
+   "cohort": "p110-pdac-survival",
+   "endpoint": "Overall survival at two years",
+   "population": "Resected pancreatic cancer survival cohort excluding metastases at surgery and early postoperative deaths",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Pathogenic or likely pathogenic germline double-strand DNA repair variant",
+     "percent": 65
+    },
+    {
+     "group": "Non-carriers",
+     "percent": 39.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "This association appeared to be driven primarily by individuals carrying P/LP germline dsDDR gene variants, who had significantly longer OS compared to non-carriers (HR 0.54; 95% CI 0.30–0.99; P=0.05) with a median OS of 34.4 months versus 19.1 months for non-carriers, and a 2-year OS rate of 65.0% versus 39.5% for non-carriers."
+   }
+  },
+  {
+   "id": "p110-yurgelun-ox-hr",
+   "cohort": "p110-pdac-ox",
+   "endpoint": "Overall survival by subsequent oxaliplatin exposure",
+   "population": "Carriers of pathogenic or likely pathogenic double-strand DNA repair variants with recurrent or metastatic pancreatic cancer",
+   "groupBasis": "received-treatment",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Oxaliplatin-based chemotherapy after recurrence",
+   "referenceGroup": "No oxaliplatin-based chemotherapy after recurrence",
+   "estimate": 0.59,
+   "confidenceInterval": {
+    "lower": 0.17,
+    "upper": 2.13,
+    "levelPercent": 95
+   },
+   "timeOrigin": "surgery",
+   "subgroup": {
+    "definition": "Double-strand DNA repair variant carriers who developed recurrent or metastatic disease",
+    "basis": "observed-outcome"
+   },
+   "context": {
+    "location": "Methods, survival analysis",
+    "text": "Disease-free survival (DFS) was assessed using the time elapsed between surgery and the date of first PDAC recurrence. Patients who died without definitive evidence of recurrent disease were censored for DFS analyses on the date of last clinical contact. Overall survival (OS) was defined as time between surgery and date of death."
+   },
+   "nAnalysed": 13,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "Among the subset of 13 individuals with P/LP germline dsDDR gene variants who developed recurrent/metastatic disease, there was a non-significant trend towards improved OS among the 5 who received oxaliplatin-based chemotherapy versus the 8 who did not (median OS 20.9 months versus 14.4 months; HR 0.59; 95% CI 0.17–2.13); none received other platinum agents."
+   }
+  },
+  {
+   "id": "p110-yurgelun-ox-median",
+   "cohort": "p110-pdac-ox",
+   "endpoint": "Median overall survival by subsequent oxaliplatin exposure",
+   "population": "Carriers of pathogenic or likely pathogenic double-strand DNA repair variants with recurrent or metastatic pancreatic cancer",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "subgroup": {
+    "definition": "Double-strand DNA repair variant carriers who developed recurrent or metastatic disease",
+    "basis": "observed-outcome"
+   },
+   "context": {
+    "location": "Methods, survival analysis",
+    "text": "Disease-free survival (DFS) was assessed using the time elapsed between surgery and the date of first PDAC recurrence. Patients who died without definitive evidence of recurrent disease were censored for DFS analyses on the date of last clinical contact. Overall survival (OS) was defined as time between surgery and date of death."
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Oxaliplatin-based chemotherapy after recurrence",
+     "n": 5,
+     "median": 20.9
+    },
+    {
+     "group": "No oxaliplatin-based chemotherapy after recurrence",
+     "n": 8,
+     "median": 14.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "Among the subset of 13 individuals with P/LP germline dsDDR gene variants who developed recurrent/metastatic disease, there was a non-significant trend towards improved OS among the 5 who received oxaliplatin-based chemotherapy versus the 8 who did not (median OS 20.9 months versus 14.4 months; HR 0.59; 95% CI 0.17–2.13); none received other platinum agents."
+   }
+  },
+  {
+   "id": "p110-yurgelun-lynch",
+   "cohort": "p110-pdac-lynch",
+   "endpoint": "Alive more than 90 months after resection",
+   "population": "People with Lynch syndrome and resected pancreatic cancer in the Yurgelun series",
+   "groupBasis": "single-group",
+   "timeOrigin": "surgery",
+   "kind": "observed-proportion",
+   "assessment": "More than 90 months after resection",
+   "groups": [
+    {
+     "group": "Lynch syndrome",
+     "numerator": 2,
+     "denominator": 3
+    }
+   ],
+   "subgroup": {
+    "definition": "Lynch syndrome",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "Two of the 3 Lynch syndrome probands were alive >90 months after PDAC resection, including one MSH2 proband with prolonged disease control for >7 years after developing distant metastases."
+   }
+  },
+  {
+   "id": "p110-yurgelun-lynch-control",
+   "cohort": "p110-pdac-lynch",
+   "endpoint": "Disease control beyond seven years following distant metastases",
+   "population": "People with Lynch syndrome and resected pancreatic cancer in the Yurgelun series",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Lynch syndrome",
+     "events": 1
+    }
+   ],
+   "subgroup": {
+    "definition": "Lynch syndrome",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Results",
+    "text": "Two of the 3 Lynch syndrome probands were alive >90 months after PDAC resection, including one MSH2 proband with prolonged disease control for >7 years after developing distant metastases."
+   }
+  },
+  {
+   "id": "p110-yurgelun-site-local",
+   "cohort": "p110-pdac",
+   "endpoint": "Local recurrence only",
+   "population": "Yurgelun multicentre series of patients with resected pancreatic ductal adenocarcinoma",
+   "groupBasis": "measured-characteristic",
+   "kind": "observed-proportion",
+   "assessment": "First site of recurrence recorded during follow-up",
+   "groups": [
+    {
+     "group": "Pathogenic or likely pathogenic germline variant",
+     "numerator": 3,
+     "denominator": 28
+    },
+    {
+     "group": "Non-carriers",
+     "numerator": 41,
+     "denominator": 261
+    }
+   ],
+   "context": {
+    "location": "Table 1, number of subjects",
+    "text": "Number of subjects | 289 | 28 | 261 | "
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Table 1, first site of recurrence",
+    "tableHeader": " | Overall | Pathogenic or likely pathogenic germline variant | Yes | No | P-valuea",
+    "text": "Local only | 44 (15%) | 3 (11%) | 41 (16%) | 0.71"
+   }
+  },
+  {
+   "id": "p110-yurgelun-site-distant",
+   "cohort": "p110-pdac",
+   "endpoint": "Distant recurrence only",
+   "population": "Yurgelun multicentre series of patients with resected pancreatic ductal adenocarcinoma",
+   "groupBasis": "measured-characteristic",
+   "kind": "observed-proportion",
+   "assessment": "First site of recurrence recorded during follow-up",
+   "groups": [
+    {
+     "group": "Pathogenic or likely pathogenic germline variant",
+     "numerator": 10,
+     "denominator": 28
+    },
+    {
+     "group": "Non-carriers",
+     "numerator": 98,
+     "denominator": 261
+    }
+   ],
+   "context": {
+    "location": "Table 1, number of subjects",
+    "text": "Number of subjects | 289 | 28 | 261 | "
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Table 1, first site of recurrence",
+    "tableHeader": " | Overall | Pathogenic or likely pathogenic germline variant | Yes | No | P-valuea",
+    "text": "Distant only | 108 (37%) | 10 (35%) | 98 (38%) | "
+   }
+  },
+  {
+   "id": "p110-yurgelun-site-both",
+   "cohort": "p110-pdac",
+   "endpoint": "Synchronous local and distant recurrence",
+   "population": "Yurgelun multicentre series of patients with resected pancreatic ductal adenocarcinoma",
+   "groupBasis": "measured-characteristic",
+   "kind": "observed-proportion",
+   "assessment": "First site of recurrence recorded during follow-up",
+   "groups": [
+    {
+     "group": "Pathogenic or likely pathogenic germline variant",
+     "numerator": 5,
+     "denominator": 28
+    },
+    {
+     "group": "Non-carriers",
+     "numerator": 37,
+     "denominator": 261
+    }
+   ],
+   "context": {
+    "location": "Table 1, number of subjects",
+    "text": "Number of subjects | 289 | 28 | 261 | "
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Table 1, first site of recurrence",
+    "tableHeader": " | Overall | Pathogenic or likely pathogenic germline variant | Yes | No | P-valuea",
+    "text": "Synchronous local and distant | 42 (15%) | 5 (18%) | 37 (14%) | "
+   }
+  },
+  {
+   "id": "p110-yurgelun-site-none",
+   "cohort": "p110-pdac",
+   "endpoint": "No known recurrence",
+   "population": "Yurgelun multicentre series of patients with resected pancreatic ductal adenocarcinoma",
+   "groupBasis": "measured-characteristic",
+   "kind": "observed-proportion",
+   "assessment": "First site of recurrence recorded during follow-up",
+   "groups": [
+    {
+     "group": "Pathogenic or likely pathogenic germline variant",
+     "numerator": 7,
+     "denominator": 28
+    },
+    {
+     "group": "Non-carriers",
+     "numerator": 61,
+     "denominator": 261
+    }
+   ],
+   "context": {
+    "location": "Table 1, number of subjects",
+    "text": "Number of subjects | 289 | 28 | 261 | "
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Table 1, first site of recurrence",
+    "tableHeader": " | Overall | Pathogenic or likely pathogenic germline variant | Yes | No | P-valuea",
+    "text": "No known recurrence | 68 (24%) | 7 (25%) | 61 (23%) | "
+   }
+  },
+  {
+   "id": "p110-yurgelun-site-test",
+   "cohort": "p110-pdac",
+   "endpoint": "Distribution of first recurrence sites by germline status",
+   "population": "Yurgelun multicentre series of patients with resected pancreatic ductal adenocarcinoma",
+   "groupBasis": "measured-characteristic",
+   "kind": "comparison-test",
+   "groups": [
+    "Pathogenic or likely pathogenic germline variant",
+    "Non-carriers"
+   ],
+   "context": {
+    "location": "Table 1, number of subjects",
+    "text": "Number of subjects | 289 | 28 | 261 | "
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6666401/",
+    "location": "Table 1, first site of recurrence",
+    "tableHeader": " | Overall | Pathogenic or likely pathogenic germline variant | Yes | No | P-valuea",
+    "text": "First site of recurrence (n, %) Local only 44 (15%) 3 (11%) 41 (16%) 0.71 Distant only 108 (37%) 10 (35%) 98 (38%) Synchronous local and distant 42 (15%) 5 (18%) 37 (14%) No known recurrence 68 (24%) 7 (25%) 61 (23%) Unknown 27 (9%) 3 (11%) 24 (9%)"
+   },
+   "groupSizes": [
+    {
+     "group": "Pathogenic or likely pathogenic germline variant",
+     "n": 28
+    },
+    {
+     "group": "Non-carriers",
+     "n": 261
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.71,
+    "relation": "equal",
+    "test": "Fisher's exact test"
+   }
+  }
+ ],
+ "35065058": [
+  {
+   "id": "p110-marron-significant",
+   "cohort": "p110-cemi-surgery",
+   "endpoint": "Tumour necrosis above 70%",
+   "population": "Marron cohort B participants with hepatocellular carcinoma who underwent tumour resection",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Pathology at surgical resection",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 4,
+     "denominator": 20,
+     "percent": 20
+    }
+   ],
+   "analysis": "primary",
+   "analysisSet": "evaluable",
+   "endpointType": "surrogate",
+   "context": {
+    "location": "Results",
+    "text": "Of the 20 patients whose tumours were evaluable for the primary endpoint, four (20%) had significant tumour necrosis, including three (15%) who had complete tumour necrosis (100%) at histopathology. Seven (35%) of the 20 patients who underwent surgical resection had 50% or greater tumour necrosis (table 3), whereas the remaining 13 patients had 30% or less necrosis."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 3, pathological tumour necrosis",
+    "tableHeader": " | Number of patients (n=20)",
+    "text": "Significant tumour necrosis (>70%) | 4 (20%)"
+   }
+  },
+  {
+   "id": "p110-marron-complete",
+   "cohort": "p110-cemi-surgery",
+   "endpoint": "Complete tumour necrosis",
+   "population": "Marron cohort B participants with hepatocellular carcinoma who underwent tumour resection",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Pathology at surgical resection",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 3,
+     "denominator": 20,
+     "percent": 15
+    }
+   ],
+   "analysisSet": "evaluable",
+   "endpointType": "surrogate",
+   "context": {
+    "location": "Results",
+    "text": "Of the 20 patients whose tumours were evaluable for the primary endpoint, four (20%) had significant tumour necrosis, including three (15%) who had complete tumour necrosis (100%) at histopathology. Seven (35%) of the 20 patients who underwent surgical resection had 50% or greater tumour necrosis (table 3), whereas the remaining 13 patients had 30% or less necrosis."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 3, pathological tumour necrosis",
+    "tableHeader": " | Number of patients (n=20)",
+    "text": "Complete tumour necrosis (100%) | 3 (15%)"
+   }
+  },
+  {
+   "id": "p110-marron-half",
+   "cohort": "p110-cemi-surgery",
+   "endpoint": "Tumour necrosis of at least 50%",
+   "population": "Marron cohort B participants with hepatocellular carcinoma who underwent tumour resection",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Pathology at surgical resection",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 7,
+     "denominator": 20,
+     "percent": 35
+    }
+   ],
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointType": "surrogate",
+   "context": {
+    "location": "Results, exploratory tissue analysis",
+    "text": "Of the seven patients with 50% or greater necrosis, three had a history of HBV, two had non-alcoholic steatohepatitis or non-alcoholic fatty liver disease (NASH or NAFLD), one had HCV-related cirrhosis, and one had alcoholic cirrhosis (appendix p 4)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 3, pathological tumour necrosis",
+    "tableHeader": " | Number of patients (n=20)",
+    "text": "Number of patients (n=20) Significant tumour necrosis (>70%) 4 (20%) Complete tumour necrosis (100%) 3 (15%) Tumour necrosis ≥50% 7 (35%)"
+   }
+  },
+  {
+   "id": "p110-marron-lower",
+   "cohort": "p110-cemi-surgery",
+   "endpoint": "Tumour necrosis below 50%",
+   "population": "Marron cohort B participants with hepatocellular carcinoma who underwent tumour resection",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Pathology at surgical resection",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 13,
+     "denominator": 20,
+     "percent": 65
+    }
+   ],
+   "analysis": "exploratory",
+   "analysisSet": "evaluable",
+   "endpointType": "surrogate",
+   "context": {
+    "location": "Results, exploratory tissue analysis",
+    "text": "Immunohistochemical analysis of post-treatment lesions showed increased density of immune infiltrates (appendix p 7) and greater numbers of tumour-infiltrating lymphocytes (appendix p 7) in patients with 50% or greater necrosis compared with patients with little or no necrosis. In eight patients with adequate tumour samples for analysis by mass cytometry, four patients with 50% or greater necrosis (three with 100% necrosis and one with 50% necrosis) had significantly higher CD8+ T-cell infiltration in the tumour than four patients with little to no necrosis (p=0·0010; two-way ANOVA followed by multiple-comparison Sidak test)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 3, pathological tumour necrosis",
+    "tableHeader": " | Number of patients (n=20)",
+    "text": "Number of patients (n=20) Significant tumour necrosis (>70%) 4 (20%) Complete tumour necrosis (100%) 3 (15%) Tumour necrosis ≥50% 7 (35%) Tumour necrosis <50% 13 (65%)"
+   }
+  },
+  {
+   "id": "p110-marron-orr",
+   "cohort": "p110-cemi-surgery",
+   "endpoint": "Objective response by investigator RECIST 1.1",
+   "population": "Marron cohort B participants with hepatocellular carcinoma who underwent tumour resection",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Preoperative imaging",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 3,
+     "denominator": 20,
+     "percent": 15
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "endpointType": "surrogate",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "Of the 20 patients whose tumours were evaluable for the primary endpoint, four (20%) had significant tumour necrosis, including three (15%) who had complete tumour necrosis (100%) at histopathology. Seven (35%) of the 20 patients who underwent surgical resection had 50% or greater tumour necrosis (table 3), whereas the remaining 13 patients had 30% or less necrosis. Three of 20 patients had a partial response radiographically as per RECIST 1.1 (corresponding to an overall response of 15%), with all other patients maintaining stable disease (figure 1A)."
+   }
+  },
+  {
+   "id": "p110-marron-mri",
+   "cohort": "p110-cemi-mri",
+   "endpoint": "Partial response by RECIST among tumours with over 70% necrosis by both methods",
+   "population": "Marron participants with extensive necrosis on both MRI and pathology",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Preoperative imaging",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 1,
+     "denominator": 3
+    }
+   ],
+   "subgroup": {
+    "definition": "More than 70% necrosis on MRI and resection pathology",
+    "basis": "observed-outcome"
+   },
+   "endpointType": "surrogate",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "Three patients had more than 70% necrosis on both MRI and pathological assessment (patients 16, 17, and 18); however, only one of these patients had a partial response (−30%) by RECIST 1.1 (patient 18), whereas the other patients’ lesions were considered stable disease as per the standard response."
+   },
+   "context": {
+    "location": "Results, MRI and pathology",
+    "text": "MRI identified patients with significant necrosis before resection, irrespective of radiographic tumour shrinkage (figure 1A). Estimation of necrosis defined by MRI was strongly correlated with pathological assessment of necrosis at surgery (figure 1B, r=0·62, p=0·0049). By contrast, there was only a moderate correlation between assessment of necrosis (either pathological or radiographic) and tumour response measured by standard RECIST 1.1, and this correlation was not significant (appendix p 5; p=0·065 for the correlation with pathological necrosis and p=0·19 for the correlation with radiographic necrosis)."
+   }
+  },
+  {
+   "id": "p110-marron-increase",
+   "cohort": "p110-cemi-necrosis",
+   "endpoint": "Increase in necrosis from baseline",
+   "population": "Resected hepatocellular carcinomas with at least half of the tumour necrotic after cemiplimab",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Resection compared with pretreatment tissue",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 6,
+     "denominator": 7
+    }
+   ],
+   "subgroup": {
+    "definition": "At least 50% necrosis at resection",
+    "basis": "observed-outcome"
+   },
+   "analysis": "exploratory",
+   "endpointType": "surrogate",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "For the exploratory tissue analysis, we compared the seven patients with 50% or greater histopathological necrosis with the remaining 13 patients who had undergone resection and were found to have little to no necrosis in their resected tumours (≤30% necrosis for all 13 patients; appendix p 4). Six of the seven patients identified with this exploratory cutoff showed an increase in necrosis in the post-treatment versus pre-treatment sample, suggestive of a therapeutic effect (appendix p 4). One of these seven patients, patient 2, had a highly necrotic tumour at baseline and showed no appreciable change in necrosis following treatment on MRI or pathological examination, and the tumour size was slightly increased while on therapy."
+   }
+  },
+  {
+   "id": "p110-marron-resection",
+   "cohort": "p110-cemi",
+   "endpoint": "Completion of surgical resection",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "After neoadjuvant treatment",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 20,
+     "denominator": 21
+    }
+   ],
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "Of the 20 patients whose tumours were evaluable for the primary endpoint, four (20%) had significant tumour necrosis, including three (15%) who had complete tumour necrosis (100%) at histopathology. Seven (35%) of the 20 patients who underwent surgical resection had 50% or greater tumour necrosis (table 3), whereas the remaining 13 patients had 30% or less necrosis."
+   }
+  },
+  {
+   "id": "p110-marron-aborted",
+   "cohort": "p110-cemi",
+   "endpoint": "Resection abandoned because of metastatic disease",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "At surgical exploration",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 1,
+     "denominator": 21
+    }
+   ],
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "Upon surgical exploration, one patient was found to have significantly enlarged lymph nodes in the porta hepatis that were not fully visualised on imaging and were confirmed to represent metastatic disease on intra-operative frozen tissue analysis; resection was therefore aborted."
+   }
+  },
+  {
+   "id": "p110-marron-time",
+   "cohort": "p110-cemi-surgery",
+   "endpoint": "Time from starting cemiplimab to surgical excision",
+   "population": "Marron cohort B participants with hepatocellular carcinoma who underwent tumour resection",
+   "groupBasis": "single-group",
+   "kind": "continuous-summary",
+   "measure": "Time to excision",
+   "measureUnit": "days",
+   "timeOrigin": "start-of-neoadjuvant-therapy",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "summary": {
+      "statistic": "median",
+      "value": 29,
+      "spread": {
+       "type": "iqr",
+       "lower": 27,
+       "upper": 35
+      }
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "The median time from initiation of cemiplimab to surgical excision was 29 days (IQR 27–35), with one patient undergoing surgery 22 days after initiation of immunotherapy; the longest time to surgery was 84 days."
+   }
+  },
+  {
+   "id": "p110-marron-any",
+   "cohort": "p110-cemi",
+   "endpoint": "Adverse events of any grade",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 20,
+     "denominator": 21,
+     "percent": 95
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "20 (95%) patients had adverse events of any grade during the neoadjuvant treatment period (appendix p 3)."
+   }
+  },
+  {
+   "id": "p110-marron-severe",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 adverse events",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 7,
+     "denominator": 21,
+     "percent": 33
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "Seven (33%) patients had grade 3 adverse events; two had elevated blood creatine phosphokinase, which resolved without treatment and was of unclear origin, and one patient had hypoalbuminaemia, which resolved (appendix p 3). No grade 4 or 5 adverse events were observed."
+   }
+  },
+  {
+   "id": "p110-marron-cpk",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 blood creatine phosphokinase elevation",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 2,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "Seven (33%) patients had grade 3 adverse events; two had elevated blood creatine phosphokinase, which resolved without treatment and was of unclear origin, and one patient had hypoalbuminaemia, which resolved (appendix p 3). No grade 4 or 5 adverse events were observed."
+   }
+  },
+  {
+   "id": "p110-marron-albumin",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 hypoalbuminaemia",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 1,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "Seven (33%) patients had grade 3 adverse events; two had elevated blood creatine phosphokinase, which resolved without treatment and was of unclear origin, and one patient had hypoalbuminaemia, which resolved (appendix p 3). No grade 4 or 5 adverse events were observed."
+   }
+  },
+  {
+   "id": "p110-marron-related",
+   "cohort": "p110-cemi",
+   "endpoint": "Treatment-related adverse events of any grade",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 6,
+     "denominator": 21,
+     "percent": 29
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any | 6 (29%) | 1 (5%) | 3 (14%) | 2 (10%)"
+   }
+  },
+  {
+   "id": "p110-marron-related-any",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related adverse events",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 2,
+     "denominator": 21,
+     "percent": 10
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through adverse events",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%)"
+   }
+  },
+  {
+   "id": "p110-marron-related-fatigue",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related fatigue",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 0,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through fatigue",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%) Fatigue 3 (14%) 2 (10%) 1 (5%) 0"
+   }
+  },
+  {
+   "id": "p110-marron-related-infusion-related-reaction",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related infusion-related reaction",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 0,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through infusion-",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%) Fatigue 3 (14%) 2 (10%) 1 (5%) 0 Infusion-related reaction 2 (10%) 0 2 (10%) 0"
+   }
+  },
+  {
+   "id": "p110-marron-related-rash",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related rash",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 0,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through rash",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%) Fatigue 3 (14%) 2 (10%) 1 (5%) 0 Infusion-related reaction 2 (10%) 0 2 (10%) 0 Rash 1 (5%) 0 1 (5%) 0"
+   }
+  },
+  {
+   "id": "p110-marron-related-cough",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related cough",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 0,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through cough",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%) Fatigue 3 (14%) 2 (10%) 1 (5%) 0 Infusion-related reaction 2 (10%) 0 2 (10%) 0 Rash 1 (5%) 0 1 (5%) 0 Cough 1 (5%) 1 (5%) 0 0"
+   }
+  },
+  {
+   "id": "p110-marron-related-pneumonitis",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related pneumonitis",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 1,
+     "denominator": 21,
+     "percent": 5
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through pneumonitis",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%) Fatigue 3 (14%) 2 (10%) 1 (5%) 0 Infusion-related reaction 2 (10%) 0 2 (10%) 0 Rash 1 (5%) 0 1 (5%) 0 Cough 1 (5%) 1 (5%) 0 0 Pneumonitis 1 (5%) 0 0 1 (5%)"
+   }
+  },
+  {
+   "id": "p110-marron-related-pruritus",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related pruritus",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 0,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through pruritus",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%) Fatigue 3 (14%) 2 (10%) 1 (5%) 0 Infusion-related reaction 2 (10%) 0 2 (10%) 0 Rash 1 (5%) 0 1 (5%) 0 Cough 1 (5%) 1 (5%) 0 0 Pneumonitis 1 (5%) 0 0 1 (5%) Pruritus 1 (5%) 1 (5%) 0 0"
+   }
+  },
+  {
+   "id": "p110-marron-related-maculopapular-rash",
+   "cohort": "p110-cemi",
+   "endpoint": "Grade 3 treatment-related maculopapular rash",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "reported-percentage",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 1,
+     "denominator": 21,
+     "percent": 5
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Table 2, neoadjuvant treatment-related adverse events, through maculopapular rash",
+    "tableHeader": " | Any grade | Grade 1 | Grade 2 | Grade 3",
+    "text": "Any grade Grade 1 Grade 2 Grade 3 Any 6 (29%) 1 (5%) 3 (14%) 2 (10%) Fatigue 3 (14%) 2 (10%) 1 (5%) 0 Infusion-related reaction 2 (10%) 0 2 (10%) 0 Rash 1 (5%) 0 1 (5%) 0 Cough 1 (5%) 1 (5%) 0 0 Pneumonitis 1 (5%) 0 0 1 (5%) Pruritus 1 (5%) 1 (5%) 0 0 Maculopapular rash 1 (5%) 0 0 1 (5%)"
+   }
+  },
+  {
+   "id": "p110-marron-delay",
+   "cohort": "p110-cemi",
+   "endpoint": "Surgery delayed by grade 3 pneumonitis",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant treatment period",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "numerator": 1,
+     "denominator": 21
+    }
+   ],
+   "endpointType": "safety",
+   "analysis": "secondary",
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results",
+    "text": "Between Aug 5, 2019, and Nov 25, 2020, 21 patients were enrolled in the trial, underwent biopsies, and subsequently received two doses of cemiplimab"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "One patient had grade 3 maculopapular rash, and another had grade 3 pneumonitis during neoadjuvant therapy; this pneumonitis required treatment with steroids and resulted in a delay of surgery by 2 weeks according to protocol-defined criteria. Upon resolution of the event, successful surgical resection was done, although no adjuvant cemiplimab was given."
+   }
+  },
+  {
+   "id": "p110-marron-adjuvant",
+   "cohort": "p110-cemi",
+   "endpoint": "Adjuvant cemiplimab omitted after pneumonitis",
+   "population": "Marron cohort B participants given neoadjuvant cemiplimab for resectable hepatocellular carcinoma",
+   "groupBasis": "single-group",
+   "kind": "event-count",
+   "groups": [
+    {
+     "group": "Neoadjuvant cemiplimab",
+     "events": 1
+    }
+   ],
+   "endpointType": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9901534/",
+    "location": "Results",
+    "text": "One patient had grade 3 maculopapular rash, and another had grade 3 pneumonitis during neoadjuvant therapy; this pneumonitis required treatment with steroids and resulted in a delay of surgery by 2 weeks according to protocol-defined criteria. Upon resolution of the event, successful surgical resection was done, although no adjuvant cemiplimab was given."
+   }
+  }
+ ]
+}

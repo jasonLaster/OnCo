@@ -1313,11 +1313,40 @@
       ],
       "assessment": "Trial safety assessment",
       "analysisSet": "safety"
+    },
+    {
+      "id": "chl-aethera-investigator-pfs-2015",
+      "cohort": "chl-aethera",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival by investigator assessment",
+      "population": "High risk of relapse or progression after autologous transplant",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "group": "Brentuximab vedotin",
+      "referenceGroup": "Placebo",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "estimate": 0.5,
+      "source": {
+        "section": "full-text",
+        "url": "https://doi.org/10.1016/s0140-6736(15)60165-9",
+        "location": "Figure 2B, investigator assessment",
+        "text": "HR 0·50, 95% CI 0·36–0·70"
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.7
+      },
+      "endpointDefinition": "Time from randomisation to investigator-assessed progression or death"
     }
   ],
   "30266774": [
     {
       "id": "chl-aethera-pfs",
+      "supersedes": "chl-aethera-investigator-pfs-2015",
+      "endpointDefinition": "Investigator-assessed progression or death (Figure 1A)",
       "kind": "relative-effect",
       "cohort": "chl-aethera",
       "population": "High risk of relapse or progression after autologous transplant",

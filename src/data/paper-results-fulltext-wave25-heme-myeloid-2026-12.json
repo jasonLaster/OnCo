@@ -1171,6 +1171,116 @@
         "location": "Table 2, treatment columns",
         "text": "Nilotinib 300 mg twice daily Nilotinib 400 mg twice daily Imatinib 400 mg once daily"
       }
+    },
+    {
+      "id": "cml-enestnd-300-pfs-hr-5y",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "cohort": "cml-enestnd",
+      "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Nilotinib 300 mg twice daily",
+      "referenceGroup": "Imatinib 400 mg once daily",
+      "estimate": 0.8883,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.498,
+        "upper": 1.5843
+      },
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "maturity": {
+        "note": "On-study follow-up includes events after discontinuation of core treatment."
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Nominal descriptive P values"
+      },
+      "hypothesisTest": {
+        "pValue": 0.6879,
+        "sidedness": "two-sided",
+        "test": "Log-rank stratified by Sokal risk"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4858585/",
+        "location": "Table 1, PFS on study, nilotinib 300 mg twice daily versus imatinib",
+        "text": "PFS events on study, n 22 11 24\nEstimated 5-year PFS on study, % (95% CI)a 92.2 (89.0–95.4) 95.8 (93.4–98.3) 91.0 (87.5–94.4)\nHR vs imatinib (95% CI)b 0.8883 (0.4980–1.5843) 0.4399 (0.2155–0.8981) —\nP vs imatinibc 0.6879 0.0204 —"
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Hazard ratios and 95% two-sided CIs were derived from a Cox model stratified by Sokal risk group; 95% CIs for Kaplan–Meier estimates were derived using the standard error calculated with Greenwood's formula."
+      },
+      "endpointDefinition": "Progression to accelerated phase or blast phase, or death from any cause",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "Sokal risk"
+        ]
+      }
+    },
+    {
+      "id": "cml-enestnd-400-pfs-hr-5y",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "cohort": "cml-enestnd",
+      "population": "Adults with newly diagnosed chronic-phase chronic myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "group": "Nilotinib 400 mg twice daily",
+      "referenceGroup": "Imatinib 400 mg once daily",
+      "estimate": 0.4399,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2155,
+        "upper": 0.8981
+      },
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 5,
+        "unit": "years"
+      },
+      "maturity": {
+        "note": "On-study follow-up includes events after discontinuation of core treatment."
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "Nominal descriptive P values"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0204,
+        "sidedness": "two-sided",
+        "test": "Log-rank stratified by Sokal risk"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4858585/",
+        "location": "Table 1, PFS on study, nilotinib 400 mg twice daily versus imatinib",
+        "text": "PFS events on study, n 22 11 24\nEstimated 5-year PFS on study, % (95% CI)a 92.2 (89.0–95.4) 95.8 (93.4–98.3) 91.0 (87.5–94.4)\nHR vs imatinib (95% CI)b 0.8883 (0.4980–1.5843) 0.4399 (0.2155–0.8981) —\nP vs imatinibc 0.6879 0.0204 —"
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Hazard ratios and 95% two-sided CIs were derived from a Cox model stratified by Sokal risk group; 95% CIs for Kaplan–Meier estimates were derived using the standard error calculated with Greenwood's formula."
+      },
+      "endpointDefinition": "Progression to accelerated phase or blast phase, or death from any cause",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "Sokal risk"
+        ]
+      }
     }
   ],
   "27211272": [

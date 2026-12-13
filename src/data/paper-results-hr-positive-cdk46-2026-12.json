@@ -1921,6 +1921,49 @@
    "context": {
     "text": "After a median follow-up of 42.8 months (92% complete), 308 events were confirmed."
    }
+  },
+  {
+   "id": "penelope-b-os-hr-itt-2021",
+   "cohort": "penelope-b-itt",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "Women with hormone receptor-positive, HER2-negative breast cancer without a pathological complete response after taxane-containing neoadjuvant chemotherapy and a CPS-EG score of 3 or more, or 2 with positive nodes at surgery",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "not-stated",
+   "group": "Palbociclib plus endocrine therapy",
+   "referenceGroup": "Placebo plus endocrine therapy",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "estimate": 0.87,
+   "source": {
+    "section": "full-text",
+    "url": "https://doi.org/10.1200/jco.20.03639",
+    "location": "Results, interim overall survival",
+    "text": "hazard ratio, 0.87 [95% CI, 0.61 to 1.23]; P = .420"
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.61,
+    "upper": 1.23
+   },
+   "analysis": "interim",
+   "maturity": {
+    "final": false,
+    "eventsObserved": 131
+   },
+   "context": {
+    "text": "an interim analysis for OS was performed with 131 deaths reported."
+   },
+   "hypothesisTest": {
+    "pValue": 0.42,
+    "relation": "equal"
+   },
+   "sourceConflict": {
+    "location": "Figure 3, overall survival, page 1525",
+    "text": "1.22",
+    "note": "The plot gives an upper confidence limit of 1.22. The results text gives 1.23."
+   }
   }
  ],
  "40139460": [
@@ -1928,6 +1971,7 @@
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "id": "penelope-b-os-hr-itt-2025",
+   "supersedes": "penelope-b-os-hr-itt-2021",
    "cohort": "penelope-b-itt",
    "timeOrigin": "not-stated",
    "endpoint": "Overall survival",

@@ -634,3 +634,204 @@ describe("red-team regressions", () => {
     expect(resistant.toPatientInput({ cancer: "nsclc" }).timeline.resistanceEvidence).toHaveLength(1);
   });
 });
+
+describe("primary-specific replay and patient-wide safety (v13)", () => {
+  it("isolates a new cancer while retaining the original stage and MMR on follow-up (v13-b01)", () => {
+    const events: CareEvent[] = [
+      { ...day("colon"), kind: "diagnosis", cancerId: "colorectal", stage: "IV",
+        biomarkers: { mismatchRepair: "deficient" }, facts: { phase: "metastatic-first-line", hepaticFunction: "mildly-impaired" } },
+      { ...day("sample"), kind: "specimen", site: "colon", specimen: "tissue", clone: "22C3",
+        findings: { her2Status: "amplified", pdl1Cps: "10-or-more" } },
+      { ...day("follow", "2025-01-20"), kind: "diagnosis", cancerId: "colorectal" },
+      { ...day("other", "2025-02-01"), kind: "diagnosis", cancerId: "penile", histology: "squamous" },
+    ];
+    const first = projectCareState(events, { ...feb, asOfKnown: "2025-01-31" }).toPatientInput({ cancer: "colorectal" });
+    expect(first.patient).toMatchObject({ clinicalStage: ["IV"], mismatchRepair: ["deficient"], specimenSource: ["tissue"] });
+    const second = projectCareState(events, feb).toPatientInput(first.patient);
+    expect(second.patient).toEqual({ cancer: "penile", penileHistology: ["squamous"], hepaticFunction: ["mildly-impaired"] });
+    expect(projectCareState(events, { ...feb, primaryId: "colorectal" }).toPatientInput(second.patient).patient).toEqual(first.patient);
+  });
+
+  it("keeps same-site primaries separate through a late corrected biopsy and linked treatment stop", () => {
+    const events: CareEvent[] = [
+      { ...day("dx"), primaryId: "a", kind: "diagnosis", cancerId: "rcc", stage: "IV", histology: "clear-cell" },
+      { ...day("start"), primaryId: "a", kind: "treatment-start", drugs: ["cisplatin"], line: 1 },
+      { ...day("other", "2025-02-01"), primaryId: "b", kind: "diagnosis", cancerId: "rcc" },
+      { ...day("sample", "2025-02-02"), primaryId: "a", kind: "specimen", site: "kidney", specimen: "tissue",
+        findings: { mismatchRepair: "proficient" } },
+      { ...day("revised", "2025-02-02", "2025-03-01"), supersedesEventId: "sample", kind: "specimen",
+        site: "kidney", specimen: "tissue", findings: { mismatchRepair: "deficient" } },
+      { ...day("stop", "2025-02-03"), kind: "treatment-stop", startEventId: "start", cumulativeDoseMgPerM2: 200, reason: "planned-completion" },
+      { ...day("relapse", "2025-02-12"), primaryId: "a", kind: "progression", sites: ["lung"], resistanceMutation: "synthetic-call" },
+    ];
+    const a = projectCareState(events, { ...march, primaryId: "a" });
+    const first = a.toPatientInput({ cancer: "rcc" });
+    expect(first.patient).toMatchObject({ clinicalStage: ["IV"], rccHistology: ["clear-cell"], mismatchRepair: ["deficient"] });
+    expect(first.priorLines).toEqual([{ drug: "cisplatin", line: 1, outcome: "completed" }]);
+    expect(a.progressions).toHaveLength(1);
+    const b = projectCareState(events, march);
+    const second = b.toPatientInput(first.patient);
+    expect(second.timeline.primaryId).toBe("b");
+    expect(second.patient).toEqual({ cancer: "rcc" });
+    expect(second.priorDrugs).toBeUndefined();
+    expect(second.atoms).toEqual({ priorCisplatinMgM2: 200 });
+    expect(second.timeline.resistanceEvidence).toEqual([]);
+    expect(b.progressions).toEqual([]);
+  });
+
+  it("withholds an unassigned biopsy between concurrent diagnoses while retaining the lab", () => {
+    const events: CareEvent[] = [
+      { ...day("left"), kind: "diagnosis", primaryId: "a", cancerId: "rcc" },
+      { ...day("right"), kind: "diagnosis", primaryId: "b", cancerId: "rcc" },
+      { ...day("sample"), kind: "specimen", site: "kidney", specimen: "tissue", findings: { mismatchRepair: "deficient" } },
+      crcl("lab", 25),
+    ];
+    for (const primaryId of ["a", "b"]) {
+      const input = projectCareState(events, { ...jan, primaryId }).toPatientInput({ cancer: "rcc" });
+      expect(input.patient.mismatchRepair).toBeUndefined();
+      expect(input.patient.specimenSource).toBeUndefined();
+      expect(input.timeline.timelineWarnings).toMatchObject([{ kind: "unassigned-primary", eventIds: ["sample"] }]);
+      expect(input.atoms.creatinineClearanceMlMin).toBe(25);
+    }
+  });
+
+  it("uses a shared explicit id for a revised diagnosis, never a coincident cancer name", () => {
+    const initial: CareEvent = { ...day("dx"), kind: "diagnosis", primaryId: "penile", cancerId: "colorectal",
+      stage: "IV", biomarkers: { mismatchRepair: "deficient" } };
+    const later: CareEvent = { ...day("later", "2025-02-01"), kind: "diagnosis", cancerId: "penile" };
+    expect(projectCareState([initial, later], feb).toPatientInput({ cancer: "penile" }).patient).toEqual({ cancer: "penile" });
+    const same = projectCareState([initial, { ...later, primaryId: initial.primaryId }], feb);
+    expect(same.toPatientInput({ cancer: "penile" }).patient).toMatchObject({ clinicalStage: ["IV"], mismatchRepair: ["deficient"] });
+  });
+
+  it("pairs simultaneous courses of the same drug by primary and rejects a contradictory stop", () => {
+    const events: CareEvent[] = [
+      { ...day("a"), kind: "treatment-start", primaryId: "left", drugs: ["cisplatin"] },
+      { ...day("b"), kind: "treatment-start", primaryId: "right", drugs: ["cisplatin"] },
+      { ...day("end"), kind: "treatment-stop", primaryId: "left", drugs: ["cisplatin"], reason: "planned-completion" },
+    ];
+    expect(projectCareState(events, { ...jan, primaryId: "right" }).toPatientInput({ cancer: "rcc" }).priorLines)
+      .toMatchObject([{ drug: "cisplatin", outcome: "ongoing" }]);
+    expect(projectCareState(events, jan).priorExposures).toMatchObject([{ primaryId: "left", startEventId: "a" }]);
+    expect(() => projectCareState([...events, { ...day("invalid"), kind: "treatment-stop", primaryId: "left",
+      startEventId: "b", reason: "planned-completion" }], jan)).toThrow(/different primary/);
+  });
+
+  it("keeps cumulative exposures, organ function, toxicities, medicines and reproductive context across primaries", () => {
+    const input = projectCareState([
+      { ...day("dx"), kind: "diagnosis", cancerId: "breast-cancer" },
+      { ...day("d"), kind: "treatment-stop", drugs: ["doxorubicin"], cumulativeDoseMgPerM2: 150, reason: "planned-completion" },
+      { ...day("b"), kind: "treatment-stop", drugs: ["bleomycin"], cumulativeDoseUnits: 100, reason: "planned-completion" },
+      { ...day("lu"), kind: "treatment-stop", drugs: ["pluvicto"], cyclesCompleted: 6, reason: "planned-completion" },
+      { ...day("field"), kind: "radiotherapy-field", site: "mediastinum", fractions: 1, totalGy: 2 },
+      { ...day("lung"), kind: "toxicity", toxicity: "ild", grade: 2, resolved: true },
+      { ...day("nerve"), kind: "toxicity", toxicity: "neuropathy", grade: 2 },
+      { ...day("preg"), kind: "comorbidity-or-context", context: "pregnancy", value: "pregnant" },
+      { ...day("contraception"), kind: "comorbidity-or-context", context: "contraception", value: "none" },
+      { ...day("med"), kind: "comorbidity-or-context", context: "comedication", drugId: "rifampin", value: "active" },
+      crcl("kidney", 25),
+      { ...day("echo"), kind: "observation", metric: "lvef", unit: "%", value: 40 },
+      { ...day("other", "2025-02-01"), kind: "diagnosis", cancerId: "nsclc" },
+    ], feb).toPatientInput({ cancer: "nsclc" });
+    expect(input.atoms).toMatchObject({
+      priorDoxorubicinMgM2: 150, priorBleomycinUnits: 100, priorLuPsmaCycles: 6, priorMediastinalRadiotherapyGy: 2,
+      creatinineClearanceMlMin: 25, lvefPercent: 40, interstitialLungDisease: "history", neuropathyGrade: 2, contraceptionStatus: "none",
+    });
+    expect(input.patient).toMatchObject({ pregnancyStatus: ["pregnant"], cyp3a4Comedication: ["strong-inducer"] });
+    expect(input.priorLines).toBeUndefined();
+  });
+
+  it("uses the latest platinum dose and first subsequent same-primary recurrence across lines (v13-b02)", () => {
+    const events: CareEvent[] = [
+      { ...day("dx"), kind: "diagnosis", primaryId: "a", cancerId: "urothelial" },
+      { ...day("old"), kind: "treatment-stop", drugs: ["oxaliplatin"], reason: "planned-completion" },
+      { ...day("first", "2025-01-10"), kind: "progression", sites: ["lung"] },
+      { ...day("other", "2025-01-11"), kind: "treatment-stop", drugs: ["paclitaxel"], reason: "planned-completion" },
+      { ...day("last", "2025-02-10"), kind: "treatment-stop", drugs: ["carboplatin"], lastDoseDate: "2025-01-31", reason: "planned-completion" },
+      { ...day("unrelated", "2025-02-12"), kind: "progression", primaryId: "b", sites: ["liver"] },
+      { ...day("relapse", "2025-02-28"), kind: "progression", sites: ["lung"] },
+      { ...day("later", "2025-04-01"), kind: "progression", sites: ["lung"] },
+    ];
+    const atoms = (asOfClinical: string) => projectCareState(events, { asOfClinical }).toPatientInput(uro.situation).atoms;
+    expect(atoms("2025-02-20").platinumFreeMonths).toBeUndefined();
+    expect(atoms("2025-04-01").platinumFreeMonths).toBe(1);
+    expect(atoms("2025-04-01").monthsSinceLastDose).toBeUndefined();
+    events.push({ ...day("restart", "2025-04-02"), kind: "treatment-start", drugs: ["cisplatin"] });
+    expect(atoms("2025-04-03").platinumFreeMonths).toBeUndefined();
+  });
+
+  it.each([449, 450])("requires a day-31 ECG repeat and carries only a non-reassuring QTc of %i ms (v13-b03)", value => {
+    const input = projectCareState([{ ...day("ecg"), kind: "observation", metric: "qtc", unit: "ms", value }], feb)
+      .toPatientInput({ cancer: "breast-cancer" });
+    expect(input.timeline.repeatRequired).toEqual(["qtc"]);
+    expect(input.timeline.staleObservations).toMatchObject([{ ageDays: 31, carriedForward: value === 450 }]);
+    expect(input.atoms.qtcMs).toBe(value === 450 ? 450 : undefined);
+    expect(contextSafetyFindings(["ribociclib"], input.patient, input).some(f =>
+      f.gate === "qtc-measured" && f.severity === "hold")).toBe(value === 450);
+  });
+
+  it("hands off a named pharmacist hold and clears it when one agent stops (v13-b04)", () => {
+    const events: CareEvent[] = [
+      { ...day("a"), kind: "comorbidity-or-context", context: "comedication", drugId: "itraconazole", value: "active" },
+      { ...day("b"), kind: "comorbidity-or-context", context: "comedication", drugId: "rifampin", value: "active" },
+      { ...day("off", "2025-02-01"), kind: "comorbidity-or-context", context: "comedication", drugId: "itraconazole", value: "stopped" },
+    ];
+    const both = projectCareState(events, jan).toPatientInput({ cancer: "nsclc" });
+    expect(both.safetyHolds).toMatchObject([{
+      kind: "comedication-conflict", severity: "hold", dimension: "cyp3a4Comedication",
+      eventIds: ["a", "b"], drugs: ["itraconazole", "rifampin"], detail: expect.stringMatching(/CYP3A4-sensitive.*pharmacist/),
+    }]);
+    expect(both.timeline.comedicationConflicts).toEqual(both.safetyHolds);
+    expect(both.atoms.cyp3a4ComedicationConflict).toBe("hold");
+    const single = projectCareState(events, feb).toPatientInput({ cancer: "nsclc" });
+    expect(single.safetyHolds).toEqual([]);
+    expect(single.atoms.cyp3a4ComedicationConflict).toBeUndefined();
+    expect(single.patient.cyp3a4Comedication).toEqual(["strong-inducer"]);
+    expect(single.patient.pgpComedication).toBeUndefined();
+    const delta = diffCareVisits(events, jan, feb, model("metastatic-nsclc-1l-decision"), g);
+    expect(delta.beforeTimeline.safetyHolds).toEqual(both.safetyHolds);
+    expect(delta.afterTimeline.safetyHolds).toEqual([]);
+  });
+
+  it.each([2, 3, 4])("retains grade %i checkpoint myocarditis after resolution and a second diagnosis", grade => {
+    const input = projectCareState([
+      { ...day("dx"), kind: "diagnosis", cancerId: "nsclc" },
+      { ...day("heart"), kind: "toxicity", toxicity: "myocarditis", grade, organ: "heart", causality: "pembrolizumab", resolved: true },
+      { ...day("other", "2025-02-01"), kind: "diagnosis", cancerId: "rcc" },
+    ], feb).toPatientInput({ cancer: "rcc" });
+    expect(input.timeline.toxicityHistory).toMatchObject([{ organ: "heart", causality: "pembrolizumab", grade, resolved: true }]);
+    expect(input.atoms.priorCheckpointMyocarditisGrade).toBe(grade);
+    expect(input.safetyHolds).toMatchObject([{
+      kind: "checkpoint-rechallenge", eventIds: ["heart"], detail: expect.stringContaining("permanent discontinuation"),
+    }]);
+  });
+
+  it("retains severe immune toxicity without inferring checkpoint causality from an unrelated event", () => {
+    const input = projectCareState([
+      { ...day("colitis"), kind: "toxicity", toxicity: "colitis", grade: 3, immuneRelated: true, organ: "bowel" },
+      { ...day("skin"), kind: "toxicity", toxicity: "rash", grade: 3, immuneRelated: false },
+      { ...day("mild"), kind: "toxicity", toxicity: "checkpoint-myocarditis", grade: 1 },
+    ], jan).toPatientInput({ cancer: "nsclc" });
+    expect(input.safetyHolds).toMatchObject([{ kind: "checkpoint-rechallenge", eventIds: ["colitis"] }]);
+    expect(input.atoms.priorCheckpointMyocarditisGrade).toBeUndefined();
+  });
+
+  it("times cardiac and reproductive counselling from the last trastuzumab dose, excluding ADCs and later lines", () => {
+    const events: CareEvent[] = [
+      { ...day("dx", "2024-01-01"), kind: "diagnosis", cancerId: "breast-cancer" },
+      { ...day("old", "2024-03-01"), kind: "treatment-stop", drugs: ["trastuzumab"], reason: "planned-completion" },
+      { ...day("last", "2025-02-15"), kind: "treatment-stop", drugs: ["trastuzumab"], lastDoseDate: "2025-01-31", reason: "planned-completion" },
+      { ...day("adc", "2025-05-10"), kind: "treatment-stop", drugs: ["trastuzumab-deruxtecan"], reason: "planned-completion" },
+      { ...day("other", "2025-06-01"), kind: "diagnosis", cancerId: "dlbcl" },
+    ];
+    const input = (asOfClinical: string) => projectCareState(events, { asOfClinical }).toPatientInput({ cancer: "dlbcl" });
+    const within = input("2025-08-30");
+    expect(within.atoms.monthsSinceLastTrastuzumab).toBe(6);
+    expect(within.timeline.clinicalFlags).toMatchObject([{
+      kind: "trastuzumab-washout", eventIds: ["last"], detail: expect.stringMatching(/cardiac.*anthracyclines.*contraception.*7 months/),
+    }]);
+    expect(input("2025-08-31").timeline.monthsSinceLastTrastuzumab).toBe(7);
+    expect(input("2025-08-31").timeline.clinicalFlags).toEqual([]);
+    expect(projectCareState(events.filter(e => e.id === "adc"), { asOfClinical: "2025-06-01" }).monthsSinceLastTrastuzumab).toBeUndefined();
+  });
+});

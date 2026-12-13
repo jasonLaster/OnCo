@@ -9,7 +9,9 @@ import { HER2_DIMENSIONS, resolveHer2Reflex, type DecisionModel } from "./decisi
 import {
   drugClassesOf, EITHER_OR_STRATEGIES, payloadClassOf, STRATEGY_COMPONENTS, type PriorLine,
 } from "./intervention";
-import { ANTHRACYCLINES, ASSAY_NEGATIVE_VALUES, REGIMEN_COMPONENTS, type SafetyAlert } from "./patient-safety";
+import {
+  ANTHRACYCLINES, ASSAY_NEGATIVE_VALUES, CHECKPOINT_INHIBITORS, LU_PSMA, qtcBarsStart, REGIMEN_COMPONENTS, type SafetyAlert,
+} from "./patient-safety";
 import { gradeClaim } from "./reasoner";
 import { RADIOTHERAPY_WORDS, radiotherapyPregnancyAlerts } from "./reproductive-safety";
 import { DIMENSIONS, SituationSchema, type Dimension, type Situation } from "./situation";
@@ -27,54 +29,56 @@ const facts = z.record(text, text).refine(entries => Object.entries(entries).eve
   Object.hasOwn(DIMENSIONS, key) && (DIMENSIONS[key as Dimension] as readonly string[]).includes(value)),
   "Use a named Situation dimension and one of its values");
 const base = { id: text, effectiveAt: date, knownAt: date, supersedesEventId: text.optional() };
+const primary = { primaryId: text.optional() };
 const specimen = z.enum(["tissue", "plasma-ctdna"]);
 const assay = { assay: text.optional(), clone: text.optional(), method: text.optional() };
 const stopReason = z.enum(["progression", "intolerance", "planned-completion", "patient-preference", "other"]);
 
 export const CareEventSchema = z.discriminatedUnion("kind", [
   z.strictObject({
-    ...base, kind: z.literal("observation"), metric: text, value: z.number().nonnegative(), unit: text,
+    ...base, ...primary, kind: z.literal("observation"), metric: text, value: z.number().nonnegative(), unit: text,
     categorical: text.optional(), specimen: specimen.optional(), ...assay,
   }),
   z.strictObject({
-    ...base, kind: z.literal("diagnosis"), cancerId: drugId, stage: z.enum(DIMENSIONS.clinicalStage).optional(),
+    ...base, ...primary, kind: z.literal("diagnosis"), cancerId: drugId, stage: z.enum(DIMENSIONS.clinicalStage).optional(),
     histology: text.optional(), facts: facts.optional(), biomarkers: facts.optional(),
   }),
   z.strictObject({
-    ...base, kind: z.literal("specimen"), specimen, site: text, ...assay, findings: facts,
+    ...base, ...primary, kind: z.literal("specimen"), specimen, site: text, ...assay, findings: facts,
     equivocal: z.boolean().optional(), reflexStatus: z.enum(["pending", "complete"]).optional(),
   }),
   z.strictObject({
-    ...base, kind: z.literal("treatment-start"), regimenId: drugId.optional(), drugs: drugs.optional(),
+    ...base, ...primary, kind: z.literal("treatment-start"), regimenId: drugId.optional(), drugs: drugs.optional(),
     line: count.positive().optional(), intent: text.optional(), plannedCycles: count.positive().optional(),
     dosePerCycleMgPerM2: amount.optional(), dosePerCycleUnits: amount.optional(),
     /** The prescriber confirmed a per-cycle dose that the entry check would otherwise question. */
     doseConfirmed: z.boolean().optional(),
   }).refine(e => e.regimenId || e.drugs, "A course needs a regimen or drugs"),
   z.strictObject({
-    ...base, kind: z.literal("treatment-stop"), startEventId: text.optional(), drugs: drugs.optional(),
+    ...base, ...primary, kind: z.literal("treatment-stop"), startEventId: text.optional(), drugs: drugs.optional(),
     reason: stopReason, cyclesCompleted: count.optional(), cumulativeDoseMgPerM2: amount.optional(),
     cumulativeDoseUnits: amount.optional(), lastDoseDate: date.optional(),
   }).refine(e => e.startEventId || e.drugs, "A stop needs a startEventId or drugs")
     .refine(e => !e.lastDoseDate || e.lastDoseDate <= e.effectiveAt, "Last dose follows stop"),
   z.strictObject({
-    ...base, kind: z.literal("response"), response: z.enum(["pcr", "residual", "cr", "pr", "sd"]), facts: facts.optional(),
+    ...base, ...primary, kind: z.literal("response"), response: z.enum(["pcr", "residual", "cr", "pr", "sd"]), facts: facts.optional(),
   }),
   z.strictObject({
-    ...base, kind: z.literal("progression"), sites: z.array(text).min(1), resistanceMutation: text.optional(), facts: facts.optional(),
+    ...base, ...primary, kind: z.literal("progression"), sites: z.array(text).min(1), resistanceMutation: text.optional(), facts: facts.optional(),
   }),
   z.strictObject({
-    ...base, kind: z.literal("toxicity"), toxicity: text, grade: count.max(5), resolved: z.boolean().optional(),
+    ...base, ...primary, kind: z.literal("toxicity"), toxicity: text, grade: count.max(5), resolved: z.boolean().optional(),
+    organ: text.optional(), causality: text.optional(), drugId: drugId.optional(), immuneRelated: z.boolean().optional(),
   }),
   z.strictObject({
-    ...base, kind: z.literal("procedure"), procedure: text, margins: text.optional(), nodes: count.optional(), facts: facts.optional(),
+    ...base, ...primary, kind: z.literal("procedure"), procedure: text, margins: text.optional(), nodes: count.optional(), facts: facts.optional(),
   }),
   z.strictObject({
-    ...base, kind: z.literal("radiotherapy-field"), site: text, totalGy: dose, fractions: count.positive(), endDate: date.optional(),
+    ...base, ...primary, kind: z.literal("radiotherapy-field"), site: text, totalGy: dose, fractions: count.positive(), endDate: date.optional(),
   }).refine(e => !e.endDate || e.endDate >= e.effectiveAt, "Radiotherapy ends before it starts"),
   z.strictObject({
     ...base, kind: z.literal("comorbidity-or-context"),
-    context: z.enum(["pregnancy", "anticoagulation", "hbv", "autoimmune", "varices", "comedication"]),
+    context: z.enum(["pregnancy", "contraception", "anticoagulation", "hbv", "autoimmune", "varices", "comedication"]),
     value: text, drugId: drugId.optional(), drugClass: text.optional(),
   }),
   z.strictObject({ ...base, kind: z.literal("retraction"), supersedesEventId: text, reason: text }),
@@ -83,6 +87,8 @@ export type CareEvent = z.infer<typeof CareEventSchema>;
 type EventOf<K extends CareEvent["kind"]> = Extract<CareEvent, { kind: K }>;
 const querySchema = z.strictObject({
   asOfClinical: date, asOfKnown: date.optional(),
+  /** Defaults to the latest visible diagnosis. Legacy diagnoses use their cancer id. */
+  ...primary,
   /** One window for every reading, in place of the per-metric defaults. */
   staleObservationDays: count.optional(),
   /** Windows by metric (`crcl`, `anc`, `lvef`, `pregnancy` ...), which win over both. */
@@ -185,14 +191,84 @@ function visibleHeads(h: History, q: Query) {
   }).sort(eventOrder);
 }
 
+// A dimension shared by many cancers (stage, MMR, etc.) is not necessarily a fact about the person.
+// Only these categorical facts may cross primaries, even when recorded inside a diagnosis or biopsy.
+const patientDimensions = new Set<string>([
+  "ageBand", "performanceStatus", "treatmentFitness", "fertilityGoal", "menopausalStatus", "pregnancyStatus",
+  "renalFunction", "hepaticFunction", "childPugh", "cardiacFunction", "baselineQtc", "anc", "platelets",
+  "baselineNeuropathy", "priorIld", "immuneHistory", "hbvStatus", "varicesBleedingRisk", "bleedingRisk",
+  "dpydStatus", "ugt1a1Genotype", "anticoagulation", "acidReducer", "pgpComedication", "cyp3a4Comedication",
+  "cyp2d6Comedication", "cyp2c8Comedication", "cyp1a2Comedication",
+] satisfies Dimension[]);
+const patientMetrics = new Set([
+  ...patientDimensions, "anc", "platelets", "crcl", "egfr", "bilirubin", "qtc", "ecog", "weight", "lvef", "pregnancy",
+]);
+
+/** Resolve ownership only after both clocks and corrections. A correction can omit an inherited primary id.
+ * Legacy histories follow the diagnosis in effect on the event date (including same-day staging).
+ * A named specimen or later progression never changes the default diagnosis under review. */
+function primaryScope(h: History, events: CareEvent[], q: Query) {
+  const owner = new Map<string, string>();
+  for (const event of events) {
+    let version: CareEvent | undefined = event;
+    while (version) {
+      if ("primaryId" in version && version.primaryId) {
+        owner.set(event.id, version.primaryId);
+        break;
+      }
+      version = version.supersedesEventId ? h.index.get(version.supersedesEventId) : undefined;
+    }
+  }
+  const diagnoses = events.filter(e => e.kind === "diagnosis");
+  const byCancer = new Map<string, string>();
+  // A date with more than one primary cannot assign a biopsy by event sort order.
+  const byDate = new Map<string, string | undefined>();
+  for (const dx of diagnoses) {
+    let id = owner.get(dx.id) ?? byCancer.get(dx.cancerId);
+    if (!id) {
+      // An explicit identifier for another cancer must not collide with an inferred one.
+      id = dx.cancerId;
+      while (diagnoses.some(other => other.cancerId !== dx.cancerId && owner.get(other.id) === id)) id = "implicit:" + id;
+    }
+    const conflict = byDate.has(dx.effectiveAt) && byDate.get(dx.effectiveAt) !== id;
+    byDate.set(dx.effectiveAt, conflict ? undefined : id);
+    byCancer.set(dx.cancerId, id);
+    owner.set(dx.id, id);
+  }
+  const ids = [...new Set(owner.values())];
+  const latest = diagnoses.at(-1);
+  const primaryId = q.primaryId ?? (latest ? owner.get(latest.id) : ids.at(-1));
+  const unassigned: string[] = [];
+  let i = 0;
+  for (const e of events) {
+    if (owner.has(e.id)) continue;
+    while (i < diagnoses.length && diagnoses[i].effectiveAt <= e.effectiveAt) i++;
+    const current = diagnoses[i - 1] ?? diagnoses[0];
+    const inferred = current ? byDate.get(current.effectiveAt) : ids.length === 1 ? ids[0] : undefined;
+    if (inferred) owner.set(e.id, inferred);
+    else if (ids.length > 1 && e.kind !== "comorbidity-or-context" && e.kind !== "toxicity" && e.kind !== "radiotherapy-field" &&
+        !(e.kind === "observation" && patientMetrics.has(e.metric)) && !(e.kind === "treatment-stop" && e.startEventId))
+      unassigned.push(e.id);
+  }
+  const belongs = (e: CareEvent) => owner.get(e.id) === primaryId;
+  const diagnosis = diagnoses.filter(belongs).at(-1);
+  // A base Situation has no episode id. Do not import one tumour's defaults into another of the same type.
+  const ambiguousBase = diagnosis ? diagnoses.some(d => !belongs(d) && d.cancerId === diagnosis.cancerId) : ids.length > 0;
+  return { owner, primaryId, belongs, diagnosis, ambiguousBase, unassigned };
+}
+
 type Start = EventOf<"treatment-start">;
 type Stop = EventOf<"treatment-stop">;
-type Course = { drug: string; start?: Start; stop?: Stop };
+type Course = { primaryId?: string; drug: string; start?: Start; stop?: Stop };
 type Severity = "warning" | "hold" | "contraindicated";
 /** Something in the record itself to check: not a verdict on any option. */
 export type TimelineWarning = {
-  kind: "suppressed-stop" | "implausible-dose" | "overlapping-same-class" | "comedication-conflict";
+  kind: "unassigned-primary" | "suppressed-stop" | "implausible-dose" | "overlapping-same-class" | "comedication-conflict";
   severity: Severity; eventIds: string[]; drugs?: string[]; detail: string; basis?: string;
+};
+
+type ComedicationConflict = TimelineWarning & {
+  kind: "comedication-conflict"; severity: "hold"; dimension: string; drugs: string[]; values: string[];
 };
 
 function components(start: Start) {
@@ -208,8 +284,12 @@ function components(start: Start) {
   return expanded.map(d => d!);
 }
 
-function courses(events: CareEvent[], roots: Map<string, string>, retracted: ReadonlySet<string>, warnings: TimelineWarning[]) {
-  const rows: Course[] = events.flatMap(e => e.kind === "treatment-start" ? components(e).map(drug => ({ drug, start: e })) : []);
+function courses(
+  events: CareEvent[], roots: Map<string, string>, retracted: ReadonlySet<string>, warnings: TimelineWarning[],
+  owner: ReadonlyMap<string, string>,
+) {
+  const rows: Course[] = events.flatMap(e => e.kind === "treatment-start"
+    ? components(e).map(drug => ({ drug, start: e, primaryId: owner.get(e.id) })) : []);
   for (const stop of events) {
     if (stop.kind !== "treatment-stop") continue;
     const startRoot = stop.startEventId && roots.get(stop.startEventId);
@@ -222,7 +302,7 @@ function courses(events: CareEvent[], roots: Map<string, string>, retracted: Rea
       continue;
     }
     const available = rows.filter(c => c.start && !c.stop && c.start.effectiveAt <= stop.effectiveAt &&
-      (!startRoot || roots.get(c.start.id) === startRoot));
+      (startRoot ? roots.get(c.start.id) === startRoot : c.primaryId === owner.get(stop.id)));
     // A delayed start cannot supply hidden drug names.
     if (startRoot && !available.length) {
       if (rows.some(c => c.start && roots.get(c.start.id) === startRoot))
@@ -234,8 +314,9 @@ function courses(events: CareEvent[], roots: Map<string, string>, retracted: Rea
       if (matches.length > 1) throw new Error(`Ambiguous stop at ${stop.id}, specify startEventId`);
       if (stop.startEventId && available.length && !matches.length) throw new Error(`Drug outside course at ${stop.id}`);
       const row = matches[0];
-      if (!row) rows.push({ drug, stop });
+      if (!row) rows.push({ drug, stop, primaryId: owner.get(stop.id) });
       else {
+        if (stop.primaryId && row.primaryId !== stop.primaryId) throw new Error(`Stop names a different primary at ${stop.id}`);
         if (stop.lastDoseDate && stop.lastDoseDate < row.start!.effectiveAt) throw new Error(`Dose before start at ${stop.id}`);
         row.stop = stop;
       }
@@ -284,7 +365,7 @@ export type AnthracyclineEquivalent = {
 
 function exposures(rows: Course[], at: string) {
   const totals = new Map<string, DoseTotal>();
-  const priorExposures = rows.flatMap(({ drug, start, stop }) => {
+  const priorExposures = rows.flatMap(({ drug, start, stop, primaryId }) => {
     if (!stop) return [];
     const read = (value: z.infer<typeof amount> | undefined, course: Start | Stop) => {
       if (typeof value !== "number") return value?.[drug];
@@ -316,7 +397,7 @@ function exposures(rows: Course[], at: string) {
     if (ANTHRACYCLINES.includes(drug) || drug === "pegylated-liposomal-doxorubicin") classes.push("anthracycline");
     if (drug === "mitoxantrone") classes.push("anthracenedione");
     return [{
-      drug, classes, payload: payloadClassOf(drug), startEventId: start?.id, stopEventId: stop.id,
+      drug, primaryId, classes, payload: payloadClassOf(drug), startEventId: start?.id, stopEventId: stop.id,
       line: start?.line, stopReason: stop.reason, classExhausted: stop.reason === "progression",
       lastDoseDate, treatmentFreeIntervalDays: days(lastDoseDate, at), treatmentFreeIntervalMonths: months(lastDoseDate, at),
       dose: value ?? "unknown" as const, unit,
@@ -386,7 +467,7 @@ export type StaleObservation = {
 /**
  * Whether a reading falls outside the range that reassures, at the edges of the bands this module and the safety
  * gates already read: creatinine clearance and eGFR below 60, LVEF below 50%, neutrophils below 1500 and platelets
- * below 150 000 per µL, ECOG 2 or worse, a QTc above 450 ms (the lowest start limit among the QT gates), bilirubin above
+ * below 150 000 per µL, ECOG 2 or worse, a QTc of at least 450 ms (Kisqali start gate), bilirubin above
  * the upper limit of normal, Child-Pugh B or C. Undefined where the reading cannot be judged without its own
  * reference range.
  */
@@ -395,7 +476,7 @@ function outsideReassuringRange({ metric, value: n, unit, categorical }: Observa
   switch (metric) {
     case "crcl": case "egfr": return n < 60;
     case "lvef": return n < 50;
-    case "qtc": return n > 450;
+    case "qtc": return qtcBarsStart("ribociclib", n);
     case "anc": return perUl < 1500;
     case "platelets": return perUl < 150_000;
     case "ecog": return n >= 2;
@@ -409,13 +490,14 @@ function outsideReassuringRange({ metric, value: n, unit, categorical }: Observa
 }
 
 // Never let a tie-break on id or report time choose a side in an unresolved disagreement.
-function measurements(events: CareEvent[], q: Query) {
+function measurements(events: CareEvent[], q: Query, belongs: (e: CareEvent) => boolean) {
   const byMetric = new Map<string, Reading[]>();
   const conflictingObservations: Conflict[] = [];
   const nonInformativeResults: NonInformativeResult[] = [];
   const latest = new Map<string, LatestObservation>();
   const currentFacts = new Map<string, string | undefined>();
   function add(metric: string, event: CareEvent, value: string, pending = false, negativePlasma = false) {
+    if (!belongs(event) && !(event.kind === "observation" ? patientMetrics.has(metric) : patientDimensions.has(metric))) return;
     const group = byMetric.get(metric) ?? [];
     // A tumour that sheds little DNA reads negative in plasma whatever it carries. A later negative plasma result
     // never unsets an earlier definitive one; it is recorded as uninformative instead.
@@ -579,14 +661,47 @@ function radiotherapyId(site: string) {
 const DOXORUBICIN_DOSE_BASIS = "The doxorubicin US label (DailyMed set id 00634b2b-4e48-4178-8877-28582af894ad, section 2.2, read 2026-12-12) gives 60 to 75 mg/m² every 21 days as a single agent and 40 to 75 mg/m² every 21 to 28 days in combination.";
 
 export type ClinicalFlag = {
-  kind: "anthracycline-after-mediastinal-radiotherapy" | "radiotherapy-in-pregnancy";
+  kind: "anthracycline-after-mediastinal-radiotherapy" | "radiotherapy-in-pregnancy"
+    | "checkpoint-rechallenge" | "trastuzumab-washout";
   severity: Severity; eventIds: string[]; detail: string; basis: string;
 };
+
+const KEYTRUDA_BASIS = "KEYTRUDA US prescribing information, dosage modifications for adverse reactions (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287).";
+const HERCEPTIN_BASIS = "Herceptin US prescribing information, sections 7 and 8.3 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2).";
+
+// Keep the recorded attribution. A preceding treatment alone does not establish causality, and
+// resolution of symptoms does not erase an earlier grade or authorise rechallenge.
+function checkpointFlags(history: EventOf<"toxicity">[], atoms: Atoms): ClinicalFlag[] {
+  const flags: ClinicalFlag[] = [];
+  for (const e of history) {
+    const name = e.toxicity.toLowerCase();
+    const myocarditis = /^(?:(?:checkpoint|immune-mediated|immune-related)-)?myocarditis$/.test(name);
+    const cause = e.causality?.toLowerCase();
+    const immune = e.immuneRelated ?? (
+      CHECKPOINT_INHIBITORS.includes(e.drugId ?? "") || CHECKPOINT_INHIBITORS.includes(cause ?? "") ||
+      ["checkpoint", "checkpoint-inhibitor", "immune-mediated", "immune-related"].includes(cause ?? "") ||
+      /^(checkpoint|immune-mediated|immune-related)-/.test(name)
+    );
+    if (e.grade < 2 || e.immuneRelated === false || (!myocarditis && !(immune && e.grade >= 3))) continue;
+    if (immune && myocarditis) {
+      atoms.priorCheckpointMyocarditisGrade = Math.max(Number(atoms.priorCheckpointMyocarditisGrade ?? 0), e.grade);
+    }
+    const attribution = [e.drugId, e.causality].filter(Boolean).join(", ");
+    flags.push({
+      kind: "checkpoint-rechallenge", severity: "hold", eventIds: [e.id], basis: KEYTRUDA_BASIS,
+      detail: `Grade ${e.grade} ${e.toxicity}${attribution ? " (" + attribution + ")" : ""}. Review causality and the drug label before any checkpoint rechallenge. ` +
+        (myocarditis || e.grade === 4
+          ? "The pembrolizumab label calls for permanent discontinuation for grade 2–4 immune-mediated myocarditis or a life-threatening grade 4 immune-mediated reaction."
+          : "Check organ-specific criteria for permanent discontinuation, including whether a severe immune reaction recurred and needed systemic immunosuppression."),
+    });
+  }
+  return flags;
+}
 
 const outcomes = { progression: "progressed", intolerance: "intolerant", "planned-completion": "completed" } as const;
 function treatmentInput(
   events: CareEvent[], rows: Course[], { priorExposures, cumulativeDoses, anthracyclineEquivalent }: ReturnType<typeof exposures>,
-  atoms: Atoms, doseFloors: string[], mediastinal: boolean,
+  atoms: Atoms, doseFloors: string[], mediastinal: boolean, primaryId: string | undefined,
 ): BoardOptions {
   if (!rows.length) return { atoms }; // An empty log does not establish treatment-naive status.
   // A known part of a total is a floor under it. Read it where it already reaches the review dose, and, after
@@ -609,26 +724,44 @@ function treatmentInput(
   read("priorCisplatinMgM2", cumulativeDoses.cisplatin, CISPLATIN_CUMULATIVE_REVIEW_MG_M2);
   const bleomycin = cumulativeDoses.bleomycin;
   if (bleomycin && !bleomycin.hasUnknownCourses) atoms.priorBleomycinUnits = bleomycin.knownTotal;
-  const priorDrugs = [...new Set(rows.map(c => c.drug))];
+  const lu = [...new Set(rows.filter(r => LU_PSMA.includes(r.drug)).map(r => r.stop))];
+  const cycles = lu.reduce((sum, stop) => sum + (stop?.cyclesCompleted ?? 0), 0);
+  if (lu.length && lu.every(stop => stop?.cyclesCompleted !== undefined)) atoms.priorLuPsmaCycles = cycles;
+  else if (cycles > 0) {
+    atoms.priorLuPsmaCycles = cycles;
+    doseFloors.push("priorLuPsmaCycles");
+  }
+
+  // The board uses lines as eligibility prerequisites. Only lifetime dose calculations above span primaries.
+  const lines = rows.filter(r => r.primaryId === primaryId);
+  if (!lines.length) return { atoms };
+  const priorDrugs = [...new Set(lines.map(c => c.drug))];
   const priorLines: PriorLine[] = [];
-  for (const { drug, start, stop } of rows) {
+  for (const { drug, start, stop } of lines) {
     if (stop?.reason === "patient-preference" || stop?.reason === "other") continue;
     priorLines.push({ drug, line: start?.line, outcome: stop ? outcomes[stop.reason] : "ongoing" });
   }
   const options: BoardOptions = { atoms, priorDrugs };
   // There is no "unknown outcome" PriorLine. Do not relabel a stopped course as ongoing or completed.
   if (priorLines.length) options.priorLines = priorLines;
-  // The existing board describes these intervals as time to recurrence. Never turn elapsed
-  // time at a routine visit into a relapse, or attribute one course's interval to another.
-  const lastDates = new Set(priorExposures.map(e => e.lastDoseDate));
-  if (priorExposures.length === rows.length && lastDates.size === 1) {
-    const last = priorExposures[0].lastDoseDate;
-    const progression = events.find(e => e.kind === "progression" && e.effectiveAt >= last);
-    if (priorExposures.every(e => e.classExhausted)) options.treatmentFreeInterval = "on-treatment";
+  const completed = priorExposures.filter(e => e.primaryId === primaryId);
+  const recurrence = (last: string) => events.find(e => e.kind === "progression" && e.effectiveAt >= last);
+  const platinum = completed.filter(e => e.classes.includes("platinum"));
+  const lastPlatinum = platinum.map(e => e.lastDoseDate).sort().at(-1);
+  if (lastPlatinum && !lines.some(r => !r.stop && drugClassesOf(r.drug).includes("platinum")) &&
+      !platinum.some(e => e.lastDoseDate === lastPlatinum && e.classExhausted)) {
+    const relapse = recurrence(lastPlatinum);
+    if (relapse) atoms.platinumFreeMonths = months(lastPlatinum, relapse.effectiveAt);
+  }
+  // The board applies the unqualified interval to every prior line. Keep it unset for mixed dates.
+  const lastDates = new Set(completed.map(e => e.lastDoseDate));
+  if (completed.length === lines.length && lastDates.size === 1) {
+    const last = completed[0].lastDoseDate;
+    const progression = recurrence(last);
+    if (completed.every(e => e.classExhausted)) options.treatmentFreeInterval = "on-treatment";
     else if (progression) {
       const interval = months(last, progression.effectiveAt);
       atoms.monthsSinceLastDose = interval;
-      if (priorExposures.some(e => e.classes.includes("platinum"))) atoms.platinumFreeMonths = interval;
       options.treatmentFreeInterval = interval < 12 ? "under-12-months" : "12-months-or-more";
     }
   }
@@ -641,9 +774,20 @@ function project(h: History, q: Query, heads: CareEvent[]) {
   const events = resolved.flatMap(([, content]) => content && content.effectiveAt <= q.asOfClinical ? [content] : [])
     .sort(eventOrder);
   const timelineWarnings: TimelineWarning[] = [];
-  const rows = courses(events, h.roots, retracted, timelineWarnings);
+  const { owner, primaryId, belongs, diagnosis, ambiguousBase, unassigned } = primaryScope(h, events, q);
+  if (unassigned.length) timelineWarnings.push({
+    kind: "unassigned-primary", severity: "warning", eventIds: unassigned,
+    detail: "Several primaries are possible. Specify a primary id before using these events as tumour-specific evidence.",
+  });
+  const primaryEvents = events.filter(belongs);
+  const toxicityHistory = events.filter(e => e.kind === "toxicity");
+  const rows = courses(events, h.roots, retracted, timelineWarnings, owner);
   const exposure = exposures(rows, q.asOfClinical);
-  const { latestObservations, conflictingObservations, nonInformativeResults, currentFacts } = measurements(events, q);
+  const { latestObservations, conflictingObservations, nonInformativeResults, currentFacts } = measurements(events, q, belongs);
+  const trastuzumab = exposure.priorExposures.filter(e => e.drug === "trastuzumab")
+    .sort((a, b) => a.lastDoseDate.localeCompare(b.lastDoseDate)).at(-1);
+  const monthsSinceLastTrastuzumab = rows.some(r => r.drug === "trastuzumab" && !r.stop)
+    ? undefined : trastuzumab?.treatmentFreeIntervalMonths;
 
   const medicines = new Map<string, EventOf<"comorbidity-or-context">>();
   for (const e of events) {
@@ -659,29 +803,33 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     ...[...medicines.values()].flatMap(e => e.drugId ? [e.drugId] : []),
   ])].sort();
   // What the active comedications mean for the safety screens. Values on one dimension are kept together.
-  const comedicationFacts = new Map<string, { values: Set<string>; eventIds: string[] }>();
+  const comedicationFacts = new Map<string, { values: Set<string>; agents: Map<string, string> }>();
   for (const e of medicines.values()) {
     const named = [
       ...(e.drugClass && Object.hasOwn(DIMENSIONS, e.drugClass) ? [[e.drugClass, e.value] as const] : []),
       ...(e.drugId ? COMEDICATION_FACTS[e.drugId] ?? [] : []),
     ];
     for (const [dimension, value] of named) {
-      const entry = comedicationFacts.get(dimension) ?? { values: new Set<string>(), eventIds: [] };
+      const entry = comedicationFacts.get(dimension) ?? { values: new Set<string>(), agents: new Map<string, string>() };
       entry.values.add(value);
-      entry.eventIds.push(e.id);
+      entry.agents.set(e.id, e.drugId ?? dimension);
       comedicationFacts.set(dimension, entry);
     }
   }
+  const comedicationConflicts: ComedicationConflict[] = [];
   for (const [dimension, entry] of comedicationFacts) {
     if (entry.values.size > 1) entry.values.delete("none");
     // The screens act on a fact only when every stated value agrees, so two different exposures would silence both.
     if (entry.values.size > 1) {
-      timelineWarnings.push({
-        kind: "comedication-conflict", severity: "hold", eventIds: entry.eventIds,
-        detail: `the active medicines give ${[...entry.values].join(" and ")} on ${dimension}: the interaction screens cannot read two at once, so a pharmacist reviews the whole medicine list before treatment starts`,
+      const drugs = [...entry.agents.values()], values = [...entry.values];
+      const target = dimension === "cyp3a4Comedication" ? "CYP3A4-sensitive therapies" : "affected therapies";
+      comedicationConflicts.push({
+        kind: "comedication-conflict", severity: "hold", dimension, drugs, values, eventIds: [...entry.agents.keys()],
+        detail: `${drugs.join(" and ")} give ${values.join(" and ")} on ${dimension}. Hold ${target} for pharmacist review of the full medicine list.`,
       });
     }
   }
+  timelineWarnings.push(...comedicationConflicts);
 
   // An active course of two inhibitors of one class is usually a missing stop.
   const running = rows.filter(c => c.start && !c.stop);
@@ -743,17 +891,19 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     });
   }
   const repeatRequired = staleObservations.map(s => s.metric).sort();
-  const resistanceEvidence = events.flatMap(e => e.kind === "progression" && e.resistanceMutation
+  const resistanceEvidence = primaryEvents.flatMap(e => e.kind === "progression" && e.resistanceMutation
     ? [{ eventId: e.id, effectiveAt: e.effectiveAt, mutation: e.resistanceMutation, sites: e.sites }] : []);
 
   function toPatientInput(baseSituation: Situation) {
     const patient: PatientFacts = {};
-    let cancer = baseSituation.cancer;
+    const cancer = diagnosis?.cancerId ?? baseSituation.cancer;
     const atoms: Atoms = {};
-    for (const [key, value] of Object.entries(baseSituation)) if (Array.isArray(value)) patient[key] = value;
+    for (const [key, value] of Object.entries(baseSituation)) {
+      if (Array.isArray(value) && (patientDimensions.has(key) || (baseSituation.cancer === cancer && !ambiguousBase)))
+        patient[key] = value;
+    }
     let tissue = false;
     for (const e of events) {
-      if (e.kind === "diagnosis") cancer = e.cancerId;
       if (e.kind === "toxicity") {
         if (e.toxicity === "ild") {
           patient.priorIld = ["history-of-ild"];
@@ -771,12 +921,13 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       }
       if (e.kind === "comorbidity-or-context" && e.context !== "comedication") {
         // An expired not-pregnant status says nothing now: fall back to what the caller states, or to nothing.
-        if (e === stalePregnancy && e.value === "not-pregnant") {
+        if (e.context === "contraception") atoms.contraceptionStatus = e.value;
+        else if (e === stalePregnancy && e.value === "not-pregnant") {
           if (baseSituation.pregnancyStatus) patient.pregnancyStatus = [...baseSituation.pregnancyStatus];
           else delete patient.pregnancyStatus;
         } else patient[contextKeys[e.context]] = [e.value];
       }
-      if (e.kind === "specimen") {
+      if (e.kind === "specimen" && belongs(e)) {
         // A plasma specimen after tissue leaves the tissue result standing.
         if (e.specimen === "tissue") {
           patient.specimenSource = ["tissue"];
@@ -799,6 +950,8 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       if (dimension === "anticoagulation" && patient.anticoagulation?.some(v => v !== "none")) continue;
       patient[dimension] = [...values];
     }
+    if (comedicationConflicts.some(c => c.dimension === "cyp3a4Comedication"))
+      atoms.cyp3a4ComedicationConflict = "hold";
     if (medicines.has("warfarin")) atoms.anticoagulant = "warfarin";
     for (const [key, value] of currentFacts) {
       if (value === undefined) {
@@ -813,10 +966,17 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     const mediastinal = radiotherapyFields.filter(f => f.totalGy > 0 && mediastinalField(f.site));
     if (mediastinal.length) atoms.priorMediastinalRadiotherapyGy = round(mediastinal.reduce((sum, f) => sum + f.totalGy, 0));
     const doseFloors: string[] = [];
-    const options = treatmentInput(events, rows, exposure, atoms, doseFloors, mediastinal.length > 0);
+    const options = treatmentInput(primaryEvents, rows, exposure, atoms, doseFloors, mediastinal.length > 0, primaryId);
     const parsed = resolveHer2Reflex(SituationSchema.parse({ cancer, ...patient }), atoms);
 
-    const clinicalFlags: ClinicalFlag[] = [];
+    const clinicalFlags = checkpointFlags(toxicityHistory, atoms);
+    if (trastuzumab && monthsSinceLastTrastuzumab !== undefined) {
+      atoms.monthsSinceLastTrastuzumab = monthsSinceLastTrastuzumab;
+      if (monthsSinceLastTrastuzumab < 7) clinicalFlags.push({
+        kind: "trastuzumab-washout", severity: "warning", eventIds: [trastuzumab.stopEventId], basis: HERCEPTIN_BASIS,
+        detail: `Last trastuzumab dose ${trastuzumab.lastDoseDate}. Because of cardiac risk, avoid anthracyclines if possible for up to 7 months after stopping Herceptin and monitor cardiac function closely if used. Counsel patients who can become pregnant about effective contraception for 7 months after the last dose.`,
+      });
+    }
     if (mediastinal.length) {
       const eq = exposure.anthracyclineEquivalent;
       const given = eq ? `; ${eq.knownTotal} mg/m² doxorubicin-equivalent is recorded${eq.hasUnknownCourses ? " so far, with courses still uncounted" : ""}` : "";
@@ -834,19 +994,22 @@ function project(h: History, q: Query, heads: CareEvent[]) {
         detail: `the patient is pregnant and a radiotherapy field is running or planned: ${alert.detail}`, basis: alert.basis,
       });
     }
+    const safetyHolds = [...comedicationConflicts, ...clinicalFlags.filter(f => f.severity === "hold")];
     const timeline = {
+      primaryId, toxicityHistory, monthsSinceLastTrastuzumab, comedicationConflicts, safetyHolds, timelineWarnings,
       radiotherapyFields: [
         ...radiotherapyFields.map(f => ({ eventId: f.id, site: f.site, totalGy: f.totalGy, fractions: f.fractions, effectiveAt: f.effectiveAt, endDate: f.endDate, active: f.active, planned: false })),
         ...plannedRadiotherapyFields.map(f => ({ eventId: f.id, site: f.site, totalGy: f.totalGy, fractions: f.fractions, effectiveAt: f.effectiveAt, endDate: f.endDate, active: false as boolean | undefined, planned: true })),
       ],
       clinicalFlags, staleObservations, repeatRequired, doseFloors, resistanceEvidence, nonInformativeResults,
     };
-    return { ...options, atoms, patient: parsed, timeline };
+    return { ...options, atoms, patient: parsed, timeline, safetyHolds };
   }
   return {
     events, activeMedicines, ...exposure, latestObservations, conflictingObservations, nonInformativeResults,
     staleObservations, repeatRequired, radiotherapyFields, plannedRadiotherapyFields, resistanceEvidence, timelineWarnings,
-    progressions: events.filter(e => e.kind === "progression"), toPatientInput,
+    primaryId, toxicityHistory, monthsSinceLastTrastuzumab, comedicationConflicts,
+    progressions: primaryEvents.filter(e => e.kind === "progression"), toPatientInput,
   };
 }
 
@@ -897,8 +1060,9 @@ export function diffCareVisits(
   const evaluate = (q: Query, heads: CareEvent[]) => {
     // A model's overall population is not evidence that this patient has any of its attributes.
     const state = project(h, q, heads);
-    const board = assess(g, model, state.toPatientInput({ cancer: model.situation.cancer }));
-    return { q, heads, state, board, result: decisions(board) };
+    const input = state.toPatientInput({ cancer: model.situation.cancer });
+    const board = assess(g, model, input);
+    return { q, heads, state, board, timeline: input.timeline, result: decisions(board) };
   };
   const visit = (query: CareQuery) => {
     const q = querySchema.parse(query);
@@ -935,7 +1099,11 @@ export function diffCareVisits(
   }
   testChanges(a, b);
   testChanges(b, a);
-  return { ...boardChanges(a.board, b.board), drivingEvents: [...drivers.values()].sort(eventOrder) };
+  // A timeline hold needs to survive comparison even if no option-specific board rule consumes it.
+  return {
+    ...boardChanges(a.board, b.board), drivingEvents: [...drivers.values()].sort(eventOrder),
+    beforeTimeline: a.timeline, afterTimeline: b.timeline,
+  };
 }
 
 function evidence(g: ArgumentGraph, id: string) {

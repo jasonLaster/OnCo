@@ -1,0 +1,2427 @@
+{
+  "23069814": [
+    {
+      "id": "p15-heme-study201-response",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-itt",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Confirmed response of index skin lesions by CAILS",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 2, intention to treat",
+        "text": "Response, N (%) | 76 (59) | 62 (48)"
+      },
+      "context": {
+        "location": "Table 2, randomised groups",
+        "text": "CAILS Outcome | MCH Gel (N=130) | MCH Ointment (N=130)"
+      },
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed for at least four weeks",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 76,
+          "denominator": 130
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 62,
+          "denominator": 130
+        }
+      ],
+      "analysis": "primary"
+    },
+    {
+      "id": "p15-heme-study201-cr",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-itt",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Complete response by CAILS",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 2, intention to treat",
+        "text": "Complete | 18 (14) | 15 (12)"
+      },
+      "context": {
+        "location": "Table 2, randomised groups",
+        "text": "CAILS Outcome | MCH Gel (N=130) | MCH Ointment (N=130)"
+      },
+      "analysisSet": "intention-to-treat",
+      "assessment": "Confirmed for at least four weeks",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 18,
+          "denominator": 130
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 15,
+          "denominator": 130
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-ratio",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-study201-itt",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Confirmed response of index skin lesions by CAILS",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, CAILS response",
+        "text": "The CAILS RRs are summarized in Table 2. In the ITT population the confirmed RR (CR+PR) was higher for 0.02% MCH gel than 0.02% MCH ointment (59% vs. 48%). The ratio of the RR of MCH gel to ointment was 1.23 (95% CI: 0.97–1.55), meeting the pre-specified criterion for non-inferiority (Figure 2)."
+      },
+      "context": {
+        "location": "Methods, non-inferiority criterion",
+        "text": "Non-inferiority of MCH gel to MCH ointment was established if the lower bound of the 95% confidence interval (CI) around the ratio of the RR (CR+PR for MCH gel/MCH ointment) was ≥0.75"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "group": "Mechlorethamine gel",
+      "referenceGroup": "Compounded mechlorethamine ointment",
+      "measure": "risk-ratio",
+      "estimate": 1.23,
+      "confidenceInterval": {
+        "lower": 0.97,
+        "upper": 1.55,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 0.75,
+        "marginScale": "ratio"
+      }
+    },
+    {
+      "id": "p15-heme-study201-ia",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-study201-ia",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Confirmed response of index skin lesions by CAILS",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, stage strata",
+        "text": "Subset analysis by strata revealed relative balance between stratum 1 (stage IA), n = 141 and stratum 2 (stages IB/IIA), n = 119. A 59% overall CAILS RR (in the ITT population) for 0.02% MCH gel versus 40% for 0.02% MCH ointment was seen in stratum 1(RR ratio 1.48 [95% CI: 1.05–2.14]). Stratum 2 subjects revealed a 57% overall RR for gel versus 55% for ointment (RR ratio 1.04 [95% CI: 0.75–1.43])."
+      },
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Stage IA",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Confirmed for at least four weeks",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "percent": 59
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "percent": 40
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-ia-ratio",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-study201-ia",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Confirmed response of index skin lesions by CAILS",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, stage strata",
+        "text": "Subset analysis by strata revealed relative balance between stratum 1 (stage IA), n = 141 and stratum 2 (stages IB/IIA), n = 119. A 59% overall CAILS RR (in the ITT population) for 0.02% MCH gel versus 40% for 0.02% MCH ointment was seen in stratum 1(RR ratio 1.48 [95% CI: 1.05–2.14]). Stratum 2 subjects revealed a 57% overall RR for gel versus 55% for ointment (RR ratio 1.04 [95% CI: 0.75–1.43])."
+      },
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Stage IA",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Mechlorethamine gel",
+      "referenceGroup": "Compounded mechlorethamine ointment",
+      "measure": "risk-ratio",
+      "estimate": 1.48,
+      "confidenceInterval": {
+        "lower": 1.05,
+        "upper": 2.14,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "p15-heme-study201-ib",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-study201-ib",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Confirmed response of index skin lesions by CAILS",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, stage strata",
+        "text": "Subset analysis by strata revealed relative balance between stratum 1 (stage IA), n = 141 and stratum 2 (stages IB/IIA), n = 119. A 59% overall CAILS RR (in the ITT population) for 0.02% MCH gel versus 40% for 0.02% MCH ointment was seen in stratum 1(RR ratio 1.48 [95% CI: 1.05–2.14]). Stratum 2 subjects revealed a 57% overall RR for gel versus 55% for ointment (RR ratio 1.04 [95% CI: 0.75–1.43])."
+      },
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Stage IB or IIA",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Confirmed for at least four weeks",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "percent": 57
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "percent": 55
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-ib-ratio",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-study201-ib",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Confirmed response of index skin lesions by CAILS",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, stage strata",
+        "text": "Subset analysis by strata revealed relative balance between stratum 1 (stage IA), n = 141 and stratum 2 (stages IB/IIA), n = 119. A 59% overall CAILS RR (in the ITT population) for 0.02% MCH gel versus 40% for 0.02% MCH ointment was seen in stratum 1(RR ratio 1.48 [95% CI: 1.05–2.14]). Stratum 2 subjects revealed a 57% overall RR for gel versus 55% for ointment (RR ratio 1.04 [95% CI: 0.75–1.43])."
+      },
+      "analysisSet": "intention-to-treat",
+      "subgroup": {
+        "definition": "Stage IB or IIA",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "group": "Mechlorethamine gel",
+      "referenceGroup": "Compounded mechlorethamine ointment",
+      "measure": "risk-ratio",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "lower": 0.75,
+        "upper": 1.43,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "p15-heme-study201-time",
+      "kind": "median-time-to-event",
+      "cohort": "p15-heme-study201-itt",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Time to first confirmed CAILS response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, time to response",
+        "text": "Time to response was evaluated by K-M analysis and revealed that the estimated time to a 50% RR in the MCH gel arm was 26 (95% CI: 20.71 to 35.14) weeks and 42 (95% CI: 29.14 to 53.00) weeks in the MCH ointment arm."
+      },
+      "context": {
+        "location": "Results, log-rank comparison",
+        "text": "Time to response demonstrated superiority of MCH gel to ointment (p<0.012)."
+      },
+      "unit": "weeks",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "median": 26,
+          "confidenceInterval": {
+            "lower": 20.71,
+            "upper": 35.14,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "median": 42,
+          "confidenceInterval": {
+            "lower": 29.14,
+            "upper": 53,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.012,
+        "relation": "less-than",
+        "test": "Log-rank"
+      }
+    },
+    {
+      "id": "p15-heme-study201-mswat",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-study201-itt",
+      "population": "Patients with persistent or recurrent mycosis fungoides at stages IA to IIA",
+      "endpoint": "Whole-skin response by mSWAT",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, whole-skin assessment",
+        "text": "The secondary efficacy endpoint, mSWAT, demonstrated similar results with RR of 47% and 46% for MCH gel and ointment, respectively (RR ratio 1.02 [95% CI = 0.78–1.32]) in the ITT population."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "assessment": "Confirmed for at least four weeks",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "percent": 47
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "percent": 46
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-irritation",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-safety",
+      "population": "Patients with mycosis fungoides who used any study medication",
+      "endpoint": "Skin irritation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 3, skin adverse events",
+        "text": "Skin irritation | 32 (25) | 18 (14) | 50 (20) | 0.040"
+      },
+      "context": {
+        "location": "Table 3, safety population",
+        "text": "Skin-related Adverse Event | PG (N=128) n (%) | AP (N=127) n (%) | All Subjects (N=255) n (%) | p Valuea"
+      },
+      "analysisSet": "safety",
+      "assessment": "During topical treatment",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 32,
+          "denominator": 128
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 18,
+          "denominator": 127
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p15-heme-study201-itch",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-safety",
+      "population": "Patients with mycosis fungoides who used any study medication",
+      "endpoint": "Pruritus",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 3, skin adverse events",
+        "text": "Pruritus | 25 (20) | 20 (16) | 45 (18) | "
+      },
+      "context": {
+        "location": "Table 3, safety population",
+        "text": "Skin-related Adverse Event | PG (N=128) n (%) | AP (N=127) n (%) | All Subjects (N=255) n (%) | p Valuea"
+      },
+      "analysisSet": "safety",
+      "assessment": "During topical treatment",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 25,
+          "denominator": 128
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 20,
+          "denominator": 127
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-erythema",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-safety",
+      "population": "Patients with mycosis fungoides who used any study medication",
+      "endpoint": "Erythema",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 3, skin adverse events",
+        "text": "Erythema | 22 (17) | 18 (14) | 40 (16) | "
+      },
+      "context": {
+        "location": "Table 3, safety population",
+        "text": "Skin-related Adverse Event | PG (N=128) n (%) | AP (N=127) n (%) | All Subjects (N=255) n (%) | p Valuea"
+      },
+      "analysisSet": "safety",
+      "assessment": "During topical treatment",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 22,
+          "denominator": 128
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 18,
+          "denominator": 127
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-dermatitis",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-safety",
+      "population": "Patients with mycosis fungoides who used any study medication",
+      "endpoint": "Contact dermatitis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 3, skin adverse events",
+        "text": "Dermatitis contact | 19 (15) | 19 (15) | 38 (15) | "
+      },
+      "context": {
+        "location": "Table 3, safety population",
+        "text": "Skin-related Adverse Event | PG (N=128) n (%) | AP (N=127) n (%) | All Subjects (N=255) n (%) | p Valuea"
+      },
+      "analysisSet": "safety",
+      "assessment": "During topical treatment",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 19,
+          "denominator": 128
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 19,
+          "denominator": 127
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-pigment",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-safety",
+      "population": "Patients with mycosis fungoides who used any study medication",
+      "endpoint": "Skin hyperpigmentation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 3, skin adverse events",
+        "text": "Skin hyperpigmentation | 7 (6) | 9 (7) | 16 (6) | "
+      },
+      "context": {
+        "location": "Table 3, safety population",
+        "text": "Skin-related Adverse Event | PG (N=128) n (%) | AP (N=127) n (%) | All Subjects (N=255) n (%) | p Valuea"
+      },
+      "analysisSet": "safety",
+      "assessment": "During topical treatment",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 7,
+          "denominator": 128
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 9,
+          "denominator": 127
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-folliculitis",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-safety",
+      "population": "Patients with mycosis fungoides who used any study medication",
+      "endpoint": "Folliculitis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Table 3, skin adverse events",
+        "text": "Folliculitis | 7 (6) | 5 (4) | 12 (5) | "
+      },
+      "context": {
+        "location": "Table 3, safety population",
+        "text": "Skin-related Adverse Event | PG (N=128) n (%) | AP (N=127) n (%) | All Subjects (N=255) n (%) | p Valuea"
+      },
+      "analysisSet": "safety",
+      "assessment": "During topical treatment",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 7,
+          "denominator": 128
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 5,
+          "denominator": 127
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-study201-stop",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-study201-safety",
+      "population": "Patients with mycosis fungoides who used any study medication",
+      "endpoint": "Withdrawal for treatment-limiting skin adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3662469/",
+        "location": "Results, protocol-defined withdrawals",
+        "text": "However, there was no difference between the two treatment arms with respect to the number of patients withdrawn from the trial due to protocol defined treatment limiting skin AE: 26/128 (20.3%) on MCH gel vs. 22/127 (17.3%) on MCH ointment, p=0.631."
+      },
+      "context": {
+        "location": "Table 3, safety population",
+        "text": "Skin-related Adverse Event | PG (N=128) n (%) | AP (N=127) n (%) | All Subjects (N=255) n (%) | p Valuea"
+      },
+      "analysisSet": "safety",
+      "assessment": "During topical treatment",
+      "groups": [
+        {
+          "group": "Mechlorethamine gel",
+          "numerator": 26,
+          "denominator": 128
+        },
+        {
+          "group": "Compounded mechlorethamine ointment",
+          "numerator": 22,
+          "denominator": 127
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.631,
+        "relation": "equal"
+      }
+    }
+  ],
+  "26639149": [
+    {
+      "id": "p15-heme-resonate2-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, independent review",
+        "text": "Ibrutinib resulted in significantly longer progression-free survival than that with chlorambucil (median, not reached vs. 18.9 months) as assessed by the independent review committee, with a relative risk of progression or death that was 84% lower than that with chlorambucil (hazard ratio, 0.16; 95% confidence interval [CI], 0.09 to 0.28; P<0.001) (Fig. 1A). The rate of progression-free survival at 18 months was 90% in the ibrutinib group versus 52% in the chlorambucil group."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "The median follow-up was 18.4 months, with 87% of the patients who had been randomly assigned to ibrutinib still receiving treatment at the time of analysis."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "endpointDefinition": "Independent review of progression or death, excluding isolated treatment-related lymphocytosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "median": "not-reached"
+        },
+        {
+          "group": "Chlorambucil",
+          "median": 18.9
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-pfs-rate",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, independent review",
+        "text": "Ibrutinib resulted in significantly longer progression-free survival than that with chlorambucil (median, not reached vs. 18.9 months) as assessed by the independent review committee, with a relative risk of progression or death that was 84% lower than that with chlorambucil (hazard ratio, 0.16; 95% confidence interval [CI], 0.09 to 0.28; P<0.001) (Fig. 1A). The rate of progression-free survival at 18 months was 90% in the ibrutinib group versus 52% in the chlorambucil group."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "The median follow-up was 18.4 months, with 87% of the patients who had been randomly assigned to ibrutinib still receiving treatment at the time of analysis."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "endpointDefinition": "Independent review of progression or death, excluding isolated treatment-related lymphocytosis",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 90
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 52
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-pfs-hr",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, independent review",
+        "text": "Ibrutinib resulted in significantly longer progression-free survival than that with chlorambucil (median, not reached vs. 18.9 months) as assessed by the independent review committee, with a relative risk of progression or death that was 84% lower than that with chlorambucil (hazard ratio, 0.16; 95% confidence interval [CI], 0.09 to 0.28; P<0.001) (Fig. 1A). The rate of progression-free survival at 18 months was 90% in the ibrutinib group versus 52% in the chlorambucil group."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "The median follow-up was 18.4 months, with 87% of the patients who had been randomly assigned to ibrutinib still receiving treatment at the time of analysis."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "endpointDefinition": "Independent review of progression or death, excluding isolated treatment-related lymphocytosis",
+      "group": "Ibrutinib",
+      "referenceGroup": "Chlorambucil",
+      "measure": "hazard-ratio",
+      "estimate": 0.16,
+      "confidenceInterval": {
+        "lower": 0.09,
+        "upper": 0.28,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Stratified log-rank",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "p15-heme-resonate2-local-hr",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, investigator sensitivity analysis",
+        "text": "Investigator-assessed progression-free survival, a key sensitivity analysis, also showed significant prolongation of progression-free survival with ibrutinib (median, not reached vs. 15.0 months), with a relative risk of progression or death that was 91% lower than that with chlorambucil (hazard ratio, 0.09; 95% CI, 0.04 to 0.17; P<0.001) (Fig. 1B)."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "The median follow-up was 18.4 months, with 87% of the patients who had been randomly assigned to ibrutinib still receiving treatment at the time of analysis."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "endpointDefinition": "Investigator assessment of progression or death",
+      "group": "Ibrutinib",
+      "referenceGroup": "Chlorambucil",
+      "measure": "hazard-ratio",
+      "estimate": 0.09,
+      "confidenceInterval": {
+        "lower": 0.04,
+        "upper": 0.17,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p15-heme-resonate2-unmutated",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-resonate2-unmutated",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, IGHV subgroups",
+        "text": "The rate of progression-free survival at 18 months with ibrutinib was approximately 89% both in the subgroup with unmutated IGHV and in the subgroup with mutated IGHV; the corresponding rates of progression-free survival with chlorambucil were 47% and 51%."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "The median follow-up was 18.4 months, with 87% of the patients who had been randomly assigned to ibrutinib still receiving treatment at the time of analysis."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "unmutated IGHV",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "Progression or death. The ibrutinib estimate is approximate.",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 89
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 47
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-mutated",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-resonate2-mutated",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, IGHV subgroups",
+        "text": "The rate of progression-free survival at 18 months with ibrutinib was approximately 89% both in the subgroup with unmutated IGHV and in the subgroup with mutated IGHV; the corresponding rates of progression-free survival with chlorambucil were 47% and 51%."
+      },
+      "context": {
+        "location": "Results, follow-up",
+        "text": "The median follow-up was 18.4 months, with 87% of the patients who had been randomly assigned to ibrutinib still receiving treatment at the time of analysis."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "subgroup": {
+        "definition": "mutated IGHV",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "endpointDefinition": "Progression or death. The ibrutinib estimate is approximate.",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 89
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 51
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-os",
+      "kind": "median-time-to-event",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, overall survival",
+        "text": "Ibrutinib significantly prolonged overall survival (median, not reached in either group). The overall survival rate at 24 months was 98% with ibrutinib versus 85% with chlorambucil, with a relative risk of death with ibrutinib that was 84% lower than that with chlorambucil (hazard ratio, 0.16; 95% CI, 0.05 to 0.56; P = 0.001) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results, deaths",
+        "text": "Over the median follow-up of 18.4 months, 3 patients in the ibrutinib group died, as compared with 17 in the chlorambucil group."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "median": "not-reached"
+        },
+        {
+          "group": "Chlorambucil",
+          "median": "not-reached"
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-os-rate",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, overall survival",
+        "text": "Ibrutinib significantly prolonged overall survival (median, not reached in either group). The overall survival rate at 24 months was 98% with ibrutinib versus 85% with chlorambucil, with a relative risk of death with ibrutinib that was 84% lower than that with chlorambucil (hazard ratio, 0.16; 95% CI, 0.05 to 0.56; P = 0.001) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results, deaths",
+        "text": "Over the median follow-up of 18.4 months, 3 patients in the ibrutinib group died, as compared with 17 in the chlorambucil group."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 98
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 85
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-os-hr",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, overall survival",
+        "text": "Ibrutinib significantly prolonged overall survival (median, not reached in either group). The overall survival rate at 24 months was 98% with ibrutinib versus 85% with chlorambucil, with a relative risk of death with ibrutinib that was 84% lower than that with chlorambucil (hazard ratio, 0.16; 95% CI, 0.05 to 0.56; P = 0.001) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results, deaths",
+        "text": "Over the median follow-up of 18.4 months, 3 patients in the ibrutinib group died, as compared with 17 in the chlorambucil group."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.4,
+        "unit": "months"
+      },
+      "group": "Ibrutinib",
+      "referenceGroup": "Chlorambucil",
+      "measure": "hazard-ratio",
+      "estimate": 0.16,
+      "confidenceInterval": {
+        "lower": 0.05,
+        "upper": 0.56,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "Unstratified log-rank"
+      }
+    },
+    {
+      "id": "p15-heme-resonate2-orr",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Overall response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, independent response assessment",
+        "text": "The response rate as assessed by the independent review committee was significantly higher in the ibrutinib group than in the chlorambucil group (86% vs. 35%) (Fig. 2B); 4% of the patients in the ibrutinib group had a partial response with lymphocytosis. Details regarding the frequency and duration of lymphocytosis with ibrutinib are provided in Table S4 in the Supplementary Appendix. Complete responses (including those in patients with incomplete blood-count recovery) occurred in 4% of the patients in the ibrutinib group and in 2% of those in the chlorambucil group (Fig. 2B)."
+      },
+      "context": {
+        "location": "Table 1, randomised groups",
+        "text": "Characteristic | Ibrutinib (N = 136) | Chlorambucil (N = 133)"
+      },
+      "analysis": "secondary",
+      "assessment": "Independent review during follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 86
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 35
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-cr",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-resonate2-itt",
+      "population": "Previously untreated older patients with CLL or small lymphocytic lymphoma without deletion of chromosome 17p",
+      "endpoint": "Complete response including incomplete blood-count recovery",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, independent response assessment",
+        "text": "The response rate as assessed by the independent review committee was significantly higher in the ibrutinib group than in the chlorambucil group (86% vs. 35%) (Fig. 2B); 4% of the patients in the ibrutinib group had a partial response with lymphocytosis. Details regarding the frequency and duration of lymphocytosis with ibrutinib are provided in Table S4 in the Supplementary Appendix. Complete responses (including those in patients with incomplete blood-count recovery) occurred in 4% of the patients in the ibrutinib group and in 2% of those in the chlorambucil group (Fig. 2B)."
+      },
+      "context": {
+        "location": "Table 1, randomised groups",
+        "text": "Characteristic | Ibrutinib (N = 136) | Chlorambucil (N = 133)"
+      },
+      "analysis": "secondary",
+      "assessment": "Independent review during follow-up",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 4
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 2
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-diarrhoea",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Diarrhoea of any grade",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, of any grade",
+        "text": "Diarrhea | 57 (42) | 22 (17)"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 57,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 22,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-neutropenia",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Neutropenia of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, of grade 3 or higher",
+        "text": "Neutropenia | 14 (10) | 24 (18)"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 14,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 24,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-hypertension",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Hypertension of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, of grade 3 or higher",
+        "text": "Hypertension | 6 (4) | 0"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 6,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 0,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-pneumonia",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Pneumonia of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, of grade 3 or higher",
+        "text": "Pneumonia | 5 (4) | 2 (2)"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 5,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 2,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-severe-diarrhoea",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Diarrhoea of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, of grade 3 or higher",
+        "text": "Diarrhea | 5 (4) | 0"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 5,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 0,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-thrombocytopenia",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Thrombocytopenia of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, of grade 3 or higher",
+        "text": "Thrombocytopenia | 3 (2) | 8 (6)"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 3,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 8,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-febrile",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Febrile neutropenia of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, of grade 3 or higher",
+        "text": "Febrile neutropenia | 3 (2) | 3 (2)"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 3,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 3,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-basal",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Basal-cell carcinoma reported as a serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Table 2, reported as a serious adverse event",
+        "text": "Basal-cell carcinoma | 5 (4) | 0"
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 5,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 0,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-af",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Atrial fibrillation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, atrial fibrillation",
+        "text": "Atrial fibrillation occurred in eight patients (6%) in the ibrutinib group, which was of grade 2 in six patients and grade 3 in two. Atrial fibrillation was managed with discontinuation of the study drug in two patients (1%) and without modification of the ibrutinib dose in the remaining six patients. Seven of these eight patients had a history of hypertension, coronary artery disease, or myocardial ischemia. One patient in the chlorambucil group had atrial fibrillation."
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "numerator": 8,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "numerator": 1,
+          "denominator": 132
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-resonate2-stop",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-resonate2-safety",
+      "population": "Patients who received study treatment for previously untreated CLL or small lymphocytic lymphoma",
+      "endpoint": "Treatment discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722809/",
+        "location": "Results, discontinuation",
+        "text": "Discontinuation of treatment owing to adverse events occurred less frequently in the ibrutinib group than in the chlorambucil group (in 9% vs. 23% of the patients)."
+      },
+      "context": {
+        "location": "Table 2, treated groups",
+        "text": "Variable | Ibrutinib (N = 135) | Chlorambucil (N = 132)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Ibrutinib",
+          "percent": 9,
+          "denominator": 135
+        },
+        {
+          "group": "Chlorambucil",
+          "percent": 23,
+          "denominator": 132
+        }
+      ]
+    }
+  ],
+  "32492302": [
+    {
+      "id": "p15-heme-interb-efs",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-interb-main",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, main analysis",
+        "text": "Event-free survival at 3 years was 93.9% (95% CI, 89.1 to 96.7) in the rituximab–chemotherapy group and 82.3% (95% CI, 75.7 to 87.5) in the chemotherapy group (Fig. 2A). In the analysis of event-free survival, the hazard ratio for an event was 0.32 (95% CI, 0.15 to 0.66; one-sided P = 0.00096, which reached the significance level required for this second analysis). Overall survival at 3 years was 95.1% (95% CI, 90.5 to 97.5) in the rituximab–chemotherapy group and 87.3% (95% CI, 81.2 to 91.6) in the chemotherapy group (hazard ratio for death, 0.36; 95% CI, 0.16 to 0.82) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results, follow-up and events",
+        "text": "The median follow-up was 39.9 months overall, with follow-up of 40.9 months (interquartile range, 35.1 to 48.9) in the rituximab–chemotherapy group and 39.1 months (interquartile range, 34.3 to 49.0) in the chemotherapy group. Data regarding the response after the administration of the COP regimen and remission at the time of assessment are shown in Table S2. In the primary analysis, there were 38 events: 10 in the rituximab–chemotherapy group and 28 in the chemotherapy group (Table 2)."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 39.9,
+        "unit": "months"
+      },
+      "endpointDefinition": "Refractory disease, progression, relapse, second cancer or death",
+      "analysis": "primary",
+      "nEvents": 38,
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "percent": 93.9,
+          "confidenceInterval": {
+            "lower": 89.1,
+            "upper": 96.7,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "percent": 82.3,
+          "confidenceInterval": {
+            "lower": 75.7,
+            "upper": 87.5,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-interb-efs-hr",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-interb-main",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, main analysis",
+        "text": "Event-free survival at 3 years was 93.9% (95% CI, 89.1 to 96.7) in the rituximab–chemotherapy group and 82.3% (95% CI, 75.7 to 87.5) in the chemotherapy group (Fig. 2A). In the analysis of event-free survival, the hazard ratio for an event was 0.32 (95% CI, 0.15 to 0.66; one-sided P = 0.00096, which reached the significance level required for this second analysis). Overall survival at 3 years was 95.1% (95% CI, 90.5 to 97.5) in the rituximab–chemotherapy group and 87.3% (95% CI, 81.2 to 91.6) in the chemotherapy group (hazard ratio for death, 0.36; 95% CI, 0.16 to 0.82) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results, follow-up and events",
+        "text": "The median follow-up was 39.9 months overall, with follow-up of 40.9 months (interquartile range, 35.1 to 48.9) in the rituximab–chemotherapy group and 39.1 months (interquartile range, 34.3 to 49.0) in the chemotherapy group. Data regarding the response after the administration of the COP regimen and remission at the time of assessment are shown in Table S2. In the primary analysis, there were 38 events: 10 in the rituximab–chemotherapy group and 28 in the chemotherapy group (Table 2)."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 39.9,
+        "unit": "months"
+      },
+      "endpointDefinition": "Refractory disease, progression, relapse, second cancer or death",
+      "analysis": "primary",
+      "nEvents": 38,
+      "group": "Rituximab plus LMB chemotherapy",
+      "referenceGroup": "LMB chemotherapy alone",
+      "measure": "hazard-ratio",
+      "estimate": 0.32,
+      "confidenceInterval": {
+        "lower": 0.15,
+        "upper": 0.66,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.00096,
+        "relation": "equal",
+        "sidedness": "one-sided"
+      }
+    },
+    {
+      "id": "p15-heme-interb-os",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-interb-main",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, main analysis",
+        "text": "Event-free survival at 3 years was 93.9% (95% CI, 89.1 to 96.7) in the rituximab–chemotherapy group and 82.3% (95% CI, 75.7 to 87.5) in the chemotherapy group (Fig. 2A). In the analysis of event-free survival, the hazard ratio for an event was 0.32 (95% CI, 0.15 to 0.66; one-sided P = 0.00096, which reached the significance level required for this second analysis). Overall survival at 3 years was 95.1% (95% CI, 90.5 to 97.5) in the rituximab–chemotherapy group and 87.3% (95% CI, 81.2 to 91.6) in the chemotherapy group (hazard ratio for death, 0.36; 95% CI, 0.16 to 0.82) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results, follow-up and events",
+        "text": "The median follow-up was 39.9 months overall, with follow-up of 40.9 months (interquartile range, 35.1 to 48.9) in the rituximab–chemotherapy group and 39.1 months (interquartile range, 34.3 to 49.0) in the chemotherapy group. Data regarding the response after the administration of the COP regimen and remission at the time of assessment are shown in Table S2. In the primary analysis, there were 38 events: 10 in the rituximab–chemotherapy group and 28 in the chemotherapy group (Table 2)."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 39.9,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "percent": 95.1,
+          "confidenceInterval": {
+            "lower": 90.5,
+            "upper": 97.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "percent": 87.3,
+          "confidenceInterval": {
+            "lower": 81.2,
+            "upper": 91.6,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-interb-os-hr",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-interb-main",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, main analysis",
+        "text": "Event-free survival at 3 years was 93.9% (95% CI, 89.1 to 96.7) in the rituximab–chemotherapy group and 82.3% (95% CI, 75.7 to 87.5) in the chemotherapy group (Fig. 2A). In the analysis of event-free survival, the hazard ratio for an event was 0.32 (95% CI, 0.15 to 0.66; one-sided P = 0.00096, which reached the significance level required for this second analysis). Overall survival at 3 years was 95.1% (95% CI, 90.5 to 97.5) in the rituximab–chemotherapy group and 87.3% (95% CI, 81.2 to 91.6) in the chemotherapy group (hazard ratio for death, 0.36; 95% CI, 0.16 to 0.82) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results, follow-up and events",
+        "text": "The median follow-up was 39.9 months overall, with follow-up of 40.9 months (interquartile range, 35.1 to 48.9) in the rituximab–chemotherapy group and 39.1 months (interquartile range, 34.3 to 49.0) in the chemotherapy group. Data regarding the response after the administration of the COP regimen and remission at the time of assessment are shown in Table S2. In the primary analysis, there were 38 events: 10 in the rituximab–chemotherapy group and 28 in the chemotherapy group (Table 2)."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 39.9,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "group": "Rituximab plus LMB chemotherapy",
+      "referenceGroup": "LMB chemotherapy alone",
+      "measure": "hazard-ratio",
+      "estimate": 0.36,
+      "confidenceInterval": {
+        "lower": 0.16,
+        "upper": 0.82,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "p15-heme-interb-sensitivity-efs",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-interb-expanded",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, sensitivity analysis",
+        "text": "Event-free survival at 3 years was 92.8% in the rituximab–chemotherapy group and 83.4% in the chemotherapy group (hazard ratio for an event, 0.40; 95% CI, 0.21 to 0.78). Overall survival at 3 years was 94.3% in the rituximab–chemotherapy group and 88.5% in the chemotherapy group (hazard ratio for death, 0.45; 95% CI, 0.21 to 0.97)."
+      },
+      "context": {
+        "location": "Results, sensitivity population",
+        "text": "The sensitivity analysis, which involved 361 patients (including those in the period between August 26, 2015, and November 2015, who were recommended to receive rituximab and chemotherapy regardless of the randomly assigned group), showed similar results."
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Refractory disease, progression, relapse, second cancer or death",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "percent": 92.8
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "percent": 83.4
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-interb-sensitivity-efs-hr",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-interb-expanded",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, sensitivity analysis",
+        "text": "Event-free survival at 3 years was 92.8% in the rituximab–chemotherapy group and 83.4% in the chemotherapy group (hazard ratio for an event, 0.40; 95% CI, 0.21 to 0.78). Overall survival at 3 years was 94.3% in the rituximab–chemotherapy group and 88.5% in the chemotherapy group (hazard ratio for death, 0.45; 95% CI, 0.21 to 0.97)."
+      },
+      "context": {
+        "location": "Results, sensitivity population",
+        "text": "The sensitivity analysis, which involved 361 patients (including those in the period between August 26, 2015, and November 2015, who were recommended to receive rituximab and chemotherapy regardless of the randomly assigned group), showed similar results."
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Refractory disease, progression, relapse, second cancer or death",
+      "group": "Rituximab plus LMB chemotherapy",
+      "referenceGroup": "LMB chemotherapy alone",
+      "measure": "hazard-ratio",
+      "estimate": 0.4,
+      "confidenceInterval": {
+        "lower": 0.21,
+        "upper": 0.78,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "p15-heme-interb-sensitivity-os",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-interb-expanded",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, sensitivity analysis",
+        "text": "Event-free survival at 3 years was 92.8% in the rituximab–chemotherapy group and 83.4% in the chemotherapy group (hazard ratio for an event, 0.40; 95% CI, 0.21 to 0.78). Overall survival at 3 years was 94.3% in the rituximab–chemotherapy group and 88.5% in the chemotherapy group (hazard ratio for death, 0.45; 95% CI, 0.21 to 0.97)."
+      },
+      "context": {
+        "location": "Results, sensitivity population",
+        "text": "The sensitivity analysis, which involved 361 patients (including those in the period between August 26, 2015, and November 2015, who were recommended to receive rituximab and chemotherapy regardless of the randomly assigned group), showed similar results."
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "percent": 94.3
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "percent": 88.5
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-interb-sensitivity-os-hr",
+      "kind": "relative-effect",
+      "cohort": "p15-heme-interb-expanded",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Results, sensitivity analysis",
+        "text": "Event-free survival at 3 years was 92.8% in the rituximab–chemotherapy group and 83.4% in the chemotherapy group (hazard ratio for an event, 0.40; 95% CI, 0.21 to 0.78). Overall survival at 3 years was 94.3% in the rituximab–chemotherapy group and 88.5% in the chemotherapy group (hazard ratio for death, 0.45; 95% CI, 0.21 to 0.97)."
+      },
+      "context": {
+        "location": "Results, sensitivity population",
+        "text": "The sensitivity analysis, which involved 361 patients (including those in the period between August 26, 2015, and November 2015, who were recommended to receive rituximab and chemotherapy regardless of the randomly assigned group), showed similar results."
+      },
+      "timeOrigin": "randomization",
+      "group": "Rituximab plus LMB chemotherapy",
+      "referenceGroup": "LMB chemotherapy alone",
+      "measure": "hazard-ratio",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "lower": 0.21,
+        "upper": 0.97,
+        "levelPercent": 95
+      }
+    },
+    {
+      "id": "p15-heme-interb-b-events",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-b",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "First event in the event-free survival analysis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 2, Therapeutic group B events",
+        "text": "Total no. of events |  | 14 | — |  | 5 | —"
+      },
+      "context": {
+        "location": "Table 2, Therapeutic group B denominators",
+        "text": "Group B | 84† |  |  | 81 |  | "
+      },
+      "subgroup": {
+        "definition": "Therapeutic group B",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "assessment": "Observed events through analysis cutoff",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 5,
+          "denominator": 81
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 14,
+          "denominator": 84
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-interb-c1-events",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-c1",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "First event in the event-free survival analysis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 2, Therapeutic group C1 events",
+        "text": "Total no. of events |  | 10 | — |  | 4 | —"
+      },
+      "context": {
+        "location": "Table 2, Therapeutic group C1 denominators",
+        "text": "Group C1 | 64¶ |  |  | 65 |  | "
+      },
+      "subgroup": {
+        "definition": "Therapeutic group C1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "assessment": "Observed events through analysis cutoff",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 4,
+          "denominator": 65
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 10,
+          "denominator": 64
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-interb-c3-events",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-c3",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "First event in the event-free survival analysis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 2, Therapeutic group C3 events",
+        "text": "Total no. of events |  | 4 | — |  | 1 | —"
+      },
+      "context": {
+        "location": "Table 2, Therapeutic group C3 denominators",
+        "text": "Group C3 | 16 |  |  | 18 |  | "
+      },
+      "subgroup": {
+        "definition": "Therapeutic group C3",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "assessment": "Observed events through analysis cutoff",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 1,
+          "denominator": 18
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 4,
+          "denominator": 16
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-interb-all",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-safety",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Any adverse event of grade 4 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 3, During all therapy, Any adverse event",
+        "text": "≥1 Adverse event of grade ≥4 | 111 (35.2) | 50 (32.7) | 61 (37.7) | 0.36"
+      },
+      "context": {
+        "location": "Table 3, patients with toxicity data",
+        "text": "Event | All Patients (N = 315) | Chemotherapy Group (N = 153) | Rituximab–Chemotherapy Group (N = 162) | P Value"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4
+      },
+      "assessment": "During all therapy",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 61,
+          "denominator": 162
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 50,
+          "denominator": 153
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.36,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p15-heme-interb-pre",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-safety",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Any adverse event of grade 4 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 3, During COP prephase, Any adverse event",
+        "text": "≥1 Adverse event of grade ≥4 | 27 (8.6) | 17 (11.1) | 10 (6.2) | 0.12"
+      },
+      "context": {
+        "location": "Table 3, patients with toxicity data",
+        "text": "Event | All Patients (N = 315) | Chemotherapy Group (N = 153) | Rituximab–Chemotherapy Group (N = 162) | P Value"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4
+      },
+      "assessment": "During COP prephase",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 10,
+          "denominator": 162
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 17,
+          "denominator": 153
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p15-heme-interb-post",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-safety",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Any adverse event of grade 4 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 3, After COP prephase, Any adverse event",
+        "text": "≥1 Adverse event of grade ≥4 | 91 (28.9) | 37 (24.2) | 54 (33.3) | 0.07"
+      },
+      "context": {
+        "location": "Table 3, patients with toxicity data",
+        "text": "Event | All Patients (N = 315) | Chemotherapy Group (N = 153) | Rituximab–Chemotherapy Group (N = 162) | P Value"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4
+      },
+      "assessment": "After COP prephase",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 54,
+          "denominator": 162
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 37,
+          "denominator": 153
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p15-heme-interb-febrile",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-safety",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Febrile neutropenia of grade 4 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 3, After COP prephase, Febrile neutropenia",
+        "text": "Grade ≥4 | 29 (9.2) | 10 (6.5) | 19 (11.7) | 0.11"
+      },
+      "context": {
+        "location": "Table 3, patients with toxicity data",
+        "text": "Event | All Patients (N = 315) | Chemotherapy Group (N = 153) | Rituximab–Chemotherapy Group (N = 162) | P Value"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4
+      },
+      "assessment": "After COP prephase",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 19,
+          "denominator": 162
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 10,
+          "denominator": 153
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p15-heme-interb-stomatitis",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-safety",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Stomatitis of grade 4 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 3, After COP prephase, Stomatitis",
+        "text": "Grade ≥4 | 20 (6.3) | 7 (4.6) | 13 (8.0) | 0.21"
+      },
+      "context": {
+        "location": "Table 3, patients with toxicity data",
+        "text": "Event | All Patients (N = 315) | Chemotherapy Group (N = 153) | Rituximab–Chemotherapy Group (N = 162) | P Value"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4
+      },
+      "assessment": "After COP prephase",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 13,
+          "denominator": 162
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 7,
+          "denominator": 153
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.21,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p15-heme-interb-infection",
+      "kind": "observed-proportion",
+      "cohort": "p15-heme-interb-safety",
+      "population": "Children and adolescents with high-risk mature B-cell non-Hodgkin lymphoma or mature B-cell leukaemia, predominantly Burkitt lymphoma",
+      "endpoint": "Infection of grade 4 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7720281/",
+        "location": "Table 3, After COP prephase, Infection",
+        "text": "Grade ≥4 | 47 (14.9) | 17 (11.1) | 30 (18.5) | 0.07"
+      },
+      "context": {
+        "location": "Table 3, patients with toxicity data",
+        "text": "Event | All Patients (N = 315) | Chemotherapy Group (N = 153) | Rituximab–Chemotherapy Group (N = 162) | P Value"
+      },
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4
+      },
+      "assessment": "After COP prephase",
+      "groups": [
+        {
+          "group": "Rituximab plus LMB chemotherapy",
+          "numerator": 30,
+          "denominator": 162
+        },
+        {
+          "group": "LMB chemotherapy alone",
+          "numerator": 17,
+          "denominator": 153
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "relation": "equal"
+      }
+    }
+  ],
+  "36399695": [
+    {
+      "id": "p15-heme-eliana-remission",
+      "kind": "observed-proportion",
+      "cohort": "all-eliana-79",
+      "population": "Children and young adults infused with tisagenlecleucel for relapsed or refractory B-cell ALL",
+      "endpoint": "Overall remission",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, updated remission analysis",
+        "text": "In the current updated analysis (N = 79; median follow-up of 38.8 months from the date of infusion to data cutoff), the ORR was 82% within 3 months (65/79; 95% CI, 72 to 90; Data Supplement, online only)."
+      },
+      "context": {
+        "location": "Results, infused population",
+        "text": "Between April 8, 2015, and July 1, 2019, 97 patients were enrolled and 79 (81%) received tisagenlecleucel, including five additional enrollments after the previously reported primary analysis."
+      },
+      "assessment": "Within three months after infusion",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.8,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "numerator": 65,
+          "denominator": 79,
+          "confidenceInterval": {
+            "lower": 72,
+            "upper": 90,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-efs",
+      "kind": "median-time-to-event",
+      "cohort": "all-eliana-79",
+      "population": "Children and young adults infused with tisagenlecleucel for relapsed or refractory B-cell ALL",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, event-free survival",
+        "text": "The median event-free survival (EFS) among all infused patients was 24 months (95% CI, 9.2 to not reached; Fig 1B)"
+      },
+      "context": {
+        "location": "Results, updated remission analysis",
+        "text": "In the current updated analysis (N = 79; median follow-up of 38.8 months from the date of infusion to data cutoff), the ORR was 82% within 3 months (65/79; 95% CI, 72 to 90; Data Supplement, online only)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.8,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "median": 24,
+          "n": 79,
+          "confidenceInterval": {
+            "lower": 9.2,
+            "upper": "not-reached",
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-os",
+      "kind": "median-time-to-event",
+      "cohort": "all-eliana-79",
+      "population": "Children and young adults infused with tisagenlecleucel for relapsed or refractory B-cell ALL",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, overall survival",
+        "text": "The median overall survival (OS) among all infused patients has not been reached, and the estimated OS rate was 63% (95% CI, 51 to 73; Fig 1C) at 36 months."
+      },
+      "context": {
+        "location": "Results, updated remission analysis",
+        "text": "In the current updated analysis (N = 79; median follow-up of 38.8 months from the date of infusion to data cutoff), the ORR was 82% within 3 months (65/79; 95% CI, 72 to 90; Data Supplement, online only)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.8,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "median": "not-reached",
+          "n": 79
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-responder-efs",
+      "kind": "median-time-to-event",
+      "cohort": "p15-heme-eliana-responders",
+      "population": "Infused patients with complete remission with or without full blood count recovery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, responders",
+        "text": "the median EFS among responders (n = 66) has not been reached (95% CI, 18.7 to not reached; Data Supplement)."
+      },
+      "context": {
+        "location": "Results, updated remission analysis",
+        "text": "In the current updated analysis (N = 79; median follow-up of 38.8 months from the date of infusion to data cutoff), the ORR was 82% within 3 months (65/79; 95% CI, 72 to 90; Data Supplement, online only)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 38.8,
+        "unit": "months"
+      },
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "median": "not-reached",
+          "n": 66,
+          "confidenceInterval": {
+            "lower": 18.7,
+            "upper": "not-reached",
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-censored-24",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-eliana-responders",
+      "population": "Infused patients with complete remission with or without full blood count recovery",
+      "endpoint": "Relapse-free survival (RFS)",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, relapse-free estimates",
+        "text": "The estimated relapse-free survival (RFS) rate (censored for allogeneic stem-cell transplant [alloSCT] and/or further anticancer therapies) was 58% (95% CI, 43 to 70) at 24 months and 52% at 36 months (95% CI, 37 to 66); the estimated RFS rate without censoring was 52.3% (95% CI, 39 to 64) at 24 months and 47.8% (95% CI, 34.4 to 60) at 36 months."
+      },
+      "context": {
+        "location": "Results, remission population",
+        "text": "Among the 66 patients who achieved complete response/complete remission with incomplete hematologic recovery, the median duration of remission (DOR) has not been reached (Fig 1A)."
+      },
+      "endpointDefinition": "Censored at transplant or further anticancer treatment",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 58,
+          "confidenceInterval": {
+            "lower": 43,
+            "upper": 70,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-censored-36",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-eliana-responders",
+      "population": "Infused patients with complete remission with or without full blood count recovery",
+      "endpoint": "Relapse-free survival (RFS)",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, relapse-free estimates",
+        "text": "The estimated relapse-free survival (RFS) rate (censored for allogeneic stem-cell transplant [alloSCT] and/or further anticancer therapies) was 58% (95% CI, 43 to 70) at 24 months and 52% at 36 months (95% CI, 37 to 66); the estimated RFS rate without censoring was 52.3% (95% CI, 39 to 64) at 24 months and 47.8% (95% CI, 34.4 to 60) at 36 months."
+      },
+      "context": {
+        "location": "Results, remission population",
+        "text": "Among the 66 patients who achieved complete response/complete remission with incomplete hematologic recovery, the median duration of remission (DOR) has not been reached (Fig 1A)."
+      },
+      "endpointDefinition": "Censored at transplant or further anticancer treatment",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 52,
+          "confidenceInterval": {
+            "lower": 37,
+            "upper": 66,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-uncensored-24",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-eliana-responders",
+      "population": "Infused patients with complete remission with or without full blood count recovery",
+      "endpoint": "Relapse-free survival (RFS)",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, relapse-free estimates",
+        "text": "The estimated relapse-free survival (RFS) rate (censored for allogeneic stem-cell transplant [alloSCT] and/or further anticancer therapies) was 58% (95% CI, 43 to 70) at 24 months and 52% at 36 months (95% CI, 37 to 66); the estimated RFS rate without censoring was 52.3% (95% CI, 39 to 64) at 24 months and 47.8% (95% CI, 34.4 to 60) at 36 months."
+      },
+      "context": {
+        "location": "Results, remission population",
+        "text": "Among the 66 patients who achieved complete response/complete remission with incomplete hematologic recovery, the median duration of remission (DOR) has not been reached (Fig 1A)."
+      },
+      "endpointDefinition": "Without censoring at subsequent therapy",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 52.3,
+          "confidenceInterval": {
+            "lower": 39,
+            "upper": 64,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-uncensored-36",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-eliana-responders",
+      "population": "Infused patients with complete remission with or without full blood count recovery",
+      "endpoint": "Relapse-free survival (RFS)",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, relapse-free estimates",
+        "text": "The estimated relapse-free survival (RFS) rate (censored for allogeneic stem-cell transplant [alloSCT] and/or further anticancer therapies) was 58% (95% CI, 43 to 70) at 24 months and 52% at 36 months (95% CI, 37 to 66); the estimated RFS rate without censoring was 52.3% (95% CI, 39 to 64) at 24 months and 47.8% (95% CI, 34.4 to 60) at 36 months."
+      },
+      "context": {
+        "location": "Results, remission population",
+        "text": "Among the 66 patients who achieved complete response/complete remission with incomplete hematologic recovery, the median duration of remission (DOR) has not been reached (Fig 1A)."
+      },
+      "endpointDefinition": "Without censoring at subsequent therapy",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 47.8,
+          "confidenceInterval": {
+            "lower": 34.4,
+            "upper": 60,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-untreated-24",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-eliana-no-further",
+      "population": "Responders receiving no subsequent therapy during complete remission",
+      "endpoint": "Relapse-free survival (RFS)",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, responders without subsequent therapy",
+        "text": "Among responders who received no subsequent therapy while in complete remission (n = 32), the estimated RFS rate was 81% (95% CI, 62 to 91) at 24 months and 76% (95% CI, 56 to 88) at 36 months."
+      },
+      "context": {
+        "location": "Results, remission population",
+        "text": "Among the 66 patients who achieved complete response/complete remission with incomplete hematologic recovery, the median duration of remission (DOR) has not been reached (Fig 1A)."
+      },
+      "endpointDefinition": "Responders receiving no subsequent therapy during complete remission",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 81,
+          "confidenceInterval": {
+            "lower": 62,
+            "upper": 91,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-untreated-36",
+      "kind": "landmark-rate",
+      "cohort": "p15-heme-eliana-no-further",
+      "population": "Responders receiving no subsequent therapy during complete remission",
+      "endpoint": "Relapse-free survival (RFS)",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, responders without subsequent therapy",
+        "text": "Among responders who received no subsequent therapy while in complete remission (n = 32), the estimated RFS rate was 81% (95% CI, 62 to 91) at 24 months and 76% (95% CI, 56 to 88) at 36 months."
+      },
+      "context": {
+        "location": "Results, remission population",
+        "text": "Among the 66 patients who achieved complete response/complete remission with incomplete hematologic recovery, the median duration of remission (DOR) has not been reached (Fig 1A)."
+      },
+      "endpointDefinition": "Responders receiving no subsequent therapy during complete remission",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 76,
+          "confidenceInterval": {
+            "lower": 56,
+            "upper": 88,
+            "levelPercent": 95
+          }
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-late",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-eliana-late",
+      "population": "Patients followed for toxicity more than a year after infusion",
+      "endpoint": "Any adverse event of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, late adverse events",
+        "text": "The proportion of patients with grade 3/4 AEs declined over time (83.5% of patients < 8 weeks after infusion, 49% from 8 weeks to 1 year, and 29% > 1 year). The most frequent grade 3/4 AEs occurring > 1 year after infusion (n = 49) were infections (20.4%) and skin disorders (6.1%; all grade 3)."
+      },
+      "context": {
+        "location": "Results, infused population",
+        "text": "Between April 8, 2015, and July 1, 2019, 97 patients were enrolled and 79 (81%) received tisagenlecleucel, including five additional enrollments after the previously reported primary analysis."
+      },
+      "assessment": "More than one year after infusion",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 29,
+          "denominator": 49
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-infection",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-eliana-late",
+      "population": "Patients followed for toxicity more than a year after infusion",
+      "endpoint": "Infection of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, late adverse events",
+        "text": "The proportion of patients with grade 3/4 AEs declined over time (83.5% of patients < 8 weeks after infusion, 49% from 8 weeks to 1 year, and 29% > 1 year). The most frequent grade 3/4 AEs occurring > 1 year after infusion (n = 49) were infections (20.4%) and skin disorders (6.1%; all grade 3)."
+      },
+      "context": {
+        "location": "Results, infused population",
+        "text": "Between April 8, 2015, and July 1, 2019, 97 patients were enrolled and 79 (81%) received tisagenlecleucel, including five additional enrollments after the previously reported primary analysis."
+      },
+      "assessment": "More than one year after infusion",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 20.4,
+          "denominator": 49
+        }
+      ]
+    },
+    {
+      "id": "p15-heme-eliana-skin",
+      "kind": "reported-percentage",
+      "cohort": "p15-heme-eliana-late",
+      "population": "Patients followed for toxicity more than a year after infusion",
+      "endpoint": "Skin disorder of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10022844/",
+        "location": "Results, late adverse events",
+        "text": "The proportion of patients with grade 3/4 AEs declined over time (83.5% of patients < 8 weeks after infusion, 49% from 8 weeks to 1 year, and 29% > 1 year). The most frequent grade 3/4 AEs occurring > 1 year after infusion (n = 49) were infections (20.4%) and skin disorders (6.1%; all grade 3)."
+      },
+      "context": {
+        "location": "Results, infused population",
+        "text": "Between April 8, 2015, and July 1, 2019, 97 patients were enrolled and 79 (81%) received tisagenlecleucel, including five additional enrollments after the previously reported primary analysis."
+      },
+      "assessment": "More than one year after infusion",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Tisagenlecleucel",
+          "percent": 6.1,
+          "denominator": 49
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,6 @@ import { MHSPC } from "./metastatic-prostate/situations";
 // SHA-256 of NCBI PMC efetch JATS before parsing.
 // PMC6198369 0a21fd597eedec833879bf9d01565cf260662928c2bf40bdb8261662dd146062
 // PMC8906451 ea290769461bc128710499f950080d867d6d0a6b3def2ac2c40548e9e2f4242e
-// PMC10973408 bdb3661a46e95df6b50c1900db5320bc67b04c921804736c45d80c16457d0cf4
 // PMC12777741 b21c96570c47f7c988462970c631058cb344a13764a77703c27b323ce18f05d1
 
 // Both articles give the registration in Methods. Neither has a separate
@@ -43,18 +42,6 @@ const prostate: Design = {
   comparator: [{ kind: "strategy", id: "enzamet-standard-antiandrogen" }], comparatorKind: "active",
   regimen: "Enzalutamide or a standard antiandrogen with testosterone suppression",
 };
-const residual: Situation = {
-  cancer: "breast-cancer", receptorStatus: ["triple-negative"], phase: ["post-neoadjuvant"],
-  pathologicResponse: ["rcb-i", "rcb-ii", "rcb-iii", "residual-class-not-stated"], neoadjuvantImmunotherapy: ["not-given"],
-};
-const ctDNA: Design = {
-  slice: "tnbc-residual", population: residual, intervention: [], comparator: [], comparatorKind: "none",
-  assay: "Tumour-informed RaDaR before adjuvant treatment",
-};
-const lowScore: Design = {
-  slice: "tnbc-residual", population: residual, intervention: ["nivolumab", "capecitabine"], comparator: ["nivolumab"],
-  comparatorKind: "active", assay: "OXEL peripheral immunoscore #2 at or below the baseline median",
-};
 
 const extras: Record<string, SliceAddition> = {};
 function additions(name: string): SliceAddition {
@@ -64,15 +51,11 @@ additions(adrenal.slice).cohorts.push({
   id: "p187-avel-pdl1", containedIn: "acc-avelumab", n: 42,
   description: "JAVELIN adrenocortical cohort with evaluable tumour PD-L1 expression.",
 });
-additions(lowScore.slice).cohorts.push({
-  id: "p187-oxel-low", containedIn: "oxel-itt",
-  description: "OXEL participants with baseline peripheral immunoscore #2 at or below the median in the combination and nivolumab arms.",
-});
 
 type Inference = NonNullable<ClaimInput["evidence"]>[number]["inference"];
 // Read the registered rows, including the four newly citable Figure 3 estimates.
 const rows = new Map<string, { analysis?: string; subgroup?: unknown; timeOrigin?: string }>();
-for (const pmid of ["30348224", "34928708", "38538574", "38547438"]) {
+for (const pmid of ["30348224", "34928708", "38547438"]) {
   for (const row of paperResults[pmid]) {
     if ("endpoint" in row && row.id?.startsWith("p187-")) rows.set(row.id, row);
   }
@@ -108,13 +91,6 @@ cite("accent-os", colon, "overall-survival", "prognostic-association",
   "Five-year overall survival was 76% in patients aged 70 or older and 83% in younger patients.", ageLimit);
 cite("accent-dfs", colon, "disease-free-survival", "prognostic-association",
   "Three-year disease-free survival was 73% in patients aged 70 or older and 76% in younger patients.", ageLimit);
-
-cite("oxel-ctdna", ctDNA, "invasive-disease-free-survival", "prognostic-association",
-  "Detectable ctDNA before adjuvant treatment was associated with shorter invasive disease-free survival across OXEL arms (adjusted hazard ratio 50.70, 95% CI 6.52 to 393.98).",
-  "This post hoc model used a small sample and the estimate is very imprecise. It cannot tell which treatment would help someone with detectable ctDNA.");
-cite("oxel-low", lowScore, "invasive-disease-free-survival", "randomized-subgroup",
-  "In the exploratory lower immunoscore subgroup, the hazard ratio for an invasive disease-free survival event was 0.027 (95% CI 0.002 to 0.35) for nivolumab plus capecitabine versus nivolumab alone.",
-  "The investigators developed this second score after planning the trial. This small subgroup comparison lacks an interaction test and cannot establish that the score identifies who benefits.");
 
 const markerLimit = "The study had no control group. Only patients with evaluable tissue entered this exploratory comparison. It cannot establish that PD-L1 predicts benefit from avelumab.";
 cite("avel-response", ligand, "objective-response", "prognostic-association",

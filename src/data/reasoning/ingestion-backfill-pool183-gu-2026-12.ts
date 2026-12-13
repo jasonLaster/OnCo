@@ -3,7 +3,6 @@ import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool183-gu-2026-12.json";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
 import { AFTER_ARPI } from "./metastatic-prostate/situations";
-import { FIRST_LINE } from "./rcc-treatment/situations";
 import { poorNonSeminoma } from "./testicular-gct/situations";
 import { carbo } from "./urothelial-treatment/situations";
 
@@ -11,11 +10,8 @@ import { carbo } from "./urothelial-treatment/situations";
 // PMC4410298 957b691d817dfd706f919a2c5c29be7a748e1719f5b13114a0190a835e9c6f5e
 // PMC9406237 8fd653504ddea0027282fe89d9f215a858097e5e835fcc0581f82e02bd3a4438
 // PMC11402049 7ca4bb3c80691fdfbdc6876c9f516e23978cded189215083e85b692177a3abea
-// PMC12522107 8473bab8cc5fe9e0e042e47bd8d7fcc477e199cba44dfd30fda32c5cafa7b327
 // The TE23 follow-up (PMC7045084, Methods) confirms both survival clocks
 // start at randomisation. All estimates here come from the original report.
-// CheckMate 9ER already links its final OS estimate to the preceding cut.
-// Medians and landmarks here do not replace that hazard ratio.
 
 type Trial = Pick<ResultBindingInput, "intervention" | "comparator"> & {
   slice: string;
@@ -58,11 +54,6 @@ const trials: Record<keyof typeof batch, Trial> = {
       { id: "p183-indu-treated", trial: "inducomain", containedIn: "p183-indu",
         description: "INDUCOMAIN safety population, 41 patients who started the avelumab sequence and 43 who started chemotherapy alone." },
     ],
-  },
-  "40998092": {
-    slice: "rcc-treatment", population: FIRST_LINE,
-    intervention: ["nivolumab", "cabozantinib"], comparator: ["sunitinib"],
-    cohorts: [], // Reuse the randomised and treated cohorts from the earlier reports.
   },
 };
 
@@ -126,31 +117,6 @@ const readings: Record<string, [Endpoint, statement: string, limitation: string]
   "p183-indu-severe": ["adverse-event",
     "Grade 3 or worse treatment-related adverse events occurred in 70.7% with the avelumab sequence and 72.1% with chemotherapy alone.",
     "Only patients who started study therapy contributed. Investigators knew the assignments when judging whether treatment caused an event."],
-
-  "p183-renal-pfs": ["progression-free-survival",
-    "At final follow-up, the hazard ratio for progression or death with nivolumab plus cabozantinib versus sunitinib was 0.58.",
-    "The final analysis was descriptive. It followed the same participants as the original analysis and provides no independent confirmation."],
-  "p183-renal-pfs-median": ["progression-free-survival",
-    "Median progression-free survival was 16.4 months with nivolumab plus cabozantinib and 8.3 months with sunitinib.",
-    "The final analysis was descriptive. It followed the same participants as the original analysis and provides no independent confirmation."],
-  "p183-renal-pfs-landmark": ["progression-free-survival",
-    "At 60 months, estimated progression-free survival was 13.6% with nivolumab plus cabozantinib and 3.6% with sunitinib.",
-    "These estimates describe a fixed point on the progression curves. They cannot establish the duration of benefit for an individual."],
-  "p183-renal-os-median": ["overall-survival",
-    "Median overall survival was 46.5 months with nivolumab plus cabozantinib and 35.5 months with sunitinib.",
-    "Later therapies could affect survival in both groups. The medians describe assigned treatment strategies across follow-up."],
-  "p183-renal-orr": ["objective-response",
-    "Confirmed response was 55.7% with nivolumab plus cabozantinib and 27.4% with sunitinib.",
-    "Response describes tumour shrinkage. It does not tell a patient how long that response lasted."],
-  "p183-renal-sites": ["progression-free-survival",
-    "Progression-free survival favoured nivolumab plus cabozantinib across the liver, bone and lung metastasis subgroups.",
-    "The liver and lung analyses were post hoc. Patients could have metastases at multiple sites and the comparison cannot establish equal benefit."],
-  "p183-renal-severe": ["adverse-event",
-    "Grade 3 or 4 treatment-related adverse events affected 217 of 320 patients with nivolumab plus cabozantinib and 176 of 320 with sunitinib.",
-    "Only treated patients contributed. Investigators knew the treatment assignment when judging the cause of each event."],
-  "p183-renal-stop": ["treatment-discontinuation",
-    "Treatment-related events led to stopping a study drug in 28.1% with nivolumab plus cabozantinib and 10.9% with sunitinib.",
-    "Stopping either drug counted in the combination group. Some patients continued the other drug."],
 };
 
 export function appendPool183(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {

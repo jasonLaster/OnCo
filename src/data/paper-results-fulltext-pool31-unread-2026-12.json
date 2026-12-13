@@ -1,0 +1,2890 @@
+{
+ "23945072": [
+  {
+   "id": "p31-xm-duration",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Duration of severe neutropenia in the first cycle",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "kind": "continuous-summary",
+   "measure": "Duration of grade 4 neutropenia",
+   "measureUnit": "days",
+   "timepoint": "First chemotherapy cycle",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.7,
+      "spread": {
+       "type": "sd",
+       "value": 0.9
+      }
+     }
+    },
+    {
+     "group": "Pegfilgrastim",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.8,
+      "spread": {
+       "type": "sd",
+       "value": 0.9
+      }
+     }
+    }
+   ],
+   "difference": {
+    "confidenceInterval": {
+     "lower": -0.498,
+     "upper": 0.062,
+     "levelPercent": 95
+    }
+   },
+   "hypothesisTest": {
+    "testType": "non-inferiority",
+    "margin": 1,
+    "marginScale": "difference",
+    "test": "Poisson regression",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Results",
+    "text": "In the PP population, the mean (±SD) duration of severe neutropenia, the primary efficacy endpoint, was comparable in both treatment groups: 0.8 ± 0.9 days in the active control pegfilgrastim group and 0.7 ± 0.9 days in the lipegfilgrastim group (Table 2). As a result, the study met its primary endpoint and lipegfilgrastim was noninferior to pegfilgrastim, with a 95% two-sided CI of −0.498%, 0.062% days (p = 0.1260)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Differences between treatment groups were analyzed using the two-sided 95% confidence interval (CI), calculated using a Poisson regression with identity link, including treatment, country, type of therapy (metastatic versus adjuvant), and body weight as fixed factors and with the last ANC value measured prior to the start of study treatment (baseline ANC) as a covariate. In both the intent-to-treat (ITT) and PP populations, lipegfilgrastim was to be considered noninferior to pegfilgrastim for the primary endpoint of DSN if, in cycle 1, the upper limit of the two-sided 95% CI for the difference in DSN was <1 day."
+   }
+  },
+  {
+   "id": "p31-xm-duration-itt",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients randomised to growth factor support during doxorubicin and docetaxel chemotherapy",
+   "endpoint": "Duration of severe neutropenia in the first cycle",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "continuous-summary",
+   "measure": "Duration of grade 4 neutropenia",
+   "measureUnit": "days",
+   "timepoint": "First chemotherapy cycle",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.7,
+      "spread": {
+       "type": "sd",
+       "value": 1
+      }
+     }
+    },
+    {
+     "group": "Pegfilgrastim",
+     "summary": {
+      "statistic": "mean",
+      "value": 0.9,
+      "spread": {
+       "type": "sd",
+       "value": 0.9
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.1841,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Results",
+    "text": "Results for the primary endpoint were similar in the ITT population with a mean DSN of 0.7 ± 1.0 for the lipegfilgrastim group and 0.9 ± 0.9 for the pegfilgrastim group (p = 0.1841)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary efficacy endpoint was the duration in days of severe neutropenia (grade 4, ANC <0.5 × 109/L; Common Terminology Criteria for Adverse Events, version 3.0) in the first cycle of chemotherapy of the per-protocol (PP) study population."
+   }
+  },
+  {
+   "id": "p31-xm-severe-1",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Grade 4 neutropenia during the first cycle",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "assessment": "During the first cycle",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 41,
+     "denominator": 94
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 48,
+     "denominator": 94
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "hypothesisTest": {
+    "pValue": 0.3409,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 3, first cycle",
+    "text": "Cycle 1 Cycle 2 Cycle 3 Cycle 4 Across all cycles Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg n/N 48/94 41/94 20/93 8/94 11/91 8/93 11/91 11/90 55/94 47/94 (%) (51.1) (43.6) (21.5) (8.5) (12.1) (8.6) (12.1) (12.2) (58.5) (50.0) OR (95% CI) 0.745 (0.405%, 1.369%) 0.291 (0.110%, 0.769%) 0.676 (0.249%, 1.835%) 0.997 (0.391%, 2.545%) 0.708 (0.383%, 1.309%) p value† 0.3409 0.0130 0.4404 0.9958 0.2695",
+    "tableHeader": "Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary efficacy endpoint was the duration in days of severe neutropenia (grade 4, ANC <0.5 × 109/L; Common Terminology Criteria for Adverse Events, version 3.0) in the first cycle of chemotherapy of the per-protocol (PP) study population."
+   }
+  },
+  {
+   "id": "p31-xm-severe-2",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Grade 4 neutropenia during the second cycle",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "assessment": "During the second cycle",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 8,
+     "denominator": 94
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 20,
+     "denominator": 93
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "hypothesisTest": {
+    "pValue": 0.013,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 3, second cycle",
+    "text": "Cycle 1 Cycle 2 Cycle 3 Cycle 4 Across all cycles Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg n/N 48/94 41/94 20/93 8/94 11/91 8/93 11/91 11/90 55/94 47/94 (%) (51.1) (43.6) (21.5) (8.5) (12.1) (8.6) (12.1) (12.2) (58.5) (50.0) OR (95% CI) 0.745 (0.405%, 1.369%) 0.291 (0.110%, 0.769%) 0.676 (0.249%, 1.835%) 0.997 (0.391%, 2.545%) 0.708 (0.383%, 1.309%) p value† 0.3409 0.0130 0.4404 0.9958 0.2695",
+    "tableHeader": "Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary efficacy endpoint was the duration in days of severe neutropenia (grade 4, ANC <0.5 × 109/L; Common Terminology Criteria for Adverse Events, version 3.0) in the first cycle of chemotherapy of the per-protocol (PP) study population."
+   }
+  },
+  {
+   "id": "p31-xm-severe-3",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Grade 4 neutropenia during the third cycle",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "assessment": "During the third cycle",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 8,
+     "denominator": 93
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 11,
+     "denominator": 91
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "hypothesisTest": {
+    "pValue": 0.4404,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 3, third cycle",
+    "text": "Cycle 1 Cycle 2 Cycle 3 Cycle 4 Across all cycles Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg n/N 48/94 41/94 20/93 8/94 11/91 8/93 11/91 11/90 55/94 47/94 (%) (51.1) (43.6) (21.5) (8.5) (12.1) (8.6) (12.1) (12.2) (58.5) (50.0) OR (95% CI) 0.745 (0.405%, 1.369%) 0.291 (0.110%, 0.769%) 0.676 (0.249%, 1.835%) 0.997 (0.391%, 2.545%) 0.708 (0.383%, 1.309%) p value† 0.3409 0.0130 0.4404 0.9958 0.2695",
+    "tableHeader": "Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary efficacy endpoint was the duration in days of severe neutropenia (grade 4, ANC <0.5 × 109/L; Common Terminology Criteria for Adverse Events, version 3.0) in the first cycle of chemotherapy of the per-protocol (PP) study population."
+   }
+  },
+  {
+   "id": "p31-xm-severe-4",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Grade 4 neutropenia during the fourth cycle",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "assessment": "During the fourth cycle",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 11,
+     "denominator": 90
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 11,
+     "denominator": 91
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "hypothesisTest": {
+    "pValue": 0.9958,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 3, fourth cycle",
+    "text": "Cycle 1 Cycle 2 Cycle 3 Cycle 4 Across all cycles Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg n/N 48/94 41/94 20/93 8/94 11/91 8/93 11/91 11/90 55/94 47/94 (%) (51.1) (43.6) (21.5) (8.5) (12.1) (8.6) (12.1) (12.2) (58.5) (50.0) OR (95% CI) 0.745 (0.405%, 1.369%) 0.291 (0.110%, 0.769%) 0.676 (0.249%, 1.835%) 0.997 (0.391%, 2.545%) 0.708 (0.383%, 1.309%) p value† 0.3409 0.0130 0.4404 0.9958 0.2695",
+    "tableHeader": "Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary efficacy endpoint was the duration in days of severe neutropenia (grade 4, ANC <0.5 × 109/L; Common Terminology Criteria for Adverse Events, version 3.0) in the first cycle of chemotherapy of the per-protocol (PP) study population."
+   }
+  },
+  {
+   "id": "p31-xm-severe-5",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Grade 4 neutropenia during the full course",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "assessment": "During the full course",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 47,
+     "denominator": 94
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 55,
+     "denominator": 94
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "hypothesisTest": {
+    "pValue": 0.2695,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 3, full course",
+    "text": "Cycle 1 Cycle 2 Cycle 3 Cycle 4 Across all cycles Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg Pegfilgrastim 6 mg Lipegfilgrastim 6 mg n/N 48/94 41/94 20/93 8/94 11/91 8/93 11/91 11/90 55/94 47/94 (%) (51.1) (43.6) (21.5) (8.5) (12.1) (8.6) (12.1) (12.2) (58.5) (50.0) OR (95% CI) 0.745 (0.405%, 1.369%) 0.291 (0.110%, 0.769%) 0.676 (0.249%, 1.835%) 0.997 (0.391%, 2.545%) 0.708 (0.383%, 1.309%) p value† 0.3409 0.0130 0.4404 0.9958 0.2695",
+    "tableHeader": "Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg | Pegfilgrastim 6 mg | Lipegfilgrastim 6 mg"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The primary efficacy endpoint was the duration in days of severe neutropenia (grade 4, ANC <0.5 × 109/L; Common Terminology Criteria for Adverse Events, version 3.0) in the first cycle of chemotherapy of the per-protocol (PP) study population."
+   }
+  },
+  {
+   "id": "p31-xm-fn",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Febrile neutropenia under the strict protocol definition",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "assessment": "First chemotherapy cycle",
+   "analysis": "secondary",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 0,
+     "denominator": 94
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 3,
+     "denominator": 94
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Results",
+    "text": "In the PP population, three patients (3.2%) who received pegfilgrastim and none who received lipegfilgrastim developed FN (according to the strict definition) during cycle 1."
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Seven patients with major protocol violations were excluded from the PP population in each treatment group (n = 94 per treatment group)."
+   }
+  },
+  {
+   "id": "p31-xm-very-severe",
+   "cohort": "p31-xm-pp",
+   "population": "Breast cancer treated with doxorubicin and docetaxel, per-protocol analysis",
+   "endpoint": "Very severe neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "assessment": "Across all chemotherapy cycles",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "percent": 6.4
+    },
+    {
+     "group": "Pegfilgrastim",
+     "percent": 11.7
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.2066,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Results",
+    "text": "The incidence of very severe neutropenia over all cycles in the PP population was low in both groups (11.7% of pegfilgrastim patients and 6.4% of lipegfilgrastim patients; p = 0.2066)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Other secondary endpoints included duration of severe neutropenia in cycles 2–4; incidence and duration of severe and very severe neutropenia (ANC <0.1 × 109/L) in cycles 1–4; and the lowest ANC level reached (ANC nadir) in each treatment cycle."
+   }
+  },
+  {
+   "id": "p31-xm-ae-any",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 100,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 99,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Any TEAE | 99 (98.0) | 100 (99.0)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-related",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Drug-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 28,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 26,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Drug-related TEAE = TEADR | 26 (25.7) | 28 (27.7)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-serious",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Serious adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 3,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 7,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Serious TEAE | 7 (6.9) | 3 (3.0)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-serious-related",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Serious drug-related event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 1,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 1,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Serious TEADR | 1 (1.0) | 1 (1.0)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-severe",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Severe adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 26,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 35,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Severe TEAE | 35 (34.7) | 26 (25.7)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-severe-related",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Severe drug-related event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 1,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 2,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Severe TEADR | 2 (2.0) | 1 (1.0)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-stop",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Discontinuation due to an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 3,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 2,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Discontinued due to TEAE | 2 (2.0) | 3 (3.0)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-stop-related",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Discontinuation due to a drug-related event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 0,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 1,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Discontinued due to TEADR | 1 (1.0) | 0 (0)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  },
+  {
+   "id": "p31-xm-ae-died",
+   "cohort": "p31-xm-itt",
+   "population": "Breast cancer, all patients given lipegfilgrastim or pegfilgrastim with doxorubicin and docetaxel",
+   "endpoint": "Death during the study",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Lipegfilgrastim",
+     "numerator": 1,
+     "denominator": 101
+    },
+    {
+     "group": "Pegfilgrastim",
+     "numerator": 0,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3751756/",
+    "location": "Table 5",
+    "text": "Death | 0 (0) | 1 (1.0)",
+    "tableHeader": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Category of TEAE | Pegfilgrastim 6 mg (N = 101) | Lipegfilgrastim 6 mg (N = 101)"
+   }
+  }
+ ],
+ "32484754": [
+  {
+   "id": "p31-sabr-os-median",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "median-time-to-event",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "median": 50,
+     "confidenceInterval": {
+      "lower": 29,
+      "upper": 83,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard care",
+     "median": 28,
+     "confidenceInterval": {
+      "lower": 18,
+      "upper": 39,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "The median follow-up was 51 months (95% CI, 46 to 58 months). The primary outcome event, death as a result of any cause, occurred in 24 (73%) of 33 patients in the control arm and 35 (53%) of 66 patients in the SABR arm. Median OS was 28 months in the control arm (95% CI, 18 to 39 months) v 50 months in the SABR arm (95% CI, 29 to 83 months; stratified log-rank test P = .006; HR, 0.47; 95% CI, 0.27 to 0.81; Fig 2A). Five-year OS rates were 17.7% (95% CI, 6% to 34%) v 42.3% (95% CI, 28% to 56%), respectively."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "All analyses were based on the intention-to-treat principle. OS and PFS were calculated using Kaplan-Meier estimates and differences were compared using stratified log-rank tests (adjusting for stratification). Hazard ratios (HRs) were calculated using Cox proportional hazards regression adjusted for stratification."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 51,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 46,
+     "upper": 58
+    }
+   }
+  },
+  {
+   "id": "p31-sabr-os-hr",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.47,
+   "group": "Standard care plus SABR",
+   "referenceGroup": "Standard care",
+   "confidenceInterval": {
+    "lower": 0.27,
+    "upper": 0.81,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "relation": "equal",
+    "test": "Stratified log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "The median follow-up was 51 months (95% CI, 46 to 58 months). The primary outcome event, death as a result of any cause, occurred in 24 (73%) of 33 patients in the control arm and 35 (53%) of 66 patients in the SABR arm. Median OS was 28 months in the control arm (95% CI, 18 to 39 months) v 50 months in the SABR arm (95% CI, 29 to 83 months; stratified log-rank test P = .006; HR, 0.47; 95% CI, 0.27 to 0.81; Fig 2A). Five-year OS rates were 17.7% (95% CI, 6% to 34%) v 42.3% (95% CI, 28% to 56%), respectively."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "All analyses were based on the intention-to-treat principle. OS and PFS were calculated using Kaplan-Meier estimates and differences were compared using stratified log-rank tests (adjusting for stratification). Hazard ratios (HRs) were calculated using Cox proportional hazards regression adjusted for stratification."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 51,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 46,
+     "upper": 58
+    }
+   }
+  },
+  {
+   "id": "p31-sabr-os-five",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "percent": 42.3,
+     "confidenceInterval": {
+      "lower": 28,
+      "upper": 56,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard care",
+     "percent": 17.7,
+     "confidenceInterval": {
+      "lower": 6,
+      "upper": 34,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "The median follow-up was 51 months (95% CI, 46 to 58 months). The primary outcome event, death as a result of any cause, occurred in 24 (73%) of 33 patients in the control arm and 35 (53%) of 66 patients in the SABR arm. Median OS was 28 months in the control arm (95% CI, 18 to 39 months) v 50 months in the SABR arm (95% CI, 29 to 83 months; stratified log-rank test P = .006; HR, 0.47; 95% CI, 0.27 to 0.81; Fig 2A). Five-year OS rates were 17.7% (95% CI, 6% to 34%) v 42.3% (95% CI, 28% to 56%), respectively."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "All analyses were based on the intention-to-treat principle. OS and PFS were calculated using Kaplan-Meier estimates and differences were compared using stratified log-rank tests (adjusting for stratification). Hazard ratios (HRs) were calculated using Cox proportional hazards regression adjusted for stratification."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 51,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 46,
+     "upper": 58
+    }
+   }
+  },
+  {
+   "id": "p31-sabr-os-deaths",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Deaths from any cause",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "numerator": 35,
+     "denominator": 66
+    },
+    {
+     "group": "Standard care",
+     "numerator": 24,
+     "denominator": 33
+    }
+   ],
+   "assessment": "By the long-term analysis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "The median follow-up was 51 months (95% CI, 46 to 58 months). The primary outcome event, death as a result of any cause, occurred in 24 (73%) of 33 patients in the control arm and 35 (53%) of 66 patients in the SABR arm. Median OS was 28 months in the control arm (95% CI, 18 to 39 months) v 50 months in the SABR arm (95% CI, 29 to 83 months; stratified log-rank test P = .006; HR, 0.47; 95% CI, 0.27 to 0.81; Fig 2A). Five-year OS rates were 17.7% (95% CI, 6% to 34%) v 42.3% (95% CI, 28% to 56%), respectively."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "All analyses were based on the intention-to-treat principle. OS and PFS were calculated using Kaplan-Meier estimates and differences were compared using stratified log-rank tests (adjusting for stratification). Hazard ratios (HRs) were calculated using Cox proportional hazards regression adjusted for stratification."
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 51,
+    "unit": "months",
+    "spread": {
+     "type": "confidence-interval",
+     "lower": 46,
+     "upper": 58
+    }
+   }
+  },
+  {
+   "id": "p31-sabr-os-nonprostate",
+   "cohort": "p31-sabr-nonprostate",
+   "population": "SABR-COMET, patients without prostate cancer",
+   "endpoint": "Overall survival excluding prostate cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "Primary cancer other than prostate cancer",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": false
+   },
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "percent": 33.1,
+     "confidenceInterval": {
+      "lower": 20,
+      "upper": 47,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard care",
+     "percent": 16.2,
+     "confidenceInterval": {
+      "lower": 5,
+      "upper": 32,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "landmark": {
+    "value": 5,
+    "unit": "years"
+   },
+   "hypothesisTest": {
+    "pValue": 0.085,
+    "relation": "equal",
+    "test": "Stratified log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "A post hoc sensitivity analysis that excluded patients with prostate cancer was consistent with a treatment benefit, with 5-year OS rates of 16.2% (95% CI, 5% to 32%) v 33.1% (95% CI, 20% to 47%), respectively (stratified log-rank test P = .085)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "To address the possible imbalance that arises from the distribution of patients with prostate cancer between the 2 arms, a post hoc sensitivity analysis was performed to examine the impact of SABR on OS after excluding all patients with prostate cancer."
+   }
+  },
+  {
+   "id": "p31-sabr-pfs-median",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "median": 11.6,
+     "confidenceInterval": {
+      "lower": 6.1,
+      "upper": 23.4,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard care",
+     "median": 5.4,
+     "confidenceInterval": {
+      "lower": 3.2,
+      "upper": 6.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "unit": "months",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "Progression events occurred in 74 patients: 29 (88%) of 33 patients in the control arm and 45 (68%) of 66 patients in the SABR arm. Median PFS was 5.4 months in arm 1 (95% CI, 3.2 to 6.8 months) and 11.6 months in arm 2 (95% CI, 6.1 to 23.4 months; stratified log-rank test P = .001; HR, 0.48; 95% CI, 0.31 to 0.76; Fig 2B)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "All analyses were based on the intention-to-treat principle. OS and PFS were calculated using Kaplan-Meier estimates and differences were compared using stratified log-rank tests (adjusting for stratification). Hazard ratios (HRs) were calculated using Cox proportional hazards regression adjusted for stratification."
+   }
+  },
+  {
+   "id": "p31-sabr-pfs-hr",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.48,
+   "group": "Standard care plus SABR",
+   "referenceGroup": "Standard care",
+   "confidenceInterval": {
+    "lower": 0.31,
+    "upper": 0.76,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "equal",
+    "test": "Stratified log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "Progression events occurred in 74 patients: 29 (88%) of 33 patients in the control arm and 45 (68%) of 66 patients in the SABR arm. Median PFS was 5.4 months in arm 1 (95% CI, 3.2 to 6.8 months) and 11.6 months in arm 2 (95% CI, 6.1 to 23.4 months; stratified log-rank test P = .001; HR, 0.48; 95% CI, 0.31 to 0.76; Fig 2B)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "All analyses were based on the intention-to-treat principle. OS and PFS were calculated using Kaplan-Meier estimates and differences were compared using stratified log-rank tests (adjusting for stratification). Hazard ratios (HRs) were calculated using Cox proportional hazards regression adjusted for stratification."
+   }
+  },
+  {
+   "id": "p31-sabr-pfs-four",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "percent": 21.6,
+     "confidenceInterval": {
+      "lower": 12,
+      "upper": 33,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Standard care",
+     "percent": 3.2,
+     "confidenceInterval": {
+      "lower": 0,
+      "upper": 14,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "In arm 1, no patients survived 5 years without progression, and the PFS rate at 4 years was 3.2% (95% CI, 0% to 14%), with the last patient censored. In arm 2, the 4-year PFS rate was 21.6% (95% CI, 12% to 33%), and the 5-year PFS rate was 17.3% (95% CI, 8% to 30%)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "All analyses were based on the intention-to-treat principle. OS and PFS were calculated using Kaplan-Meier estimates and differences were compared using stratified log-rank tests (adjusting for stratification). Hazard ratios (HRs) were calculated using Cox proportional hazards regression adjusted for stratification."
+   }
+  },
+  {
+   "id": "p31-sabr-local",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Long-term control of assessable lesions",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "analysisUnit": "lesions",
+   "assessment": "Long-term assessment of lesions present at randomisation",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "numerator": 65,
+     "denominator": 104
+    },
+    {
+     "group": "Standard care",
+     "numerator": 26,
+     "denominator": 57
+    }
+   ],
+   "difference": {
+    "percentagePoints": 17,
+    "confidenceInterval": {
+     "lower": 1,
+     "upper": 33,
+     "levelPercent": 95
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.039,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "The overall long-term LC rate, defined as the absence of progression in the lesions initially present at random assignment on the basis of RECIST version 1.1, was 46% (26 of 57 assessable lesions) in the control arm and 63% (65 of 104 assessable lesions) in the SABR arm (P = .039), corresponding to an absolute increase of 17% (95% CI, 1% to 33%)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Evaluation of local control after SABR is difficult because focal fibrosis can present as an enlarging mass; this may explain the relatively low local control rates reported for lung lesions using RECIST version 1.1.26"
+   }
+  },
+  {
+   "id": "p31-sabr-toxicity",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Treatment-related adverse events of grade 2 or higher",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "numerator": 19,
+     "denominator": 66
+    },
+    {
+     "group": "Standard care",
+     "numerator": 3,
+     "denominator": 33
+    }
+   ],
+   "assessment": "Through long-term follow-up",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 5
+   },
+   "difference": {
+    "percentagePoints": 20,
+    "confidenceInterval": {
+     "lower": 5,
+     "upper": 34,
+     "levelPercent": 95
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "There were no new grade 2-5 adverse events, and therefore, the overall rates of grade ≥ 2 adverse events related to treatment remained at 9% (3 of 33 patients) in the control arm and 29% (19 of 66 patients) in the SABR arm (P = .03), an absolute increase of 20% (95% CI, 5% to 34%)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Differences in rates of grade ≥ 2 toxicity and in receipt of systemic therapy were compared using the χ2 test or Fisher’s exact test as appropriate."
+   }
+  },
+  {
+   "id": "p31-sabr-fatal",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Deaths at least possibly related to treatment in the SABR arm",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "numerator": 3,
+     "denominator": 66
+    }
+   ],
+   "assessment": "Through long-term follow-up",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "There were no new grade 2-5 adverse events, and therefore, the overall rates of grade ≥ 2 adverse events related to treatment remained at 9% (3 of 33 patients) in the control arm and 29% (19 of 66 patients) in the SABR arm (P = .03), an absolute increase of 20% (95% CI, 5% to 34%). Of note, as reported previously, there were 3 deaths (4.5%) in the SABR arm that were possibly, probably, or definitely related to treatment."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "However, the grade 5 toxicity rate of 4.5% (despite strict dose constraints and peer review of all radiation plans) is higher than reported in other studies."
+   }
+  },
+  {
+   "id": "p31-sabr-systemic",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Receipt of palliative systemic therapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "After randomisation",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "numerator": 36,
+     "denominator": 66
+    },
+    {
+     "group": "Standard care",
+     "numerator": 21,
+     "denominator": 33
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.39,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "After random assignment, 57 (58%) of 99 patients received palliative systemic therapy, and 39 (39%) of the 99 received palliative radiotherapy. Use of palliative radiotherapy was higher in the control arm (delivered to 23 [70%] of 33 patients) than in the SABR arm (delivered to 16 [24%] of 66 patients; P < .001). There were no differences between arms in use of systemic therapy (21 [64%] of 33 v 36 [55%] of 66, respectively; P = .39)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "In both arms, palliative standard-of-care systemic therapy was recommended as indicated, using a pragmatic approach wherein the choice of systemic agents was at the discretion of the medical oncologist. Any further palliative systemic therapy or palliative radiation therapy after progression were at the discretion of the treating physicians."
+   }
+  },
+  {
+   "id": "p31-sabr-palliative",
+   "cohort": "p31-sabr-itt",
+   "population": "SABR-COMET, controlled primary tumour and one to five metastases amenable to ablative radiotherapy",
+   "endpoint": "Receipt of palliative radiotherapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "After randomisation",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Standard care plus SABR",
+     "numerator": 16,
+     "denominator": 66
+    },
+    {
+     "group": "Standard care",
+     "numerator": 23,
+     "denominator": 33
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7460150/",
+    "location": "Results",
+    "text": "After random assignment, 57 (58%) of 99 patients received palliative systemic therapy, and 39 (39%) of the 99 received palliative radiotherapy. Use of palliative radiotherapy was higher in the control arm (delivered to 23 [70%] of 33 patients) than in the SABR arm (delivered to 16 [24%] of 66 patients; P < .001). There were no differences between arms in use of systemic therapy (21 [64%] of 33 v 36 [55%] of 66, respectively; P = .39)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "In both arms, palliative standard-of-care systemic therapy was recommended as indicated, using a pragmatic approach wherein the choice of systemic agents was at the discretion of the medical oncologist. Any further palliative systemic therapy or palliative radiation therapy after progression were at the discretion of the treating physicians."
+   }
+  }
+ ],
+ "34890214": [
+  {
+   "id": "p31-kaitlin-node-hr",
+   "cohort": "p31-kaitlin-node",
+   "population": "KAITLIN, node-positive high-risk HER2-positive early breast cancer",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "co-primary",
+   "subgroup": {
+    "definition": "Node-positive disease at randomisation",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.97,
+   "group": "AC-KP",
+   "referenceGroup": "AC-THP",
+   "confidenceInterval": {
+    "lower": 0.71,
+    "upper": 1.32,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.83,
+    "relation": "equal",
+    "test": "Stratified log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "As of November 2019, among the ITT lymph node–positive subpopulation, 82 (9.9%) IDFS events had occurred in the AC-THP arm and 80 (9.6%) had occurred in the AC-KP arm. Treatment with AC-KP did not reduce the risk of an IDFS event compared with AC-THP in the node-positive subpopulation (stratified HR, 0.97; 95% CI, 0.71 to 1.32; P = .83; Fig 2A), so hierarchical testing was stopped. In this subpopulation, 3-year IDFS rates were 94.1% (95% CI, 92.5 to 95.7) with AC-THP and 92.8% (95% CI, 91.0 to 94.5) with AC-KP."
+   },
+   "context": {
+    "location": "Results, enrolment",
+    "text": "Of these, 1,658 (89.8%) comprised the node-positive subpopulation (n = 826, AC-THP; n = 832, AC-KP)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-node-three",
+   "cohort": "p31-kaitlin-node",
+   "population": "KAITLIN, node-positive high-risk HER2-positive early breast cancer",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "co-primary",
+   "subgroup": {
+    "definition": "Node-positive disease at randomisation",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 92.8,
+     "confidenceInterval": {
+      "lower": 91,
+      "upper": 94.5,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "AC-THP",
+     "percent": 94.1,
+     "confidenceInterval": {
+      "lower": 92.5,
+      "upper": 95.7,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "As of November 2019, among the ITT lymph node–positive subpopulation, 82 (9.9%) IDFS events had occurred in the AC-THP arm and 80 (9.6%) had occurred in the AC-KP arm. Treatment with AC-KP did not reduce the risk of an IDFS event compared with AC-THP in the node-positive subpopulation (stratified HR, 0.97; 95% CI, 0.71 to 1.32; P = .83; Fig 2A), so hierarchical testing was stopped. In this subpopulation, 3-year IDFS rates were 94.1% (95% CI, 92.5 to 95.7) with AC-THP and 92.8% (95% CI, 91.0 to 94.5) with AC-KP."
+   },
+   "context": {
+    "location": "Results, enrolment",
+    "text": "Of these, 1,658 (89.8%) comprised the node-positive subpopulation (n = 826, AC-THP; n = 832, AC-KP)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-node-events",
+   "cohort": "p31-kaitlin-node",
+   "population": "KAITLIN, node-positive high-risk HER2-positive early breast cancer",
+   "endpoint": "Invasive disease-free survival events",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "co-primary",
+   "subgroup": {
+    "definition": "Node-positive disease at randomisation",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "prespecified": true
+   },
+   "assessment": "At the primary analysis",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "numerator": 80,
+     "denominator": 832
+    },
+    {
+     "group": "AC-THP",
+     "numerator": 82,
+     "denominator": 826
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "As of November 2019, among the ITT lymph node–positive subpopulation, 82 (9.9%) IDFS events had occurred in the AC-THP arm and 80 (9.6%) had occurred in the AC-KP arm. Treatment with AC-KP did not reduce the risk of an IDFS event compared with AC-THP in the node-positive subpopulation (stratified HR, 0.97; 95% CI, 0.71 to 1.32; P = .83; Fig 2A), so hierarchical testing was stopped. In this subpopulation, 3-year IDFS rates were 94.1% (95% CI, 92.5 to 95.7) with AC-THP and 92.8% (95% CI, 91.0 to 94.5) with AC-KP."
+   },
+   "context": {
+    "location": "Results, enrolment",
+    "text": "Of these, 1,658 (89.8%) comprised the node-positive subpopulation (n = 826, AC-THP; n = 832, AC-KP)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-all-hr",
+   "cohort": "p31-kaitlin-itt",
+   "population": "KAITLIN, all patients with high-risk HER2-positive early breast cancer",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "co-primary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.98,
+   "group": "AC-KP",
+   "referenceGroup": "AC-THP",
+   "confidenceInterval": {
+    "lower": 0.72,
+    "upper": 1.32,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Among the ITT overall population, 88 (9.6%) IDFS events occurred in the AC-THP arm and 86 (9.3%) occurred in the AC-KP arm. AC-KP did not reduce the risk of an IDFS event compared with AC-THP (stratified HR, 0.98; 95% CI, 0.72 to 1.32; Fig 2B). Three-year IDFS rates were 94.2% (95% CI, 92.7 to 95.8) with AC-THP and 93.1% (95% CI, 91.4 to 94.7) with AC-KP."
+   },
+   "context": {
+    "location": "Results, enrolment",
+    "text": "Between January 2014 and June 2015, 1,846 patients were enrolled (n = 918, AC-THP; n = 928, AC-KP [Fig 1])."
+   }
+  },
+  {
+   "id": "p31-kaitlin-all-three",
+   "cohort": "p31-kaitlin-itt",
+   "population": "KAITLIN, all patients with high-risk HER2-positive early breast cancer",
+   "endpoint": "Invasive disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "co-primary",
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 93.1,
+     "confidenceInterval": {
+      "lower": 91.4,
+      "upper": 94.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "AC-THP",
+     "percent": 94.2,
+     "confidenceInterval": {
+      "lower": 92.7,
+      "upper": 95.8,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Among the ITT overall population, 88 (9.6%) IDFS events occurred in the AC-THP arm and 86 (9.3%) occurred in the AC-KP arm. AC-KP did not reduce the risk of an IDFS event compared with AC-THP (stratified HR, 0.98; 95% CI, 0.72 to 1.32; Fig 2B). Three-year IDFS rates were 94.2% (95% CI, 92.7 to 95.8) with AC-THP and 93.1% (95% CI, 91.4 to 94.7) with AC-KP."
+   },
+   "context": {
+    "location": "Results, enrolment",
+    "text": "Between January 2014 and June 2015, 1,846 patients were enrolled (n = 918, AC-THP; n = 928, AC-KP [Fig 1])."
+   }
+  },
+  {
+   "id": "p31-kaitlin-all-events",
+   "cohort": "p31-kaitlin-itt",
+   "population": "KAITLIN, all patients with high-risk HER2-positive early breast cancer",
+   "endpoint": "Invasive disease-free survival events",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "co-primary",
+   "assessment": "At the primary analysis",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "numerator": 86,
+     "denominator": 928
+    },
+    {
+     "group": "AC-THP",
+     "numerator": 88,
+     "denominator": 918
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Among the ITT overall population, 88 (9.6%) IDFS events occurred in the AC-THP arm and 86 (9.3%) occurred in the AC-KP arm. AC-KP did not reduce the risk of an IDFS event compared with AC-THP (stratified HR, 0.98; 95% CI, 0.72 to 1.32; Fig 2B). Three-year IDFS rates were 94.2% (95% CI, 92.7 to 95.8) with AC-THP and 93.1% (95% CI, 91.4 to 94.7) with AC-KP."
+   },
+   "context": {
+    "location": "Results, enrolment",
+    "text": "Between January 2014 and June 2015, 1,846 patients were enrolled (n = 918, AC-THP; n = 928, AC-KP [Fig 1])."
+   }
+  },
+  {
+   "id": "p31-kaitlin-os-events",
+   "cohort": "p31-kaitlin-itt",
+   "population": "KAITLIN, all patients with high-risk HER2-positive early breast cancer",
+   "endpoint": "Deaths at the immature overall survival analysis",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 4.7
+    },
+    {
+     "group": "AC-THP",
+     "percent": 3.6
+    }
+   ],
+   "maturity": {
+    "final": false,
+    "note": "The authors describe overall survival as immature."
+   },
+   "assessment": "At the primary invasive disease-free survival analysis",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "OS data were immature with event rates of 3.6% and 4.7% in patients receiving AC-THP and AC-KP, respectively."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Secondary efficacy end points in the node-positive subpopulation and overall population were IDFS plus second primary nonbreast cancer, disease-free survival (time between random assignment and first occurrence of an IDFS event, second primary nonbreast cancer event, and contralateral or ipsilateral ductal carcinoma in situ), distant recurrence-free interval (time between random assignment and first occurrence of distant breast cancer recurrence), and overall survival (OS—time from random assignment to death because of any cause)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-qol",
+   "cohort": "p31-kaitlin-pro",
+   "population": "KAITLIN participants with baseline and at least one subsequent questionnaire",
+   "endpoint": "Time to clinically meaningful deterioration in global health status from the start of HER2-targeted therapy",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.71,
+   "group": "AC-KP",
+   "referenceGroup": "AC-THP",
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 0.8,
+    "levelPercent": 95
+   },
+   "adjustment": "adjusted",
+   "patientReported": {
+    "instrument": "QLQ-C30",
+    "domain": "Global health status",
+    "meaningfulChange": {
+     "points": 10,
+     "direction": "deterioration"
+    }
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "The risk of experiencing a clinically meaningful deterioration in global health status from the start of HER2-targeted therapy was reduced by 29% in the AC-KP versus AC-THP arm (stratified HR, 0.71; 95% CI, 0.62 to 0.80), with the majority of the deterioration occurring during the first five cycles of HER2-targeted therapy (Fig 4 and Data Supplement)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Patient-reported outcomes (PROs) included the European Organisation for Research and Treatment of Cancer (EORTC) Quality of Life Questionnaire–Core 30 (QLQ-C30) and the modified EORTC Breast Cancer module (QLQ-BR23). Clinically meaningful deterioration in global health status/QOL was defined as a decrease in the baseline score of ≥ 10 points.23"
+   },
+   "timeOrigin": "start-of-treatment",
+   "endpointDefinition": "From the first day of HER2-targeted therapy, after anthracycline treatment"
+  },
+  {
+   "id": "p31-kaitlin-complete",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "Completion of assigned trastuzumab or trastuzumab emtansine",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "numerator": 593,
+     "percent": 65
+    },
+    {
+     "group": "AC-THP",
+     "numerator": 819,
+     "percent": 88.4
+    }
+   ],
+   "assessment": "Completion of all planned cycles",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "All 18 cycles of trastuzumab or T-DM1 were completed by 819 (88.4%) patients receiving AC-THP and 593 (65.0%) receiving AC-KP (Data Supplement). Including patients who switched from T-DM1 to trastuzumab, 743 (81.5%) in the AC-KP arm completed HER2-targeted therapy."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-stop",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "Stopping trastuzumab emtansine or trastuzumab because of an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 26.8
+    },
+    {
+     "group": "AC-THP",
+     "percent": 4
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "AEs leading to discontinuation of trastuzumab or T-DM1 occurred in 4.0% of patients receiving AC-THP and 26.8% receiving AC-KP."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-fatal",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "A fatal adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 0.5
+    },
+    {
+     "group": "AC-THP",
+     "percent": 0.2
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Deaths related to an AE occurred in two (0.2%) patients receiving AC-THP (pneumonia and hydrothorax [n = 1] and uterine leiomyosarcoma [n = 1]) and in five (0.5%) patients receiving AC-KP (pneumonia [n = 2], colon neoplasm [n = 1], depression leading to suicide [n = 1], and metabolic acidosis [n = 1]). None was deemed related to study treatment by the investigator."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-primary-cardiac",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "An adjudicated primary cardiac event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 0.4
+    },
+    {
+     "group": "AC-THP",
+     "percent": 1.1
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Adjudicated primary cardiac events occurred in 1.1% of patients receiving AC-THP and 0.4% receiving AC-KP; no cardiac deaths occurred (Data Supplement)."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-secondary-cardiac",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "A secondary cardiac event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 2.6
+    },
+    {
+     "group": "AC-THP",
+     "percent": 5.7
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "A secondary cardiac event was observed in 5.7% of patients receiving AC-THP and 2.6% receiving AC-KP."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-liver",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "Liver toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 47.6
+    },
+    {
+     "group": "AC-THP",
+     "percent": 15.6
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Of AEs known to occur with either treatment regimen, the most common AEs occurring in more patients receiving AC-KP versus AC-THP were any-grade hepatotoxicity (47.6% v 15.6%), any-grade thrombocytopenia (32.3% v 4.0%), and any-grade hemorrhage (45.9% v 25.9%)."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-platelets",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "Thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 32.3
+    },
+    {
+     "group": "AC-THP",
+     "percent": 4
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Of AEs known to occur with either treatment regimen, the most common AEs occurring in more patients receiving AC-KP versus AC-THP were any-grade hepatotoxicity (47.6% v 15.6%), any-grade thrombocytopenia (32.3% v 4.0%), and any-grade hemorrhage (45.9% v 25.9%)."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-bleeding",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "Bleeding",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 45.9
+    },
+    {
+     "group": "AC-THP",
+     "percent": 25.9
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Of AEs known to occur with either treatment regimen, the most common AEs occurring in more patients receiving AC-KP versus AC-THP were any-grade hepatotoxicity (47.6% v 15.6%), any-grade thrombocytopenia (32.3% v 4.0%), and any-grade hemorrhage (45.9% v 25.9%)."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-lung",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "Pulmonary toxicity of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 3.3
+    },
+    {
+     "group": "AC-THP",
+     "percent": 2.2
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Any-grade pulmonary toxicity occurred in 2.2% of patients receiving AC-THP and 3.3% receiving AC-KP, with grade ≥ 3 events occurring in one patient in each arm."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  },
+  {
+   "id": "p31-kaitlin-pneumonitis",
+   "cohort": "p31-kaitlin-safety",
+   "population": "KAITLIN, patients given at least one dose of study treatment",
+   "endpoint": "Radiation-related pneumonitis",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "AC-KP",
+     "percent": 2.3
+    },
+    {
+     "group": "AC-THP",
+     "percent": 1.4
+    }
+   ],
+   "assessment": "During safety follow-up",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8824393/",
+    "location": "Results",
+    "text": "Radiation-related pneumonitis occurred in 1.4% of patients receiving AC-THP and 2.3% receiving AC-KP."
+   },
+   "context": {
+    "location": "Results, safety population",
+    "text": "The safety population comprised 1838 patients who received ≥ 1 dose of study treatment (Table 2)."
+   }
+  }
+ ],
+ "36071409": [
+  {
+   "id": "p31-biosim-breast-pp",
+   "cohort": "p31-biosim-pp",
+   "population": "P013 trial, per-protocol population with HER2-positive breast cancer",
+   "endpoint": "Pathological complete response in the breast",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "primary",
+   "assessment": "At surgery",
+   "endpointDefinition": "ypT0/is",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 71,
+     "percent": 67.62
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 73,
+     "percent": 71.57
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 2",
+    "text": "Breast pCR (PP) | 71 (67.62) | 73 (71.57) | −0.04 (− 0.16, 0.09)",
+    "tableHeader": " | P013 | Reference pertuzumab | Difference (95% Confidence interval)"
+   },
+   "context": {
+    "location": "Methods",
+    "text": "A two-sided 95% confidence interval (CI) for the difference of pCRs was calculated based on the proportion test with no adjustment for covariates. The equivalency between the test product and reference product was claimed if the 95% CI of the difference of pCR proportions was completely within the pre-determined acceptance limits of − 0.2 and 0.2."
+   }
+  },
+  {
+   "id": "p31-biosim-breast-itt",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial, women with HER2-positive breast cancer randomised before surgery",
+   "endpoint": "Pathological complete response in the breast",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "assessment": "At surgery",
+   "endpointDefinition": "ypT0/is",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 71,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 74,
+     "denominator": 107
+    }
+   ],
+   "missingData": "Patients with missing assessments were counted as nonresponders.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 2",
+    "text": "Breast pCR (ITT) | 71 (66.36) | 74 (69.16) | −0.03 (− 0.15, 0.10)",
+    "tableHeader": " | P013 | Reference pertuzumab | Difference (95% Confidence interval)"
+   },
+   "context": {
+    "location": "Table 1",
+    "text": " | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-breast-positive",
+   "cohort": "p31-biosim-hr-positive",
+   "population": "P013 trial, HER2-positive breast cancer, ER and/or PR positive",
+   "endpoint": "Pathological complete response in the breast",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "ER and/or PR positive",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "assessment": "At surgery",
+   "endpointDefinition": "ypT0/is",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 35,
+     "denominator": 63
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 38,
+     "denominator": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 2",
+    "text": "ER/PR + (N = 127) | 35 (55.55) | 38 (59.37) | −0.04 (− 0.21, 0.13)",
+    "tableHeader": " | P013 | Reference pertuzumab | Difference (95% Confidence interval)"
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "ER and/or PR positive | 63 (58.88) | 64 (59.81)"
+   }
+  },
+  {
+   "id": "p31-biosim-breast-negative",
+   "cohort": "p31-biosim-hr-negative",
+   "population": "P013 trial, HER2-positive breast cancer, ER and PR negative",
+   "endpoint": "Pathological complete response in the breast",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "ER and PR negative",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "assessment": "At surgery",
+   "endpointDefinition": "ypT0/is",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 36,
+     "denominator": 44
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 36,
+     "denominator": 43
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 2",
+    "text": "ER/PR - (N = 87) | 36 (81.82) | 36 (83.72) | −0.02 (− 0.18, 0.14)",
+    "tableHeader": " | P013 | Reference pertuzumab | Difference (95% Confidence interval)"
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "ER and PR negative | 44 (41.12) | 43 (40.19)"
+   }
+  },
+  {
+   "id": "p31-biosim-total",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial, women with HER2-positive breast cancer randomised before surgery",
+   "endpoint": "Pathological complete response in breast and lymph nodes",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "assessment": "At surgery",
+   "endpointDefinition": "ypT0/is ypN0",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 60,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 68,
+     "denominator": 107
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.26,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Results",
+    "text": "tpCR was analyzed as the secondary outcome in ITT population. tpCR was reported in 56.07% (60 patients) in P013 and 63.55% (68 patients) in the reference pertuzumab group (mean difference (95% CI) = − 0.07 (− 0.21, 0.06)), as shown in Table 3. The difference between the two groups was not statistically significant (P-value = 0.26)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": " | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-orr",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial, women with HER2-positive breast cancer randomised before surgery",
+   "endpoint": "Objective response on breast MRI",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "assessment": "After neoadjuvant therapy",
+   "reader": "central",
+   "endpointDefinition": "Clinical complete or partial response by RECIST 1.1",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "P013",
+     "percent": 87.85
+    },
+    {
+     "group": "Reference pertuzumab",
+     "percent": 84.11
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Results",
+    "text": "ORR was 87.85% in the P013 arm, with 64 patients showing CR and 30 patients showing PR. The proportion of patients with ORR was 84.11% in the reference pertuzumab group (CR: 61, PR: 29 patients). All clinical responses among the two groups are presented in Table 4."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Secondary efficacy endpoints evaluable at the end of the neoadjuvant period included total pCR (tpCR), defined as no invasive tumor residues in the breast and lymph nodes (ypT0/is ypN0); objective response rate (ORR) and rate of breast-conserving surgery (BCS) for patients whom mastectomy was planned before treatment (T2–3). ORR, defined as clinical Complete Response (cCR) or clinical Partial Response (cPR) by Response Evaluation Criteria in Solid Tumours version 1.1 (RECIST 1.1) [19], was assessed by a blinded central radiologist with the comparison of breast magnetic resonance imaging (MRI) before and after completion of neoadjuvant treatment."
+   }
+  },
+  {
+   "id": "p31-biosim-cr",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial, women with HER2-positive breast cancer randomised before surgery",
+   "endpoint": "Clinical complete response on breast MRI",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "assessment": "After neoadjuvant therapy",
+   "reader": "central",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 64,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 61,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 4",
+    "text": "Complete Response | 64 (59.81) | 61 (57.01)",
+    "tableHeader": " | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": " | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-bcs",
+   "cohort": "p31-biosim-surgery",
+   "population": "P013 trial, women initially considered candidates for mastectomy",
+   "endpoint": "Breast-conserving surgery among mastectomy candidates",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "subgroup": {
+    "definition": "Mastectomy planned before treatment",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "secondary",
+   "assessment": "After neoadjuvant treatment",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 20,
+     "denominator": 64
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 21,
+     "denominator": 59
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.56,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Results",
+    "text": "From 64 patients who were candidates for mastectomy in the P013 group, 20 patients (31.25%) underwent BCS, and 21 patients out of 59 mastectomy candidates (35.59%) in the reference pertuzumab group had lumpectomy. There was no statistically significant difference between the both groups regarding BCS rate (p-value = 0.56)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Secondary efficacy endpoints evaluable at the end of the neoadjuvant period included total pCR (tpCR), defined as no invasive tumor residues in the breast and lymph nodes (ypT0/is ypN0); objective response rate (ORR) and rate of breast-conserving surgery (BCS) for patients whom mastectomy was planned before treatment (T2–3). ORR, defined as clinical Complete Response (cCR) or clinical Partial Response (cPR) by Response Evaluation Criteria in Solid Tumours version 1.1 (RECIST 1.1) [19], was assessed by a blinded central radiologist with the comparison of breast magnetic resonance imaging (MRI) before and after completion of neoadjuvant treatment."
+   }
+  },
+  {
+   "id": "p31-biosim-anaemia",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Anaemia of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 103,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 100,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5",
+    "text": "Anaemia | 103 (96.26) | 100 (93.46)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-platelets",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Thrombocytopenia of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 69,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 70,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5",
+    "text": "Thrombocytopenia | 69 (64.49) | 70 (65.42)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-nausea",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Nausea of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 64,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 71,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5",
+    "text": "Nausea | 64 (59.81) | 71 (66.36)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-diarrhoea",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Diarrhoea of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 61,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 67,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5",
+    "text": "Diarrhoea | 61 (57.01) | 67 (62.62)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-leukopenia",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Leukopenia of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 56,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 51,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5",
+    "text": "Leukopenia | 56 (52.34) | 51 (47.66)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-neutropenia",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Neutropenia of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 49,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 47,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5",
+    "text": "Neutropenia | 49 (45.79) | 47 (43.93)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-vomiting",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Vomiting of any grade",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 46,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 56,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5",
+    "text": "Vomiting | 46 (42.99) | 56 (52.34)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-anaemia",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 anaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 15,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 10,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, anaemia",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-platelets",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 13,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 14,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, thrombocytopenia",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-neutropenia",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 11,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 10,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, neutropenia",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08) Neutropenia 11 (10.28) 10 (9.35)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-diarrhoea",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 10,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 12,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, diarrhoea",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08) Neutropenia 11 (10.28) 10 (9.35) Diarrhoea 10 (9.35) 12 (11.21)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-alt",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 increase in alanine aminotransferase",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 3,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 5,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, an increase in alanine aminotransferase",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08) Neutropenia 11 (10.28) 10 (9.35) Diarrhoea 10 (9.35) 12 (11.21) Alanine aminotransferase increased 3 (2.80) 5 (4.67)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-pain",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 abdominal pain",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 2,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 1,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, abdominal pain",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08) Neutropenia 11 (10.28) 10 (9.35) Diarrhoea 10 (9.35) 12 (11.21) Alanine aminotransferase increased 3 (2.80) 5 (4.67) Abdominal pain 2 (1.87) 1 (0.93)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-infection",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 infectious diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 2,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 1,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, infectious diarrhoea",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08) Neutropenia 11 (10.28) 10 (9.35) Diarrhoea 10 (9.35) 12 (11.21) Alanine aminotransferase increased 3 (2.80) 5 (4.67) Abdominal pain 2 (1.87) 1 (0.93) Diarrhoea infectious 2 (1.87) 1 (0.93)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-fever",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 fever",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 2,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 1,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, fever",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08) Neutropenia 11 (10.28) 10 (9.35) Diarrhoea 10 (9.35) 12 (11.21) Alanine aminotransferase increased 3 (2.80) 5 (4.67) Abdominal pain 2 (1.87) 1 (0.93) Diarrhoea infectious 2 (1.87) 1 (0.93) Pyrexia 2 (1.87) 1 (0.93)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-severe-vomiting",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Grade 3–4 vomiting",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 0,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 3,
+     "denominator": 107
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Table 5, vomiting",
+    "text": "The most common Grade 3, 4 AEs Anaemia 15 (14.02) 10 (9.35) Thrombocytopenia 13 (12.15) 14 (13.08) Neutropenia 11 (10.28) 10 (9.35) Diarrhoea 10 (9.35) 12 (11.21) Alanine aminotransferase increased 3 (2.80) 5 (4.67) Abdominal pain 2 (1.87) 1 (0.93) Diarrhoea infectious 2 (1.87) 1 (0.93) Pyrexia 2 (1.87) 1 (0.93) Vomiting 0 (0.00) 3 (2.80)",
+    "tableHeader": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-serious",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 24,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 15,
+     "denominator": 107
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Results",
+    "text": "The number of patients who experienced a serious AE in the reference pertuzumab and P013 arms were 15 (14.02%) and 24 (22.43%), respectively."
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  },
+  {
+   "id": "p31-biosim-lvef",
+   "cohort": "p31-biosim-itt",
+   "population": "P013 trial safety population receiving neoadjuvant chemotherapy and dual HER2 blockade",
+   "endpoint": "Significant decline in left ventricular ejection fraction",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "assessment": "During the study",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "P013",
+     "numerator": 2,
+     "denominator": 107
+    },
+    {
+     "group": "Reference pertuzumab",
+     "numerator": 4,
+     "denominator": 107
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.68,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450379/",
+    "location": "Results",
+    "text": "Four patients experienced significant decline in LVEF (≥10% points from baseline to < 50%) in the reference pertuzumab arm compared to two patients in the P013 arm (P-value = 0.68)."
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Variable | P013 (N = 107) | Reference pertuzumab (N = 107)"
+   }
+  }
+ ]
+}

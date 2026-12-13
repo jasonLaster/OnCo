@@ -627,7 +627,7 @@ export function appendPool79(name: string, slice: { [K in keyof SliceAddition]: 
       const result = row.id;
       const [endpoint, statement, limit] = readings[result];
       const intervention = regimen(result, row.cohort, treatment);
-      const assay = limit === "oncMarker" && "subgroup" in row
+      const assay = limit === "oncMarker" && "subgroup" in row && row.subgroup
         ? "H3 K27M, " + row.subgroup.definition : undefined;
       const applicability: Record<string, string> = {};
       if ("subgroup" in row) applicability.subgroup = limits[limit];

@@ -5,7 +5,7 @@ import ledger from "@/data/recheck/source-snapshots.json";
 import { clientTool, DECISION_TOOLS, enumerateAnswers, type DecisionTool } from "@/lib/decision-tools";
 import { graph } from "@/lib/graph";
 import type { ArgumentGraph, CitedResult } from "./argument";
-import { buildLineageContext, pubmedUrl, traceLineage, walkLineage, type LineageContext } from "./lineage";
+import { buildLineageContext, pubmedUrl, regulatoryForPassage, traceLineage, walkLineage, type LineageContext } from "./lineage";
 import {
   ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
   CHECKPOINT_INHIBITORS, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED,
@@ -21,9 +21,9 @@ import {
   PREGNANCY_CONTRAINDICATED, ROUTE_LABELS,
 } from "./reproductive-safety";
 import { compileSafetyRulePack, type SafetyRuleSource } from "./safety-rules-compiled";
-import { extractDocumentId, hashStatement, regulatoryKey } from "./statements";
+import { extractDocumentId, hashStatement } from "./statements";
 import { lineageCorpus } from "./lineage-export";
-import { buildProofBundle, canonicalJson, computeGraphSha256, merkleRoot, proofLeaves, sha256Hex } from "./proof";
+import { buildProofBundle, canonicalJson, computeGraphSha256, merkleRoot, proofLeaves, proofTargetOf, sha256Hex } from "./proof";
 import {
   invalidProof, manifestBody, projectRendering, replayRendering, signingPayload, verdicts, verifyManifestSignature,
   type ResultCell, type TrustedPublicKey,
@@ -54,9 +54,8 @@ export function contentRootV2(b: Omit<ProofBundleV2, "contentRoot">) {
 
 /** Resolve a check only for the document actually cited. A cohort's registry fetch
  * says nothing about whether a separate journal article was checked. */
-function documentCheck(ctx: LineageContext, url: string): Pick<SourceLocator, "checkedOn" | "checkScope"> {
-  const key = regulatoryKey(url);
-  const record = ctx.regulatory.find(r => r.status !== "superseded" && regulatoryKey(r.url) === key);
+function documentCheck(ctx: LineageContext, url: string, text: string): Pick<SourceLocator, "checkedOn" | "checkScope"> {
+  const record = regulatoryForPassage(ctx, url, text).find(r => r.status !== "superseded");
   if (record) return { checkedOn: record.checkedOn, checkScope: "regulatory" };
   const registryId = /^https?:\/\/(?:www\.)?(?:clinicaltrials\.gov\/(?:study|ct2\/show)\/|isrctn\.com\/)(NCT\d{8}|ISRCTN\d+)\b/i.exec(url)?.[1].toUpperCase();
   if (registryId) for (const t of ctx.trialsById.values()) {
@@ -93,7 +92,7 @@ function addResultLocators(out: SourceLocator[], ctx: LineageContext, g: Argumen
     // and distinguish it from a successful independent snapshot match on the wire.
     let checked: Pick<SourceLocator, "checkedOn" | "checkScope"> = check
       ? { checkedOn: check.checkedOn, checkScope: "span" }
-      : source.url ? documentCheck(ctx, source.url) : { checkedOn: null };
+      : source.url ? documentCheck(ctx, source.url, span.text) : { checkedOn: null };
     if (!checked.checkedOn && article && record?.kind === "paper" && passage && passage.text === span.text
       && stored && stored.source.url === source.url) {
       checked = { checkedOn: record.asOf, checkScope: "paper" };
@@ -174,7 +173,7 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
       const rawSha256 = sha256Hex(d.text);
       const id = `statement:${d.statementId}:${digest([d.url, rawSha256, d.checkedOn])}`;
       if (!seen.has(id)) {
-        const check = d.checkedOn ? { checkedOn: d.checkedOn, checkScope: "statement" as const } : documentCheck(ctx, d.url);
+        const check = d.checkedOn ? { checkedOn: d.checkedOn, checkScope: "statement" as const } : documentCheck(ctx, d.url, d.text);
         sourceLocators.push({ id, url: d.url, ...check, section: d.section, rawSha256 });
       }
       seen.add(id);
@@ -189,11 +188,9 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
   }
   for (const r of results) {
     addResultLocators(sourceLocators, ctx, g, r.id);
-    const sourceUrl = g.results.get(r.id)!.result.source.url;
-    if (sourceUrl) {
-      const key = regulatoryKey(sourceUrl);
-      for (const record of ctx.regulatory) if (record.status !== "superseded" && regulatoryKey(record.url) === key)
-        dependencies[`regulatory:${record.id}`] = digest(record);
+    const source = g.results.get(r.id)!.result.source;
+    if (source.url) for (const record of regulatoryForPassage(ctx, source.url, source.text)) {
+      if (record.status !== "superseded") dependencies[`regulatory:${record.id}`] = digest(record);
     }
     // Earlier data cuts are audit dependencies, not current sources. A correction to one travels forward.
     let id: string | undefined = r.id;
@@ -282,7 +279,13 @@ export function buildReleaseManifestV2(g: ArgumentGraph, bundles: readonly Proof
   for (const b of bundles) {
     if (Object.hasOwn(contentRoots, b.output.id) || b.graphSha256 !== graphSha256 || contentRootV2(b) !== b.contentRoot)
       throw new Error(`Duplicate, stale or corrupt receipt for ${b.output.id}`);
-    contentRoots[b.output.id] = b.contentRoot;
+    // A self-consistent Merkle tree can still omit an objection. Resolve only
+    // the output address from the submission and rebuild all leaves independently.
+    const target = proofTargetOf(b.output);
+    if (target.kind !== "tool-card") throw new Error(`Expected a tool-card receipt for ${b.output.id}`);
+    const rebuilt = buildProofBundleV2ForToolCard(g, target.toolId, target.cardId, ctx);
+    if (rebuilt.contentRoot !== b.contentRoot) throw new Error(`Receipt differs from graph reconstruction for ${b.output.id}`);
+    contentRoots[b.output.id] = rebuilt.contentRoot;
   }
   const superseded = new Set<string>();
   for (const id of g.results.keys()) if (g.supersededForEstimand(id)) superseded.add(`result:${id}`);

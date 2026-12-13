@@ -11,7 +11,16 @@ export const cohorts: Cohort[] = [
   cohort("sentinel", 323, "People scheduled for dynamic sentinel node biopsy, outcomes counted by groin"),
   cohort("tip", 30, "Pagliaro, all enrolled with bulky regional nodes and no distant metastases", "penile-tip"),
   cohort("pf", 25, "Di Lorenzo, first-line cisplatin and fluorouracil"),
-  cohort("hercules", 37, "HERCULES, all treated", "hercules-penile"),
+  {
+    ...cohort("hercules", 37, "HERCULES, all treated", "hercules-penile"),
+    envelope: {
+      ecogMax: 1,
+      sources: [{
+        label: "HERCULES, inclusion criterion 9", url: "https://clinicaltrials.gov/study/NCT04224740", checkedOn: "2026-12-12",
+        text: "Have an Eastern Cooperative Oncology Group (ECOG) performance status of 0 to 1.",
+      }],
+    },
+  },
   cohort("hercules-efficacy", 33, "HERCULES, eligible for efficacy analysis", "hercules-penile", "hercules"),
   cohort("basket", 3, "Penile cancer cases after a platinum triplet", "pembrolizumab-rare-tumours"),
   cohort("basket-msi", 1, "The case with an MSI-H tumour", "pembrolizumab-rare-tumours", "basket"),

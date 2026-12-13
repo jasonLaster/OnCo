@@ -4,7 +4,7 @@ import type { DecisionTool } from "../decision-tool-core";
 import type { ArgumentGraph } from "./argument";
 import { bindingModel, bindingOptions, type CompiledCardBinding } from "./decision-compiler";
 import { buildProofBundleV2ForToolCard, proofContextV2, type ReleaseManifestV2 } from "./proof-v2";
-import { regulatoryKey } from "./statements";
+import { regulatoryForPassage } from "./lineage";
 
 type Tools = readonly DecisionTool[];
 type Kind = "result" | "binding" | "claim" | "defeater" | "option" | "input" | "card" | "regulatory";
@@ -20,30 +20,29 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
     targets.add(to);
     edges.set(from, targets);
   };
-  const regulatory = new Map<string, string[]>();
   for (const r of ctx.regulatory) {
-    const key = regulatoryKey(r.url);
-    regulatory.set(key, [...(regulatory.get(key) ?? []), r.id]);
     if (r.supersedes) link(`regulatory:${r.supersedes}`, `regulatory:${r.id}`);
+    // Only document-level records can use the document-wide declared consumers.
+    // For tables the actual quoted row supplies these edges below.
+    if (!regulatoryForPassage(ctx, r.url).includes(r)) continue;
     for (const c of r.affectedClaims) link(`regulatory:${r.id}`, `claim:${c}`);
     for (const id of r.affectedToolCards) link(`regulatory:${r.id}`, `card:${id}`);
   }
-  const quote = (url: string, to: Node) => {
-    for (const id of regulatory.get(regulatoryKey(url)) ?? []) link(`regulatory:${id}`, to);
+  const quote = (url: string, text: string, to: Node) => {
+    for (const r of regulatoryForPassage(ctx, url, text)) link(`regulatory:${r.id}`, to);
   };
   // A statement can also be quoted through a mirror. Index all its owners, even
   // when the declaring record only lists cards that quote its primary URL.
   for (const statement of ctx.registry.records) {
     const owners = ctx.registry.links.get(statement.id)!;
     for (const url of [statement.url, ...owners.mirrors]) {
-      if (!regulatory.has(regulatoryKey(url))) continue;
-      for (const id of owners.citedByClaims) quote(url, `claim:${id}`);
-      for (const id of owners.citedByDefeaters) quote(url, `defeater:${id}`);
-      for (const id of owners.citedByToolCards) quote(url, `card:${id}`);
+      for (const id of owners.citedByClaims) quote(url, statement.text, `claim:${id}`);
+      for (const id of owners.citedByDefeaters) quote(url, statement.text, `defeater:${id}`);
+      for (const id of owners.citedByToolCards) quote(url, statement.text, `card:${id}`);
     }
   }
   for (const [id, { result }] of g.results) {
-    if (result.source.url) quote(result.source.url, `result:${id}`);
+    if (result.source.url) quote(result.source.url, result.source.text, `result:${id}`);
     if ("supersedes" in result && result.supersedes) link(`result:${result.supersedes}`, `result:${id}`);
     if (g.bindings.has(id)) link(`result:${id}`, `binding:${id}`);
   }
@@ -51,7 +50,7 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
     const claim: Node = `claim:${c.id}`;
     for (const line of c.evidence) {
       if (line.result) link(g.bindings.has(line.result) ? `binding:${line.result}` : `result:${line.result}`, claim);
-      if (line.quote) quote(line.quote.url, claim);
+      if (line.quote) quote(line.quote.url, line.quote.text, claim);
     }
     for (const p of c.premises) link(`claim:${p}`, claim);
     for (const d of g.defeatersOn(c.id)) {
@@ -65,7 +64,7 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
       if (!basis) continue;
       if ("result" in basis) link(`result:${basis.result}`, to);
       else if ("claim" in basis) link(`claim:${basis.claim}`, to);
-      else quote(basis.quote.url, to);
+      else quote(basis.quote.url, basis.quote.text, to);
     }
   }
   for (const model of ctx.models) for (const o of model.options) {
@@ -82,7 +81,7 @@ function propagate(g: ArgumentGraph, tools: Tools, seeds: Node[]) {
     const id = `${tool.id}#${card.id}`;
     cards.set(id, [tool.id, card.id]);
     const to: Node = `card:${id}`;
-    for (const q of card.quotes) quote(q.source.url, to);
+    for (const q of card.quotes) quote(q.source.url, q.text, to);
     if (card.supportingClaim) link(`claim:${card.supportingClaim}`, to);
     if (!tool.compiled) {
       for (const u of g.consumers) if (u.tool === tool.id && u.card === card.id)

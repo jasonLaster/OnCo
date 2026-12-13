@@ -83,13 +83,13 @@ export const decisions: DecisionModelInput[] = [{
     },
     {
       id: gtn("ep-ema"), label: "EP-EMA (EMA-EP) after EMA-CO",
-      appliesTo: s.salvage, intervention: arms.epEma,
+      appliesTo: s.salvageBranches(s.salvage), intervention: arms.epEma,
       argumentsFor: [reason("ep-ema", "Etoposide and cisplatin replace cyclophosphamide and vincristine in the alternating treatment."),
         reason("salvage", "A small series reported remissions after relapse or resistance. Ask about effects on blood counts and the liver.")],
     },
     {
       id: gtn("pembrolizumab"), label: "Pembrolizumab after resistance to several drugs",
-      appliesTo: s.resistant, intervention: arms.pembro,
+      appliesTo: s.salvageBranches(s.resistant), intervention: arms.pembro,
       argumentsFor: [reason("checkpoint", "Discuss immunotherapy and access with a specialist centre before high-dose chemotherapy."),
         reason("pembro", "Some people with measurable disease had complete responses in an international series. There was no comparison group.")],
     },

@@ -1,5 +1,6 @@
 import type { CompileConfig, CompiledAnswer } from "@/lib/reasoning/decision-compiler";
 import { management, staging } from "@/data/reasoning/gtn-treatment/claims";
+import { lowRiskStages } from "@/data/reasoning/gtn-treatment/situations";
 
 const unknown: CompiledAnswer = { value: "unknown", label: "Not known yet or does not apply" };
 
@@ -16,12 +17,13 @@ export const gtnTreatmentConfig: CompileConfig = {
   },
   questions: [
     { id: "setting", label: "How did your team classify the disease at diagnosis?", icon: "layers",
-      hint: "Use the separate stage choices for placental site (PSTT) or epithelioid (ETT) tumours. For other GTN, use the urgent review choice for liver, brain or extensive lung spread regardless of score.",
+      hint: "Use the separate stage choices for placental site (PSTT) or epithelioid (ETT) tumours. For other GTN, stage IV is high risk even with a low score. Liver, brain or extensive lung spread needs urgent review.",
       options: [
-        { value: "low", label: "Low risk, FIGO score 0–4", set: { gtnSetting: ["low"] } },
-        { value: "upper", label: "Score 5–6, team considers single drugs suitable", set: { gtnSetting: ["upper-low"] } },
-        { value: "adverse", label: "Score 5–6, team has identified extra risk of resistance from the combination of hCG, tumour type and spread", set: { gtnSetting: ["adverse"] } },
-        { value: "high", label: "High risk, score 7–12 without the extensive spread below", set: { gtnSetting: ["high"] } },
+        { value: "low", label: "Low risk, stage I–III and FIGO score 0–4", set: { gtnSetting: ["low"], clinicalStage: [...lowRiskStages] } },
+        { value: "upper", label: "Stage I–III and score 5–6, team considers single drugs suitable", set: { gtnSetting: ["upper-low"], clinicalStage: [...lowRiskStages] } },
+        { value: "adverse", label: "Stage I–III and score 5–6, team has identified extra risk of resistance from the combination of hCG, tumour type and spread", set: { gtnSetting: ["adverse"], clinicalStage: [...lowRiskStages] } },
+        { value: "discordant", label: "Stage IV and classified as low risk. Ask your specialist team to check the classification before using this aid.", set: { gtnSetting: ["low", "upper-low", "adverse"], clinicalStage: ["IV"] } },
+        { value: "high", label: "High risk (stage IV or score 7–12) without the urgent review features below", set: { gtnSetting: ["high"] } },
         { value: "induction", label: "Urgent review for ultra-high risk (score 13 or more), liver or brain spread, or extensive disease such as bulky lung deposits", set: { gtnSetting: ["induction"] } },
         { value: "local", label: "PSTT or ETT confined to the uterus (stage I)", set: { gtnSetting: ["pstt-local"] } },
         { value: "spread", label: "PSTT or ETT beyond the uterus", set: { gtnSetting: ["pstt-spread"] } },

@@ -6,7 +6,7 @@ import type { DecisionModel, DecisionOption } from "./decision";
 import type { CompiledCardBinding } from "./decision-compiler";
 import type { GradeEntry, GradeTier } from "./reasoner";
 import { describeSituation } from "./situation";
-import { buildStatementRegistry, hashStatement, regulatoryKey, type StatementRecord, type StatementRegistry } from "./statements";
+import { buildStatementRegistry, extractIssuer, hashStatement, regulatoryKey, type StatementRecord, type StatementRegistry } from "./statements";
 
 /**
  * PROVENANCE LINEAGE: from anything OnCo shows down to the raw sources it rests on.
@@ -283,6 +283,50 @@ export type TraceOptions = LineageContextInput & {
   defeaterBasis?: boolean;
 };
 
+// The FDA table is one document with independent decisions. Its affectedClaims and
+// affectedToolCards are document-wide. Bind each row to the typed practice claim
+// that quotes it, then require the same passage for cards and other consumers.
+const withdrawalTable = "fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals";
+const withdrawalRows: Record<string, { claim: string; drug: string; cancer: string }> = {
+  "fda-ibrutinib-2023-05-18": { claim: "iml-fda-ibrutinib-withdrawal-date", drug: "ibrutinib", cancer: "mantle-cell-lymphoma" },
+  "fda-zepzelca-relapse-withdrawn-2026-09-30": { claim: "sclc-us-relapse-withdrawn", drug: "lurbinectedin", cancer: "sclc" },
+  "fda-romidepsin-ptcl-withdrawn-2021-07-30": { claim: "tcl-reg-fda-romidepsin-ptcl-withdrawn", drug: "romidepsin", cancer: "peripheral-t-cell-lymphoma" },
+};
+
+const documentIndexes = new WeakMap<LineageContext["regulatory"], Map<string, RegulatoryRecord[]>>();
+
+/** A URL alone can resolve a single document, never a row of a shared table.
+ * Unknown or ambiguous rows stay unassigned until their identity is recorded. */
+export function regulatoryForPassage(ctx: LineageContext, url: string, text?: string): RegulatoryRecord[] {
+  let index = documentIndexes.get(ctx.regulatory);
+  if (!index) {
+    index = new Map();
+    for (const r of ctx.regulatory) {
+      const key = regulatoryKey(r.url);
+      index.set(key, [...(index.get(key) ?? []), r]);
+    }
+    documentIndexes.set(ctx.regulatory, index);
+  }
+  const key = regulatoryKey(url);
+  const records = index.get(key);
+  if (!records) return [];
+  const { issuer } = extractIssuer(url, "");
+  const issued = records.filter(r => r.authority.toLowerCase() === (issuer === "dailymed" ? "fda" : issuer));
+  const heads = issued.filter(r => r.status !== "superseded");
+  const current = heads.length ? heads : issued;
+  if (key !== withdrawalTable) return current.length === 1 ? current : [];
+  if (!text) return [];
+  const hash = hashStatement(text);
+  const matches = current.filter(r => {
+    const row = withdrawalRows[r.id];
+    if (!row) return false;
+    const claim = ctx.registry.claimsById.get(row.claim);
+    return claim?.situation.cancer === row.cancer && claim.intervention.includes(row.drug)
+      && claim.evidence.some(({ quote }) => quote && regulatoryKey(quote.url) === key && hashStatement(quote.text) === hash);
+  });
+  return matches.length === 1 ? matches : [];
+}
+
 const PRIMARY_KINDS = new Set<LineageNodeKind>(["paper", "trial", "regulatory", "statement", "search", "registry-trial"]);
 
 class Tracer {
@@ -328,13 +372,8 @@ class Tracer {
     return n;
   }
 
-  regulatoryFor(url: string, depth: number): LineageNode[] {
-    if (!this.ctx.regulatory.length) return [];
-    const key = regulatoryKey(url);
-    const recs = this.ctx.regulatory.filter(r => regulatoryKey(r.url) === key);
-    // The record in force first: a superseded version is history, kept for a replay, not the source of the words.
-    const heads = recs.filter(r => r.status !== "superseded");
-    return (heads.length ? heads : recs).map(r => this.node("primary", depth, {
+  regulatoryFor(url: string, text: string, depth: number): LineageNode[] {
+    return regulatoryForPassage(this.ctx, url, text).map(r => this.node("primary", depth, {
       kind: "regulatory", recordId: r.id, authority: r.authority, identifier: r.identifier, status: r.status,
       ...(r.effectiveDate ? { effectiveDate: r.effectiveDate } : {}), url: r.url, summary: r.summary,
     }, r.id));
@@ -353,7 +392,7 @@ class Tracer {
     }, sha256.slice(0, 12));
     if (!rec) this.issue(n, "missing-statement", `quote "${clip(quote.text, 60)}" is not in the statement registry`);
     else if (!(n.data as { hashVerified: boolean }).hashVerified) this.issue(n, "hash-mismatch", `statement ${rec.id}: stored SHA-256 does not match its text`);
-    n.children.push(...this.regulatoryFor(quote.url, depth + 1));
+    n.children.push(...this.regulatoryFor(quote.url, quote.text, depth + 1));
     return n;
   }
 

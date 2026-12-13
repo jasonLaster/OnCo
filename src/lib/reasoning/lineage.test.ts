@@ -3,10 +3,15 @@ import { argumentGraph, decisionModels, namedSlices } from "@/data/reasoning";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { ArgumentGraph, type ArgumentData } from "./argument";
 import {
-  auditLineage, claimFigures, serializeLineage, traceLineage, walkLineage, SERIALIZE_DEFAULTS, type LineageNode, type LineageNodeData, type LineageTarget,
+  auditLineage, claimFigures, regulatoryForPassage, serializeLineage, traceLineage, walkLineage, SERIALIZE_DEFAULTS, type LineageNode, type LineageNodeData, type LineageTarget,
 } from "./lineage";
 import { corpusLineageContext, decisionLineageBundle, lineageCorpus, sliceLineageBundle } from "./lineage-export";
 import { hashStatement } from "./statements";
+import { impactOfRegulatoryChange } from "./impact";
+import { buildProofBundleV2ForToolCard } from "./proof-v2";
+import { evaluateEnrolmentEnvelope } from "./enrolment-envelope";
+import { compareOptionsForBoard } from "./tumor-board";
+import type { Situation } from "./situation";
 
 /**
  * Lineage: every output of the reasoning layer resolves, hop by typed hop, to a raw source, and the audit says so for
@@ -86,6 +91,55 @@ describe("lineage: one target of each kind, in every slice", () => {
     expect(trace({ kind: "decision-option", modelId: "no-such-model", optionId: "x" }).summary.broken.map(i => i.code)).toContain("missing-model");
     expect(trace({ kind: "tool-card", toolId: DECISION_TOOLS[0]!.id, cardId: "no-such-card" }).summary.broken.map(i => i.code)).toContain("missing-card");
     expect(trace({ kind: "model-input", inputId: "no-such-input" }).summary.broken.map(i => i.code)).toContain("missing-input");
+  });
+});
+
+describe("lineage: source scope", () => {
+  it("inherits HERCULES performance status from the parent cohort and flags extrapolation at ECOG 2", () => {
+    const patient: Situation = { cancer: "penile", penileHistology: ["squamous"], penileSetting: ["metastatic"], penilePrior: ["none"], performanceStatus: ["2"] };
+    expect(evaluateEnrolmentEnvelope(g, "pscc-hercules-efficacy", { performanceStatus: ["2"] }))
+      .toMatchObject({ from: "pscc-hercules", inherited: true, fit: "outside" });
+    expect(evaluateEnrolmentEnvelope(g, "pscc-hercules-efficacy", { performanceStatus: ["0-1"] }).fit).toBe("inside");
+    const model = decisionModels.find(m => m.id === "penile-cancer-decision")!;
+    const row = compareOptionsForBoard(g, model, patient).options.find(o => o.id === "pscc-hercules")!;
+    expect(row.caveats).toContainEqual(expect.objectContaining({ kind: "enrolment-outside", dimension: "performanceStatus" }));
+  });
+
+  it("does not infer a withdrawal from a table URL, a different issuer or an unrelated row in a partial inventory", () => {
+    const row = context.regulatory.find(r => r.id === "fda-ibrutinib-2023-05-18")!;
+    const quote = g.claims.get("iml-fda-ibrutinib-withdrawal-date")!.evidence[0].quote!;
+    const other = g.claims.get("sclc-us-relapse-withdrawn")!.evidence[0].quote!;
+    const partial = { ...context, regulatory: [row] };
+    expect(regulatoryForPassage(partial, row.url)).toEqual([]);
+    expect(regulatoryForPassage(partial, row.url, other.text)).toEqual([]);
+    expect(regulatoryForPassage(partial, row.url, quote.text)).toEqual([row]);
+    expect(regulatoryForPassage({ ...context, regulatory: [{ ...row, authority: "EMA" }] }, row.url, quote.text)).toEqual([]);
+  });
+
+  it("isolates FDA withdrawal rows in both directions and keeps unrelated card roots stable after an MCL edit", () => {
+    const mcl = "fda-ibrutinib-2023-05-18", mclClaim = "iml-fda-ibrutinib-withdrawal-date";
+    const rows = [
+      ["sclc-us-relapse-withdrawn", "fda-zepzelca-relapse-withdrawn-2026-09-30", "sclc-treatment-decision", "sclc-lurbinectedin-relapse-evidence"],
+      ["tcl-reg-fda-romidepsin-ptcl-withdrawn", "fda-romidepsin-ptcl-withdrawn-2021-07-30", "t-cell-lymphoma-decision", "tcl-romidepsin"],
+    ];
+    const edited = { ...context, regulatory: context.regulatory.map(r => r.id === mcl ? { ...r, summary: r.summary + " [test edit]" } : r) };
+    const regulatory = (claimId: string, ctx = context) =>
+      nodesOf(traceLineage(g, { kind: "claim", claimId }, { context: ctx }).root, "regulatory");
+    expect(regulatory(mclClaim).map(r => r.recordId)).toEqual([mcl]);
+    expect(regulatory(mclClaim, edited)[0].summary).toBe(regulatory(mclClaim)[0].summary + " [test edit]");
+    const impact = impactOfRegulatoryChange(g, DECISION_TOOLS, mcl);
+    expect(impact.claimIds).toEqual([mclClaim]);
+    for (const [claim, record, tool, card] of rows) {
+      expect(regulatory(claim).map(r => r.recordId)).toEqual([record]);
+      expect(regulatory(claim, edited)).toEqual(regulatory(claim));
+      expect(impact.cardIds).not.toContain(tool + "#" + card);
+      const before = buildProofBundleV2ForToolCard(g, tool, card, context);
+      expect(before.dependencies).toHaveProperty("regulatory:" + record);
+      expect(before.dependencies).not.toHaveProperty("regulatory:" + mcl);
+      const after = buildProofBundleV2ForToolCard(g, tool, card, edited);
+      expect(after.dependencies).toEqual(before.dependencies);
+      expect(after.contentRoot).toBe(before.contentRoot);
+    }
   });
 });
 

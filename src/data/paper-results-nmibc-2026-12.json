@@ -1,0 +1,323 @@
+{
+  "29801011": [
+    {
+      "id": "nmibc-immediate",
+      "cohort": "nmibc-swog",
+      "kind": "landmark-rate",
+      "endpoint": "Estimated bladder cancer recurrence",
+      "groupBasis": "assigned-treatment",
+      "population": "Suspected low-grade bladder tumours at resection",
+      "endpointType": "clinical",
+      "estimand": "cumulative-incidence",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Immediate gemcitabine",
+          "percent": 35
+        },
+        {
+          "group": "Saline",
+          "percent": 47
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/29801011/",
+        "text": "In the intention-to-treat analysis, 67 of 201 patients (4-year estimate, 35%) in the gemcitabine group and 91 of 205 patients (4-year estimate, 47%) in the saline group had cancer recurrence within 4.0 years (hazard ratio, 0.66; 95% CI, 0.48-0.90; P<.001 by 1-sided log-rank test for time to recurrence)."
+      }
+    }
+  ],
+  "10737480": [
+    {
+      "id": "nmibc-maintenance",
+      "cohort": "nmibc-disease-free",
+      "kind": "median-time-to-event",
+      "endpoint": "Recurrence-free survival",
+      "groupBasis": "assigned-treatment",
+      "population": "Eligible and disease-free at randomisation after BCG induction",
+      "endpointType": "clinical",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Maintenance BCG",
+          "median": 76.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 64.3,
+            "upper": 93.2
+          }
+        },
+        {
+          "group": "No maintenance",
+          "median": 35.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.1,
+            "upper": 56.8
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/10737480/",
+        "text": "Estimated median recurrence-free survival was 35.7 months (95% confidence interval 25.1 to 56.8) in the no maintenance and 76.8 months (64.3 to 93.2) in the maintenance arm (log rank p<0.0001)."
+      }
+    }
+  ],
+  "23141049": [
+    {
+      "id": "nmibc-duration",
+      "cohort": "nmibc-full",
+      "kind": "relative-effect",
+      "endpoint": "Time to recurrence",
+      "groupBasis": "assigned-treatment",
+      "population": "High-risk papillary Ta or T1 tumours with full-dose BCG",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "estimate": 1.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.13,
+        "upper": 2.3
+      },
+      "group": "Full-dose BCG duration comparison",
+      "referenceGroup": "not-stated",
+      "direction": "Fewer recurrences with three years than with one year",
+      "subgroup": {
+        "definition": "High-risk disease at full dose",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23141049/",
+        "text": "In high-risk patients, 3 yr is associated with a reduction in recurrence (HR: 1.61; 95% CI, 1.13-2.30; p=0.009) but only when given at FD. There were no differences in progression or survival."
+      }
+    }
+  ],
+  "41115436": [
+    {
+      "id": "nmibc-potomac",
+      "cohort": "nmibc-comparison",
+      "kind": "relative-effect",
+      "endpoint": "Disease-free survival",
+      "groupBasis": "assigned-treatment",
+      "population": "BCG-naive high-risk non-muscle-invasive bladder cancer",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.93
+      },
+      "group": "Durvalumab plus BCG induction and maintenance",
+      "referenceGroup": "BCG induction and maintenance",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41115436/",
+        "text": "At a median follow-up of 60·7 months (IQR 51·5-66·5), there were 67 (20%) disease-free survival events in the durvalumab plus BCG induction and maintenance group and 98 (29%) events in the comparison group, resulting in a 32% reduction in the risk of recurrence of high-risk disease or death by any cause with durvalumab plus BCG induction and maintenance versus the comparison group (hazard ratio 0·68 [95% CI 0·50-0·93]; log-rank p=0·015)."
+      }
+    },
+    {
+      "id": "nmibc-toxicity",
+      "cohort": "nmibc-treated",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "groupBasis": "assigned-treatment",
+      "population": "BCG-naive high-risk non-muscle-invasive bladder cancer after at least one treatment dose",
+      "endpointType": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Durvalumab plus BCG induction and maintenance",
+          "numerator": 71,
+          "denominator": 336
+        },
+        {
+          "group": "BCG induction and maintenance",
+          "numerator": 13,
+          "denominator": 339
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/41115436/",
+        "text": "Among patients who received at least one dose of study treatment, grade 3 or 4 treatment-related adverse events occurred in 71 (21%) of 336 patients in the durvalumab plus BCG induction and maintenance group, 52 (15%) in the durvalumab plus BCG induction only group, and 13 (4%) of 339 patients in the comparison group."
+      }
+    }
+  ],
+  "40450141": [
+    {
+      "id": "nmibc-crest",
+      "cohort": "nmibc-crest",
+      "kind": "landmark-rate",
+      "endpoint": "Event-free survival",
+      "groupBasis": "assigned-treatment",
+      "population": "BCG-naive high-risk non-muscle-invasive bladder cancer",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Sasanlimab plus BCG induction and maintenance",
+          "percent": 82.1
+        },
+        {
+          "group": "BCG induction and maintenance",
+          "percent": 74.8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40450141/",
+        "text": "The 36-month estimated EFS rates were 82.1% (Arm A) and 74.8% (Arm C)."
+      }
+    }
+  ],
+  "34051177": [
+    {
+      "id": "nmibc-pembro",
+      "cohort": "nmibc-keynote",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response",
+      "groupBasis": "single-group",
+      "population": "KEYNOTE-057 cohort A, BCG-unresponsive carcinoma in situ with or without papillary disease",
+      "endpointType": "surrogate",
+      "assessment": "At 3 months",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 39,
+          "denominator": 96,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30.7,
+            "upper": 51.1
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34051177/",
+        "text": "39 (41%; 95% CI 30·7-51·1) of 96 patients with BCG-unresponsive carcinoma in situ of the bladder with or without papillary tumours had a complete response at 3 months."
+      }
+    }
+  ],
+  "33253641": [
+    {
+      "id": "nmibc-nado",
+      "cohort": "nmibc-gene",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response",
+      "groupBasis": "single-group",
+      "population": "CS-003 per-protocol CIS group, BCG-unresponsive carcinoma in situ with or without papillary disease",
+      "endpointType": "surrogate",
+      "assessment": "Within 3 months",
+      "groups": [
+        {
+          "group": "Nadofaragene firadenovec",
+          "numerator": 55,
+          "denominator": 103
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33253641/",
+        "text": "55 (53·4%) of 103 patients with carcinoma in situ (with or without a high-grade Ta or T1 tumour) had a complete response within 3 months of the first dose and this response was maintained in 25 (45·5%) of 55 patients at 12 months."
+      }
+    }
+  ],
+  "38320011": [
+    {
+      "id": "nmibc-quilt",
+      "cohort": "nmibc-quilt",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response",
+      "groupBasis": "single-group",
+      "population": "QUILT-3.032 published cohort A, BCG-unresponsive carcinoma in situ with or without papillary disease",
+      "endpointType": "surrogate",
+      "assessment": "At the 3- or 6-month assessment",
+      "groups": [
+        {
+          "group": "Nogapendekin alfa inbakicept plus BCG",
+          "numerator": 58,
+          "denominator": 82,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 59.6,
+            "upper": 80.3
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38320011/",
+        "text": "RESULTS: In cohort A, CR was achieved in 58 (71%) of 82 patients (95% confidence interval [CI]=59.6 to 80.3; median follow-up, 23.9 months), with a median duration of 26.6 months (95% CI=9.9 months to [upper bound not reached])."
+      }
+    }
+  ],
+  "42508433": [
+    {
+      "id": "nmibc-bond",
+      "cohort": "nmibc-bond",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response",
+      "groupBasis": "single-group",
+      "population": "BOND-003 evaluable cohort C, BCG-unresponsive carcinoma in situ with or without papillary disease",
+      "endpointType": "surrogate",
+      "assessment": "At any time by central review",
+      "groups": [
+        {
+          "group": "Cretostimogene grenadenorepvec",
+          "numerator": 83,
+          "denominator": 110,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66.3,
+            "upper": 83.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/42508433/",
+        "text": "As of June 23, 2025, after a median follow-up of 25·8 months (IQR 22·1-33·1), complete response at any time was observed in 83 (75% [95% CI 66·3-83·2]) of 110 patients."
+      }
+    }
+  ],
+  "37690933": [
+    {
+      "id": "nmibc-sequential",
+      "cohort": "nmibc-yim",
+      "kind": "landmark-rate",
+      "endpoint": "High-grade recurrence-free survival",
+      "groupBasis": "single-group",
+      "population": "Retrospective multicentre series with BCG-unresponsive disease",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Sequential gemcitabine and docetaxel",
+          "percent": 65
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37690933/",
+        "text": "Six-, 12-, and 24-month high-grade recurrence-free survival was 78%, 65%, and 49%, respectively."
+      }
+    }
+  ]
+}

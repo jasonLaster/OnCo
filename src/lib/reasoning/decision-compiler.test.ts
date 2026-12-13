@@ -122,21 +122,21 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 72 compiled aids and no classic one, covering all 73 decision models", () => {
+  it("serves 73 compiled aids and no classic one, covering all 74 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
-      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "penile-cancer-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nmibc-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "penile-cancer-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "salivary-gland-decision",
       "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "t-cell-lymphoma-decision", "testicular-gct-decision", "thymic-tumours-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision", "uveal-melanoma-decision", "vulvar-cancer-decision", "waldenstrom-treatment-decision",
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(72);
-    expect(DECISION_TOOLS).toHaveLength(72);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(73);
+    expect(DECISION_TOOLS).toHaveLength(73);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -148,8 +148,8 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(decisionModels).toHaveLength(73);
-    expect(covered.size).toBe(73);
+    expect(decisionModels).toHaveLength(74);
+    expect(covered.size).toBe(74);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -226,6 +226,37 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("separates immediate treatment safety, BCG exposure and surgery decisions in NMIBC", () => {
+    const tool = toolById("nmibc-treatment-decision")!;
+    const first = { risk: "low", bcg: "naive", immediate: "safe", surgery: "unknown" };
+    expect(tool.decide(first)).toEqual(["nmibc-resection", "nmibc-gem", "nmibc-mmc"]);
+    expect(tool.decide({ ...first, immediate: "avoid" })).toEqual(["nmibc-resection"]);
+    expect(tool.compiled!.status({ ...first, immediate: "unknown" })["nmibc-gem"].eligibility).toBe("undetermined");
+    expect(tool.decide({ ...first, risk: "intermediate" })).toEqual(["nmibc-resection", "nmibc-course-gem", "nmibc-course-mmc", "nmibc-short"]);
+    expect(tool.decide({ ...first, risk: "high" })).toEqual(["nmibc-resection", "nmibc-long", "nmibc-potomac", "nmibc-crest"]);
+    expect(tool.decide({ ...first, risk: "very-high" })).toEqual(["nmibc-resection", "nmibc-early"]);
+    const cis = { ...first, risk: "high", bcg: "cis" };
+    expect(tool.compiled!.status(cis)["nmibc-device"].eligibility).toBe("undetermined");
+    expect(tool.decide({ ...cis, surgery: "considering" })).toEqual(["nmibc-standard"]);
+    for (const surgery of ["declined", "unfit"]) {
+      expect(tool.decide({ ...cis, surgery })).toEqual(["nmibc-standard", "nmibc-pembro", "nmibc-nado", "nmibc-quilt", "nmibc-device", "nmibc-bond", "nmibc-sequential"]);
+      expect(tool.decide({ ...cis, surgery, bcg: "papillary" })).toEqual(["nmibc-standard", "nmibc-sequential"]);
+      expect(tool.decide({ ...cis, surgery, bcg: "other" })).toEqual([GAP_CARD_ID]);
+    }
+  });
+
+  it("keeps uncontrolled CIS cohorts and retrospective chemotherapy low certainty with open limitations", () => {
+    const meta = metaFor(toolById("nmibc-treatment-decision")!);
+    for (const key of ["pembro", "nado", "quilt", "device", "bond", "sequential"]) {
+      const card = meta["nmibc-" + key];
+      const claim = g.claims.get(card.claims[0].id)!;
+      const line = claim.evidence[0];
+      expect(line.inference).toBe(key === "sequential" ? "observational-rate" : "single-arm");
+      expect(card.defeaters.map(d => d.id)).toContain(line.result + "-no-control");
+      expect(["low", "very-low"]).toContain(card.tier);
+    }
   });
 
   it("separates salivary histology, molecular results and the prior treatment requirement", () => {

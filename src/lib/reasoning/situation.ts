@@ -724,6 +724,12 @@ export const DIMENSIONS = {
   gtnSetting: ["low", "upper-low", "adverse", "high", "induction", "pstt-local", "pstt-spread", "other"],
   gtnCourse: ["untreated", "switch-from-mtx", "switch-from-act", "primary-mtx", "escalate", "after-ema-co", "after-platinum", "other"],
   gtnInterval: ["short", "long"],
+  // Use the treating team's risk and BCG classification. A recurrence alone cannot establish unresponsiveness.
+  nmibcRisk: ["low", "intermediate", "high", "very-high", "other"],
+  nmibcBcgStatus: ["naive", "unresponsive-cis", "unresponsive-papillary", "other"],
+  nmibcSurgery: ["considering", "declined", "unfit"],
+  nmibcInstillation: ["safe", "avoid"],
+
   // Salivary carcinoma. Local pathology, metastatic histology and tempo come from the team.
   // Keep AR and HER2 independent so that a dual-positive tumour can surface both discussions.
   salivarySetting: ["resectable", "high-risk", "close", "resected-acc", "duct", "secretory", "other-non-acc",
@@ -1189,6 +1195,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   gtnSetting: { cancers: ["gestational-trophoblastic"] },
   gtnCourse: { cancers: ["gestational-trophoblastic"] },
   gtnInterval: { cancers: ["gestational-trophoblastic"] },
+  nmibcRisk: { cancers: ["non-muscle-invasive-bladder-cancer"] },
+  nmibcBcgStatus: { cancers: ["non-muscle-invasive-bladder-cancer"] },
+  nmibcSurgery: { cancers: ["non-muscle-invasive-bladder-cancer"] },
+  nmibcInstillation: { cancers: ["non-muscle-invasive-bladder-cancer"] },
   salivarySetting: { cancers: ["salivary-gland"] },
   salivaryAr: { cancers: ["salivary-gland"] },
   salivaryHer2: { cancers: ["salivary-gland"] },

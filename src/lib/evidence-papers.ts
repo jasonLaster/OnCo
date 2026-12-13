@@ -36,6 +36,7 @@ import kaposiSarcomaPapers from "@/data/spikes/kaposi-sarcoma-papers";
 import thymicTumoursPapers from "@/data/spikes/thymic-tumours-papers";
 import gtnTreatmentPapers from "@/data/spikes/gtn-treatment-papers";
 import salivaryGlandPapers from "@/data/spikes/salivary-gland-papers";
+import nmibcPapers from "@/data/spikes/nmibc-papers";
 import penileCancerPapers from "@/data/spikes/penile-cancer-papers";
 import vulvarCancerPapers from "@/data/spikes/vulvar-cancer-papers";
 import mastectomyTypePapers from "@/data/spikes/mastectomy-type-papers";
@@ -120,6 +121,7 @@ const RECORDS = [
   thymicTumoursPapers.entities,
   gtnTreatmentPapers.entities,
   salivaryGlandPapers.entities,
+  nmibcPapers.entities,
   penileCancerPapers.entities,
   vulvarCancerPapers.entities,
   mastectomyTypePapers.entities,

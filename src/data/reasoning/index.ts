@@ -115,6 +115,7 @@ import { pool11CnsRareBackfill } from "./ingestion-backfill-pool11-cns-rare-2026
 import { pool13CnsRareBackfill } from "./ingestion-backfill-pool13-cns-rare-2026-12";
 import { pool15HemeBackfill } from "./ingestion-backfill-pool15-heme-2026-12";
 import { pool20FloorBackfill } from "./ingestion-backfill-pool20-floor-2026-12";
+import { pool19CnsRareBackfill } from "./ingestion-backfill-pool19-cns-rare-2026-12";
 import { wave26BreastBackfill } from "./ingestion-backfill-wave26-breast-2026-12";
 import { wave26ThoracicGynaeBackfill } from "./ingestion-backfill-wave26-thoracic-gynae-2026-12";
 import { pool02ThoracicGynaeBackfill } from "./ingestion-backfill-pool02-thoracic-gynae-2026-12";
@@ -238,6 +239,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     pool02Unbound[name],
     pool15HemeBackfill[name],
     pool16ThoracicGynaeBackfill[name],
+    pool19CnsRareBackfill[name],
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));
   const claims = [...slice.claims, ...adds.flatMap(a => a.claims)];
   const closure = surrogateClosureBackfill(name, claims, slice.defeaters);

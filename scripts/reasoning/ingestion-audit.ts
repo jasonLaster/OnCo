@@ -12,7 +12,7 @@
  * docs/INGESTION-WORKFLOW.md.
  */
 import { corpusYieldInputs } from "../../src/lib/reasoning/ingestion-corpus";
-import { auditYield, topBackfill, type PaperYield, type YieldReport } from "../../src/lib/reasoning/ingestion-yield";
+import { auditYield, ingestionCandidates, topBackfill, type PaperYield, type YieldReport } from "../../src/lib/reasoning/ingestion-yield";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
@@ -57,7 +57,7 @@ function summary(r: YieldReport): string {
 if (value("--paper")) {
   const p = report.papers.find(x => x.pmid === value("--paper"));
   if (!p) {
-    const miss = report.unextractedTrialPapers.find(x => x.pmid === value("--paper"));
+    const miss = inputs.papers.find(x => x.pmid === value("--paper"));
     const msg = miss ? `PMID ${miss.pmid} is in the corpus (${miss.id}) with NO extracted results: extract it from scratch.` : `PMID ${value("--paper")} is not in paper-results: new paper (check the corpus with npm run dedupe first).`;
     console.log(json ? JSON.stringify({ pmid: value("--paper"), extracted: false, note: msg }) : msg);
   } else console.log(json ? JSON.stringify(p, null, 1) : paperDetail(p));
@@ -67,16 +67,7 @@ if (value("--paper")) {
   if (!s) { console.error(`unknown slice ${value("--slice")}; known: ${report.bySlice.map(x => x.slice).join(", ")}`); process.exit(2); }
   console.log(json ? JSON.stringify({ ...s, papers: ps }, null, 1) : [`${value("--slice")}: ${s.score}/100 over ${s.papers} papers`, ...ps.map(row)].join("\n"));
 } else if (flag("--candidates")) {
-  // Keep the existing backfill ranking intact. Trial records with no results never enter that ranking.
-  const unseen = [...report.unextractedTrialPapers].sort((a, b) =>
-    (b.degree ?? 0) - (a.degree ?? 0) || (b.year ?? 0) - (a.year ?? 0) || a.pmid.localeCompare(b.pmid));
-  const candidates = [
-    // Older pools register full-text results in TypeScript. A local JSON-only scan cannot see them.
-    ...topBackfill(report, report.papers.length)
-      .filter(p => !inputs.paperResults[p.pmid]?.some(row => row.source.section === "full-text"))
-      .map(p => ({ pmid: p.pmid, queue: "backfill" })),
-    ...unseen.map(p => ({ pmid: p.pmid, queue: "unextracted" })),
-  ];
+  const candidates = ingestionCandidates(inputs, report);
   console.log(json ? JSON.stringify(candidates) : candidates.map(p => p.pmid + "\t" + p.queue).join("\n"));
 } else if (value("--top-backfill")) {
   const top = topBackfill(report, Number(value("--top-backfill")) || 30);

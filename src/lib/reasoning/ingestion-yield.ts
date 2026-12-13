@@ -56,7 +56,7 @@ export type YieldInputs = {
 };
 
 export const CHECKLIST = [
-  ["primary-efficacy", "Primary efficacy endpoint with interval, test and verbatim source span"],
+  ["primary-efficacy", "Primary endpoint with interval, test and verbatim source span"],
   ["survival", "Overall survival or a mature follow-up cut (or an explicit immature / not-reached note)"],
   ["safety", "Safety: grade 3 or higher adverse events or discontinuation"],
   ["subgroup", "Subgroup results with a tested interaction"],
@@ -221,20 +221,22 @@ function scoreItems(c: Ctx): { items: ItemScore[]; core: R[] } {
     items.push(item);
   };
 
-  // 1. Primary efficacy endpoint: an efficacy result with an interval, a test and a verbatim source span.
+  // 1. Keep the historical checklist key for comparisons across audit runs.
   {
     const item: ItemScore = { id: "primary-efficacy", label: label("primary-efficacy"), applicable: true, score: 0, picks: [], missing: [] };
-    // A patient-reported or biomarker result stands in when it is all the paper has, ranked below a clinical one.
-    const eff = clinicals.filter(r => !isSafety(r) && EFFICACY_KINDS.has(r.kind));
-    const ranked = best(eff, r => (isPrimary(r) ? 4 : 0) + (isEfficacy(r) ? 2 : 0) + wired(r), detail);
+    // A declared primary endpoint can be toxicity (GAP70+). A better-wired secondary
+    // outcome must not supply either its completeness score or its wiring credit.
+    const primary = clinicals.filter(isPrimary);
+    const candidates = primary.length ? primary : clinicals.filter(r => !isSafety(r) && EFFICACY_KINDS.has(r.kind));
+    const ranked = best(candidates, r => (isEfficacy(r) ? 2 : 0) + wired(r), detail);
     const top = ranked[0];
-    if (!top) item.missing.push("no efficacy result extracted");
+    if (!top) item.missing.push("no marked primary endpoint or eligible efficacy result extracted");
     else {
       item.score = 0.4 + (hasInterval(top) ? 0.3 : 0) + (hasTest(top) ? 0.3 : 0);
       if (!hasInterval(top)) item.missing.push("primary result has no confidence interval");
       if (!hasTest(top)) item.missing.push("primary result has no typed p-value or test");
       if (!hasSpan(top)) { item.score = Math.min(item.score, 0.4); item.missing.push("no verbatim source span"); }
-      if (!isPrimary(top) && !rs.some(isPrimary)) item.missing.push("no result is marked analysis: primary");
+      if (!isPrimary(top)) item.missing.push("no result is marked analysis: primary");
       core.push(mostWired(ranked)!);
     }
     done(item, top ? [top] : []);
@@ -485,4 +487,24 @@ export function topBackfill(report: YieldReport, n: number): PaperYield[] {
     .filter(p => p.paperType === undefined || TRIAL_TYPES.has(p.paperType))
     .sort((a, b) => b.backfillValue - a.backfillValue || a.score - b.score)
     .slice(0, n);
+}
+
+/** Keep the trial queue first. Observational papers can inform prognosis and access
+ * without being scored as trials or being treated as evidence of treatment effects. */
+export function ingestionCandidates(inputs: YieldInputs, report: YieldReport) {
+  const priority = (a: PaperMeta, b: PaperMeta) =>
+    (b.degree ?? 0) - (a.degree ?? 0) || (b.year ?? 0) - (a.year ?? 0) || a.pmid.localeCompare(b.pmid);
+  const candidates: { pmid: string; queue: "backfill" | "unextracted" | "observational" }[] = [];
+  const seen = new Set<string>();
+  const add = (pmid: string, queue: typeof candidates[number]["queue"]) => {
+    // Use the assembled results so older TypeScript registrations count too.
+    if (seen.has(pmid) || inputs.paperResults[pmid]?.some(row => row.source.section === "full-text")) return;
+    seen.add(pmid);
+    candidates.push({ pmid, queue });
+  };
+  for (const p of topBackfill(report, report.papers.length)) add(p.pmid, "backfill");
+  for (const p of [...report.unextractedTrialPapers].sort(priority)) add(p.pmid, "unextracted");
+  const observational = inputs.papers.filter(p => p.paperType === "observational" || p.paperType === "real-world");
+  for (const p of observational.sort(priority)) add(p.pmid, "observational");
+  return candidates;
 }

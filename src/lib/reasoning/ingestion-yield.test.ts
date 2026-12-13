@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { PaperResult } from "@/lib/paper-result";
-import { auditYield, impactOf, topBackfill, type PaperMeta, type YieldInputs } from "./ingestion-yield";
+import { auditYield, impactOf, ingestionCandidates, topBackfill, type PaperMeta, type YieldInputs } from "./ingestion-yield";
 
 /**
  * The extraction-yield audit, on small synthetic corpora, so each checklist item and each wiring step is pinned
@@ -32,6 +32,25 @@ describe("extraction checklist", () => {
     const rich = hr({ analysis: "primary", confidenceInterval: { lower: 0.5, upper: 0.9, levelPercent: 95 }, hypothesisTest: { pValue: 0.01 } });
     const p = only(empty({ paperResults: { "1": [rich] }, papers: [trial("1")] }));
     expect(item(p, "primary-efficacy").score).toBe(1);
+  });
+
+  it("keeps a primary safety endpoint separate from a better-wired secondary survival analysis", () => {
+    const toxicity = r({ id: "tox", kind: "observed-proportion", endpoint: "Grade 3 to 5 toxicity",
+      endpointType: "safety", analysis: "primary", source: SRC });
+    const os = hr({ id: "os", endpoint: "Overall survival", analysis: "secondary", hypothesisTest: { pValue: 0.1 },
+      confidenceInterval: { lower: 0.5, upper: 1.1, levelPercent: 95 } });
+    const p = only(empty({ paperResults: { "1": [os, toxicity] }, papers: [trial("1")],
+      bindings: [{ result: "os" }], claims: [{ id: "k", evidence: [{ result: "os" }] }] }));
+    expect(item(p, "primary-efficacy")).toMatchObject({ picks: ["tox"], score: 0.4 });
+    expect(item(p, "survival").picks).toEqual(["os"]);
+    expect(item(p, "safety").picks).toEqual(["tox"]);
+  });
+
+  it("requires an explicit primary designation before using safety as the primary endpoint", () => {
+    const safety = { kind: "observed-proportion", endpoint: "Toxicity", endpointType: "safety", source: SRC };
+    const audit = (analysis: string) => item(only(empty({ paperResults: { "1": [r({ ...safety, analysis })] } })), "primary-efficacy");
+    expect(audit("secondary").picks).toEqual([]);
+    expect(audit("co-primary").picks).toEqual(["#0"]);
   });
 
   it("caps the primary item when the result has no verbatim span", () => {
@@ -131,6 +150,21 @@ describe("wiring", () => {
 });
 
 describe("ranking", () => {
+  it("appends unique observational and real-world papers after trials, excluding full text and reviews", () => {
+    const inputs = empty({
+      paperResults: { "1": [hr()], "3": [hr()], "4": [hr({ source: { ...SRC, section: "full-text" } })] },
+      papers: [trial("1"), trial("2"), { pmid: "3", paperType: "observational" },
+        { pmid: "4", paperType: "real-world" }, { pmid: "5", paperType: "review" },
+        { pmid: "6", paperType: "real-world", degree: 20 }, { pmid: "6", paperType: "observational" }],
+    });
+    const report = auditYield(inputs);
+    expect(report.unextractedTrialPapers.map(p => p.pmid)).toEqual(["2"]);
+    expect(ingestionCandidates(inputs, report)).toEqual([
+      { pmid: "1", queue: "backfill" }, { pmid: "2", queue: "unextracted" },
+      { pmid: "6", queue: "observational" }, { pmid: "3", queue: "observational" },
+    ]);
+  });
+
   it("puts a well-linked, thin trial report ahead of a thin, unlinked one", () => {
     const report = auditYield(empty({
       paperResults: { "1": [hr()], "2": [hr()] },

@@ -38,7 +38,7 @@ The eight checklist items:
 
 | Item | Full credit when |
 | --- | --- |
-| primary-efficacy | the primary efficacy result has an interval, a typed test and a verbatim source span |
+| primary-efficacy | a declared primary or co-primary endpoint, including safety, has an interval, a typed test and a verbatim source span. If none is marked, the audit scores an eligible efficacy result and flags the missing designation |
 | survival | overall survival is extracted with its maturity, or immaturity is stated |
 | safety | grade 3 or higher events or discontinuation are extracted |
 | subgroup | a subgroup carries a tested interaction (a stated effect modification with no test scores 0.6) |
@@ -143,7 +143,7 @@ is already extracted: the scorecard names what is missing. Write a new paper rec
 Work down the checklist against the raw text. Every result is a `PaperResult` whose `source.text` is a verbatim
 span, and every number in it must appear in that span or its context. In order:
 
-1. The primary efficacy endpoint: effect, interval, test, the analysis it belongs to.
+1. Extract the declared primary endpoints, including safety when applicable, with their effects, intervals, tests and analysis roles.
 2. Overall survival, and the maturity of each analysis (final or interim, events, follow-up).
 3. Grade 3 or higher events and discontinuations, per arm.
 4. Subgroups, and an interaction test where the paper gives one. Where it only says the effect was consistent,
@@ -276,7 +276,9 @@ calls. It resolves batches of up to 200 IDs, checks article bodies in candidate 
 Generate the queue with `--candidates` so it checks the assembled corpus, including full-text results registered
 directly in TypeScript. The local planner checks JSON batches and open assignments again. Manually supplied
 PMIDs bypass the assembled check. Check their existing results with `--paper` before assigning them.
-The queue uses the backfill ranking, followed by unextracted trial records by inbound links and year.
+The queue uses the backfill ranking, followed by unextracted trial records, then observational and real-world
+papers with no full-text results. Each of the latter two groups is ordered by inbound links and year.
+The `observational` queue includes papers with abstract results. Check existing rows before extracting.
 One full-text result can leave other endpoints uncovered. Use the yield audit to find those gaps. A failed provider request or missing PMC mapping does not establish that a paper has no public copy.
 
 The planner checks the latest listed version in the PMC cloud archive first. Its stderr summary counts candidate

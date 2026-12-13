@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { brief, deal, duplicates, filterCandidates, preflight, openAssignments, report, resultDelta, summarizeRollout,
-  type LedgerEvent } from "./ingestion-ledger";
+  verificationYield, type LedgerEvent } from "./ingestion-ledger";
 
 const assign = (pool: string, pmids: string[], wave = "w1"): LedgerEvent =>
   ({ event: "assign", at: "2026-12-12T00:00:00Z", wave, pool, pmids });
@@ -90,4 +90,49 @@ describe("Claude transcripts", () => {
     expect(u).toEqual({ input: 453, cached: 400, cacheWrite: 50, output: 10, peakContext: 301, toolCalls: 2, commands: 2,
       failedCommands: 1, minutes: 3.02, sessions: 1, providers: ["claude"], models: ["claude-opus-5-5"] });
   });
+});
+
+describe("verified yield", () => {
+  it("credits a checked source and quote once, excluding mismatches and ambiguous IDs", () => {
+    const a = { event: "assign" as const, at: "", pool: "1", wave: "w1", pmids: ["123"],
+      sources: { "123": { pmcid: "PMC1", sha256: "source", provider: "cache", tables: 0, supplements: 0 } } };
+    const c = { pmid: "123", pmcid: "PMC1", sha256: "source", result: "r", status: "matched-body", quoteHash: "quote" };
+    const rows = [{ pmid: "123", id: "r", quoteHash: "quote" }];
+    expect(verificationYield(rows, a, [c]).byPmid).toEqual({ "123": 1 });
+    for (const checks of [[], [c, c], [{ ...c, quoteHash: "stale" }], [{ ...c, sha256: "other" }], [{ ...c, status: "mismatch" }]])
+      expect(verificationYield(rows, a, checks).byPmid).toEqual({});
+  });
+
+  it("counts only retained verified results and distinguishes an unknown first batch from a failed one", () => {
+    const run = { event: "run" as const, at: "", pool: "1", branch: "b", base: "a", commit: "c", pmids: ["10", "20"],
+      resultsAdded: 10, resultsChanged: 0, filesChanged: 1, modalRuns: 2, modalSeconds: 5,
+      verification: { byPmid: { "10": 2, "20": 3 }, checked: 6 },
+      usage: { input: 1000, cached: 900, output: 10, peakContext: 5, toolCalls: 4, commands: 4, failedCommands: 0, minutes: 1, sessions: 1 } };
+    const r = report([assign("1", ["10", "20"]), { ...run, firstBatchPassed: false },
+      { event: "merge", at: "", commit: "d", pool: "1", dropped: ["20"] }, { ...run, pool: "2", verification: undefined }]);
+    expect(r.rows[0]).toMatchObject({ verifiedResults: 2, coveragePct: 50, uncachedPerVerifiedResult: 50 });
+    expect(r.rows[1].uncachedPerVerifiedResult).toBeNull();
+    expect(r.firstBatch).toEqual({ assessed: 1, passed: 0 });
+  });
+});
+
+it("recognizes the first combined gate batch and reads the latest verifier log for that branch", async () => {
+  const { modalFor, rolloutsFor } = await import("./ingestion-ledger");
+  const { mkdtempSync, mkdirSync, writeFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const { tmpdir } = await import("node:os");
+  const root = mkdtempSync(join(tmpdir(), "onco-traces-"));
+  for (const run of ["001", "002", "003"]) {
+    const dir = join(root, run);
+    mkdirSync(join(dir, "jobs"), { recursive: true });
+    const jobs = [{ name: "spans", cmd: "tsx verify-fulltext-spans.ts --json" }];
+    if (run !== "001") jobs.push({ name: "ts", cmd: "npm run typecheck" });
+    writeFileSync(join(dir, "meta.json"), JSON.stringify({ branch: "pool", jobs }));
+    writeFileSync(join(dir, "summary.json"), JSON.stringify({ ok: run !== "002" }));
+    writeFileSync(join(dir, "jobs/spans.log"), "{}");
+  }
+  expect(modalFor("pool", root)).toMatchObject({ runs: 3, firstBatchPassed: false, spans: join(root, "003/jobs/spans.log") });
+  writeFileSync(join(root, "one.jsonl"), JSON.stringify({ cwd: "/w" }));
+  writeFileSync(join(root, "two.jsonl"), '{}\n{"cwd":"/w"}');
+  expect(rolloutsFor("/w", [root])).toEqual([join(root, "one.jsonl")]);
 });

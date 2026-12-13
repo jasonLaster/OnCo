@@ -9,7 +9,7 @@
  *   npx tsx scripts/reasoning/ingestion-ledger.ts diagnose (--branch <b> | --worktree <dir> | --transcript f.jsonl) [--top 12]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts improve --hypothesis "..." --change <sha> [--metric inputTokensPerResult] [--write]
  *
- * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops papers
+ * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops
  *          papers without a verified article body, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
  *          added (results new and changed per PMID), from the Codex rollout or Claude Code transcript, Modal traces and git.
@@ -27,8 +27,9 @@
  * Without --write nothing is appended. The ledger, docs/ingestion/ledger.jsonl, holds no local paths or account
  * details: it is published with the repository.
  */
+import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { appendFileSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { closeSync, openSync, readSync, appendFileSync, existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -46,6 +47,8 @@ export type Usage = { input: number; cached: number; output: number; peakContext
   providers?: string[]; models?: string[]; cacheWrite?: number };
 export type Run = { event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
+  verification?: { byPmid: Record<string, number>; checked: number };
+  firstBatchPassed?: boolean;
   usage?: Usage; modalRuns: number; modalSeconds: number; kind?: string;
   /** Share of context residency by kind of tool call, in per cent, from agent-diagnose. */
   sinks?: Record<string, number> };
@@ -238,8 +241,13 @@ function* walk(dir: string): Generator<string> {
 export function rolloutsFor(worktree: string, roots = [join(homedir(), ".codex", "sessions"), join(homedir(), ".codex", "archived_sessions")]) {
   const out: string[] = [];
   for (const root of roots) for (const f of walk(root)) {
-    const head = readFileSync(f, "utf8").slice(0, 4000);
-    if (head.includes(`"cwd":${JSON.stringify(worktree)}`)) out.push(f);
+    // The session index can be many GB. Read just the header, once per file.
+    const fd = openSync(f, "r");
+    try {
+      const buf = Buffer.allocUnsafe(4096);
+      const head = buf.toString("utf8", 0, readSync(fd, buf, 0, buf.length, 0)).split("\n", 1)[0];
+      if (head.includes(`"cwd":${JSON.stringify(worktree)}`)) out.push(f);
+    } finally { closeSync(fd); }
   }
   return out;
 }
@@ -247,34 +255,63 @@ export function rolloutsFor(worktree: string, roots = [join(homedir(), ".codex",
 /** Modal traces for a branch: run count, wall seconds, and the worktree the runs came from. */
 export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "traces")) {
   let runs = 0, seconds = 0;
-  let worktree: string | undefined;
-  if (!existsSync(root)) return { runs, seconds, worktree };
-  for (const run of readdirSync(root)) {
+  let worktree: string | undefined, firstBatchPassed: boolean | undefined, spans: string | undefined;
+  for (const run of existsSync(root) ? readdirSync(root).sort() : []) {
     const meta = join(root, run, "meta.json");
     if (!existsSync(meta)) continue;
     const m = JSON.parse(readFileSync(meta, "utf8"));
     if (m.branch !== branch) continue;
     runs++;
     worktree ??= m.worktree;
+    const summary = join(root, run, "summary.json");
+    const job = m.jobs?.find((j: { cmd: string }) => j.cmd.includes("verify-fulltext-spans.ts"));
+    if (job && existsSync(summary)) {
+      const result = JSON.parse(readFileSync(summary, "utf8"));
+      // Only count batches that actually ran verification. A stand-alone lookup is not a gate.
+      if (m.jobs.some((j: { cmd: string }) => /\b(?:typecheck|validate)\b/.test(j.cmd))) firstBatchPassed ??= result.ok;
+      const log = join(root, run, "jobs", job.name + ".log");
+      if (job.cmd.includes("--json") && existsSync(log)) spans = log;
+    }
     const events = join(root, run, "events.jsonl");
     if (existsSync(events)) {
       const ts = readFileSync(events, "utf8").split("\n").filter(Boolean).map(l => JSON.parse(l).t ?? 0);
       seconds += Math.round(Math.max(0, ...ts));
     }
   }
-  return { runs, seconds, worktree };
+  return { runs, seconds, worktree, firstBatchPassed, spans };
 }
 
-type ResultRow = { id: string };
+type ResultRow = { id: string; source?: { section?: string; location?: string; text?: string } };
+type SpanCheck = { pmid: string; pmcid: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
+type ChangedSpan = { pmid: string; id: string; location?: string; quoteHash: string };
+
+/** Join checks to changed full-text rows only. A missing check, different source version or ambiguous ID gets no credit. */
+export function verificationYield(changes: ChangedSpan[], assignment: Assign, checks: SpanCheck[]) {
+  const byPmid: Record<string, number> = {};
+  for (const row of changes) {
+    const source = assignment.sources?.[row.pmid];
+    const matches = checks.filter(c => c.pmid === row.pmid && c.result === row.id);
+    const c = matches[0];
+    if (!source || matches.length !== 1 || c.pmcid !== source.pmcid || c.sha256 !== source.sha256 ||
+        c.location !== row.location || c.quoteHash !== row.quoteHash || !/^matched-(body|table|footnote|supplement)$/.test(c.status)) continue;
+    byPmid[row.pmid] = (byPmid[row.pmid] ?? 0) + 1;
+  }
+  return { byPmid, checked: changes.length };
+}
+
 /** New and changed result ids per PMID between two versions of one paper-results file. */
-export function resultDelta(before: Record<string, ResultRow[]>, after: Record<string, ResultRow[]>) {
+export function resultDelta(before: Record<string, ResultRow[]>, after: Record<string, ResultRow[]>, changes?: ChangedSpan[]) {
   let added = 0, changed = 0;
   const pmids = new Set<string>();
   for (const [pmid, rows] of Object.entries(after)) {
     const old = new Map((before[pmid] ?? []).map(r => [r.id, JSON.stringify(r)]));
     for (const r of rows) {
-      if (!old.has(r.id)) { added++; pmids.add(pmid); }
-      else if (old.get(r.id) !== JSON.stringify(r)) { changed++; pmids.add(pmid); }
+      if (old.get(r.id) === JSON.stringify(r)) continue;
+      if (old.has(r.id)) changed++;
+      else added++;
+      pmids.add(pmid);
+      if (r.id && r.source?.text && r.source.section && r.source.section !== "abstract")
+        changes?.push({ pmid, id: r.id, location: r.source.location, quoteHash: createHash("sha256").update(r.source.text).digest("hex") });
     }
   }
   return { added, changed, pmids: [...pmids] };
@@ -288,26 +325,38 @@ export function transcriptsFor(worktree: string) {
   return [...rolloutsFor(worktree), ...claudeTranscriptsFor(worktree)];
 }
 
-export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string; kind?: string }): Run {
+export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string; kind?: string; verification?: string }): Run {
   const commit = git("rev-parse", opts.commit ?? opts.branch);
   const base = opts.base ? git("rev-parse", opts.base) : git("rev-parse", `${commit}^`);
+  const changes: ChangedSpan[] = [];
   const files = git("diff", "--name-only", base, commit).split("\n").filter(Boolean);
   let added = 0, changed = 0;
   const pmids = new Set<string>();
   for (const f of files.filter(f => /^src\/data\/.*paper-results.*\.json$/.test(f))) {
-    const d = resultDelta(gitJson(base, f), gitJson(commit, f));
+    const d = resultDelta(gitJson(base, f), gitJson(commit, f), changes);
     added += d.added; changed += d.changed; d.pmids.forEach(p => pmids.add(p));
   }
   const modal = modalFor(opts.branch);
   const worktree = opts.worktree ?? modal.worktree;
   const read = (f: string) => readFileSync(f, "utf8").split("\n");
-  const usage = worktree ? sumUsage([
-    ...rolloutsFor(worktree).map(f => summarizeRollout(read(f))),
-    ...claudeTranscriptsFor(worktree).map(f => summarizeClaudeTranscript(read(f))),
-  ]) : undefined;
-  const sinks = worktree ? sinkShares(transcriptsFor(worktree).flatMap(read)) : undefined;
+  const codex = worktree ? rolloutsFor(worktree) : [];
+  const claude = worktree ? claudeTranscriptsFor(worktree) : [];
+  const sessions = [...codex, ...claude].map(read);
+  const usage = sumUsage(sessions.map((lines, i) => i < codex.length ? summarizeRollout(lines) : summarizeClaudeTranscript(lines)));
+  const sinks = sessions.length ? sinkShares(sessions.flat()) : undefined;
+  const assignment = readLedger().find((e): e is Assign => e.event === "assign" && e.pool === opts.pool);
+  const path = opts.verification ?? modal.spans;
+  let verification: Run["verification"];
+  if (path && assignment?.sources) {
+    const { checks } = JSON.parse(readFileSync(path, "utf8"));
+    if (!Array.isArray(checks)) throw new Error("Expected --verification to contain the verifier JSON checks");
+    if (checks.some(c => !c.quoteHash)) {
+      console.error("Verifier log predates quote fingerprints. Run the current verifier on the integrated batches and pass --verification.");
+    } else verification = verificationYield(changes, assignment, checks);
+  }
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
+    verification, firstBatchPassed: modal.firstBatchPassed,
     ...(usage ? { usage } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds,
     ...(opts.kind && opts.kind !== "pool" ? { kind: opts.kind } : {}), ...(sinks ? { sinks } : {}) };
 }
@@ -333,10 +382,20 @@ export function report(events: LedgerEvent[], wave?: string) {
   const waveOf = new Map(events.filter(e => e.event === "assign").map(e => [e.pool, (e as Assign).wave]));
   const runs = new Map<string, Run>();
   for (const e of events) if (e.event === "run") runs.set(e.pool, e);   // the latest record of a pool wins
+  const assignments = new Map(events.filter((e): e is Assign => e.event === "assign").map(e => [e.pool, e]));
+  const merges = events.filter((e): e is Merge => e.event === "merge");
   const rows = [...runs.values()].filter(r => !wave || waveOf.get(r.pool) === wave).map(r => {
     const results = r.resultsAdded + r.resultsChanged;
     const u = r.usage;
+    const assigned = assignments.get(r.pool)?.pmids.length;
+    const dropped = new Set(merges.filter(m => m.pool === r.pool).flatMap(m => m.dropped));
+    const verified = r.verification && Object.entries(r.verification.byPmid).filter(([id]) => !dropped.has(id));
+    const count = verified?.reduce((sum, [, n]) => sum + n, 0) ?? null;
     return { pool: r.pool, kind: r.kind ?? "pool", wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
+      verifiedResults: count, verifiedPapers: verified?.length ?? null,
+      coveragePct: verified && assigned ? Math.round(1000 * verified.length / assigned) / 10 : null,
+      uncachedPerVerifiedResult: u && count ? Math.round((u.input - u.cached) / count) : null,
+      firstBatchPassed: r.firstBatchPassed ?? null,
       resultsChanged: r.resultsChanged, inputTokens: u?.input ?? null, uncachedInput: u ? u.input - u.cached : null,
       outputTokens: u?.output ?? null, peakContext: u?.peakContext ?? null, toolCalls: u?.toolCalls ?? null,
       failedCommandPct: u && u.commands ? Math.round(1000 * u.failedCommands / u.commands) / 10 : null,
@@ -348,8 +407,9 @@ export function report(events: LedgerEvent[], wave?: string) {
     return v.length ? v[Math.floor(v.length / 2)] : null;
   };
   const dup = duplicates(events);
-  const merges = events.filter((e): e is Merge => e.event === "merge");
   const mediansOf = (rs: typeof rows) => ({ pools: rs.length,
+    uncachedPerVerifiedResult: median(rs.map(r => r.uncachedPerVerifiedResult)),
+    coveragePct: median(rs.map(r => r.coveragePct)),
     inputTokensPerResult: median(rs.map(r => r.inputTokensPerResult)), peakContext: median(rs.map(r => r.peakContext)),
     failedCommandPct: median(rs.map(r => r.failedCommandPct)), modalRuns: median(rs.map(r => r.modalRuns)) });
   // Ingestion cost per result is a pool measure: other kinds of task are listed but kept out of the medians.
@@ -366,7 +426,9 @@ export function report(events: LedgerEvent[], wave?: string) {
       before: { runs: before.length, value: mediansOf(before)[key] ?? null },
       after: { runs: after.length, value: mediansOf(after)[key] ?? null } };
   });
-  return { rows, medians: mediansOf(pools), byProvider, improvements,
+  const batches = pools.filter(p => p.firstBatchPassed !== null);
+  const firstBatch = { assessed: batches.length, passed: batches.filter(p => p.firstBatchPassed).length };
+  return { rows, firstBatch, medians: mediansOf(pools), byProvider, improvements,
     duplicatePmids: Object.fromEntries(dup), droppedAtMerge: merges.reduce((n, m) => n + m.dropped.length, 0) };
 }
 
@@ -377,7 +439,7 @@ async function main() {
   const { values: v } = parseArgs({ args: rest, options: {
     wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
     pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
-    kind: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
+    kind: { type: "string" }, verification: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
     hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
     branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" },
     json: { type: "boolean" },
@@ -414,7 +476,7 @@ async function main() {
   }
   if (cmd === "record") {
     if (!v.pool || !v.branch) throw new Error("record needs --pool and --branch");
-    const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind });
+    const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind, verification: v.verification });
     console.log(JSON.stringify(run, null, v.json ? 0 : 1));
     if (v.write) append(run);
     return;
@@ -430,10 +492,11 @@ async function main() {
     const r = report(events, v.wave);
     if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
     const cols = ["pool", "provider", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
-      "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult"] as const;
+      "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "coveragePct", "uncachedPerVerifiedResult", "firstBatchPassed"] as const;
     console.log(cols.join("\t"));
     for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
     console.log(`\nmedians ${JSON.stringify(r.medians)}`);
+    console.log(`first batch passed: ${r.firstBatch.passed}/${r.firstBatch.assessed} assessed pools`);
     for (const [p, m] of Object.entries(r.byProvider)) console.log(`  ${p}: ${JSON.stringify(m)}`);
     const dups = Object.entries(r.duplicatePmids);
     console.log(`PMIDs in more than one pool: ${dups.length}${dups.length ? " : " + dups.map(([p, s]) => `${p} (${s.join(", ")})`).join("; ") : ""}`);

@@ -10,7 +10,8 @@ behind it.
 
 ## Where the commands run
 
-Every `npx tsx`, `npx vitest` and `npm run` command in this file runs on Modal, never on the laptop. Several
+Run corpus commands and tests on Modal. The ingestion skill allows local use of `pool-kit.ts`,
+`fulltext-digest.ts`, `ingestion-ledger.ts` and `check-results.ts` on one file. Several
 worktrees running Node at once ran the host out of memory; `tsc` alone peaks near 5 GB. The runner is the
 `onco-modal-runner` skill, `R=~/.claude/skills/onco-modal-runner/scripts/onco_modal.py`, invoked from the worktree as
 `uv run --script $R run --worktree "$PWD" --cmd "<name>=<command>"` (`python3 $R` fails with "No module named
@@ -23,6 +24,7 @@ validate,typecheck,lint` runs the three repository gates; `--pull <path>` copies
 ```
 npx tsx scripts/reasoning/ingestion-audit.ts --summary          # corpus score, checklist coverage, debt, slices
 npx tsx scripts/reasoning/ingestion-audit.ts --top-backfill 30  # where another read is worth most
+npx tsx scripts/reasoning/ingestion-audit.ts --candidates --json > queue.json  # include trial papers with no results
 npx tsx scripts/reasoning/ingestion-audit.ts --slice metastatic-tnbc
 npx tsx scripts/reasoning/ingestion-audit.ts --paper 38422473   # one paper's scorecard, item by item
 npx tsx scripts/reasoning/ingestion-audit.ts --json             # everything, for a script
@@ -59,7 +61,7 @@ audit's debt counts show the corpus-wide gap at each step.
 
 Resolve every identifier before it is written down, through Crossref or Europe PMC, and read the abstract it
 returns. A DOI or PubMed id remembered from training is usually a real paper, and usually the wrong one. Registry
-ids come from ClinicalTrials.gov. Get the full text where it is open (Europe PMC `fullTextXML`, then PMC), and
+ids come from ClinicalTrials.gov. Get the full text where it is open (Europe PMC, NCBI EFetch or the PMC cloud archive), and
 keep the raw text: every figure is checked against it, not against a summary of it. If only the abstract can be
 reached, say so on the record; an abstract-only paper does not report its time origins or its harms.
 
@@ -70,6 +72,8 @@ wrote about 25 such scripts, and a third of them failed.
 
 ```
 D=scripts/reasoning/fulltext-digest.ts
+npx tsx $D --sources <pmid,pmid,...>      # repository and PDF leads for papers without usable XML
+npx tsx $D --pmid <pmid> --pdf <public-copy.pdf> --grep "Table" --max 5
 npx tsx $D --available <pmid,pmid,...>    # PMCID or no-pmc, and which corpus files already key each PMID
 npx tsx $D --pmid <pmid>                  # outline: sections with sizes, tables with shape, figures, supplements
 npx tsx $D --pmid <pmid> --grep "hazard ratio|grade 3"   # matching sentences, tagged with their section
@@ -78,14 +82,24 @@ npx tsx $D --pmid <pmid> --table 2                     # one table, cells joined
 npx tsx $D --pmid <pmid> --check "<span>" --check "<cell | cell>"   # would the span verifier match it?
 ```
 
+Pass the assigned `--pmcid` with `--pmid` to skip the ID lookup. The reader checks the PMID and any PMCID in
+the article header and requires a nonempty body even on a cache hit. The verifier fetches its own copy.
+
+`--sources` looks up free and open copies in Europe PMC and falls back to OpenAlex on lookup failure. These links
+are leads. Check the publication identity and access terms separately. The reader never follows third-party links
+from a metadata response. For an accessible public copy, `--pdf` searches the text layer after checking the DOI
+on page one. An identifier on a cover page alone cannot establish that a passage belongs to that paper.
+Keep these leads outside the verified result count until an independent source check passes.
+
 A row printed by `--table` is already in the span verifier's cell form, so a run of its cells joined by `|` is a valid
 `source.text` for a table span. Check every span with `--check` while writing, and gate with
 `verify-fulltext-spans.ts --pmid <pmid>` at the end. The digest needs `jsdom`; where a worktree's `node_modules`
 lacks it, run it on Modal.
 
-**Supplements.** An abstract often reports only the subgroups that differed; the strata with no effect are in the
-appendix. For an open-access paper the digest reads Europe PMC's supplement ZIP, fetched once (about a minute) and
-unpacked under `~/.cache/onco-jats/supp/<PMCID>/`. Nothing in it is ever run.
+**Supplements.** When an identified article includes a versioned PMC manifest, the reader can fetch the named
+PDF and DOCX files from that version of the PMC archive. It ignores external URLs and paths. If the archive
+does not supply them, it tries the Europe PMC supplement ZIP. The cache under `~/.cache/onco-jats/supp/` keeps
+versioned copies separate from the ZIP. Nothing in a supplement is executed.
 
 ```
 npx tsx $D --pmid <pmid> --supplement                       # files, types, PDF pages; Table S4 / eFigure 2 lines per page
@@ -243,25 +257,53 @@ pool cost in tokens, tool calls, failed commands and Modal runs, what it added, 
 
 ```
 L=scripts/reasoning/ingestion-ledger.ts
-# 1. Plan. Candidates come from `ingestion-audit.ts --top-backfill 200 --json` (on Modal, pulled back).
-npx tsx $L plan --wave <id> --pools 188,189,190 --per 4 --candidates top.json --write   # prints one brief per pool
+# 1. Pull back queue.json from the Modal --candidates run above. Omit --write for a dry run.
+npx tsx $L plan --wave <id> --pools <new-pool-ids> --per 2 --candidates queue.json --write   # prints one brief per pool
 # 2. Brief each pool with exactly the text plan printed (docs/ingestion/POOL-BRIEF.md, filled in).
 # 3. When a pool finishes, record what it cost and added (Codex rollout or Claude Code transcript, Modal traces, git diff):
-npx tsx $L record --pool 188 --branch <branch> --commit <sha> --write
+npx tsx $L record --pool <pool> --branch <branch> --commit <sha> --write
 # 4. At merge, note the commit that landed and any duplicate PMIDs thrown away:
-npx tsx $L merge --pool 188 --commit <integration sha> --dropped <pmid,...> --write
+npx tsx $L merge --pool <pool> --commit <integration sha> --dropped <pmid,...> --write
 # 5. Report, and put the table in the milestone changelog:
 npx tsx $L report --wave <id>
 ```
 
-`plan` refuses a paper that already has results quoted from beyond its abstract, one held by a pool that has not
-merged, and one with no PMC copy. The pool brief is short on purpose and says why: whatever a worker prints is re-sent
+`plan` deduplicates the queue and removes papers with a full-text result or an open assignment before any network
+calls. It resolves batches of up to 200 IDs, checks article bodies in candidate order and stops when the wave is full.
+The queue starts with the existing backfill ranking and then includes unextracted trial records by inbound links
+and year. A paper having one full-text result does not mean every endpoint is covered. Use the yield audit for those
+remaining gaps. A failed provider request or missing PMC mapping does not establish that a paper has no public copy.
+
+The planner checks the latest listed version in the PMC cloud archive first. Its stderr summary counts candidate
+IDs, locally eligible IDs, IDs sent to the converter, bodies probed, cache hits and papers ready for assignment.
+An assignment records the XML SHA-256 and counts of tables and listed supplements. Save the plan outside the checkout.
+Use a single coordinator to assign unique pools and replace workers only when a slot opens.
+
+The pool brief is short on purpose and says why: whatever a worker prints is re-sent
 on every later step. In the first recorded wave (pools 177 to 187, December 2026) a pool used a median of 13.5 million
 input tokens, 98.7 per cent of them cached, with peak context near the 258,000-token window, 455,000 input tokens per
 result, and 5.5 per cent of commands failing; six PMIDs went to more than one pool. Those are the numbers to beat.
 Compare each wave's `report` medians with the last wave on the same provider before changing the process again: `report`
 splits medians by provider, because Codex and Claude count and spend tokens differently. For Claude, `input` counts
 cache reads and cache writes as well as fresh input, so the two providers share one definition of input tokens.
+
+### Counting verified results
+
+Run the verifier in a separate Modal job named `spans` with `--cloud-first --strict --json --pmid <ids>`.
+Strict mode fails for a missing paper or any unmatched quote. For supplements use the complete local check with
+poppler as described in the pool brief. Keep the complete verifier JSON outside the repository.
+
+`record` reads the latest JSON span log for the worker branch. Pass `--verification <path>` to use a complete
+local check or a newer integration check. If a worker used a verifier predating quote hashes, run the current
+verifier on the integrated batches and record again with that JSON. The most recent record for each pool wins.
+A changed or added row counts when its PMID, PMCID, result ID, location, article hash and quote hash match a unique
+successful check. A source version change needs review. A match verifies the quotation, not its interpretation.
+
+`report` excludes dropped papers from verified counts. Coverage is the percentage of assigned papers with at least
+one retained verified result. Uncached input per verified result uses the worker's input less cache reads. If there
+is no verification log or no verified result, the cost ratio is unknown. First-batch success counts the earliest
+completed Modal run containing both a span check and a validation or typecheck job. Runs without such a batch stay
+outside the denominator. Compare providers separately and inspect low coverage alongside cost.
 
 ### The improvement loop
 

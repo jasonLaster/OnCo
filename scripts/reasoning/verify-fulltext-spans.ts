@@ -78,6 +78,8 @@ function parseArticle(xml: string, expected?: DocumentId) {
     }
     for (const el of article.querySelectorAll("abstract, trans-abstract, ref-list, sub-article, response")) el.remove();
     const supplements = manifest(article);
+    const version = content(article.querySelector(':scope > front > article-meta > article-id[pub-id-type="pmcid-ver"]'));
+    const archive = version ? { version, hrefs: supplements.map(s => s.href) } : undefined;
     article.querySelector("front")?.remove();
     for (const el of article.querySelectorAll("p, sec, title, label, caption, td, th, tr, break, list-item, fn, fig, table-wrap, disp-quote")) {
       el.before(" ");
@@ -90,7 +92,7 @@ function parseArticle(xml: string, expected?: DocumentId) {
     for (const wrap of article.querySelectorAll("table-wrap")) wrap.replaceWith("\0");
     const notes = [...article.querySelectorAll("fn")].map(content);
     for (const fn of article.querySelectorAll("fn")) fn.replaceWith("\0");
-    return { text, body: content(article.querySelector("body")), tables, notes, supplements };
+    return { text, body: content(article.querySelector("body")), tables, notes, supplements, archive };
   } finally {
     dom.window.close();
   }
@@ -247,13 +249,14 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
     let supplement: SupplementMatch | undefined;
     let reason = pmcid ? doc?.error : "no PMCID in source URL";
     if (status === "in-supplementary-appendix" && pmcid && supplements) {
-      if (!lookups.has(pmcid)) lookups.set(pmcid, await lookupSupplement(pmcid, { request, ...supplements }));
+      if (!lookups.has(pmcid)) lookups.set(pmcid, await lookupSupplement(pmcid, { request, ...supplements, archive: doc?.article?.archive }));
       const lookup = lookups.get(pmcid)!;
       supplement = lookup.supp && findInSupplement(source.text, lookup.supp, supplements.pdfText);
       if (supplement) status = "matched-supplement";
       else reason = lookup.error ?? "supplement: not in any text layer of " + lookup.supp!.files.length + " file(s)";
     }
-    checks.push({ pmid, pmcid, result: id, location: source.location, status, provider: doc?.provider, sha256: doc?.sha256, sourceUrl: doc?.url,
+    checks.push({ pmid, pmcid, result: id, quoteHash: createHash("sha256").update(source.text).digest("hex"),
+      location: source.location, status, provider: doc?.provider, sha256: doc?.sha256, sourceUrl: doc?.url,
       supplements: status === "in-supplementary-appendix" ? doc?.article?.supplements : undefined,
       supplement, reason });
   }

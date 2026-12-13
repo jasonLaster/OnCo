@@ -9,6 +9,9 @@
  *   ... --pmid 40998092 --table 2                                                 one table, cells joined by " | "
  *   ... --pmid 40998092 --check "0.70 (95% CI, 0.56 to 0.87)" --check "..."       would verify-fulltext-spans match this span?
  *
+ *   ... --sources <pmid,pmid,...>       discover repository copies, PDFs and supplements (unverified leads)
+ *   ... --pmid <pmid> --pdf <file> --grep <pattern>   screen a local public copy, DOI on page one required
+ *
  * Supplements (Europe PMC's open-access supplementaryFiles ZIP, fetched once, cached under ~/.cache/onco-jats/supp):
  *   ... --pmid 41734361 --supplement                                   files, types and pages; caption lines per PDF page
  *   ... --pmid 41734361 --supplement --grep "Any AE|discontinuation"  matching lines, with file and PDF page
@@ -32,7 +35,7 @@ import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 import { checkedArticle, fetchArticle, findInSupplement, matchesFullTextSpan, normalize, readTable, tableText } from "./verify-fulltext-spans";
-import { headings, IMAGE_ONLY_CHARS, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
+import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
   supplementFiles, textChars, type SupplementFile } from "./supplements";
 
 const CACHE = join(homedir(), ".cache", "onco-jats");
@@ -40,7 +43,7 @@ const UA = { "User-Agent": "OnCo-fulltext-digest/1.0" };
 const squash = (s: string) => s.replace(/\s+/gu, " ").trim();
 const clip = (s: string, n: number) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 
-async function getJson(url: string, ms = 20000, tries = 1) {
+async function getJson(url: string, ms = 20000, tries = 2) {
   for (let i = 1; ; i++) {
     try {
       const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(ms) });
@@ -56,9 +59,93 @@ export async function pmcids(pmids: string[]) {
   for (let i = 0; i < pmids.length; i += 200) {
     const ids = pmids.slice(i, i + 200).join(",");
     const body = await getJson(`https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/?tool=onco-digest&format=json&ids=${ids}`);
-    for (const r of body.records ?? []) if (r.pmcid && !r.errmsg) out.set(String(r.pmid), r.pmcid);
+    if (!Array.isArray(body.records) || body.status !== "ok") throw new Error("NCBI ID mapping failed. Retry this batch.");
+    const batch = new Set(ids.split(","));
+    for (const r of body.records) if (batch.has(String(r.pmid)) && /^PMC[1-9]\d*$/.test(r.pmcid) && !r.errmsg)
+      out.set(String(r.pmid), r.pmcid);
   }
   return out;
+}
+
+type Publication = {
+  pmid?: string; doi?: string; source: string; hasSuppl?: string;
+  fullTextUrlList?: { fullTextUrl?: { url: string; availabilityCode: string; documentStyle: string; site: string }[] };
+};
+
+/** A repository link is a retrieval lead, even when a provider labels it open. Never auto-fetch third party links. */
+export function sourceLeads(pmid: string, records: Publication[]) {
+  const paper = records.find(r => r.source === "MED" && String(r.pmid) === pmid);
+  const links = new Map<string, { site: string; format: string; access: string; url: string }>();
+  for (const link of paper?.fullTextUrlList?.fullTextUrl ?? []) {
+    if (!["OA", "F"].includes(link.availabilityCode) || !["pdf", "html"].includes(link.documentStyle)) continue;
+    if (!URL.canParse(link.url)) continue;
+    const uri = new URL(link.url);
+    if (uri.protocol !== "https:" || uri.username || uri.password) continue;
+    links.set(uri.href, { site: link.site, format: link.documentStyle, access: link.availabilityCode, url: uri.href });
+  }
+  return { pmid, resolved: !!paper, doi: paper?.doi, supplementsListed: paper?.hasSuppl === undefined ? null : paper.hasSuppl === "Y", leads: [...links.values()] };
+}
+
+type Work = { ids?: { pmid?: string; doi?: string };
+  locations?: { is_oa?: boolean; pdf_url?: string; landing_page_url?: string }[] };
+
+export function openAlexLeads(pmid: string, works: Work[]) {
+  const paper = works.find(w => w.ids?.pmid === "https://pubmed.ncbi.nlm.nih.gov/" + pmid);
+  const fullTextUrl = [];
+  for (const location of paper?.locations ?? []) {
+    if (!location.is_oa) continue;
+    const link = { site: "OpenAlex", availabilityCode: "OA" };
+    if (location.pdf_url) fullTextUrl.push({ ...link, documentStyle: "pdf", url: location.pdf_url });
+    if (location.landing_page_url) fullTextUrl.push({ ...link, documentStyle: "html", url: location.landing_page_url });
+  }
+  return sourceLeads(pmid, paper ? [{ pmid, source: "MED", doi: paper.ids?.doi?.replace(/^https:\/\/doi\.org\//i, ""),
+    fullTextUrlList: { fullTextUrl } }] : []);
+}
+
+async function discover(ids: string[]) {
+  if (!ids.length || ids.some(id => !/^[1-9]\d*$/.test(id))) throw new Error("Expected numeric PMIDs");
+  const out = [];
+  for (let i = 0; i < ids.length; i += 20) {
+    const batch = ids.slice(i, i + 20);
+    const query = encodeURIComponent(`(${batch.map(id => "EXT_ID:" + id).join(" OR ")}) AND SRC:MED`);
+    try {
+      const data = await getJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${query}&format=json&resultType=core&pageSize=20`, 8000, 1);
+      if (!Array.isArray(data.resultList?.result)) throw new Error("Europe PMC lookup failed");
+      for (const id of batch) out.push(sourceLeads(id, data.resultList.result));
+    } catch (error) {
+      console.error("Europe PMC unavailable, checking OpenAlex:", error instanceof Error ? error.message : "lookup failed");
+      const records = await getJson(`https://api.openalex.org/works?filter=pmid:${batch.join("%7C")}&select=ids,locations&per_page=20`);
+      if (!Array.isArray(records.results)) throw new Error("OpenAlex lookup failed");
+      for (const id of batch) out.push(openAlexLeads(id, records.results));
+    }
+  }
+  return out;
+}
+
+export function hasCoverDoi(page: string, doi: string) {
+  const lower = page.toLowerCase(), key = doi.toLowerCase();
+  if (!key.startsWith("10.") || !key.includes("/")) return false;
+  const start = lower.indexOf(key);
+  return start >= 0 && !/[a-z0-9]/.test(lower[start - 1] ?? "") &&
+    !/^[a-z0-9_/:;-]|^\.[a-z0-9]/.test(lower.slice(start + key.length));
+}
+
+async function screenPdf(pmid: string, file: string, pattern: string, max: number) {
+  const [{ doi }] = await discover([pmid]);
+  if (!doi) throw new Error("No DOI resolved for this PMID");
+  const pages = pdftotext(resolve(file), "layout");
+  if (!hasCoverDoi(pages[0] ?? "", doi)) throw new Error("Expected DOI missing from the first PDF page");
+  console.log(`PDF leads only · PMID ${pmid} · ${doi} · ${pages.length} pages. Quotes still require independent verification.`);
+  const re = new RegExp(pattern, "i");
+  let emitted = 0;
+  for (const [i, page] of pages.entries()) {
+    if (textChars(page) < IMAGE_ONLY_CHARS) continue;
+    for (const line of squeeze(page).split("\n")) {
+      if (re.test(line)) console.log(`[p${i + 1}] ${clip(line, 360)}`);
+      else continue;
+      if (++emitted >= max) return;
+    }
+  }
 }
 
 /** Which corpus files already carry this PMID as a key, so two pools do not ingest one paper twice. */
@@ -142,7 +229,8 @@ async function supplementMode(pmid: string, pmcid: string | undefined, values: {
   if (!id) throw new Error(`PMID ${pmid} has no PMC copy: no open-access supplement`);
   let supp;
   try {
-    supp = await supplementFiles(id);
+    const { article } = await xmlFor(pmid, id, true);
+    supp = await supplementFiles(id, { archive: article.archive });
   } catch (e) {
     if (e instanceof MissingToolError) throw e;
     throw new Error(`${pmid} ${id}: no supplement read. ${e instanceof Error ? e.message : e}`);
@@ -216,6 +304,7 @@ function sentences(text: string) {
 
 async function main() {
   const { values } = parseArgs({ options: {
+    sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
     grep: { type: "string" }, section: { type: "string" }, table: { type: "string" },
     check: { type: "string", multiple: true }, max: { type: "string" },
@@ -223,6 +312,12 @@ async function main() {
   } });
   const max = Number(values.max ?? 40);
 
+  if (!Number.isSafeInteger(max) || max < 1) throw new Error("Expected a positive --max");
+  if (values.sources) {
+    const ids = [...new Set(values.sources.split(/[,\s]+/).filter(Boolean))];
+    console.log(JSON.stringify(await discover(ids), null, 2));
+    return;
+  }
   if (values.available) {
     const ids = values.available.split(/[,\s]+/).filter(Boolean);
     if (ids.some(id => !/^[1-9]\d*$/.test(id))) throw new Error("Expected --available <pmid,pmid,...>");
@@ -231,6 +326,10 @@ async function main() {
     return;
   }
   if (!values.pmid || !/^[1-9]\d*$/.test(values.pmid)) throw new Error("Expected --pmid <id> or --available <ids>");
+  if (values.pdf) {
+    if (!values.grep || values.check || values.supplement || values.ocr) throw new Error("--pdf requires --grep and produces only leads");
+    return screenPdf(values.pmid, values.pdf, values.grep, max);
+  }
   if (values.supplement) return supplementMode(values.pmid, values.pmcid, { ...values, max });
   if (values.page || values.ocr) throw new Error("--page and --ocr read a supplement: add --supplement");
   const { pmcid, xml, cached, article } = await xmlFor(values.pmid, values.pmcid);

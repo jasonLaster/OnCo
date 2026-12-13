@@ -23,7 +23,8 @@ export type Request = (url: string, init: RequestInit) => Promise<Response>;
 export type TextMode = "layout" | "default";
 /** Pages of a PDF as `pdftotext` prints them; injectable so tests need neither poppler nor a real PDF. */
 export type PdfText = (path: string, mode: TextMode) => string[];
-export type SupplementOptions = { cacheDir?: string; request?: Request; pdfText?: PdfText };
+export type SupplementOptions = { cacheDir?: string; request?: Request; pdfText?: PdfText;
+  archive?: { version: string; hrefs: string[] } };
 export type SupplementFile = { name: string; path: string; type: "pdf" | "docx" | "other" };
 export type Supplements = { pmcid: string; dir: string; files: SupplementFile[]; cached: boolean };
 
@@ -129,9 +130,50 @@ function listFiles(dir: string, root = dir): SupplementFile[] {
   });
 }
 
+/** Only accept simple file names listed in the identified JATS. Never follow an article-supplied URL. */
+async function archiveFiles(pmcid: string, options: SupplementOptions): Promise<Supplements | undefined> {
+  const archive = options.archive;
+  if (!archive || !/^PMC[1-9]\d*\.[1-9]\d*$/.test(archive.version) || archive.version.split(".")[0] !== pmcid) return;
+  const names = [...new Set(archive.hrefs.filter(href => /^[a-z0-9][a-z0-9._-]*\.(pdf|docx)$/i.test(href)))];
+  if (!names.length) return;
+  const dir = join(options.cacheDir ?? SUPPLEMENT_CACHE, archive.version);
+  const files: SupplementFile[] = [];
+  let cached = true;
+  for (const name of names) {
+    const path = join(dir, "files", name);
+    if (!existsSync(path)) {
+      const url = "https://pmc-oa-opendata.s3.amazonaws.com/" + archive.version + "/" + name;
+      const res = await (options.request ?? fetch)(url, { redirect: "error", headers: UA, signal: AbortSignal.timeout(30000) });
+      if (!res.ok) throw new Error(`PMC archive returned HTTP ${res.status} for ${name}`);
+      const body = Buffer.from(await res.arrayBuffer());
+      const magic = typeOf(name) === "pdf" ? "%PDF-" : "PK\u0003\u0004";
+      if (body.subarray(0, magic.length).toString("latin1") !== magic) throw new Error("Invalid document " + name);
+      mkdirSync(dirname(path), { recursive: true });
+      const tmp = path + "." + process.pid + ".partial";
+      writeFileSync(tmp, body);
+      renameSync(tmp, path);
+      cached = false;
+    }
+    files.push({ name, path, type: typeOf(name) });
+  }
+  return { pmcid, dir, files, cached };
+}
+
 /** The supplement files of one PMCID, fetched once and cached. Throws with a plain reason when there are none. */
 export async function supplementFiles(pmcid: string, options: SupplementOptions = {}): Promise<Supplements> {
   if (!/^PMC\d+$/.test(pmcid)) throw new Error(`Expected a PMCID, got ${pmcid}`);
+  if (!options.archive) return zipFiles(pmcid, options);
+  try {
+    const files = await archiveFiles(pmcid, options);
+    if (files) return files;
+  } catch (error) {
+    try { return await zipFiles(pmcid, options); }
+    catch (zipError) { throw new Error(`${error}. ZIP fallback: ${zipError}`); }
+  }
+  return zipFiles(pmcid, options);
+}
+
+async function zipFiles(pmcid: string, options: SupplementOptions): Promise<Supplements> {
   const dir = join(options.cacheDir ?? SUPPLEMENT_CACHE, pmcid);
   const filesDir = join(dir, "files");
   const done = join(dir, "files.complete");

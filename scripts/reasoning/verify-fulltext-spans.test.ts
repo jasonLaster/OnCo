@@ -189,3 +189,58 @@ describe("PMC archive fallback", () => {
     expect(second.cached).toBe(true);
   });
 });
+
+describe("screening alternatives", () => {
+  it("keeps only free HTML and PDF leads from the requested PubMed record", async () => {
+    const { sourceLeads, hasCoverDoi } = await import("./fulltext-digest");
+    const free = { site: "archive", url: "https://example.org/p.pdf", documentStyle: "pdf", availabilityCode: "F" };
+    const record = { source: "MED", pmid: "123", fullTextUrlList: { fullTextUrl: [free, free,
+      { ...free, availabilityCode: "S", url: "https://example.org/pay" }, { ...free, url: "file:///local" }] } };
+    expect(sourceLeads("123", [record]).leads).toEqual([{ url: free.url, site: "archive", format: "pdf", access: "F" }]);
+    expect(sourceLeads("789", [record]).resolved).toBe(false);
+    expect(hasCoverDoi("doi:10.1234/Paper.1.", "10.1234/paper.1")).toBe(true);
+    expect(hasCoverDoi("doi:10.1234/Paper.12", "10.1234/paper.1")).toBe(false);
+  });
+
+  it("fails a strict audit when a requested paper has no full-text rows", async () => {
+    const { selectPapers } = await import("./verify-fulltext-spans");
+    expect(() => selectPapers([["123", []]], ["--pmid", "123,456", "--strict"])).toThrow("every requested PMID");
+    expect(() => selectPapers([], ["--strict"])).toThrow("every requested PMID");
+  });
+});
+
+describe("versioned archive supplements", () => {
+  it("reads only manifest files from the same archive version and caches them outside the ZIP cache", async () => {
+    const { supplementFiles } = await import("./supplements");
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-manifest-"));
+    const archive = { version: "PMC456.2", hrefs: ["a.pdf", "a.pdf", "../other.pdf", "https://example.org/b.pdf", "photo.jpg"] };
+    const urls: string[] = [];
+    const request = async (url: string) => { urls.push(url); return new Response("%PDF-1.4"); };
+    const first = await supplementFiles("PMC456", { cacheDir, request, archive });
+    expect(first.files.map(f => f.name)).toEqual(["a.pdf"]);
+    expect((await supplementFiles("PMC456", { cacheDir, request, archive })).cached).toBe(true);
+    expect(urls).toEqual(["https://pmc-oa-opendata.s3.amazonaws.com/PMC456.2/a.pdf"]);
+  });
+
+  it("falls back to the ZIP on a wrong version or non-PDF body", async () => {
+    const { supplementFiles } = await import("./supplements");
+    for (const version of ["PMC456.2", "PMC789.1"]) {
+      const cacheDir = mkdtempSync(join(tmpdir(), "onco-version-"));
+      const urls: string[] = [];
+      const supp = await supplementFiles("PMC456", { cacheDir, archive: { version, hrefs: ["a.pdf"] },
+        request: served(zip({ "appendix.pdf": Buffer.from("test") }), urls) });
+      expect(supp.files.map(f => f.name)).toEqual(["appendix.pdf"]);
+      expect(urls.join()).not.toContain("PMC789");
+    }
+  });
+
+  it("limits OpenAlex leads to matching identifiers and open locations", async () => {
+    const { openAlexLeads } = await import("./fulltext-digest");
+    const works = [{ ids: { pmid: "https://pubmed.ncbi.nlm.nih.gov/123", doi: "https://doi.org/10.1234/abc" },
+      locations: [{ is_oa: true, pdf_url: "https://example.org/one.pdf" }, { is_oa: false, landing_page_url: "https://example.org/pay" }] }];
+    expect(openAlexLeads("12", works).leads).toEqual([]);
+    const item = openAlexLeads("123", works);
+    expect(item.doi).toBe("10.1234/abc");
+    expect(item.leads.map(l => l.url)).toEqual(["https://example.org/one.pdf"]);
+  });
+});

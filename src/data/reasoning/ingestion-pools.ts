@@ -18,3 +18,4 @@ import { pool169 } from "./ingestion-backfill-pool169-floor-2026-12"; ingestionP
 import { pool188 } from "./ingestion-backfill-pool188-abstract-2026-12"; ingestionPools.push(pool188);
 import { pool189 } from "./ingestion-backfill-pool189-rare-2026-12"; ingestionPools.push(pool189);
 import { pool190 } from "./ingestion-backfill-pool190-heme-ks-2026-12"; ingestionPools.push(pool190);
+import { pool194 } from "./ingestion-backfill-pool194-rcc-2026-12"; ingestionPools.push(pool194);

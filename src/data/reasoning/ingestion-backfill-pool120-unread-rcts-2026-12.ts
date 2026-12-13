@@ -44,9 +44,13 @@ const grade34 = { minimum: 3, maximum: 4 };
 
 function study(design: Design) {
   const { pmid, pmcid, slice, situation, intervention, comparator, regimen, efficacy, safety } = design;
-  if (paperResults[pmid]) throw new Error("Pool 120 overlaps another extraction for PMID " + pmid);
-  const rows: PaperResult[] = [];
-  paperResults[pmid] = rows;
+  // The registry loads the additional PAPMET comparisons before this module. Keep the
+  // original cabozantinib results first, and still reject any unrecognised overlap.
+  const rows: PaperResult[] = paperResults[pmid] ??= [];
+  if (rows.length && (pmid !== "33592176" || !rows.every(r => "id" in r && r.id?.startsWith("p194-")))) {
+    throw new Error("Pool 120 overlaps another extraction for PMID " + pmid);
+  }
+  let next = 0;
   const data: SliceAddition = additions[slice] ??= { cohorts: [], bindings: [], claims: [], defeaters: [] };
   data.cohorts.push(efficacy, safety);
   const contrast = { intervention, comparator, regimen };
@@ -63,7 +67,7 @@ function study(design: Design) {
         source: { section: "full-text", location: "Results, " + values.endpoint, url: "https://pmc.ncbi.nlm.nih.gov/articles/" + pmcid + "/", text },
         context: { location: contextLocation, text: context },
       });
-      rows.push(row);
+      rows.splice(next++, 0, row);
       data.bindings.push({ ...binding, result });
     };
     if (earlier) put(earlier.id, earlier.measures, earlier.sourceSpan, earlier.sourceContext);
@@ -237,8 +241,8 @@ const papmet = study({
   pmid: "33592176", pmcid: "PMC8687736", slice: "rcc-treatment",
   situation: { cancer: "papillary-rcc", phase: ["metastatic-first-line", "metastatic-later-line"] },
   intervention: ["cabozantinib"], comparator: ["sunitinib"], regimen: "Cabozantinib versus sunitinib",
-  efficacy: { id: "p120-papmet-eligible", trial: "papmet", description: "PAPMET eligible patients with metastatic papillary renal cell carcinoma randomised to cabozantinib or sunitinib after at most one prior systemic therapy" },
-  safety: { id: "p120-papmet-treated", trial: "papmet", containedIn: "p120-papmet-eligible", description: "PAPMET patients who received cabozantinib or sunitinib" },
+  efficacy: { id: "p120-papmet-eligible", trial: "papmet", n: 90, description: "PAPMET eligible patients with metastatic papillary renal cell carcinoma randomised to cabozantinib or sunitinib after at most one prior systemic therapy" },
+  safety: { id: "p120-papmet-treated", trial: "papmet", n: 88, containedIn: "p120-papmet-eligible", description: "PAPMET patients who received cabozantinib or sunitinib" },
 });
 // Only the two arms completing accrual contribute to these pairwise estimates.
 const papmetArms = { group: "Cabozantinib", referenceGroup: "Sunitinib" };

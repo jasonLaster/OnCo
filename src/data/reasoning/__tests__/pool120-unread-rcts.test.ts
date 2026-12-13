@@ -7,7 +7,8 @@ import { auditYield } from "@/lib/reasoning/ingestion-yield";
 import { REASONING_SOURCES } from "../../../../scripts/spike-sources";
 
 const sources = REASONING_SOURCES["ingestion-backfill-pool120-unread-rcts-2026-12"];
-const counts: Record<keyof typeof sources, number> = { "34600602": 6, "37080223": 6, "33592176": 5, "27979383": 7 };
+// Count all wired results per paper, including the thirteen additional PAPMET results from pool 194.
+const counts: Record<keyof typeof sources, number> = { "34600602": 6, "37080223": 6, "33592176": 18, "27979383": 7 };
 const g = argumentGraph();
 const result = (id: string) => g.results.get("p120-" + id)?.result;
 
@@ -57,6 +58,10 @@ describe("Pool 120 full-text randomised trials", () => {
     expect(result("papmet-pfs")).toMatchObject({ group: "Cabozantinib", referenceGroup: "Sunitinib", estimate: 0.60,
       hypothesisTest: { sidedness: "one-sided", pValue: 0.019 } });
     expect(result("papmet-response")).toMatchObject({ groups: [{ group: "Sunitinib", percent: 4 }, { group: "Cabozantinib", percent: 23 }] });
+    expect(paperResults["33592176"][0]).toMatchObject({ id: "p120-papmet-pfs" });
+    expect(g.bindings.get("p194-criz-pfs")).toMatchObject({ intervention: ["crizotinib"], comparator: ["sunitinib"] });
+    expect(g.bindings.get("p194-savo-pfs")).toMatchObject({ intervention: ["savolitinib"], comparator: ["sunitinib"] });
+    expect(g.cohorts.get("p194-savo-eligible")?.overlapsWith).toEqual(expect.arrayContaining(["p120-papmet-eligible", "p194-criz-eligible"]));
   });
 
   it("keeps the expanded OAK safety population distinct from the initial efficacy population", () => {

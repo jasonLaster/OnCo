@@ -64,10 +64,22 @@ describe("the index is the graph's own", () => {
     for (const m of decisionModels) {
       const { pairs } = g.compareOptions(m, m.situation);
       const mine = index.comparisons.filter((c) => c.modelId === m.id);
+      const byId = new Map(m.options.map((o) => [o.id, o]));
+      const phasesOf = (id: string) => {
+        const o = byId.get(id)!;
+        const list = Array.isArray(o.appliesTo) ? o.appliesTo : [o.appliesTo];
+        const own = list.flatMap((x) => x.phase ?? []);
+        return own.length ? own : (m.situation.phase ?? []);
+      };
+      const isCrossPhase = (a: string, b: string) => {
+        const [pa, pb] = [phasesOf(a), phasesOf(b)];
+        return pa.length > 0 && pb.length > 0 && !pa.some((v) => pb.includes(v));
+      };
       for (const c of mine) {
         const key = (xs: string[]) => [...xs].sort().join("+");
-        const drugsOf = (id: string) => m.options.find((o) => o.id === id)!.intervention.filter((x) => typeof x === "string" || x.kind === "drug").map((x) => (typeof x === "string" ? x : x.id));
+        const drugsOf = (id: string) => byId.get(id)!.intervention.filter((x) => typeof x === "string" || x.kind === "drug").map((x) => (typeof x === "string" ? x : x.id));
         const matching = pairs.filter((p) => {
+          if (Boolean(c.crossPhase) !== isCrossPhase(p.a, p.b)) return false;
           const [a, b] = [key(drugsOf(p.a)), key(drugsOf(p.b))];
           return (a === key(c.drugsA) && b === key(c.drugsB)) || (a === key(c.drugsB) && b === key(c.drugsA));
         });
@@ -434,7 +446,7 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
 
   it("6a. one drug, a cancer and what is asked of the evidence is enough; one drug and a cancer alone is not", () => {
     const ids = (q: string) => must(q).claims.map((c) => c.id);
-    expect(ids("abemaciclib early breast cancer").every((id) => id.startsWith("hrpos-"))).toBe(true);
+    expect(must("abemaciclib early breast cancer").claims.every((c) => c.cancer === "breast-cancer" && c.drugs.includes("abemaciclib") && !(c.phase?.length && c.phase.every((v) => /metastatic|advanced/.test(v))))).toBe(true);
     expect(ids("abemaciclib early breast cancer")).toContain("hrpos-abemaciclib-idfs-node-positive");
     expect(ids("daratumumab survival myeloma")).toContain("mm-maia-os");
     expect(ids("temozolomide older glioblastoma")).toContain("gbm-perry-os");

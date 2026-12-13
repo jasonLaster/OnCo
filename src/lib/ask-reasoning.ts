@@ -646,8 +646,11 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const topics = new Set(topicHits.map((h) => h.id));
   const topicWords = new Set(topicHits.flatMap((h) => tokens.slice(h.at, h.at + h.len)));
   if (!cancers.size && !otherCancer && topics.size) {
-    const implied = new Set([...topics].flatMap((t) => index.topicCancers?.[t] ?? []));
-    if (implied.size === 1) for (const c of implied) cancers.add(c);
+    const lists = [...topics].map((t) => index.topicCancers?.[t] ?? []).filter((xs) => xs.length > 0);
+    const implied = lists.length
+      ? lists.slice(1).reduce((acc, xs) => acc.filter((c) => xs.includes(c)), [...lists[0]])
+      : [];
+    if (implied.length === 1) cancers.add(implied[0]);
   }
   const D = [...drugs], T = [...trials], C = [...cancers];
   // What the question's own cancer says is all a question about a topic is read against, so the card is the same whether the

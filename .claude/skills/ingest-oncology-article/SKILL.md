@@ -26,10 +26,28 @@ thing it can ship.
 
 1. **Pick the paper.** For a backfill: `ingestion-audit.ts --top-backfill 30`, or `--slice <name>` (on Modal). For a
    new paper: you have a PMID or DOI.
-2. **Resolve and read.** Fetch the full text (Europe PMC `fullTextXML` for the PMC id, saved to a scratch directory
-   outside the repository). Fall back to the abstract and say so. Read the numbers from the raw text, not from a
-   summary of it.
-3. **Check what exists.** Search the corpus for the PMID, DOI and NCT id with `rg`; run `npm run dedupe` and, for a
+2. **Resolve and read, through the digest.** `scripts/reasoning/fulltext-digest.ts` fetches the JATS once, caches it
+   under `~/.cache/onco-jats`, and prints only what you ask for. Do not read raw XML into context and do not write
+   your own fetch-and-parse script: in one pool that cost about 25 throwaway scripts, a third of which failed.
+   Fall back to the abstract when there is no PMC copy, and say so. It needs `jsdom`; if the worktree's
+   `node_modules` lacks it, run it on Modal or set `NODE_PATH` to a complete checkout's `node_modules`.
+
+   ```sh
+   D=scripts/reasoning/fulltext-digest.ts
+   npx tsx $D --available <pmid,pmid,...>      # PMCID or no-pmc, and which corpus files already key the PMID
+   npx tsx $D --pmid <pmid>                    # outline: sections with sizes, tables with shape, figures, supplements
+   npx tsx $D --pmid <pmid> --grep "hazard ratio|grade 3"   # matching sentences, tagged with their section
+   npx tsx $D --pmid <pmid> --section "Adverse"           # one section's prose
+   npx tsx $D --pmid <pmid> --table 2                     # one table, cells joined by " | "
+   npx tsx $D --pmid <pmid> --check "<span>" --check "<cell | cell>"   # would the span verifier match it?
+   ```
+
+   A table row printed by `--table` is already in the verifier's cell form: a run of its cells joined by `|` is a
+   valid `source.text` for a table span. Run `--check` on every span before writing the JSON, then
+   `verify-fulltext-spans.ts --pmid <pmid>` as the gate.
+3. **Check what exists.** `--available` above names every corpus file that already keys the PMID. A paper another
+   pool already took this round is not yours: CheckMate 9ER went into three pools and TOWER into two in one wave.
+   Search for the DOI and NCT id with `rg`; run `npm run dedupe` and, for a
    known paper, `ingestion-audit.ts --paper <pmid>`, both on Modal. Supplement the record that exists; do not write a second one.
 4. **Extract down the checklist**: primary efficacy with interval and test; overall survival and its maturity;
    grade 3 or higher harms and discontinuations; subgroups and any interaction test; `timeOrigin` (write
@@ -87,14 +105,21 @@ uv run --script $R run --worktree "$PWD" --label "ingest <pmid>" \
   --cmd "results=npx tsx scripts/reasoning/check-results.ts src/data/<file>.json" \
   --cmd "lint=npx tsx scripts/reasoning/lint.ts" \
   --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
-  --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts" \
+  --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
+  --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid>" \
   --cmd "eval=npx tsx scripts/reasoning/eval.ts && npx tsx scripts/reasoning/eval-vignettes.ts --strict"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
 uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/reasoning/gates.test.ts src/lib/paper-result.test.ts \
   src/lib/tone.test.ts src/lib/corpus-rules.test.ts src/data/paper-identity.test.ts src/data/orphans.test.ts \
-  src/lib/reasoning/eval-v4-surfaces-stress.test.ts scripts/audit.test.ts"
+  src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/ask-reasoning.test.ts scripts/audit.test.ts \
+  src/lib/reasoning/eval-v<newest>.test.ts"
 uv run --script $R run --worktree "$PWD" --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>"
 ```
+
+Script names drift in briefs. These are the real ones: `trace-lineage.ts --audit` (not lineage-audit),
+`audit-contradictions.ts`, `check-freshness-ratchet.ts --strict-all-fields` (not freshness-audit), and
+`eval-multicancer-specialty.ts`. `ls scripts/reasoning` before running a name a brief gave you.
+`ask-reasoning.test.ts` is in the list because a new result can change which claim Ask puts first.
 
 `lint.ts` wants "0 owed"; `trace-lineage.ts --audit` exits 1 on any broken hop; the freshness ratchet exits 0 only at
 0 stale and 0 mixed; `eval-vignettes.ts --strict` fails on known gaps too. A remote failure is real until shown
@@ -136,7 +161,9 @@ otherwise; read `~/.onco-modal/traces/<run>/jobs/<job>.log`.
       Modal, then `src/data/paper-identity.test.ts`).
 - [ ] No unsourced digit in an option label, an option summary, a defeater statement or an input label: the
       `v4-e2e-free-text-numbers` probe in `eval-v4-surfaces-stress.test.ts`. Spell out what no result carries.
-- [ ] `check-freshness-ratchet.ts`: 0 stale, 0 mixed. A trial summary that still prints an earlier cut's figure fails.
+- [ ] `verify-fulltext-spans.ts --pmid <pmid>`: every non-abstract span is `matched-*`; a figure or appendix span
+      is a lead, not a verified quote.
+- [ ] `check-freshness-ratchet.ts --strict-all-fields`: 0 stale, 0 mixed. A trial summary that still prints an earlier cut's figure fails.
 - [ ] `tone.test.ts` and `corpus-rules.test.ts` pass: no em or en dash in a paper summary or anywhere rendered (write
       "to" for a range), and no trial or endpoint abbreviation in a `tldr` that the glossary does not define.
 - [ ] `check-results.ts`, `lint.ts` ("0 owed"), `trace-lineage.ts --audit` and `eval.ts` all clean on Modal.

@@ -63,6 +63,26 @@ ids come from ClinicalTrials.gov. Get the full text where it is open (Europe PMC
 keep the raw text: every figure is checked against it, not against a summary of it. If only the abstract can be
 reached, say so on the record; an abstract-only paper does not report its time origins or its harms.
 
+**Read it through the digest, not the XML.** `scripts/reasoning/fulltext-digest.ts` fetches the JATS once, caches it
+under `~/.cache/onco-jats`, and prints only what is asked for. Reading raw XML into context, or writing a new
+fetch-and-parse script for each paper, is where an ingestion round spends most of its tokens: one December pool
+wrote about 25 such scripts, and a third of them failed.
+
+```
+D=scripts/reasoning/fulltext-digest.ts
+npx tsx $D --available <pmid,pmid,...>    # PMCID or no-pmc, and which corpus files already key each PMID
+npx tsx $D --pmid <pmid>                  # outline: sections with sizes, tables with shape, figures, supplements
+npx tsx $D --pmid <pmid> --grep "hazard ratio|grade 3"   # matching sentences, tagged with their section
+npx tsx $D --pmid <pmid> --section "Adverse"           # one section's prose
+npx tsx $D --pmid <pmid> --table 2                     # one table, cells joined by " | "
+npx tsx $D --pmid <pmid> --check "<span>" --check "<cell | cell>"   # would the span verifier match it?
+```
+
+A row printed by `--table` is already in the span verifier's cell form, so a run of its cells joined by `|` is a valid
+`source.text` for a table span. Check every span with `--check` while writing, and gate with
+`verify-fulltext-spans.ts --pmid <pmid>` at the end. The digest needs `jsdom`; where a worktree's `node_modules`
+lacks it, run it on Modal.
+
 **Supplementary tables.** An abstract often reports only the subgroups that differed; the strata with no effect
 are in the appendix. For an open-access paper Europe PMC serves the whole supplement as one ZIP:
 
@@ -85,8 +105,10 @@ as a result that `supersedes` the earlier cut, and retire the quote.
 
 ### 2. Deduplicate and check coverage
 
-A paper is its DOI and its PubMed id; a trial is its registry id. Run `npm run dedupe` and search the corpus for the
-PMID, the DOI and the NCT id. If a record exists, supplement it. Run `ingestion-audit.ts --paper <pmid>` to see what
+A paper is its DOI and its PubMed id; a trial is its registry id. `fulltext-digest.ts --available` names every corpus
+file that already keys a PMID. In a parallel round, a coordinator assigns each pool its PMIDs: in one December wave,
+CheckMate 9ER went into three pools and TOWER into three, and all but one copy of each had to be thrown away at merge.
+Run `npm run dedupe` and search the corpus for the PMID, the DOI and the NCT id. If a record exists, supplement it. Run `ingestion-audit.ts --paper <pmid>` to see what
 is already extracted: the scorecard names what is missing. Write a new paper record only when none exists.
 
 ### 3. Extract for yield
@@ -138,16 +160,24 @@ uv run --script $R run --worktree "$PWD" --label "ingest <pmid>" \
   --cmd "results=npx tsx scripts/reasoning/check-results.ts src/data/<file>.json" \
   --cmd "lint=npx tsx scripts/reasoning/lint.ts" \
   --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
-  --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts" \
+  --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
+  --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid>" \
   --cmd "eval=npx tsx scripts/reasoning/eval.ts && npx tsx scripts/reasoning/eval-vignettes.ts --strict"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
 uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/reasoning/gates.test.ts \
   src/lib/paper-result.test.ts src/lib/tone.test.ts src/lib/corpus-rules.test.ts src/data/paper-identity.test.ts \
-  src/data/orphans.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts scripts/audit.test.ts"
+  src/data/orphans.test.ts src/lib/reasoning/eval-v4-surfaces-stress.test.ts src/lib/reasoning/ask-reasoning.test.ts \
+  scripts/audit.test.ts src/lib/reasoning/eval-v<newest>.test.ts"
 uv run --script $R run --worktree "$PWD" --cmd "audit=npx tsx scripts/reasoning/ingestion-audit.ts --paper <pmid>"
 ```
 
-What each must say: `check-results.ts` clean (with no argument it checks the whole corpus); `lint.ts` "0 owed";
+Briefs have named scripts that do not exist. The real names are `trace-lineage.ts --audit`, `audit-contradictions.ts`,
+`check-freshness-ratchet.ts --strict-all-fields` and `eval-multicancer-specialty.ts`; list `scripts/reasoning` before
+running a name you were given. `ask-reasoning.test.ts` is on the list because a new result can change which claim Ask
+puts first.
+
+What each must say: `verify-fulltext-spans.ts` reports every non-abstract span as `matched-*` (a figure or appendix
+span is a lead, never a verified quote); `check-results.ts` clean (with no argument it checks the whole corpus); `lint.ts` "0 owed";
 `trace-lineage.ts --audit` exits 0, since it exits 1 on any broken hop from a card to a raw source;
 `check-freshness-ratchet.ts` exits 0 only when no trial summary is stale or mixed; `eval-vignettes.ts --strict`
 fails on known gaps as well as on regressions. Then run the audit on the paper again and keep its before and after

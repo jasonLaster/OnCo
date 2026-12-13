@@ -21,7 +21,7 @@ const normalize = (s: string) => s.replace(/\s+/gu, " ").trim()
   .replace(/[‐‑‒–—−]/gu, "-").replace(/(\d)[·⋅](?=\d)/g, "$1.");
 // JATS may wrap an interval after its comma (e.g. 0.56,<break/>1.93).
 // Keep the comma and every digit. Never collapse spaces inside digit groups.
-const tableText = (s: string) => normalize(s).replace(/(\d+\.\d+), +(?=[+-]?\d+\.\d+)/g, "$1,");
+export const tableText = (s: string) => normalize(s).replace(/(\d+\.\d+), +(?=[+-]?\d+\.\d+)/g, "$1,");
 const content = (el: Element | null) => normalize(el?.textContent ?? "");
 
 // The JATS manifest can contain several files. Keep all candidates rather than
@@ -38,7 +38,7 @@ function manifest(article: Element) {
   return [...files.values()];
 }
 
-function readTable(wrap: Element) {
+export function readTable(wrap: Element) {
   const label = content(wrap.querySelector(":scope > label"));
   const number = /\bTable\s*(\d+[a-z]?)\b/i.exec(label)?.[1]?.toLowerCase();
   const notes = [...wrap.querySelectorAll("fn")].map(content);

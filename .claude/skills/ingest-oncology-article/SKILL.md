@@ -20,7 +20,9 @@ thing it can ship.
   changes wait for the owner.
 - Run no Node on the laptop: no `node`, `npx`, `tsx`, `vitest`, `tsc`, `eslint` or `npm run`. Parallel worktrees ran
   the host out of memory. Every script and test goes to Modal (below); the laptop keeps `git`, `rg`, `curl`, small
-  `python3` and file edits.
+  `python3` and file edits. Four small reading tools are the exception and run locally, because they load no corpus
+  build: `scripts/reasoning/pool-kit.ts`, `fulltext-digest.ts`, `ingestion-ledger.ts` and `check-results.ts` on one
+  file. A Modal round trip for each paper lookup would cost more than it saves.
 
 ## Procedure
 

@@ -83,6 +83,7 @@ export function categorize(command: string): string {
   // Run, not read: `cat` of the digest's source or the Modal skill is a file read.
   if (/onco_modal\.py\s+(run|cache|trace)/.test(c)) return "modal run";
   if (/tsx\s+\S*fulltext-digest\.ts/.test(c)) return "digest (paper text)";
+  if (/tsx\s+\S*pool-kit\.ts/.test(c)) return "pool kit";
   if (/^Read:|"file_path"/.test(c) && !/^(Edit|Write):/.test(c)) return "read file";
   if (/^(Edit|Write):|apply_patch|\*\*\* (Begin|Update|Add) /.test(c)) return "edit file";
   if (/curl |fetch\(|urllib|requests\.|efetch|europepmc|ncbi\.nlm/.test(c)) return "network fetch";

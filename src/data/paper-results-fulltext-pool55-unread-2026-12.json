@@ -1,0 +1,2880 @@
+{
+ "31240302": [
+  {
+   "id": "p55-mono-orr",
+   "cohort": "p55-mono-fas",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma, evaluable for tumour response",
+   "analysisSet": "evaluable",
+   "assessment": "Best response on treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 9,
+     "denominator": 43
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Antitumour activity",
+    "text": "Across 43 assessable patients, ORR was 9%"
+   },
+   "context": {
+    "location": "Patients and methods, Statistical analysis",
+    "text": "Antitumour activity was assessed in the full analysis set (FAS), defined as patients who received ≥1 dose of study medication and for whom any efficacy data upon treatment are available, and on a subpopulation of patients whose tumours expressed high CLDN18.2 levels (≥2+ in ≥70% tumour cells)."
+   }
+  },
+  {
+   "id": "p55-mono-benefit",
+   "cohort": "p55-mono-fas",
+   "kind": "reported-percentage",
+   "endpoint": "Clinical benefit including stable disease",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma, evaluable for tumour response",
+   "analysisSet": "evaluable",
+   "assessment": "Best response on treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 23
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Antitumour activity",
+    "text": "clinical benefit rate was 23%"
+   },
+   "context": {
+    "location": "Patients and methods, Outcomes and assessments",
+    "text": "Secondary objectives included assessment of best overall response, overall clinical benefit rate (CR + PR + SD), progression-free survival (PFS), PK profile of zolbetuximab after multiple doses, immunogenicity of zolbetuximab, and safety/tolerability profile of zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-high",
+   "cohort": "p55-mono-high",
+   "kind": "reported-percentage",
+   "endpoint": "Partial response with moderate or strong CLDN18.2 staining in at least 70% of tumour cells",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma, evaluable with high CLDN18.2 expression",
+   "analysisSet": "evaluable",
+   "assessment": "Best response on treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 14,
+     "numerator": 4,
+     "denominator": 29
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Antitumour activity",
+    "text": "29), four patients (14%) achieved PR and five patients (17%) had SD as their best overall response"
+   },
+   "context": {
+    "location": "Results, Antitumour activity",
+    "text": "In a subgroup analysis of patients with moderate-to-high CLDN18.2 expression in ≥70% of tumour cells"
+   }
+  },
+  {
+   "id": "p55-mono-week",
+   "cohort": "p55-mono-week",
+   "kind": "reported-percentage",
+   "endpoint": "Partial response at the scheduled assessment",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma, higher-dose group assessed at week 11 or 12",
+   "analysisSet": "evaluable",
+   "analysis": "primary",
+   "assessment": "Week 11 or 12",
+   "groups": [
+    {
+     "group": "Zolbetuximab 600 mg/m²",
+     "percent": 8,
+     "numerator": 2,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Antitumour activity (600 mg/m² group)",
+    "text": "At week 11/12, 2 of the 26 (8%) response-assessable patients"
+   },
+   "context": {
+    "location": "Results, Antitumour activity",
+    "text": "achieved a PR and seven (27%) achieved SD"
+   }
+  },
+  {
+   "id": "p55-mono-duration",
+   "cohort": "p55-mono-responders",
+   "kind": "median-time-to-event",
+   "endpoint": "Duration of response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma, responders only",
+   "timeOrigin": "not-stated",
+   "unit": "weeks",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "median": 24.6,
+     "range": {
+      "lower": 13.1,
+      "upper": 156.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Antitumour activity",
+    "text": "Among patients who responded to zolbetuximab, median duration of response was 24.6 weeks (range 13.1–156.1 weeks)."
+   },
+   "context": {
+    "location": "Results, Antitumour activity",
+    "text": "two additional patients achieved PR after the week 11/12 evaluation."
+   }
+  },
+  {
+   "id": "p55-mono-any",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Any treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 96,
+     "numerator": 52,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   },
+   "context": {
+    "location": "Patients and methods, Statistical analysis",
+    "text": "Safety/tolerability end points were analysed in patients who received ≥1 administration of zolbetuximab at any dosage."
+   }
+  },
+  {
+   "id": "p55-mono-related",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-emergent adverse event related to zolbetuximab",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 82,
+     "numerator": 44,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   },
+   "context": {
+    "location": "Patients and methods, Statistical analysis",
+    "text": "Safety/tolerability end points were analysed in patients who received ≥1 administration of zolbetuximab at any dosage."
+   }
+  },
+  {
+   "id": "p55-mono-stop",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Study discontinuation due to treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 20,
+     "numerator": 11,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Safety and tolerability profile",
+    "text": "Eleven patients (20%) discontinued the study due to TEAEs"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-vomiting-severe",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 vomiting",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 22,
+     "numerator": 12,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Safety and tolerability profile",
+    "text": "grade 3 vomiting was reported in 12 patients (22%) and grade 3 nausea in eight patients (15%)."
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-nausea-severe",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 nausea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 15,
+     "numerator": 8,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Safety and tolerability profile",
+    "text": "grade 3 vomiting was reported in 12 patients (22%) and grade 3 nausea in eight patients (15%)."
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-serious",
+   "cohort": "p55-mono-all",
+   "kind": "observed-proportion",
+   "endpoint": "Serious treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "numerator": 5,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Safety and tolerability profile",
+    "text": "Five patients experienced serious treatment-related AEs"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-grade-four",
+   "cohort": "p55-mono-all",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 4 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "numerator": 2,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Results, Safety and tolerability profile",
+    "text": "Grade 4 events occurred in two patients"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-nausea",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Nausea of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 63,
+     "numerator": 34,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Nausea, Any grade",
+    "text": "34 (63%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-vomiting",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Vomiting of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 57,
+     "numerator": 31,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Vomiting, Any grade",
+    "text": "31 (57%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-fatigue",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Fatigue of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 43,
+     "numerator": 23,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Fatigue, Any grade",
+    "text": "23 (43%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-appetite",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Decreased appetite of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 30,
+     "numerator": 16,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Decreased appetite, Any grade",
+    "text": "16 (30%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-diarrhoea",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Diarrhoea of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 26,
+     "numerator": 14,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Diarrhoea, Any grade",
+    "text": "14 (26%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-constipation",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Constipation of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 26,
+     "numerator": 14,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Constipation, Any grade",
+    "text": "14 (26%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-dyspnoea",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Dyspnoea of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 15,
+     "numerator": 8,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Dyspnoea, Any grade",
+    "text": "8 (15%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  },
+  {
+   "id": "p55-mono-oedema",
+   "cohort": "p55-mono-all",
+   "kind": "reported-percentage",
+   "endpoint": "Peripheral oedema of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "MONO, previously treated CLDN18.2-positive advanced gastric, junctional or oesophageal adenocarcinoma",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Zolbetuximab",
+     "percent": 22,
+     "numerator": 12,
+     "denominator": 54
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6771222/",
+    "location": "Table 3, Peripheral oedema, Any grade",
+    "text": "12 (22%)",
+    "tableHeader": "Any grade"
+   },
+   "context": {
+    "location": "Results, Safety and tolerability profile",
+    "text": "TEAEs were reported in 52 of 54 (96%) patients; 44 patients (82%) experienced a TEAE that was considered related to zolbetuximab."
+   }
+  }
+ ],
+ "37751561": [
+  {
+   "id": "p55-sgn-orr",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Investigator-confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "reader": "local",
+   "analysis": "primary",
+   "assessment": "Confirmed response on study",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 46.7,
+     "numerator": 14,
+     "denominator": 30,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 30.8,
+      "upper": 63
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "The cORR per investigator assessment was 46.7% (14 of 30; 90% CI, 30.8 to 63.0"
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "The primary end point was confirmed objective response rate (cORR), defined as the proportion of patients with confirmed complete response (CR) or partial response according to RECIST v1.1, per investigator assessment. Secondary end points included disease control rate (DCR), duration of response (DOR), progression-free survival (PFS), OS, and safety."
+   }
+  },
+  {
+   "id": "p55-sgn-dcr",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Disease control including stable disease",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "analysis": "secondary",
+   "assessment": "Best response during treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 76.7,
+     "denominator": 30,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 60.6,
+      "upper": 88.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "The DCR was 76.7% (90% CI, 60.6 to 88.5)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-shrink",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Any reduction in tumour size",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "On-treatment change from baseline",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 70,
+     "numerator": 21,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "Twenty-one patients (70.0%) had a reduction in the tumor size"
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-duration",
+   "cohort": "p55-sgn-responders",
+   "kind": "median-time-to-event",
+   "endpoint": "Duration of response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, confirmed responders",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "median": 6,
+     "range": {
+      "lower": 1.4,
+      "upper": 13.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "The median DOR was 6.0 months (range, 1.4-13.4)."
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "The primary end point was confirmed objective response rate (cORR), defined as the proportion of patients with confirmed complete response (CR) or partial response according to RECIST v1.1, per investigator assessment. Secondary end points included disease control rate (DCR), duration of response (DOR), progression-free survival (PFS), OS, and safety."
+   }
+  },
+  {
+   "id": "p55-sgn-first",
+   "cohort": "p55-sgn-responders",
+   "kind": "median-time-to-event",
+   "endpoint": "Time to first response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, confirmed responders",
+   "timeOrigin": "not-stated",
+   "analysis": "exploratory",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "median": 2.1,
+     "range": {
+      "lower": 1.2,
+      "upper": 4.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "The median time to first response was 2.1 months (range, 1.2-4.3"
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "The exploratory end points included time to first response, the percent agreement among results from different local and central testing methods of HER2 overexpression/amplification, and cORR of patients who had HER2+ tumors on the basis of different central testing methods."
+   }
+  },
+  {
+   "id": "p55-sgn-ihc",
+   "cohort": "p55-sgn-ihc",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response in HER2-positive disease by central IHC or FISH",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, HER2 confirmed by central IHC or FISH",
+   "reader": "local",
+   "analysis": "exploratory",
+   "assessment": "Confirmed response on study",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 57.1,
+     "numerator": 12,
+     "denominator": 21,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 37.2,
+      "upper": 75.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Agreement Among HER2 Testing Methods and Treatment Response by HER2 Testing Methods",
+    "text": "The cORR for patients confirmed as HER2+ by central IHC/FISH was 57.1% (12 of 21; 90% CI, 37.2 to 75.5"
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "The exploratory end points included time to first response, the percent agreement among results from different local and central testing methods of HER2 overexpression/amplification, and cORR of patients who had HER2+ tumors on the basis of different central testing methods."
+   }
+  },
+  {
+   "id": "p55-sgn-fish",
+   "cohort": "p55-sgn-fish",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response in HER2-positive disease by central FISH",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, HER2 confirmed by central FISH",
+   "reader": "local",
+   "analysis": "exploratory",
+   "assessment": "Confirmed response on study",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 57.1,
+     "numerator": 12,
+     "denominator": 21,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 37.2,
+      "upper": 75.5
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Agreement Among HER2 Testing Methods and Treatment Response by HER2 Testing Methods",
+    "text": "confirmed as HER2+ by FISH was 57.1% (12 of 21; 90% CI, 37.2 to 75.5"
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "The exploratory end points included time to first response, the percent agreement among results from different local and central testing methods of HER2 overexpression/amplification, and cORR of patients who had HER2+ tumors on the basis of different central testing methods."
+   }
+  },
+  {
+   "id": "p55-sgn-ngs",
+   "cohort": "p55-sgn-ngs",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response in HER2-positive disease by central blood-based sequencing",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, HER2 confirmed by central blood-based sequencing",
+   "reader": "local",
+   "analysis": "exploratory",
+   "assessment": "Confirmed response on study",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 63.6,
+     "numerator": 14,
+     "denominator": 22,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 43.9,
+      "upper": 80.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Agreement Among HER2 Testing Methods and Treatment Response by HER2 Testing Methods",
+    "text": "The cORR for patients confirmed by blood-based NGS as HER2+ was 63.6% (14 of 22; 90% CI, 43.9% to 80.4%"
+   },
+   "context": {
+    "location": "Methods, Assessments",
+    "text": "The exploratory end points included time to first response, the percent agreement among results from different local and central testing methods of HER2 overexpression/amplification, and cORR of patients who had HER2+ tumors on the basis of different central testing methods."
+   }
+  },
+  {
+   "id": "p55-sgn-pfs",
+   "cohort": "p55-sgn-all",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "estimator": "kaplan-meier",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "median": 5.5,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 3.9,
+      "upper": 8.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "median PFS was 5.5 months (90% CI, 3.9 to 8.1"
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Median PFS and OS were estimated by using the Kaplan-Meier method; the associated 90% CI was calculated on the basis of the complementary log-log transformation."
+   }
+  },
+  {
+   "id": "p55-sgn-pfs-six",
+   "cohort": "p55-sgn-all",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 49.8,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 34.1,
+      "upper": 63.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "with an estimated 6-month PFS of 49.8% (90% CI, 34.1 to 63.6) and estimated 12-month PFS of 16.1% (90% CI, 5.9 to 30.6)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Median PFS and OS were estimated by using the Kaplan-Meier method; the associated 90% CI was calculated on the basis of the complementary log-log transformation."
+   }
+  },
+  {
+   "id": "p55-sgn-pfs-year",
+   "cohort": "p55-sgn-all",
+   "kind": "landmark-rate",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 16.1,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 5.9,
+      "upper": 30.6
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "with an estimated 6-month PFS of 49.8% (90% CI, 34.1 to 63.6) and estimated 12-month PFS of 16.1% (90% CI, 5.9 to 30.6)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Median PFS and OS were estimated by using the Kaplan-Meier method; the associated 90% CI was calculated on the basis of the complementary log-log transformation."
+   }
+  },
+  {
+   "id": "p55-sgn-os",
+   "cohort": "p55-sgn-all",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "estimator": "kaplan-meier",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "median": 15.5,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 6.5,
+      "upper": 16.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "median OS was 15.5 months (90% CI, 6.5 to 16.7"
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Median PFS and OS were estimated by using the Kaplan-Meier method; the associated 90% CI was calculated on the basis of the complementary log-log transformation."
+   }
+  },
+  {
+   "id": "p55-sgn-os-six",
+   "cohort": "p55-sgn-all",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 73,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 56.9,
+      "upper": 83.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "with an estimated 6-month OS of 73.0% (90% CI, 56.9% to 83.9%) and 12-month OS of 53.6% (90% CI, 36.8 to 67.8)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Median PFS and OS were estimated by using the Kaplan-Meier method; the associated 90% CI was calculated on the basis of the complementary log-log transformation."
+   }
+  },
+  {
+   "id": "p55-sgn-os-year",
+   "cohort": "p55-sgn-all",
+   "kind": "landmark-rate",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "timeOrigin": "not-stated",
+   "analysis": "secondary",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 53.6,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 36.8,
+      "upper": 67.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "with an estimated 6-month OS of 73.0% (90% CI, 56.9% to 83.9%) and 12-month OS of 53.6% (90% CI, 36.8 to 67.8)."
+   },
+   "context": {
+    "location": "Methods, Statistical Analysis",
+    "text": "Median PFS and OS were estimated by using the Kaplan-Meier method; the associated 90% CI was calculated on the basis of the complementary log-log transformation."
+   }
+  },
+  {
+   "id": "p55-sgn-off",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Off study treatment at cutoff",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "At data cutoff",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 90,
+     "numerator": 27,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "At data cutoff, 27 patients (90.0%) were off treatment, and among these patients, 7 (25.9%) received at least one subsequent anticancer therapy, including three (11.1%) who received a subsequent HER2-directed therapy."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-next",
+   "cohort": "p55-sgn-off",
+   "kind": "reported-percentage",
+   "endpoint": "Subsequent anticancer therapy",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, off treatment at cutoff",
+   "assessment": "After stopping study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 25.9,
+     "numerator": 7,
+     "denominator": 27
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "At data cutoff, 27 patients (90.0%) were off treatment, and among these patients, 7 (25.9%) received at least one subsequent anticancer therapy, including three (11.1%) who received a subsequent HER2-directed therapy."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-next-her",
+   "cohort": "p55-sgn-off",
+   "kind": "reported-percentage",
+   "endpoint": "Subsequent HER2-directed therapy",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, off treatment at cutoff",
+   "assessment": "After stopping study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 11.1,
+     "numerator": 3,
+     "denominator": 27
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Efficacy",
+    "text": "At data cutoff, 27 patients (90.0%) were off treatment, and among these patients, 7 (25.9%) received at least one subsequent anticancer therapy, including three (11.1%) who received a subsequent HER2-directed therapy."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-fever",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Fever during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 43.3,
+     "numerator": 13,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "The five most common TEAEs were pyrexia (13 patients [43.3%]), diarrhea (12 [40.0%]), blood creatinine increased, infusion related reaction, and ALT increased (each in eight [26.7%]"
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-diarrhoea",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Diarrhoea during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 40,
+     "numerator": 12,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "The five most common TEAEs were pyrexia (13 patients [43.3%]), diarrhea (12 [40.0%]), blood creatinine increased, infusion related reaction, and ALT increased (each in eight [26.7%]"
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-creatinine",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Increased blood creatinine during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 26.7,
+     "numerator": 8,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "The five most common TEAEs were pyrexia (13 patients [43.3%]), diarrhea (12 [40.0%]), blood creatinine increased, infusion related reaction, and ALT increased (each in eight [26.7%]"
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-infusion",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Infusion reaction during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 26.7,
+     "numerator": 8,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "The five most common TEAEs were pyrexia (13 patients [43.3%]), diarrhea (12 [40.0%]), blood creatinine increased, infusion related reaction, and ALT increased (each in eight [26.7%]"
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-alt",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Increased alanine aminotransferase during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 26.7,
+     "numerator": 8,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "The five most common TEAEs were pyrexia (13 patients [43.3%]), diarrhea (12 [40.0%]), blood creatinine increased, infusion related reaction, and ALT increased (each in eight [26.7%]"
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-severe",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-emergent adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 60,
+     "numerator": 18,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Eighteen (60.0%) patients had grade ≥3 TEAEs. The most common grade ≥3 events were nausea, decreased appetite, and cholangitis (each in three [10.0%]). The majority of grade ≥3 TEAEs were not related to study treatment, with grade ≥3 tucatinib-related events reported in seven patients (23.3%) and trastuzumab-related events in three (10.0%)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-nausea",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Nausea of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 10,
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Eighteen (60.0%) patients had grade ≥3 TEAEs. The most common grade ≥3 events were nausea, decreased appetite, and cholangitis (each in three [10.0%]). The majority of grade ≥3 TEAEs were not related to study treatment, with grade ≥3 tucatinib-related events reported in seven patients (23.3%) and trastuzumab-related events in three (10.0%)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-appetite",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Decreased appetite of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 10,
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Eighteen (60.0%) patients had grade ≥3 TEAEs. The most common grade ≥3 events were nausea, decreased appetite, and cholangitis (each in three [10.0%]). The majority of grade ≥3 TEAEs were not related to study treatment, with grade ≥3 tucatinib-related events reported in seven patients (23.3%) and trastuzumab-related events in three (10.0%)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-cholangitis",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Cholangitis of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 10,
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Eighteen (60.0%) patients had grade ≥3 TEAEs. The most common grade ≥3 events were nausea, decreased appetite, and cholangitis (each in three [10.0%]). The majority of grade ≥3 TEAEs were not related to study treatment, with grade ≥3 tucatinib-related events reported in seven patients (23.3%) and trastuzumab-related events in three (10.0%)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-tuc-related",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Tucatinib-related adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 23.3,
+     "numerator": 7,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Eighteen (60.0%) patients had grade ≥3 TEAEs. The most common grade ≥3 events were nausea, decreased appetite, and cholangitis (each in three [10.0%]). The majority of grade ≥3 TEAEs were not related to study treatment, with grade ≥3 tucatinib-related events reported in seven patients (23.3%) and trastuzumab-related events in three (10.0%)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-trast-related",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Trastuzumab-related adverse events of grade 3 or higher",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 10,
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Eighteen (60.0%) patients had grade ≥3 TEAEs. The most common grade ≥3 events were nausea, decreased appetite, and cholangitis (each in three [10.0%]). The majority of grade ≥3 TEAEs were not related to study treatment, with grade ≥3 tucatinib-related events reported in seven patients (23.3%) and trastuzumab-related events in three (10.0%)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-serious",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Serious treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 43.3,
+     "numerator": 13,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Thirteen patients (43.3%) had serious TEAEs, with three (10.0%) related to tucatinib and two (6.7%) related to trastuzumab."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-tuc-serious",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Serious events related to tucatinib",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 10,
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Thirteen patients (43.3%) had serious TEAEs, with three (10.0%) related to tucatinib and two (6.7%) related to trastuzumab."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-trast-serious",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Serious events related to trastuzumab",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 6.7,
+     "numerator": 2,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Thirteen patients (43.3%) had serious TEAEs, with three (10.0%) related to tucatinib and two (6.7%) related to trastuzumab."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-stop-tuc",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Tucatinib discontinuation due to adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 10,
+     "numerator": 3,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Tucatinib was discontinued because of TEAEs in three patients (10.0%), due to cholangitis (grade 3), interstitial lung disease (grade 3), and liver disorder (grade 4)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-stop-trast",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Trastuzumab discontinuation due to interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 3.3,
+     "numerator": 1,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "One patient (3.3%) discontinued trastuzumab because of interstitial lung disease (grade 3)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-reduce",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Tucatinib dose reduction due to adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 20,
+     "numerator": 6,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Tucatinib dose reductions because of TEAEs were reported in six patients (20.0%)."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-deaths",
+   "cohort": "p55-sgn-all",
+   "kind": "reported-percentage",
+   "endpoint": "Deaths attributed to disease progression at cutoff",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy",
+   "assessment": "At data cutoff",
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "percent": 50,
+     "numerator": 15,
+     "denominator": 30
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "No TEAEs resulted in death. All 15 deaths (50.0%) that occurred at the time of the data cutoff date were related to disease progression."
+   },
+   "context": {
+    "location": "Results, Patient Characteristics",
+    "text": "Thirty patients were enrolled in the BTC cohort from June 7, 2021, to May 30, 2022."
+   }
+  },
+  {
+   "id": "p55-sgn-diarrhoea-severe",
+   "cohort": "p55-sgn-diarrhoea",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 diarrhoea among patients with diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SGNTUC-019, previously treated HER2-positive metastatic biliary tract cancer without prior HER2-directed therapy, patients reporting diarrhoea",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Tucatinib plus trastuzumab",
+     "numerator": 2,
+     "denominator": 12
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10730072/",
+    "location": "Results, Safety",
+    "text": "Of the 12 patients with diarrhea, 10 patients had grade ≤2 events, two had grade 3 events, and there were no grade 4 events."
+   },
+   "context": {
+    "location": "Methods, Procedures",
+    "text": "Safety was assessed by the incidence of treatment-emergent adverse events (TEAEs), graded according to the National Cancer Institute Common Terminology Criteria for Adverse Events v5.0, recording of concomitant medication, physical examination findings, vital signs, laboratory tests, pregnancy testing, and cardiac function."
+   }
+  }
+ ],
+ "38195752": [
+  {
+   "id": "p55-amp-related",
+   "cohort": "p55-amp-all",
+   "kind": "observed-proportion",
+   "endpoint": "Adverse event related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "analysis": "primary",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "numerator": 12,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "all grade 1 or grade 2; there were no grade ≥3–related events, no cytokine release syndrome and no DLTs, and no MTD was established."
+   }
+  },
+  {
+   "id": "p55-amp-fatigue",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Fatigue related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 24,
+     "numerator": 6,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Fatigue, Overall",
+    "text": "6 (24.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-site",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Injection site reaction related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 16,
+     "numerator": 4,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Injection site reaction*, Overall",
+    "text": "4 (16.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-myalgia",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Myalgia related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 12,
+     "numerator": 3,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Myalgia, Overall",
+    "text": "3 (12.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-anaemia",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Anemia related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 8,
+     "numerator": 2,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Anemia, Overall",
+    "text": "2 (8.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-headache",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Headache related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 8,
+     "numerator": 2,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Headache, Overall",
+    "text": "2 (8.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-flush",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Hot flush related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 8,
+     "numerator": 2,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Hot flush, Overall",
+    "text": "2 (8.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-nasal",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Nasal congestion related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 8,
+     "numerator": 2,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Nasal congestion, Overall",
+    "text": "2 (8.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-nausea",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Nausea related to vaccination",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 8,
+     "numerator": 2,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Table 2, Nausea, Overall",
+    "text": "2 (8.0)",
+    "tableHeader": "Overall"
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Forty-eight percent of patients (12/25) experienced an adverse event related to ELI-002 2P"
+   }
+  },
+  {
+   "id": "p55-amp-serious",
+   "cohort": "p55-amp-all",
+   "kind": "observed-proportion",
+   "endpoint": "Serious adverse event related to a biopsy",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "numerator": 1,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Safety",
+    "text": "One serious adverse event was reported: a grade 3 abdominal wall hematoma that resolved 8 d after onset was considered related to a biopsy performed per protocol to confirm progression and unrelated to ELI-002."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "As of the date of data cutoff, 6 September 2023, all 25 enrolled patients were included in the analyses of safety, immunogenicity and preliminary anti-tumor activity through evaluation of ctDNA and serum tumor antigens and relapse-free survival (RFS)"
+   }
+  },
+  {
+   "id": "p55-amp-mild",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Diary reports of mild symptoms",
+   "endpointType": "patient-reported",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "Post-vaccination symptom diaries",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 92,
+     "numerator": 23,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Safety",
+    "text": "92% (23/25) recorded mild symptoms, 56% (14/25) recorded moderate symptoms and 12% (3/25) recorded severe symptoms."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Patient diaries were used to assess injection site reactogenicity and systemic reactogenicity symptoms"
+   }
+  },
+  {
+   "id": "p55-amp-moderate",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Diary reports of moderate symptoms",
+   "endpointType": "patient-reported",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "Post-vaccination symptom diaries",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 56,
+     "numerator": 14,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Safety",
+    "text": "92% (23/25) recorded mild symptoms, 56% (14/25) recorded moderate symptoms and 12% (3/25) recorded severe symptoms."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Patient diaries were used to assess injection site reactogenicity and systemic reactogenicity symptoms"
+   }
+  },
+  {
+   "id": "p55-amp-severe",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Diary reports of severe symptoms",
+   "endpointType": "patient-reported",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "Post-vaccination symptom diaries",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 12,
+     "numerator": 3,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Safety",
+    "text": "92% (23/25) recorded mild symptoms, 56% (14/25) recorded moderate symptoms and 12% (3/25) recorded severe symptoms."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "Patient diaries were used to assess injection site reactogenicity and systemic reactogenicity symptoms"
+   }
+  },
+  {
+   "id": "p55-amp-stop",
+   "cohort": "p55-amp-all",
+   "kind": "observed-proportion",
+   "endpoint": "Early discontinuation for progression",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "assessment": "Before completing treatment",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "numerator": 13,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Patients",
+    "text": "Thirteen patients discontinued treatment early due to disease progression (two, four, three, two and two in cohorts 1, 2, 3, 4 and 5, respectively), and no patient discontinued study treatment due to toxicity."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "As of the date of data cutoff, 6 September 2023, all 25 enrolled patients were included in the analyses of safety, immunogenicity and preliminary anti-tumor activity through evaluation of ctDNA and serum tumor antigens and relapse-free survival (RFS)"
+   }
+  },
+  {
+   "id": "p55-amp-ctdna",
+   "cohort": "p55-amp-ctdna",
+   "kind": "reported-percentage",
+   "endpoint": "Decline in circulating tumour DNA",
+   "endpointType": "biomarker",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing, assessed for a decline using circulating tumour DNA",
+   "analysis": "secondary",
+   "assessment": "Any decrease from baseline",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 92,
+     "numerator": 12,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Tumor biomarker response",
+    "text": "Similar proportions of patients exhibited reductions from baseline assessed using CEA/CA19-9 (75%, 9/12) or ctDNA (92%, 12/13)."
+   },
+   "context": {
+    "location": "Results, Tumor biomarker response",
+    "text": "Tumor biomarker response, the secondary endpoint, was assessed as any decrease from baseline in ctDNA and/or serum tumor antigen levels (CA19-9 and CEA) irrespective of subsequent biomarker values."
+   }
+  },
+  {
+   "id": "p55-amp-clear",
+   "cohort": "p55-amp-all",
+   "kind": "reported-percentage",
+   "endpoint": "Complete biomarker clearance by circulating tumour DNA",
+   "endpointType": "biomarker",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "analysis": "secondary",
+   "assessment": "Undetectable circulating tumour DNA during follow-up",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "percent": 24,
+     "numerator": 6,
+     "denominator": 25
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Tumor biomarker response",
+    "text": "had a decline from baseline: 44% (11/25) had a ≥30% drop; 32% (8/25) had a ≥50% drop; and 24% (6/25"
+   },
+   "context": {
+    "location": "Results, Tumor biomarker response",
+    "text": "had complete biomarker clearance (0 mean tumor molecules per milliliter (MTM/ml) for ctDNA, and five of six clearances were confirmed by subsequent undetectable ctDNA values"
+   }
+  },
+  {
+   "id": "p55-amp-os",
+   "cohort": "p55-amp-all",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "analysis": "exploratory",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "median": 16.33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Immunogenicity and clinical outcomes",
+    "text": "The median OS was 16.33 months"
+   },
+   "context": {
+    "location": "Results, Immunogenicity and clinical outcomes",
+    "text": "At 8.5-months median follow-up of the cohort, the exploratory endpoints of RFS and overall survival (OS) were assessed."
+   }
+  },
+  {
+   "id": "p55-amp-rfs",
+   "cohort": "p55-amp-all",
+   "kind": "median-time-to-event",
+   "endpoint": "Relapse-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "AMPLIFY-201, resected pancreatic or colorectal cancer with KRAS G12D or G12R and residual disease detected by blood testing",
+   "analysis": "exploratory",
+   "timeOrigin": "start-of-treatment",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "ELI-002 2P",
+     "median": 16.33
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10878978/",
+    "location": "Results, Immunogenicity and clinical outcomes",
+    "text": "The median RFS for the study was 16.33 months"
+   },
+   "context": {
+    "location": "Results, Immunogenicity and clinical outcomes",
+    "text": "At 8.5-months median follow-up of the cohort, the exploratory endpoints of RFS and overall survival (OS) were assessed."
+   }
+  }
+ ],
+ "41171165": [
+  {
+   "id": "p55-cd-orr",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "analysis": "co-primary",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 6.3,
+     "numerator": 1,
+     "denominator": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.2,
+      "upper": 30.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "the ORR was 6.3% (1/16; 95% CI, 0.2%–30.2%)."
+   },
+   "context": {
+    "location": "Results, Efficacy",
+    "text": "Formal hypothesis testing was not performed, as study enrollment was halted prior to full accrual."
+   }
+  },
+  {
+   "id": "p55-cd-dcr",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Disease control including stable disease",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 12.5,
+     "numerator": 2,
+     "denominator": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.6,
+      "upper": 38.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "One additional patient had stable disease; the DCR was 12.5% (2/16; 95% CI, 1.6%–38.3%)."
+   },
+   "context": {
+    "location": "Patients and Methods, Clinical trial objectives and statistical methods",
+    "text": "The co-primary objectives of the study were to determine the RD of evorpacept in combination with cetuximab and pembrolizumab and determine the ORR [defined as partial response (PR) or complete response] by RECIST v1.1. Additional efficacy endpoints included disease control rate (DCR; defined as stable disease, PR, or complete response), duration of response, progression-free survival (PFS), and OS."
+   }
+  },
+  {
+   "id": "p55-cd-pfs",
+   "cohort": "p55-cd-all",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "median": 2.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.9,
+      "upper": 2.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "The observed median PFS was 2.3 months (95% CI, 1.9–2.7 months; Supplementary Fig. S6A) and median OS was 10.9 months (95% CI, 3.3 months–infinity; Supplementary Fig. S6B)."
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-os",
+   "cohort": "p55-cd-all",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "timeOrigin": "not-stated",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "median": 10.9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "The observed median PFS was 2.3 months (95% CI, 1.9–2.7 months; Supplementary Fig. S6A) and median OS was 10.9 months (95% CI, 3.3 months–infinity; Supplementary Fig. S6B)."
+   },
+   "context": {
+    "location": "Results, Efficacy",
+    "text": "At the time of data pull, survival follow-up was ongoing."
+   }
+  },
+  {
+   "id": "p55-cd-next",
+   "cohort": "p55-cd-all",
+   "kind": "observed-proportion",
+   "endpoint": "Subsequent systemic treatment",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "After trial therapy",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "numerator": 7,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "7 patients received additional systemic therapy, and the median number of subsequent lines of therapy was 1 (min–max 1–3)."
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-liver-orr",
+   "cohort": "p55-cd-liver",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability, active liver metastases at entry",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 0,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "13), the ORR was 0% and the DCR was 7.7% (one patient with SD)."
+   },
+   "context": {
+    "location": "Results, Efficacy",
+    "text": "In patients with liver metastases at study entry"
+   }
+  },
+  {
+   "id": "p55-cd-other-orr",
+   "cohort": "p55-cd-other",
+   "kind": "reported-percentage",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability, no active liver metastases at entry",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 33.3,
+     "numerator": 1,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "Among the three patients without liver metastases at study entry, the ORR and DCR were both 33.3% (one patient with PR)."
+   },
+   "context": {
+    "location": "Patients and Methods, Clinical trial objectives and statistical methods",
+    "text": "The co-primary objectives of the study were to determine the RD of evorpacept in combination with cetuximab and pembrolizumab and determine the ORR [defined as partial response (PR) or complete response] by RECIST v1.1. Additional efficacy endpoints included disease control rate (DCR; defined as stable disease, PR, or complete response), duration of response, progression-free survival (PFS), and OS."
+   }
+  },
+  {
+   "id": "p55-cd-liver-dcr",
+   "cohort": "p55-cd-liver",
+   "kind": "reported-percentage",
+   "endpoint": "Disease control including stable disease",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability, active liver metastases at entry",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 7.7,
+     "denominator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "13), the ORR was 0% and the DCR was 7.7% (one patient with SD)."
+   },
+   "context": {
+    "location": "Results, Efficacy",
+    "text": "In patients with liver metastases at study entry"
+   }
+  },
+  {
+   "id": "p55-cd-other-dcr",
+   "cohort": "p55-cd-other",
+   "kind": "reported-percentage",
+   "endpoint": "Disease control including stable disease",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability, no active liver metastases at entry",
+   "assessment": "Best response by RECIST",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 33.3,
+     "numerator": 1,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Efficacy",
+    "text": "Among the three patients without liver metastases at study entry, the ORR and DCR were both 33.3% (one patient with PR)."
+   },
+   "context": {
+    "location": "Patients and Methods, Clinical trial objectives and statistical methods",
+    "text": "The co-primary objectives of the study were to determine the RD of evorpacept in combination with cetuximab and pembrolizumab and determine the ORR [defined as partial response (PR) or complete response] by RECIST v1.1. Additional efficacy endpoints included disease control rate (DCR; defined as stable disease, PR, or complete response), duration of response, progression-free survival (PFS), and OS."
+   }
+  },
+  {
+   "id": "p55-cd-low",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 1 to 2 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 31,
+     "numerator": 5,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Safety and tolerability",
+    "text": "All patients experienced at least one treatment-emergent AE. AEs were grade 1 to 2 in 5 (31%), grade 3 to 4 in 8 (50%), and grade 5 in 3 (19%) patients."
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-severe",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 to 4 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 50,
+     "numerator": 8,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Safety and tolerability",
+    "text": "All patients experienced at least one treatment-emergent AE. AEs were grade 1 to 2 in 5 (31%), grade 3 to 4 in 8 (50%), and grade 5 in 3 (19%) patients."
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-fatal",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 5 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 19,
+     "numerator": 3,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Safety and tolerability",
+    "text": "All patients experienced at least one treatment-emergent AE. AEs were grade 1 to 2 in 5 (31%), grade 3 to 4 in 8 (50%), and grade 5 in 3 (19%) patients."
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-related",
+   "cohort": "p55-cd-all",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-related fatal events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "numerator": 2,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Results, Safety and tolerability",
+    "text": "Other than the two treatment-related grade 5 events, no patients exited the study because of treatment-related toxicity."
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-dlt",
+   "cohort": "p55-cd-initial",
+   "kind": "observed-proportion",
+   "endpoint": "Fatal dose-limiting haemophagocytic lymphohistiocytosis",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability, initial safety cohort at the higher dose",
+   "assessment": "First cycle",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "numerator": 1,
+     "denominator": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Patients and Methods, Clinical trial design",
+    "text": "one grade 5 DLT occurred [hemophagocytic lymphohistiocytosis (HLH)]."
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "6 patients were treated at evorpacept dose level 1. Following a DLT (grade 5 HLH), the protocol was amended"
+   }
+  },
+  {
+   "id": "p55-cd-headache",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Headache of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 38,
+     "numerator": 6,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Headache, Total (%)",
+    "text": "6 (38)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-rash",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Acneiform rash of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 31,
+     "numerator": 5,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Acneiform rash, Total (%)",
+    "text": "5 (31)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-fatigue",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Fatigue of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 31,
+     "numerator": 5,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Fatigue, Total (%)",
+    "text": "5 (31)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-anaemia",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Anemia of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 25,
+     "numerator": 4,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Anemia, Total (%)",
+    "text": "4 (25)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-diarrhoea",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Diarrhea of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 25,
+     "numerator": 4,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Diarrhea, Total (%)",
+    "text": "4 (25)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-dyspnoea",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Dyspnea of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 19,
+     "numerator": 3,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Dyspnea, Total (%)",
+    "text": "3 (19)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-hypoxia",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Hypoxia of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 13,
+     "numerator": 2,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Hypoxia, Total (%)",
+    "text": "2 (13)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  },
+  {
+   "id": "p55-cd-hypotension",
+   "cohort": "p55-cd-all",
+   "kind": "reported-percentage",
+   "endpoint": "Hypotension of any grade during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "NCT05167409, previously treated metastatic colorectal cancer with proficient mismatch repair and microsatellite stability",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Evorpacept, cetuximab and pembrolizumab",
+     "percent": 13,
+     "numerator": 2,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12631056/",
+    "location": "Table 2, Hypotension, Total (%)",
+    "text": "2 (13)",
+    "tableHeader": "Total (%)"
+   },
+   "context": {
+    "location": "Results, Patient characteristics",
+    "text": "Between July 2022 and August 2023, 25 patients were screened, 19 patients were enrolled, and 16 patients received at least one dose of the study drug"
+   }
+  }
+ ]
+}

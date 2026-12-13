@@ -1,0 +1,32 @@
+/** Exact terms only. A negated finding, an infection or a different neuropathy must not match by substring. */
+const aliases = new Map<string, string>([
+  ["pneumonitis", "ild"],
+  ["drug-induced-pneumonitis", "ild"],
+  ["interstitial-pneumonitis", "ild"],
+  ["interstitial-lung-disease", "ild"],
+  ["peripheral-neuropathy", "neuropathy"],
+  ["sensory-neuropathy", "neuropathy"],
+  ["motor-neuropathy", "neuropathy"],
+  ["chemotherapy-induced-peripheral-neuropathy", "neuropathy"],
+]);
+
+const drugAliases = new Map([
+  ["t-dxd", "trastuzumab-deruxtecan"],
+  ["dato-dxd", "datopotamab-deruxtecan"],
+]);
+
+type Toxicity = {
+  toxicity: string; grade: number; resolved?: boolean; drugId?: string; causality?: string; immuneRelated?: boolean;
+};
+
+/** Keep the source fields intact. Only a named agent in the controlled list can turn free-text causality into a drug. */
+export function normalizeToxicity<T extends Toxicity>(event: T, knownDrugs: readonly string[] = []) {
+  const term = event.toxicity.trim().toLowerCase().replace(/[\s_]+/g, "-");
+  const prefix = /^(checkpoint|immune-mediated|immune-related)-/.exec(term);
+  const bare = prefix ? term.slice(prefix[0].length) : term;
+  const canonicalTerm = aliases.get(bare) ?? bare;
+  const cause = event.causality?.trim().toLowerCase();
+  const attributedDrug = event.drugId ?? (cause && (knownDrugs.includes(cause) || drugAliases.has(cause)) ? cause : undefined);
+  const canonicalDrug = attributedDrug && (drugAliases.get(attributedDrug) ?? attributedDrug);
+  return { ...event, rawTerm: event.toxicity, canonicalTerm, attributedDrug, canonicalDrug, immunePrefix: prefix?.[1] };
+}

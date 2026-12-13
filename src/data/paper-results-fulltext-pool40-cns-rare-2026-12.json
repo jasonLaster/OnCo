@@ -1,0 +1,2735 @@
+{
+ "20564162": [
+  {
+   "id": "p40-ks-pfs",
+   "cohort": "ks-cianfrocca-itt",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.66,
+    "relation": "equal",
+    "sidedness": "two-sided",
+    "test": "logrank"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "median": 17.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.8,
+      "upper": 21
+     }
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "median": 12.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.2,
+      "upper": 33.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "Of the 73 analyzable patients, 4 patients who did not have disease assessment or progression date were initially included in the analysis using a censored PFS value of 2 months. Median PFS was 17.5 months (95% CI 12.8, 21 months) for the paclitaxel arm and 12.2 months (95% CI 8.2, 33.7 months) for the PLD arm (2p=0.66) (Figure 1a)."
+   },
+   "context": {
+    "text": "The primary endpoint was PFS, defined as the time from randomization to progression, censored at the date of last disease assessment for those who had not progressed.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-ks-pfs-sensitive",
+   "cohort": "p40-ks-assessed",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with disease evaluations",
+   "endpoint": "Progression-free survival excluding missing assessments",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "analysisSet": "evaluable",
+   "hypothesisTest": {
+    "pValue": 0.653,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "median": 17.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.8,
+      "upper": 21
+     }
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "median": 12.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.2,
+      "upper": 13.9
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "If the 4 patients who did not have disease evaluation were excluded from the analysis (one in the paclitaxel arm and 3 in the PLD arm), median PFS was 17.5 months (95% CI 12.8, 21 months) for the paclitaxel arm and 12.2 months (95% CI 8.2, 13.9 months) for the PLD arm (2p= 0.653)."
+   },
+   "context": {
+    "text": "The primary endpoint was PFS, defined as the time from randomization to progression, censored at the date of last disease assessment for those who had not progressed.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-ks-os",
+   "cohort": "ks-cianfrocca-itt",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "followUp": {
+    "statistic": "median",
+    "value": 36,
+    "unit": "months",
+    "method": "survivors-only",
+    "spread": {
+     "type": "range",
+     "lower": 0.9,
+     "upper": 90.9
+    }
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "median": 53.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37.7,
+      "upper": "not-reached"
+     }
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "median": "not-reached"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "The median OS for the paclitaxel arm is 53.6 months (95%CI 37.7 months, not reached), and for the PLD arm has not been reached. The two-year OS rate was 79% (95% CI 62%, 96%) for the paclitaxel arm and 78% (95% CI 56%, 84%) for the PLD arm (2p=0.748). The median follow-up time for 48 surviving patients in both arms is 36 months (range: 0.9 –90.9 months)."
+   },
+   "context": {
+    "text": "Therefore, 73 patients, 36 in the paclitaxel arm and 37 in the PLD arm, were considered analyzable and included in the main analysis.",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-ks-cr",
+   "cohort": "ks-cianfrocca-itt",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "Best response on treatment",
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.674,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 8,
+     "denominator": 36,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": 19
+     }
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 5,
+     "denominator": 37,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.6,
+      "upper": 18
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "The complete response rate was 8% (95% CI: 7%, 19%) in the paclitaxel arm and 5% in the PLD arm (95% CI: 0.6%, 18%) (2p=0.674)."
+   },
+   "context": {
+    "text": "No. | 36 | 37",
+    "location": "Table 3"
+   }
+  },
+  {
+   "id": "p40-ks-neutropenia",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 3 or greater neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "hypothesisTest": {
+    "pValue": 0.184,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 58
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 41
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "The overall incidence of grade 3 or greater toxicity was somewhat higher in the paclitaxel arm (84% vs. 66%; 2p=0.077), including neutropenia (58% vs. 41%; 2p=0.184)."
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-alopecia",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 1–2 alopecia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "hypothesisTest": {
+    "relation": "less-than",
+    "pValue": 0.001
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 57.8,
+     "denominator": 38
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 11,
+     "denominator": 44
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "Grade 1–2 alopecia (57.8% vs. 11%; 2p<0.001) and sensory neuropathy (26% vs. 9%; 2p=0.045) were significantly more common in the paclitaxel arm compared to the PLD arm."
+   },
+   "context": {
+    "text": " | Paclitaxel (n=38) | PLD (n=44)",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-neuropathy",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 1–2 sensory neuropathy",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "hypothesisTest": {
+    "pValue": 0.045,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 2
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 26,
+     "denominator": 38
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 9,
+     "denominator": 44
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "Grade 1–2 alopecia (57.8% vs. 11%; 2p<0.001) and sensory neuropathy (26% vs. 9%; 2p=0.045) were significantly more common in the paclitaxel arm compared to the PLD arm."
+   },
+   "context": {
+    "text": " | Paclitaxel (n=38) | PLD (n=44)",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-infection",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Infection",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "hypothesisTest": {
+    "pValue": 1,
+    "relation": "equal"
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 16,
+     "denominator": 38
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 14,
+     "denominator": 44
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Results",
+    "text": "Infection rates were similar (16% in the paclitaxel arm vs. 14% in the PLD arm; 2p=1)."
+   },
+   "context": {
+    "text": " | Paclitaxel (n=38) | PLD (n=44)",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-cd4",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 3 low CD4 count",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 24,
+     "numerator": 9
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 16,
+     "numerator": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Table 4",
+    "text": "CD4 | 9 (24%) | 10 (26%) | - | 7 (16%) | 10 (23%) | -",
+    "tableHeader": " | Paclitaxel (n=38) | PLD (n=44)"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-cd4-four",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 4 low CD4 count",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 26,
+     "numerator": 10
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 23,
+     "numerator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Table 4",
+    "text": "CD4 | 9 (24%) | 10 (26%) | - | 7 (16%) | 10 (23%) | -",
+    "tableHeader": " | Paclitaxel (n=38) | PLD (n=44)"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-white",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 3 leucopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 21,
+     "numerator": 8
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 30,
+     "numerator": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Table 4",
+    "text": "Leucopenia | 8 (21%) | 4 (10%) | - | 13 (30%) | 2 (5%) | -",
+    "tableHeader": " | Paclitaxel (n=38) | PLD (n=44)"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-white-four",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 4 leucopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 10,
+     "numerator": 4
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 5,
+     "numerator": 2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Table 4",
+    "text": "Leucopenia | 8 (21%) | 4 (10%) | - | 13 (30%) | 2 (5%) | -",
+    "tableHeader": " | Paclitaxel (n=38) | PLD (n=44)"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-worst",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 3 toxicity as the highest grade recorded",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 32,
+     "numerator": 12
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 20,
+     "numerator": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Table 4",
+    "text": "Worst Degree | 12 (32%) | 19 (50%) | 1 (3%) | 9 (20%) | 20 (45%) | -",
+    "tableHeader": " | Paclitaxel (n=38) | PLD (n=44)"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-ks-worst-four",
+   "cohort": "p40-ks-safety",
+   "population": "Advanced symptomatic HIV-associated Kaposi sarcoma with toxicity data",
+   "endpoint": "Grade 4 toxicity as the highest grade recorded",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Paclitaxel",
+     "percent": 50,
+     "numerator": 19
+    },
+    {
+     "group": "Pegylated liposomal doxorubicin",
+     "percent": 45,
+     "numerator": 20
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3157242/",
+    "location": "Table 4",
+    "text": "Worst Degree | 12 (32%) | 19 (50%) | 1 (3%) | 9 (20%) | 20 (45%) | -",
+    "tableHeader": " | Paclitaxel (n=38) | PLD (n=44)"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  }
+ ],
+ "25592632": [
+  {
+   "id": "p40-sun-carcinoma-pfs",
+   "cohort": "p40-sun-carcinoma",
+   "population": "Thymic carcinoma progressing after platinum chemotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymic carcinoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "median": 7.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 15.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Median progression-free survival was 7·2 months (95% CI 3·4–15·2) for patients with thymic carcinoma and 8·5 months (2·8–11·3) for those with thymoma (figure 2A)."
+   },
+   "context": {
+    "text": "Secondary endpoints were progression-free survival, overall survival, and duration of response. We measured progression-free survival from the on-study date until date of progression, with censoring at the date of last follow-up if the patient had not progressed. We measured overall survival from the on-study date until date of death, with censoring at the last follow-up date if the patient was alive.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-carcinoma-os",
+   "cohort": "p40-sun-carcinoma",
+   "population": "Thymic carcinoma progressing after platinum chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymic carcinoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "analysisSet": "modified-intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 17,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 14,
+     "upper": 18.4
+    }
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "median": "not-reached"
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "After median follow-up of 17 months (IQR 14·0–18·4), median overall survival was not reached for patients with thymic carcinoma but was 15·5 months (95% CI 12·6 to undefined) for individuals with thymoma (figure 2B)."
+   },
+   "context": {
+    "text": "Secondary endpoints were progression-free survival, overall survival, and duration of response. We measured progression-free survival from the on-study date until date of progression, with censoring at the date of last follow-up if the patient had not progressed. We measured overall survival from the on-study date until date of death, with censoring at the last follow-up date if the patient was alive.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-carcinoma-os-year",
+   "cohort": "p40-sun-carcinoma",
+   "population": "Thymic carcinoma progressing after platinum chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymic carcinoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "analysisSet": "modified-intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 17,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 14,
+     "upper": 18.4
+    }
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 78,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 58,
+      "upper": 90.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "After median follow-up of 17 months (IQR 14·0–18·4), median overall survival was not reached for patients with thymic carcinoma but was 15·5 months (95% CI 12·6 to undefined) for individuals with thymoma (figure 2B). Overall survival at 1 year was estimated to be 78% (95% CI 58·0–90·4) for thymic carcinoma and 86% (60·9–96·1) for thymoma."
+   },
+   "context": {
+    "text": "Secondary endpoints were progression-free survival, overall survival, and duration of response. We measured progression-free survival from the on-study date until date of progression, with censoring at the date of last follow-up if the patient had not progressed. We measured overall survival from the on-study date until date of death, with censoring at the last follow-up date if the patient was alive.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-carcinoma-stop",
+   "cohort": "p40-sun-carcinoma",
+   "population": "Thymic carcinoma progressing after platinum chemotherapy",
+   "endpoint": "Discontinuation because of adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymic carcinoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 21,
+     "numerator": 5,
+     "denominator": 24
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Reasons for study discontinuation in the thymic carcinoma cohort were disease progression in 15 (63%) of 24 patients and adverse events in five (21%) patients. Adverse events that led to treatment discontinuation were grade 3 declines in left-ventricular ejection fraction (two patients), intolerable tumour pain (one grade 3 and one grade 2), and grade 2 mucositis (one patient). Reasons for study discontinuation in the thymoma cohort were disease progression in 11 (69%) of 16 patients, patient's choice in two (13%) patients, and adverse events in two (13%; grade 3 and grade 2 declines in left-ventricular ejection fraction) patients."
+   },
+   "context": {
+    "text": "15 (63%) of 24 patients with thymic carcinoma needed dose reductions, including seven (29%) patients who had two dose reductions. 11 (69%) of 16 thymoma patients needed dose reductions, including five (31%) patients who had two dose reductions.",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-sun-carcinoma-reduce",
+   "cohort": "p40-sun-carcinoma",
+   "population": "Thymic carcinoma progressing after platinum chemotherapy",
+   "endpoint": "Dose reduction during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymic carcinoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 63,
+     "numerator": 15,
+     "denominator": 24
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "15 (63%) of 24 patients with thymic carcinoma needed dose reductions, including seven (29%) patients who had two dose reductions. 11 (69%) of 16 thymoma patients needed dose reductions, including five (31%) patients who had two dose reductions. Adverse events were the primary reason for dose reductions."
+   },
+   "context": {
+    "text": "We assessed safety in patients who received one or more doses of sunitinib.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-thymoma-pfs",
+   "cohort": "tet-thomas-t",
+   "population": "Thymoma progressing after platinum chemotherapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "median": 8.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.8,
+      "upper": 11.3
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Median progression-free survival was 7·2 months (95% CI 3·4–15·2) for patients with thymic carcinoma and 8·5 months (2·8–11·3) for those with thymoma (figure 2A)."
+   },
+   "context": {
+    "text": "Secondary endpoints were progression-free survival, overall survival, and duration of response. We measured progression-free survival from the on-study date until date of progression, with censoring at the date of last follow-up if the patient had not progressed. We measured overall survival from the on-study date until date of death, with censoring at the last follow-up date if the patient was alive.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-thymoma-os",
+   "cohort": "tet-thomas-t",
+   "population": "Thymoma progressing after platinum chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "analysisSet": "modified-intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 17,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 14,
+     "upper": 18.4
+    }
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "median": 15.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.6,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "After median follow-up of 17 months (IQR 14·0–18·4), median overall survival was not reached for patients with thymic carcinoma but was 15·5 months (95% CI 12·6 to undefined) for individuals with thymoma (figure 2B)."
+   },
+   "context": {
+    "text": "Secondary endpoints were progression-free survival, overall survival, and duration of response. We measured progression-free survival from the on-study date until date of progression, with censoring at the date of last follow-up if the patient had not progressed. We measured overall survival from the on-study date until date of death, with censoring at the last follow-up date if the patient was alive.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-thymoma-os-year",
+   "cohort": "tet-thomas-t",
+   "population": "Thymoma progressing after platinum chemotherapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "analysisSet": "modified-intention-to-treat",
+   "followUp": {
+    "statistic": "median",
+    "value": 17,
+    "unit": "months",
+    "spread": {
+     "type": "iqr",
+     "lower": 14,
+     "upper": 18.4
+    }
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 86,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 60.9,
+      "upper": 96.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "After median follow-up of 17 months (IQR 14·0–18·4), median overall survival was not reached for patients with thymic carcinoma but was 15·5 months (95% CI 12·6 to undefined) for individuals with thymoma (figure 2B). Overall survival at 1 year was estimated to be 78% (95% CI 58·0–90·4) for thymic carcinoma and 86% (60·9–96·1) for thymoma."
+   },
+   "context": {
+    "text": "Secondary endpoints were progression-free survival, overall survival, and duration of response. We measured progression-free survival from the on-study date until date of progression, with censoring at the date of last follow-up if the patient had not progressed. We measured overall survival from the on-study date until date of death, with censoring at the last follow-up date if the patient was alive.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-thymoma-stop",
+   "cohort": "tet-thomas-t",
+   "population": "Thymoma progressing after platinum chemotherapy",
+   "endpoint": "Discontinuation because of adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 13,
+     "numerator": 2,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Reasons for study discontinuation in the thymic carcinoma cohort were disease progression in 15 (63%) of 24 patients and adverse events in five (21%) patients. Adverse events that led to treatment discontinuation were grade 3 declines in left-ventricular ejection fraction (two patients), intolerable tumour pain (one grade 3 and one grade 2), and grade 2 mucositis (one patient). Reasons for study discontinuation in the thymoma cohort were disease progression in 11 (69%) of 16 patients, patient's choice in two (13%) patients, and adverse events in two (13%; grade 3 and grade 2 declines in left-ventricular ejection fraction) patients."
+   },
+   "context": {
+    "text": "15 (63%) of 24 patients with thymic carcinoma needed dose reductions, including seven (29%) patients who had two dose reductions. 11 (69%) of 16 thymoma patients needed dose reductions, including five (31%) patients who had two dose reductions.",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-sun-thymoma-reduce",
+   "cohort": "tet-thomas-t",
+   "population": "Thymoma progressing after platinum chemotherapy",
+   "endpoint": "Dose reduction during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "subgroup": {
+    "definition": "Thymoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 69,
+     "numerator": 11,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "15 (63%) of 24 patients with thymic carcinoma needed dose reductions, including seven (29%) patients who had two dose reductions. 11 (69%) of 16 thymoma patients needed dose reductions, including five (31%) patients who had two dose reductions. Adverse events were the primary reason for dose reductions."
+   },
+   "context": {
+    "text": "We assessed safety in patients who received one or more doses of sunitinib.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-severe",
+   "cohort": "tet-thomas-treated",
+   "population": "Patients with platinum-pretreated thymoma or thymic carcinoma given sunitinib",
+   "endpoint": "Grade 3 and 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 70,
+     "numerator": 28,
+     "denominator": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Grade 3 and 4 treatment-related adverse events were recorded in 28 (70%) of 40 patients."
+   },
+   "context": {
+    "text": "We assessed safety in patients who received one or more doses of sunitinib.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-lymphocytes",
+   "cohort": "tet-thomas-treated",
+   "population": "Patients with platinum-pretreated thymoma or thymic carcinoma given sunitinib",
+   "endpoint": "Grade 3 or higher treatment-related lymphocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 20,
+     "numerator": 8,
+     "denominator": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Grade 3 and 4 treatment-related adverse events were recorded in 28 (70%) of 40 patients. Table 3 shows grade 1–2 treatment-related adverse events that arose in at least 10% of patients and all grade 3–5 treatment-related adverse events. The most common treatment-related adverse events of grade 3 or higher were lymphocytopenia (eight [20%] patients), fatigue (eight [20%]), and oral mucositis (eight [20%])."
+   },
+   "context": {
+    "text": "We assessed safety in patients who received one or more doses of sunitinib.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-fatigue",
+   "cohort": "tet-thomas-treated",
+   "population": "Patients with platinum-pretreated thymoma or thymic carcinoma given sunitinib",
+   "endpoint": "Grade 3 or higher treatment-related fatigue",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 20,
+     "numerator": 8,
+     "denominator": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Grade 3 and 4 treatment-related adverse events were recorded in 28 (70%) of 40 patients. Table 3 shows grade 1–2 treatment-related adverse events that arose in at least 10% of patients and all grade 3–5 treatment-related adverse events. The most common treatment-related adverse events of grade 3 or higher were lymphocytopenia (eight [20%] patients), fatigue (eight [20%]), and oral mucositis (eight [20%])."
+   },
+   "context": {
+    "text": "We assessed safety in patients who received one or more doses of sunitinib.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-mucositis",
+   "cohort": "tet-thomas-treated",
+   "population": "Patients with platinum-pretreated thymoma or thymic carcinoma given sunitinib",
+   "endpoint": "Grade 3 or higher treatment-related oral mucositis",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 20,
+     "numerator": 8,
+     "denominator": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Grade 3 and 4 treatment-related adverse events were recorded in 28 (70%) of 40 patients. Table 3 shows grade 1–2 treatment-related adverse events that arose in at least 10% of patients and all grade 3–5 treatment-related adverse events. The most common treatment-related adverse events of grade 3 or higher were lymphocytopenia (eight [20%] patients), fatigue (eight [20%]), and oral mucositis (eight [20%])."
+   },
+   "context": {
+    "text": "We assessed safety in patients who received one or more doses of sunitinib.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-heart",
+   "cohort": "tet-thomas-treated",
+   "population": "Patients with platinum-pretreated thymoma or thymic carcinoma given sunitinib",
+   "endpoint": "Grade 3 decline in left ventricular ejection fraction",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 8,
+     "numerator": 3,
+     "denominator": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Grade 3 and 4 treatment-related adverse events were recorded in 28 (70%) of 40 patients. Table 3 shows grade 1–2 treatment-related adverse events that arose in at least 10% of patients and all grade 3–5 treatment-related adverse events. The most common treatment-related adverse events of grade 3 or higher were lymphocytopenia (eight [20%] patients), fatigue (eight [20%]), and oral mucositis (eight [20%]). Five (13%) patients had decreases in left-ventricular ejection fraction, three (8%) of which were grade 3 events."
+   },
+   "context": {
+    "text": "We assessed safety in patients who received one or more doses of sunitinib.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-sun-deaths",
+   "cohort": "tet-thomas-treated",
+   "population": "Patients with platinum-pretreated thymoma or thymic carcinoma given sunitinib",
+   "endpoint": "Death during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Sunitinib",
+     "percent": 8,
+     "numerator": 3,
+     "denominator": 40
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4401497/",
+    "location": "Results",
+    "text": "Three (8%) of the 40 patients treated—two with thymic carcinoma and one with thymoma—died while receiving sunitinib. The causes of death in the thymic carcinoma patients were progressive disease and sepsis secondary to urinary-tract infection."
+   },
+   "context": {
+    "text": "The patient with thymoma died of cardiac arrest caused by ventricular fibrillation, which was deemed to be treatment-related. He had a previous history of myocardial infarction and atrioventicular block and had undergone coronary-artery bypass grafting and pacemaker placement.",
+    "location": "Results"
+   }
+  }
+ ],
+ "28549783": [
+  {
+   "id": "p40-anbl-orr",
+   "cohort": "p40-anbl-eligible",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease",
+   "endpoint": "Best overall response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "reported-percentage",
+   "assessment": "Best overall response through six cycles",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 5.6,
+     "numerator": 1,
+     "denominator": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 16.1
+     }
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 53,
+     "numerator": 9,
+     "denominator": 17,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.2,
+      "upper": 76.7
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "The 18 subjects randomised to I/T/TEM received 98 total courses (median 3, IQR 2–10); the 17 patients randomised to I/T/DIN received 148 courses (median 6, IQR 2·5–17). Objective responses (CR or PR; Table 2) were observed in one patient (5·6%, 95% CI: [0·0%, 16·1%]) randomised to I/T/TEM (1 PR) and 9 patients (53%, 95% CI: [29·2%, 76·7%]) randomised to I/T/DIN (5 CR, 4 PR). One I/T/DIN patient did not receive therapy due to withdrawal after randomisation but is included in this intent-to-treat analysis."
+   },
+   "context": {
+    "text": "The primary endpoint was best overall response based on results of CT/MRI imaging, MIBG scans and bone marrow aspirates/biopsies, determined after completion of six cycles of protocol therapy. Modified International Neuroblastoma Response Criteria (INRC) were used to integrate the results of disease evaluation procedures and permit assessment of overall response.(33) Responders were defined as those with best overall response of complete (CR) or partial response (PR).",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-pfs-year",
+   "cohort": "p40-anbl-eligible",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "hypothesisTest": {
+    "pValue": 0.0003,
+    "relation": "equal",
+    "test": "log-rank",
+    "sidedness": "two-sided"
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 24.7
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 76.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "The 1-year PFS for I/T/TEM and I/T/DIN patients were 24·7±12·4% [PFS median 0.25, IQR 0·13–0·91, 95% CI: (0·13, 0·91) years] and 76·5±10·3% [PFS median 2.14, IQR 1·88-N/A, 95% CI: ≥0.98 years], respectively (p=0·0003; Figure 2A). There were 15 events among the 18 patients assigned to I/T/TEM and 6 events among the 17 patients assigned to I/T/DIN. The HR and 95% CI for the difference in PFS between treatment groups are 6·86 (2·15, 21·96)."
+   },
+   "context": {
+    "text": "For PFS, time to event was calculated from enrollment to first occurrence of relapse, PD, or death related to disease or its treatment, or time of last patient contact if no event occurred. Patients were censored at time of death not due to disease. For overall survival (OS), time to event was time from enrollment until death from any cause, or time to last contact if the patient was alive. PFS and OS are presented as 1-year point estimates ± standard errors.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-os-year",
+   "cohort": "p40-anbl-eligible",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "analysis": "secondary",
+   "timeOrigin": "registration",
+   "hypothesisTest": {
+    "pValue": 0.0777,
+    "relation": "equal",
+    "test": "log-rank",
+    "sidedness": "two-sided"
+   },
+   "maturity": {
+    "note": "The authors reported 10 deaths in the temsirolimus arm and 4 in the dinutuximab arm."
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 64.7
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 88.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "One-year OS rates were 64·7±12·2% [OS median 1.42, IQR 0·56–2·47, 95% CI: (0·45, 2·47) years] and 88·2±8·1% [OS median 2·30, IQR 2·30-N/A, 95% CI: ≥2.30 years] for I/T/TEM and I/T/DIN, respectively (p=0·0777; Figure 2B). There were 10 deaths among the 18 patients assigned to I/T/TEM and 4 deaths among the 17 patients assigned to I/T/DIN. The HR for the difference in OS between treatment groups is 2·74 [95% CI: (0·85, 8·82)]."
+   },
+   "context": {
+    "text": "For PFS, time to event was calculated from enrollment to first occurrence of relapse, PD, or death related to disease or its treatment, or time of last patient contact if no event occurred. Patients were censored at time of death not due to disease. For overall survival (OS), time to event was time from enrollment until death from any cause, or time to last contact if the patient was alive. PFS and OS are presented as 1-year point estimates ± standard errors.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-refractory",
+   "cohort": "p40-anbl-refractory",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with refractory disease",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "refractory disease",
+    "basis": "measured-characteristic"
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "including responses in 5/10 patients with relapsed/progressive disease and 4/7 with refractory disease.",
+    "note": "The abstract and Results use different subgroup denominators. The counts here follow the Results and the individual responders in Table 3."
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 4,
+     "denominator": 8
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Among subjects assigned to I/T/DIN, 4/8 with refractory disease had objective responses, as did 5/9 with relapsed disease (Table 3, Web appendix pages 3–4)."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-relapsed",
+   "cohort": "p40-anbl-relapsed",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with relapsed disease",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "relapsed disease",
+    "basis": "measured-characteristic"
+   },
+   "sourceConflict": {
+    "location": "Abstract",
+    "text": "including responses in 5/10 patients with relapsed/progressive disease and 4/7 with refractory disease.",
+    "note": "The abstract and Results use different subgroup denominators. The counts here follow the Results and the individual responders in Table 3."
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 5,
+     "denominator": 9
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Among subjects assigned to I/T/DIN, 4/8 with refractory disease had objective responses, as did 5/9 with relapsed disease (Table 3, Web appendix pages 3–4)."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-measurable",
+   "cohort": "p40-anbl-measurable",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with measurable disease",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "measurable disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 3,
+     "denominator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Objective responses were seen among patients with measurable (3/10) and evaluable (6/7) disease, and among those whose tumours were MYCN amplified (2/3) and non-amplified (6/12)."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-evaluable",
+   "cohort": "p40-anbl-evaluable",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with evaluable disease",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "evaluable disease",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 6,
+     "denominator": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Objective responses were seen among patients with measurable (3/10) and evaluable (6/7) disease, and among those whose tumours were MYCN amplified (2/3) and non-amplified (6/12)."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-amplified",
+   "cohort": "p40-anbl-amplified",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with MYCN amplification",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "MYCN amplification",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 2,
+     "denominator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Objective responses were seen among patients with measurable (3/10) and evaluable (6/7) disease, and among those whose tumours were MYCN amplified (2/3) and non-amplified (6/12)."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-nonamplified",
+   "cohort": "p40-anbl-nonamplified",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with non-amplified MYCN",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "non-amplified MYCN",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 6,
+     "denominator": 12
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Objective responses were seen among patients with measurable (3/10) and evaluable (6/7) disease, and among those whose tumours were MYCN amplified (2/3) and non-amplified (6/12)."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-prior-gd2",
+   "cohort": "p40-anbl-prior-gd2",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with prior anti-GD2 treatment",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "prior anti-GD2 treatment",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 4,
+     "denominator": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Seven of 10 who had previously undergone SCT responded to I/T/DIN, as did 4/6 who had received prior anti-GD2 antibody therapy."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-transplant",
+   "cohort": "p40-anbl-transplant",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease with prior stem cell transplantation",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Best response on treatment",
+   "subgroup": {
+    "definition": "prior stem cell transplantation",
+    "basis": "measured-characteristic"
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "numerator": 7,
+     "denominator": 10
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Results",
+    "text": "Seven of 10 who had previously undergone SCT responded to I/T/DIN, as did 4/6 who had received prior anti-GD2 antibody therapy."
+   },
+   "context": {
+    "text": "Randomisation was stratified to ensure equal distribution of disease category (measurable vs. evaluable), prior exposure to anti-GD2 antibody therapy, and tumour MYCN amplification status.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-anbl-pain",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related pain",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "sourceConflict": {
+    "location": "Results",
+    "text": "As expected, patients assigned to I/T/DIN experienced pain with treatment; 44% (7/17) had Grade ≥3 pain.",
+    "note": "The prose uses the randomised denominator despite one withdrawal before dosing. Table 4 gives the count and percentage without a denominator."
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 6,
+     "numerator": 1
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 44,
+     "numerator": 7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Pain | 1(6) | 0(0) | 0(0) | 7(44) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-hypoxia",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related hypoxia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 0,
+     "numerator": 0
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 19,
+     "numerator": 3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Hypoxia | 0(0) | 0(0) | 0(0) | 3(19) | 1(6) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-hypoxia-life",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 4 treatment-related hypoxia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 0,
+     "numerator": 0
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 6,
+     "numerator": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Hypoxia | 0(0) | 0(0) | 0(0) | 3(19) | 1(6) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-hypokalaemia",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related hypokalaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 17,
+     "numerator": 3
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 38,
+     "numerator": 6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Hypokalemia | 3(17) | 1(6) | 0(0) | 6(38) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-neutropenia",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 33,
+     "numerator": 6
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 25,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Neutropenia | 6(33) | 2(11) | 0(0) | 4(25) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-neutropenia-life",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 4 treatment-related neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 11,
+     "numerator": 2
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 0,
+     "numerator": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Neutropenia | 6(33) | 2(11) | 0(0) | 4(25) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-platelets",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 11,
+     "numerator": 2
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 25,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Thrombocytopenia | 2(11) | 3(17) | 0(0) | 4(25) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-platelets-life",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 4 treatment-related thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 17,
+     "numerator": 3
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 0,
+     "numerator": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Thrombocytopenia | 2(11) | 3(17) | 0(0) | 4(25) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-anaemia",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related anaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 33,
+     "numerator": 6
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 25,
+     "numerator": 4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Anemia | 6(33) | 0(0) | 0(0) | 4(25) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-diarrhoea",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 11,
+     "numerator": 2
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 6,
+     "numerator": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Diarrhea | 2(11) | 0(0) | 0(0) | 1(6) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-alt",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related ALT elevation",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 28,
+     "numerator": 5
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 6,
+     "numerator": 1
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Increased ALT | 5(28) | 0(0) | 0(0) | 1(6) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  },
+  {
+   "id": "p40-anbl-febrile",
+   "cohort": "p40-anbl-safety",
+   "population": "Children with neuroblastoma at first relapse or first designation of refractory disease treated on protocol",
+   "endpoint": "Grade 3 treatment-related febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Irinotecan and temozolomide with temsirolimus",
+     "percent": 17,
+     "numerator": 3
+    },
+    {
+     "group": "Irinotecan and temozolomide with dinutuximab and GM-CSF",
+     "percent": 0,
+     "numerator": 0
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527694/",
+    "location": "Table 4",
+    "text": "Febrile Neutropenia | 3(17) | 0(0) | 0(0) | 0(0) | 0(0) | 0(0)",
+    "tableHeader": "Toxicity | I/T/TEM | I/T/DIN"
+   },
+   "context": {
+    "text": " | Grade 3 | Grade 4 | Grade 5 | Grade 3 | Grade 4 | Grade 5",
+    "location": "Table 4"
+   }
+  }
+ ],
+ "35358455": [
+  {
+   "id": "p40-arcs-pfs-hr",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "relative-effect",
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.86,
+    "relation": "equal",
+    "test": "log-rank",
+    "sidedness": "one-sided",
+    "testType": "superiority"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 1.22,
+   "group": "Anetumab ravtansine",
+   "referenceGroup": "Vinorelbine",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.85,
+    "upper": 1.74
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "With a median follow-up of 4·0 months (IQR 1·4–5·5) in the anetumab ravtansine group and 3·9 months (1·4–5·4) in the vinorelbine group, progression-free survival with anetumab ravtansine was not superior to that with vinorelbine (median 4·3 months [95% CI 4·1–5·2] vs 4·5 months [4·1–5·8]; HR 1·22 [0·85–1·74]; log-rank p=0·86; figure 2)."
+   },
+   "context": {
+    "text": "The primary endpoint was progression-free survival, defined as time from randomisation to centrally confirmed evidence of disease progression according to modified Response Evaluation Criteria in Solid Tumors for malignant pleural mesothelioma (mRECIST)21 or death.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-arcs-pfs-median",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "median-time-to-event",
+   "timeOrigin": "randomization",
+   "hypothesisTest": {
+    "pValue": 0.86,
+    "relation": "equal",
+    "test": "log-rank",
+    "sidedness": "one-sided",
+    "testType": "superiority"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "median": 4.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 5.2
+     }
+    },
+    {
+     "group": "Vinorelbine",
+     "median": 4.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.1,
+      "upper": 5.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "With a median follow-up of 4·0 months (IQR 1·4–5·5) in the anetumab ravtansine group and 3·9 months (1·4–5·4) in the vinorelbine group, progression-free survival with anetumab ravtansine was not superior to that with vinorelbine (median 4·3 months [95% CI 4·1–5·2] vs 4·5 months [4·1–5·8]; HR 1·22 [0·85–1·74]; log-rank p=0·86; figure 2)."
+   },
+   "context": {
+    "text": "The primary endpoint was progression-free survival, defined as time from randomisation to centrally confirmed evidence of disease progression according to modified Response Evaluation Criteria in Solid Tumors for malignant pleural mesothelioma (mRECIST)21 or death.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-arcs-os-hr",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "timeOrigin": "randomization",
+   "maturity": {
+    "final": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.66,
+    "relation": "equal",
+    "test": "log-rank",
+    "sidedness": "one-sided"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 1.07,
+   "group": "Anetumab ravtansine",
+   "referenceGroup": "Vinorelbine",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.76,
+    "upper": 1.51
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "With a median follow-up of 8·6 months (IQR 4·3–15·3) in the anetumab ravtansine group and 8·7 months (3·5–14·3) in the vinorelbine group, overall survival with anetumab ravtansine was not superior to that with vinorelbine (median 9·5 months [95% CI 8·3–12·3] vs 11·6 months [8·6–13·1]; HR 1·07 [0·76–1·51]; log-rank p=0·66; figure 3)."
+   },
+   "context": {
+    "text": "The secondary endpoint overall survival was the first prespecified endpoint in the family-wise error rate gatekeeping hierarchy. Overall survival was defined as time from randomisation to death from any cause.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-arcs-os-median",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "timeOrigin": "randomization",
+   "maturity": {
+    "final": true
+   },
+   "hypothesisTest": {
+    "pValue": 0.66,
+    "relation": "equal",
+    "test": "log-rank",
+    "sidedness": "one-sided"
+   },
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "median": 9.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.3,
+      "upper": 12.3
+     }
+    },
+    {
+     "group": "Vinorelbine",
+     "median": 11.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.6,
+      "upper": 13.1
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "With a median follow-up of 8·6 months (IQR 4·3–15·3) in the anetumab ravtansine group and 8·7 months (3·5–14·3) in the vinorelbine group, overall survival with anetumab ravtansine was not superior to that with vinorelbine (median 9·5 months [95% CI 8·3–12·3] vs 11·6 months [8·6–13·1]; HR 1·07 [0·76–1·51]; log-rank p=0·66; figure 3)."
+   },
+   "context": {
+    "text": "The secondary endpoint overall survival was the first prespecified endpoint in the family-wise error rate gatekeeping hierarchy. Overall survival was defined as time from randomisation to death from any cause.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-arcs-os-extended",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Overall survival at extended follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "estimate": 0.98,
+   "group": "Anetumab ravtansine",
+   "referenceGroup": "Vinorelbine",
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.72,
+    "upper": 1.34
+   },
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "In an exploratory analysis for overall survival done at the end of the study (data cutoff July 2, 2019), 127 (77%) of 166 patients treated with anetumab ravtansine versus 59 (72%) of 82 patients treated with vinorelbine had died. Median overall survival in July, 2019, was unchanged from the final a nalysis (April, 2018) with a slightly lower HR of 0·98 (95% CI 0·72–1·34; appendix p 28)."
+   },
+   "context": {
+    "text": "In addition, the protocol was amended after the primary analysis to provide for continued collection of overall survival data beyond maturation of the final overall survival analysis. This exploratory overall survival analysis was performed following completion of the study in July 2, 2019.",
+    "location": "Methods"
+   }
+  },
+  {
+   "id": "p40-arcs-orr",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "Best response on treatment",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 9.6,
+     "numerator": 16,
+     "denominator": 166,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 15.2
+     }
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 7.3,
+     "numerator": 6,
+     "denominator": 82,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.7,
+      "upper": 15.2
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Table 2",
+    "text": "Objective response rate* | 16 (9.6%, 5.6–15.2) | 6 (7.3%, 2.7–15.2)",
+    "tableHeader": " | Anetumab ravtansine (n=166) | Vinorelbine (n=82)"
+   },
+   "context": {
+    "text": " | Anetumab ravtansine (n=166) | Vinorelbine (n=82)",
+    "location": "Table 2"
+   }
+  },
+  {
+   "id": "p40-arcs-cr",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "Best response on treatment",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 166,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 2.2
+     }
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 0,
+     "numerator": 0,
+     "denominator": 82,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 4.4
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Table 2",
+    "text": "Complete response | 0 (0%, 0.0–2.2) | 0 (0%, 0.0–4.4)",
+    "tableHeader": " | Anetumab ravtansine (n=166) | Vinorelbine (n=82)"
+   },
+   "context": {
+    "text": " | Anetumab ravtansine (n=166) | Vinorelbine (n=82)",
+    "location": "Table 2"
+   }
+  },
+  {
+   "id": "p40-arcs-pd",
+   "cohort": "p40-arcs-itt",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed",
+   "endpoint": "Progressive disease as best response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "Best response on treatment",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 14.5,
+     "numerator": 24,
+     "denominator": 166,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.5,
+      "upper": 20.7
+     }
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 11,
+     "numerator": 9,
+     "denominator": 82,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.1,
+      "upper": 19.8
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Table 2",
+    "text": "Progressive disease | 24 (14.5%, 9.5–20.7) | 9 (11.0%, 5.1–19.8)",
+    "tableHeader": " | Anetumab ravtansine (n=166) | Vinorelbine (n=82)"
+   },
+   "context": {
+    "text": " | Anetumab ravtansine (n=166) | Vinorelbine (n=82)",
+    "location": "Table 2"
+   }
+  },
+  {
+   "id": "p40-arcs-severe",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 48,
+     "numerator": 78,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 74,
+     "numerator": 53,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "Grade 3 or 4 treatment-emergent adverse events were observed in 78 (48%) of 163 patients in the anetumab ravtansine group and 53 (74%) of 72 patients in the vinorelbine group."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-neutropenia",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Grade 3 or worse neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 1,
+     "numerator": 1,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 39,
+     "numerator": 28,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "The most common grade 3 or worse events were neutropenia (one [1%] of 163 patients in the anetumab ravtansine group vs 28 [39%] of 72 patients in the vinorelbine group), pneumonia (seven [4%] vs five [ 7%]), n eutrophil c ount decrease (two [1%] vs 12 [17%]), and dyspnoea (nine [6%] vs three [4%])."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-dyspnoea",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Grade 3 or worse dyspnoea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 6,
+     "numerator": 9,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 4,
+     "numerator": 3,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "The most common grade 3 or worse events were neutropenia (one [1%] of 163 patients in the anetumab ravtansine group vs 28 [39%] of 72 patients in the vinorelbine group), pneumonia (seven [4%] vs five [ 7%]), n eutrophil c ount decrease (two [1%] vs 12 [17%]), and dyspnoea (nine [6%] vs three [4%])."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-pneumonia",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Grade 3 or worse pneumonia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 4,
+     "numerator": 7,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 7,
+     "numerator": 5,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "The most common grade 3 or worse events were neutropenia (one [1%] of 163 patients in the anetumab ravtansine group vs 28 [39%] of 72 patients in the vinorelbine group), pneumonia (seven [4%] vs five [ 7%]), n eutrophil c ount decrease (two [1%] vs 12 [17%]), and dyspnoea (nine [6%] vs three [4%])."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-neutrophils",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Grade 3 or worse decreased neutrophil count",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 1,
+     "numerator": 2,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 17,
+     "numerator": 12,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "The most common grade 3 or worse events were neutropenia (one [1%] of 163 patients in the anetumab ravtansine group vs 28 [39%] of 72 patients in the vinorelbine group), pneumonia (seven [4%] vs five [ 7%]), n eutrophil c ount decrease (two [1%] vs 12 [17%]), and dyspnoea (nine [6%] vs three [4%])."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-deaths",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Treatment-emergent deaths",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 6,
+     "numerator": 10,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 1,
+     "numerator": 1,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "Treatment-emergent deaths occurred in ten (6%) of 163 patients treated with anetumab ravtansine (pneumonia [n=3], sepsis [n=2], dyspnoea [n=2], atrial fibrillation [ n=1], g eneral p hysical h ealth d eterioration [n=1], hepatic failure [n=1], mesothelioma [n=1], and renal failure [n=1]; one patient had 3 events [hepatic failure, renal failure, and sepsis]) and one (1%) patient treated with vinorelbine (pneumonia)."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-serious",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Serious drug-related treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 7,
+     "numerator": 12,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 15,
+     "numerator": 11,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "Serious treatment-emergent adverse events considered to be drug-related occurred in 12 (7%) of 163 patients in the anetumab ravtansine group and 11 (15%) of 72 patients in the vinorelbine group."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-dose",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Dose modification for treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 46,
+     "numerator": 75,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 81,
+     "numerator": 58,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "Treatment-emergent adverse events resulting in dose modifications occurred less frequently in the anetumab ravtansine group than the vinorelbine group (75 [46%] of 163 patients vs 58 [81%] of 72 patients)."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  },
+  {
+   "id": "p40-arcs-stop",
+   "cohort": "p40-arcs-safety",
+   "population": "Mesothelin-positive pleural mesothelioma progressing after platinum and pemetrexed in patients who received study treatment",
+   "endpoint": "Discontinuation for treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Anetumab ravtansine",
+     "percent": 28,
+     "numerator": 45,
+     "denominator": 163
+    },
+    {
+     "group": "Vinorelbine",
+     "percent": 18,
+     "numerator": 13,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10512125/",
+    "location": "Results",
+    "text": "Discontinuation due to treatment-emergent adverse events occurred more frequently in the anetumab ravtansine group than the vinorelbine group (45 [28%] of 163 patients vs 13 [18%] of 72 patients)."
+   },
+   "context": {
+    "text": "The safety population comprised 163 patients treated with anetumab ravtansine and 72 patients treated with vinorelbine (table 3; a full list of all grade 3–5 adverse events in shown in the appendix, pp 13–20).",
+    "location": "Results"
+   }
+  }
+ ]
+}

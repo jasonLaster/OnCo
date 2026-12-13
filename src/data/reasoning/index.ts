@@ -273,6 +273,7 @@ export const namedSlices = rawSlices.map(([name, slice]) => [name, extend(name, 
 import { appendPool28 } from "./ingestion-backfill-pool28-cns-rare-2026-12"; namedSlices.forEach(appendPool28);
 import { appendPool32Heme } from "./ingestion-backfill-pool32-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool32Heme(name, slice));
 import { addPool27Gi } from "./ingestion-backfill-pool27-gi-2026-12"; addPool27Gi(namedSlices);
+import { registerPool31 } from "./ingestion-backfill-pool31-unread-2026-12"; namedSlices.forEach(registerPool31);
 
 const slices = namedSlices.map(([, slice]) => slice);
 

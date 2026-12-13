@@ -7,7 +7,7 @@ import type { ArgumentGraph } from "./argument";
 import { argumentGraphAsOf, asOfYear, type AsOf } from "./as-of";
 import { HER2_DIMENSIONS, resolveHer2Reflex, type DecisionModel } from "./decision";
 import {
-  drugClassesOf, EITHER_OR_STRATEGIES, payloadClassOf, STRATEGY_COMPONENTS, type PriorLine,
+  DRUG_CLASSES, drugClassesOf, EITHER_OR_STRATEGIES, payloadClassOf, STRATEGY_COMPONENTS, type PriorLine,
 } from "./intervention";
 import {
   ANTHRACYCLINES, ASSAY_NEGATIVE_VALUES, CHECKPOINT_INHIBITORS, ILD_HIGH_RISK_ADCS, LU_PSMA, qtcBarsStart, REGIMEN_COMPONENTS, type SafetyAlert,
@@ -724,14 +724,15 @@ const DOXORUBICIN_DOSE_BASIS = "The doxorubicin US label (DailyMed set id 00634b
 
 export type ClinicalFlag = {
   kind: "anthracycline-after-mediastinal-radiotherapy" | "radiotherapy-in-pregnancy"
-    | "checkpoint-rechallenge" | "adc-ild-rechallenge" | "trastuzumab-washout";
+    | "checkpoint-rechallenge" | "adc-ild-rechallenge" | "trastuzumab-washout"
+    | "hypersensitivity-rechallenge" | "bevacizumab-gi-perforation";
   drugId?: string; grade?: number;
   severity: Severity; eventIds: string[]; detail: string; basis: string;
 };
 
 const HERCEPTIN_BASIS = "Herceptin US prescribing information, sections 7 and 8.3 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2).";
 
-const toxicityDrugs = [...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS];
+const toxicityDrugs = [...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS, "paclitaxel", ...DRUG_CLASSES.platinum, "bevacizumab"];
 const normalizeEvent = (event: EventOf<"toxicity">) => normalizeToxicity(event, toxicityDrugs);
 const adcIld = new Map([
   ["trastuzumab-deruxtecan", { atom: "priorTdxdIldGrade", label: "ENHERTU", setId: "7e67e73e-ddf4-4e4d-8b50-09d7514910b6" }],
@@ -748,6 +749,30 @@ function projectToxicities(
   const peak = (key: string, grade: number) => { atoms[key] = Math.max(Number(atoms[key] ?? 0), grade); };
   for (const e of history) {
     const { canonicalTerm, canonicalDrug, grade } = e;
+    // Both contraindications name a history of hypersensitivity. A rash alone does not establish it.
+    // The attributed drug stays on the flag even when the label concerns another platinum.
+    if (grade > 0 && canonicalDrug && ["anaphylaxis", "severe-hypersensitivity", "hypersensitivity"].includes(canonicalTerm) &&
+        (canonicalDrug === "paclitaxel" || DRUG_CLASSES.platinum.includes(canonicalDrug))) {
+      const paclitaxel = canonicalDrug === "paclitaxel";
+      peak(paclitaxel ? "priorPaclitaxelHypersensitivityGrade" : "priorPlatinumHypersensitivityGrade", grade);
+      flags.push({
+        kind: "hypersensitivity-rechallenge", severity: "hold", eventIds: [e.id], drugId: canonicalDrug, grade,
+        detail: `Grade ${grade} ${e.rawTerm} attributed to ${canonicalDrug}. ` + (paclitaxel
+          ? "Paclitaxel injection is contraindicated after a hypersensitivity reaction to paclitaxel injection."
+          : "Oxaliplatin is contraindicated after a hypersensitivity reaction to oxaliplatin or another platinum drug."),
+        basis: paclitaxel
+          ? "Paclitaxel injection US prescribing information, Contraindications and Warnings (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a)."
+          : "Oxaliplatin US prescribing information, section 4 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64).",
+      });
+    }
+    if (grade > 0 && canonicalTerm === "gastrointestinal-perforation" && canonicalDrug === "bevacizumab") {
+      peak("priorBevacizumabGiPerforation", grade);
+      flags.push({
+        kind: "bevacizumab-gi-perforation", severity: "hold", eventIds: [e.id], drugId: canonicalDrug, grade,
+        detail: `Grade ${grade} gastrointestinal perforation attributed to bevacizumab. The Avastin label calls for discontinuation for gastrointestinal perforation of any grade.`,
+        basis: "Avastin US prescribing information, sections 2.9 and 5.1 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e).",
+      });
+    }
     const lung = canonicalTerm === "ild", myocarditis = canonicalTerm === "myocarditis";
     if (lung) {
       patient.priorIld = ["history-of-ild"];
@@ -912,22 +937,41 @@ function project(h: History, q: Query, heads: CareEvent[]) {
   const monthsSinceLastTrastuzumab = rows.some(r => r.drug === "trastuzumab" && !r.stop)
     ? undefined : trastuzumab?.treatmentFreeIntervalMonths;
 
-  const medicines = new Map<string, EventOf<"comorbidity-or-context">>();
+  // Corrections have already been resolved. Keep every independent report on the latest clinical
+  // date for each medicine. Neither the report time nor the event id can settle a disagreement.
+  type Medication = EventOf<"comorbidity-or-context">;
+  const latestMedicines = new Map<string, Medication[]>();
   for (const e of events) {
     if (e.kind === "comorbidity-or-context" && e.context === "comedication") {
       const key = e.drugId ?? e.drugClass;
       if (!key) throw new Error("A comedication needs a drugId or drugClass");
-      if (e.value === "stopped" || e.value === "none") medicines.delete(key);
-      else medicines.set(key, e);
+      const group = latestMedicines.get(key);
+      if (group && group[0].effectiveAt === e.effectiveAt) group.push(e);
+      else latestMedicines.set(key, [e]);
+    }
+  }
+  const medicines: Medication[] = [];
+  const comedicationConflicts: ComedicationConflict[] = [];
+  for (const [key, group] of latestMedicines) {
+    const active = group.filter(e => e.value !== "stopped" && e.value !== "none");
+    medicines.push(...active);
+    if (active.length && active.length < group.length) {
+      // Keep the possible exposure for interaction checks. This is a status dispute, distinct
+      // from the simultaneous CYP3A inhibitor and inducer conflict below.
+      comedicationConflicts.push({
+        kind: "comedication-conflict", severity: "hold", dimension: "comedication", drugs: [key],
+        values: [...new Set(group.map(e => e.value))].sort(), eventIds: group.map(e => e.id).sort(),
+        detail: `Conflicting reports on ${group[0].effectiveAt} say ${key} is active and stopped. Safety checks assume it is active pending pharmacist review.`,
+      });
     }
   }
   const activeMedicines = [...new Set([
     ...rows.filter(c => !c.stop).map(c => c.drug),
-    ...[...medicines.values()].flatMap(e => e.drugId ? [e.drugId] : []),
+    ...medicines.flatMap(e => e.drugId ? [e.drugId] : []),
   ])].sort();
   // What the active comedications mean for the safety screens. Values on one dimension are kept together.
   const comedicationFacts = new Map<string, { values: Set<string>; agents: Map<string, string> }>();
-  for (const e of medicines.values()) {
+  for (const e of medicines) {
     const named = [
       ...(e.drugClass && Object.hasOwn(DIMENSIONS, e.drugClass) ? [[e.drugClass, e.value] as const] : []),
       ...(e.drugId ? COMEDICATION_FACTS[e.drugId] ?? [] : []),
@@ -939,7 +983,6 @@ function project(h: History, q: Query, heads: CareEvent[]) {
       comedicationFacts.set(dimension, entry);
     }
   }
-  const comedicationConflicts: ComedicationConflict[] = [];
   for (const [dimension, entry] of comedicationFacts) {
     if (entry.values.size > 1) entry.values.delete("none");
     // Concurrent acid reducers are confirmed exposures. Retain both classes and project the PPI separately.
@@ -1066,7 +1109,7 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     for (const { drug, atom } of METHOTREXATE_INTERACTIONS) {
       if (activeMedicines.includes(drug)) atoms[atom] = "active";
     }
-    if (medicines.has("warfarin")) atoms.anticoagulant = "warfarin";
+    if (medicines.some(e => (e.drugId ?? e.drugClass) === "warfarin")) atoms.anticoagulant = "warfarin";
     for (const [key, value] of currentFacts) {
       if (value === undefined) {
         delete patient[key];

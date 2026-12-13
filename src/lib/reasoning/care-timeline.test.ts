@@ -959,7 +959,8 @@ describe("attributed toxicity and current symptoms (v14 B01–B03)", () => {
     expect(replay("2025-01-15").atoms.interstitialLungDisease).toBeUndefined();
   });
 
-  it.each(["pneumonitis", "drug-induced-pneumonitis", "interstitial-pneumonitis", "interstitial-lung-disease"])(
+  it.each(["pneumonitis", "drug-induced-pneumonitis", "interstitial-pneumonitis", "interstitial-lung-disease",
+    "drug induced interstitial lung disease", "drug-induced interstitial lung disease", "drug-induced ILD"])(
     "projects %s like canonical ILD, retaining the original T-DXd event", name => {
       const input = read(tox(name, 2, "t-dxd"));
       const canonical = read(tox("ild", 2, "trastuzumab-deruxtecan"));
@@ -998,6 +999,95 @@ describe("attributed toxicity and current symptoms (v14 B01–B03)", () => {
       expect(resolved.patient.baselineNeuropathy).toBeUndefined();
     },
   );
+});
+
+describe("attributed rechallenge holds and disputed medicine status (v15 B01–B04)", () => {
+  it.each([
+    ["paclitaxel", "anaphylaxis", "priorPaclitaxelHypersensitivityGrade", "hypersensitivity-rechallenge"],
+    ["carboplatin", "anaphylaxis", "priorPlatinumHypersensitivityGrade", "hypersensitivity-rechallenge"],
+    ["cisplatin", "severe hypersensitivity reaction", "priorPlatinumHypersensitivityGrade", "hypersensitivity-rechallenge"],
+    ["oxaliplatin", "anaphylactic shock", "priorPlatinumHypersensitivityGrade", "hypersensitivity-rechallenge"],
+    ["bevacizumab", "gastrointestinal perforation", "priorBevacizumabGiPerforation", "bevacizumab-gi-perforation"],
+  ])("replays a resolved %s reaction only while known and uncorrected", (drugId, toxicity, atom, kind) => {
+    const event = { ...day("tox", "2025-01-10", "2025-01-12"), kind: "toxicity" as const, drugId, toxicity, grade: 4, resolved: true };
+    const events: CareEvent[] = [
+      { ...day("start"), kind: "treatment-start", drugs: [drugId] },
+      { ...day("stop", "2025-01-09"), kind: "treatment-stop", startEventId: "start", reason: "planned-completion" },
+      event,
+      { ...event, id: "fix", supersedesEventId: "tox", knownAt: "2025-01-14", toxicity: "rash", grade: 1 },
+    ];
+    const read = (asOfKnown: string, asOfClinical = feb.asOfClinical) =>
+      projectCareState(events, { asOfClinical, asOfKnown }).toPatientInput({ cancer: "colon" });
+    for (const input of [read("2025-01-11"), read("2025-01-12", "2025-01-09"), read("2025-01-14")]) {
+      expect(input.priorDrugs).toContain(drugId);
+      expect(input.atoms[atom]).toBeUndefined();
+      expect(input.safetyHolds).toEqual([]);
+    }
+    const input = read("2025-01-12");
+    expect(input.atoms[atom]).toBe(4);
+    expect(input.timeline.toxicityHistory).toMatchObject([{ ...event, rawTerm: toxicity, canonicalDrug: drugId }]);
+    expect(input.safetyHolds).toMatchObject([{
+      kind, severity: "hold", eventIds: ["tox"], drugId, grade: 4, basis: expect.stringContaining("dailymed.nlm.nih.gov"),
+    }]);
+  });
+
+  it("retains peak grades for named causes, including any positive grade of GI perforation", () => {
+    const events: CareEvent[] = [
+      { ...day("early"), kind: "toxicity", toxicity: "anaphylaxis", grade: 4, drugId: "carboplatin", resolved: true },
+      { ...day("later", feb.asOfClinical), kind: "toxicity", toxicity: "hypersensitivity", grade: 3, causality: "Cisplatin" },
+      { ...day("gi"), kind: "toxicity", toxicity: "GI perforation", grade: 1, causality: "Bevacizumab", resolved: true },
+    ];
+    expect(projectCareState(events, feb).toPatientInput({ cancer: "colon" }).atoms).toEqual({
+      priorPlatinumHypersensitivityGrade: 4, priorBevacizumabGiPerforation: 1,
+    });
+  });
+
+  it("requires a positive grade, exact term and specific attribution, even after a matching course", () => {
+    const events: CareEvent[] = [
+      { ...day("start"), kind: "treatment-start", drugs: ["bevacizumab", "paclitaxel", "carboplatin"] },
+      { ...day("unknown"), kind: "toxicity", toxicity: "anaphylaxis", grade: 4, causality: "possibly carboplatin" },
+      { ...day("other"), kind: "toxicity", toxicity: "GI perforation", grade: 4, drugId: "paclitaxel" },
+      { ...day("none"), kind: "toxicity", toxicity: "GI perforation", grade: 0, drugId: "bevacizumab" },
+      { ...day("rash"), kind: "toxicity", toxicity: "rash", grade: 1, drugId: "carboplatin" },
+    ];
+    const input = projectCareState(events, jan).toPatientInput({ cancer: "colon" });
+    expect(input.atoms).toEqual({});
+    expect(input.safetyHolds).toEqual([]);
+  });
+
+  const med = (id: string, value: string) =>
+    ({ ...day(id), kind: "comorbidity-or-context" as const, context: "comedication" as const, drugId: "rifampin", value });
+  it("retains disputed rifampin exposure regardless of id assignment and input order", () => {
+    for (const [on, off] of [["a", "z"], ["z", "a"]]) {
+      const active = med(on, "active"), stopped = med(off, "stopped");
+      for (const events of [[active, stopped], [stopped, active]]) {
+        const state = projectCareState(events, jan);
+        expect(state.activeMedicines).toEqual(["rifampin"]);
+        expect(state.timelineWarnings).toMatchObject([{
+          kind: "comedication-conflict", severity: "hold", dimension: "comedication", drugs: ["rifampin"],
+          eventIds: ["a", "z"], values: ["active", "stopped"],
+        }]);
+        const input = state.toPatientInput({ cancer: "nsclc" });
+        expect(input.safetyHolds).toEqual(state.timelineWarnings);
+        expect(input.patient.cyp3a4Comedication).toEqual(["strong-inducer"]);
+        expect(input.atoms.cyp3a4ComedicationConflict).toBeUndefined();
+      }
+    }
+  });
+
+  it("distinguishes late reports from corrections and clears a tie only on a later date or supersession", () => {
+    const active = med("a", "active"), stop = { ...med("z", "stopped"), knownAt: "2025-01-10" };
+    const later = { ...med("later", "stopped"), ...day("later", feb.asOfClinical) };
+    const events = [later, stop, active];
+    expect(projectCareState(events, jan).timelineWarnings).toEqual([]);
+    expect(projectCareState(events, { ...jan, asOfKnown: stop.knownAt }).comedicationConflicts).toHaveLength(1);
+    for (const state of [projectCareState(events, feb),
+      projectCareState([{ ...stop, supersedesEventId: "a" }, active], { ...jan, asOfKnown: stop.knownAt })]) {
+      expect(state.activeMedicines).toEqual([]);
+      expect(state.timelineWarnings).toEqual([]);
+      expect(state.toPatientInput({ cancer: "nsclc" }).patient.cyp3a4Comedication).toBeUndefined();
+    }
+  });
 });
 
 describe("Child-Pugh scores, classifications and discrepancies (v14 B04)", () => {

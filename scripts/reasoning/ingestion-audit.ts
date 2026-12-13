@@ -11,14 +11,15 @@
  * The score and checklist are defined in src/lib/reasoning/ingestion-yield.ts; the workflow that raises it is
  * docs/INGESTION-WORKFLOW.md.
  */
-import { corpusYieldReport } from "../../src/lib/reasoning/ingestion-corpus";
-import { topBackfill, type PaperYield, type YieldReport } from "../../src/lib/reasoning/ingestion-yield";
+import { corpusYieldInputs } from "../../src/lib/reasoning/ingestion-corpus";
+import { auditYield, topBackfill, type PaperYield, type YieldReport } from "../../src/lib/reasoning/ingestion-yield";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(name);
 const value = (name: string): string | undefined => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
 const json = flag("--json");
-const report = corpusYieldReport();
+const inputs = corpusYieldInputs();
+const report = auditYield(inputs);
 
 const short = (s: string | undefined, n: number) => (s ?? "").replace(/\s+/g, " ").slice(0, n);
 const row = (p: PaperYield) =>
@@ -70,7 +71,10 @@ if (value("--paper")) {
   const unseen = [...report.unextractedTrialPapers].sort((a, b) =>
     (b.degree ?? 0) - (a.degree ?? 0) || (b.year ?? 0) - (a.year ?? 0) || a.pmid.localeCompare(b.pmid));
   const candidates = [
-    ...topBackfill(report, report.papers.length).map(p => ({ pmid: p.pmid, queue: "backfill" })),
+    // Older pools register full-text results in TypeScript. A local JSON-only scan cannot see them.
+    ...topBackfill(report, report.papers.length)
+      .filter(p => !inputs.paperResults[p.pmid]?.some(row => row.source.section === "full-text"))
+      .map(p => ({ pmid: p.pmid, queue: "backfill" })),
     ...unseen.map(p => ({ pmid: p.pmid, queue: "unextracted" })),
   ];
   console.log(json ? JSON.stringify(candidates) : candidates.map(p => p.pmid + "\t" + p.queue).join("\n"));

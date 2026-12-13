@@ -270,9 +270,11 @@ npx tsx $L report --wave <id>
 
 `plan` deduplicates the queue and removes papers with a full-text result or an open assignment before any network
 calls. It resolves batches of up to 200 IDs, checks article bodies in candidate order and stops when the wave is full.
-The queue starts with the existing backfill ranking and then includes unextracted trial records by inbound links
-and year. A paper having one full-text result does not mean every endpoint is covered. Use the yield audit for those
-remaining gaps. A failed provider request or missing PMC mapping does not establish that a paper has no public copy.
+Generate the queue with `--candidates` so it checks the assembled corpus, including full-text results registered
+directly in TypeScript. The local planner checks JSON batches and open assignments again. Manually supplied
+PMIDs bypass the assembled check. Check their existing results with `--paper` before assigning them.
+The queue uses the backfill ranking, followed by unextracted trial records by inbound links and year.
+One full-text result can leave other endpoints uncovered. Use the yield audit to find those gaps. A failed provider request or missing PMC mapping does not establish that a paper has no public copy.
 
 The planner checks the latest listed version in the PMC cloud archive first. Its stderr summary counts candidate
 IDs, locally eligible IDs, IDs sent to the converter, bodies probed, cache hits and papers ready for assignment.

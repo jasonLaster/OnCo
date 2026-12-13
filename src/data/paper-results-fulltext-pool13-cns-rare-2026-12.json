@@ -1,0 +1,3872 @@
+{
+ "20434400": [
+  {
+   "id": "p13-rare-heat-local",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Local progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "lower": 0.41,
+    "upper": 0.83,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
+   "timeOrigin": "randomization",
+   "sourceConflict": {
+    "location": "Results",
+    "text": "The relative hazard for local progression or death between patients receiving combined therapy or EIA alone was 0.58 (95% CI 0.41–0.84; p=0.003), with a median duration of greater than 120 months (ie, the median is not yet reached) versus 75 months and an absolute difference at 2 years of 15% (95% CI 6–26%; 76% vs 61%; figure 3A).",
+    "note": "The upper confidence limit differs between the prose and the table. The structured estimate uses the table. The median duration also differs and is omitted."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, local progression-free survival",
+    "text": "Median duration (months) | 75 (43 to >120) | 75 | 0.58 (0.41–0.83) | 0.003"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-dfs",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.7,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 0.92,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.011,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, disease-free survival",
+    "text": "Median duration (months) | 32 (24–49) | 18 (14–26) | 0.70 (0.54–0.92) | 0.011"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-dfs-months",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "median": 32,
+     "confidenceInterval": {
+      "lower": 24,
+      "upper": 49,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "median": 18,
+     "confidenceInterval": {
+      "lower": 14,
+      "upper": 26,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, disease-free survival",
+    "text": "Median duration (months) | 32 (24–49) | 18 (14–26) | 0.70 (0.54–0.92) | 0.011"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-os",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "lower": 0.64,
+    "upper": 1.21,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.43,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, overall survival",
+    "text": "Number of deaths | 74 | 79 | 0.88 (0.64–1.21) | 0.43"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-os-months",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "median": 79
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "median": 73
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, overall survival",
+    "text": "Median duration (months) | 79 (54 to >120) | 73 (45 to >120) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-lpfs-2",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Local progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "percent": 76,
+     "confidenceInterval": {
+      "lower": 70,
+      "upper": 83,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "percent": 61,
+     "confidenceInterval": {
+      "lower": 53,
+      "upper": 69,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, Local progression-free survival",
+    "text": "Proportion (%) at 2 years | 76 (70–83) | 61 (53–69) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-dfs-2",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "percent": 58,
+     "confidenceInterval": {
+      "lower": 51,
+      "upper": 66,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "percent": 44,
+     "confidenceInterval": {
+      "lower": 37,
+      "upper": 52,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, Disease-free survival",
+    "text": "Proportion (%) at 2 years | 58 (51–66) | 44 (37–52) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-os-2",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "percent": 78,
+     "confidenceInterval": {
+      "lower": 72,
+      "upper": 84,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "percent": 72,
+     "confidenceInterval": {
+      "lower": 65,
+      "upper": 79,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, Overall survival",
+    "text": "Proportion (%) at 2 years | 78 (72–84) | 72 (65–79) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-lpfs-4",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Local progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "percent": 66,
+     "confidenceInterval": {
+      "lower": 58,
+      "upper": 74,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "percent": 55,
+     "confidenceInterval": {
+      "lower": 48,
+      "upper": 64,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, Local progression-free survival",
+    "text": "Proportion (%) at 4 years | 66 (58–74) | 55 (48–64) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-dfs-4",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "percent": 42,
+     "confidenceInterval": {
+      "lower": 35,
+      "upper": 51,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "percent": 35,
+     "confidenceInterval": {
+      "lower": 28,
+      "upper": 43,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, Disease-free survival",
+    "text": "Proportion (%) at 4 years | 42 (35–51) | 35 (28–43) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-os-4",
+   "cohort": "p13-rare-heat",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 4,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "n": 169,
+     "percent": 59,
+     "confidenceInterval": {
+      "lower": 51,
+      "upper": 67,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "EIA",
+     "n": 172,
+     "percent": 57,
+     "confidenceInterval": {
+      "lower": 49,
+      "upper": 65,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2, Overall survival",
+    "text": "Proportion (%) at 4 years | 59 (51–67) | 57 (49–65) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-limb-lpfs",
+   "cohort": "p13-rare-heat-limb",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Local progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.63,
+   "confidenceInterval": {
+    "lower": 0.32,
+    "upper": 1.28,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.2,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "extremity soft-tissue sarcoma",
+    "basis": "measured-characteristic"
+   },
+   "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 3, Local progression-free survival",
+    "text": "Exremity (months) | Not reached | Not reached | 0.63 (0.32–1.28) | 0.20"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "EIA plus RHT (N=76) | EIA (N=73) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-limb-dfs",
+   "cohort": "p13-rare-heat-limb",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "lower": 0.51,
+    "upper": 1.23,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.29,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "extremity soft-tissue sarcoma",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 3, Disease-free survival",
+    "text": "Median duration (months) | 43 (30 to >120) | 43 (19 to >120) | 0.79 (0.51–1.23) | 0.29"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "EIA plus RHT (N=76) | EIA (N=73) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-limb-os",
+   "cohort": "p13-rare-heat-limb",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "lower": 0.53,
+    "upper": 1.62,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.8,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "extremity soft-tissue sarcoma",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 3, Overall survival",
+    "text": "Number of deaths | 24 | 26 | 0.93 (0.53–1.62) | 0.80"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "EIA plus RHT (N=76) | EIA (N=73) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-other-lpfs",
+   "cohort": "p13-rare-heat-other",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Local progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.6,
+   "confidenceInterval": {
+    "lower": 0.4,
+    "upper": 0.9,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.012,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "non-extremity soft-tissue sarcoma",
+    "basis": "measured-characteristic"
+   },
+   "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 4, Local progression-free survival",
+    "text": "Median duration (months) | 54 (32 to >120) | 21 (14–59) | 0.60 (0.40–0.90) | 0.012"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "EIA plus RHT (N=96) | EIA (N=96) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-other-dfs",
+   "cohort": "p13-rare-heat-other",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.64,
+   "confidenceInterval": {
+    "lower": 0.46,
+    "upper": 0.9,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.011,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "non-extremity soft-tissue sarcoma",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 4, Disease-free survival",
+    "text": "Median duration (months) | 22 (17–44) | 13 (9–20) | 0.64 (0.46–0.90) | 0.011"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "EIA plus RHT (N=96) | EIA (N=96) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-other-os",
+   "cohort": "p13-rare-heat-other",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.87,
+   "confidenceInterval": {
+    "lower": 0.59,
+    "upper": 1.28,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.49,
+    "relation": "equal"
+   },
+   "subgroup": {
+    "definition": "non-extremity soft-tissue sarcoma",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 4, Overall survival",
+    "text": "Number of deaths | 50 | 53 | 0.87 (0.59–1.28) | 0.49"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "EIA plus RHT (N=96) | EIA (N=96) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-centres-lpfs",
+   "cohort": "p13-rare-heat-centres",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Local progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.37,
+    "upper": 0.77,
+    "levelPercent": 95
+   },
+   "subgroup": {
+    "definition": "Patients treated at the major recruiting centres",
+    "basis": "measured-characteristic"
+   },
+   "endpointDefinition": "Local progression, relapse or death, irrespective of distant metastases",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Results",
+    "text": "For all 310 patients treated in the three major centres, the results for the relevant endpoints are similar to the overall result (LPFS: HR 0.54, 95% CI 0.37–0.77; DFS: HR 0.67, 0.51–0.89; overall survival: HR 0.87, 0.63–1.21)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-centres-dfs",
+   "cohort": "p13-rare-heat-centres",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Disease-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "lower": 0.51,
+    "upper": 0.89,
+    "levelPercent": 95
+   },
+   "subgroup": {
+    "definition": "Patients treated at the major recruiting centres",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Results",
+    "text": "For all 310 patients treated in the three major centres, the results for the relevant endpoints are similar to the overall result (LPFS: HR 0.54, 95% CI 0.37–0.77; DFS: HR 0.67, 0.51–0.89; overall survival: HR 0.87, 0.63–1.21)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-centres-os",
+   "cohort": "p13-rare-heat-centres",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.87,
+   "confidenceInterval": {
+    "lower": 0.63,
+    "upper": 1.21,
+    "levelPercent": 95
+   },
+   "subgroup": {
+    "definition": "Patients treated at the major recruiting centres",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Results",
+    "text": "For all 310 patients treated in the three major centres, the results for the relevant endpoints are similar to the overall result (LPFS: HR 0.54, 95% CI 0.37–0.77; DFS: HR 0.67, 0.51–0.89; overall survival: HR 0.87, 0.63–1.21)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "EIA plus RHT (N=169) | EIA (N=172) | Hazard ratio (95% CI) | p value*"
+   }
+  },
+  {
+   "id": "p13-rare-heat-protocol-os",
+   "cohort": "p13-rare-heat-protocol",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "per-protocol",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "EIA plus regional hyperthermia",
+   "referenceGroup": "EIA",
+   "estimate": 0.66,
+   "confidenceInterval": {
+    "lower": 0.45,
+    "upper": 0.98,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.038,
+    "relation": "equal"
+   },
+   "analysisMethod": "per-protocol",
+   "subgroup": {
+    "definition": "Confirmed histology and complete induction or early progression",
+    "basis": "received-treatment",
+    "prespecified": true,
+    "formedAt": "after-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Results",
+    "text": "In an analysis of 269 patients (78.9% of the study population) with confirmed histology of STS who either received the complete induction therapy or had early progression (per-protocol-induction population), regional hyperthermia improved overall survival in the combined therapy group compared with the EIA-alone group (HR 0.66, 95% CI 0.45–0.98; p=0.038; figure 3D)."
+   },
+   "context": {
+    "location": "Methods, induction analysis",
+    "text": "To validate former phase 2 results15, a proportional-hazards model stratified by tumour site was calculated in a pre-specified per-protocol analysis of patients with confirmed histology who completed their assigned induction therapy. Patients who discontinued because of early progression were not excluded."
+   }
+  },
+  {
+   "id": "p13-rare-heat-response",
+   "cohort": "p13-rare-heat-measurable",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Objective response after induction",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "analysis": "secondary",
+   "kind": "observed-proportion",
+   "assessment": "Tumour response assessment",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 34,
+     "denominator": 118
+    },
+    {
+     "group": "EIA",
+     "numerator": 16,
+     "denominator": 126
+    }
+   ],
+   "subgroup": {
+    "definition": "Measurable disease at baseline",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 2",
+    "text": "Overall response (%) | 34 (28.8) | 16 (12.7) | .. | .."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Measurable disease | 118 (69.8) | 126 (73.3) | .. | .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-fatal",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Death attributed to treatment",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 2,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 1,
+     "denominator": 167
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Number of deaths attributable to treatment* | 2 (1.2%) | 1 (0.6%) | .."
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Number of patients | 165 | 167 | .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-leukaemia",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Acute leukaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 3,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 2,
+     "denominator": 167
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Acute Leukaemia† | 3 (1.8%) | 2 (1.2%) | .."
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Number of patients | 165 | 167 | .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-leucopenia",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 leucopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 128,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 106,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Leucopenia grade 3 or 4 | 128 (77.6%) | 106 (63.5%) | 0.005"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Number of patients | 165 | 167 | .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-platelets",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 28,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 23,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.42,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Thrombocytopenia grade 3 or 4 | 28 (17.0%) | 23 (13.8%) | 0.42"
+   },
+   "context": {
+    "location": "Table 5",
+    "text": "Number of patients | 165 | 167 | .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-nausea",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 nausea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 23,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 26,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.68,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Nausea | 23 (13.9%) | 26 (15.6%) | 0.68"
+   },
+   "context": {
+    "location": "Table 5, chemotherapy safety and grade heading",
+    "text": "Number of patients 165 167 .. Number of deaths attributable to treatment* 2 (1.2%) 1 (0.6%) .. Haematological Acute Leukaemia† 3 (1.8%) 2 (1.2%) .. Leucopenia grade 3 or 4 128 (77.6%) 106 (63.5%) 0.005 Thrombocytopenia grade 3 or 4 28 (17.0%) 23 (13.8%) 0.42 Non-haematological grade 3 or 4"
+   }
+  },
+  {
+   "id": "p13-rare-heat-vomiting",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 vomiting",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 15,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 9,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.19,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Vomiting | 15 (9.1%) | 9 (5.4%) | 0.19"
+   },
+   "context": {
+    "location": "Table 5, chemotherapy safety and grade heading",
+    "text": "Number of patients 165 167 .. Number of deaths attributable to treatment* 2 (1.2%) 1 (0.6%) .. Haematological Acute Leukaemia† 3 (1.8%) 2 (1.2%) .. Leucopenia grade 3 or 4 128 (77.6%) 106 (63.5%) 0.005 Thrombocytopenia grade 3 or 4 28 (17.0%) 23 (13.8%) 0.42 Non-haematological grade 3 or 4"
+   }
+  },
+  {
+   "id": "p13-rare-heat-renal",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 kidney toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 2,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 2,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.99,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Nephrotoxicity | 2 (1.2%) | 2 (1.2%) | 0.99"
+   },
+   "context": {
+    "location": "Table 5, chemotherapy safety and grade heading",
+    "text": "Number of patients 165 167 .. Number of deaths attributable to treatment* 2 (1.2%) 1 (0.6%) .. Haematological Acute Leukaemia† 3 (1.8%) 2 (1.2%) .. Leucopenia grade 3 or 4 128 (77.6%) 106 (63.5%) 0.005 Thrombocytopenia grade 3 or 4 28 (17.0%) 23 (13.8%) 0.42 Non-haematological grade 3 or 4"
+   }
+  },
+  {
+   "id": "p13-rare-heat-cardiac",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 cardiac toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 3,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 4,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.71,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Cardiotoxicity | 3 (1.8%) | 4 (2.4%) | 0.71"
+   },
+   "context": {
+    "location": "Table 5, chemotherapy safety and grade heading",
+    "text": "Number of patients 165 167 .. Number of deaths attributable to treatment* 2 (1.2%) 1 (0.6%) .. Haematological Acute Leukaemia† 3 (1.8%) 2 (1.2%) .. Leucopenia grade 3 or 4 128 (77.6%) 106 (63.5%) 0.005 Thrombocytopenia grade 3 or 4 28 (17.0%) 23 (13.8%) 0.42 Non-haematological grade 3 or 4"
+   }
+  },
+  {
+   "id": "p13-rare-heat-neuro",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 nerve toxicity",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 15,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 8,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.12,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Neurotoxicity | 15 (9.1%) | 8 (4.8%) | 0.12"
+   },
+   "context": {
+    "location": "Table 5, chemotherapy safety and grade heading",
+    "text": "Number of patients 165 167 .. Number of deaths attributable to treatment* 2 (1.2%) 1 (0.6%) .. Haematological Acute Leukaemia† 3 (1.8%) 2 (1.2%) .. Leucopenia grade 3 or 4 128 (77.6%) 106 (63.5%) 0.005 Thrombocytopenia grade 3 or 4 28 (17.0%) 23 (13.8%) 0.42 Non-haematological grade 3 or 4"
+   }
+  },
+  {
+   "id": "p13-rare-heat-fever",
+   "cohort": "p13-rare-heat-treated",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Grade 3 or 4 fever of unknown origin",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 1,
+     "denominator": 165
+    },
+    {
+     "group": "EIA",
+     "numerator": 5,
+     "denominator": 167
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "relation": "equal"
+   },
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5",
+    "text": "Fever of unknown origin | 1 (0.6%) | 5 (3.0%) | 0.10"
+   },
+   "context": {
+    "location": "Table 5, chemotherapy safety and grade heading",
+    "text": "Number of patients 165 167 .. Number of deaths attributable to treatment* 2 (1.2%) 1 (0.6%) .. Haematological Acute Leukaemia† 3 (1.8%) 2 (1.2%) .. Leucopenia grade 3 or 4 128 (77.6%) 106 (63.5%) 0.005 Thrombocytopenia grade 3 or 4 28 (17.0%) 23 (13.8%) 0.42 Non-haematological grade 3 or 4"
+   }
+  },
+  {
+   "id": "p13-rare-heat-pain",
+   "cohort": "p13-rare-heat-exposed",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Severe power-related pain",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During regional hyperthermia",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 7,
+     "denominator": 163
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5, Severe power-related pain",
+    "text": "Severe | 7 (4.3%) | .. | .."
+   },
+   "context": {
+    "location": "Table 5, hyperthermia safety",
+    "text": "Number of patients 163 .. .. Pain (power-related) Mild to moderate 66 (40.5%) .. .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-pressure",
+   "cohort": "p13-rare-heat-exposed",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Severe bolus pressure",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During regional hyperthermia",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 8,
+     "denominator": 163
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5, Severe bolus pressure",
+    "text": "Severe | 8 (4.9%) | .. | .."
+   },
+   "context": {
+    "location": "Table 5, hyperthermia safety",
+    "text": "Number of patients 163 .. .. Pain (power-related) Mild to moderate 66 (40.5%) .. .. Severe 7 (4.3%) .. .. Bolus pressure Mild to moderate 43 (26.4%) .. .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-burn",
+   "cohort": "p13-rare-heat-exposed",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Severe skin burn",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During regional hyperthermia",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 1,
+     "denominator": 163
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5, Severe skin burn",
+    "text": "Severe | 1 (0.6%) | .. | .."
+   },
+   "context": {
+    "location": "Table 5, hyperthermia safety",
+    "text": "Number of patients 163 .. .. Pain (power-related) Mild to moderate 66 (40.5%) .. .. Severe 7 (4.3%) .. .. Bolus pressure Mild to moderate 43 (26.4%) .. .. Severe 8 (4.9%) .. .. Skin burn Mild to moderate 29 (17.8%) .. .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-necrosis",
+   "cohort": "p13-rare-heat-exposed",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Severe tissue necrosis",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During regional hyperthermia",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 4,
+     "denominator": 163
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5, Severe tissue necrosis",
+    "text": "Severe | 4 (2.5%) | .. | .."
+   },
+   "context": {
+    "location": "Table 5, hyperthermia safety",
+    "text": "Number of patients 163 .. .. Pain (power-related) Mild to moderate 66 (40.5%) .. .. Severe 7 (4.3%) .. .. Bolus pressure Mild to moderate 43 (26.4%) .. .. Severe 8 (4.9%) .. .. Skin burn Mild to moderate 29 (17.8%) .. .. Severe 1 (0.6%) .. .. Tissue necrosis Mild to moderate 7 (4.3%) .. .."
+   }
+  },
+  {
+   "id": "p13-rare-heat-infection",
+   "cohort": "p13-rare-heat-exposed",
+   "population": "Localised high-risk soft-tissue sarcoma",
+   "endpoint": "Severe localised infection",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During regional hyperthermia",
+   "groups": [
+    {
+     "group": "EIA plus regional hyperthermia",
+     "numerator": 2,
+     "denominator": 163
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+    "location": "Table 5, Severe localised infection",
+    "text": "Severe | 2 (1.2%) | .. | .."
+   },
+   "context": {
+    "location": "Table 5, hyperthermia safety",
+    "text": "Number of patients 163 .. .. Pain (power-related) Mild to moderate 66 (40.5%) .. .. Severe 7 (4.3%) .. .. Bolus pressure Mild to moderate 43 (26.4%) .. .. Severe 8 (4.9%) .. .. Skin burn Mild to moderate 29 (17.8%) .. .. Severe 1 (0.6%) .. .. Tissue necrosis Mild to moderate 7 (4.3%) .. .. Severe 4 (2.5%) .. .. Localised Infection Mild to moderate 5 (3.1%) .. .."
+   }
+  }
+ ],
+ "27291997": [
+  {
+   "id": "p13-rare-ola-pfs",
+   "cohort": "p13-rare-ola",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Olaratumab plus doxorubicin",
+   "referenceGroup": "Doxorubicin",
+   "estimate": 0.672,
+   "confidenceInterval": {
+    "lower": 0.442,
+    "upper": 1.021,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0615,
+    "relation": "equal",
+    "prespecifiedAlpha": 0.1999
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "Final analysis of the phase 2 primary endpoint of progression-free survival based on investigator assessment was performed after 103 events. The median progression-free survival was 6·6 months (95% confidence interval [CI], 4·1–8·3; interquartile range [IQR], 2·7–10·2) with olaratumab+doxorubicin and 4·1 months (95% CI, 2·8–5·4; IQR, 1·6–7·4) with doxorubicin (figure 2A; table S2). This improvement in favor of olaratumab+doxorubicin met the protocol-defined significance level of 0·1999 for final progression-free survival (stratified HR, 0·672; 95% CI, 0·442–1·021; p=0·0615)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Olaratumab + Doxorubicin (N=66) | Doxorubicin (N=67)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-pfs-months",
+   "cohort": "p13-rare-ola",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "n": 66,
+     "median": 6.6,
+     "confidenceInterval": {
+      "lower": 4.1,
+      "upper": 8.3,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Doxorubicin",
+     "n": 67,
+     "median": 4.1,
+     "confidenceInterval": {
+      "lower": 2.8,
+      "upper": 5.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "Final analysis of the phase 2 primary endpoint of progression-free survival based on investigator assessment was performed after 103 events. The median progression-free survival was 6·6 months (95% confidence interval [CI], 4·1–8·3; interquartile range [IQR], 2·7–10·2) with olaratumab+doxorubicin and 4·1 months (95% CI, 2·8–5·4; IQR, 1·6–7·4) with doxorubicin (figure 2A; table S2). This improvement in favor of olaratumab+doxorubicin met the protocol-defined significance level of 0·1999 for final progression-free survival (stratified HR, 0·672; 95% CI, 0·442–1·021; p=0·0615)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Olaratumab + Doxorubicin (N=66) | Doxorubicin (N=67)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-review",
+   "cohort": "p13-rare-ola",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Progression-free survival by retrospective blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Olaratumab plus doxorubicin",
+   "referenceGroup": "Doxorubicin",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "lower": 0.04,
+    "upper": 1.12,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.1208,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "A blinded independent retrospective review of the radiologic scans (figure S2) showed a comparable HR (0·670; 95% CI, 0·04–1·12; p=0·1208) and a median progression-free survival of 8·2 months (95% CI, 5·5–9·8; IQR, 3·0–11·6) with olaratumab+doxorubicin and 4·4 months (95% CI, 3·1–7·4; IQR, 1·5–8·6) with doxorubicin."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Olaratumab + Doxorubicin (N=66) | Doxorubicin (N=67)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-review-months",
+   "cohort": "p13-rare-ola",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Progression-free survival by retrospective blinded independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "n": 66,
+     "median": 8.2,
+     "confidenceInterval": {
+      "lower": 5.5,
+      "upper": 9.8,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Doxorubicin",
+     "n": 67,
+     "median": 4.4,
+     "confidenceInterval": {
+      "lower": 3.1,
+      "upper": 7.4,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "A blinded independent retrospective review of the radiologic scans (figure S2) showed a comparable HR (0·670; 95% CI, 0·04–1·12; p=0·1208) and a median progression-free survival of 8·2 months (95% CI, 5·5–9·8; IQR, 3·0–11·6) with olaratumab+doxorubicin and 4·4 months (95% CI, 3·1–7·4; IQR, 1·5–8·6) with doxorubicin."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Olaratumab + Doxorubicin (N=66) | Doxorubicin (N=67)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-os",
+   "cohort": "p13-rare-ola",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Olaratumab plus doxorubicin",
+   "referenceGroup": "Doxorubicin",
+   "estimate": 0.46,
+   "confidenceInterval": {
+    "lower": 0.3,
+    "upper": 0.71,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.0003,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "The median overall survival was 26·5 months (95% CI, 20·9–31·7; IQR, 13·8 to not evaluable) with olaratumab+doxorubicin and 14·7 months (95% CI, 9·2–17·1; IQR, 5·5–26·0) with doxorubicin (figure 2B). This difference of 11·8 months represented a statistically significant improvement in median overall survival (stratified HR, 0·46; 95% CI, 0·30–0·71; p=0·0003) and was consistent across the subgroup stratification factors including histological tumour type (leiomysarcoma vs non-leiomyosarcoma), number of lines of previous treatment (0 vs ≥1), and PDGFRα status (figure 3)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Olaratumab + Doxorubicin (N=66) | Doxorubicin (N=67)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-os-months",
+   "cohort": "p13-rare-ola",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "n": 66,
+     "median": 26.5,
+     "confidenceInterval": {
+      "lower": 20.9,
+      "upper": 31.7,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Doxorubicin",
+     "n": 67,
+     "median": 14.7,
+     "confidenceInterval": {
+      "lower": 9.2,
+      "upper": 17.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "The median overall survival was 26·5 months (95% CI, 20·9–31·7; IQR, 13·8 to not evaluable) with olaratumab+doxorubicin and 14·7 months (95% CI, 9·2–17·1; IQR, 5·5–26·0) with doxorubicin (figure 2B). This difference of 11·8 months represented a statistically significant improvement in median overall survival (stratified HR, 0·46; 95% CI, 0·30–0·71; p=0·0003) and was consistent across the subgroup stratification factors including histological tumour type (leiomysarcoma vs non-leiomyosarcoma), number of lines of previous treatment (0 vs ≥1), and PDGFRα status (figure 3)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Olaratumab + Doxorubicin (N=66) | Doxorubicin (N=67)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-orr",
+   "cohort": "p13-rare-ola",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Investigator-assessed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "Tumour response assessment",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "percent": 18.2,
+     "denominator": 66,
+     "confidenceInterval": {
+      "lower": 9.8,
+      "upper": 29.6,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Doxorubicin",
+     "percent": 11.9,
+     "denominator": 67,
+     "confidenceInterval": {
+      "lower": 5.3,
+      "upper": 22.2,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.3421,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "The objective response rate was 18·2% (95% CI, 9·8–29·6) with olaratumab+doxorubicin and 11·9% (95% CI, 5·3–22·2) with doxorubicin (p=0·3421) (table S3)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Olaratumab + Doxorubicin (N=66) | Doxorubicin (N=67)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-os-interaction",
+   "cohort": "p13-rare-ola-marker",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "analysis": "post-hoc",
+   "kind": "interaction-test",
+   "contrast": "Olaratumab plus doxorubicin versus Doxorubicin",
+   "modifier": "PDGFRα expression by the more specific assay",
+   "strata": [
+    "Positive",
+    "Negative"
+   ],
+   "subgroup": {
+    "definition": "PDGFRα expression",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "hypothesisTest": {
+    "pValue": 0.3209,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "Reanalysis of study tumour samples with an assay with better specificity for PDGFRα demonstrated that 33% (doxorubicin+olaratumab) and 34% (doxorubicin) of tumours were positive for PDGFRα, consistent with a recent study.14 The interaction effect between PDGFRα expression (positive or negative) and treatment was not significant for either overall or progression-free survival (interaction p-values 0·3209 and 0·5924)."
+   },
+   "context": {
+    "location": "Methods, assay",
+    "text": "PDGFR expression was assessed by immunohistochemistry at a central academic laboratory before enrolment (phase 1b) or randomisation (phase 2) (Methods section, Supplementary Appendix). After the study was completed, the randomisation assay was found to recognize both PDGFRα and β, so an additional PDGFRα-specific assay was developed and used for all post-hoc efficacy analyses."
+   }
+  },
+  {
+   "id": "p13-rare-ola-pfs-interaction",
+   "cohort": "p13-rare-ola-marker",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "evaluable",
+   "analysis": "post-hoc",
+   "kind": "interaction-test",
+   "contrast": "Olaratumab plus doxorubicin versus Doxorubicin",
+   "modifier": "PDGFRα expression by the more specific assay",
+   "strata": [
+    "Positive",
+    "Negative"
+   ],
+   "subgroup": {
+    "definition": "PDGFRα expression",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "hypothesisTest": {
+    "pValue": 0.5924,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "Reanalysis of study tumour samples with an assay with better specificity for PDGFRα demonstrated that 33% (doxorubicin+olaratumab) and 34% (doxorubicin) of tumours were positive for PDGFRα, consistent with a recent study.14 The interaction effect between PDGFRα expression (positive or negative) and treatment was not significant for either overall or progression-free survival (interaction p-values 0·3209 and 0·5924)."
+   },
+   "context": {
+    "location": "Methods, assay",
+    "text": "PDGFR expression was assessed by immunohistochemistry at a central academic laboratory before enrolment (phase 1b) or randomisation (phase 2) (Methods section, Supplementary Appendix). After the study was completed, the randomisation assay was found to recognize both PDGFRα and β, so an additional PDGFRα-specific assay was developed and used for all post-hoc efficacy analyses."
+   }
+  },
+  {
+   "id": "p13-rare-ola-severe",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 43,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 36,
+     "denominator": 65
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "Treatment-related adverse events of grade 3 or higher and serious adverse events of grade 3 or higher were more frequent with olaratumab+doxorubicin than doxorubicin (43 [67%] vs 36 [55%] and 27 [42%] vs 22 [34%]) (table 4)."
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-serious",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Grade 3 or higher serious adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 27,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 22,
+     "denominator": 65
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Results",
+    "text": "Treatment-related adverse events of grade 3 or higher and serious adverse events of grade 3 or higher were more frequent with olaratumab+doxorubicin than doxorubicin (43 [67%] vs 36 [55%] and 27 [42%] vs 22 [34%]) (table 4)."
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-any",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "An adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 63,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 64,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Any adverse event—no. of patients (%)b | 63 (98·4%) | 24 (37·5%) | 27 (42·2%) | 64 (98·5%) | 25 (38·5%) | 20 (30·8%)"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-nausea",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Nausea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 47,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 34,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Nausea | 47 (73·4%) | 1 (1·6%) | 0 | 34 (52·3%) | 2 (3·1%) | 0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-mucositis",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Mucositis",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 34,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 23,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Mucositisf | 34 (53·1%) | 2 (3·1%) | 0 | 23 (35·4%) | 3 (4·6%) | 0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-vomiting",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Vomiting",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 29,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 12,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Vomiting | 29 (45·3%) | 0 | 0 | 12 (18·5%) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-diarrhoea",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 22,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 15,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Diarrhea | 22 (34·4%) | 2 (3·1%) | 0 | 15 (23·1%) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-febrile",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Febrile neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 8,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 9,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Febrile neutropeniak | 8 (12·5%) | 7 (10·9%) | 1 (1·6%) | 9 (13·8%) | 9 (13·8%) | 0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-infusion",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "An infusion reaction",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 8,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 0,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Infusion-related reactionk,m | 8 (12·5%) | 0 | 2 (3·1%) | 0 | 0 | 0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-stop",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Treatment discontinuation due to an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 8,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 12,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Adverse event leading to discontinuation of treatment—no. of patients (%) | 8 (12·5%) | 1 (1·6%) | 3 (4·7) | 12 (18·5) | 3 (4·6) | 5(7·7)"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  },
+  {
+   "id": "p13-rare-ola-cardiac",
+   "cohort": "p13-rare-ola-treated",
+   "population": "Anthracycline-naive advanced soft-tissue sarcoma in the randomised phase",
+   "endpoint": "Cardiac dysfunction including peripheral oedema",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Olaratumab plus doxorubicin",
+     "numerator": 15,
+     "denominator": 64
+    },
+    {
+     "group": "Doxorubicin",
+     "numerator": 11,
+     "denominator": 65
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5647653/",
+    "location": "Table 4",
+    "text": "Cardiac Dysfunctionn,o | 15 (23·4%) | 1 (1·6%) | 0 | 11 (16·9) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Olaratumab + Doxorubicin (N=64) | Doxorubicin (N=65)"
+   }
+  }
+ ],
+ "31065111": [
+  {
+   "id": "p13-rare-lms-os-months",
+   "cohort": "sts-eri-lms",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 157,
+     "median": 12.7
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 152,
+     "median": 13
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "In patients with LMS, the median OS was 12.7 vs 13.0 months for eribulin and dacarbazine, respectively (HR = 0.93 [95% CI 0.71–1.20]; P = 0.57) (Fig. 1a, b)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Parameter | Eribulin (n = 157) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-uterine-os-months",
+   "cohort": "p13-rare-lms-uterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with uterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 68,
+     "median": 9.4
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 63,
+     "median": 12.3
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "Median OS for patients with uterine LMS was 9.4 versus 12.3 months for eribulin and dacarbazine, respectively, which was not statistically significantly different (HR = 1.25 [95% CI 0.83–1.87]) (Fig. 1b, Supplementary Fig. 2a)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Uterine | 68 (43) | 63 (41) | 131 (42)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-uterine-os",
+   "cohort": "p13-rare-lms-uterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with uterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "estimate": 1.25,
+   "confidenceInterval": {
+    "lower": 0.83,
+    "upper": 1.87,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "Median OS for patients with uterine LMS was 9.4 versus 12.3 months for eribulin and dacarbazine, respectively, which was not statistically significantly different (HR = 1.25 [95% CI 0.83–1.87]) (Fig. 1b, Supplementary Fig. 2a)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Uterine | 68 (43) | 63 (41) | 131 (42)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-nonuterine-os-months",
+   "cohort": "p13-rare-lms-nonuterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with nonuterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 88,
+     "median": 14.4
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 89,
+     "median": 13.2
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "For patients with nonuterine disease, median OS was 14.4 versus 13.2 months for eribulin and dacarbazine, respectively, again not statistically significantly different (HR = 0.77 [95% CI 0.54–1.09]) (Fig. 1b, Supplementary Fig. 2a)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Nonuterine | 88 (56) | 89 (59) | 177 (57)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-nonuterine-os",
+   "cohort": "p13-rare-lms-nonuterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with nonuterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "estimate": 0.77,
+   "confidenceInterval": {
+    "lower": 0.54,
+    "upper": 1.09,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "For patients with nonuterine disease, median OS was 14.4 versus 13.2 months for eribulin and dacarbazine, respectively, again not statistically significantly different (HR = 0.77 [95% CI 0.54–1.09]) (Fig. 1b, Supplementary Fig. 2a)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Nonuterine | 88 (56) | 89 (59) | 177 (57)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-male-os-months",
+   "cohort": "p13-rare-lms-male",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "men with leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 29,
+     "median": 14.2
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 31,
+     "median": 9.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "Male patients treated with eribulin had numerically longer OS compared with male patients taking dacarbazine (14.2 vs 9.7 months, respectively) (Fig. 1b, Supplementary Fig. 3a), but this difference was not statistically significant."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Male | 29 (18) | 31 (20) | 60 (19)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-pfs-months",
+   "cohort": "sts-eri-lms",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 157,
+     "median": 2.2
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 152,
+     "median": 2.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "Median PFS in patients with LMS was similar between treatment arms (2.2 vs 2.6 months with eribulin and dacarbazine, respectively, HR = 1.07 [95% CI 0.84–1.38]; P = 0.58) (Fig. 2a, b)."
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Parameter | Eribulin (n = 157) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-uterine-pfs-months",
+   "cohort": "p13-rare-lms-uterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with uterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 68,
+     "median": 1.4
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 63,
+     "median": 2.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "In patients with uterine LMS, median PFS was 1.4 vs 2.6 months for eribulin and dacarbazine, respectively (HR = 1.57 [95% CI 1.05–2.35]) (Fig. 2b, Supplementary Fig. 2b)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Uterine | 68 (43) | 63 (41) | 131 (42)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-uterine-pfs",
+   "cohort": "p13-rare-lms-uterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with uterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "estimate": 1.57,
+   "confidenceInterval": {
+    "lower": 1.05,
+    "upper": 2.35,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "In patients with uterine LMS, median PFS was 1.4 vs 2.6 months for eribulin and dacarbazine, respectively (HR = 1.57 [95% CI 1.05–2.35]) (Fig. 2b, Supplementary Fig. 2b)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Uterine | 68 (43) | 63 (41) | 131 (42)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-nonuterine-pfs-months",
+   "cohort": "p13-rare-lms-nonuterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with nonuterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 88,
+     "median": 2.8
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 89,
+     "median": 2.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "In patients with nonuterine LMS, median PFS was 2.8 vs 2.6 months for eribulin and dacarbazine, respectively; this difference was not statistically significant (HR = 0.86 [95% CI 0.61–1.19]) (Fig. 2b, Supplementary Fig. 2b)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Nonuterine | 88 (56) | 89 (59) | 177 (57)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-nonuterine-pfs",
+   "cohort": "p13-rare-lms-nonuterine",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "patients with nonuterine leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Eribulin",
+   "referenceGroup": "Dacarbazine",
+   "estimate": 0.86,
+   "confidenceInterval": {
+    "lower": 0.61,
+    "upper": 1.19,
+    "levelPercent": 95
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "In patients with nonuterine LMS, median PFS was 2.8 vs 2.6 months for eribulin and dacarbazine, respectively; this difference was not statistically significant (HR = 0.86 [95% CI 0.61–1.19]) (Fig. 2b, Supplementary Fig. 2b)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Nonuterine | 88 (56) | 89 (59) | 177 (57)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-male-pfs-months",
+   "cohort": "p13-rare-lms-male",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "men with leiomyosarcoma",
+    "basis": "measured-characteristic"
+   },
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "n": 29,
+     "median": 4
+    },
+    {
+     "group": "Dacarbazine",
+     "n": 31,
+     "median": 2.6
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "Male patients treated with eribulin had numerically (but not statistically significantly) longer PFS compared with male patients taking dacarbazine (4.0 vs 2.6 months, respectively) (Fig. 2b, Supplementary Fig. 3b)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Male | 29 (18) | 31 (20) | 60 (19)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-orr",
+   "cohort": "sts-eri-lms",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "reported-percentage",
+   "assessment": "Tumour response assessment",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "percent": 5,
+     "denominator": 157,
+     "confidenceInterval": {
+      "lower": 2,
+      "upper": 10,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Dacarbazine",
+     "percent": 7,
+     "denominator": 152,
+     "confidenceInterval": {
+      "lower": 4,
+      "upper": 13,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 2",
+    "text": "ORR (95% CI) | 5 (2, 10) | 7 (4, 13)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Parameter | Eribulin (n = 157) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-partial",
+   "cohort": "sts-eri-lms",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Partial response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Tumour response assessment",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 8,
+     "denominator": 157
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 11,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 2",
+    "text": "PR, n (%) | 8 (5) | 11 (7)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Parameter | Eribulin (n = 157) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-neutropenia",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 72,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 40,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Neutropenia | 72 (46) | 36 (23) | 25 (16) | 40 (26) | 16 (11) | 8 (5)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-fatigue",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Fatigue",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 71,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 63,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Fatigue | 71 (46) | 6 (4) | 0 | 63 (41) | 3 (2) | 0"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-nausea",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Nausea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 64,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 74,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Nausea | 64 (41) | 1 (1) | 0 | 74 (49) | 1 (1) | 0"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-alopecia",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Hair loss",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 51,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 5,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Alopecia | 51 (33) | 1 (1) | 0 | 5 (3) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-anaemia",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Anaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 49,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 44,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Anaemia | 49 (31) | 10 (6) | 2 (1) | 44 (29) | 15 (10) | 4 (3)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-neuropathy",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Peripheral sensory neuropathy",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 30,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 6,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Peripheral sensory neuropathy | 30 (19) | 2 (1) | 0 | 6 (4) | 0 | 0"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-leukopenia",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Leukopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 25,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 20,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Leukopenia | 25 (16) | 12 (8) | 4 (3) | 20 (13) | 5 (3) | 3 (2)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-platelets",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 10,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 47,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Table 3",
+    "text": "Thrombocytopenia | 10 (6) | 1 (1) | 0 | 47 (31) | 13 (9) | 13 (9)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  },
+  {
+   "id": "p13-rare-lms-fatal",
+   "cohort": "sts-eri-lms-treated",
+   "population": "Previously treated advanced leiomyosarcoma",
+   "endpoint": "Fatal treatment-emergent adverse events",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "Leiomyosarcoma",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Eribulin",
+     "numerator": 7,
+     "denominator": 156
+    },
+    {
+     "group": "Dacarbazine",
+     "numerator": 3,
+     "denominator": 152
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738064/",
+    "location": "Results",
+    "text": "A total of 10 patients in the LMS subgroup died from TEAEs, including seven patients in the eribulin arm and three patients in the dacarbazine arm (Supplementary Table 2). In the eribulin arm, only a single event—neutropenic sepsis—was considered possibly related to treatment. None of the three deaths in the dacarbazine arm were considered by the investigators to be treatment related."
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "TEAE category, n (%) | Eribulin (n = 156) | Dacarbazine (n = 152)"
+   }
+  }
+ ],
+ "36884323": [
+  {
+   "id": "p13-rare-defi-pfs",
+   "cohort": "p13-rare-defi",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Nirogacestat",
+   "referenceGroup": "Placebo",
+   "estimate": 0.29,
+   "confidenceInterval": {
+    "lower": 0.15,
+    "upper": 0.55,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "timeOrigin": "randomization",
+   "endpointDefinition": "Imaging-based or clinical progression confirmed by blinded independent central review, or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Results",
+    "text": "The risk of disease progression or death was 71% lower in the nirogacestat group than in the placebo group (hazard ratio, 0.29; 95% confidence interval [CI], 0.15 to 0.55; P<0.001) (Fig. 1A)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In subgroup analyses of progression-free survival, results were generally consistent across subgroups defined according to sex, tumor location, focality, treatment status, previous treatments, genetic mutation status, and history of familial adenomatous polyposis (Fig. 1B)."
+   }
+  },
+  {
+   "id": "p13-rare-defi-pfs-months",
+   "cohort": "p13-rare-defi",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "n": 70,
+     "median": "not-estimable"
+    },
+    {
+     "group": "Placebo",
+     "n": 72,
+     "median": 15.1,
+     "confidenceInterval": {
+      "lower": 8.4,
+      "upper": "not-estimable",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointDefinition": "Imaging-based or clinical progression confirmed by blinded independent central review, or death",
+   "estimator": "kaplan-meier",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Results",
+    "text": "The Kaplan–Meier estimated median progression-free survival could not be estimated in the nirogacestat group as a result of the low number of events and was 15.1 months (95% CI, 8.4 to not estimable) in the placebo group."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Nirogacestat (N = 70) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-pfs-1",
+   "cohort": "p13-rare-defi",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "n": 70,
+     "percent": 85,
+     "confidenceInterval": {
+      "lower": 73,
+      "upper": 92,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 72,
+     "percent": 53,
+     "confidenceInterval": {
+      "lower": 40,
+      "upper": 64,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointDefinition": "Imaging-based or clinical progression confirmed by blinded independent central review, or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Results",
+    "text": "The likelihood of being event-free at 1 year was 85% (95% CI, 73 to 92) with nirogacestat and 53% (95% CI, 40 to 64) with placebo."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Nirogacestat (N = 70) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-pfs-2",
+   "cohort": "p13-rare-defi",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "primary",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "n": 70,
+     "percent": 76,
+     "confidenceInterval": {
+      "lower": 61,
+      "upper": 87,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 72,
+     "percent": 44,
+     "confidenceInterval": {
+      "lower": 32,
+      "upper": 56,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "timeOrigin": "randomization",
+   "endpointDefinition": "Imaging-based or clinical progression confirmed by blinded independent central review, or death",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Results",
+    "text": "The likelihood of being event-free at 2 years was 76% (95% CI, 61 to 87) with nirogacestat and 44% (95% CI, 32 to 56) with placebo."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Nirogacestat (N = 70) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-response",
+   "cohort": "p13-rare-defi",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "Tumour response assessment",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "percent": 41,
+     "denominator": 70
+    },
+    {
+     "group": "Placebo",
+     "percent": 8,
+     "denominator": 72
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Results",
+    "text": "The percentage of patients with a confirmed objective response was 41% in the nirogacestat group and 8% in the placebo group (P<0.001)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Nirogacestat (N = 70) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-complete",
+   "cohort": "p13-rare-defi",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "analysis": "secondary",
+   "kind": "reported-percentage",
+   "assessment": "Tumour response assessment",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "percent": 7,
+     "denominator": 70
+    },
+    {
+     "group": "Placebo",
+     "percent": 0,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Results",
+    "text": "Complete responses were observed in 7% of the patients in the nirogacestat group and no patients in the placebo group (Fig. 2A and 2B and Table S2)."
+   },
+   "context": {
+    "location": "Table 1",
+    "text": "Characteristic | Nirogacestat (N = 70) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-any",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "An adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 69,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 69,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Adverse event, any grade — no. (%) | 69 (100) | 69 (96)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-severe",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "A grade 3 or higher adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 38,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 12,
+     "denominator": 72
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Advert event, grade ≥3 — no. (%) | 38 (55) | 12 (17)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-stop",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Early discontinuation due to an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 14,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 1,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Adverse event leading to early discontinuation of nirogacestat or placebo, any grade — no. (%) | 14 (20) | 1 (1)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-fatal",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "A fatal adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 0,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 1,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Adverse event leading to death — no. (%) | 0 | 1 (1)†"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-diarrhoea",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 58,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 25,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Diarrhea | 58 (84) | 25 (35)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-nausea",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Nausea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 37,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 28,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Nausea | 37 (54) | 28 (39)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-fatigue",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Fatigue",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 35,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 26,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Fatigue | 35 (51) | 26 (36)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-phosphate",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Low blood phosphate",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 29,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 5,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Hypophosphatemia | 29 (42) | 5 (7)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-rash",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "A maculopapular rash",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 22,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 4,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Maculopapular rash | 22 (32) | 4 (6)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-stomatitis",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Stomatitis",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 20,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 3,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Stomatitis | 20 (29) | 3 (4)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-headache",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Headache",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 20,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 11,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Headache | 20 (29) | 11 (15)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-dermatitis",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Acne-like dermatitis",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 15,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 0,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Dermatitis acneiform | 15 (22) | 0"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-flush",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Hot flushes",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 13,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 4,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Hot flush | 13 (19) | 4 (6)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-alopecia",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Hair loss",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 13,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 1,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Alopecia | 13 (19) | 1 (1)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-alt",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "An increase in alanine aminotransferase",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 12,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 6,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Alanine aminotransferase level increased | 12 (17) | 6 (8)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-pain",
+   "cohort": "p13-rare-defi-treated",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Tumour pain",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 5,
+     "denominator": 69
+    },
+    {
+     "group": "Placebo",
+     "numerator": 13,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2",
+    "text": "Tumor pain | 5 (7) | 13 (18)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Category | Nirogacestat (N = 69) | Placebo (N = 72)"
+   }
+  },
+  {
+   "id": "p13-rare-defi-ovarian",
+   "cohort": "p13-rare-defi-fertility",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Ovarian dysfunction in women of childbearing potential",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Safety assessment during the trial",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 27,
+     "denominator": 36
+    },
+    {
+     "group": "Placebo",
+     "numerator": 0,
+     "denominator": 37
+    }
+   ],
+   "subgroup": {
+    "definition": "Women of childbearing potential in the safety population",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Table 2, ovarian dysfunction",
+    "text": "In women of childbearing potential in the safety population — no./total no. (%) | 27/36 (75) | 0/37"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Ovarian dysfunction (defined by the MedDRA preferred terms of amenorrhea, premature menopause, menopause, and ovarian failure) occurred in 27 of 36 women of childbearing potential (75%) receiving nirogacestat and in 0 of 37 receiving placebo."
+   }
+  },
+  {
+   "id": "p13-rare-defi-resolution",
+   "cohort": "p13-rare-defi-ovarian",
+   "population": "Adults with progressing desmoid tumours",
+   "endpoint": "Resolution of ovarian dysfunction",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Extended follow-up",
+   "groups": [
+    {
+     "group": "Nirogacestat",
+     "numerator": 20,
+     "denominator": 27
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225596/",
+    "location": "Results",
+    "text": "According to the investigators, 20 of 27 women of childbearing potential (74%) who had ovarian dysfunction events had event resolution on the basis of their assessment of symptoms, reproductive hormone values, or both (9 patients while receiving nirogacestat and 11 after stopping nirogacestat for any reason) as of the extended follow-up date of July 20, 2022."
+   },
+   "context": {
+    "location": "Table 2, ovarian dysfunction",
+    "text": "In women of childbearing potential in the safety population — no./total no. (%) | 27/36 (75) | 0/37"
+   }
+  }
+ ]
+}

@@ -6,13 +6,23 @@
  *   npx tsx scripts/reasoning/ingestion-ledger.ts record --pool 188 --branch t3/pool-188 [--commit <sha>] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts merge --pool 188 --commit <sha> [--dropped 123,456] [--write]
  *   npx tsx scripts/reasoning/ingestion-ledger.ts report [--wave <id>] [--json]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts diagnose (--branch <b> | --worktree <dir> | --transcript f.jsonl) [--top 12]
+ *   npx tsx scripts/reasoning/ingestion-ledger.ts improve --hypothesis "..." --change <sha> [--metric inputTokensPerResult] [--write]
  *
  * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops papers
  *          with no PMC copy, deals the rest to pools, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
  *          added (results new and changed per PMID), from the Codex rollout or Claude Code transcript, Modal traces and git.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
- * report   prints cost per result by pool and by wave, and every PMID that went to more than one pool.
+ * report   prints cost per result by pool and by wave, every PMID that went to more than one pool, and each process
+ *          change with the medians of the runs before and after it.
+ * diagnose says where one worker's tokens went (scripts/reasoning/agent-diagnose.ts): the tool outputs that stayed
+ *          longest in context, by kind, and the files read more than once. Run it after every record.
+ * improve  notes a change to the process (a brief, the skill, a script) and what it is expected to move, so the next
+ *          report can say whether it did.
+ *
+ * record takes --kind (pool, eval, fix, research, merge, coordinator; default pool): every delegated task is
+ * recorded, not only pools, with --pool naming the task.
  *
  * Without --write nothing is appended. The ledger, docs/ingestion/ledger.jsonl, holds no local paths or account
  * details: it is published with the repository.
@@ -23,6 +33,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 
 export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
@@ -34,9 +45,13 @@ export type Usage = { input: number; cached: number; output: number; peakContext
   providers?: string[]; models?: string[]; cacheWrite?: number };
 export type Run = { event: "run"; at: string; pool: string; branch: string; commit: string; base: string;
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
-  usage?: Usage; modalRuns: number; modalSeconds: number };
+  usage?: Usage; modalRuns: number; modalSeconds: number; kind?: string;
+  /** Share of context residency by kind of tool call, in per cent, from agent-diagnose. */
+  sinks?: Record<string, number> };
 export type Merge = { event: "merge"; at: string; pool: string; commit: string; dropped: string[] };
-export type LedgerEvent = Assign | Run | Merge;
+/** A change to the process, and the measure it is meant to move. */
+export type Improve = { event: "improve"; at: string; hypothesis: string; change: string; metric: string };
+export type LedgerEvent = Assign | Run | Merge | Improve;
 
 export function readLedger(path = LEDGER): LedgerEvent[] {
   if (!existsSync(path)) return [];
@@ -62,7 +77,7 @@ export function fullTextPmids(dir = resolve("src/data")): Set<string> {
 
 /** Held by a pool, assigned or recorded, that has not merged. */
 export function openAssignments(events: LedgerEvent[]): Map<string, string> {
-  const merged = new Set(events.filter(e => e.event === "merge").map(e => e.pool));
+  const merged = new Set(events.filter((e): e is Merge => e.event === "merge").map(e => e.pool));
   const open = new Map<string, string>();
   for (const e of events) {
     if ((e.event === "assign" || e.event === "run") && !merged.has(e.pool)) for (const p of e.pmids) open.set(p, e.pool);
@@ -234,7 +249,11 @@ function gitJson(ref: string, path: string): Record<string, ResultRow[]> {
   try { return JSON.parse(git("show", `${ref}:${path}`)); } catch { return {}; }
 }
 
-export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string }): Run {
+export function transcriptsFor(worktree: string) {
+  return [...rolloutsFor(worktree), ...claudeTranscriptsFor(worktree)];
+}
+
+export function record(opts: { pool: string; branch: string; commit?: string; base?: string; worktree?: string; kind?: string }): Run {
   const commit = git("rev-parse", opts.commit ?? opts.branch);
   const base = opts.base ? git("rev-parse", opts.base) : git("rev-parse", `${commit}^`);
   const files = git("diff", "--name-only", base, commit).split("\n").filter(Boolean);
@@ -251,9 +270,17 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
     ...rolloutsFor(worktree).map(f => summarizeRollout(read(f))),
     ...claudeTranscriptsFor(worktree).map(f => summarizeClaudeTranscript(read(f))),
   ]) : undefined;
+  const sinks = worktree ? sinkShares(transcriptsFor(worktree).flatMap(read)) : undefined;
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
-    ...(usage ? { usage } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds };
+    ...(usage ? { usage } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds,
+    ...(opts.kind && opts.kind !== "pool" ? { kind: opts.kind } : {}), ...(sinks ? { sinks } : {}) };
+}
+
+export function sinkShares(lines: string[]): Record<string, number> | undefined {
+  const d = diagnose(parseTranscript(lines));
+  if (!d.residency) return undefined;
+  return Object.fromEntries(d.categories.filter(c => c.share >= 1).map(c => [c.category, c.share]));
 }
 
 // ---------- report ----------
@@ -261,8 +288,8 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
 export function duplicates(events: LedgerEvent[]): Map<string, string[]> {
   const pools = new Map<string, Set<string>>();
   for (const e of events) {
-    const ids = e.event === "assign" || e.event === "run" ? e.pmids : [];
-    for (const p of ids) pools.set(p, (pools.get(p) ?? new Set()).add(e.pool));
+    if (e.event !== "assign" && e.event !== "run") continue;
+    for (const p of e.pmids) pools.set(p, (pools.get(p) ?? new Set()).add(e.pool));
   }
   return new Map([...pools].filter(([, s]) => s.size > 1).map(([p, s]) => [p, [...s].sort()]));
 }
@@ -274,7 +301,7 @@ export function report(events: LedgerEvent[], wave?: string) {
   const rows = [...runs.values()].filter(r => !wave || waveOf.get(r.pool) === wave).map(r => {
     const results = r.resultsAdded + r.resultsChanged;
     const u = r.usage;
-    return { pool: r.pool, wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
+    return { pool: r.pool, kind: r.kind ?? "pool", wave: waveOf.get(r.pool) ?? "-", provider: u?.providers?.join("+") ?? "-", papers: r.pmids.length, resultsAdded: r.resultsAdded,
       resultsChanged: r.resultsChanged, inputTokens: u?.input ?? null, uncachedInput: u ? u.input - u.cached : null,
       outputTokens: u?.output ?? null, peakContext: u?.peakContext ?? null, toolCalls: u?.toolCalls ?? null,
       failedCommandPct: u && u.commands ? Math.round(1000 * u.failedCommands / u.commands) / 10 : null,
@@ -290,10 +317,21 @@ export function report(events: LedgerEvent[], wave?: string) {
   const mediansOf = (rs: typeof rows) => ({ pools: rs.length,
     inputTokensPerResult: median(rs.map(r => r.inputTokensPerResult)), peakContext: median(rs.map(r => r.peakContext)),
     failedCommandPct: median(rs.map(r => r.failedCommandPct)), modalRuns: median(rs.map(r => r.modalRuns)) });
-  const byProvider = Object.fromEntries([...new Set(rows.map(r => r.provider))].sort()
-    .map(p => [p, mediansOf(rows.filter(r => r.provider === p))]));
+  // Ingestion cost per result is a pool measure: other kinds of task are listed but kept out of the medians.
+  const pools = rows.filter(r => r.kind === "pool");
+  const byProvider = Object.fromEntries([...new Set(pools.map(r => r.provider))].sort()
+    .map(p => [p, mediansOf(pools.filter(r => r.provider === p))]));
   // Models differ in tokenisation and habits: compare a wave with the last one on the same provider.
-  return { rows, medians: mediansOf(rows), byProvider,
+  // Each process change against the runs recorded before and after it, on the measure it named.
+  const atOf = new Map([...runs.values()].map(r => [r.pool, r.at]));
+  const improvements = events.filter((e): e is Improve => e.event === "improve").map(i => {
+    const key = i.metric as keyof ReturnType<typeof mediansOf>;
+    const before = pools.filter(r => (atOf.get(r.pool) ?? "") < i.at), after = pools.filter(r => (atOf.get(r.pool) ?? "") >= i.at);
+    return { at: i.at, hypothesis: i.hypothesis, change: i.change, metric: i.metric,
+      before: { runs: before.length, value: mediansOf(before)[key] ?? null },
+      after: { runs: after.length, value: mediansOf(after)[key] ?? null } };
+  });
+  return { rows, medians: mediansOf(pools), byProvider, improvements,
     duplicatePmids: Object.fromEntries(dup), droppedAtMerge: merges.reduce((n, m) => n + m.dropped.length, 0) };
 }
 
@@ -304,6 +342,8 @@ async function main() {
   const { values: v } = parseArgs({ args: rest, options: {
     wave: { type: "string" }, pools: { type: "string" }, per: { type: "string" }, candidates: { type: "string" },
     pmids: { type: "string" }, base: { type: "string" }, write: { type: "boolean" }, pool: { type: "string" },
+    kind: { type: "string" }, transcript: { type: "string", multiple: true }, top: { type: "string" },
+    hypothesis: { type: "string" }, change: { type: "string" }, metric: { type: "string" },
     branch: { type: "string" }, commit: { type: "string" }, worktree: { type: "string" }, dropped: { type: "string" },
     json: { type: "boolean" },
   } });
@@ -335,7 +375,7 @@ async function main() {
   }
   if (cmd === "record") {
     if (!v.pool || !v.branch) throw new Error("record needs --pool and --branch");
-    const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree });
+    const run = record({ pool: v.pool, branch: v.branch, commit: v.commit, base: v.base, worktree: v.worktree, kind: v.kind });
     console.log(JSON.stringify(run, null, v.json ? 0 : 1));
     if (v.write) append(run);
     return;
@@ -359,9 +399,29 @@ async function main() {
     const dups = Object.entries(r.duplicatePmids);
     console.log(`PMIDs in more than one pool: ${dups.length}${dups.length ? " : " + dups.map(([p, s]) => `${p} (${s.join(", ")})`).join("; ") : ""}`);
     console.log(`duplicate PMIDs dropped at merge: ${r.droppedAtMerge}`);
+    for (const i of r.improvements) console.log(`change ${i.change.slice(0, 9)} (${i.at.slice(0, 10)}) ${i.hypothesis}\n  ${i.metric}: ` +
+      `${i.before.value ?? "-"} over ${i.before.runs} runs before, ${i.after.value ?? "-"} over ${i.after.runs} after`);
     return;
   }
-  throw new Error("usage: ingestion-ledger.ts plan|record|merge|report (see the header)");
+  if (cmd === "diagnose") {
+    const worktree = v.worktree ?? (v.branch ? modalFor(v.branch).worktree : undefined);
+    const files = v.transcript ?? (worktree ? transcriptsFor(worktree) : []);
+    if (!files.length) throw new Error("diagnose needs --transcript, or a --worktree or --branch with transcripts");
+    for (const f of files) {
+      console.log(`\n== ${f.split("/").pop()}`);
+      console.log(formatDiagnosis(diagnose(parseTranscript(readFileSync(f, "utf8").split("\n")), Number(v.top ?? 12))));
+    }
+    return;
+  }
+  if (cmd === "improve") {
+    if (!v.hypothesis || !v.change) throw new Error("improve needs --hypothesis and --change");
+    const e: Improve = { event: "improve", at: new Date().toISOString(), hypothesis: v.hypothesis,
+      change: git("rev-parse", v.change), metric: v.metric ?? "inputTokensPerResult" };
+    console.log(JSON.stringify(e));
+    if (v.write) append(e);
+    return;
+  }
+  throw new Error("usage: ingestion-ledger.ts plan|record|merge|report|diagnose|improve (see the header)");
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

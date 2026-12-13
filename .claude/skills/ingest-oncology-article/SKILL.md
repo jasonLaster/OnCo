@@ -77,6 +77,10 @@ ingestion in parallel" in `docs/INGESTION-WORKFLOW.md`). Brief pools with the te
 when it finishes, `merge` when it lands, and put the `report` table in the milestone changelog. Do not hand-write a pool
 brief or let a pool choose its own papers.
 
+After each task finishes, `record` it (with `--kind` when it is not a pool) and run `diagnose` on its branch; once per
+milestone, make one change to the process that the diagnoses point at and log it with `improve`, so the next `report`
+shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-kit.ts` output, not the source files.
+
 ## Traps that have already cost a round
 
 - A parser or model may find a row; only a text layer may verify it. A supplement table can be quoted when its text

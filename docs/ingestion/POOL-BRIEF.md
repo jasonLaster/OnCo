@@ -4,7 +4,10 @@ Papers, assigned to this pool only. Do not take others, even ones that look bett
 {{PMIDS}}
 
 Follow `.claude/skills/ingest-oncology-article/SKILL.md` and `docs/INGESTION-WORKFLOW.md`. AGENTS.md "Never" rules bind
-you. Three rules decide most of the cost of a pool:
+you. Start with `npx tsx scripts/reasoning/pool-kit.ts`: one read of about 4,000 tokens gives typical result rows,
+the types a pool fills, the smallest pool and its registry line. Do not read `src/lib/paper-result.ts`,
+`ingestion-yield.ts`, `reasoning/index.ts` or other pools for the same: in pools 180 to 187 those reads, repeated,
+were half of all context. Three rules decide most of the rest:
 
 1. Read papers only through `scripts/reasoning/fulltext-digest.ts` (`--pmid`, `--grep`, `--section`, `--table`,
    `--check`). Never print raw XML, a whole JSON data file or a whole source file into your context: everything you
@@ -12,7 +15,7 @@ you. Three rules decide most of the cost of a pool:
 2. Write the pool as data plus one `definePool` call (`src/data/reasoning/ingestion-pool.ts`; docs/INGESTION-WORKFLOW.md,
    stage 4) and register it with one line appended to `src/data/reasoning/ingestion-pools.ts`. Never copy another
    pool's loop, and do not edit `paper-results.ts` or `reasoning/index.ts` for the pool. Read one migrated pool
-   (`rg -l definePool src/data/reasoning`) for the shape, once.
+   (the kit prints the smallest) for the shape, once.
 3. Run `--check` on every span before writing it. A result quotes the paper it is keyed under.
 
 Gates, on Modal (onco-modal-runner skill), two batches at most. Script names are exact:

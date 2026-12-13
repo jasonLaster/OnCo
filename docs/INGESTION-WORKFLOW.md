@@ -251,6 +251,33 @@ Compare each wave's `report` medians with the last wave on the same provider bef
 splits medians by provider, because Codex and Claude count and spend tokens differently. For Claude, `input` counts
 cache reads and cache writes as well as fresh input, so the two providers share one definition of input tokens.
 
+### The improvement loop
+
+Every delegated task is recorded, not only pools: `record --kind eval|fix|research|merge|coordinator --pool <task id>`.
+Pools alone count towards the cost-per-result medians; the other kinds are listed so their cost is visible.
+
+```
+# after each task: where its tokens went
+npx tsx $L diagnose --branch <branch>        # or --worktree <dir>, or --transcript <file.jsonl>
+# once per milestone: one change to the process, named with the measure it should move
+npx tsx $L improve --hypothesis "pool kit replaces source reads" --change <sha> --metric inputTokensPerResult --write
+npx tsx $L report                            # each change with the medians of the pool runs before and after it
+```
+
+`diagnose` (`scripts/reasoning/agent-diagnose.ts`) charges each tool output for every model request that follows it,
+because everything printed stays in context and is re-sent: a 6,000-token file read at step 3 of 100 costs 600,000
+input tokens. It groups that cost by kind of call (reading files, searching, Modal, paper text, parsing XML by hand),
+lists the largest single outputs and the files read more than once. `record` stores the shares by kind with the run.
+
+The first diagnosis, of pool 180 (Codex) and the generator task (Claude), found the same thing on both providers:
+about half of all context residency was source files read to learn the code, `src/lib/paper-result.ts` seven times in
+one pool. `scripts/reasoning/pool-kit.ts` now prints what a pool needs from the code in about 4,000 tokens, generated
+from the code so it cannot drift, and the pool brief says to read it instead. The next wave's `report` says whether
+cost per result fell.
+
+Run the loop with few workers. A change is judged against the runs after it, so a wave of twelve pools all briefed
+before the diagnosis teaches nothing about the change; a few at a time, recorded and diagnosed as each finishes, does.
+
 ## Rules this workflow does not relax
 
 - A source that cannot be reached is a named gap on the page, never a plausible number.

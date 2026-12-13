@@ -135,6 +135,14 @@ describe("intravesical BCG, doxorubicin and QT risk boundaries", () => {
     for (const value of [0, days - 0.1, String(days - 1)]) expect(evaluate(id, { [atom]: value })).toHaveLength(1);
     for (const value of [days, String(days), -1, " ", NaN]) expect(evaluate(id, { [atom]: value })).toEqual([]);
   });
+  it("names the affected drug while a QTc conflict is unresolved", () => {
+    const conflict = { qtcConflict: "conflict" };
+    expect(evaluate("opt-hrpos-ribociclib", conflict)).toMatchObject([{
+      severity: "hold", drugs: ["ribociclib"], detail: expect.stringMatching(/hold ribociclib.*conflicting QTc/i),
+    }]);
+    expect(evaluate("opt-hrpos-abemaciclib", conflict)).toEqual([]);
+    expect(evaluate("opt-hrpos-ribociclib", { qtcMs: 430 })).toEqual([]);
+  });
   it.each(["cml-nilotinib", "opt-hrpos-ribociclib"])("checks potassium below 3.5 mmol/L on %s", id => {
     for (const potassiumMmolL of [3.49, " 3.4 "]) {
       expect(evaluate(id, { potassiumMmolL })).toMatchObject([{ basis: expect.stringContaining("Merck Manual") }]);
@@ -218,7 +226,7 @@ describe("label rule contract", () => {
     const json = JSON.stringify(LABEL_SPECIFIC_SAFETY_RULES);
     const rules: LabelSpecificSafetyRule[] = JSON.parse(json);
     expect(rules).toEqual(LABEL_SPECIFIC_SAFETY_RULES);
-    expect(rules).toHaveLength(16);
+    expect(rules).toHaveLength(17);
     expect(new Set(rules.map(r => r.gate)).size).toBe(rules.length);
     const slice = rules.filter(r => r.drugs.some(d => d === "bevacizumab"));
     expect(labelSpecificSafetyAlerts("mcrc-doublet-bev", allDrugs, allRisks, {}, slice)).toEqual(bev(allRisks));

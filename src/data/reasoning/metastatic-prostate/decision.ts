@@ -33,6 +33,7 @@ const hormoneSensitive: DecisionOptionInput[] = [
   {
     id: "mprost-adt-abiraterone", label: "ADT plus abiraterone and prednisone",
     appliesTo: MHSPC, intervention: ["abiraterone"],
+    coAdministered: [["prednisone"]], // Zytiga §1 (DailyMed setid 4e338e89-3cf2-48eb-b6e2-a06c608c6513).
     argumentsFor: [
       { claim: "mprost-latitude-os", summary: "Longer survival in newly diagnosed high-risk disease." },
       { claim: "mprost-stampede-abiraterone-os", summary: "Fewer deaths in men starting long-term hormone therapy." },

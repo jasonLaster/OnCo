@@ -702,7 +702,12 @@ export const COMEDICATION_FACTS: Readonly<Record<string, readonly (readonly [Dim
   const add = (ids: readonly string[], dimension: Dimension, value: string) => {
     for (const id of ids) (out[id] ??= []).push([dimension, value]);
   };
-  add([...agentsOfStrength(DDI_LITE.inhibitor, "strong"), "itraconazole"], "cyp3a4Comedication", "strong-inhibitor");
+  // Paxlovid boxed warning and §7.3 (DailyMed setid 8a99d6d6-fd9e-45bb-b1bf-48c7f761232a).
+  add([...agentsOfStrength(DDI_LITE.inhibitor, "strong"), "itraconazole", "nirmatrelvir-ritonavir"], "cyp3a4Comedication", "strong-inhibitor");
+  // Tukysa §§7.1, 12.3 (DailyMed setid f27eb1b9-b7fc-424e-988f-84dd7bb195a3).
+  add(["gemfibrozil"], "cyp2c8Comedication", "strong-inhibitor");
+  // Voranigo §§7.1, 12.3 (DailyMed setid 31405fee-55b7-4857-987e-2724ee76be84).
+  add(["fluvoxamine"], "cyp1a2Comedication", "strong-inhibitor");
   add([...agentsOfStrength(DDI_LITE.inhibitor, "moderate"), "verapamil", "erythromycin"], "cyp3a4Comedication", "moderate-inhibitor");
   add([...agentsOfStrength(DDI_LITE.inducer, "strong"), "rifampin"], "cyp3a4Comedication", "strong-inducer");
   // FDA table above and paroxetine §5.12 (DailyMed setid 326e8ab0-6886-4749-9544-885b37070051).

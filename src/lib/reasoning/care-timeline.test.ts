@@ -589,7 +589,9 @@ describe("red-team regressions", () => {
       ["anticoagulation", "therapeutic", ["apixaban", "rivaroxaban", "edoxaban", "dabigatran", "warfarin"]],
       ["cyp2d6Comedication", "strong-inhibitor", ["paroxetine", "fluoxetine", "bupropion", "quinidine", "terbinafine", "cinacalcet"]],
       ["cyp3a4Comedication", "moderate-inhibitor", ["fluconazole", "diltiazem", "verapamil", "erythromycin", "aprepitant"]],
-      ["cyp3a4Comedication", "strong-inhibitor", ["itraconazole"]],
+      ["cyp3a4Comedication", "strong-inhibitor", ["itraconazole", "nirmatrelvir-ritonavir"]],
+      ["cyp2c8Comedication", "strong-inhibitor", ["gemfibrozil"]],
+      ["cyp1a2Comedication", "strong-inhibitor", ["fluvoxamine"]],
     ] as const) for (const drugId of drugs) {
       expect(read(med(drugId)).patient[dimension], drugId).toEqual([value]);
       expect(read(med(drugId), {

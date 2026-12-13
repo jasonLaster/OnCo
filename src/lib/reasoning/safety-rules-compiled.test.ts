@@ -167,6 +167,20 @@ describe("compiled safety rules: the module is browser-safe", () => {
     expect(decodeSafetyPack(wire)).toEqual(pack);
   });
 
+  it("reuses reviewed label rows and preserves overrides without changing the dictionary", () => {
+    const slice = sliceSafetyPack(compact, { drugs: ["enfortumab-vedotin"] });
+    const wire = encodeSafetyPack(slice);
+    const rule = slice.rules.find(r => r.gate === "enfortumab-vedotin-hyperglycaemia")!;
+    expect(wire).not.toContain(rule.requiredCheck);
+    const changed = decodeSafetyPack(wire);
+    const override = changed.rules.find(r => r.gate === rule.gate)!;
+    override.requiredCheck += " (test override)";
+    override.sourceBasis.section = "test";
+    changed.digest = digestRules(changed.rules);
+    expect(decodeSafetyPack(encodeSafetyPack(changed))).toEqual(changed);
+    expect(decodeSafetyPack(wire)).toEqual(slice);
+  });
+
   it("decodes a version 1 pack and rejects changed rule data", () => {
     const empty = sliceSafetyPack(compileSafetyRulePack(liveSource(false)), { drugs: [] });
     const table = ["schema", empty.schema, "rules", "regimens", "topical", "routeLabels", "digest", empty.digest];
@@ -214,6 +228,8 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     ["paclitaxel", "priorPaclitaxelHypersensitivityGrade", "contraindicated", "e4be6cbf-72b9-4f7f-9b1b-459b2d35961a"],
     ["oxaliplatin", "priorPlatinumHypersensitivityGrade", "contraindicated", "e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64"],
     ["bevacizumab", "priorBevacizumabGiPerforation", "hold", "939b5d1f-9fb2-4499-80ef-0607aa6b114e"],
+    ["enfortumab-vedotin", "priorEnfortumabSjsGrade", "hold", "b5631d3e-4604-4363-8f20-11dfc5a4a8ed"],
+    ["lenalidomide", "priorThalidomideRashGrade", "hold", "5fa97bf5-28a2-48f1-8955-f56012d296be"],
   ])("blocks mandatory %s re-exposure and warns for an optional backbone", (drug, atom, severity, setid) => {
     const atoms = { [atom]: 4 };
     expect(run(opt([drug]), {}, atoms)).toMatchObject([{
@@ -224,6 +240,23 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     }]);
     expect(run(opt([drug]), {}, { [atom]: 0 })).toEqual([]);
     expect(run(opt(["carboplatin"]), {}, atoms)).toEqual([]);
+  });
+
+  it("distinguishes any confirmed SJS/TEN history, grade 4 thalidomide rash and active PML", () => {
+    const therapy = opt(["enfortumab-vedotin", "lenalidomide", "rituximab"]);
+    expect(run(therapy, {}, { priorEnfortumabSjsGrade: 0, priorThalidomideRashGrade: 3, activePml: "resolved" })).toEqual([]);
+    expect(brief(run(therapy, {}, { priorEnfortumabSjsGrade: 1 }))).toEqual(["enfortumab-sjs-ten:hold:enfortumab-vedotin"]);
+    expect(run(therapy, {}, { activePml: "present" })).toMatchObject([{
+      drugs: ["rituximab"], severity: "hold", sourceBasis: { citation: "dailymed:b172773b-3905-4a1c-ad95-bab4b6126563" },
+    }]);
+  });
+
+  it("holds only QT-prolonging drugs while readings conflict", () => {
+    const conflict = { qtcConflict: "conflict" };
+    expect(pack.rules.find(r => r.gate === "qtc-conflict")?.drugs).toEqual(QT_PROLONGING);
+    expect(brief(run(opt(["ribociclib", "letrozole"]), {}, conflict))).toEqual(["qtc-conflict:hold:ribociclib"]);
+    expect(run(opt(["letrozole"]), {}, conflict)).toEqual([]);
+    expect(run(opt(["ribociclib"]), {}, { qtcMs: 430 })).toEqual([]);
   });
 
   it("reports checkpoint history conflicts with the toxicity and never blocks for a conflict alone", () => {

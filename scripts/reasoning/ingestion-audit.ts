@@ -3,6 +3,7 @@
  *
  *   npx tsx scripts/reasoning/ingestion-audit.ts --summary
  *   npx tsx scripts/reasoning/ingestion-audit.ts --top-backfill 30
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --candidates --json
  *   npx tsx scripts/reasoning/ingestion-audit.ts --slice metastatic-tnbc
  *   npx tsx scripts/reasoning/ingestion-audit.ts --paper 32101663
  *   npx tsx scripts/reasoning/ingestion-audit.ts --summary --json
@@ -64,6 +65,15 @@ if (value("--paper")) {
   const ps = report.papers.filter(p => p.slices.includes(value("--slice")!)).sort((a, b) => a.score - b.score);
   if (!s) { console.error(`unknown slice ${value("--slice")}; known: ${report.bySlice.map(x => x.slice).join(", ")}`); process.exit(2); }
   console.log(json ? JSON.stringify({ ...s, papers: ps }, null, 1) : [`${value("--slice")}: ${s.score}/100 over ${s.papers} papers`, ...ps.map(row)].join("\n"));
+} else if (flag("--candidates")) {
+  // Keep the existing backfill ranking intact. Trial records with no results never enter that ranking.
+  const unseen = [...report.unextractedTrialPapers].sort((a, b) =>
+    (b.degree ?? 0) - (a.degree ?? 0) || (b.year ?? 0) - (a.year ?? 0) || a.pmid.localeCompare(b.pmid));
+  const candidates = [
+    ...topBackfill(report, report.papers.length).map(p => ({ pmid: p.pmid, queue: "backfill" })),
+    ...unseen.map(p => ({ pmid: p.pmid, queue: "unextracted" })),
+  ];
+  console.log(json ? JSON.stringify(candidates) : candidates.map(p => p.pmid + "\t" + p.queue).join("\n"));
 } else if (value("--top-backfill")) {
   const top = topBackfill(report, Number(value("--top-backfill")) || 30);
   console.log(json ? JSON.stringify(top, null, 1) : [`Top ${top.length} under-extracted high-impact papers (impact x missing yield):`, ...top.map((p, i) => `${String(i + 1).padStart(2)}. value ${String(p.backfillValue).padStart(5)} ${row(p)}\n      ${p.gaps.slice(0, 3).join(" | ")}`)].join("\n"));

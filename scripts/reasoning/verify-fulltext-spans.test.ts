@@ -161,3 +161,31 @@ describe("supplement spans", () => {
     for (const bad of ["0", "5-3", "a", "1-"]) expect(() => markerRange(bad), bad).toThrow("Bad page range");
   });
 });
+
+describe("PMC archive fallback", () => {
+  it("discovers the newest matching version and independently checks a body span", async () => {
+    const urls: string[] = [];
+    const [check] = await verifyPaper("123", [{ id: "row", source: { ...source, text: "12 vs 21" } }], async url => {
+      urls.push(url);
+      if (url.includes("list-type")) return new Response("<Prefix>PMC456.2/</Prefix><Prefix>PMC456.10/</Prefix><Prefix>PMC999.12/</Prefix>");
+      if (url.endsWith(".xml")) return new Response(article);
+      return new Response("<article><front/></article>");
+    });
+    expect(urls.at(-1)).toBe("https://pmc-oa-opendata.s3.amazonaws.com/PMC456.10/PMC456.10.xml");
+    expect(check.status).toBe("matched-body");
+    expect(check.sha256).toMatch(/^[a-f0-9]{64}$/);
+  });
+
+  it("rejects wrong-paper responses and repairs a stale digest cache before reuse", async () => {
+    const { xmlFor } = await import("./fulltext-digest");
+    const cache = mkdtempSync(join(tmpdir(), "onco-body-"));
+    const { writeFileSync } = await import("node:fs");
+    writeFileSync(join(cache, "PMC456.xml"), article.replace("123", "789"));
+    await expect(xmlFor("123", "PMC456", false, cache, async () => new Response(article.replace("123", "789"))))
+      .rejects.toThrow("unconfirmed article identity");
+    const first = await xmlFor("123", "PMC456", false, cache, async () => new Response(article));
+    const second = await xmlFor("123", "PMC456", false, cache, async () => { throw new Error("unexpected network request"); });
+    expect(second.sha256).toBe(first.sha256);
+    expect(second.cached).toBe(true);
+  });
+});

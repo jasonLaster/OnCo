@@ -1,24 +1,34 @@
 import { describe, expect, it } from "vitest";
-import { brief, deal, duplicates, filterCandidates, openAssignments, report, resultDelta, summarizeRollout,
+import { brief, deal, duplicates, filterCandidates, preflight, openAssignments, report, resultDelta, summarizeRollout,
   type LedgerEvent } from "./ingestion-ledger";
 
 const assign = (pool: string, pmids: string[], wave = "w1"): LedgerEvent =>
   ({ event: "assign", at: "2026-12-12T00:00:00Z", wave, pool, pmids });
 
 describe("ingestion ledger", () => {
-  it("skips papers already ingested from full text, held by an unmerged pool, or with no PMC copy", () => {
+  it("filters covered, held and duplicate papers before doing any network work", async () => {
     const events = [assign("1", ["10"]), assign("2", ["20"]),
       { event: "merge", at: "", pool: "2", commit: "x", dropped: [] } as LedgerEvent];
-    const { keep, skipped } = filterCandidates(["5", "10", "20", "30", "40", "40"], {
-      fullText: new Set(["5"]), open: openAssignments(events), pmc: new Map([["10", "PMC1"], ["20", "PMC2"], ["40", "PMC4"]]),
+    const ctx = { fullText: new Set(["5"]), open: openAssignments(events) };
+    const ids = ["5", "10", "20", "30", "40", "40", "50"];
+    expect(filterCandidates(ids, ctx).keep).toEqual(["20", "30", "40", "50"]);
+    const checked: string[] = [];
+    const plan = await preflight(ids, ctx, 1, {
+      async pmcids(batch) {
+        expect(batch).toEqual(["20", "30", "40", "50"]);
+        return new Map([["30", "PMC3"], ["40", "PMC4"], ["50", "PMC5"]]);
+      },
+      async xmlFor(pmid) {
+        checked.push(pmid);
+        if (pmid === "30") throw new Error("empty article body");
+        return { provider: "cache", sha256: "abc", cached: true, article: { tables: [{}], supplements: [] } };
+      },
     });
-    expect(keep).toEqual(["20", "40"]);
-    const oa = filterCandidates(["20", "40"], { fullText: new Set(), open: new Map(), openAccess: new Set(["40"]),
-      pmc: new Map([["20", "PMC2"], ["40", "PMC4"]]) });
-    expect(oa.keep).toEqual(["40"]);
-    expect(oa.skipped).toEqual([{ pmid: "20", reason: "PMC copy has no open XML (author manuscript)" }]);
-    expect(skipped.map(s => [s.pmid, s.reason])).toEqual([
-      ["5", "already has full-text results"], ["10", "assigned to pool 1, not yet merged"], ["30", "no PMC copy"]]);
+    expect(checked).toEqual(["30", "40"]);
+    expect([...plan.sources.keys()]).toEqual(["40"]);
+    expect(plan.skipped.map(s => s.reason)).toEqual(["already has full-text results",
+      "assigned to pool 1, not yet merged", "no PMC mapping", "empty article body"]);
+    expect(plan.stats).toMatchObject({ resolved: 4, probed: 2, cached: 1, ready: 1 });
   });
 
   it("deals candidates in order and never gives a pool more than its share", () => {

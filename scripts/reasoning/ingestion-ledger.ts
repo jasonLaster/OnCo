@@ -10,7 +10,7 @@
  *   npx tsx scripts/reasoning/ingestion-ledger.ts improve --hypothesis "..." --change <sha> [--metric inputTokensPerResult] [--write]
  *
  * plan     drops papers already ingested from full text or assigned to a pool that has not merged, drops papers
- *          with no PMC copy or whose PMC copy has no open XML, deals the rest to pools, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
+ *          papers without a verified article body, and prints each pool's brief from docs/ingestion/POOL-BRIEF.md.
  * record   reads what a finished pool cost (tokens, tool calls, failed commands, Modal runs and seconds) and what it
  *          added (results new and changed per PMID), from the Codex rollout or Claude Code transcript, Modal traces and git.
  * merge    notes which commit landed and which duplicate PMIDs were thrown away at merge.
@@ -38,7 +38,8 @@ import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
 const BRIEF = resolve("docs/ingestion/POOL-BRIEF.md");
 
-export type Assign = { event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
+type Source = { pmcid: string; sha256: string; provider: string; tables: number; supplements: number };
+export type Assign = { sources?: Record<string, Source>; event: "assign"; at: string; wave: string; pool: string; pmids: string[]; base?: string };
 /** input counts every prompt token, cached or not, so Codex and Claude compare on one scale. */
 export type Usage = { input: number; cached: number; output: number; peakContext: number; toolCalls: number;
   commands: number; failedCommands: number; minutes: number; sessions: number;
@@ -86,18 +87,50 @@ export function openAssignments(events: LedgerEvent[]): Map<string, string> {
 }
 
 export type Skip = { pmid: string; reason: string };
-export function filterCandidates(candidates: string[], ctx: { fullText: Set<string>; open: Map<string, string>; pmc: Map<string, string>;
-  openAccess?: Set<string> }) {
+type LocalCoverage = { fullText: Set<string>; open: Map<string, string> };
+
+export function filterCandidates(candidates: string[], ctx: LocalCoverage) {
   const keep: string[] = [];
   const skipped: Skip[] = [];
-  for (const pmid of [...new Set(candidates)]) {
+  for (const pmid of new Set(candidates)) {
+    if (!/^[1-9]\d*$/.test(pmid)) throw new Error(`Invalid PMID: ${pmid}`);
     if (ctx.fullText.has(pmid)) skipped.push({ pmid, reason: "already has full-text results" });
     else if (ctx.open.has(pmid)) skipped.push({ pmid, reason: `assigned to pool ${ctx.open.get(pmid)}, not yet merged` });
-    else if (!ctx.pmc.has(pmid)) skipped.push({ pmid, reason: "no PMC copy" });
-    else if (ctx.openAccess && !ctx.openAccess.has(pmid)) skipped.push({ pmid, reason: "PMC copy has no open XML (author manuscript)" });
     else keep.push(pmid);
   }
   return { keep, skipped };
+}
+
+/** Do local work first. Stop resolving IDs and reading bodies as soon as this wave is full. */
+export async function preflight(candidates: string[], ctx: LocalCoverage, capacity: number, reader: {
+  pmcids: (ids: string[]) => Promise<Map<string, string>>;
+  xmlFor: (pmid: string, pmcid: string, cloudFirst: boolean) => Promise<{
+    sha256: string; provider: string; cached: boolean; article: { tables: unknown[]; supplements: unknown[] };
+  }>;
+}) {
+  const { keep: pending, skipped } = filterCandidates(candidates, ctx);
+  const sources = new Map<string, Source>();
+  let resolved = 0, probed = 0, cached = 0;
+  for (let i = 0; i < pending.length && sources.size < capacity; i += 200) {
+    const batch = pending.slice(i, i + 200);
+    const pmc = await reader.pmcids(batch);
+    resolved += batch.length;
+    for (const pmid of batch) {
+      if (sources.size >= capacity) break;
+      const pmcid = pmc.get(pmid);
+      if (!pmcid) { skipped.push({ pmid, reason: "no PMC mapping" }); continue; }
+      probed++;
+      try {
+        const doc = await reader.xmlFor(pmid, pmcid, true);
+        if (doc.cached) cached++;
+        sources.set(pmid, { pmcid, sha256: doc.sha256, provider: doc.provider,
+          tables: doc.article.tables.length, supplements: doc.article.supplements.length });
+      } catch (e) {
+        skipped.push({ pmid, reason: e instanceof Error ? e.message : String(e) });
+      }
+    }
+  }
+  return { sources, skipped, stats: { candidates: candidates.length, pending: pending.length, resolved, probed, cached, ready: sources.size } };
 }
 
 /** Deal in candidate order, so each pool gets a share of the highest-value papers. */
@@ -358,12 +391,14 @@ async function main() {
     const fromFile = v.candidates
       ? (JSON.parse(readFileSync(v.candidates, "utf8")) as { pmid: string }[]).map(p => String(p.pmid)) : [];
     const candidates = [...fromFile, ...list(v.pmids)];
-    const { pmcids, openAccessPmids } = await import("./fulltext-digest");
-    const pmc = await pmcids(candidates);
-    const openAccess = await openAccessPmids([...pmc.keys()]);
-    const { keep, skipped } = filterCandidates(candidates, { fullText: fullTextPmids(), open: openAssignments(events), pmc, openAccess });
     const per = Number(v.per ?? 4);
-    const plan = deal(keep, pools, per);
+    if (!Number.isSafeInteger(per) || per < 1 || !pools.length || new Set(pools).size !== pools.length)
+      throw new Error("Expected distinct pool names and a positive --per");
+    if (v.write && events.some(e => "pool" in e && pools.includes(e.pool))) throw new Error("Pool name already used");
+    const { sources, skipped, stats } = await preflight(candidates, { fullText: fullTextPmids(), open: openAssignments(events) },
+      pools.length * per, await import("./fulltext-digest"));
+    console.error(JSON.stringify(stats));
+    const plan = deal([...sources.keys()], pools, per);
     const base = v.base ? git("rev-parse", v.base) : git("rev-parse", "HEAD");
     const template = readFileSync(BRIEF, "utf8");
     for (const s of skipped) console.error(`skip ${s.pmid}: ${s.reason}`);
@@ -371,8 +406,9 @@ async function main() {
       const pmids = plan[pool];
       if (pmids.length < per) console.error(`pool ${pool} has ${pmids.length} of ${per} papers: too few candidates`);
       console.log(`\n===== POOL ${pool} =====\n` + brief(template, { POOL: pool, WAVE: v.wave, BASE: base.slice(0, 9),
-        PMIDS: pmids.map(p => `${p} (${pmc.get(p)})`).join(", ") }));
-      if (v.write && pmids.length) append({ event: "assign", at: new Date().toISOString(), wave: v.wave, pool, pmids, base });
+        PMIDS: pmids.map(p => `${p} (${sources.get(p)!.pmcid})`).join(", ") }));
+      if (v.write && pmids.length) append({ event: "assign", at: new Date().toISOString(), wave: v.wave, pool, pmids, base,
+        sources: Object.fromEntries(pmids.map(p => [p, sources.get(p)!])) });
     }
     return;
   }

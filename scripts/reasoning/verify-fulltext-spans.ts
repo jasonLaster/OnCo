@@ -1,5 +1,5 @@
 /**
- * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json] [--no-supplement]
+ * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json] [--no-supplement] [--strict] [--cloud-first]
  * Repeat --pmid to add IDs. Apply the limit after filtering in corpus order.
  * Read-only audit. One check per non-abstract result, even for shared spans.
  * A table match checks cell order, not the interpretation of merged headings.
@@ -9,6 +9,7 @@
  * Supplement checks need poppler's pdftotext; without it the run stops and names the missing tool. --no-supplement
  * skips the supplement step (the Modal image has no pdftotext), leaving every appendix span a lead.
  */
+import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -178,18 +179,38 @@ function loadPapers() {
   return [...papers].sort(([a], [b]) => Number(a) - Number(b));
 }
 
-async function fetchArticle(id: DocumentId, request: RequestXml) {
+/** Only accept an identified, nonempty article. The verifier always refetches, independently of the digest cache. */
+export function checkedArticle(xml: string, id: DocumentId, provider: string) {
+  const article = parseArticle(xml, id);
+  return { article, provider, xml, sha256: createHash("sha256").update(xml).digest("hex") };
+}
+
+export async function fetchArticle(id: DocumentId, request: RequestXml = fetch, cloudFirst = false) {
+  if (!/^PMC[1-9]\d*$/.test(id.pmcid) || !/^[1-9]\d*$/.test(id.pmid)) throw new Error("Invalid PMID or PMCID");
   const errors: string[] = [];
+  const cloud = "https://pmc-oa-opendata.s3.amazonaws.com/";
+  const read = async (url: string) => {
+    const res = await request(url, { headers: { "User-Agent": "OnCo-fulltext-span-audit/1.0" }, signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.text();
+  };
   const urls = [
     "https://www.ebi.ac.uk/europepmc/webservices/rest/" + id.pmcid + "/fullTextXML",
     "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&retmode=xml&tool=onco-spans&id=" + id.pmcid.slice(3),
   ];
-  for (const url of urls) {
+  for (const url of cloudFirst ? [cloud, ...urls] : [...urls, cloud]) {
     try {
-      const res = await request(url, { headers: { "User-Agent": "OnCo-fulltext-span-audit/1.0" }, signal: AbortSignal.timeout(15000) });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const article = parseArticle(await res.text(), id);
-      return { article, provider: new URL(url).hostname };
+      let source = url;
+      if (url === cloud) {
+        // Discover the latest version instead of assuming .1 or silently reverting to an older cut.
+        const listing = await read(cloud + "?list-type=2&prefix=" + id.pmcid + ".&delimiter=/");
+        const versions = [...listing.matchAll(/<Prefix>(PMC[0-9]+)\.([0-9]+)\/<\/Prefix>/g)]
+          .filter(m => m[1] === id.pmcid).map(m => Number(m[2]));
+        if (!versions.length) throw new Error("no version listed");
+        const key = id.pmcid + "." + Math.max(...versions);
+        source = cloud + key + "/" + key + ".xml";
+      }
+      return { ...checkedArticle(await read(source), id, new URL(url).hostname), url: source };
     } catch (error) {
       errors.push(new URL(url).hostname + " " + (error instanceof Error ? error.message : "fetch error").slice(0, 100));
     }
@@ -210,14 +231,14 @@ async function lookupSupplement(pmcid: string, options: SupplementOptions): Prom
 
 /** `supplements: false` skips the supplement step; otherwise the ZIP is fetched with `request` and cached. */
 export async function verifyPaper(pmid: string, spans: Span[], request: RequestXml = fetch,
-  supplements: (SupplementOptions & { pdfText?: PdfText }) | false = {}) {
+  supplements: (SupplementOptions & { pdfText?: PdfText }) | false = {}, cloudFirst = false) {
   const documents = new Map<string, Awaited<ReturnType<typeof fetchArticle>>>();
   const lookups = new Map<string, SupplementLookup>();
   const checks = [];
   for (const { id, source } of spans) {
     if (source.section === "abstract") continue;
     const pmcid = /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
-    if (pmcid && !documents.has(pmcid)) documents.set(pmcid, await fetchArticle({ pmid, pmcid }, request));
+    if (pmcid && !documents.has(pmcid)) documents.set(pmcid, await fetchArticle({ pmid, pmcid }, request, cloudFirst));
     const doc = pmcid ? documents.get(pmcid) : undefined;
     let status: Status = doc?.article ? classify(source, doc.article) : "xml-unavailable";
     let supplement: SupplementMatch | undefined;
@@ -229,7 +250,7 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
       if (supplement) status = "matched-supplement";
       else reason = lookup.error ?? "supplement: not in any text layer of " + lookup.supp!.files.length + " file(s)";
     }
-    checks.push({ pmid, pmcid, result: id, location: source.location, status, provider: doc?.provider,
+    checks.push({ pmid, pmcid, result: id, location: source.location, status, provider: doc?.provider, sha256: doc?.sha256, sourceUrl: doc?.url,
       supplements: status === "in-supplementary-appendix" ? doc?.article?.supplements : undefined,
       supplement, reason });
   }
@@ -239,7 +260,7 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
 export function selectPapers(all: [string, Span[]][], args: string[]) {
   const { values } = parseArgs({ args, options: {
     pmid: { type: "string", multiple: true }, limit: { type: "string" }, json: { type: "boolean" },
-    "no-supplement": { type: "boolean" },
+    "no-supplement": { type: "boolean" }, strict: { type: "boolean" }, "cloud-first": { type: "boolean" },
   } });
   if (values.limit !== undefined && (!/^\d+$/.test(values.limit) || !Number.isSafeInteger(Number(values.limit)))) {
     throw new Error("Expected --limit <non-negative paper count>");
@@ -248,13 +269,16 @@ export function selectPapers(all: [string, Span[]][], args: string[]) {
   if (ids?.some(id => !/^[1-9]\d*$/.test(id))) throw new Error("Expected --pmid <id1,id2,...>");
   const requested = ids && new Set(ids);
   const selected = requested ? all.filter(([id]) => requested.has(id)) : all;
-  return { papers: selected.slice(0, values.limit === undefined ? selected.length : Number(values.limit)), json: values.json,
+  const papers = selected.slice(0, values.limit === undefined ? selected.length : Number(values.limit));
+  if (values.strict && (!papers.length || (requested && requested.size !== papers.length)))
+    throw new Error("Strict verification requires full-text results for every requested PMID");
+  return { papers, json: values.json, strict: values.strict, cloudFirst: values["cloud-first"],
     noSupplement: values["no-supplement"] };
 }
 
 async function main() {
   const all = loadPapers();
-  const { papers, json, noSupplement } = selectPapers(all, process.argv.slice(2));
+  const { papers, json, noSupplement, strict, cloudFirst } = selectPapers(all, process.argv.slice(2));
   // Allow slow responses to overlap, spacing request starts across both providers.
   let ready = Promise.resolve();
   const request: RequestXml = async (url, init) => {
@@ -265,7 +289,7 @@ async function main() {
   };
   const checks = [];
   for (let i = 0; i < papers.length; i += 3) {
-    const batch = await Promise.all(papers.slice(i, i + 3).map(([pmid, spans]) => verifyPaper(pmid, spans, request, noSupplement ? false : {})));
+    const batch = await Promise.all(papers.slice(i, i + 3).map(([pmid, spans]) => verifyPaper(pmid, spans, request, noSupplement ? false : {}, cloudFirst)));
     for (const results of batch) {
       checks.push(...results);
       if (!json) for (const c of results) {
@@ -283,6 +307,7 @@ async function main() {
   }
   if (json) console.log(JSON.stringify({ totals, checks }, null, 2));
   else console.log(JSON.stringify(totals));
+  if (strict && (!totals.spans || totals.matched !== totals.spans)) process.exitCode = 1;
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

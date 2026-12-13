@@ -25,13 +25,13 @@
  * Table rows print in the verifier's own cell normalisation: a " | "-joined run of cells copied from here is
  * what `verify-fulltext-spans.ts` checks a table span against. Read-only: it writes nothing in the repository.
  */
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, renameSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
-import { findInSupplement, matchesFullTextSpan, normalize, normalizeFullTextXml, readTable, tableText } from "./verify-fulltext-spans";
+import { checkedArticle, fetchArticle, findInSupplement, matchesFullTextSpan, normalize, readTable, tableText } from "./verify-fulltext-spans";
 import { headings, IMAGE_ONLY_CHARS, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
   supplementFiles, textChars, type SupplementFile } from "./supplements";
 
@@ -61,22 +61,6 @@ export async function pmcids(pmids: string[]) {
   return out;
 }
 
-/**
- * Which PMIDs have open-access full text that Europe PMC serves as XML. A PMC copy alone is not enough: an author
- * manuscript is readable on the PMC website but its XML is withheld, so the digest and the span check cannot read it
- * (pool 189, December 2026: four of four such papers yielded abstract quotes only).
- */
-export async function openAccessPmids(pmids: string[]) {
-  const out = new Set<string>();
-  for (let i = 0; i < pmids.length; i += 50) {
-    const ids = pmids.slice(i, i + 50);
-    const query = encodeURIComponent(`(${ids.map(p => `EXT_ID:${p}`).join(" OR ")}) AND SRC:MED AND OPEN_ACCESS:y`);
-    const body = await getJson(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${query}&format=json&resultType=lite&pageSize=100`, 90000, 3);
-    for (const r of body.resultList?.result ?? []) if (r.isOpenAccess === "Y") out.add(String(r.pmid ?? r.id));
-  }
-  return out;
-}
-
 /** Which corpus files already carry this PMID as a key, so two pools do not ingest one paper twice. */
 export function corpusFiles(pmids: string[]) {
   const dir = resolve("src/data");
@@ -88,30 +72,24 @@ export function corpusFiles(pmids: string[]) {
   return hits;
 }
 
-async function xmlFor(pmid: string, pmcid?: string) {
+export async function xmlFor(pmid: string, pmcid?: string, cloudFirst = false, cache = CACHE, request = fetch) {
   const id = pmcid ?? (await pmcids([pmid])).get(pmid);
-  if (!id) throw new Error(`PMID ${pmid} has no PMC copy: no full text to digest`);
-  mkdirSync(CACHE, { recursive: true });
-  const path = join(CACHE, `${id}.xml`);
-  if (existsSync(path)) return { pmcid: id, xml: readFileSync(path, "utf8"), cached: true };
-  const urls = [
-    `https://www.ebi.ac.uk/europepmc/webservices/rest/${id}/fullTextXML`,
-    `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&retmode=xml&tool=onco-digest&id=${id.slice(3)}`,
-  ];
-  const errors: string[] = [];
-  for (const url of urls) {
+  if (!id || !/^PMC[1-9]\d*$/.test(id)) throw new Error(`PMID ${pmid} has no valid PMCID`);
+  const expected = { pmid, pmcid: id };
+  const path = join(cache, `${id}.xml`);
+  if (existsSync(path)) {
     try {
-      const res = await fetch(url, { headers: UA, signal: AbortSignal.timeout(30000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const xml = await res.text();
-      if (!/<body[\s>]/.test(xml)) throw new Error("no <body>: abstract-only or embargoed");
-      writeFileSync(path, xml);
-      return { pmcid: id, xml, cached: false };
-    } catch (e) {
-      errors.push(`${new URL(url).hostname}: ${e instanceof Error ? e.message : e}`);
-    }
+      const result = checkedArticle(readFileSync(path, "utf8"), expected, "cache");
+      return { ...result, pmcid: id, cached: true };
+    } catch { /* A stale or incomplete cache entry must pass the same checks as a download. */ }
   }
-  throw new Error(`${id} full text unavailable (${errors.join("; ")})`);
+  const result = await fetchArticle(expected, request, cloudFirst);
+  if (!result.article) throw new Error(`${id} full text unavailable (${result.error})`);
+  mkdirSync(cache, { recursive: true });
+  const tmp = path + "." + process.pid + ".tmp";
+  writeFileSync(tmp, result.xml);
+  renameSync(tmp, path);
+  return { ...result, pmcid: id, cached: false };
 }
 
 type Section = { path: string; text: string };
@@ -255,18 +233,17 @@ async function main() {
   if (!values.pmid || !/^[1-9]\d*$/.test(values.pmid)) throw new Error("Expected --pmid <id> or --available <ids>");
   if (values.supplement) return supplementMode(values.pmid, values.pmcid, { ...values, max });
   if (values.page || values.ocr) throw new Error("--page and --ocr read a supplement: add --supplement");
-  const { pmcid, xml, cached } = await xmlFor(values.pmid, values.pmcid);
+  const { pmcid, xml, cached, article } = await xmlFor(values.pmid, values.pmcid);
   const d = digest(xml);
   if (d.ids.pmid && d.ids.pmid !== values.pmid) throw new Error(`${pmcid} is PMID ${d.ids.pmid}, not ${values.pmid}`);
 
   if (values.check?.length) {
-    const article = normalizeFullTextXml(xml, { pmid: values.pmid, pmcid });
     for (const span of values.check) {
       const cells = span.includes("|");
       const ok = cells
         ? d.tables.some(t => t.rows.some(row => { const want = span.split("|").map(tableText);
           return row.some((_, i) => want.every((c, j) => row[i + j] === c)); }))
-        : matchesFullTextSpan(span, article);
+        : matchesFullTextSpan(span, article.text);
       console.log(`${ok ? "match" : "NO MATCH"}\t${clip(span, 120)}`);
     }
     return;

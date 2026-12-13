@@ -16,3 +16,4 @@ export const ingestionPools: IngestionPool[] = [];
 import { pool168 } from "./ingestion-backfill-pool168-floor-2026-12"; ingestionPools.push(pool168);
 import { pool169 } from "./ingestion-backfill-pool169-floor-2026-12"; ingestionPools.push(pool169);
 import { pool188 } from "./ingestion-backfill-pool188-abstract-2026-12"; ingestionPools.push(pool188);
+import { pool189 } from "./ingestion-backfill-pool189-rare-2026-12"; ingestionPools.push(pool189);

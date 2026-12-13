@@ -290,6 +290,7 @@ import supplementPool163 from "./paper-results-fulltext-pool163-breast-2026-12.j
 import supplementPool170 from "./paper-results-fulltext-pool170-cns-rare-2026-12.json"; batches.push(supplementPool170);
 import { pool177Results } from "./reasoning/ingestion-backfill-pool177-cns-rare-2026-12"; batches.push(pool177Results());
 import supplementPool183 from "./paper-results-fulltext-pool183-gu-2026-12.json"; batches.push(supplementPool183);
+import supplementPool184 from "./paper-results-fulltext-pool184-breast-heme-2026-12.json"; batches.push(supplementPool184);
 // Every pool registered in reasoning/ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./reasoning/ingestion-pools"; for (const pool of ingestionPools) batches.push(pool.results);
 const byPmid: Record<string, unknown[]> = {};

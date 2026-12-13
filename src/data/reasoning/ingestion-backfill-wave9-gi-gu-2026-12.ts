@@ -12,7 +12,7 @@ type ClaimOptions = {
   inference?: Evidence["inference"];
   applicability?: Evidence["applicability"];
   limit?: string;
-  contrary?: Evidence;
+  contrary?: Evidence | Evidence[];
 };
 
 export const wave9hBackfill: Record<string, SliceAddition> = {};
@@ -32,7 +32,7 @@ function readout(slice: string, paper: string, population: Situation, comparison
         result, direction: "supports", inference: options.inference ?? (index === 0 ? "randomized-comparison" : "rate-description"),
         applicability: options.applicability ?? {},
         ...(index > 0 && { overlapNote: "A companion result from the same trial report, with participants shared across the estimates." }),
-      })), ...(options.contrary ? [options.contrary] : [])],
+      })), ...(options.contrary ? (Array.isArray(options.contrary) ? options.contrary : [options.contrary]) : [])],
     });
     if (options.limit) additions.defeaters.push({
       id: `${results[0]}-limitation`, kind: "undercutting", status: "residual",
@@ -127,8 +127,19 @@ const squamousUncertainty: Evidence = {
   },
   overlapNote: "A histology subgroup in the same trial. The five-year report did not restrict this estimate to the blood-evaluable population.",
 };
+const tmbLimit = "Tumor mutational burden strata were measured. The abstract reports descriptive differences and gives no interaction test that establishes a threshold for choosing treatment.";
+const poseidonTissueUncertainties: Evidence[] = [
+  "p71-p-triplet-tissue", "p71-p-triplet-tissue-10-low", "p71-p-triplet-tissue-13-low", "p71-p-triplet-tissue-16-low",
+].map(result => ({
+  result, direction: "disputes" as const, inference: "randomized-subgroup" as const,
+  applicability: {
+    subgroup: tmbLimit, imprecise: "The tissue mutational burden subgroup interval includes no effect.",
+  },
+  overlapNote: "A tissue mutational burden subgroup in POSEIDON whose confidence interval crosses or touches 1.0.",
+}));
+const poseidonContrary: Evidence[] = [squamousUncertainty, ...poseidonTissueUncertainties];
 poseidon(os, "In POSEIDON, the overall survival benefit from adding durvalumab and tremelimumab to chemotherapy persisted at the five-year follow-up.",
-  ["triplet-os-hr", "triplet-os-5y"], { contrary: squamousUncertainty });
+  ["triplet-os-hr", "triplet-os-5y"], { contrary: poseidonContrary });
 poseidon(os, "In POSEIDON, the survival effect estimate for adding both immunotherapy drugs was larger in nonsquamous than squamous cancers.",
   ["histology-os"], { ...description, limit: histologyLimit });
 for (const [histology, suffix, label] of [
@@ -142,14 +153,13 @@ const poseidonDoublet = readout("metastatic-nsclc", "poseidon", wildType, double
 poseidonDoublet(os, "The POSEIDON five-year estimate for adding durvalumab alone to chemotherapy was less conclusive.",
   ["doublet-os-hr", "doublet-os-5y"], { ...description });
 
-const tmbLimit = "Tumor mutational burden strata were measured. The abstract reports descriptive differences and gives no interaction test that establishes a threshold for choosing treatment.";
 const tmbTriplet = readout("metastatic-nsclc", "poseidon-tmb", wildType, triplet);
 const tmbDoublet = readout("metastatic-nsclc", "poseidon-tmb", wildType, doublet);
 // This is the randomized comparison within the blood-evaluable population,
 // distinct from both the five-year ITT estimate and a test of interaction.
 const bloodLimit = "Only participants with evaluable blood tumour mutational burden contributed. This comparison cannot establish a predictive threshold.";
 tmbTriplet(os, "Among POSEIDON participants with evaluable blood tumour mutational burden, the overall survival hazard ratio for tremelimumab and durvalumab with chemotherapy versus chemotherapy alone was 0.73 (95% CI 0.61 to 0.89).",
-  ["blood-evaluable-os"], { applicability: { subgroup: bloodLimit }, limit: bloodLimit, contrary: squamousUncertainty });
+  ["blood-evaluable-os"], { applicability: { subgroup: bloodLimit }, limit: bloodLimit, contrary: poseidonContrary });
 tmbTriplet(os, "The POSEIDON biomarker analysis described a larger apparent survival benefit with dual immunotherapy plus chemotherapy in tumors with higher mutational burden.",
   ["triplet-os"], { ...description, applicability: { analysis: tmbLimit }, limit: tmbLimit });
 tmbDoublet(os, "The POSEIDON biomarker analysis described similar survival-effect estimates across mutational-burden strata when durvalumab alone was added to chemotherapy.",

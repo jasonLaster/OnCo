@@ -702,6 +702,13 @@ export const COMEDICATION_FACTS: Readonly<Record<string, readonly (readonly [Dim
   const add = (ids: readonly string[], dimension: Dimension, value: string) => {
     for (const id of ids) (out[id] ??= []).push([dimension, value]);
   };
+  // FDA table above: "quinidine 2D6 strong inhibitor P-gp inhibitor" and "cobicistat 3A strong inhibitor".
+  add(["quinidine"], "pgpComedication", "inhibitor");
+  add(["cobicistat"], "cyp3a4Comedication", "strong-inhibitor");
+  // CRESEMBA §12.3 (DailyMed setid 8f7f73b8-586a-4df0-935f-fecd4696c16c): "Isavuconazole is a moderate inhibitor of CYP3A4".
+  add(["isavuconazole"], "cyp3a4Comedication", "moderate-inhibitor");
+  // ORKAMBI §7.3 (DailyMed setid 3fc1c40e-cfac-47a1-9e1a-61ead3570600): "Lumacaftor is a strong inducer of CYP3A."
+  add(["lumacaftor-ivacaftor"], "cyp3a4Comedication", "strong-inducer");
   // Paxlovid boxed warning and §7.3 (DailyMed setid 8a99d6d6-fd9e-45bb-b1bf-48c7f761232a).
   add([...agentsOfStrength(DDI_LITE.inhibitor, "strong"), "itraconazole", "nirmatrelvir-ritonavir"], "cyp3a4Comedication", "strong-inhibitor");
   // Ibrance §7.1 (DailyMed setid fecbdd7d-b729-41b5-9872-231b8fe104ce).
@@ -752,6 +759,7 @@ export type ClinicalFlag = {
 const HERCEPTIN_BASIS = "Herceptin US prescribing information, sections 7 and 8.3 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2).";
 
 const toxicityDrugs = [
+  "enzalutamide", "avapritinib", "lenvatinib", "axitinib",
   ...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS, "paclitaxel", ...DRUG_CLASSES.platinum, "bevacizumab",
   "enfortumab-vedotin", "rituximab", "thalidomide", "osimertinib", "dasatinib", "trametinib", "sunitinib",
 ];
@@ -791,6 +799,14 @@ function projectToxicities(
       peak(RECHALLENGE_RULES.trametinib.anyOf[0].atom, grade);
     if (grade > 0 && canonicalDrug === "sunitinib" && canonicalTerm === "tma")
       peak(RECHALLENGE_RULES.sunitinib.anyOf[0].atom, grade);
+    if (grade > 0 && canonicalDrug === "enzalutamide" && canonicalTerm === "seizure")
+      peak(RECHALLENGE_RULES.enzalutamide.anyOf[0].atom, grade);
+    if (grade > 0 && canonicalDrug === "avapritinib" && canonicalTerm === "intracranial-hemorrhage")
+      peak(RECHALLENGE_RULES.avapritinib.anyOf[0].atom, grade);
+    if (grade > 0 && canonicalDrug === "lenvatinib" && canonicalTerm === "arterial-thrombotic-event")
+      peak(RECHALLENGE_RULES.lenvatinib.anyOf[0].atom, grade);
+    if (grade > 0 && canonicalDrug === "axitinib" && canonicalTerm === "rpls")
+      peak(RECHALLENGE_RULES.axitinib.anyOf[0].atom, grade);
     // Both contraindications name a history of hypersensitivity. A rash alone does not establish it.
     // The attributed drug stays on the flag even when the label concerns another platinum.
     if (grade > 0 && canonicalDrug && ["anaphylaxis", "severe-hypersensitivity", "hypersensitivity"].includes(canonicalTerm) &&

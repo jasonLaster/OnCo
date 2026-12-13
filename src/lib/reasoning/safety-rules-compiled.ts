@@ -303,6 +303,30 @@ export type LabelSpecificSafetyRule = typeof LABEL_SPECIFIC_SAFETY_RULES[number]
 // A positive grade here identifies an attributed reaction, even after resolution.
 // Both hypersensitivity contraindications refer to history. Avastin calls for discontinuation.
 export const RECHALLENGE_RULES = {
+  enzalutamide: {
+    gate: "enzalutamide-seizure", drugs: ["enzalutamide"], severity: "hold",
+    anyOf: [{ atom: "priorEnzalutamideSeizureGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue XTANDI in patients who develop a seizure during treatment. Do not restart enzalutamide.",
+    basis: "XTANDI, section 5.1 (DailyMed setid b129fdc9-1d8e-425c-a5a9-8a2ed36dfbdf).",
+  },
+  avapritinib: {
+    gate: "avapritinib-intracranial-hemorrhage", drugs: ["avapritinib"], severity: "hold",
+    anyOf: [{ atom: "priorAvapritinibIchGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue AYVAKIT if intracranial hemorrhage of any grade occurs. Do not restart avapritinib.",
+    basis: "AYVAKIT, section 5.1 (DailyMed setid 645c887c-8cd4-4623-8da9-ac223d71a8b9).",
+  },
+  lenvatinib: {
+    gate: "lenvatinib-arterial-thrombotic-event", drugs: ["lenvatinib"], severity: "hold",
+    anyOf: [{ atom: "priorLenvatinibAteGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue LENVIMA following an arterial thrombotic event. Do not restart lenvatinib.",
+    basis: "LENVIMA, section 5.3 (DailyMed setid f4bedd21-efde-44c6-9d9c-b48b78d7ed1e).",
+  },
+  axitinib: {
+    gate: "axitinib-rpls", drugs: ["axitinib"], severity: "hold",
+    anyOf: [{ atom: "priorAxitinibRplsGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Permanently discontinue INLYTA in patients developing RPLS. Do not restart axitinib.",
+    basis: "INLYTA, section 5.9 (DailyMed setid 84137882-e000-47da-bd5b-fa76ab3c76f9).",
+  },
   osimertinib: {
     gate: "osimertinib-symptomatic-chf", drugs: ["osimertinib"], severity: "hold",
     anyOf: [{ atom: "priorOsimertinibSymptomaticChfGrade", comparator: ">", cutoff: 0, unit: "grade" }],

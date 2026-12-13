@@ -588,10 +588,10 @@ describe("red-team regressions", () => {
     for (const [dimension, value, drugs] of [
       ["anticoagulation", "therapeutic", ["apixaban", "rivaroxaban", "edoxaban", "dabigatran", "warfarin"]],
       ["cyp2d6Comedication", "strong-inhibitor", ["paroxetine", "fluoxetine", "bupropion", "quinidine", "terbinafine", "cinacalcet"]],
-      ["cyp3a4Comedication", "moderate-inhibitor", ["fluconazole", "diltiazem", "verapamil", "erythromycin", "aprepitant"]],
-      ["cyp3a4Comedication", "strong-inhibitor", ["itraconazole", "nirmatrelvir-ritonavir", "nefazodone"]],
-      ["cyp3a4Comedication", "strong-inducer", ["phenobarbital"]],
-      ["pgpComedication", "inhibitor", ["carvedilol", "verapamil"]],
+      ["cyp3a4Comedication", "moderate-inhibitor", ["fluconazole", "diltiazem", "verapamil", "erythromycin", "aprepitant", "isavuconazole"]],
+      ["cyp3a4Comedication", "strong-inhibitor", ["itraconazole", "nirmatrelvir-ritonavir", "nefazodone", "cobicistat"]],
+      ["cyp3a4Comedication", "strong-inducer", ["phenobarbital", "lumacaftor-ivacaftor"]],
+      ["pgpComedication", "inhibitor", ["carvedilol", "verapamil", "quinidine"]],
       ["cyp2c8Comedication", "strong-inhibitor", ["gemfibrozil"]],
       ["cyp1a2Comedication", "strong-inhibitor", ["fluvoxamine"]],
     ] as const) for (const drugId of drugs) {
@@ -1213,7 +1213,11 @@ describe.each([
   ["dasatinib", "pulmonary arterial hypertension", "confirmed PAH", 3, "priorDasatinibPahGrade"],
   ["trametinib", "retinal vein occlusion", "RVO", 3, "priorTrametinibRvoGrade"],
   ["sunitinib", "thrombotic microangiopathy", "TMA", 4, "priorSunitinibTmaGrade"],
-] as const)("%s attributed toxicity history (v17 B01–B04)", (drugId, toxicity, alias, grade, atom) => {
+  ["enzalutamide", "seizure", "Seizure", 3, "priorEnzalutamideSeizureGrade"],
+  ["avapritinib", "intracranial hemorrhage", "intracranial haemorrhage", 3, "priorAvapritinibIchGrade"],
+  ["lenvatinib", "arterial thrombotic event", "arterial_thrombotic_event", 3, "priorLenvatinibAteGrade"],
+  ["axitinib", "reversible posterior leukoencephalopathy syndrome", "RPLS", 3, "priorAxitinibRplsGrade"],
+] as const)("%s attributed toxicity history (v17 and v18 B01–B04)", (drugId, toxicity, alias, grade, atom) => {
   const base = { cancer: "breast-cancer" };
   const event = { ...day("tox", "2025-01-10", "2025-01-12"), kind: "toxicity" as const, drugId, toxicity, grade, resolved: true };
 

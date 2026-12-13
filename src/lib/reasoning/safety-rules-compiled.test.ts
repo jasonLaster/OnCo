@@ -234,6 +234,10 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     ["dasatinib", "priorDasatinibPahGrade", "hold", "4764f37b-c9e6-4ede-bcc2-8a03b7c521df"],
     ["trametinib", "priorTrametinibRvoGrade", "hold", "0002ad27-779d-42ab-83b5-bc65453412a1"],
     ["sunitinib", "priorSunitinibTmaGrade", "hold", "43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c"],
+    ["enzalutamide", "priorEnzalutamideSeizureGrade", "hold", "b129fdc9-1d8e-425c-a5a9-8a2ed36dfbdf"],
+    ["avapritinib", "priorAvapritinibIchGrade", "hold", "645c887c-8cd4-4623-8da9-ac223d71a8b9"],
+    ["lenvatinib", "priorLenvatinibAteGrade", "hold", "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e"],
+    ["axitinib", "priorAxitinibRplsGrade", "hold", "84137882-e000-47da-bd5b-fa76ab3c76f9"],
   ])("blocks mandatory %s re-exposure and warns for an optional backbone", (drug, atom, severity, setid) => {
     const atoms = { [atom]: 4 };
     expect(run(opt([drug]), {}, atoms)).toMatchObject([{
@@ -256,6 +260,17 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
         drugs: [drug], severity: "hold", requiredCheck: expect.stringMatching(/^Permanently discontinue/),
       }]);
     }
+  });
+
+  it.each([
+    ["priorEnzalutamideSeizureGrade", "enzalutamide"],
+    ["priorAvapritinibIchGrade", "avapritinib"],
+    ["priorLenvatinibAteGrade", "lenvatinib"],
+    ["priorAxitinibRplsGrade", "axitinib"],
+  ])("blocks re-exposure at grade 1 for %s", (atom, drug) => {
+    expect(run(opt([drug]), {}, { [atom]: 1 })).toMatchObject([{
+      drugs: [drug], severity: "hold", requiredCheck: expect.stringMatching(/^Permanently discontinue/),
+    }]);
   });
 
   it("distinguishes any confirmed SJS/TEN history, grade 4 thalidomide rash and active PML", () => {

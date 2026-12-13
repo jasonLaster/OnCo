@@ -1,0 +1,3846 @@
+{
+  "42360806": [
+    {
+      "id": "p221-msi",
+      "cohort": "p221-btc",
+      "kind": "observed-proportion",
+      "population": "Patients with biliary tract cancer profiled at Memorial Sloan Kettering by MSK-IMPACT, excluding low-purity samples and those without detected somatic alterations",
+      "endpoint": "High microsatellite instability by MSIsensor with additional MiMSI testing in high mutation burden tumours",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Patient characteristics and the genomic landscape of BTC",
+        "text": "Nearly all tumors were MSS (1226/1254 [97.8%]); MSI-H accounted for 26 of 1254 (2.1%), with similar rates of MSI-H disease across subtypes (iCCA, 12/767 [1.5%]; GBC, 6/277 2.2%]; and eCCA, 8/210 [3.8%])."
+      },
+      "context": {
+        "location": "Materials and Methods, Genomic Analysis",
+        "text": "Tumors with an MSISensor score ≥10 were classified as MSI (n = 16) (40). All patients with TMB-high (TMB ≥10) (n = 72) were further interrogated using the MiMSI algorithm, leading to the classification of an additional 10 patients as MSI."
+      },
+      "assessment": "One selected tumour per patient, overall and by primary site",
+      "groups": [
+        {
+          "group": "All sites",
+          "numerator": 26,
+          "denominator": 1254
+        },
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "numerator": 12,
+          "denominator": 767
+        },
+        {
+          "group": "Extrahepatic cholangiocarcinoma",
+          "numerator": 8,
+          "denominator": 210
+        },
+        {
+          "group": "Gallbladder cancer",
+          "numerator": 6,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p221-level-one",
+      "cohort": "p221-btc",
+      "kind": "observed-proportion",
+      "population": "Patients with biliary tract cancer profiled at Memorial Sloan Kettering by MSK-IMPACT, excluding low-purity samples and those without detected somatic alterations",
+      "endpoint": "Highest OncoKB actionability level I",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 1, Highest level of actionability identified, I",
+        "text": "I | 348 (27.8%) | 294 (38.3%) | 19 (9.04%) | 35 (12.6%)",
+        "tableHeader": "Full Cohort | iCCA | eCCA | GBC"
+      },
+      "context": {
+        "location": "Table 1, Clinical characteristics",
+        "text": "Clinical characteristics | 1254 (%) | 767 (61.2%) | 210 (16.7%) | 277 (22.1%)"
+      },
+      "assessment": "One selected tumour per patient, overall and by primary site. Counts use the full site denominator as printed in the table header.",
+      "groups": [
+        {
+          "group": "All sites",
+          "numerator": 348,
+          "denominator": 1254
+        },
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "numerator": 294,
+          "denominator": 767
+        },
+        {
+          "group": "Extrahepatic cholangiocarcinoma",
+          "numerator": 19,
+          "denominator": 210
+        },
+        {
+          "group": "Gallbladder cancer",
+          "numerator": 35,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p221-level-two",
+      "cohort": "p221-btc",
+      "kind": "observed-proportion",
+      "population": "Patients with biliary tract cancer profiled at Memorial Sloan Kettering by MSK-IMPACT, excluding low-purity samples and those without detected somatic alterations",
+      "endpoint": "Highest OncoKB actionability level II",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 1, Highest level of actionability identified, II",
+        "text": "II | 57 (4.5%) | 17 (4.5%) | 13 (6.2%) | 27 (9.7%)",
+        "tableHeader": "Full Cohort | iCCA | eCCA | GBC"
+      },
+      "context": {
+        "location": "Table 1, Clinical characteristics",
+        "text": "Clinical characteristics | 1254 (%) | 767 (61.2%) | 210 (16.7%) | 277 (22.1%)"
+      },
+      "assessment": "One selected tumour per patient, overall and by primary site. Counts use the full site denominator as printed in the table header.",
+      "groups": [
+        {
+          "group": "All sites",
+          "numerator": 57,
+          "denominator": 1254
+        },
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "numerator": 17,
+          "denominator": 767
+        },
+        {
+          "group": "Extrahepatic cholangiocarcinoma",
+          "numerator": 13,
+          "denominator": 210
+        },
+        {
+          "group": "Gallbladder cancer",
+          "numerator": 27,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p221-level-three-a",
+      "cohort": "p221-btc",
+      "kind": "observed-proportion",
+      "population": "Patients with biliary tract cancer profiled at Memorial Sloan Kettering by MSK-IMPACT, excluding low-purity samples and those without detected somatic alterations",
+      "endpoint": "Highest OncoKB actionability level IIIa",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 1, Highest level of actionability identified, IIIa",
+        "text": "IIIa | 14 (1.1%) | 9 (1.1%) | 2 (0.95%) | 3 (1.1%)",
+        "tableHeader": "Full Cohort | iCCA | eCCA | GBC"
+      },
+      "context": {
+        "location": "Table 1, Clinical characteristics",
+        "text": "Clinical characteristics | 1254 (%) | 767 (61.2%) | 210 (16.7%) | 277 (22.1%)"
+      },
+      "assessment": "One selected tumour per patient, overall and by primary site. Counts use the full site denominator as printed in the table header.",
+      "groups": [
+        {
+          "group": "All sites",
+          "numerator": 14,
+          "denominator": 1254
+        },
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "numerator": 9,
+          "denominator": 767
+        },
+        {
+          "group": "Extrahepatic cholangiocarcinoma",
+          "numerator": 2,
+          "denominator": 210
+        },
+        {
+          "group": "Gallbladder cancer",
+          "numerator": 3,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p221-level-three-b",
+      "cohort": "p221-btc",
+      "kind": "observed-proportion",
+      "population": "Patients with biliary tract cancer profiled at Memorial Sloan Kettering by MSK-IMPACT, excluding low-purity samples and those without detected somatic alterations",
+      "endpoint": "Highest OncoKB actionability level IIIb",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 1, Highest level of actionability identified, IIIb",
+        "text": "IIIb | 219 (17.5%) | 132 (17.2%) | 34 (16.19%) | 53 (19.1%)",
+        "tableHeader": "Full Cohort | iCCA | eCCA | GBC"
+      },
+      "context": {
+        "location": "Table 1, Clinical characteristics",
+        "text": "Clinical characteristics | 1254 (%) | 767 (61.2%) | 210 (16.7%) | 277 (22.1%)"
+      },
+      "assessment": "One selected tumour per patient, overall and by primary site. Counts use the full site denominator as printed in the table header.",
+      "groups": [
+        {
+          "group": "All sites",
+          "numerator": 219,
+          "denominator": 1254
+        },
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "numerator": 132,
+          "denominator": 767
+        },
+        {
+          "group": "Extrahepatic cholangiocarcinoma",
+          "numerator": 34,
+          "denominator": 210
+        },
+        {
+          "group": "Gallbladder cancer",
+          "numerator": 53,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p221-specimen",
+      "cohort": "p221-btc",
+      "kind": "observed-proportion",
+      "population": "Patients with biliary tract cancer profiled at Memorial Sloan Kettering by MSK-IMPACT, excluding low-purity samples and those without detected somatic alterations",
+      "endpoint": "Metastatic site as the source of the sequenced tumour specimen",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 1, Sample sequenced",
+        "text": "Metastatic site | 375 (30%) | 175 (22.8%) | 70 (33.3%) | 130 (46.9%)",
+        "tableHeader": "Full Cohort | iCCA | eCCA | GBC"
+      },
+      "context": {
+        "location": "Table 1, Clinical characteristics",
+        "text": "Clinical characteristics | 1254 (%) | 767 (61.2%) | 210 (16.7%) | 277 (22.1%)"
+      },
+      "assessment": "One specimen per patient, preferring primary tumours and higher quality material. Sampling site alone does not determine disease stage.",
+      "groups": [
+        {
+          "group": "All sites",
+          "numerator": 375,
+          "denominator": 1254
+        },
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "numerator": 175,
+          "denominator": 767
+        },
+        {
+          "group": "Extrahepatic cholangiocarcinoma",
+          "numerator": 70,
+          "denominator": 210
+        },
+        {
+          "group": "Gallbladder cancer",
+          "numerator": 130,
+          "denominator": 277
+        }
+      ]
+    },
+    {
+      "id": "p221-matched",
+      "cohort": "p221-eligible",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis",
+      "endpoint": "Receipt of therapy matched to genomic testing",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "Patients with missing survival data (n = 46) and incomplete clinical follow-up (n = 55) were excluded from this cohort to define the group of patients that were clinically eligible for matched-targeted therapy (n = 413)."
+      },
+      "assessment": "During clinical follow-up, across treatment lines",
+      "groups": [
+        {
+          "group": "Clinically eligible cohort",
+          "numerator": 176,
+          "denominator": 413
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-idh",
+      "cohort": "p221-uptake-idh",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, IDH1 mutation",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "IDH1 mutation 73/150 (48.7%, iCCA = 72/147)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "IDH1 mutation",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "IDH1 mutation",
+          "numerator": 73,
+          "denominator": 150
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-idh-icca",
+      "cohort": "p221-uptake-idh-icca",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, IDH1 mutation in intrahepatic cholangiocarcinoma",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "IDH1 mutation 73/150 (48.7%, iCCA = 72/147)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "IDH1 mutation in intrahepatic cholangiocarcinoma",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "IDH1 mutation in intrahepatic cholangiocarcinoma",
+          "numerator": 72,
+          "denominator": 147
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-fgfr",
+      "cohort": "p221-uptake-fgfr",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, FGFR2 fusion",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "FGFR2 fusion 37/72 (51.4%, iCCA = 37/71)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "FGFR2 fusion",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "FGFR2 fusion",
+          "numerator": 37,
+          "denominator": 72
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-fgfr-icca",
+      "cohort": "p221-uptake-fgfr-icca",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, FGFR2 fusion in intrahepatic cholangiocarcinoma",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "FGFR2 fusion 37/72 (51.4%, iCCA = 37/71)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "FGFR2 fusion in intrahepatic cholangiocarcinoma",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "FGFR2 fusion in intrahepatic cholangiocarcinoma",
+          "numerator": 37,
+          "denominator": 71
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-amp",
+      "cohort": "p221-uptake-amp",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, ERBB2 amplification",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "ERBB2 amplification 22/54 (40.7%, 27/67 in ERBB2 amplifications and mutations combined)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "ERBB2 amplification",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "ERBB2 amplification",
+          "numerator": 22,
+          "denominator": 54
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-erbb",
+      "cohort": "p221-uptake-erbb",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, ERBB2 amplification or mutation",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "ERBB2 amplification 22/54 (40.7%, 27/67 in ERBB2 amplifications and mutations combined)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "ERBB2 amplification or mutation",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "ERBB2 amplification or mutation",
+          "numerator": 27,
+          "denominator": 67
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-msi",
+      "cohort": "p221-uptake-msi",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, High microsatellite instability",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "MSI-H 14/21 (66.7%)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "High microsatellite instability",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "High microsatellite instability",
+          "numerator": 14,
+          "denominator": 21
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-tmb",
+      "cohort": "p221-uptake-tmb",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, High tumour mutation burden without microsatellite instability",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "non-MSI TMB-H 12/31 (38.7%)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "High tumour mutation burden without microsatellite instability",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "High tumour mutation burden without microsatellite instability",
+          "numerator": 12,
+          "denominator": 31
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-braf",
+      "cohort": "p221-uptake-braf",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, BRAF mutation across classes",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "BRAF mutation 8/25 (32.0%; class I: n = 16, 64%; class II: n = 5, 20%; class III: n = 4, 16%)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "BRAF mutation across classes",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "BRAF mutation across classes",
+          "numerator": 8,
+          "denominator": 25
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-ntrk",
+      "cohort": "p221-uptake-ntrk",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, NTRK1 fusion",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "NTRK1 fusion 2/5 (40.0%)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Among 413 patients with level 1, 2, and 3A actionable alterations, 176 (42.6%) received genomically matched-targeted therapies"
+      },
+      "subgroup": {
+        "definition": "NTRK1 fusion",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "NTRK1 fusion",
+          "numerator": 2,
+          "denominator": 5
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-brca",
+      "cohort": "p221-uptake-brca",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, BRCA1 mutation, level 3b",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "BRCA1 mutation 2/4 (50.0%)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Patients with level 3b alterations who received a matched-targeted therapy included"
+      },
+      "subgroup": {
+        "definition": "BRCA1 mutation, level 3b",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "BRCA1 mutation, level 3b",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ]
+    },
+    {
+      "id": "p221-matched-met",
+      "cohort": "p221-uptake-met",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, MET amplification, level 3b",
+      "endpoint": "Receipt of genomically matched therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "MET amplification 1/14 (7.1%)"
+      },
+      "context": {
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "Patients with level 3b alterations who received a matched-targeted therapy included"
+      },
+      "subgroup": {
+        "definition": "MET amplification, level 3b",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis"
+      },
+      "assessment": "During follow-up, across lines. Alteration groups may overlap and cannot be added.",
+      "groups": [
+        {
+          "group": "MET amplification, level 3b",
+          "numerator": 1,
+          "denominator": 14
+        }
+      ]
+    },
+    {
+      "id": "p221-unmatched-access",
+      "cohort": "p221-unmatched",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis who did not receive matched therapy",
+      "endpoint": "No approved agent available within six months of death",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "no FDA-approved agent available within 6 months of their date of death (83/237; 35.0%)"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "The ‘unmatched therapy group’ (57%; n = 237) comprised patients who had a potentially actionable alteration identified but did not receive a molecularly targeted therapy based on the NGS results."
+      },
+      "assessment": "Reasons recorded for nonreceipt at chart review",
+      "groups": [
+        {
+          "group": "Patients without matched treatment",
+          "numerator": 83,
+          "denominator": 237
+        }
+      ]
+    },
+    {
+      "id": "p221-unmatched-response",
+      "cohort": "p221-unmatched",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis who did not receive matched therapy",
+      "endpoint": "Still responding to first-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "the patient was still responding to first-line therapy at the time of data analysis (29/237; 12.2%)"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "The ‘unmatched therapy group’ (57%; n = 237) comprised patients who had a potentially actionable alteration identified but did not receive a molecularly targeted therapy based on the NGS results."
+      },
+      "assessment": "Reasons recorded for nonreceipt at chart review",
+      "groups": [
+        {
+          "group": "Patients without matched treatment",
+          "numerator": 29,
+          "denominator": 237
+        }
+      ]
+    },
+    {
+      "id": "p221-unmatched-death",
+      "cohort": "p221-unmatched",
+      "kind": "observed-proportion",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis who did not receive matched therapy",
+      "endpoint": "Died before eligibility",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "the patient died prior to eligibility (38/237; 16.0%)"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "The ‘unmatched therapy group’ (57%; n = 237) comprised patients who had a potentially actionable alteration identified but did not receive a molecularly targeted therapy based on the NGS results."
+      },
+      "assessment": "Reasons recorded for nonreceipt at chart review",
+      "groups": [
+        {
+          "group": "Patients without matched treatment",
+          "numerator": 38,
+          "denominator": 237
+        }
+      ]
+    },
+    {
+      "id": "p221-pfs",
+      "cohort": "p221-pfs",
+      "kind": "median-time-to-event",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, second-line matched therapy or fluorouracil-based chemotherapy",
+      "endpoint": "Progression-free survival from treatment initiation",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "We observed a significant PFS benefit in patients who received matched-targeted therapy as second-line treatment (n = 99) compared to those who received 5-FU-based chemotherapy (n = 25) in the same line (median, 6.6 months [95% CI, 4.2–8.6 months] vs. 3.3 months [95% CI, 2.1–8.1 months], P =.005)"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the date of commencement of second-line therapy until death or last follow-up. Progression-free survival (PFS) was determined from the date of treatment initiation to the date of investigator-assessed progression or death, whichever occurred first."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 6.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 8.6
+          }
+        },
+        {
+          "group": "Fluorouracil-based chemotherapy",
+          "median": 3.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.1,
+            "upper": 8.1
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      },
+      "endpointDefinition": "Time from starting second-line therapy to investigator-assessed progression or death. This comparison has a narrower chemotherapy group than the overall survival analysis."
+    },
+    {
+      "id": "p221-os",
+      "cohort": "p221-os",
+      "kind": "median-time-to-event",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, patients reaching second-line treatment",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "No significant difference in OS was seen in the matched therapy group (median follow-up, 13.8 months) compared to the unmatched therapy group (median follow-up, 9.0 months) (median OS, 17.0 months [95% CI: 12.0–27.0 months] vs. 11.0 months [95% CI, 8.5–14.0 months]; HR 0.8, P = .16)"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "To address lead time selection bias in our univariate analyses, we included patients who either received matched-targeted therapy as second-line systemic therapy (treated, n = 100) or patients who received 2 or more lines of systemic therapy (untreated, n = 113)."
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 17,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12,
+            "upper": 27
+          }
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.5,
+            "upper": 14
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.16,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      }
+    },
+    {
+      "id": "p221-os-hr",
+      "cohort": "p221-os",
+      "kind": "relative-effect",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, patients reaching second-line treatment",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "No significant difference in OS was seen in the matched therapy group (median follow-up, 13.8 months) compared to the unmatched therapy group (median follow-up, 9.0 months) (median OS, 17.0 months [95% CI: 12.0–27.0 months] vs. 11.0 months [95% CI, 8.5–14.0 months]; HR 0.8, P = .16)"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the date of commencement of second-line therapy until death or last follow-up. Progression-free survival (PFS) was determined from the date of treatment initiation to the date of investigator-assessed progression or death, whichever occurred first."
+      },
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 0.8,
+      "group": "Genomically matched therapy",
+      "referenceGroup": "Unmatched therapy",
+      "hypothesisTest": {
+        "pValue": 0.16,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      }
+    },
+    {
+      "id": "p221-os-no-ici",
+      "cohort": "p221-os-no-ici",
+      "kind": "median-time-to-event",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, patients reaching second-line treatment, Excluding recipients of checkpoint inhibitors for MSI or high tumour mutation burden",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "A similar result was observed when excluding patients that received immune checkpoint inhibitors for MSI/TMB-H disease (16.0 months [95% CI, 12.0–25.0 months] vs. 11.0 months [95% CI, 8.1–14.0 months]; P =.28, with median follow-up times of 13.2 months and 9.0 months, respectively)"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the date of commencement of second-line therapy until death or last follow-up. Progression-free survival (PFS) was determined from the date of treatment initiation to the date of investigator-assessed progression or death, whichever occurred first."
+      },
+      "subgroup": {
+        "definition": "Excluding recipients of checkpoint inhibitors for MSI or high tumour mutation burden",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, patients reaching second-line treatment"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12,
+            "upper": 25
+          }
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 11,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.1,
+            "upper": 14
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      }
+    },
+    {
+      "id": "p221-os-top",
+      "cohort": "p221-os-top",
+      "kind": "median-time-to-event",
+      "population": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, patients reaching second-line treatment, OncoKB level 1 or 2 alterations",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Clinical outcomes of targeted therapy",
+        "text": "When limiting the analysis to patients with OncoKB level 1 and 2 alterations, no significant difference in OS was observed between the matched and the unmatched therapy cohorts (17.0 months [95% CI, 13–27 months] vs. 13.0 months [95% CI, 8.9–16.0 months], P =.34)"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the date of commencement of second-line therapy until death or last follow-up. Progression-free survival (PFS) was determined from the date of treatment initiation to the date of investigator-assessed progression or death, whichever occurred first."
+      },
+      "subgroup": {
+        "definition": "OncoKB level 1 or 2 alterations",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer with potentially actionable alterations and sufficient survival and follow-up data for the treatment analysis, patients reaching second-line treatment"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 17,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13,
+            "upper": 27
+          }
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 13,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.9,
+            "upper": 16
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.34,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      }
+    },
+    {
+      "id": "p221-pfs-idh",
+      "cohort": "p221-pfs-idh",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with IDH1 mutation treated with matched therapy",
+      "endpoint": "Progression-free survival from treatment initiation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, IDH1 mutation",
+        "text": "IDH1 (n = 72/165, n = 40/74) | 4.2 months (2.9-6.8)",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Results, Molecularly defined subgroups",
+        "text": "The median PFS and OS for those with IDH1 mutations (Fig. 3A, S3D, Table S7, S8), FGFR2 fusions (Fig. 3B, S3D, Table S7, S8), ERBB2 amplifications (Fig. 3C, S3D, Table S7, S8), BRAF mutations (Fig. S3E), and MSI-H/TMB-H (Fig. 3D, S3F–G), treated with matched-targeted therapy are listed in Table 2."
+      },
+      "subgroup": {
+        "definition": "IDH1 mutation",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 4.2
+        }
+      ],
+      "endpointDefinition": "Investigator-assessed progression or death from the start of matched treatment. The first fraction gives the treated share for this analysis."
+    },
+    {
+      "id": "p221-os-idh",
+      "cohort": "p221-os-idh",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with IDH1 mutation in the second-line survival analysis",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, IDH1 mutation",
+        "text": "IDH1 (n = 72/165, n = 40/74) | 4.2 months (2.9-6.8) | 13.0 months (18.0-21.2) vs. 14.0 months (12.0-NR); P =.082",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "In analyses comparing matched vs unmatched alteration-specific treatment cohorts, patients with more than one actionable alteration were included in each of the unmatched alteration-specific treatment cohorts (Table S2)."
+      },
+      "subgroup": {
+        "definition": "IDH1 mutation",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 13
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 14
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.082,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      },
+      "endpointDefinition": "The second fraction gives the treated share in the survival analysis. Patients with multiple alterations could contribute to several unmatched groups.",
+      "sourceConflict": {
+        "location": "Table 2, IDH1 mutation",
+        "text": "13.0 months (18.0-21.2)",
+        "note": "The printed interval excludes the treated median. No corrected interval was inferred."
+      }
+    },
+    {
+      "id": "p221-prognosis-idh",
+      "cohort": "p221-marker-idh",
+      "kind": "stated-comparison",
+      "population": "MSK-IMPACT profiled biliary tract cancer with IDH1 mutation",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Molecularly defined subgroups",
+        "text": "We found that TP53 and RAS-RAF pathway alterations, TP53 pathway alterations, and SMAD4 alterations conferred a worse OS in those with IDH1 mutations, FGFR2 fusions, and ERBB2 amplifications, respectively."
+      },
+      "context": {
+        "location": "Table 2, IDH1 mutation",
+        "text": "IDH1 (n = 72/165, n = 40/74) | 4.2 months (2.9-6.8) | 13.0 months (18.0-21.2) vs. 14.0 months (12.0-NR); P =.082 | TP53 and RAS-RAF pathways alterations"
+      },
+      "subgroup": {
+        "definition": "IDH1 mutation",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "TP53 and RAS-RAF pathway alterations"
+        },
+        {
+          "group": "Without the reported alteration"
+        }
+      ],
+      "direction": "Shorter survival associated with TP53 and RAS-RAF pathway alterations within the IDH1 mutation subgroup. No separate joint treatment effect was estimated.",
+      "numbersIn": "Table 2"
+    },
+    {
+      "id": "p221-pfs-fgfr",
+      "cohort": "p221-pfs-fgfr",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with FGFR2 fusion treated with matched therapy",
+      "endpoint": "Progression-free survival from treatment initiation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, FGFR2 fusion",
+        "text": "FGFR2 fusion (n = 37/72, n = 21/42) | 7.4 months (6.5-9.4)",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Results, Molecularly defined subgroups",
+        "text": "The median PFS and OS for those with IDH1 mutations (Fig. 3A, S3D, Table S7, S8), FGFR2 fusions (Fig. 3B, S3D, Table S7, S8), ERBB2 amplifications (Fig. 3C, S3D, Table S7, S8), BRAF mutations (Fig. S3E), and MSI-H/TMB-H (Fig. 3D, S3F–G), treated with matched-targeted therapy are listed in Table 2."
+      },
+      "subgroup": {
+        "definition": "FGFR2 fusion",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 7.4
+        }
+      ],
+      "endpointDefinition": "Investigator-assessed progression or death from the start of matched treatment. The first fraction gives the treated share for this analysis."
+    },
+    {
+      "id": "p221-os-fgfr",
+      "cohort": "p221-os-fgfr",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with FGFR2 fusion in the second-line survival analysis",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, FGFR2 fusion",
+        "text": "FGFR2 fusion (n = 37/72, n = 21/42) | 7.4 months (6.5-9.4) | 27.0 months (12.1-NR) vs. 13.0 months (3.3-31.3); P =.6",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "In analyses comparing matched vs unmatched alteration-specific treatment cohorts, patients with more than one actionable alteration were included in each of the unmatched alteration-specific treatment cohorts (Table S2)."
+      },
+      "subgroup": {
+        "definition": "FGFR2 fusion",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 27
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 13,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.3,
+            "upper": 31.3
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.6,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      },
+      "endpointDefinition": "The second fraction gives the treated share in the survival analysis. Patients with multiple alterations could contribute to several unmatched groups."
+    },
+    {
+      "id": "p221-prognosis-fgfr",
+      "cohort": "p221-marker-fgfr",
+      "kind": "stated-comparison",
+      "population": "MSK-IMPACT profiled biliary tract cancer with FGFR2 fusion",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Molecularly defined subgroups",
+        "text": "We found that TP53 and RAS-RAF pathway alterations, TP53 pathway alterations, and SMAD4 alterations conferred a worse OS in those with IDH1 mutations, FGFR2 fusions, and ERBB2 amplifications, respectively."
+      },
+      "context": {
+        "location": "Table 2, FGFR2 fusion",
+        "text": "FGFR2 fusion (n = 37/72, n = 21/42) | 7.4 months (6.5-9.4) | 27.0 months (12.1-NR) vs. 13.0 months (3.3-31.3); P =.6 | TP53 pathway alterations"
+      },
+      "subgroup": {
+        "definition": "FGFR2 fusion",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "TP53 pathway alterations"
+        },
+        {
+          "group": "Without the reported alteration"
+        }
+      ],
+      "direction": "Shorter survival associated with TP53 pathway alterations within the FGFR2 fusion subgroup. No separate joint treatment effect was estimated.",
+      "numbersIn": "Table 2"
+    },
+    {
+      "id": "p221-pfs-braf",
+      "cohort": "p221-pfs-braf",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with BRAF alteration treated with matched therapy",
+      "endpoint": "Progression-free survival from treatment initiation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, BRAF alteration",
+        "text": "BRAF (n = 9/16, n = 4/8) | 16.6 months (3.68-NR)",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Results, Molecularly defined subgroups",
+        "text": "The median PFS and OS for those with IDH1 mutations (Fig. 3A, S3D, Table S7, S8), FGFR2 fusions (Fig. 3B, S3D, Table S7, S8), ERBB2 amplifications (Fig. 3C, S3D, Table S7, S8), BRAF mutations (Fig. S3E), and MSI-H/TMB-H (Fig. 3D, S3F–G), treated with matched-targeted therapy are listed in Table 2."
+      },
+      "subgroup": {
+        "definition": "BRAF alteration",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 16.6
+        }
+      ],
+      "endpointDefinition": "Investigator-assessed progression or death from the start of matched treatment. The first fraction gives the treated share for this analysis."
+    },
+    {
+      "id": "p221-os-braf",
+      "cohort": "p221-os-braf",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with BRAF alteration in the second-line survival analysis",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, BRAF alteration",
+        "text": "BRAF (n = 9/16, n = 4/8) | 16.6 months (3.68-NR) | 37.0 months (NR-NR) vs. 9.5 months (1.9-NR), HR 0.17, P =.013",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "In analyses comparing matched vs unmatched alteration-specific treatment cohorts, patients with more than one actionable alteration were included in each of the unmatched alteration-specific treatment cohorts (Table S2)."
+      },
+      "subgroup": {
+        "definition": "BRAF alteration",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 37
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 9.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.013,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      },
+      "endpointDefinition": "The second fraction gives the treated share in the survival analysis. Patients with multiple alterations could contribute to several unmatched groups.",
+      "sourceConflict": {
+        "location": "Results, Molecularly defined subgroups",
+        "text": "In the BRAF cohort (N=16) the median OS in those patients who received targeted therapy was 37.0 months vs 9.5 months for those patients not treated with targeted therapy (p = 0.013).",
+        "note": "The prose names the wider BRAF cohort. The table gives a smaller denominator for the survival comparison."
+      }
+    },
+    {
+      "id": "p221-os-braf-hr",
+      "cohort": "p221-os-braf",
+      "kind": "relative-effect",
+      "population": "MSK-IMPACT profiled biliary tract cancer with BRAF alteration in the second-line survival analysis",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, BRAF alteration",
+        "text": "BRAF (n = 9/16, n = 4/8) | 16.6 months (3.68-NR) | 37.0 months (NR-NR) vs. 9.5 months (1.9-NR), HR 0.17, P =.013",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the date of commencement of second-line therapy until death or last follow-up. Progression-free survival (PFS) was determined from the date of treatment initiation to the date of investigator-assessed progression or death, whichever occurred first."
+      },
+      "subgroup": {
+        "definition": "BRAF alteration",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 0.17,
+      "group": "Genomically matched therapy",
+      "referenceGroup": "Unmatched therapy",
+      "hypothesisTest": {
+        "pValue": 0.013,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      },
+      "sourceConflict": {
+        "location": "Results, Molecularly defined subgroups",
+        "text": "In the BRAF cohort (N=16) the median OS in those patients who received targeted therapy was 37.0 months vs 9.5 months for those patients not treated with targeted therapy (p = 0.013).",
+        "note": "The prose names the wider BRAF cohort. The table gives a smaller denominator for the survival comparison."
+      }
+    },
+    {
+      "id": "p221-pfs-erbb",
+      "cohort": "p221-pfs-erbb",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with ERBB2 amplification treated with matched therapy",
+      "endpoint": "Progression-free survival from treatment initiation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, ERBB2 amplification",
+        "text": "ERBB2 (n = 22/54, n = 13/29) | 8.2 months (2.9-16.7)",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Results, Molecularly defined subgroups",
+        "text": "The median PFS and OS for those with IDH1 mutations (Fig. 3A, S3D, Table S7, S8), FGFR2 fusions (Fig. 3B, S3D, Table S7, S8), ERBB2 amplifications (Fig. 3C, S3D, Table S7, S8), BRAF mutations (Fig. S3E), and MSI-H/TMB-H (Fig. 3D, S3F–G), treated with matched-targeted therapy are listed in Table 2."
+      },
+      "subgroup": {
+        "definition": "ERBB2 amplification",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 8.2
+        }
+      ],
+      "endpointDefinition": "Investigator-assessed progression or death from the start of matched treatment. The first fraction gives the treated share for this analysis."
+    },
+    {
+      "id": "p221-os-erbb",
+      "cohort": "p221-os-erbb",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with ERBB2 amplification in the second-line survival analysis",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, ERBB2 amplification",
+        "text": "ERBB2 (n = 22/54, n = 13/29) | 8.2 months (2.9-16.7) | 12.0 months (2.4-NR) vs. 6.2 months (5.1-17.8); P =.42",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "In analyses comparing matched vs unmatched alteration-specific treatment cohorts, patients with more than one actionable alteration were included in each of the unmatched alteration-specific treatment cohorts (Table S2)."
+      },
+      "subgroup": {
+        "definition": "ERBB2 amplification",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 12
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 6.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.1,
+            "upper": 17.8
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.42,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      },
+      "endpointDefinition": "The second fraction gives the treated share in the survival analysis. Patients with multiple alterations could contribute to several unmatched groups."
+    },
+    {
+      "id": "p221-prognosis-erbb",
+      "cohort": "p221-marker-erbb",
+      "kind": "stated-comparison",
+      "population": "MSK-IMPACT profiled biliary tract cancer with ERBB2 amplification",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Molecularly defined subgroups",
+        "text": "We found that TP53 and RAS-RAF pathway alterations, TP53 pathway alterations, and SMAD4 alterations conferred a worse OS in those with IDH1 mutations, FGFR2 fusions, and ERBB2 amplifications, respectively."
+      },
+      "context": {
+        "location": "Table 2, ERBB2 amplification",
+        "text": "ERBB2 (n = 22/54, n = 13/29) | 8.2 months (2.9-16.7) | 12.0 months (2.4-NR) vs. 6.2 months (5.1-17.8); P =.42 | SMAD4 alterations"
+      },
+      "subgroup": {
+        "definition": "ERBB2 amplification",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "SMAD4 alterations"
+        },
+        {
+          "group": "Without the reported alteration"
+        }
+      ],
+      "direction": "Shorter survival associated with SMAD4 alterations within the ERBB2 amplification subgroup. No separate joint treatment effect was estimated.",
+      "numbersIn": "Table 2"
+    },
+    {
+      "id": "p221-pfs-msi",
+      "cohort": "p221-pfs-msi",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with Microsatellite instability or high tumour mutation burden treated with matched therapy",
+      "endpoint": "Progression-free survival from treatment initiation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, Microsatellite instability or high tumour mutation burden",
+        "text": "MSI/TMB-H (n = 26/52; 14 MSI, 12 TMB-H, n = 13/19) | 22.5 months (1.97-NR)",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Results, Molecularly defined subgroups",
+        "text": "The median PFS and OS for those with IDH1 mutations (Fig. 3A, S3D, Table S7, S8), FGFR2 fusions (Fig. 3B, S3D, Table S7, S8), ERBB2 amplifications (Fig. 3C, S3D, Table S7, S8), BRAF mutations (Fig. S3E), and MSI-H/TMB-H (Fig. 3D, S3F–G), treated with matched-targeted therapy are listed in Table 2."
+      },
+      "subgroup": {
+        "definition": "Microsatellite instability or high tumour mutation burden",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 22.5
+        }
+      ],
+      "endpointDefinition": "Investigator-assessed progression or death from the start of matched treatment. The first fraction gives the treated share for this analysis."
+    },
+    {
+      "id": "p221-os-msi",
+      "cohort": "p221-os-msi",
+      "kind": "median-time-to-event",
+      "population": "MSK-IMPACT profiled biliary tract cancer with Microsatellite instability or high tumour mutation burden in the second-line survival analysis",
+      "endpoint": "Overall survival from the start of second-line therapy",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Table 2, Microsatellite instability or high tumour mutation burden",
+        "text": "MSI/TMB-H (n = 26/52; 14 MSI, 12 TMB-H, n = 13/19) | 22.5 months (1.97-NR) | 35.0 months (2.2-NR) vs. 19.0 months (8.71-NR); P =.55",
+        "tableHeader": "Alteration (n=PFS, n=OS, proportion treated) | PFS | OS (treated vs untreated, months; 95%CI) | Significant alteration associated with outcome | OS adjusted in MV model"
+      },
+      "context": {
+        "location": "Materials and Methods, Clinical Cohort",
+        "text": "In analyses comparing matched vs unmatched alteration-specific treatment cohorts, patients with more than one actionable alteration were included in each of the unmatched alteration-specific treatment cohorts (Table S2)."
+      },
+      "subgroup": {
+        "definition": "Microsatellite instability or high tumour mutation burden",
+        "basis": "measured-characteristic",
+        "containedIn": "Biliary tract cancer profiled at Memorial Sloan Kettering"
+      },
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Genomically matched therapy",
+          "median": 35
+        },
+        {
+          "group": "Unmatched therapy",
+          "median": 19
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.55,
+        "relation": "equal",
+        "test": "Two-sided log-rank"
+      },
+      "endpointDefinition": "The second fraction gives the treated share in the survival analysis. Patients with multiple alterations could contribute to several unmatched groups."
+    },
+    {
+      "id": "p221-erbb-mutation",
+      "cohort": "p221-serial",
+      "kind": "observed-proportion",
+      "population": "ERBB2 group with sequential specimens after HER2-directed treatment",
+      "endpoint": "ERBB2 driver mutation loss",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Patterns of de novo and acquired resistance to targeted therapy",
+        "text": "2 patients exhibited loss of their driver ERBB2 mutation in the post-treatment samples (S310F and R678Q)"
+      },
+      "context": {
+        "location": "Results, Sequential samples",
+        "text": "Twenty-one patients with MSS BTC (6 IDH1/IDH2; 8 ERBB2; 5 FGFR2 fusions; 2 NTRK fusions; and 1 BRAFV600E) and 2 patients with MSI matched to targeted therapy had sequential samples analyzed"
+      },
+      "subgroup": {
+        "definition": "ERBB2 group with sequential samples",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with sequenced biliary tract cancer who received matched treatment and had sequential specimens"
+      },
+      "assessment": "At progression among all patients in the serial ERBB2 group. Loss categories can overlap. The denominator includes both mutations and amplifications.",
+      "groups": [
+        {
+          "group": "Serial ERBB2 group",
+          "numerator": 2,
+          "denominator": 8
+        }
+      ]
+    },
+    {
+      "id": "p221-erbb-amp",
+      "cohort": "p221-serial",
+      "kind": "observed-proportion",
+      "population": "ERBB2 group with sequential specimens after HER2-directed treatment",
+      "endpoint": "ERBB2 amplification loss",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Patterns of de novo and acquired resistance to targeted therapy",
+        "text": "3 had loss of ERBB2 amplifications."
+      },
+      "context": {
+        "location": "Results, Sequential samples",
+        "text": "Twenty-one patients with MSS BTC (6 IDH1/IDH2; 8 ERBB2; 5 FGFR2 fusions; 2 NTRK fusions; and 1 BRAFV600E) and 2 patients with MSI matched to targeted therapy had sequential samples analyzed"
+      },
+      "subgroup": {
+        "definition": "ERBB2 group with sequential samples",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with sequenced biliary tract cancer who received matched treatment and had sequential specimens"
+      },
+      "assessment": "At progression among all patients in the serial ERBB2 group. Loss categories can overlap. The denominator includes both mutations and amplifications.",
+      "groups": [
+        {
+          "group": "Serial ERBB2 group",
+          "numerator": 3,
+          "denominator": 8
+        }
+      ]
+    },
+    {
+      "id": "p221-erbb-retained",
+      "cohort": "p221-serial",
+      "kind": "observed-proportion",
+      "population": "ERBB2 group with sequential specimens after HER2-directed treatment",
+      "endpoint": "ERBB2 retention",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13420548/",
+        "location": "Results, Patterns of de novo and acquired resistance to targeted therapy",
+        "text": "In the 4 patients who retained ERBB2 at the time of disease progression on HER2-targeted therapy"
+      },
+      "context": {
+        "location": "Results, Sequential samples",
+        "text": "Twenty-one patients with MSS BTC (6 IDH1/IDH2; 8 ERBB2; 5 FGFR2 fusions; 2 NTRK fusions; and 1 BRAFV600E) and 2 patients with MSI matched to targeted therapy had sequential samples analyzed"
+      },
+      "subgroup": {
+        "definition": "ERBB2 group with sequential samples",
+        "basis": "measured-characteristic",
+        "containedIn": "Patients with sequenced biliary tract cancer who received matched treatment and had sequential specimens"
+      },
+      "assessment": "At progression among all patients in the serial ERBB2 group. Loss categories can overlap. The denominator includes both mutations and amplifications.",
+      "groups": [
+        {
+          "group": "Serial ERBB2 group",
+          "numerator": 4,
+          "denominator": 8
+        }
+      ]
+    }
+  ],
+  "30427539": [
+    {
+      "id": "p221-gene-tp53",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "TP53 mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, TP53",
+        "text": "TP53 | 47 (58) | 16 (76.2) | 6 (54.5) | 25 (51) | .15 | 0.45",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 47,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 16,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 6,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 25,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-smad4",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "SMAD4 mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, SMAD4",
+        "text": "SMAD4 | 25 (30.9) | 8 (38.1) | 4 (36.4) | 13 (26.5) | .58 | 0.68",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 25,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 8,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 4,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 13,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.68,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-arid1a",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "ARID1A mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, ARID1A",
+        "text": "ARID1A | 20 (24.7) | 8 (38.1) | 0(0) | 12 (24.5) | .045 | 0.35",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 20,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 8,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 0,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 12,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.35,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-atm",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "ATM mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, ATM",
+        "text": "ATM | 15 (18.5) | 3 (14.3) | 2 (18.2) | 10(20.4) | .92 | 0.92",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 15,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 10,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.92,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-cdkn2a",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "CDKN2A mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, CDKN2A",
+        "text": "CDKN2A | 12 (14.8) | 4(19) | 2 (18.2) | 6 (12.2) | .60 | 0.68",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 12,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 6,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.68,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-pik3ca",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "PIK3CA mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, PIK3CA",
+        "text": "PIK3CA | 10 (12.3) | 3 (14.3) | 0(0) | 7(14.3) | .56 | 0.68",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 10,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 0,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 7,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.68,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-tert",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "TERT mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, TERT",
+        "text": "TERT | 10 (12.3) | 3 (14.3) | 2 (18.2) | 5(10.2) | .70 | 0.75",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 10,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 5,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.75,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-brca2",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "BRCA2 mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, BRCA2",
+        "text": "BRCA2 | 8 (9.9) | 2 (9.5) | 2 (18.2) | 4 (8.2) | .50 | 0.68",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 8,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 2,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 4,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.68,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-kmt2d",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "KMT2D mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, KMT2D",
+        "text": "KMT2D | 8 (9.9) | 4(19) | 1 (9.1) | 3 (6.1) | .21 | 0.45",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 8,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 3,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-erbb3",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "ERBB3 mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, ERBB3",
+        "text": "ERBB3 | 7 (8.6) | 0(0) | 1 (9.1) | 6 (12.2) | .24 | 0.45",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 7,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 0,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 6,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-kras",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "KRAS mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, KRAS",
+        "text": "KRAS | 7 (8.6) | 4(19) | 1 (9.1) | 2 (4.1) | .09 | 0.35",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 7,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 2,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.35,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-nf1",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "NF1 mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, NF1",
+        "text": "NF1 | 7 (8.6) | 4(19) | 1 (9.1) | 2 (4.1) | .09 | 0.35",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 7,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 2,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.35,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-ar",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "AR mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, AR",
+        "text": "AR | 6 (7.4) | 3 (14.3) | 1 (9.1) | 2 (4.1) | .25 | 0.45",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 6,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 2,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-arid2",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "ARID2 mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, ARID2",
+        "text": "ARID2 | 6 (7.4) | 0(0) | 1 (9.1) | 5 (10.2) | .32 | 0.51",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 6,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 0,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 5,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.51,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-gene-cdkn2b",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "CDKN2B mutation by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, CDKN2B",
+        "text": "CDKN2B | 6 (7.4) | 3 (14.3) | 1 (9.1) | 2 (4.1) | .25 | 0.45",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 6,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 3,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 2,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-cell-cycle",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "Cell cycle pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, Cell cycle pathway",
+        "text": "Cell cycle | 23 (28.4) | 9 (42.9) | 3 (27.3) | 11 (22.4) | .18 | .62",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 23,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 9,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 3,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 11,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-chromatin-remodeling",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "Chromatin Remodeling pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, Chromatin Remodeling pathway",
+        "text": "Chromatin Remodeling | 30 (37) | 11 (52.4) | 2 (18.2) | 17 (34.7) | .17 | .62",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 30,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 11,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 17,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-notch",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "NOTCH pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, NOTCH pathway",
+        "text": "NOTCH | 20 (24.7) | 8 (38.1) | 2 (18.2) | 10 (20.4) | .28 | .62",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 20,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 8,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 10,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-nrf2",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "NRF2 pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, NRF2 pathway",
+        "text": "NRF2 | 6 (7.4) | 1 (4.8) | 1 (9.1) | 4 (8.2) | >.95 | >.95",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 6,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 1,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 4,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.95,
+        "relation": "greater-than",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-p53",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "p53 pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, p53 pathway",
+        "text": "p53 | 59 (72.8) | 18 (85.7) | 8 (72.7) | 33 (67.3) | .31 | .62",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 59,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 18,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 8,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 33,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-pik3",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "PIK3 pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, PIK3 pathway",
+        "text": "PIK3 | 26 (32.1) | 9 (42.9) | 2 (18.2) | 15 (30.6) | .40 | .62",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 26,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 9,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 15,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-rtk-ras",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "RTK-RAS pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, RTK-RAS pathway",
+        "text": "RTK-RAS | 36 (44.4) | 11 (52.4) | 6 (54.5) | 19 (38.8) | .48 | .62",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 36,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 11,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 6,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 19,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-tgf-beta",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "TGF-β pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, TGF-β pathway",
+        "text": "TGF-β | 31 (38.3) | 10 (47.6) | 4 (36.4) | 17 (34.7) | .64 | .72",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 31,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 10,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 4,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 17,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.72,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-path-wnt",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "WNT pathway alteration by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, WNT pathway",
+        "text": "WNT | 18 (22.2) | 4(19) | 4 (36.4) | 10 (20.4) | .44 | .62",
+        "tableHeader": "Pathway | (n = 81) | (n = 21) | (n = 11) | (n = 49) | p-value | p-value"
+      },
+      "context": {
+        "location": "Table 3, Gene and centre denominators",
+        "text": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "assessment": "Primary tumour at biopsy or resection. Point mutations, copy number changes and fusions were analysed together. The pooled count includes all centres. The adjusted test compares centres, with separate corrections for genes and pathways.",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 18,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 4,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 4,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 10,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.62,
+        "relation": "equal",
+        "test": "Fisher exact test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-burden",
+      "cohort": "p221-gbc",
+      "kind": "continuous-summary",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "Mutation burden by treatment centre",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 3, Mutation burden",
+        "text": "Mutation burden (range)bb | 5 (0-27) | 7 (3-20) | 6 (1-23) | 4 (0-27) | <.001 | 0.006",
+        "tableHeader": "Gene | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Unadjusted Pa | Adjusted Pa"
+      },
+      "context": {
+        "location": "Materials and Methods, Genomic Analyses",
+        "text": "Mutational burden was adjusted based on megabase (mb) per IMPACT panel size: IMPACT-341 by 1.2 mb and IMPACT-410 by 1.38 mb based on a precedent from prior work."
+      },
+      "measure": "Panel mutation burden including point mutations, copy number changes and fusions",
+      "measureUnit": "Reported panel burden",
+      "timepoint": "At primary tumour profiling",
+      "groups": [
+        {
+          "group": "All centres",
+          "summary": {
+            "statistic": "median",
+            "value": 5,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 27
+            }
+          }
+        },
+        {
+          "group": "Chile",
+          "summary": {
+            "statistic": "median",
+            "value": 7,
+            "spread": {
+              "type": "range",
+              "lower": 3,
+              "upper": 20
+            }
+          }
+        },
+        {
+          "group": "Japan",
+          "summary": {
+            "statistic": "median",
+            "value": 6,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 23
+            }
+          }
+        },
+        {
+          "group": "United States",
+          "summary": {
+            "statistic": "median",
+            "value": 4,
+            "spread": {
+              "type": "range",
+              "lower": 0,
+              "upper": 27
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "test": "Kruskal-Wallis test across centres, adjusted for false discovery rate"
+      }
+    },
+    {
+      "id": "p221-actionable",
+      "cohort": "p221-gbc",
+      "kind": "reported-percentage",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States, profiled by MSK-IMPACT",
+      "endpoint": "At least one mutation in a potentially actionable gene",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Somatic Alterations",
+        "text": "Across all centers, 80% of patients had at least 1 mutation in an actionable gene target."
+      },
+      "context": {
+        "location": "Materials and Methods, Genomic Analyses",
+        "text": "Actionable gene targets were defined by the MSKCC OncoKb database or reported in prior publications to be somatic alterations found to confer some heightened response or resistance to therapy relative to the wild-type configuration."
+      },
+      "assessment": "Study definition based on OncoKB or published evidence of sensitivity or resistance",
+      "groups": [
+        {
+          "group": "All centres",
+          "percent": 80
+        }
+      ]
+    },
+    {
+      "id": "p221-age",
+      "cohort": "p221-gbc",
+      "kind": "continuous-summary",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States",
+      "endpoint": "Age at diagnosis by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 1, Age at diagnosis",
+        "text": "Age at diagnosis, y | Median (range) | 64.9 (32.2-87.1) | 59.0 (32.2-73.0) | 72.0(54.0-81.0) | 66.4 (46.0-87.1) | .002",
+        "tableHeader": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 1, Column headings",
+        "text": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "measure": "Age",
+      "measureUnit": "years",
+      "timepoint": "Diagnosis",
+      "groups": [
+        {
+          "group": "All centres",
+          "summary": {
+            "statistic": "median",
+            "value": 64.9,
+            "spread": {
+              "type": "range",
+              "lower": 32.2,
+              "upper": 87.1
+            }
+          }
+        },
+        {
+          "group": "Chile",
+          "summary": {
+            "statistic": "median",
+            "value": 59,
+            "spread": {
+              "type": "range",
+              "lower": 32.2,
+              "upper": 73
+            }
+          }
+        },
+        {
+          "group": "Japan",
+          "summary": {
+            "statistic": "median",
+            "value": 72,
+            "spread": {
+              "type": "range",
+              "lower": 54,
+              "upper": 81
+            }
+          }
+        },
+        {
+          "group": "United States",
+          "summary": {
+            "statistic": "median",
+            "value": 66.4,
+            "spread": {
+              "type": "range",
+              "lower": 46,
+              "upper": 87.1
+            }
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "Kruskal-Wallis test across centres"
+      }
+    },
+    {
+      "id": "p221-incidental",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States",
+      "endpoint": "Incidental diagnosis by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 1, Incidental diagnosis",
+        "text": "Incidental diagnosis | Incidental | 17 (21) | 6 (28.6) | 2 (18.2) | 9 (18.4) | .58",
+        "tableHeader": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 1, Column headings",
+        "text": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "assessment": "At presentation using the full series at each centre, including unknown stage in the denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 17,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 6,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 2,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 9,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.58,
+        "relation": "equal",
+        "test": "Fisher exact test across centres"
+      }
+    },
+    {
+      "id": "p221-stones",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States",
+      "endpoint": "Gallstones by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 1, Gallstones",
+        "text": "Gallstones | Yes | 52 (64.2) | 14 (66.7) | 4 (36.4) | 34 (69.4) | .13",
+        "tableHeader": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 1, Column headings",
+        "text": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "assessment": "At presentation using the full series at each centre, including unknown stage in the denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 52,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 14,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 4,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 34,
+          "denominator": 49
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal",
+        "test": "Fisher exact test across centres"
+      }
+    },
+    {
+      "id": "p221-grade",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States",
+      "endpoint": "Well differentiated histology by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 1, Well differentiated histology",
+        "text": "Grade | Well differentiated | 5 (6.2) | 0(0) | 5 (45.5) | 0(0) | <.001",
+        "tableHeader": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 1, Column headings",
+        "text": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "assessment": "At presentation using the full series at each centre, including unknown stage in the denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 5,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 0,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 5,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 0,
+          "denominator": 49
+        }
+      ]
+    },
+    {
+      "id": "p221-m1",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States",
+      "endpoint": "Distant metastasis at presentation (M1) by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 1, Distant metastasis at presentation (M1)",
+        "text": "M1 | 25 (30.9) | 16(76.2) | 0(0) | 9 (18.4)",
+        "tableHeader": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 1, Column headings",
+        "text": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "assessment": "At presentation using the full series at each centre, including unknown stage in the denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 25,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 16,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 0,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 9,
+          "denominator": 49
+        }
+      ]
+    },
+    {
+      "id": "p221-stage-iv",
+      "cohort": "p221-gbc",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States",
+      "endpoint": "AJCC eighth edition stage IV, including cases without distant metastasis by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 1, AJCC eighth edition stage IV, including cases without distant metastasis",
+        "text": "IV | 39 (48.1) | 16(76.2) | 1 (9.1) | 22 (44.9)",
+        "tableHeader": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 1, Column headings",
+        "text": "Characteristic |  | AllN = 81No. (%) | ChileN = 21No. (%) | JapanN = 11No. (%) | United StatesN = 49No. (%) | Pa"
+      },
+      "assessment": "At presentation using the full series at each centre, including unknown stage in the denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 39,
+          "denominator": 81
+        },
+        {
+          "group": "Chile",
+          "numerator": 16,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 1,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 22,
+          "denominator": 49
+        }
+      ]
+    },
+    {
+      "id": "p221-stage-known",
+      "cohort": "p221-gbc-staged",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States with known stage",
+      "endpoint": "Stage I to III among patients with known stage",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Patients",
+        "text": "Japanese patients accounted for all cases of well-differentiated disease (5 of 11 patients; 46% [P < .001]), and also were more likely to have had early-stage (stage I-III) disease (10 of 11 patients; 91%) when compared with patients from Chile (5 of 21 patients; 24%) or the United States (25 of 47 patients; 53%) (P = .001)."
+      },
+      "context": {
+        "location": "Table 1, Overall TNM stage, unknown",
+        "text": "Unknown | 2 (2.5) | 0(0) | 0(0) | 2 (4.1)"
+      },
+      "assessment": "At diagnosis, excluding patients with unknown stage in the US series",
+      "groups": [
+        {
+          "group": "Chile",
+          "numerator": 5,
+          "denominator": 21
+        },
+        {
+          "group": "Japan",
+          "numerator": 10,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 25,
+          "denominator": 47
+        }
+      ]
+    },
+    {
+      "id": "p221-complete",
+      "cohort": "p221-gbc-surgery",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States who underwent a surgical intervention",
+      "endpoint": "Complete resection by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 2, Complete resection",
+        "text": "Complete | 47 (66.2) | 6 (37.5) | 11 (100) | 30 (68.2)",
+        "tableHeader": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 2, Column headings",
+        "text": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "subgroup": {
+        "definition": "Surgical intervention",
+        "basis": "measured-characteristic",
+        "containedIn": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States"
+      },
+      "assessment": "At surgery including diagnostic and palliative procedures, retaining unknown pathology in each centre denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 47,
+          "denominator": 71
+        },
+        {
+          "group": "Chile",
+          "numerator": 6,
+          "denominator": 16
+        },
+        {
+          "group": "Japan",
+          "numerator": 11,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 30,
+          "denominator": 44
+        }
+      ]
+    },
+    {
+      "id": "p221-positive",
+      "cohort": "p221-gbc-surgery",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States who underwent a surgical intervention",
+      "endpoint": "Positive lymph nodes by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 2, Positive lymph nodes",
+        "text": "Lymph node status | Positive | 40 (56.3) | 9 (56.3) | 5 (45.5) | 26 (59.1) | .22",
+        "tableHeader": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 2, Column headings",
+        "text": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "subgroup": {
+        "definition": "Surgical intervention",
+        "basis": "measured-characteristic",
+        "containedIn": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States"
+      },
+      "assessment": "At surgery including diagnostic and palliative procedures, retaining unknown pathology in each centre denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 40,
+          "denominator": 71
+        },
+        {
+          "group": "Chile",
+          "numerator": 9,
+          "denominator": 16
+        },
+        {
+          "group": "Japan",
+          "numerator": 5,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 26,
+          "denominator": 44
+        }
+      ]
+    },
+    {
+      "id": "p221-pni",
+      "cohort": "p221-gbc-surgery",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States who underwent a surgical intervention",
+      "endpoint": "Perineural invasion by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 2, Perineural invasion",
+        "text": "Perineural invasion | Positive | 44 (62) | 13 (81.3) | 5 (45.5) | 26 (59.1) | .16",
+        "tableHeader": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 2, Column headings",
+        "text": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "subgroup": {
+        "definition": "Surgical intervention",
+        "basis": "measured-characteristic",
+        "containedIn": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States"
+      },
+      "assessment": "At surgery including diagnostic and palliative procedures, retaining unknown pathology in each centre denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 44,
+          "denominator": 71
+        },
+        {
+          "group": "Chile",
+          "numerator": 13,
+          "denominator": 16
+        },
+        {
+          "group": "Japan",
+          "numerator": 5,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 26,
+          "denominator": 44
+        }
+      ]
+    },
+    {
+      "id": "p221-vascular",
+      "cohort": "p221-gbc-surgery",
+      "kind": "observed-proportion",
+      "population": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States who underwent a surgical intervention",
+      "endpoint": "Vascular invasion by treatment centre",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Table 2, Vascular invasion",
+        "text": "Vascular invasion | Positive | 47 (66.2) | 14 (87.5) | 5 (45.5) | 28 (63.6) | .08",
+        "tableHeader": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "context": {
+        "location": "Table 2, Column headings",
+        "text": "Characteristic |  | AllN = 71No. (%) | ChileN = 16No. (%) | JapanN = 11No. (%) | United StatesN = 44No. (%) | Pa"
+      },
+      "subgroup": {
+        "definition": "Surgical intervention",
+        "basis": "measured-characteristic",
+        "containedIn": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States"
+      },
+      "assessment": "At surgery including diagnostic and palliative procedures, retaining unknown pathology in each centre denominator",
+      "groups": [
+        {
+          "group": "All centres",
+          "numerator": 47,
+          "denominator": 71
+        },
+        {
+          "group": "Chile",
+          "numerator": 14,
+          "denominator": 16
+        },
+        {
+          "group": "Japan",
+          "numerator": 5,
+          "denominator": 11
+        },
+        {
+          "group": "United States",
+          "numerator": 28,
+          "denominator": 44
+        }
+      ]
+    },
+    {
+      "id": "p221-resected",
+      "cohort": "p221-resected",
+      "kind": "median-time-to-event",
+      "population": "Primary gallbladder cancer in the complete resection survival subset",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "The median survival of patients undergoing complete resection (46 patients) was 19.6 months (95% confidence interval [95% CI],14.5–28.8 months) and the 5-year survival rate was 18% (95% CI, 8%−31%)."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "subgroup": {
+        "definition": "Complete resection survival subset",
+        "basis": "measured-characteristic",
+        "containedIn": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States"
+      },
+      "unit": "months",
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "Complete resection",
+          "median": 19.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.5,
+            "upper": 28.8
+          }
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Patients",
+        "text": "Approximately two-thirds of patients underwent curative resection (47 of 71 patients; 66%)",
+        "note": "The surgical series counts more complete resections than the survival analysis. The reason for the difference is unclear."
+      }
+    },
+    {
+      "id": "p221-resected-five",
+      "cohort": "p221-resected",
+      "kind": "landmark-rate",
+      "population": "Primary gallbladder cancer in the complete resection survival subset",
+      "endpoint": "Overall survival from surgery",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "The median survival of patients undergoing complete resection (46 patients) was 19.6 months (95% confidence interval [95% CI],14.5–28.8 months) and the 5-year survival rate was 18% (95% CI, 8%−31%)."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "subgroup": {
+        "definition": "Complete resection survival subset",
+        "basis": "measured-characteristic",
+        "containedIn": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States"
+      },
+      "landmark": {
+        "unit": "years",
+        "value": 5
+      },
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "Complete resection",
+          "percent": 18,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8,
+            "upper": 31
+          }
+        }
+      ],
+      "sourceConflict": {
+        "location": "Results, Patients",
+        "text": "Approximately two-thirds of patients underwent curative resection (47 of 71 patients; 66%)",
+        "note": "The surgical series counts more complete resections than the survival analysis. The reason for the difference is unclear."
+      }
+    },
+    {
+      "id": "p221-smad",
+      "cohort": "p221-gbc-os",
+      "kind": "median-time-to-event",
+      "population": "Primary gallbladder cancer in the surgical survival analysis, exact denominator unclear",
+      "endpoint": "Overall survival from surgery by SMAD4 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "Patients with a SMAD4 mutation had worse OS (median, 10.4 months; 95% CI, 5.4–23.8 months) compared with patients with wild-type SMAD4 (median, 24.8 months; 95% CI, 15.236.1 months) (P-adj = .039)."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "unit": "months",
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "SMAD4 mutation",
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 23.8
+          }
+        },
+        {
+          "group": "Wild-type SMAD4",
+          "median": 24.8
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.039,
+        "relation": "equal",
+        "test": "Log-rank with false discovery rate correction"
+      },
+      "sourceConflict": {
+        "location": "Materials and Methods, Patients and Specimens",
+        "text": "For survival calculations, only those patients who underwent complete, potentially curative surgical resection were included.",
+        "note": "The statistical methods describe surgical patients and a complete resection subset. The exact denominator for this comparison is unclear."
+      },
+      "endpointDefinition": "The wild-type interval is malformed in the text and is left unparsed."
+    },
+    {
+      "id": "p221-smad-resected",
+      "cohort": "p221-resected",
+      "kind": "median-time-to-event",
+      "population": "Primary gallbladder cancer in the complete resection survival subset",
+      "endpoint": "Overall survival from surgery by SMAD4 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "This difference remained true for the subset of 46 patients who underwent complete resection (median, 15.6 months [95% CI, 5.4–24.8 months] vs median, 35.8 months [95% Cl, 22.3–78.4 months]; P-adj = .030)"
+      },
+      "context": {
+        "location": "Results, Survival",
+        "text": "Patients with a SMAD4 mutation had worse OS (median, 10.4 months; 95% CI, 5.4–23.8 months) compared with patients with wild-type SMAD4 (median, 24.8 months; 95% CI, 15.236.1 months) (P-adj = .039)."
+      },
+      "subgroup": {
+        "definition": "Complete resection survival subset",
+        "basis": "measured-characteristic",
+        "containedIn": "Nonconsecutive series of primary gallbladder adenocarcinoma or adenosquamous carcinoma with paired normal tissue at centres in Chile, Japan and the United States"
+      },
+      "unit": "months",
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "SMAD4 mutation",
+          "median": 15.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.4,
+            "upper": 24.8
+          }
+        },
+        {
+          "group": "Wild-type SMAD4",
+          "median": 35.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.3,
+            "upper": 78.4
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Log-rank with false discovery rate correction"
+      },
+      "sourceConflict": {
+        "location": "Results, Patients",
+        "text": "Approximately two-thirds of patients underwent curative resection (47 of 71 patients; 66%)",
+        "note": "The surgical series counts more complete resections than the survival analysis. The reason for the difference is unclear."
+      }
+    },
+    {
+      "id": "p221-pik",
+      "cohort": "p221-gbc-os",
+      "kind": "median-time-to-event",
+      "population": "Primary gallbladder cancer in the surgical survival analysis, exact denominator unclear",
+      "endpoint": "Overall survival from surgery by PIK3CA status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "patients with the PIK3CA mutation were found to have a trend toward worse survival with a median of 9.9 months (95% CI, 0.4–16.7 months) compared with those with wild-type PIK3CA (median, 24.5 months; 95% CI, 15.2–32.2 months) (P-adj = .09)"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "unit": "months",
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "PIK3CA mutation",
+          "median": 9.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.4,
+            "upper": 16.7
+          }
+        },
+        {
+          "group": "Wild-type PIK3CA",
+          "median": 24.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.2,
+            "upper": 32.2
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal",
+        "test": "Log-rank with false discovery rate correction"
+      },
+      "sourceConflict": {
+        "location": "Materials and Methods, Patients and Specimens",
+        "text": "For survival calculations, only those patients who underwent complete, potentially curative surgical resection were included.",
+        "note": "The statistical methods describe surgical patients and a complete resection subset. The exact denominator for this comparison is unclear."
+      }
+    },
+    {
+      "id": "p221-cdk",
+      "cohort": "p221-gbc-os",
+      "kind": "median-time-to-event",
+      "population": "Primary gallbladder cancer in the surgical survival analysis, exact denominator unclear",
+      "endpoint": "Overall survival from surgery by CDKN2A status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "patients with mutated cyclin-dependent kinase inhibitor 2A (CDKN2A) (median, 8.5 months; 95% CI, 3.8 to not reached) compared with wild-type CDKN2A (median, 23.8 months; 95% CI, 15.6–32.2 months) (P-adj = .09)"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "unit": "months",
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "CDKN2A mutation",
+          "median": 8.5
+        },
+        {
+          "group": "Wild-type CDKN2A",
+          "median": 23.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.6,
+            "upper": 32.2
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal",
+        "test": "Log-rank with false discovery rate correction"
+      },
+      "sourceConflict": {
+        "location": "Materials and Methods, Patients and Specimens",
+        "text": "For survival calculations, only those patients who underwent complete, potentially curative surgical resection were included.",
+        "note": "The statistical methods describe surgical patients and a complete resection subset. The exact denominator for this comparison is unclear."
+      }
+    },
+    {
+      "id": "p221-smad-hr",
+      "cohort": "p221-gbc-os",
+      "kind": "relative-effect",
+      "population": "Primary gallbladder cancer in the exploratory surgical survival model, exact denominator unclear",
+      "endpoint": "Overall survival from surgery by SMAD4 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "Furthermore, an exploratory multivariable model was built controlling for stage of disease, presence of gallstones, and sex; in this model, SMAD4 remained significantly associated with OS (hazard ratio, 2.01; 95% CI, 1.02–3.94 [P = .043])."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "timeOrigin": "surgery",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "measure": "hazard-ratio",
+      "group": "SMAD4 mutation",
+      "referenceGroup": "Wild-type SMAD4",
+      "estimate": 2.01,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.02,
+        "upper": 3.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.043,
+        "relation": "equal",
+        "test": "Cox regression controlling for stage, gallstones and sex"
+      },
+      "sourceConflict": {
+        "location": "Materials and Methods, Patients and Specimens",
+        "text": "For survival calculations, only those patients who underwent complete, potentially curative surgical resection were included.",
+        "note": "The statistical methods describe surgical patients and a complete resection subset. The exact denominator for this comparison is unclear."
+      }
+    },
+    {
+      "id": "p221-tp53-os",
+      "cohort": "p221-gbc-os",
+      "kind": "stated-comparison",
+      "population": "Primary gallbladder cancer in the surgical survival analysis, exact denominator unclear",
+      "endpoint": "Overall survival from surgery by TP53 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "No significant differences were found for TP53, ARID1A, or ATM serine/threonine kinase (ATM) with respect to OS (P-adj = .74)."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "TP53 mutation"
+        },
+        {
+          "group": "Wild-type TP53"
+        }
+      ],
+      "direction": "No statistically significant survival difference reported for TP53",
+      "statedSignificance": "not-significant",
+      "sourceConflict": {
+        "location": "Materials and Methods, Patients and Specimens",
+        "text": "For survival calculations, only those patients who underwent complete, potentially curative surgical resection were included.",
+        "note": "The statistical methods describe surgical patients and a complete resection subset. The exact denominator for this comparison is unclear."
+      }
+    },
+    {
+      "id": "p221-arid1a-os",
+      "cohort": "p221-gbc-os",
+      "kind": "stated-comparison",
+      "population": "Primary gallbladder cancer in the surgical survival analysis, exact denominator unclear",
+      "endpoint": "Overall survival from surgery by ARID1A status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "No significant differences were found for TP53, ARID1A, or ATM serine/threonine kinase (ATM) with respect to OS (P-adj = .74)."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "ARID1A mutation"
+        },
+        {
+          "group": "Wild-type ARID1A"
+        }
+      ],
+      "direction": "No statistically significant survival difference reported for ARID1A",
+      "statedSignificance": "not-significant",
+      "sourceConflict": {
+        "location": "Materials and Methods, Patients and Specimens",
+        "text": "For survival calculations, only those patients who underwent complete, potentially curative surgical resection were included.",
+        "note": "The statistical methods describe surgical patients and a complete resection subset. The exact denominator for this comparison is unclear."
+      }
+    },
+    {
+      "id": "p221-atm-os",
+      "cohort": "p221-gbc-os",
+      "kind": "stated-comparison",
+      "population": "Primary gallbladder cancer in the surgical survival analysis, exact denominator unclear",
+      "endpoint": "Overall survival from surgery by ATM status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6636637/",
+        "location": "Results, Survival",
+        "text": "No significant differences were found for TP53, ARID1A, or ATM serine/threonine kinase (ATM) with respect to OS (P-adj = .74)."
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis",
+        "text": "Overall survival (OS) was calculated from the time of surgery until death for surgical patients as well as in the subset of patients who achieved complete resection."
+      },
+      "timeOrigin": "surgery",
+      "groups": [
+        {
+          "group": "ATM mutation"
+        },
+        {
+          "group": "Wild-type ATM"
+        }
+      ],
+      "direction": "No statistically significant survival difference reported for ATM",
+      "statedSignificance": "not-significant",
+      "sourceConflict": {
+        "location": "Materials and Methods, Patients and Specimens",
+        "text": "For survival calculations, only those patients who underwent complete, potentially curative surgical resection were included.",
+        "note": "The statistical methods describe surgical patients and a complete resection subset. The exact denominator for this comparison is unclear."
+      }
+    }
+  ]
+}

@@ -288,7 +288,9 @@
    "endpointType": "surrogate",
    "groupBasis": "single-group",
    "kind": "reported-percentage",
-   "assessment": "By six months",
+   "analysisSet": "evaluable",
+   "analysis": "primary",
+   "assessment": "Best response within six months from treatment onset, by blinded central review",
    "groups": [
     {
      "group": "Cabozantinib",
@@ -317,12 +319,20 @@
    "endpointType": "safety",
    "groupBasis": "single-group",
    "kind": "reported-percentage",
+   "analysisSet": "safety",
+   "analysis": "secondary",
    "assessment": "During treatment",
+   "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+   "context": {
+    "location": "Full text, Table 2, safety populations",
+    "text": "Ewing sacoma (n=45) | Osteosarcoma (n=45)"
+   },
    "groups": [
     {
      "group": "Cabozantinib",
      "percent": 9,
-     "numerator": 4
+     "numerator": 4,
+     "denominator": 45
     }
    ],
    "source": {
@@ -339,7 +349,9 @@
    "endpointType": "surrogate",
    "groupBasis": "single-group",
    "kind": "reported-percentage",
-   "assessment": "By six months",
+   "analysisSet": "evaluable",
+   "analysis": "primary",
+   "assessment": "Best response within six months from treatment onset, by blinded central review",
    "groups": [
     {
      "group": "Cabozantinib",
@@ -368,12 +380,20 @@
    "endpointType": "safety",
    "groupBasis": "single-group",
    "kind": "reported-percentage",
+   "analysisSet": "safety",
+   "analysis": "secondary",
    "assessment": "During treatment",
+   "adverseEventGrade": { "minimum": 3, "maximum": 4 },
+   "context": {
+    "location": "Full text, Table 2, safety populations",
+    "text": "Ewing sacoma (n=45) | Osteosarcoma (n=45)"
+   },
    "groups": [
     {
      "group": "Cabozantinib",
      "percent": 2,
-     "numerator": 1
+     "numerator": 1,
+     "denominator": 45
     }
    ],
    "source": {

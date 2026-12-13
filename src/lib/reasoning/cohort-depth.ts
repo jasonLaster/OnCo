@@ -25,7 +25,7 @@ export const BaselineMeasurementSchema = z.strictObject({
 export const SubgroupFamilySchema = z.strictObject({
   id: label, analysis: label, modifier: label, timing, prespecified: z.boolean().nullable(),
   structure: z.enum(["exclusive", "nested", "overlapping", "continuous"]), multiplicity: label.optional(),
-  levels: z.array(z.strictObject({ id: label, definition: label, cohort: label.optional(), threshold: label.optional() })),
+  levels: z.array(z.strictObject({ id: label, definition: label, cohort: label.optional(), threshold: label.optional(), sourceLabel: label.optional() })),
   unclassified: count.nullable(),
 });
 const item = z.strictObject({
@@ -126,6 +126,8 @@ export function compileDepth(graph: ArgumentGraph, publications: Publication[]) 
         const ls = r.levels.map(level);
         if (ls.some(l => l.family.analysis !== r.analysis) || new Set(ls.map(l => l.family.id)).size !== ls.length) fail("incompatible levels");
         if (ls.length > 1 && (!r.jointRegion || !r.regions.includes(r.jointRegion))) fail("joint source required");
+        if (ls.length > 1 && result && "endpoint" in result && ls.some(l => !l.sourceLabel || !result.source.text.includes(l.sourceLabel)))
+          fail("joint estimate lacks source labels");
         if (r.denominatorRegion && !r.regions.includes(r.denominatorRegion)) fail("missing denominator region");
         if (r.denominators) {
           if (!r.denominatorRegion || !a.denominatorReason || r.denominators.length !== a.arms.length ||
@@ -140,12 +142,13 @@ export function compileDepth(graph: ArgumentGraph, publications: Publication[]) 
             const groups = result.groups.map(g => typeof g === "string" ? g : "group" in g ? g.group : null);
             if (JSON.stringify(groups) !== JSON.stringify(a.arms)) fail("arm order");
           }
+          if (result.subgroup?.formedAt === "before-randomization" && ls.some(l => ["post-treatment", "follow-up"].includes(l.family.timing.at))) fail("assessment timing");
           if (result.subgroup?.formedAt === "after-randomization" && ls.some(l => ["baseline-clinical","randomization","pre-treatment"].includes(l.family.timing.at))) fail("assessment timing");
         }
         if (r.result) links.set(r.result, []);
       } else {
         const f = family(r.family);
-        if (f.analysis !== a.id || a.model !== r.model || a.scale !== r.scale || r.contrast !== a.arms.join(" versus ") ||
+        if (a.arms.length < 2 || f.analysis !== a.id || a.model !== r.model || a.scale !== r.scale || r.contrast !== a.arms.join(" versus ") ||
             r.levels.some(l => level(l).family.id !== f.id) || new Set(r.levels).size !== r.levels.length ||
             (f.structure !== "continuous" && r.levels.length < 2)) fail("incompatible interaction");
         if (result && result.kind === "interaction-test" && (result.cohort !== a.cohort || result.contrast.toLowerCase() !== r.contrast.toLowerCase() || result.modifier !== f.modifier)) fail("wrong interaction population or modifier");

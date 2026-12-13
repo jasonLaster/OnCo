@@ -56,6 +56,16 @@ describe("analysis-specific inference", () => {
     expect(lookupLevels(paper("40250161"), "dfs", ["stage-iii","her2-low"]).state).toBe("marginal-only");
     expect(lookupLevels(paper("40250161"), "dfs", ["brca"]).state).toBe("unknown");
   });
+  it("cannot relabel a CAPOX source as a FOLFOX intersection or swap baseline denominators into survival", () => {
+    const p = paper("29590544");
+    const joint = p.rows.find(r => r.kind === "estimate" && r.jointRegion)!;
+    joint.levels = ["low-risk", "folfox"];
+    expect(() => compile(p)).toThrow(/source labels/);
+    const rx = paper("34914339");
+    const pre = rx.rows[0];
+    if (pre.kind === "estimate") pre.denominators![0].n = 834;
+    expect(() => compile(rx)).toThrow(/denominator sum/);
+  });
   it("keeps overlapping thresholds out of mutually exclusive sums", () => {
     const b = paper("34914339").baselines[0];
     expect(baselineErrors(b)).toEqual([]);

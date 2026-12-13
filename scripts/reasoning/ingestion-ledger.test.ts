@@ -16,6 +16,12 @@ describe("ingestion ledger", () => {
     expect(improvements[0].after).toEqual({ runs: 1, value: 2 });
   });
 
+  it("keeps frozen holdout reports out of routine pool assignments", () => {
+    expect(filterCandidates(["40674053", "123"], { fullText: new Set(), open: new Map() })).toEqual({
+      keep: ["123"], skipped: [{ pmid: "40674053", reason: "reserved for the blinded cohort pilot" }],
+    });
+  });
+
   it("filters covered, held and duplicate papers before doing any network work", async () => {
     const events = [assign("1", ["10"]), assign("2", ["20"]),
       { event: "merge", at: "", pool: "2", commit: "x", dropped: [] } as LedgerEvent];

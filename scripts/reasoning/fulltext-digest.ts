@@ -4,6 +4,8 @@
  *
  *   npx tsx scripts/reasoning/fulltext-digest.ts --available 40998092,39293462   PMCID and corpus presence, one line each
  *   npx tsx scripts/reasoning/fulltext-digest.ts --pmid 40998092                 outline: sections, tables, figures, supplements
+ *   ... --pmid 40998092 --inventory   JSON source regions, headers, notes, graphics and citation IDs
+ *   ... --pmid 40998092 --region t1    one table, or t1.r3 for a single source row
  *   ... --pmid 40998092 --grep "hazard ratio|HR"                                  matching sentences, with their section
  *   ... --pmid 40998092 --section "Safety"                                        one section's text
  *   ... --pmid 40998092 --table 2                                                 one table, cells joined by " | "
@@ -378,7 +380,10 @@ async function main() {
   if (values.page || values.ocr) throw new Error("--page and --ocr read a supplement: add --supplement");
   const { pmcid, xml, cached, article } = await xmlFor(values.pmid, values.pmcid);
   if (values.inventory || values.region) {
-    console.log(JSON.stringify({ pmid: values.pmid, pmcid, ...inventory(xml, join(CACHE, "inventory"), values.region) }));
+    const source = inventory(xml, join(CACHE, "inventory"), values.region);
+    const citationsWithoutResults = values.region ? undefined :
+      [...corpusFiles(source.citations)].filter(([, files]) => !files.length).map(([id]) => id);
+    console.log(JSON.stringify({ pmid: values.pmid, pmcid, ...source, citationsWithoutResults }));
     return;
   }
   const d = digest(xml);

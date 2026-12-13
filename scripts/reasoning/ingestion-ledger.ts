@@ -33,6 +33,7 @@ import { closeSync, openSync, readSync, appendFileSync, existsSync, readdirSync,
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import holdout from "../../docs/ingestion/cohort-holdout.json";
 import { parseArgs } from "node:util";
 import { resultLocator } from "./result-locator";
 import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
@@ -94,12 +95,15 @@ export function openAssignments(events: LedgerEvent[]): Map<string, string> {
 export type Skip = { pmid: string; reason: string };
 type LocalCoverage = { fullText: Set<string>; open: Map<string, string> };
 
+// Keep the frozen evaluation isolated from normal workers until adjudication and scoring finish.
+const reserved = new Set(holdout.map(r => r.pmid));
 export function filterCandidates(candidates: string[], ctx: LocalCoverage) {
   const keep: string[] = [];
   const skipped: Skip[] = [];
   for (const pmid of new Set(candidates)) {
     if (!/^[1-9]\d*$/.test(pmid)) throw new Error(`Invalid PMID: ${pmid}`);
-    if (ctx.fullText.has(pmid)) skipped.push({ pmid, reason: "already has full-text results" });
+    if (reserved.has(pmid)) skipped.push({ pmid, reason: "reserved for the blinded cohort pilot" });
+    else if (ctx.fullText.has(pmid)) skipped.push({ pmid, reason: "already has full-text results" });
     else if (ctx.open.has(pmid)) skipped.push({ pmid, reason: `assigned to pool ${ctx.open.get(pmid)}, not yet merged` });
     else keep.push(pmid);
   }

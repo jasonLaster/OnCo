@@ -106,6 +106,9 @@ const idea = migrated("29590544", "Six 2018 duration comparisons, including two 
   [["capox"],["folfox"],["low-risk"],["high-risk"],["low-risk","capox"],["high-risk","capox"]]
     .map(ls => estimate("duration", "idea-dfs-hr-" + ls.join("-") + "-2018", ls)));
 
+// Require both the risk and regimen labels in each directly reported joint span.
+for (const f of idea.families) for (const l of f.levels) l.sourceLabel = f.id === "regimen" ? l.definition : l.id;
+
 const ma = migrated("40250161", "Observed clinical stage and HER2 strata. Separate comparisons only.",
   [{ id: "dfs", cohort: "ma-henan-tnbc-non-pcr", endpoint: "Disease-free survival", origin: "surgery",
     selection: "other", arms: ["Adjuvant capecitabine", "No capecitabine"], scale: "comparison-test", model: "unknown" }],

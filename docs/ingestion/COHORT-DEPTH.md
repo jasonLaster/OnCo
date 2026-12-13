@@ -1,6 +1,6 @@
 # Preserving the analysis behind each result
 
-Proposed pilot. No runtime changes. Start with the existing result and cohort schemas. A cohort identifies the people. An analysis describes how the researchers compared them. Multiple analyses may use the same people.
+The pilot runs alongside the current yield score. Explicit interaction links are opt-in during validation. A cohort identifies the people. An analysis describes how the researchers compared them. Multiple analyses may use the same people.
 
 ## What a reader should get
 
@@ -16,7 +16,7 @@ Separate three questions.
 
 Keep [PaperResult](../../src/lib/paper-result.ts), the paper's [sample flow and cohorts](../../src/lib/schema.ts) and [cohort containment and overlap](../../src/lib/reasoning/argument.ts). Introduce optional references on results and a registry per publication. Use stable IDs. Validate references across the assembled graph. Keep the source inventory in ingestion tooling so that unreviewed candidates stay outside the published evidence graph.
 
-| Object | Proposed fields and relationships |
+| Object | Fields and relationships |
 | --- | --- |
 | Source region | Document hash and version, page, table or panel, row, column, header and footnote references, extraction method and review state. A result can cite separate regions for the estimate, denominator and definitions. Keep the verbatim source span. |
 | Analysis | ID, cohort ID, study arms and orientation, endpoint, time origin, follow-up window, assessor, data cut and model. Reuse existing analysis set, adjustment and covariate types. Distinguish matching that selects patients from regression on the selected set. |
@@ -41,3 +41,47 @@ Record the state of each expected item. Separate verified, pending review, inacc
 - Next, validate explicit links alongside [existing interaction lookup](../../src/lib/reasoning/argument.ts). Compare all changed links and resulting claim grades before switching behavior. Legacy results remain readable. When a migrated family lacks a test, never borrow a test through the older word match. Apply the same compatibility rule to observational comparisons and randomized studies.
 - Use ten development reports and twenty unseen reports from distinct study families. Freeze eligibility and scoring before reviewing the holdout. Independently enumerate the holdout with two reviewers and adjudicate disagreements. Proposed thresholds are at least 90% eligible row recall, at least 99% exact row precision and zero invented intersections, swapped arms or false independent replications. Track unavailable material separately.
 - Regression cases should include a matched subset with an interaction reported only before matching, clinical stage versus postoperative pathology, a nested biomarker cutoff, a directly reported intersection, and a sensitivity analysis changing only the denominator. Include an observational paper with no treatment comparison to test that a complete extraction can have zero treatment claims.
+
+## Running the pilot
+
+The [publication registry](../../src/data/reasoning/cohort-pilot.ts) indexes references by existing result ID. The [validator](../../src/lib/reasoning/cohort-depth.ts) resolves them against the assembled graph. This keeps review candidates out of the serialized results. For a migrated estimate even an empty list of compatible tests is authoritative. Other results keep the existing lookup. The default graph remains unchanged until review of the holdout.
+
+Use the source inventory locally. Cache entries depend on the XML bytes and parser version. A citation without a result file is a discovery lead and may already have a paper record. Check identity before creating anything.
+
+```sh
+npx tsx scripts/reasoning/fulltext-digest.ts --pmid 34914339 --pmcid PMC9096864 --inventory > /tmp/rx-inventory.json
+npx tsx scripts/reasoning/fulltext-digest.ts --pmid 34914339 --pmcid PMC9096864 --region t1.r11
+npx tsx scripts/reasoning/cohort-source.ts 34914339
+npx tsx scripts/reasoning/cohort-source.ts figure article.pdf first.json second.json
+```
+
+For a figure each independent reader records a reader ID, document SHA-256, one-based page, panel, crop in pixels (x, y, width, height at the same rendering resolution) and ordered rows of string cells. See the [transcript schema](../../scripts/reasoning/region-inventory.ts). Agreement gives a lead. Disagreement returns no rows and exits nonzero. The comparison checks reader identifiers and exact cells. The coordinator must arrange independent reads. OCR and images never enter the strict text verifier.
+
+Run the corpus commands on Modal.
+
+```sh
+npx tsx scripts/reasoning/ingestion-audit.ts --coverage --json
+npx tsx scripts/reasoning/ingestion-audit.ts --coverage --paper 29590544 --analysis duration --levels capox,low-risk
+npx tsx scripts/reasoning/ingestion-audit.ts --coverage --paper 40250161 --analysis dfs --levels stage-iii,her2-low
+```
+
+The first lookup has a reported joint estimate. The second returns separate estimates. Unknown level IDs remain explicit. A direct estimate says that the authors reported a comparison. It cannot establish that treatment effects differ across levels. A treatment interaction still needs assessment of design, model, precision, timing and multiplicity.
+
+## Development review
+
+Nine reports have scoped inventories. The tenth, Lee (41111043), lacks public full text in this pilot. It remains a source gap. No private PDF, transcription or patient information is part of the corpus. The development counts describe selected families and cannot measure full-paper recall.
+
+- In [RxPONDER](https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/), Table 1 includes 34 withdrawals excluded from survival analyses. Four main interaction tests and one age interaction restricted to premenopausal participants now have distinct records. The estimate for participants aged 50 or older remains pending because it lacks an interval or a within-stratum test.
+- The original lookup attached a FOXC1 interaction to two PAM50 estimates. The explicit links retain only the corresponding PAM50 test. Four 2018 IDEA estimates no longer inherit a regimen test from a separate publication. The age estimate in RxPONDER gains its own interaction.
+- In the nine scopes, 37 of 38 enumerated rows have result links, including eight interaction tests. Eight of 30 estimate rows have explicit denominator references. Missing references are work to review, not proof that the source omitted a denominator. Ten directly affected claims were compared, with no grade changes.
+
+## Held-out evaluation
+
+[Eligibility and thresholds](cohort-pilot.json) were frozen before [study selection](cohort-holdout.json). Keep raw reader files and source material outside the repository. Run the [evaluator](../../scripts/reasoning/cohort-evaluation.ts) without submitting extraction output to the adjudicator until the reference rows are settled.
+
+```sh
+npx tsx scripts/reasoning/cohort-evaluation.ts reader-a.json reader-b.json > disagreements.json
+npx tsx scripts/reasoning/cohort-evaluation.ts reader-a.json reader-b.json adjudication.json submission.json > score.json
+```
+
+Each reader file contains one object per PMID with inspected regions, gaps and rows. Resolve disagreements from the sources. Use consistent terms and source coordinates across files. The scorer uses exact field equality, so different spellings need review. Preserve conflicting values instead of averaging them. The adjudication file names the reviewer, the resolved rows and reason per PMID, and audited counts of invented intersections, reversed arms and false replications. The submission holds reports, baseline reports and measured costs. Use null for unmeasured costs. The scorer consumes each submitted row at most once. Missing reports or adjudications withhold aggregate metrics. No eligible tests gives null test recall. The scoring command exits nonzero until the holdout passes.

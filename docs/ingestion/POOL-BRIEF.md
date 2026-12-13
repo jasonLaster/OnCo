@@ -27,6 +27,13 @@ were half of all context. Three rules decide most of the rest:
    (the kit prints the smallest) for the shape, once.
 3. Run `--check` on every span before writing it. A result quotes the paper it is keyed under.
 
+For cohort work, save `--pmid <id> --pmcid <id> --inventory` to a temporary file and read selected rows with
+`--region t1.r3` or tables with `--region t1`. Use `--supplement --inventory` for the page index. Keep arm counts,
+measurement timing and missingness with the analysis that reports them. Read sibling levels, null tests, notes
+and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
+Keep clinical stage distinct from postoperative staging. Never infer a joint subgroup by combining marginal
+rows or use an interaction p-value as the test for one row. See [cohort review](COHORT-DEPTH.md).
+
 Before the first Modal batch, run both checks locally on the new JSON. Resolve failures before submitting.
 - `npx tsx scripts/reasoning/check-results.ts <file>` checks the schema and quoted numbers.
 - `npx tsx scripts/reasoning/fulltext-digest.ts --check-batch <file>` checks the final locations and table cells

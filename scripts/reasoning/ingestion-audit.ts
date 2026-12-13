@@ -1,6 +1,7 @@
 /**
  * How much of each paper's content OnCo has extracted into the argument graph, and where the next backfill should go.
  *
+ *   npx tsx scripts/reasoning/ingestion-audit.ts --coverage [--paper 34914339] --json
  *   npx tsx scripts/reasoning/ingestion-audit.ts --summary
  *   npx tsx scripts/reasoning/ingestion-audit.ts --top-backfill 30
  *   npx tsx scripts/reasoning/ingestion-audit.ts --candidates --json
@@ -11,6 +12,11 @@
  * The score and checklist are defined in src/lib/reasoning/ingestion-yield.ts; the workflow that raises it is
  * docs/INGESTION-WORKFLOW.md.
  */
+import { argumentData, argumentGraph } from "../../src/data/reasoning";
+import { pilotPublications } from "../../src/data/reasoning/cohort-pilot";
+import { ArgumentGraph } from "../../src/lib/reasoning/argument";
+import { coverage, lookupLevels } from "../../src/lib/reasoning/cohort-depth";
+import protocol from "../../docs/ingestion/cohort-pilot.json";
 import { corpusYieldInputs } from "../../src/lib/reasoning/ingestion-corpus";
 import { auditYield, ingestionCandidates, topBackfill, type PaperYield, type YieldReport } from "../../src/lib/reasoning/ingestion-yield";
 
@@ -54,7 +60,34 @@ function summary(r: YieldReport): string {
   return out.join("\n");
 }
 
-if (value("--paper")) {
+if (flag("--coverage")) {
+  const original = argumentGraph();
+  const shadow = new ArgumentGraph(argumentData, original.results, { cancerParents: original.cancerParents, publications: pilotPublications });
+  const selected = value("--paper");
+  const levels = value("--levels")?.split(",");
+  const analysis = value("--analysis");
+  if (levels && (!selected || !analysis)) throw Error("--levels requires --paper and --analysis");
+  const papers = (selected ? [selected] : protocol.development).map(pmid => {
+    const publication = pilotPublications.find(p => p.pmid === pmid);
+    const legacy = report.papers.find(p => p.pmid === pmid);
+    const links = [...shadow.analysisLinks.keys()].filter(id => original.results.get(id)?.pmid === pmid).map(result => ({
+      result, before: original.interactionTestsFor(result), after: shadow.interactionTestsFor(result),
+    }));
+    const affected = [...original.claims.values()].filter(c => c.evidence.some(e => links.some(l => l.result === e.result)));
+    const grades = affected.map(c => ({ claim: c.id, before: original.gradeClaim(c.id), after: shadow.gradeClaim(c.id) }));
+    const status = publication ? "scoped" : pmid === "41111043" ? "no-public-full-text-in-pilot" : "not-inventoried";
+    const match = levels && analysis && publication ? lookupLevels(publication, analysis, levels) : undefined;
+    const describe = (rows: NonNullable<typeof match>["direct"]) => rows.map(r => ({
+      levels: r.levels, regions: r.regions, result: original.results.get(r.result!)?.result,
+      tests: shadow.interactionTestsFor(r.result!), denominators: r.denominators,
+    }));
+    const query = match && { ...match, direct: describe(match.direct), marginal: describe(match.marginal) };
+    return { pmid, status, query, legacyScore: legacy?.score ?? null, legacySubgroup: legacy?.items.find(i => i.id === "subgroup")?.score ?? null,
+      coverage: publication ? coverage(publication) : null, links,
+      claimsReviewed: grades.length, changedGrades: grades.filter(g => JSON.stringify(g.before) !== JSON.stringify(g.after)) };
+  });
+  console.log(JSON.stringify(papers, null, json ? undefined : 2));
+} else if (value("--paper")) {
   const p = report.papers.find(x => x.pmid === value("--paper"));
   if (!p) {
     const miss = inputs.papers.find(x => x.pmid === value("--paper"));

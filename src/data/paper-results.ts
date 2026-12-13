@@ -174,6 +174,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
 ];
 import pool26FloorResults from "./paper-results-fulltext-pool26-floor-2026-12.json"; batches.push(pool26FloorResults);
 import pool28CnsRareResults from "./paper-results-fulltext-pool28-cns-rare-2026-12.json"; batches.push(pool28CnsRareResults);
+import pool29GuMelResults from "./paper-results-fulltext-pool29-gu-mel-2026-12.json"; batches.push(pool29GuMelResults);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

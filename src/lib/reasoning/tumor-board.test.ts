@@ -131,10 +131,12 @@ describe("the enrolment and caveat side channel", () => {
   it("names a performance status or active brain disease no recorded limit covers", () => {
     const ps2 = board("ovarian-olaparib", { performanceStatus: ["2"] });
     expect(ps2.row.caveats.find(c => c.kind === "enrolment-unrecorded")?.detail).toMatch(/ECOG/);
-    const active = board("opt-colon-capox-3m", { cnsMetastasisStatus: ["active-untreated"] });
+    const active = board("ovarian-olaparib", { cnsMetastasisStatus: ["active-untreated"] });
     expect(active.row.caveats.find(c => c.kind === "enrolment-unrecorded")?.dimension).toBe("cnsMetastasisStatus");
+    expect(board("ovarian-olaparib", { cnsMetastasisStatus: ["none"] }).row.caveats).toEqual([]);
+    // Wave 16C added live-verified envelopes for ASCENT and CheckMate 214, and POOL-ENV-100 added IDEA, so all three now report enrolment-outside directly.
+    expect(board("opt-colon-capox-3m", { cnsMetastasisStatus: ["active-untreated"] }).row.caveats.map(c => c.kind)).toContain("enrolment-outside");
     expect(board("opt-colon-capox-3m", { cnsMetastasisStatus: ["none"] }).row.caveats).toEqual([]);
-    // Wave 16C added live-verified envelopes for ASCENT and CheckMate 214, so both now report enrolment-outside directly.
     expect(board("mtnbc-later-sg", { performanceStatus: ["2"] }).row.caveats.map(c => c.kind)).toContain("enrolment-outside");
     expect(board("opt-rcc-1l-nivolumab-ipilimumab", { cnsMetastasisStatus: ["active-untreated"] }).row.caveats.map(c => c.kind)).toContain("enrolment-outside");
   });

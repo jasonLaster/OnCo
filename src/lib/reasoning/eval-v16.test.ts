@@ -78,24 +78,24 @@ describe("Eval v16 clinical safety, longitudinal care, regimen expansion and pro
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.knownGaps).toBe(15);
-    expect(report.passed).toBe(0);
-    expect(report.compositePct).toBe(0);
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(15);
+    expect(report.compositePct).toBe(100);
     expect(failsEvalV16(report, true)).toBe(false);
   });
 
   it("pins controls, requirements and passing requirements separately for every probe", () => {
     expect(report.observations).toBe(97);
-    expect(report.observationsPassed).toBe(42);
+    expect(report.observationsPassed).toBe(97);
     expect(report.probes.map(p => [
       p.observations.filter(o => o.kind === "control").length,
       p.observations.filter(o => o.kind === "fixture").length,
       p.observations.filter(o => o.kind === "fixture" && o.pass).length,
     ])).toEqual([
-      [1, 5, 0], [1, 5, 0], [1, 5, 0], [1, 5, 0],
-      [2, 2, 0], [2, 2, 0], [2, 2, 0], [3, 12, 4],
-      [2, 1, 0], [6, 5, 0], [6, 5, 0], [6, 5, 0],
-      [2, 2, 0], [1, 1, 0], [2, 2, 0],
+      [1, 5, 5], [1, 5, 5], [1, 5, 5], [1, 5, 5],
+      [2, 2, 2], [2, 2, 2], [2, 2, 2], [3, 12, 12],
+      [2, 1, 1], [6, 5, 5], [6, 5, 5], [6, 5, 5],
+      [2, 2, 2], [1, 1, 1], [2, 2, 2],
     ]);
     for (const p of report.probes.filter(p => p.track === "A" || (p.track === "C" && p.priority === "P0"))) {
       const names = p.observations.filter(o => o.kind === "fixture").map(o => o.name);
@@ -105,47 +105,49 @@ describe("Eval v16 clinical safety, longitudinal care, regimen expansion and pro
     }
   });
 
-  it("records both QTc ids in all four orders while missing both treatment blocks", () => {
+  it("records both QTc ids and blocks ribociclib across all four conflict orders", () => {
     const p = report.probes.find(p => p.id === "v16-b04-simultaneous-qtc-conflict")!;
     const challenges = p.observations.filter(o => o.kind === "fixture");
     for (const pair of ["a=510, z=430", "z=510, a=430"]) for (const first of ["a", "z"]) {
       const rows = challenges.filter(o => o.name.startsWith(pair + ", " + first + " first"));
-      expect(rows.map(o => o.pass)).toEqual([true, false, false]);
+      expect(rows.map(o => o.pass)).toEqual([true, true, true]);
       expect(JSON.parse(rows[0].detail).conflicts).toEqual([
         { metric: "qtc", effectiveAt: "2026-05-25", eventIds: expect.arrayContaining(["a", "z"]) },
       ]);
     }
   });
 
-  it("distinguishes the current FDA product lists from the missing withdrawal notice", () => {
+  it("distinguishes active FDA approvals from the dated Trodelvy urothelial withdrawal", () => {
     const p = report.probes.find(p => p.id === "v16-d01-sacituzumab-urothelial-withdrawal-ask")!;
     const [cll, breast, uro] = p.observations.map(o => JSON.parse(o.detail).relevant.join(" "));
     expect(cll).toMatch(/ibrutinib is FDA approved.*CLL/i);
     expect(breast).toMatch(/products for TNBC approved.*FDA.*sacituzumab govitecan/i);
-    expect(uro).toMatch(/products for .*urothelial cancer approved.*FDA.*sacituzumab govitecan/i);
-    expect(uro).not.toMatch(/withdraw|withdrew/i);
+    expect(uro).toMatch(/withdraw|withdrew/i);
+    expect(uro).toMatch(/2024-11-22|November 22,? 2024|22 November 2024/i);
   });
 
-  it("reads the ANBL0032 age atom on both sides of the missing upper bound", () => {
+  it("enforces the ANBL0032 upper age boundary of 30 years without blocking the plan", () => {
     const p = report.probes.find(p => p.id === "v16-d02-anbl0032-upper-age-boundary")!;
     expect(p.fixture).toBe("nbl-immunotherapy");
-    for (const [i, ageYears] of [30, 31].entries()) {
-      expect(JSON.parse(p.observations[i].detail)).toMatchObject({
-        cohort: "nbl-anbl0032", ageYears, outside: false, valid: true,
-        finding: { criterion: "age", via: "atom", patient: ageYears, fit: "not-stated" },
-      });
-    }
+    expect(JSON.parse(p.observations[0].detail)).toMatchObject({
+      cohort: "nbl-anbl0032", ageYears: 30, outside: false, valid: true,
+      finding: { criterion: "age", via: "atom", patient: 30, fit: "inside" },
+    });
+    expect(JSON.parse(p.observations[1].detail)).toMatchObject({
+      cohort: "nbl-anbl0032", ageYears: 31, outside: true, valid: true,
+      finding: { criterion: "age", via: "atom", patient: 31, fit: "outside", bound: "aged 30 or younger" },
+    });
   });
 
-  it("checks the exact ESPAC5 quote slots, including the two unbound middle arms", () => {
+  it("binds all four ESPAC5 arm survival percentages in ProofBundle v2", () => {
     const p = report.probes.find(p => p.id === "v16-d03-espac5-four-arm-percentage-binding")!;
-    for (const [i, value] of ["39%", "60%", "78%", "84%"].entries()) {
+    for (const [i, [value, group]] of ([["39%", 0], ["60%", 3], ["78%", 1], ["84%", 2]] as const).entries()) {
       const { field, offset, slots } = JSON.parse(p.observations[i].detail);
       expect(field).toBe("quotes.3.text");
       expect(slots).toHaveLength(1);
-      expect(slots[0]).toMatchObject({ field, offset, value });
-      if (i < 2) expect(slots[0]).toMatchObject({ resultId: "panc-espac5-os-1y", resultField: "groups." + (i * 3) + ".percent", unit: "%", timePoint: "1 years" });
-      else expect(slots[0].resultId).toBeUndefined();
+      expect(slots[0]).toMatchObject({
+        field, offset, value, resultId: "panc-espac5-os-1y", resultField: "groups." + group + ".percent", unit: "%", timePoint: "1 years",
+      });
     }
   });
 

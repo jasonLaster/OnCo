@@ -71,6 +71,18 @@ describe("renal limits", () => {
 });
 
 describe("hepatic limits", () => {
+  it("uses the worse Child-Pugh class in either direction and names the discrepancy", () => {
+    for (const [band, childPugh] of [["a", "C"], ["c", "A"], ["b7", "C"], ["c", "B"]] as const) {
+      const { full, lite } = screenRows("doxorubicin", { childPugh: [band] }, { childPugh });
+      for (const rows of [full, lite]) expect(rows).toMatchObject([{
+        severity: "contraindicated", basis: expect.stringMatching(/Child-Pugh assessments conflict.*class C/),
+      }]);
+    }
+    expect(screen("doxorubicin", { childPugh: ["a"] }, { childPugh: "A" })).toEqual([]);
+    const b = screenRows("brentuximab-vedotin", { childPugh: ["b8-9"] }, { childPugh: "A" });
+    expect(b.full).toMatchObject([{ severity: "hold", basis: expect.stringMatching(/conflict.*class B/) }]);
+  });
+
   it("matches each named tier alone or by Child-Pugh class and excludes no-adjustment clauses", () => {
     const tiers = ["mildly-impaired", "moderately-impaired", "severely-impaired"] as const;
     for (const [id, rule] of Object.entries(organRules.liver)) {

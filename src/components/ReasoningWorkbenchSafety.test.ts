@@ -538,6 +538,10 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
     });
   };
   const atomCases: Record<string, number | string>[] = [
+    { charcotMarieTooth: "demyelinating" }, { urinaryOutflowObstruction: "present" },
+    { daysSinceMajorSurgery: 10 }, { woundHealing: "unhealed" }, { recentHemoptysisMl: 2.5 }, { recentHaemoptysisMl: 5 },
+    { thirdSpaceFluid: "significant-ascites" }, { priorBleomycinUnits: 420 }, { activeIbuprofen: "active" }, { activeProbenecid: "active" },
+    { priorCheckpointMyocarditisGrade: 2 }, { priorCheckpointPneumonitisGrade: 3 }, { checkpointRechallengeHold: "hold" },
     { anc: 800 }, { anc: 1200 }, { anc: 1500 }, { creatinineClearanceMlMin: 25 }, { creatinineClearanceMlMin: 45 }, { creatinineClearanceMlMin: 75 },
     { priorDoxorubicinMgM2: 450 }, { priorEpirubicinMgM2: 900 }, { priorLiposomalDoxorubicinMgM2: 450 }, { priorCisplatinMgM2: 300 },
     { qtcMs: 449 }, { qtcMs: 450 }, { qtcMs: 485 }, { platinumFreeMonths: 5 },
@@ -606,6 +610,9 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
   it("matches every new blocking alert across the workbench and board, including overlapping facts", () => {
     const adequate = { hepaticFunction: ["adequate"] };
     const cases: [string, Record<string, string[]>, Record<string, number | string>, string][] = [
+      ["chl-pembro", { chlPriorCheckpoint: ["exposed"] }, { priorCheckpointMyocarditisGrade: 2 }, "checkpoint-rechallenge/hold/pembrolizumab"],
+      ["dlbcl-r-chop", { childPugh: ["c"] }, { childPugh: "A" }, "doxorubicin-hepatic/contraindicated/doxorubicin"],
+      ["pcnsl-mtx", { acidReducer: ["ppi", "h2"] }, { activePpi: "active" }, "methotrexate-ppi/warning/methotrexate"],
       ["mcrc-doublet-bev", { dpydStatus: ["poor-metaboliser"] }, {}, "dpyd-deficiency/contraindicated/fluorouracil"],
       ["dlbcl-pola-r-chp", adequate, { childPugh: "C" }, "doxorubicin-hepatic/contraindicated/doxorubicin"],
       ["dlbcl-r-chop", {}, { bilirubinMgDl: 6 }, "doxorubicin-hepatic/contraindicated/doxorubicin"],

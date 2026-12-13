@@ -1,4 +1,5 @@
-import { homozygous28, type GENOTYPE_REVIEWS } from "./safety-rules-compiled";
+import { LABEL_SPECIFIC_SAFETY_RULES, labelSpecificSafetyAlerts, type LabelSpecificDimension, type LabelSpecificGateId } from "./label-specific-safety";
+import { homozygous28, type CheckpointAtom, type GENOTYPE_REVIEWS, type METHOTREXATE_INTERACTIONS } from "./safety-rules-compiled";
 import {
   FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS, isIntensiveRegimen, systemic, topicalDrugs,
 } from "./safety-fitness";
@@ -8,7 +9,7 @@ import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
-  atomReviewAlerts, ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
+  atomReviewAlerts, checkpointRechallengeAlerts, ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
   METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
 } from "@/components/ReasoningWorkbenchSafety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
@@ -296,7 +297,19 @@ function interactionNote(drugs: readonly string[], patient: Parameters<typeof ev
 
 export type SafetySeverity = "contraindicated" | "hold" | "warning";
 
+export type SafetyContext = EvaluationContext & {
+  safetyHolds?: readonly { kind: string; severity: SafetySeverity }[];
+};
+
+/** Some callers retain timeline holds separately from measured atoms. Preserve the hold either way. */
+function safetyAtoms({ atoms, safetyHolds }: SafetyContext) {
+  if (atoms?.checkpointRechallengeHold !== "hold" && safetyHolds?.some(h => h.kind === "checkpoint-rechallenge" && h.severity === "hold"))
+    return { ...atoms, checkpointRechallengeHold: "hold" };
+  return atoms;
+}
+
 export type SafetyGateId =
+  | LabelSpecificGateId | "checkpoint-rechallenge" | "bleomycin-cumulative"
   | OrganGate
   | DdiGate
   | typeof GENOTYPE_REVIEWS[number]["gate"] | "comedication-conflict"
@@ -347,7 +360,8 @@ export type SafetyAlert = {
   kind: "contraindication" | "unverified-fitness" | "assay-sensitivity";
   severity: SafetySeverity;
   /** A stated dimension or the measured cumulative exposure that set the gate off. */
-  dimension: Dimension | "tpmtStatus" | "nudt15Status" | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin"
+  dimension: Dimension | LabelSpecificDimension | CheckpointAtom | "priorBleomycinUnits" | typeof METHOTREXATE_INTERACTIONS[number]["atom"]
+    | "tpmtStatus" | "nudt15Status" | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin"
     | "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2" | "priorMediastinalRadiotherapyGy";
   values: readonly string[];
   /** The option's drugs that trip the gate; empty for an assay gate. */
@@ -494,7 +508,7 @@ const TOPICAL_FLUOROURACIL_BASIS = "Fluorouracil cream is applied to the skin, a
 
 const PEMETREXED_BASIS = "The US pemetrexed label says: \"Do not administer Pemetrexed Injection if the creatinine clearance is less than 45 mL/min\" (Cockcroft-Gault), and withholds it until clearance is 45 mL/min or more (DailyMed, setid 7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3, read 2026-12-12). The interaction table (src/data/interactions.ts) records the same floor: \"Not recommended for CrCl below 45.\"";
 
-export const SAFETY_GATES: readonly DrugGate[] = [
+const SITUATION_GATES: readonly DrugGate[] = [
   ...organScreen.bandGates,
   {
     id: "checkpoint-ineligible", kind: "contraindication", dimension: "checkpointEligibility", when: ["ineligible"],
@@ -826,6 +840,17 @@ export const SAFETY_GATES: readonly DrugGate[] = [
   ...FITNESS_GATES,
 ];
 
+// Atomic label conditions belong in the registry and proof source, but are not Situation dimensions.
+type LabelGate = Omit<DrugGate, "dimension"> & { dimension: LabelSpecificDimension };
+export const SAFETY_GATES: readonly (DrugGate | LabelGate)[] = [
+  ...SITUATION_GATES,
+  ...LABEL_SPECIFIC_SAFETY_RULES.flatMap(rule => rule.anyOf.map((condition): LabelGate => ({
+    id: rule.gate, kind: "contraindication", dimension: condition.atom, systemicOnly: true,
+    when: "values" in condition ? condition.values : [`${condition.comparator} ${condition.cutoff} ${condition.unit}`],
+    match: hit(rule.drugs, rule.severity), basis: rule.basis,
+  }))),
+];
+
 /**
  * Driver dimensions a negative result is written on, and the value that says negative. A negative plasma result with
  * no tissue test cannot carry it, whether stated as `specimenSource` or measured as the `plasmaDriver` atom.
@@ -860,8 +885,8 @@ const REFLEX_SPECIMEN: { readonly [D in Dimension]?: string } = {
 export const PDL1_DIMENSIONS: readonly Dimension[] = ["pdl1TumourCells", "pdl1Cps", "javelinPdL1"];
 
 
-/** Every dimension a safety gate reads. */
-export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), "anc", "platelets", ...DDI_EXPOSURES, "specimenSource", "pdl1Assay", "resectability"])];
+/** Every Situation dimension a safety gate reads. Atomic measurements are screened separately. */
+export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SITUATION_GATES.map(g => g.dimension), "anc", "platelets", ...DDI_EXPOSURES, "specimenSource", "pdl1Assay", "resectability"])];
 
 /** Resectability values that rule out an operation: locally advanced here means unresectable (situation.ts). */
 const UNRESECTABLE: readonly string[] = UNRESECTABLE_LITE;
@@ -997,8 +1022,9 @@ export function unreadFactsFor(model: DecisionModel, patient: Situation, cancerP
 export function contraindicationAlertsFor(
   g: ArgumentGraph, model: DecisionModel, patient: Situation,
   evaluations?: readonly (Pick<OptionEvaluation, "id" | "eligibility"> & Partial<Pick<OptionEvaluation, "criteria" | "situationEligibility">>)[],
-  context: EvaluationContext = {},
+  context: SafetyContext = {},
 ): SafetyAlert[] {
+  const atoms = safetyAtoms(context);
   const parents = g.cancerParents;
   const rows = new Map((evaluations ?? evaluateDecision(g, model, patient, context)).map(e => [e.id, e]));
   const lowClearance = organScreen.clearance("cisplatin-renal", context.atoms?.creatinineClearanceMlMin)?.values.length;
@@ -1015,8 +1041,7 @@ export function contraindicationAlertsFor(
         (measured.facts.baselineNeuropathy && isPenileTip(model.situation.cancer, optionDrugs(o))))) {
       open = evidenceEligibility({ ...row, criteria: optionCriteria(o, context) }) !== "ineligible";
     }
-    const alerts = screenedAlerts(model, o, safetyPatient, open, parents, context.atoms, measured);
-    if (open) alerts.push(...ddiAlertsFor(g, o.id, safetyRegimens(o), safetyPatient, CYP3A4_SUBSTRATES, context.atoms?.pgpComedication));
+    const alerts = screenedAlerts(model, o, safetyPatient, open, parents, atoms, measured, g);
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
         const qt = f.gate === "qtc-measured" || f.gate === "qtc-implausible";
@@ -1087,17 +1112,21 @@ function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">
   };
 }
 
-/** Board and plan share the full organ screen, even when no categorical gate has a value. */
+/** Board and plan share label, history, organ and interaction checks. Checkpoint holds also apply to closed options. */
 function screenedAlerts(
   model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>,
-  atoms?: AtomicValues, measurements?: ReturnType<typeof measuredSafetyFacts>,
+  atoms?: AtomicValues, measurements?: ReturnType<typeof measuredSafetyFacts>, g?: ArgumentGraph,
 ) {
   const facts: Situation = homozygous28(atoms?.ugt1a1Genotype) ? { ...patient, ugt1a1Genotype: ["homozygous-28"] } : patient;
   const alerts = optionAlerts(model, o, facts, open, parents, atoms, measurements);
-  if (open && atoms) alerts.push(...atomReviewAlerts(o.id, safetyRegimens(o), atoms,
+  const regimens = safetyRegimens(o);
+  if (atoms) alerts.push(...checkpointRechallengeAlerts(o.id, regimens, atoms, CHECKPOINT_INHIBITORS));
+  if (!open) return alerts;
+  alerts.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, facts));
+  if (atoms) alerts.push(...atomReviewAlerts(o.id, regimens, atoms,
     d => CYP3A4_INDUCER_TARGETS.includes(d) || CYP3A4_INHIBITOR_TARGETS.includes(d)));
-  if (open && organScreen.hasInputs(patient, atoms))
-    alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, atoms, alerts));
+  if (organScreen.hasInputs(patient, atoms)) alerts.push(...organScreen.alerts(o.id, regimens, patient, atoms, alerts));
+  alerts.push(...ddiAlertsFor(g, o.id, regimens, patient, CYP3A4_SUBSTRATES, atoms));
   return alerts;
 }
 
@@ -1123,7 +1152,7 @@ function optionAlerts(
 
   if (open && (drugs.length || backbones.length)) {
     const fired = new Set<string>();
-    for (const gate of SAFETY_GATES) {
+    for (const gate of SITUATION_GATES) {
       const reading = measured === undefined ? undefined : organScreen.clearance(gate.id, measured);
       const values = reading?.values ?? valuesOf(patient, gate.dimension);
       if (!values?.length || (!reading && !allIn(values, gate.when)) || reads.has(gate.dimension)) continue;
@@ -1590,14 +1619,17 @@ export function contextSafetyFindings(
  * Patient-specific safety issues for one option of a plan step: the Situation gates (`SAFETY_GATES`, assay gates) that
  * do not already decide its eligibility, and the context findings. Severity contraindicated or hold is an error.
  */
-export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patient: Situation, context: EvaluationContext, open: boolean, parents?: ReadonlyMap<string, string>): { kind: "contraindication" | "safety-warning"; severity: "error" | "warning"; detail: string }[] {
+export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patient: Situation, context: SafetyContext, open: boolean, parents?: ReadonlyMap<string, string>, g?: ArgumentGraph): { kind: "contraindication" | "safety-warning"; severity: "error" | "warning"; detail: string }[] {
   const issue = (severity: SafetySeverity, detail: string) => severity === "warning"
     ? { kind: "safety-warning" as const, severity: "warning" as const, detail }
     : { kind: "contraindication" as const, severity: "error" as const, detail: `${severity === "hold" ? "on hold" : "contraindicated"}: ${detail}` };
   const drugs = optionDrugs(o);
   const high = neuropathyBand(patient, isPenileTip(model.situation.cancer, drugs) ? context.atoms : undefined);
   const facts = high ? { ...patient, baselineNeuropathy: high } : patient;
-  const alerts = screenedAlerts(model, o, facts, open, parents, context.atoms).filter(a => !decidesEligibility(a));
+  // The board also reviews drug pairs inherent to the regimen. Only interactions with
+  // the patient's own medicines belong among the patient-specific plan issues.
+  const alerts = screenedAlerts(model, o, facts, open, parents, safetyAtoms(context), undefined, g)
+    .filter(a => !decidesEligibility(a) && a.gate !== "in-plan-cyp3a4-inducer" && a.gate !== "in-plan-cyp3a4-inhibitor");
   const issues = alerts.map(a => issue(a.severity, a.detail));
   if (!open) return issues;
   // IFEX section 2.1: "Administer IFEX with mesna to reduce the incidence or severity of hemorrhagic cystitis"

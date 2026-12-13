@@ -2,7 +2,7 @@ import { agents } from "@/data/interactions";
 import { graph } from "@/lib/graph";
 import { ddiWarnings, type DdiIndex } from "@/components/ReasoningWorkbenchSafetyDdi";
 import type { ArgumentGraph } from "./argument";
-import type { Situation } from "./situation";
+import type { AtomicValues, Situation } from "./situation";
 
 const byGraph = new WeakMap<ArgumentGraph, DdiIndex>();
 const inrMention = /\b(?:warfarin|INR)\b/i;
@@ -54,6 +54,7 @@ export function ddiIndex(g: ArgumentGraph, substrates: readonly string[]): DdiIn
   return index;
 }
 
-export function ddiAlertsFor(g: ArgumentGraph, option: string, regimens: string[][], patient: Situation, substrates: readonly string[], pgpExposure?: string | number) {
-  return ddiWarnings(option, regimens, patient, ddiIndex(g, substrates), pgpExposure);
+export function ddiAlertsFor(g: ArgumentGraph | undefined, option: string, regimens: string[][], patient: Situation, substrates: readonly string[], atoms?: AtomicValues) {
+  // Standalone plan screens without a graph use the same projected index as the workbench.
+  return ddiWarnings(option, regimens, patient, g ? ddiIndex(g, substrates) : undefined, atoms);
 }

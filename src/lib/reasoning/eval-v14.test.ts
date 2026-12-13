@@ -74,15 +74,15 @@ describe("Eval v14 clinical safety, longitudinal replay and proof integrity", ()
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.knownGaps).toBe(15);
-    expect(report.passed).toBe(0);
-    expect(report.compositePct).toBe(0);
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(15);
+    expect(report.compositePct).toBe(100);
     expect(report.observations).toBe(88);
-    expect(report.observationsPassed).toBe(34);
-    // Pin each control and failing requirement count to prevent losing a surface inside an already failing probe.
+    expect(report.observationsPassed).toBe(88);
+    // Pin each control and passing requirement count to prevent losing a surface.
     expect(report.probes.map(p => [
       p.observations.filter(o => o.kind === "control").length,
-      p.observations.filter(o => o.kind === "fixture" && !o.pass).length,
+      p.observations.filter(o => o.kind === "fixture" && o.pass).length,
     ])).toEqual([
       [1, 2], [1, 2], [2, 4], [1, 3],
       [6, 8], [3, 2], [3, 2], [2, 6],

@@ -1,9 +1,12 @@
+import { METHOTREXATE_INTERACTIONS, mtxReview } from "@/lib/reasoning/safety-rules-compiled";
+import type { AtomicValues } from "@/lib/reasoning/situation";
+
 /** Shared screening rules. The browser needs only the projection below, never the graph or interaction corpus. */
-export type DdiGate = "acid-suppression" | "pgp-inhibitor" | "pgp-inducer" | "cyp2c8-inhibitor" | "cyp1a2-inhibitor"
+export type DdiGate = typeof METHOTREXATE_INTERACTIONS[number]["gate"] | "acid-suppression" | "pgp-inhibitor" | "pgp-inducer" | "cyp2c8-inhibitor" | "cyp1a2-inhibitor"
   | "in-plan-cyp3a4-inducer" | "in-plan-cyp3a4-inhibitor" | "warfarin-inr" | "methotrexate-ppi";
 
 export const DDI_EXPOSURES = ["acidReducer", "pgpComedication", "cyp2c8Comedication", "cyp1a2Comedication"] as const;
-type Dimension = typeof DDI_EXPOSURES[number] | "anticoagulation" | "cyp3a4Comedication";
+type Dimension = typeof METHOTREXATE_INTERACTIONS[number]["atom"] | typeof DDI_EXPOSURES[number] | "anticoagulation" | "cyp3a4Comedication";
 type Facts = Readonly<Record<string, string | readonly string[] | undefined>>;
 type Warning = {
   option: string; gate: DdiGate; kind: "contraindication"; severity: "warning"; dimension: Dimension;
@@ -188,10 +191,6 @@ const inhibitors = [
   ["cyp1a2", "cyp1a2Comedication", "strong-inhibitor", "cyp1a2-inhibitor", "CYP1A2"],
 ] as const;
 
-// Methotrexate Injection (DailyMed, setid a63364d5-4dfa-49d7-8a5e-c8959ae1d37a, read 2026-12-12), 7.1. The table
-// holds no acid-reducer row for methotrexate, so the label's own words are carried here, under their own gate.
-const METHOTREXATE_PPI = "The methotrexate label (7.1) says: \"If coadministration cannot be avoided, monitor closely for methotrexate adverse reactions when coadministered with: ... Proton pump inhibitors\". The treating team and pharmacist review the proton pump inhibitor before methotrexate is given, and monitor for its adverse reactions.";
-
 // Warfarin sodium, Drug Interactions, DailyMed setid 26b8e43e-1a87-6655-e063-6394a90a1eaf.
 // Treatment-dose anticoagulation alone does not identify the anticoagulant.
 const INR_REVIEW = "Confirm which blood thinner is being used. If it is warfarin, review whether the combination is appropriate. If continued, monitor INR more often when medicines start, stop or change dose.";
@@ -199,7 +198,8 @@ const INR_REVIEW = "Confirm which blood thinner is being used. If it is warfarin
 // RAPAMUNE §7 identifies sirolimus as a P-gp substrate. The stated inhibitor has no strength attached.
 const SIROLIMUS_PGP = 'Ask the pharmacist to check the strength of the P-gp interaction before starting sirolimus. “Avoid concomitant use of Rapamune with strong inhibitors of CYP3A4 and/or P-gp (such as ketoconazole, voriconazole, itraconazole, erythromycin, telithromycin, or clarithromycin) or strong inducers of CYP3A4 and/or P-gp (such as rifampin or rifabutin)” [FDA label RAPAMUNE §5.20, DailyMed 3275b824-3f82-4151-2ab2-0036a9ba0acc]';
 
-export function ddiWarnings(option: string, regimens: string[][], patient: Facts, index: DdiIndex = DDI_LITE, pgpExposure?: string | number): Warning[] {
+export function ddiWarnings(option: string, regimens: string[][], patient: Facts, index: DdiIndex = DDI_LITE, atoms: AtomicValues = {}): Warning[] {
+  const pgpExposure = atoms.pgpComedication;
   const out: Warning[] = [];
   function warn(gate: DdiGate, dimension: Dimension, values: readonly string[], drugs: string[], basis: string) {
     // OptionCard keys alerts by gate. Keep each pair named in the text when a gate matches multiple drugs.
@@ -222,8 +222,13 @@ export function ddiWarnings(option: string, regimens: string[][], patient: Facts
     if (Array.isArray(acid) && acid.length && acid.every(v => ["ppi", "h2", "antacid"].includes(v)) && Object.hasOwn(index.acid, drug)) {
       warn("acid-suppression", "acidReducer", acid, [drug], `Check the acid reducer with ${drug}. ${index.acid[drug]}`);
     }
-    if (drug === "methotrexate" && Array.isArray(acid) && acid.length && acid.every(v => v === "ppi")) {
-      warn("methotrexate-ppi", "acidReducer", acid, [drug], METHOTREXATE_PPI);
+    if (drug === "methotrexate") {
+      if (atoms.activePpi === "active" || (Array.isArray(acid) && acid.length && acid.every(v => v === "ppi"))) {
+        warn("methotrexate-ppi", "acidReducer", ["ppi"], [drug], mtxReview("proton pump inhibitors"));
+      }
+      for (const { atom, gate, name } of METHOTREXATE_INTERACTIONS) {
+        if (atoms[atom] === "active") warn(gate, atom, ["active"], [drug], mtxReview(name));
+      }
     }
     // Situation only represents P-gp inhibition. An explicit strong inducer can be supplied as an atom.
     // Do not infer transporter activity from a CYP3A4 exposure.

@@ -3,6 +3,7 @@ import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { acquiredResistanceFindings } from "./acquired-resistance";
 import { optionSituations } from "./decision";
 import { optionDrugs, safetyRegimens } from "./patient-safety";
+import { validatePlan } from "./reasoner";
 import { reproductiveSafetyFindings } from "./reproductive-safety";
 import type { Situation } from "./situation";
 import { bridgeHer2Low, compareOptionsForBoard, situationConflicts, type BoardComparison } from "./tumor-board";
@@ -11,6 +12,21 @@ const g = argumentGraph();
 const net = decisionModels.find(m => m.situation.cancer === "neuroendocrine")!;
 const P = (s: Record<string, unknown>) => s as Situation;
 const rules = (s: Record<string, unknown>) => situationConflicts(P(s), g.cancerParents).map(c => c.rule);
+
+it("retains an explicit checkpoint hold without the grade atoms even when the trial excludes prior therapy", () => {
+  const id = "chl-pembro";
+  const model = decisionModels.find(m => m.options.some(o => o.id === id))!;
+  const patient: Situation = { ...optionSituations(model.options.find(o => o.id === id)!)[0], chlPriorCheckpoint: ["exposed"] };
+  const context = { safetyHolds: [{ kind: "checkpoint-rechallenge", severity: "hold" as const }] };
+  const b = compareOptionsForBoard(g, model, patient, context);
+  const row = b.options.find(o => o.id === id)!;
+  expect(row.verdict).toBe("ineligible");
+  expect(row.safety).toContainEqual(expect.objectContaining({ gate: "checkpoint-rechallenge", severity: "hold", drugs: ["pembrolizumab"] }));
+  const plan = validatePlan(g, model, patient, [id], [], context);
+  expect(plan.issues).toContainEqual(expect.objectContaining({
+    option: id, kind: "contraindication", severity: "error", detail: expect.stringMatching(/pembrolizumab.*checkpoint rechallenge/i),
+  }));
+});
 
 describe("conventional gestational trophoblastic neoplasia", () => {
   const cancer = "gestational-trophoblastic";

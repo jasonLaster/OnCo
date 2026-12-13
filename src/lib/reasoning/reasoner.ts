@@ -2,7 +2,7 @@ import type { PaperResult } from "@/lib/paper-result";
 import { assessorOf, endpointFamily, interactionSignificant, isModelBased, landmarkOf, resultEstimateNumbers, type ArgumentGraph, type Claim, type Defeater, type Doubt, type EvidenceLine, type ModelInput } from "./argument";
 import { evaluateDecision, optionSituations, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation } from "./decision";
 import { interventionDrugs, interventionKey, payloadClassOf, type InterventionItem } from "./intervention";
-import { assayResolvedPatient, planSafetyIssues } from "./patient-safety";
+import { assayResolvedPatient, planSafetyIssues, type SafetyContext } from "./patient-safety";
 import { cancerRelation, dimensionRelation, normalizeSituation, situationDimensions, within, type Dimension, type DimensionGap, type Situation } from "./situation";
 
 /**
@@ -747,7 +747,7 @@ export const carries = (given: string, required: string) => given !== required &
  * defeaters, unanswered questions on a chosen option, and what the graph says about combining two options that declare
  * no conflict are carried as warnings: they do not forbid the plan, they are what the plan is choosing to accept.
  */
-export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = [], context: EvaluationContext = {}): { valid: boolean; issues: PlanIssue[]; combinationWarnings: CombinationWarning[] } {
+export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Situation | readonly Situation[], selectedOptionIds: string[], priorDrugs: string[] = [], context: SafetyContext = {}): { valid: boolean; issues: PlanIssue[]; combinationWarnings: CombinationWarning[] } {
   // A plan that cannot be read is an error to report, never a crash: it has no steps, no patient, or ids that are not text.
   const ids: string[] = Array.isArray(selectedOptionIds) ? selectedOptionIds.map(x => (typeof x === "string" ? x : String(x))) : [];
   const given0: string[] = Array.isArray(priorDrugs) ? priorDrugs.filter((x): x is string => typeof x === "string") : [];
@@ -788,7 +788,7 @@ export function validatePlan(g: ArgumentGraph, model: DecisionModel, patient: Si
     }
     // Patient-specific safety the evaluation does not decide: measured organ function, toxicity, exposure and history.
     const open = ev.situationEligibility !== "ineligible";
-    for (const x of planSafetyIssues(model, opt, stepPatient(i), context, open, g.cancerParents)) issues.push({ option: id, ...x });
+    for (const x of planSafetyIssues(model, opt, stepPatient(i), context, open, g.cancerParents, g)) issues.push({ option: id, ...x });
     for (const req of opt.requiresPrior) {
       if (given.has(req)) continue;
       const via = [...given].filter(x => carries(x, req));

@@ -17,7 +17,7 @@ const quoteHashes: Record<string, string> = {
   NCT00003119: "e91348a1654ff9d9ef3a02c1fb7a21c6530a190aaa7aead429b5c77f3f93de57",
   NCT00499616: "e74769a60e3be120a685e3fbbc195bdf67c24052baec75e76977dd09d7796c7e",
   NCT00567567: "53a28eb5ec15446b5b8152dbabaad3ce353e2e09d03d00b64372ceea0a8b61ef",
-  NCT00026312: "68c0d397764cddfa29b0ff5584860d52cda33a2547252bc134b5a5e2b6e97630",
+  NCT00026312: "088a84f2fec76a592cfe9e5aaabb7b6534f536ae33a4c2db1189e5988f78fab7",
   NCT02395666: "6e90a5858dd3ad453bfbdbcf49a0605f1164e16dece01a37941e56112b827e13",
   NCT00003459: "910063342255a5632d122435d52946ffd9a328b5a84e724c4f34e9c2e172d6d6",
   NCT01393912: "36b70d3729863d34da2ec5192e92173cbf0faf91da46fcaabb9e0c6702be6d6c",
@@ -43,7 +43,7 @@ describe("Wave 26 registered trial eligibility", () => {
     const records = graph();
     const all = [...enrolmentEnvelopesWave15, ...enrolmentEnvelopesWave16];
     expect(rows.map(r => r.nctId).sort()).toEqual(Object.keys(quoteHashes).sort());
-    expect(rows.flatMap(r => r.sources)).toHaveLength(79);
+    expect(rows.flatMap(r => r.sources)).toHaveLength(80);
     for (const r of rows) {
       expect(all.filter(other => other.nctId === r.nctId || other.cohortId === r.cohortId)).toEqual([r]);
       const trial = g.cohorts.get(r.cohortId)?.trial;
@@ -66,7 +66,10 @@ describe("Wave 26 registered trial eligibility", () => {
           r.nctId + " " + field).toBe(true);
       }
       for (const source of r.sources) {
-        expect(source.label).toBe(`ClinicalTrials.gov ${r.nctId}, eligibility criteria`);
+        expect([
+          `ClinicalTrials.gov ${r.nctId}, eligibility criteria`,
+          `ClinicalTrials.gov ${r.nctId}, maximum age field`,
+        ]).toContain(source.label);
         expect(source.url).toBe(`https://clinicaltrials.gov/study/${r.nctId}`);
         expect(source.checkedOn).toBe("2026-12-12");
         expect(["inclusion", "exclusion"]).toContain(source.section);

@@ -143,8 +143,8 @@ function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
 /** Cooperative groups and networks that trial names are written with in front ("CCTG CE.6", "EORTC 26062"). */
 const GROUP_PREFIX = /^(?:CCTG|NCIC(?: CTG)?|EORTC|NRG|RTOG|SWOG|ECOG(?:-ACRIN)?|GOG|ENGOT|AGO|GBG|NSABP|CALGB|ACOSOG|JCOG|WJOG|GETUG|UNICANCER|GORTEC|TROG|ANZUP|MRC|NCRI)[ -]+(.+)$/i;
 const STOPPY = /^(?:the|a|an|of|and|or|in|for|with|to|trial|study|cancer|drug|therapy)$/;
-/** Biomarker, target, organ and cancer terms that appear in parentheticals or dash-split subtitles of descriptive registry titles (e.g. "(HER2)", "- Breast") and never name a trial. */
-const NOT_A_TRIAL_TERM = /^(?:her2|egfr|alk|ros1|ret|met|kras|braf|brca|brca1|brca2|pdl1|pd l1|msi|msi h|mmr|dmmr|tnbc|nsclc|sclc|dlbcl|cll|aml|mds|cml|all|rcc|hcc|crc|gist|hnscc|cscc|bcc|pcnsl|gtn|nmibc|cup|hr|er|pr|breast|lung|colon|rectal|colorectal|prostate|ovarian|cervical|endometrial|gastric|oesophageal|esophageal|pancreatic|hepatic|liver|renal|kidney|bladder|urothelial|thyroid|brain|glioma|melanoma|sarcoma|myeloma|lymphoma|leukaemia|leukemia|skin|oral|anal|vulvar|testicular|penile|biliary|mesothelioma|neuroblastoma)$/;
+/** Location, biomarker, target, organ and cancer terms that appear in parentheticals or dash-split subtitles of descriptive registry titles (e.g. "(HER2)", "- Breast") and never name a trial. */
+const NOT_A_TRIAL_TERM = /^(?:united kingdom|her2|egfr|alk|ros1|ret|met|kras|braf|brca|brca1|brca2|pdl1|pd l1|msi|msi h|mmr|dmmr|tnbc|nsclc|sclc|dlbcl|cll|aml|mds|cml|all|rcc|hcc|crc|gist|hnscc|cscc|bcc|pcnsl|gtn|nmibc|cup|hr|er|pr|breast|lung|colon|rectal|colorectal|prostate|ovarian|cervical|endometrial|gastric|oesophageal|esophageal|pancreatic|hepatic|liver|renal|kidney|bladder|urothelial|thyroid|brain|glioma|melanoma|sarcoma|myeloma|lymphoma|leukaemia|leukemia|skin|oral|anal|vulvar|testicular|penile|biliary|mesothelioma|neuroblastoma)$/;
 /** A phrase that begins or ends on one of these is a fragment of a longer name ("and adc payloads"), not a name. */
 const CONNECTIVE = /^(?:the|a|an|of|and|or|in|for|with|to)$/;
 

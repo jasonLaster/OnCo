@@ -756,7 +756,10 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const receptorOk = (r?: readonly string[]) => !r || !receptors.size || r.some((x) => receptors.has(x));
   const cancerOk = (c: string) => !C.length || cancers.has(c);
   // The population the question names ("below 1% PD-L1", "nonsquamous", "older"): a claim restricted to another is not about it.
-  const intervention = [...hits, ...topicHits].filter((h) => h.kind !== "cancer" && h.kind !== "trial").map((h) => ` ${tokens.slice(h.at, h.at + h.len).join(" ")} `);
+  // A biomarker observation in one study can be the exact population in another
+  // (L-MOCA and PAOLA-1). Only mask topics that are not themselves stratum values.
+  const interventionTopics = topicHits.filter(h => !p.stratumCues.some(cue => cue.value === h.id));
+  const intervention = [...hits, ...interventionTopics].filter((h) => h.kind !== "cancer" && h.kind !== "trial").map((h) => ` ${tokens.slice(h.at, h.at + h.len).join(" ")} `);
   const named = namedStrata(question, p.stratumCues, intervention);
   const stratumOk = (c: ReasoningClaim) => !contradictsNamed(c.strata, named);
   // A trial named by one of its several names (KEYNOTE-189 of KEYNOTE-024 and KEYNOTE-189) is about the claims that carry
@@ -952,6 +955,9 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
         if (y.c.phase?.length && x.c.phase?.some(phase => !y.c.phase!.includes(phase))) continue;
         // When the question asks about a receptor subtype (e.g., TNBC), a broader all-comers ITT claim must not hide the subtype claim.
         if (receptors.size && x.c.receptor?.length && (y.c.receptor?.length ?? Infinity) > x.c.receptor.length) continue;
+        // A secondary all-comers analysis can include the trial's primary population
+        // (CheckMate 214). Keep the decision model's better-supported estimate in contention.
+        if (x.c.modelCited && !y.c.modelCited && TIER_ORDER[x.c.tier] < TIER_ORDER[y.c.tier]) continue;
         const dims = narrowerDims(x.c.strata, y.c.strata);
         // A subgroup the question's own words reach (more of them than the broader claim shares) is what was asked.
         if (!dims.length || askedSubgroup(x.c, dims) || rawOverlap(x.c) > rawOverlap(y.c)) continue;

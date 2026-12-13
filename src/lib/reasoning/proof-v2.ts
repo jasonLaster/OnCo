@@ -1,3 +1,8 @@
+import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/components/ReasoningWorkbenchSafetyOrgan";
+import {
+  ANTHRACYCLINE_CUMULATIVE_ATOMS, ANTHRACYCLINE_CUMULATIVE_BASIS, MEDIASTINAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS,
+} from "@/components/ReasoningWorkbenchSafety";
+import { LABEL_SPECIFIC_SAFETY_RULES } from "./label-specific-safety";
 import { agents } from "@/data/interactions";
 import { decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
@@ -7,7 +12,7 @@ import { graph } from "@/lib/graph";
 import type { ArgumentGraph, CitedResult } from "./argument";
 import { buildLineageContext, pubmedUrl, regulatoryForPassage, traceLineage, walkLineage, type LineageContext } from "./lineage";
 import {
-  ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
+  CYTOTOXIC, PLATINUMS, ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
   CHECKPOINT_INHIBITORS, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED,
   HEPATIC_DELIVERY_PROCEDURES, HER2_DIRECTED, HORMONAL, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC, QTC_PLAUSIBLE_MS, QT_MONITORED,
   QT_PROLONGING, QT_START_LIMIT_MS, SAFETY_GATES, SN38_DRUGS,
@@ -230,16 +235,24 @@ export function buildProofBundleV2ForToolCard(g: ArgumentGraph, toolId: string, 
 
 /** Assemble the same live tables as the safety compiler's mirror audit. Hash the
  * complete compiled pack including its basis text, not its short rule checksum. */
-function safetySource(g: ArgumentGraph, models: LineageContext["models"]): SafetyRuleSource {
+export function boardSafetySource(g: ArgumentGraph, models: LineageContext["models"] = decisionModels): SafetyRuleSource {
   const universe = new Set<string>(Object.values(REGIMEN_COMPONENTS).flat());
   for (const m of models) for (const o of m.options) for (const r of safetyRegimens(o)) r.forEach(d => universe.add(d));
   const bases: Record<string, string[]> = {};
   for (const gate of SAFETY_GATES) (bases[gate.id] ??= []).push(gate.basis);
+  Object.assign(bases, {
+    "preoperative-unresectable": [PREOPERATIVE_BASIS], "plasma-ctdna-negative": [PLASMA_BASIS], "pdl1-assay": [PDL1_BASIS],
+    "anthracycline-cumulative": [ANTHRACYCLINE_CUMULATIVE_BASIS], "anthracycline-after-mediastinal-radiotherapy": [MEDIASTINAL_BASIS],
+  });
   const labelSources: Record<string, string> = {};
   for (const { id, dosing } of graph().kind("drug")) if (dosing?.source) labelSources[id] = dosing.source;
   for (const { id, source } of agents) if (source) labelSources[id] = source;
   const ddi = ddiIndex(g, CYP3A4_SUBSTRATES);
   return {
+    board: {
+      cytotoxic: CYTOTOXIC, platinums: PLATINUMS, anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS,
+      renal: LABEL_RENAL_RULES, anc: LABEL_ANC_FLOORS, labels: LABEL_SPECIFIC_SAFETY_RULES,
+    },
     lists: {
       checkpoint: CHECKPOINT_INHIBITORS, anthracyclines: ANTHRACYCLINES, her2Directed: HER2_DIRECTED, lvefLabelled: CARDIAC_LVEF_LABELLED_DRUGS,
       neurotoxic: NEUROTOXIC, ildAdcs: ILD_HIGH_RISK_ADCS, ildLabelled: ILD_LABELLED, antiVegf: ANTI_VEGF, fluoropyrimidines: FLUOROPYRIMIDINES,
@@ -297,7 +310,7 @@ export function buildReleaseManifestV2(g: ArgumentGraph, bundles: readonly Proof
   const body = {
     schemaVersion: "onco.release.v2" as const, graphSha256, contentRoots, superseded: [...superseded].sort(),
     compilerVersion: "onco.decision-compiler.G4", projectionVersion: "onco.card-rendering.3",
-    safetyRulePackSha256: digest(compileSafetyRulePack(safetySource(g, ctx.models), { includeBasisText: true })),
+    safetyRulePackSha256: digest(compileSafetyRulePack(boardSafetySource(g, ctx.models), { includeBasisText: true })),
     sourceInventorySha256: digest({
       snapshots: ledger.papers, regulatory: ctx.regulatory, statements: ctx.registry.records,
       papers: ctx.papersByPmid, trials: ctx.trialsById,

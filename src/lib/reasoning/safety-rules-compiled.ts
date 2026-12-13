@@ -1,3 +1,5 @@
+import type { LabelSpecificSafetyRule } from "./label-specific-safety";
+
 /**
  * SINGLE-SOURCE MECHANISTIC SAFETY RULES: ONE DECLARATIVE RULE SET FOR THE BOARD AND THE BROWSER.
  *
@@ -81,6 +83,17 @@ export const GENOTYPE_REVIEWS = [
 export const homozygous28 = (value: unknown) => value === "*28/*28" || value === "homozygous-28";
 export const CYP_CONFLICT_REVIEW = "Both a strong CYP3A4 inducer and a strong inhibitor are active. Hold treatment until a pharmacist reviews the medicines.";
 
+export const BLEOMYCIN_REVIEW_UNITS = 400;
+export const BLEOMYCIN_REVIEW = `Review lung toxicity before further bleomycin. Risk increases above a cumulative dose of ${BLEOMYCIN_REVIEW_UNITS} units and can occur at lower doses.`;
+export const BLEOMYCIN_BASIS = `${BLEOMYCIN_REVIEW} Bleomycin for Injection, boxed warning (DailyMed setid 640602f9-a7df-46f0-a9b1-19c471008bee).`;
+export const METHOTREXATE_INTERACTIONS = [
+  { drug: "ibuprofen", atom: "activeIbuprofen", gate: "methotrexate-nsaid", name: "ibuprofen (an NSAID)" },
+  { drug: "probenecid", atom: "activeProbenecid", gate: "methotrexate-probenecid", name: "probenecid" },
+] as const;
+export const MTX_LABEL = "b080eb92-fc72-4ce6-a7ab-3f9ce2415526";
+export const mtxReview = (name: string) =>
+  `Ask the pharmacist to review ${name} before methotrexate. If both are needed, monitor closely for methotrexate toxicity (DailyMed setid ${MTX_LABEL}, section 7.1).`;
+
 export type SafetyRuleFamily =
   | "ddi" | "organ-renal" | "organ-hepatic" | "organ-haematologic" | "qtc" | "pharmacogenomic" | "comorbidity-or-exposure";
 export const SAFETY_RULE_FAMILIES: readonly SafetyRuleFamily[] = [
@@ -102,6 +115,7 @@ export const METRIC_ATOMS = {
   bilirubinBaseline: "bilirubinTimesBaseline",
   bilirubinUmol: "bilirubinUmolL",
   childPugh: "childPugh",
+  bleomycinCumulative: "priorBleomycinUnits",
   cisplatinCumulative: "priorCisplatinMgM2",
   priorDoxorubicinMgM2: "priorDoxorubicinMgM2",
   priorEpirubicinMgM2: "priorEpirubicinMgM2",
@@ -130,7 +144,20 @@ export type MeasuredCut = { metric: SafetyMetric; comparator: Comparator; cutoff
 /** A fact on another dimension that silences a rule: when any (or every) stated value is among `values`. */
 export type Suppression = { dimension: string; values: string[]; how: "any" | "all" };
 
+type AtomCondition =
+  | { atom: string; values: readonly string[] }
+  | { atom: string; comparator: Comparator; cutoff: number; unit: string };
+
+export const CHECKPOINT_HOLD = [
+  { atom: "priorCheckpointMyocarditisGrade", comparator: ">=", cutoff: 2, unit: "grade" },
+  { atom: "priorCheckpointPneumonitisGrade", comparator: ">=", cutoff: 3, unit: "grade" },
+  { atom: "checkpointRechallengeHold", values: ["hold"] },
+] as const;
+export const CHECKPOINT_REVIEW = "Hold checkpoint rechallenge pending specialist review of the prior toxicity, causality and the proposed drug’s label.";
+export const CHECKPOINT_BASIS = "KEYTRUDA US prescribing information, dosage modifications for adverse reactions (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287).";
+
 export type SafetyCondition =
+  | { kind: "any-of"; conditions: readonly AtomCondition[] }
   | {
     kind: "stated"; dimension: string; when: string[];
     /** The stated values must include one of these, and none of `forbid`. */
@@ -147,7 +174,7 @@ export type SafetyCondition =
   | { kind: "range"; metric: SafetyMetric; ranges: [number, number][]; unit: string; suppressIf?: Suppression }
   | ({ kind: "qtc"; plausible: [number, number]; suppressIf?: Suppression } & MeasuredCut)
   | { kind: "implausible"; metric: SafetyMetric; plausible: [number, number]; unit: string }
-  | { kind: "exposure"; dimension: string; allIn: string[]; atom?: string }
+  | { kind: "exposure"; dimension: string; allIn: string[]; atom?: string; confirmedBy?: string }
   | {
     kind: "in-plan"; direction: "inducer" | "inhibitor"; perpetrators: Record<string, "strong" | "moderate">; substrates: string[];
     except?: { option: string; perpetrator: string; substrate: string }[];
@@ -292,13 +319,23 @@ export function bilirubin(atoms: NonNullable<CompiledPatient["atoms"]>) {
   };
 }
 
-export function childPughGrades(patient: Readonly<Record<string, unknown>>, atoms: NonNullable<CompiledPatient["atoms"]>) {
-  const bands = patient.hepaticFunction;
-  const child = String(atoms.childPugh ?? "").trim().toUpperCase();
+export function childPughAssessment(patient: Readonly<Record<string, unknown>>, atoms: NonNullable<CompiledPatient["atoms"]>) {
   const classes: Record<string, string> = { a: "A", b: "B", b7: "B", "b8-9": "B", c: "C" };
-  return /^[ABC]$/.test(child) ? [child]
-    : Array.isArray(patient.childPugh) && patient.childPugh.length ? patient.childPugh.map(g => classes[String(g).toLowerCase()])
-    : Array.isArray(bands) ? bands.map(b => HEPATIC_BAND_GRADES[b]) : [];
+  const key = String(atoms.childPugh ?? "").trim().toLowerCase();
+  const atomic = Object.hasOwn(classes, key) ? classes[key] : undefined;
+  const stated = Array.isArray(patient.childPugh) ? patient.childPugh.map(g => classes[String(g).toLowerCase()]) : [];
+  // A multi-class population is not a second clinical assessment. Both B bands represent class B.
+  const categorical = stated.every(g => g === stated[0]) ? stated[0] : undefined;
+  const conflict = atomic && categorical && atomic !== categorical;
+  const grades = atomic ? [categorical && categorical > atomic ? categorical : atomic] : stated.length ? stated
+    : Array.isArray(patient.hepaticFunction) ? patient.hepaticFunction.map(b => HEPATIC_BAND_GRADES[b]) : [];
+  const notice = grades[0] && (conflict || atoms.childPughConflict === "conflict")
+    ? ` Child-Pugh assessments conflict. Verify the discrepancy before treatment. Safety checks use class ${grades[0]}.` : "";
+  return { grades, notice };
+}
+
+export function childPughGrades(patient: Readonly<Record<string, unknown>>, atoms: NonNullable<CompiledPatient["atoms"]>) {
+  return childPughAssessment(patient, atoms).grades;
 }
 
 export const LIVER_DISCREPANCY = " This result conflicts with the recorded assessment of adequate liver function. Check both before treatment.";
@@ -378,6 +415,32 @@ function replaceable(d: string, barred: readonly string[], option: CompiledOptio
   return !!group?.some(x => !barred.includes(x));
 }
 
+/** One trigger per gate, even if several observations meet its criteria. */
+export function firstAtomTrigger<T extends string>(conditions: readonly (AtomCondition & { atom: T })[], atoms: NonNullable<CompiledPatient["atoms"]>, facts?: CompiledPatient["facts"]) {
+  for (const c of conditions) {
+    const value = atoms[c.atom];
+    if ("values" in c) {
+      const values = value === undefined ? stated(facts, c.atom) : typeof value === "string" ? [value] : undefined;
+      if (values?.length && values.every(v => c.values.includes(v))) return { dimension: c.atom, values: [...values] };
+    } else {
+      const n = nonNegative(value);
+      if (n !== undefined && compare(n, c.comparator, c.cutoff)) return { dimension: c.atom, values: [String(n)] };
+    }
+  }
+}
+
+export type CheckpointAtom = typeof CHECKPOINT_HOLD[number]["atom"];
+
+export function checkpointReviewDetail(drugs: readonly string[], atoms: NonNullable<CompiledPatient["atoms"]>, check = CHECKPOINT_REVIEW) {
+  const reasons = CHECKPOINT_HOLD.flatMap(c => {
+    if (!("cutoff" in c)) return [];
+    const grade = nonNegative(atoms[c.atom]);
+    return grade !== undefined && grade >= c.cutoff ? [`grade ${grade} ${c.atom === "priorCheckpointMyocarditisGrade" ? "myocarditis" : "pneumonitis"}`] : [];
+  });
+  const conflict = atoms.checkpointHistoryConflict === "conflict" ? " The recorded checkpoint history conflicts with the toxicity record." : "";
+  return `${drugs.join(", ")}. ${check}${reasons.length ? " Prior " + reasons.join(" and ") + "." : ""}${conflict}`;
+}
+
 function finding(
   option: CompiledOption, rule: CompiledSafetyRule, severity: CompiledSeverity, drugs: string[], trigger: SafetyFinding["trigger"],
   extra: { viaBackbone?: boolean; deferredToModel?: boolean } = {},
@@ -424,6 +487,18 @@ export function evaluateCompiledRules(
   for (const rule of list) {
     if (rule.mode !== "gate") continue;
     const c = rule.condition;
+    if (c.kind === "any-of") {
+      const trigger = firstAtomTrigger(c.conditions, atoms, facts);
+      if (!trigger) continue;
+      const found = routed(rule, everyDrug, option).filter(d => covers(rule, d));
+      if (!found.length) continue;
+      const mandatory = regimens.every(r => r.some(d => found.includes(d)));
+      const result = finding(option, rule, mandatory ? rule.severity : "warning", found, trigger,
+        { viaBackbone: found.every(d => !own.includes(d)) });
+      if (rule.gate === "checkpoint-rechallenge") result.requiredCheck = checkpointReviewDetail(found, atoms, rule.requiredCheck);
+      out.push(result);
+      continue;
+    }
     if (c.kind === "radiotherapy-site") {
       const values = stated(facts, c.dimension);
       const fields = option.radiotherapy ?? [];
@@ -504,7 +579,10 @@ export function evaluateCompiledRules(
       let severity = hit.severity ?? rule.severity;
       if (severity !== "warning" && !regimens.every(r => r.includes(drug))) severity = "warning";
       const result = finding(option, rule, severity, [drug], hit.trigger, { viaBackbone: !own.includes(drug) });
-      if (rule.family === "organ-hepatic" && facts.hepaticFunction?.includes("adequate")) result.requiredCheck += LIVER_DISCREPANCY;
+      if (rule.family === "organ-hepatic") {
+        if (facts.hepaticFunction?.includes("adequate")) result.requiredCheck += LIVER_DISCREPANCY;
+        result.requiredCheck += childPughAssessment(facts, atoms).notice;
+      }
       out.push(result);
       // Ordered label floors (e.g. gemcitabine) speak once per drug, at the first crossed floor.
       spoken.add(rule.gate);
@@ -516,7 +594,7 @@ export function evaluateCompiledRules(
     if (rule.mode !== "interaction") continue;
     const c = rule.condition;
     if (c.kind === "exposure") {
-      const values = c.atom ? [atoms[c.atom]] : stated(facts, c.dimension);
+      const values = c.confirmedBy && atoms[c.confirmedBy] === "active" ? c.allIn : c.atom ? [atoms[c.atom]] : stated(facts, c.dimension);
       if (!values?.length || !values.every(v => typeof v === "string" && c.allIn.includes(v))) continue;
       const found = routed(rule, everyDrug, option).filter(d => covers(rule, d));
       if (found.length) {
@@ -640,7 +718,7 @@ function screenHit(
 // ---------------------------------------------------------------------------------------------------------------------
 
 const MODES_BY_KIND: Readonly<Record<SafetyCondition["kind"], readonly RuleMode[]>> = {
-  stated: ["gate"], "radiotherapy-site": ["gate"], measured: ["screen", "own-measure"], grade: ["screen"], range: ["screen"],
+  "any-of": ["gate"], stated: ["gate"], "radiotherapy-site": ["gate"], measured: ["screen", "own-measure"], grade: ["screen"], range: ["screen"],
   qtc: ["own-measure"], implausible: ["own-measure"], exposure: ["interaction"], "in-plan": ["interaction"],
 };
 const COMPARATORS: readonly Comparator[] = ["<", "<=", ">", ">="];
@@ -671,6 +749,13 @@ export function validateCompiledSafetyPack(pack: CompiledSafetyPack): string[] {
     if (c.kind === "stated") {
       if (!c.when.length) problems.push(`${id}: empty when`);
       if (c.measured) cut(id, c.measured);
+    }
+    if (c.kind === "any-of") {
+      if (!c.conditions.length) problems.push(`${id}: empty conditions`);
+      for (const test of c.conditions) {
+        if ("cutoff" in test) cut(id, test);
+        else if (!test.values.length) problems.push(`${id}: empty values`);
+      }
     }
     if (c.kind === "measured" || c.kind === "qtc") cut(id, c);
     if (c.kind === "range" && !c.ranges.every(([lo, hi]) => Number.isFinite(lo) && Number.isFinite(hi) && lo <= hi)) problems.push(`${id}: ranges`);
@@ -717,8 +802,9 @@ export type CountRuleSource = Partial<Record<"anc" | "platelets", { floor: numbe
  * patient-safety-ddi.ts, reproductive-safety.ts and safety-fitness.ts, so that this module needs none of them.
  */
 export type SafetyRuleSource = {
-  /** Additional reviewed tables supplied by board-aware callers. Older proof builders supply the original tables only. */
+  /** The full board and release source supplies these tables. Historical evaluation inputs may omit them. */
   board?: {
+    labels: readonly LabelSpecificSafetyRule[];
     cytotoxic: readonly string[];
     platinums: readonly string[];
     anthracyclineLimits: readonly { atom: "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2"; holdAtMgM2: number }[];
@@ -1157,6 +1243,30 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     severity: "hold", condition: { kind: "exposure", atom: "cyp3a4ComedicationConflict", dimension: "cyp3a4Comedication", allIn: ["hold"] },
     requiredCheck: CYP_CONFLICT_REVIEW, sourceBasis: { citation: "onco:care-timeline.ts" },
   });
+  if (source.board) {
+    for (const { gate, drugs, severity, anyOf, detail, basis } of source.board.labels) {
+      if (opts.includeBasisText) bases[gate] = basis;
+      rules.push({
+        ruleId: gate, gate, family: "comorbidity-or-exposure", mode: "gate", route: "systemic",
+        drugs: sorted(drugs), appliesToBackbones: true, backbone: "every-regimen", severity,
+        condition: { kind: "any-of", conditions: anyOf }, requiredCheck: detail, sourceBasis: basisFrom(basis, BOARD),
+      });
+    }
+    if (opts.includeBasisText) {
+      bases["checkpoint-rechallenge"] = CHECKPOINT_BASIS;
+      bases["bleomycin-cumulative"] = BLEOMYCIN_BASIS;
+    }
+    rules.push({
+      ruleId: "checkpoint-rechallenge", gate: "checkpoint-rechallenge", family: "comorbidity-or-exposure", mode: "gate", route: "systemic",
+      drugs: sorted(L.checkpoint), appliesToBackbones: true, backbone: "every-regimen", severity: "hold",
+      condition: { kind: "any-of", conditions: CHECKPOINT_HOLD }, requiredCheck: CHECKPOINT_REVIEW, sourceBasis: basisFrom(CHECKPOINT_BASIS, BOARD),
+    }, {
+      ruleId: "bleomycin-cumulative", gate: "bleomycin-cumulative", family: "comorbidity-or-exposure", mode: "own-measure", route: "systemic",
+      drugs: ["bleomycin"], appliesToBackbones: true, backbone: "as-own", severity: "warning",
+      condition: { kind: "measured", metric: "bleomycinCumulative", comparator: ">", cutoff: BLEOMYCIN_REVIEW_UNITS, unit: "units" },
+      requiredCheck: BLEOMYCIN_REVIEW, sourceBasis: basisFrom(BLEOMYCIN_BASIS, BOARD),
+    });
+  }
   // Interactions.
   const D = source.ddi;
   const interaction = (r: Omit<CompiledSafetyRule, "mode" | "appliesToBackbones" | "backbone" | "family" | "severity">) =>
@@ -1170,8 +1280,13 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
   });
   if (source.board) interaction({
     ruleId: "methotrexate-ppi", gate: "methotrexate-ppi", drugs: ["methotrexate"], route: "systemic", mechanism: "ppi",
-    condition: { kind: "exposure", dimension: "acidReducer", allIn: ["ppi"] }, requiredCheck: "pharmacist review of the proton pump inhibitor",
-    sourceBasis: { ...gateBasis("methotrexate-renal"), section: "7.1" },
+    condition: { kind: "exposure", dimension: "acidReducer", allIn: ["ppi"], confirmedBy: "activePpi" }, requiredCheck: "pharmacist review of the proton pump inhibitor",
+    sourceBasis: { citation: `dailymed:${MTX_LABEL}`, section: "7.1" },
+  });
+  if (source.board) for (const { gate, atom, name } of METHOTREXATE_INTERACTIONS) interaction({
+    ruleId: gate, gate, drugs: ["methotrexate"], route: "systemic",
+    condition: { kind: "exposure", dimension: atom, atom, allIn: ["active"] },
+    requiredCheck: mtxReview(name), sourceBasis: { citation: `dailymed:${MTX_LABEL}`, section: "7.1" },
   });
   // ReasoningWorkbenchSafetyDdi.ddiWarnings also accepts a measured P-gp exposure for sirolimus.
   if (source.board) for (const direction of ["inducer", "inhibitor"] as const) {
@@ -1246,7 +1361,7 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     requiredCheck: "nerve symptoms, hearing and kidney function", sourceBasis: { citation: "pmc:PMC10891440" },
   });
 
-  // Older proof builders pass the drug lists without the optional board tables.
+  // Historical evaluation inputs pass the drug lists without the optional board tables.
   for (const { atom, holdAtMgM2 } of source.board?.anthracyclineLimits ?? ANTHRACYCLINE_CUMULATIVE_ATOMS) own({
     ruleId: `anthracycline-cumulative:${atom}`, gate: "anthracycline-cumulative", family: "comorbidity-or-exposure",
     drugs: sorted(L.anthracyclines), severity: "hold", requiredCheck: "cumulative anthracycline exposure", sourceBasis: gateBasis("anthracycline-cumulative"),
@@ -1374,7 +1489,7 @@ function wireDictionary() {
   if (!dictionary) {
     const empty = compileSafetyRulePack({
       board: {
-        cytotoxic: [], platinums: [], renal: {}, anc: [],
+        cytotoxic: [], platinums: [], renal: {}, anc: [], labels: [],
         anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS,
       },
       lists: {
@@ -1548,15 +1663,20 @@ export function mirrorCases(pack: Pick<CompiledSafetyPack, "rules">, dimensionVa
   const whens: [string, string[]][] = [];
   const cuts = new Map<string, Set<number>>();
   // Immediately below, on and above each cut; a cut under 10 (bilirubin as a multiple) also a tenth either side.
-  const cut = (metric: SafetyMetric, n: number) => {
-    const atom = METRIC_ATOMS[metric];
+  const atomCut = (atom: string, n: number) => {
     const set = cuts.get(atom) ?? cuts.set(atom, new Set()).get(atom)!;
     const near = Math.abs(n) < 10 ? [n - 1, n - 0.1, n, n + 0.1, n + 1] : [n - 1, n, n + 1];
     for (const x of near) set.add(Math.round(x * 1000) / 1000);
   };
+  const cut = (metric: SafetyMetric, n: number) => atomCut(METRIC_ATOMS[metric], n);
   for (const r of pack.rules) {
     const c = r.condition;
-    if (c.kind === "stated" || c.kind === "radiotherapy-site") {
+    if (c.kind === "any-of") {
+      for (const test of c.conditions) {
+        if ("values" in test) for (const v of test.values) add("positive", {}, { [test.atom]: v });
+        else atomCut(test.atom, test.cutoff);
+      }
+    } else if (c.kind === "stated" || c.kind === "radiotherapy-site") {
       const set = acted.get(c.dimension) ?? acted.set(c.dimension, new Set()).get(c.dimension)!;
       c.when.forEach(v => set.add(v));
       whens.push([c.dimension, c.when]);
@@ -1611,6 +1731,9 @@ export function mirrorCases(pack: Pick<CompiledSafetyPack, "rules">, dimensionVa
   add("conflict", { renalFunction: ["crcl-under-30"] }, { creatinineClearanceMlMin: 90 });
   add("conflict", { baselineQtc: ["qtc-over-480"] }, { qtcMs: 470 });
   add("conflict", { baselineQtc: ["qtc-480-or-below"] }, { qtcMs: 500 });
+  add("conflict", { childPugh: ["c"] }, { childPugh: "A" });
+  add("conflict", { childPugh: ["a"] }, { childPugh: "C" });
+  add("positive", { acidReducer: ["ppi", "h2"] }, { activePpi: "active" });
   add("conflict", { hepaticFunction: ["adequate"] }, { bilirubinTimesUln: 3, childPugh: "C" });
   add("conflict", { hepaticFunction: ["mildly-impaired"] }, { childPugh: "C" });
   add("conflict", { anc: ["below-1000"] }, { anc: 2000 });

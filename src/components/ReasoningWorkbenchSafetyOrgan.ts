@@ -1,4 +1,4 @@
-import { bilirubin, childPughGrades, DOXORUBICIN_LIMIT, liverEnzymes, LIVER_DISCREPANCY } from "@/lib/reasoning/safety-rules-compiled";
+import { bilirubin, childPughAssessment, DOXORUBICIN_LIMIT, liverEnzymes, LIVER_DISCREPANCY } from "@/lib/reasoning/safety-rules-compiled";
 import type { SafetyAtomsLite, SafetySeverityLite } from "./ReasoningWorkbenchSafety";
 
 export type RenalRule = { kind: "severe" } | ({ kind: "crcl" | "egfr" } & ({ below: number } | { through: number }));
@@ -186,11 +186,11 @@ function renalBandGates(renal: OrganRules["renal"]) {
 
 function liverFinding(id: string, rule: LiverRule, patient: Facts, atoms: SafetyAtomsLite) {
   const bands = patient.hepaticFunction;
-  const grades = childPughGrades(patient, atoms);
+  const { grades, notice } = childPughAssessment(patient, atoms);
   function finding(dimension: "hepaticFunction" | "bilirubin", values: string[], severity: SafetySeverityLite, reason: string) {
     const discrepancy = Array.isArray(bands) && bands.includes("adequate")
       ? LIVER_DISCREPANCY : "";
-    return { dimension, values, severity, basis: reason + discrepancy };
+    return { dimension, values, severity, basis: reason + discrepancy + notice };
   }
   if (rule.kind === "grades") {
     if (!grades.length || !grades.every(g => g && rule.grades.includes(g))) return;

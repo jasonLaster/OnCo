@@ -360,6 +360,17 @@ describe("red-team regressions", () => {
     expect(running.toPatientInput({ cancer: "dlbcl" }).atoms.priorDoxorubicinMgM2).toBe(450);
   });
 
+  it("keeps an incomplete bleomycin total only when the known dose alone exceeds 400 units", () => {
+    const partial = (cumulativeDoseUnits: number) => projectCareState([
+      { ...day("known"), kind: "treatment-stop", drugs: ["bleomycin"], reason: "planned-completion", cumulativeDoseUnits },
+      { ...day("unknown", "2025-01-02"), kind: "treatment-stop", drugs: ["bleomycin"], reason: "planned-completion" },
+    ], feb).toPatientInput({ cancer: "hodgkin-lymphoma" });
+    expect(partial(400).atoms.priorBleomycinUnits).toBeUndefined();
+    const high = partial(420);
+    expect(high.atoms.priorBleomycinUnits).toBe(420);
+    expect(high.timeline.doseFloors).toContain("priorBleomycinUnits");
+  });
+
   it.each([
     ["epirubicin", "priorEpirubicinMgM2", 900],
     ["pegylated-liposomal-doxorubicin", "priorLiposomalDoxorubicinMgM2", 450],
@@ -549,6 +560,25 @@ describe("red-team regressions", () => {
     expect(active.atoms.pgpComedication).toBe("strong-inducer");
     expect(active.patient.pgpComedication).toBeUndefined();
     expect(projectCareState(events, feb).toPatientInput({ cancer: "kaposi-sarcoma" }).atoms.pgpComedication).toBeUndefined();
+  });
+
+  it("keeps concurrent acid reducers and clears only the stopped methotrexate interactions", () => {
+    const events: CareEvent[] = ["famotidine", "omeprazole", "ibuprofen", "probenecid"].map((drugId): CareEvent => ({
+      ...day(drugId), kind: "comorbidity-or-context", context: "comedication", drugId, value: "active",
+    }));
+    for (const drugId of ["omeprazole", "ibuprofen"]) events.push({
+      ...day("stop-" + drugId, feb.asOfClinical), kind: "comorbidity-or-context", context: "comedication", drugId, value: "stopped",
+    });
+    const read = (q: typeof jan) => projectCareState(events, q).toPatientInput({ cancer: "pcnsl" });
+    const both = read(jan);
+    expect(both.patient.acidReducer?.slice().sort()).toEqual(["h2", "ppi"]);
+    expect(both.safetyHolds).toEqual([]);
+    expect(both.atoms).toMatchObject({ activePpi: "active", activeIbuprofen: "active", activeProbenecid: "active" });
+    const after = read(feb);
+    expect(after.patient.acidReducer).toEqual(["h2"]);
+    expect(after.atoms.activePpi).toBeUndefined();
+    expect(after.atoms.activeIbuprofen).toBeUndefined();
+    expect(after.atoms.activeProbenecid).toBe("active");
   });
 
   it("maps named comedications onto the interaction screens (P1-5)", () => {

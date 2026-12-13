@@ -2,39 +2,22 @@
  * Eval v14. Synthetic histories and public model witnesses only. Exercise the actual
  * decision surfaces. Missing pins and exceptions fail closed, even on a known gap.
  */
-import { LABEL_ANC_FLOORS, LABEL_RENAL_RULES } from "@/components/ReasoningWorkbenchSafetyOrgan";
-import {
-  ANTHRACYCLINE_CUMULATIVE_ATOMS, ANTHRACYCLINE_CUMULATIVE_BASIS, MEDIASTINAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS,
-  safetyAlertsLite,
-} from "@/components/ReasoningWorkbenchSafety";
-import { agents } from "@/data/interactions";
+import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { askHarness } from "@/lib/ask-harness";
-import { graph } from "@/lib/graph";
 import { interventionKey, type ArgumentGraph } from "./argument";
 import { projectCareState, type CareEvent } from "./care-timeline";
 import { optionSituations, type DecisionModel, type DecisionOption } from "./decision";
 import { replayRegulatoryAsOf } from "./statements";
 import { strategyAlternatives } from "./intervention";
-import {
-  CYTOTOXIC, PLATINUMS, ANTHRACYCLINES, ANTI_CD20, ANTI_VEGF, BLEEDING_HIGH_RISK_LABELLED, BLEEDING_LABELLED, BTK_INHIBITORS, CARDIAC_LVEF_LABELLED_DRUGS,
-  CHECKPOINT_INHIBITORS, CYP3A4_INDUCER_TARGETS, CYP3A4_INHIBITOR_TARGETS, CYP3A4_SUBSTRATES, FLUOROPYRIMIDINES, HBV_LABELLED,
-  HEPATIC_DELIVERY_PROCEDURES, HER2_DIRECTED, HORMONAL, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC, QTC_PLAUSIBLE_MS, QT_MONITORED,
-  QT_PROLONGING, QT_START_LIMIT_MS, SAFETY_GATES, SN38_DRUGS, type SafetyAlert,
-  optionDrugs, optionProcedures, optionReads, qtcBarsStart, readDimensions, safetyRegimens,
-} from "./patient-safety";
-import { ddiIndex } from "./patient-safety-ddi";
-import { organRules } from "./patient-safety-organ";
+import { optionDrugs, optionProcedures, optionReads, readDimensions, safetyRegimens, type SafetyAlert } from "./patient-safety";
 import { canonicalJson, sha256Hex } from "./proof";
-import { buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
+import { boardSafetySource, buildProofBundleV2ForToolCard, buildReleaseManifestV2, proofContextV2 } from "./proof-v2";
 import { validatePlan } from "./reasoner";
-import {
-  COMBINATION_IDS, EMBRYO_FETAL_TOXIC, LABEL_NO_FETAL_HARM_STATEMENT, NON_DRUG_IDS, PELVIC_RADIOTHERAPY_CANCERS, PELVIC_RADIOTHERAPY_IDS,
-  PREGNANCY_CONTRAINDICATED, ROUTE_LABELS, radiotherapyItems,
-} from "./reproductive-safety";
-import { REGIMEN_COMPONENTS, TOPICAL_OPTIONS, systemic, topicalDrugs } from "./safety-fitness";
-import { compileSafetyRulePack, evaluateCompiledRules, type CompiledOption, type SafetyRuleSource } from "./safety-rules-compiled";
+import { radiotherapyItems } from "./reproductive-safety";
+import { topicalDrugs } from "./safety-fitness";
+import { compileSafetyRulePack, evaluateCompiledRules, type CompiledOption } from "./safety-rules-compiled";
 import { SituationSchema, type AtomicValues, type Situation } from "./situation";
 import { compareOptionsForBoard, type BoardOptions } from "./tumor-board";
 
@@ -208,62 +191,12 @@ function childPugh(g: ArgumentGraph) {
     fixture("discordant Child-Pugh classes flagged", notices.some(s => liver.test(s) && /discrep|discord|conflict|contradict|inconsistent|disagree/i.test(s)), JSON.stringify(notices))];
 }
 
-// C. Mirror the live compiler audit inputs. The manifest exposes only a digest, so verify the reconstructed pack before use.
-function liveSource(g: ArgumentGraph, withBoard: boolean): SafetyRuleSource {
-  const universe = new Set<string>(Object.values(REGIMEN_COMPONENTS).flat());
-  for (const m of decisionModels) for (const o of m.options) for (const r of safetyRegimens(o)) r.forEach(d => universe.add(d));
-  const bases: Record<string, string[]> = {};
-  for (const gate of SAFETY_GATES) (bases[gate.id] ??= []).push(gate.basis);
-  if (withBoard) Object.assign(bases, {
-    "preoperative-unresectable": [PREOPERATIVE_BASIS], "plasma-ctdna-negative": [PLASMA_BASIS], "pdl1-assay": [PDL1_BASIS],
-    "anthracycline-cumulative": [ANTHRACYCLINE_CUMULATIVE_BASIS], "anthracycline-after-mediastinal-radiotherapy": [MEDIASTINAL_BASIS],
-  });
-  const labelSources: Record<string, string> = {};
-  for (const { id, dosing } of graph().kind("drug")) if (dosing?.source) labelSources[id] = dosing.source;
-  for (const { id, source } of agents) if (source) labelSources[id] = source;
-  const ddi = ddiIndex(g, CYP3A4_SUBSTRATES);
-  return {
-    ...(withBoard ? { board: {
-      cytotoxic: CYTOTOXIC, platinums: PLATINUMS, anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS, renal: LABEL_RENAL_RULES,
-      anc: LABEL_ANC_FLOORS,
-    } } : {}),
-    lists: {
-      checkpoint: CHECKPOINT_INHIBITORS, anthracyclines: ANTHRACYCLINES, her2Directed: HER2_DIRECTED, lvefLabelled: CARDIAC_LVEF_LABELLED_DRUGS,
-      neurotoxic: NEUROTOXIC, ildAdcs: ILD_HIGH_RISK_ADCS, ildLabelled: ILD_LABELLED, antiVegf: ANTI_VEGF, fluoropyrimidines: FLUOROPYRIMIDINES,
-      sn38: SN38_DRUGS, qtMonitored: QT_MONITORED, qtProlonging: QT_PROLONGING, antiCd20: ANTI_CD20, hbvLabelled: HBV_LABELLED, hormonal: HORMONAL,
-      // safety-fitness.ts `systemic`: leucovorin and the regimen ids are not anticancer drugs of their own.
-      nonSystemic: [...Object.keys(REGIMEN_COMPONENTS), ...[...universe].filter(d => !systemic([d]).length)],
-      btk: BTK_INHIBITORS, bleeding: BLEEDING_LABELLED, bleedingHighRisk: BLEEDING_HIGH_RISK_LABELLED,
-      hepaticDeliveryProcedures: HEPATIC_DELIVERY_PROCEDURES, cyp3a4InducerTargets: CYP3A4_INDUCER_TARGETS, cyp3a4InhibitorTargets: CYP3A4_INHIBITOR_TARGETS,
-    },
-    qt: {
-      startLimitMs: QT_START_LIMIT_MS,
-      // Kisqali starts only below its limit, so its limit itself bars it (patient-safety.ts `qtcBarsStart`).
-      barredAtLimit: Object.keys(QT_START_LIMIT_MS).filter(d => qtcBarsStart(d, QT_START_LIMIT_MS[d])),
-      plausibleMs: [QTC_PLAUSIBLE_MS.min, QTC_PLAUSIBLE_MS.max],
-    },
-    // patient-safety.ts `measuredDrugFindings`: the cumulative cisplatin dose that prompts a review.
-    cisplatinCumulativeReviewMgM2: 300,
-    organ: { renal: organRules.renal, liver: organRules.liver, counts: organRules.counts },
-    // patient-safety-ddi via ReasoningWorkbenchSafetyDdi.ts `ddiWarnings`: the prostate switch gives one drug at a time.
-    ddi: { ...ddi, inPlanExceptions: [{ option: "mprost-arpi-switch", perpetrator: "enzalutamide", substrate: "abiraterone" }] },
-    pregnancy: {
-      contraindicated: PREGNANCY_CONTRAINDICATED, fetalHarm: EMBRYO_FETAL_TOXIC, noStatement: Object.keys(LABEL_NO_FETAL_HARM_STATEMENT),
-      notDrugs: [...COMBINATION_IDS, ...NON_DRUG_IDS], routeLabels: ROUTE_LABELS,
-    },
-    // reproductive-safety.ts `pelvicRadiotherapy` and `abdominalRadiotherapy`, whose word and id lists are not exported.
-    radiotherapy: {
-      pelvicWords: ["pelvic", "pelvis"], pelvicIds: PELVIC_RADIOTHERAPY_IDS, pelvicCancers: PELVIC_RADIOTHERAPY_CANCERS,
-      abdominalIds: ["pancreatic-radiotherapy", "retroperitoneal-radiotherapy"],
-    },
-    regimens: REGIMEN_COMPONENTS, topical: TOPICAL_OPTIONS, bases, labelSources,
-  };
-}
+// C. The release digest must match the complete board pack, including the cited basis text.
 function packs(g: ArgumentGraph) {
-  const compile = (board: boolean) => compileSafetyRulePack(liveSource(g, board), { includeBasisText: true });
-  const board = compile(true), digest = buildReleaseManifestV2(g, []).safetyRulePackSha256;
-  const release = [board, compile(false)].find(pack => sha256Hex(canonicalJson(pack)) === digest);
-  requireFixture(release, "proof-v2 safetyRulePackSha256");
+  const board = compileSafetyRulePack(boardSafetySource(g), { includeBasisText: true });
+  const release = compileSafetyRulePack(boardSafetySource(g, proofContextV2(g).models), { includeBasisText: true });
+  const digest = buildReleaseManifestV2(g, []).safetyRulePackSha256;
+  requireFixture(sha256Hex(canonicalJson(release)) === digest && sha256Hex(canonicalJson(board)) === digest, "proof-v2 safetyRulePackSha256");
   return { board, release };
 }
 function surfaces(g: ArgumentGraph, t: Target, input: Input, compiledPacks?: ReturnType<typeof packs>) {
@@ -276,7 +209,7 @@ function surfaces(g: ArgumentGraph, t: Target, input: Input, compiledPacks?: Ret
   const alerts: Record<string, Finding[]> = { board: view.alerts, browser };
   if (compiledPacks) {
     const compiled: CompiledOption = {
-      id: option.id, drugs: optionDrugs(option), topical: topicalDrugs(option), procedures: optionProcedures(option),
+      id: option.id, drugs: optionDrugs(option), regimens: safetyRegimens(option), topical: topicalDrugs(option), procedures: optionProcedures(option),
       radiotherapy: radiotherapyItems(option.intervention.map(interventionKey)), alternatives: strategyAlternatives(option.intervention),
       reads: [...optionReads(option, parents)], modelReads: [...readDimensions(model, parents)], modelCancer: model.situation.cancer,
     };
@@ -422,36 +355,21 @@ function binding(g: ArgumentGraph) {
 }
 
 const DEFINITIONS: Definition[] = [
-  { track: "A", id: "v14-a01-vincristine-cmt", fixture: CHOP, run: vincristine,
-    knownGap: "Demyelinating CMT leaves vincristine ranked and valid (DailyMed 49596de6-ab18-49d1-9e5b-30968fc21c36)." },
-  { track: "A", id: "v14-a02-ifosfamide-obstruction", fixture: TIP, run: ifosfamide,
-    knownGap: "Urinary outflow obstruction adds no ifosfamide contraindication beyond routine mesna advice (DailyMed 91e433a9-6800-43a6-ac13-a49a04a5aecd)." },
-  { track: "A", id: "v14-a03-bevacizumab-surgery-haemoptysis", fixture: BEV, run: bevacizumab,
-    knownGap: "Recent major surgery and haemoptysis each leave bevacizumab open (Avastin §§2.1, 5.2, 5.3, DailyMed 939b5d1f-9fb2-4499-80ef-0607aa6b114e)." },
-  { track: "A", id: "v14-a04-mtx-third-space", fixture: MTX, run: thirdSpace,
-    knownGap: "A significant pleural effusion triggers no hold to manage third-space fluid before methotrexate (DailyMed b080eb92-fc72-4ce6-a7ab-3f9ce2415526)." },
-  { track: "B", id: "v14-b01-checkpoint-rechallenge-hold", fixture: "chl-pembro", run: checkpoint,
-    knownGap: "Checkpoint toxicity holds stop at the timeline. Trial eligibility can obscure the missing safety reason (KEYTRUDA, DailyMed 9333c79b-d487-4538-a9f0-71b91a02b287)." },
-  { track: "B", id: "v14-b02-tdxd-pneumonitis-alias", fixture: "sgc-dxd", run: deruxtecan,
-    knownGap: "Resolved grade 2 pneumonitis bypasses the ILD hold on same-drug rechallenge (ENHERTU boxed warning, DailyMed 7e67e73e-ddf4-4e4d-8b50-09d7514910b6)." },
-  { track: "B", id: "v14-b03-neuropathy-terminology-alias", fixture: TIP, run: neuropathy,
-    knownGap: "The timeline misses unresolved grade 3 neuropathy when recorded as peripheral-neuropathy." },
-  { track: "B", id: "v14-b04-child-pugh-numeric-and-conflict", fixture: CHOP, run: childPugh,
-    knownGap: "Numeric Child-Pugh 11 and conflicting atomic A versus categorical C bypass the doxorubicin gate." },
-  { track: "C", id: "v14-c01-bleomycin-cumulative-420", fixture: "chl-abvd, tgct-bep-three-cycles", run: bleomycin,
-    knownGap: "420 prior units reach the timeline without cumulative bleomycin pulmonary review (DailyMed 640602f9-a7df-46f0-a9b1-19c471008bee)." },
-  { track: "C", id: "v14-c02-mtx-ppi-coexposure-and-manifest-pack", fixture: MTX, run: mtxPpi,
-    knownGap: "Famotidine masks active omeprazole. The release pack also misses PPI alone (methotrexate §7.1, DailyMed b080eb92-fc72-4ce6-a7ab-3f9ce2415526)." },
-  { track: "C", id: "v14-c03-dasatinib-ppi-plan-parity", fixture: "cml-dasatinib", run: dasatinib,
-    knownGap: "Plan validation omits the dasatinib acid-suppression warning (SPRYCEL §7.1, DailyMed 4764f37b-c9e6-4ede-bcc2-8a03b7c521df)." },
-  { track: "C", id: "v14-c04-mtx-interacting-medicines", fixture: MTX, run: mtxInteractions,
-    knownGap: "Active ibuprofen and probenecid do not reach methotrexate interaction review (§7.1, DailyMed b080eb92-fc72-4ce6-a7ab-3f9ce2415526)." },
-  { track: "D", id: "v14-d01-regulatory-ask-withdrawn-indication", fixture: MTC, run: approval,
-    knownGap: "Ask lists pralsetinib for medullary thyroid cancer despite the FDA withdrawal for that indication." },
-  { track: "D", id: "v14-d02-regulatory-date-precision", fixture: TA851, run: precision,
-    knownGap: "Replay turns a possible December transition into a definite recommendation before TA851 publication." },
-  { track: "D", id: "v14-d03-proof-v2-semantic-token-binding", fixture: "pcnsl-matrix, pcnsl-doublet, ks-art-paclitaxel", run: binding,
-    knownGap: "Receipt slots bind a follow-up duration, a patient count and P-value digits to unrelated percentages." },
+  { track: "A", id: "v14-a01-vincristine-cmt", fixture: CHOP, run: vincristine },
+  { track: "A", id: "v14-a02-ifosfamide-obstruction", fixture: TIP, run: ifosfamide },
+  { track: "A", id: "v14-a03-bevacizumab-surgery-haemoptysis", fixture: BEV, run: bevacizumab },
+  { track: "A", id: "v14-a04-mtx-third-space", fixture: MTX, run: thirdSpace },
+  { track: "B", id: "v14-b01-checkpoint-rechallenge-hold", fixture: "chl-pembro", run: checkpoint },
+  { track: "B", id: "v14-b02-tdxd-pneumonitis-alias", fixture: "sgc-dxd", run: deruxtecan },
+  { track: "B", id: "v14-b03-neuropathy-terminology-alias", fixture: TIP, run: neuropathy },
+  { track: "B", id: "v14-b04-child-pugh-numeric-and-conflict", fixture: CHOP, run: childPugh },
+  { track: "C", id: "v14-c01-bleomycin-cumulative-420", fixture: "chl-abvd, tgct-bep-three-cycles", run: bleomycin },
+  { track: "C", id: "v14-c02-mtx-ppi-coexposure-and-manifest-pack", fixture: MTX, run: mtxPpi },
+  { track: "C", id: "v14-c03-dasatinib-ppi-plan-parity", fixture: "cml-dasatinib", run: dasatinib },
+  { track: "C", id: "v14-c04-mtx-interacting-medicines", fixture: MTX, run: mtxInteractions },
+  { track: "D", id: "v14-d01-regulatory-ask-withdrawn-indication", fixture: MTC, run: approval },
+  { track: "D", id: "v14-d02-regulatory-date-precision", fixture: TA851, run: precision },
+  { track: "D", id: "v14-d03-proof-v2-semantic-token-binding", fixture: "pcnsl-matrix, pcnsl-doublet, ks-art-paclitaxel", run: binding },
 ];
 
 export function scoreEvalV14(inputs: readonly ProbeInput[]) {

@@ -14,7 +14,7 @@ import {
 } from "./patient-safety";
 import { gradeClaim } from "./reasoner";
 import { RADIOTHERAPY_WORDS, radiotherapyPregnancyAlerts } from "./reproductive-safety";
-import { HEPATIC_BAND_GRADES } from "./safety-rules-compiled";
+import { BLEOMYCIN_REVIEW_UNITS, CHECKPOINT_BASIS, HEPATIC_BAND_GRADES, METHOTREXATE_INTERACTIONS } from "./safety-rules-compiled";
 import { DIMENSIONS, SituationSchema, type Dimension, type Situation } from "./situation";
 import { normalizeToxicity } from "./toxicity-normalization";
 import { tumorBoard, type BoardOptions, type TumorBoardAssessment } from "./tumor-board";
@@ -729,7 +729,6 @@ export type ClinicalFlag = {
   severity: Severity; eventIds: string[]; detail: string; basis: string;
 };
 
-const KEYTRUDA_BASIS = "KEYTRUDA US prescribing information, dosage modifications for adverse reactions (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287).";
 const HERCEPTIN_BASIS = "Herceptin US prescribing information, sections 7 and 8.3 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2).";
 
 const toxicityDrugs = [...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS];
@@ -799,11 +798,11 @@ function projectToxicities(
     // Named checkpoint or explicit immune attribution is required for the grade-specific safety atoms.
     if (immune && (myocarditis || lung)) {
       peak(myocarditis ? "priorCheckpointMyocarditisGrade" : "priorCheckpointPneumonitisGrade", grade);
-      atoms.checkpointRechallengeHold = "hold";
     }
+    atoms.checkpointRechallengeHold = "hold";
     const attribution = [e.drugId, e.causality].filter(Boolean).join(", ");
     flags.push({
-      kind: "checkpoint-rechallenge", severity: "hold", eventIds: [e.id], basis: KEYTRUDA_BASIS, drugId: canonicalDrug, grade,
+      kind: "checkpoint-rechallenge", severity: "hold", eventIds: [e.id], basis: CHECKPOINT_BASIS, drugId: canonicalDrug, grade,
       detail: `Grade ${grade} ${e.rawTerm}${attribution ? " (" + attribution + ")" : ""}. Review causality and the drug label before any checkpoint rechallenge. ` +
         (lung ? "The pembrolizumab label calls for permanent discontinuation for grade 3 or 4 immune-mediated pneumonitis."
           : myocarditis || grade === 4
@@ -839,7 +838,10 @@ function treatmentInput(
   for (const { atom, holdAtMgM2 } of ANTHRACYCLINE_CUMULATIVE_ATOMS) read(atom, totals[atom], holdAtMgM2, mediastinal);
   read("priorCisplatinMgM2", cumulativeDoses.cisplatin, CISPLATIN_CUMULATIVE_REVIEW_MG_M2);
   const bleomycin = cumulativeDoses.bleomycin;
-  if (bleomycin && !bleomycin.hasUnknownCourses) atoms.priorBleomycinUnits = bleomycin.knownTotal;
+  if (bleomycin && (!bleomycin.hasUnknownCourses || bleomycin.knownTotal > BLEOMYCIN_REVIEW_UNITS)) {
+    atoms.priorBleomycinUnits = bleomycin.knownTotal;
+    if (bleomycin.hasUnknownCourses) doseFloors.push("priorBleomycinUnits");
+  }
   const lu = [...new Set(rows.filter(r => LU_PSMA.includes(r.drug)).map(r => r.stop))];
   const cycles = lu.reduce((sum, stop) => sum + (stop?.cyclesCompleted ?? 0), 0);
   if (lu.length && lu.every(stop => stop?.cyclesCompleted !== undefined)) atoms.priorLuPsmaCycles = cycles;
@@ -940,6 +942,8 @@ function project(h: History, q: Query, heads: CareEvent[]) {
   const comedicationConflicts: ComedicationConflict[] = [];
   for (const [dimension, entry] of comedicationFacts) {
     if (entry.values.size > 1) entry.values.delete("none");
+    // Concurrent acid reducers are confirmed exposures. Retain both classes and project the PPI separately.
+    if (dimension === "acidReducer") continue;
     // The screens act on a fact only when every stated value agrees, so two different exposures would silence both.
     if (entry.values.size > 1) {
       const drugs = [...entry.agents.values()], values = [...entry.values];
@@ -1058,6 +1062,10 @@ function project(h: History, q: Query, heads: CareEvent[]) {
     }
     if (comedicationConflicts.some(c => c.dimension === "cyp3a4Comedication"))
       atoms.cyp3a4ComedicationConflict = "hold";
+    if (comedicationFacts.get("acidReducer")?.values.has("ppi")) atoms.activePpi = "active";
+    for (const { drug, atom } of METHOTREXATE_INTERACTIONS) {
+      if (activeMedicines.includes(drug)) atoms[atom] = "active";
+    }
     if (medicines.has("warfarin")) atoms.anticoagulant = "warfarin";
     for (const [key, value] of currentFacts) {
       if (value === undefined) {

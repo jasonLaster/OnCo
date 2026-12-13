@@ -5,7 +5,7 @@ import { HER2_DIMENSIONS, evaluateDecision, resolveHer2Reflex, type DecisionMode
 import { ENVELOPE_CRITERIA, PRIOR_THERAPY_EXCLUSIONS, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import {
-  contraindicationAlertsFor, excludedOptions, fertilityCounsellingFor, optionDrugs, readDimensions, safetyRegimens, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact,
+  contraindicationAlertsFor, excludedOptions, fertilityCounsellingFor, optionDrugs, readDimensions, safetyRegimens, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type SafetyContext, type UnreadFact,
 } from "./patient-safety";
 import { reproductiveSafetyFindings, type FertilityPrompt } from "./reproductive-safety";
 import { acquiredResistanceFindings } from "./acquired-resistance";
@@ -437,15 +437,13 @@ export type BoardComparison = {
   outsideEnrolment: string[];
 };
 
-export type BoardOptions = {
+export type BoardOptions = SafetyContext & {
   /** Drugs already given. Omitted with `priorLines` too, the history is unknown and every prerequisite is pending. */
   priorDrugs?: readonly string[];
   /** A legacy timeline may also report lifetime exposure in priorDrugs. Only the current primary can
    * satisfy a prerequisite. Null means no history is known for this primary, even after JSON replay. */
   priorDrugsForPrimary?: readonly string[] | null;
-  priorLines?: readonly PriorLine[];
   treatmentFreeInterval?: TreatmentFreeInterval | string;
-  atoms?: AtomicValues;
 };
 
 const tierIndex = (t: GradeTier): number => (t === "untested" ? GRADE_TIERS.length : GRADE_TIERS.indexOf(t));
@@ -803,7 +801,7 @@ function boardFor(
   const base = compareOptions(g, model, patient);
   // A prior-line rule needs lines; drugs alone are lines of unknown outcome, which meet only a rule asking for any.
   const lines: EvaluationContext["priorLines"] = opts.priorLines ?? (opts.priorDrugs ? opts.priorDrugs.map(drug => ({ drug, outcome: "ongoing" as const })) : undefined);
-  const context = { atoms: opts.atoms, priorLines: lines };
+  const context = { atoms: opts.atoms, priorLines: lines, safetyHolds: opts.safetyHolds };
   const evaluated = new Map(evaluateDecision(g, model, patient, context).map(o => [o.id, o]));
   const modelOptions = new Map(model.options.map(o => [o.id, o]));
   const alerts = withReproductiveBackbones(contraindicationAlertsFor(g, model, patient, [...evaluated.values()], context), modelOptions, patient);

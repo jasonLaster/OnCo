@@ -1,4 +1,6 @@
+import { labelSpecificSafetyAlerts, type LabelSpecificGateId } from "@/lib/reasoning/label-specific-safety";
 import {
+  BLEOMYCIN_BASIS, BLEOMYCIN_REVIEW, BLEOMYCIN_REVIEW_UNITS, CHECKPOINT_BASIS, CHECKPOINT_HOLD, checkpointReviewDetail, firstAtomTrigger,
   ANTHRACYCLINE_CUMULATIVE_ATOMS, CYP_CONFLICT_REVIEW, GENOTYPE_REVIEWS, backboneSeverity, homozygous28, isPenileTip,
 } from "@/lib/reasoning/safety-rules-compiled";
 import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, systemic, topicalDrugs } from "@/lib/reasoning/safety-fitness";
@@ -32,6 +34,7 @@ import type { Situation } from "@/lib/reasoning/situation";
 
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
+  | LabelSpecificGateId | "checkpoint-rechallenge" | "bleomycin-cumulative"
   | OrganGate
   | typeof GENOTYPE_REVIEWS[number]["gate"] | "comedication-conflict"
   | DdiGate
@@ -812,6 +815,22 @@ export function safetyTogglesFor(options: readonly SafetyOptionLite[], situation
 }
 
 export type SafetyAlertLite = { option: string; gate: SafetyGateLiteId; severity: SafetySeverityLite; dimension: string; drugs: string[]; deferredToModel: boolean; basis: string };
+/** Trial ineligibility cannot erase a prior checkpoint toxicity. Only mandatory exposure blocks the option. */
+export function checkpointRechallengeAlerts(
+  option: string, regimens: readonly (readonly string[])[], atoms: SafetyAtomsLite, checkpoint: readonly string[],
+) {
+  const trigger = firstAtomTrigger(CHECKPOINT_HOLD, atoms);
+  if (!trigger) return [];
+  const drugs = [...new Set(regimens.flat())].filter(d => checkpoint.includes(d));
+  if (!drugs.length) return [];
+  const mandatory = regimens.every(r => r.some(d => drugs.includes(d)));
+  const detail = checkpointReviewDetail(drugs, atoms);
+  return [{
+    option, ...trigger, drugs, gate: "checkpoint-rechallenge" as const, kind: "contraindication" as const,
+    severity: mandatory ? "hold" as const : "warning" as const, deferredToModel: false, detail, basis: `${detail} ${CHECKPOINT_BASIS}`,
+  }];
+}
+
 /** The timeline distinguishes simultaneous exposure from a list of possible alternatives.
  * Only its explicit conflict atom requires a hold. Screen every drug the option may give. */
 export function atomReviewAlerts(
@@ -820,6 +839,14 @@ export function atomReviewAlerts(
 ) {
   const drugs = [...new Set(regimens.flat())];
   const alerts = [];
+  const units = numLite(atoms, "priorBleomycinUnits");
+  if (units !== undefined && units > BLEOMYCIN_REVIEW_UNITS && drugs.includes("bleomycin")) {
+    alerts.push({
+      option, gate: "bleomycin-cumulative" as const, dimension: "priorBleomycinUnits" as const, values: [String(units)],
+      drugs: ["bleomycin"], severity: "warning" as const, kind: "contraindication" as const, deferredToModel: false,
+      basis: BLEOMYCIN_BASIS, detail: `Recorded cumulative bleomycin dose of ${units} units. ${BLEOMYCIN_REVIEW}`,
+    });
+  }
   for (const rule of GENOTYPE_REVIEWS) {
     const value = atoms[rule.atom];
     if (typeof value !== "string" || !rule.values.some(v => v === value) || !drugs.includes(rule.drug)) continue;
@@ -881,7 +908,10 @@ export function safetyAlertsLite(
     const open = evaluateEligibilityLite(branches, withoutIndeterminateLite(patient, branches), parents).eligibility !== "ineligible";
     // The assay gates read the option's evidence, not its drugs, and speak for a closed option too (patient-safety.ts).
     out.push(...assayAlertsLite(o, branches, open, patient, (d, v) => reads([branches], undefined, d, v), (d, v) => reads(allBranches, situation, d, v)));
+    const regimens = o.coAdministered?.length ? safetyRegimensLite(o) : [drugs];
+    if (atoms) out.push(...checkpointRechallengeAlerts(o.id, regimens, atoms, DRUG_LISTS_LITE.checkpoint));
     if (!open) continue;
+    out.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, patient));
     // A preoperative option for disease stated unresectable, where neither the option nor the model reads resectability.
     const resectability = patient.resectability;
     if (allInLite(resectability, UNRESECTABLE_LITE) && !reads(allBranches, situation, "resectability", resectability[0]) && preoperativeOnlyLite(branches)) {
@@ -917,7 +947,7 @@ export function safetyAlertsLite(
       out.push({ option: o.id, gate: gate.id, severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis });
     }
     if (organScreenLite.hasInputs(patient, atoms))
-      out.push(...organScreenLite.alerts(o.id, safetyRegimensLite(o), patient, atoms, out));
+      out.push(...organScreenLite.alerts(o.id, regimens, patient, atoms, out));
     if (active.length) {
       const expanded = o.coAdministered?.length ? [...new Set(safetyRegimensLite(o).flat())] : drugs;
       for (const gate of active) {
@@ -932,9 +962,9 @@ export function safetyAlertsLite(
         dimension: "pregnancyStatus", drugs: fields, deferredToModel: false, basis: RADIOTHERAPY_PREGNANCY_BASIS_LITE,
       });
     }
-    out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], safetyPatient, undefined, atoms?.pgpComedication));
+    out.push(...ddiWarnings(o.id, regimens, safetyPatient, undefined, atoms));
     if (atoms) {
-      out.push(...atomReviewAlerts(o.id, safetyRegimensLite(o), atoms, d => STATED_CYP3A4_LITE.some(g => g.match([d], setting))));
+      out.push(...atomReviewAlerts(o.id, regimens, atoms, d => STATED_CYP3A4_LITE.some(g => g.match([d], setting))));
       out.push(...measuredAlertsLite(o, patient, atoms));
     }
   }

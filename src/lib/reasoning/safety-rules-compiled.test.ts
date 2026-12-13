@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { LABEL_SPECIFIC_SAFETY_RULES } from "./label-specific-safety";
+import { buildReleaseManifestV2 } from "./proof-v2";
 import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
@@ -60,7 +62,7 @@ function liveSource(withBoard = true): SafetyRuleSource {
   return {
     ...(withBoard ? { board: {
       cytotoxic: CYTOTOXIC, platinums: PLATINUMS, anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS, renal: LABEL_RENAL_RULES,
-      anc: LABEL_ANC_FLOORS,
+      anc: LABEL_ANC_FLOORS, labels: LABEL_SPECIFIC_SAFETY_RULES,
     } } : {}),
     lists: {
       checkpoint: CHECKPOINT_INHIBITORS, anthracyclines: ANTHRACYCLINES, her2Directed: HER2_DIRECTED, lvefLabelled: CARDIAC_LVEF_LABELLED_DRUGS,
@@ -181,6 +183,7 @@ describe("compiled safety rules: the module is browser-safe", () => {
       const b = compileSafetyRulePack(liveSource(board), { includeBasisText: true });
       const wire = encodeSafetyPack(a);
       expect(digest(b)).toBe(digest(a));
+      if (board) expect(buildReleaseManifestV2(g, []).safetyRulePackSha256).toBe(digest(a));
       expect(digest(decodeSafetyPack(wire))).toBe(digest(a));
       expect(encodeSafetyPack(b)).toBe(wire);
       console.log("SAFETY-SHA256", { board, sha256: digest(a) });
@@ -189,6 +192,34 @@ describe("compiled safety rules: the module is browser-safe", () => {
 });
 
 describe("compiled safety rules: boundaries, exactly as each label words its cut", () => {
+  it("reviews cumulative bleomycin strictly above 400 units, including on a backbone", () => {
+    const option = opt([], { regimens: [["bleomycin"], ["cisplatin"]] });
+    const read = (priorBleomycinUnits: number) => run(option, {}, { priorBleomycinUnits });
+    expect(read(400)).toEqual([]);
+    expect(read(400.1)).toMatchObject([{
+      gate: "bleomycin-cumulative", severity: "warning", viaBackbone: true, drugs: ["bleomycin"],
+      requiredCheck: expect.stringMatching(/lung.*cumulative/i), sourceBasis: { citation: "dailymed:640602f9-a7df-46f0-a9b1-19c471008bee" },
+    }]);
+  });
+
+  it("keeps mandatory and optional label holds distinct and coalesces duplicate triggers", () => {
+    const atoms = { daysSinceMajorSurgery: 0, woundHealing: "unhealed", recentHaemoptysisMl: 2.5, recentHemoptysisMl: 5 };
+    const optional = opt([], { regimens: [["bevacizumab"], ["cisplatin"]] });
+    expect(brief(run(optional, {}, atoms))).toEqual(["bevacizumab-haemoptysis:warning:bevacizumab", "bevacizumab-surgery:warning:bevacizumab"]);
+    expect(brief(run(opt(["bevacizumab"]), {}, atoms))).toEqual(["bevacizumab-haemoptysis:hold:bevacizumab", "bevacizumab-surgery:hold:bevacizumab"]);
+    expect(run(opt(["bevacizumab"]), {}, { daysSinceMajorSurgery: 28, recentHemoptysisMl: 2.49 })).toEqual([]);
+  });
+
+  it("reports checkpoint history conflicts with the toxicity and never blocks for a conflict alone", () => {
+    const atoms = { checkpointHistoryConflict: "conflict", priorCheckpointMyocarditisGrade: 2, checkpointRechallengeHold: "hold" };
+    const option = opt(["nivolumab", "ipilimumab"]);
+    expect(run(option, {}, atoms)).toMatchObject([{
+      gate: "checkpoint-rechallenge", severity: "hold", drugs: ["nivolumab", "ipilimumab"],
+      requiredCheck: expect.stringMatching(/checkpoint rechallenge.*myocarditis.*conflict/i),
+    }]);
+    expect(run(option, {}, { checkpointHistoryConflict: "conflict", priorCheckpointMyocarditisGrade: 1 })).toEqual([]);
+  });
+
   it("creatinine clearance: strict below a 'less than' cut, inclusive at a 'to' or 'or lower' cut", () => {
     expect(crcl(["cisplatin"], 59)).toEqual(["cisplatin-renal:contraindicated:cisplatin"]);
     expect(crcl(["cisplatin"], 60)).toEqual([]);
@@ -628,7 +659,7 @@ describe("compiled safety rules: a page ships only its own rules", () => {
         name, models: rows.length, full, smallest: rows[0], median, largest: rows.at(-1), top5: rows.slice(-5).reverse(),
         under5k: rows.filter(r => r.bytes < 5 * 1024).length, rows,
       })}`);
-      expect(rows.length).toBeGreaterThanOrEqual(73);
+      expect(rows.length).toBeGreaterThanOrEqual(74);
       for (const r of rows) {
         expect(r.bytes, r.model).toBeLessThan(5 * 1024);
         expect(r.bytes, r.model).toBeLessThan(full);

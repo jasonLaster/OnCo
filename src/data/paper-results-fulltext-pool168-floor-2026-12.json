@@ -1,0 +1,231 @@
+{
+  "35688173": [
+    {
+      "id": "p168-renal-os",
+      "kind": "landmark-rate",
+      "cohort": "cm9er-itt",
+      "population": "CheckMate 9ER participants with untreated advanced clear-cell renal cell carcinoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.9,
+        "unit": "months"
+      },
+      "nEvents": 271,
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "percent": 70,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 65,
+            "upper": 75
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 60,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 55,
+            "upper": 66
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10305087/",
+        "location": "Results",
+        "text": "With extended median follow-up for overall survival of 32·9 months, a total of 271 events occurred, and nivolumab plus cabozantinib demonstrated a 30% reduction in the risk of death versus sunitinib (HR 0·70 [95% CI 0·55–0·90]). Median overall survival was 37·7 months (95% CI 35·5–not estimable) with nivolumab plus cabozantinib versus 34·3 months (95% CI 29·0–not estimable) with sunitinib; 24-month overall survival was 10 percentage points higher with nivolumab plus cabozantinib versus sunitinib (70% [95% CI, 65–75] vs 60% [95% CI, 55–66]), respectively; figure 2A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Overall survival was defined as the time between the date of randomisation and the date of death due to any cause."
+      }
+    },
+    {
+      "id": "p168-renal-pfs",
+      "kind": "landmark-rate",
+      "cohort": "cm9er-itt",
+      "population": "CheckMate 9ER participants with untreated advanced clear-cell renal cell carcinoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "percent": 39.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 33.9,
+            "upper": 45.1
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 20.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16,
+            "upper": 26.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10305087/",
+        "location": "Results",
+        "text": "Median progression-free survival was 16·6 months (95% CI 12·8–19·8) with nivolumab plus cabozantinib versus 8·3 months (95% CI 7·0–9·7) with sunitinib; 24-month progression-free survival was 39·5% (95% CI 33·9–45·1) versus 20·9% (95% CI 16·0–26·3), respectively (figure 2B)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Progression-free survival was defined as the time between the date of randomisation and the first date of documented progression, or death due to any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p168-renal-imdc",
+      "kind": "effect-modification-claim",
+      "cohort": "cm9er-itt",
+      "population": "CheckMate 9ER participants with untreated advanced clear-cell renal cell carcinoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Nivolumab plus cabozantinib versus sunitinib",
+      "modifier": "IMDC prognostic risk",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Favourable",
+        "Intermediate",
+        "Poor"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Appendix pages 20 and 24–25",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10305087/",
+        "location": "Results",
+        "text": "Progression-free survival benefit generally favoured nivolumab plus cabozantinib over sunitinib regardless of the stratification categories of geographic region, tumour PD-L1 expression, and IMDC prognostic risk category (appendix p 20, p 24–25)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Patients were stratified according to IMDC prognostic risk score (0 [favourable] vs 1 or 2 [intermediate] vs 3 to 6 [poor]), geographic region (United States, Canada, and Europe vs the rest of the world), and tumour PD-L1 expression (≥1% vs <1% or indeterminate)."
+      }
+    },
+    {
+      "id": "p168-renal-response",
+      "kind": "observed-proportion",
+      "cohort": "cm9er-itt",
+      "population": "CheckMate 9ER participants with untreated advanced clear-cell renal cell carcinoma",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Blinded independent central review at extended follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "numerator": 180,
+          "denominator": 323
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 93,
+          "denominator": 328
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10305087/",
+        "location": "Results",
+        "text": "Confirmed objective response was higher in the nivolumab plus cabozantinib group than in the sunitinib group (180 [56%] of 323 vs 93 [28%] of 328)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Other secondary endpoints were objective response per BICR (including time to and duration of response), safety and tolerability (including treatment-related adverse events and adverse events leading to discontinuation)."
+      }
+    },
+    {
+      "id": "p168-renal-severe",
+      "kind": "observed-proportion",
+      "cohort": "p168-renal-treated",
+      "population": "CheckMate 9ER participants who received study treatment",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "assessment": "Extended follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "numerator": 208,
+          "denominator": 320
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 172,
+          "denominator": 320
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10305087/",
+        "location": "Results",
+        "text": "Grade 3–4 treatment-related adverse events occurred in 208 (65%) of 320 patients with nivolumab plus cabozantinib versus 172 (54%) of 320 patients with sunitinib, a nominal respective increase from the primary analysis (table 3, appendix p 33)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 320 patients in the nivolumab plus cabozantinib group and 320 patients in the sunitinib group received the assigned treatment and were included in the safety analysis (all treated patients)."
+      }
+    },
+    {
+      "id": "p168-renal-stop",
+      "kind": "observed-proportion",
+      "cohort": "p168-renal-treated",
+      "population": "CheckMate 9ER participants who received study treatment",
+      "endpoint": "Discontinuation of any trial drug due to treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "assessment": "Extended follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "numerator": 87,
+          "denominator": 320
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 33,
+          "denominator": 320
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10305087/",
+        "location": "Results",
+        "text": "Treatment-related adverse events of any grade led to discontinuation of either trial drug in 87 (27%) of 320 patients in the nivolumab plus cabozantinib group (34 [11%] discontinued nivolumab only; 29 [9%] discontinued cabozantinib only; 20 [6%] discontinued both nivolumab and cabozantinib simultaneously; and 4 [1%] discontinued both nivolumab and cabozantinib sequentially) and 33 (10%) of 320 in the sunitinib group (appendix p 14)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 320 patients in the nivolumab plus cabozantinib group and 320 patients in the sunitinib group received the assigned treatment and were included in the safety analysis (all treated patients)."
+      }
+    }
+  ]
+}

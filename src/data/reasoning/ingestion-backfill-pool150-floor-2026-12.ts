@@ -1,10 +1,10 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import batch from "../paper-results-fulltext-pool150-floor-2026-12.json";
 import { bev } from "./glioblastoma-mgmt/bindings";
 import { INITIAL } from "./glioblastoma-mgmt/situations";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { definePool, intervalSpansOne, type PoolRow } from "./ingestion-pool";
 import { arms as ovarian } from "./ovarian-recurrent/bindings";
 import { parpNaive, parpNaiveHrd } from "./ovarian-recurrent/situations";
 import { FIRST_LINE, FIRST_LINE_FAVORABLE, FIRST_LINE_INTERMEDIATE_POOR } from "./rcc-treatment/situations";
@@ -157,62 +157,29 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["cm901-stop-severe", "cm901", stop, "bladderSafety"],
 ];
 
-const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
-  .flatMap(r => "id" in r && r.id?.startsWith("p150-") && "endpointType" in r ? [[r.id, r] as const] : []));
+const descriptive = (r: PoolRow) => r.kind === "observed-proportion" || r.kind === "reported-percentage";
 
-for (const [key, design, endpoint, limitation, reading] of readings) {
-  const result = "p150-" + key;
-  const r = results.get(result);
-  if (!r) throw new Error("Missing Pool 150 result " + result);
-  const { slice, population, comparatorKind, ...contrast }: Design = designs[design];
-  const extra = additions[slice];
-  extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
-
-  const limit = limits[limitation];
-  const applicability: Record<string, string> = {};
-  if (r.analysis === "exploratory") applicability.analysis = limit;
-  if (r.maturity?.final === false) applicability.immature = limit;
-  if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
-    applicability.imprecise = limit;
-  }
-
-  let statement = reading;
-  if (!statement) {
-    if (r.kind !== "reported-percentage" && r.kind !== "observed-proportion") throw new Error("Missing Pool 150 statement " + result);
-    const values = r.kind === "observed-proportion"
-      ? r.groups.map(g => g.numerator + " of " + g.denominator + " with " + g.group)
-      : r.groups.map(g => g.percent + "% with " + g.group);
-    statement = r.endpoint + " (" + r.assessment.toLowerCase() + ") — " + values.join(" and ") + ".";
-  }
-
-  const id = result + "-claim";
-  const safety = r.endpointType === "safety";
-  const descriptive = r.kind === "reported-percentage" || r.kind === "observed-proportion";
-  extra.claims.push({
-    id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: r.timeOrigin },
-    kind: safety ? "safety" : descriptive ? "rate" : "effect",
-    evidence: [{
-      result, direction: "supports", applicability,
-      inference: safety ? "observational-comparison" : descriptive ? "rate-description"
-        : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
-    }],
-  });
-  extra.defeaters.push({
-    id: id + "-limit", target: { claim: id }, basis: { result },
-    kind: "undercutting", status: "residual", statement: limit,
-  });
-  results.delete(result);
-}
-if (results.size) throw new Error("Missing Pool 150 readings for " + [...results.keys()].join(", "));
-
-export function appendPool150(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {
-  const extra = additions[name];
-  if (!extra) return;
-  Object.assign(slice, {
-    cohorts: [...slice.cohorts, ...extra.cohorts],
-    bindings: [...slice.bindings, ...extra.bindings],
-    claims: [...slice.claims, ...extra.claims],
-    defeaters: [...slice.defeaters, ...extra.defeaters],
-  });
-}
+export const pool150 = definePool({
+  pool: 150, results: batch, prefix: "p150-", additions, designs, limits, readings, complete: true,
+  rules: {
+    applicability(r, { limit }) {
+      const notes: Record<string, string> = {};
+      if (r.analysis === "exploratory") notes.analysis = limit;
+      if (r.maturity?.final === false) notes.immature = limit;
+      if (r.subgroup && !r.subgroup.prespecified) notes.subgroup = limit;
+      if (intervalSpansOne(r)) notes.imprecise = limit;
+      return notes;
+    },
+    kind: r => r.endpointType === "safety" ? "safety" : descriptive(r) ? "rate" : "effect",
+    inference: r => r.endpointType === "safety" ? "observational-comparison" : descriptive(r) ? "rate-description"
+      : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
+    describe(r) {
+      if (r.kind === "observed-proportion") {
+        return r.endpoint + " (" + r.assessment.toLowerCase() + ") — " + r.groups.map(g => g.numerator + " of " + g.denominator + " with " + g.group).join(" and ") + ".";
+      }
+      if (r.kind === "reported-percentage") {
+        return r.endpoint + " (" + r.assessment.toLowerCase() + ") — " + r.groups.map(g => g.percent + "% with " + g.group).join(" and ") + ".";
+      }
+    },
+  },
+});

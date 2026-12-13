@@ -1,6 +1,5 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import batch from "../paper-results-fulltext-pool161-heme-2026-12.json";
 import { arms as all } from "./all-treatment/bindings";
 import { arms as aml } from "./aml-mds-treatment/bindings";
@@ -9,6 +8,7 @@ import { arms as cll } from "./cll-treatment/bindings";
 import { olderFirst, olderUnmutatedFirst } from "./cll-treatment/situations";
 import { POLARIX_POP } from "./dlbcl-treatment/situations";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { definePool } from "./ingestion-pool";
 
 // NCBI PMC author manuscripts, SHA-256 of the efetch JATS responses.
 // PMC5754190 b43b9098df669e49d639f2d07bcfc0bb01c58a7f971881bc13432bdf33eaa81c
@@ -123,47 +123,6 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p161-et-mono-infection", "mono", "adverse-event", "etAe", "Grade 3 or higher infection occurred in 14% with acalabrutinib alone and 8% with obinutuzumab plus chlorambucil."],
 ];
 
-const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
-  .flatMap(r => "id" in r && r.id && "endpointType" in r ? [[r.id, r] as const] : []));
-
-for (const [result, route, endpoint, limitation, statement] of readings) {
-  const r = results.get(result);
-  if (!r) throw new Error("Missing Pool 161 result " + result);
-  const { slice, population, comparatorKind, ...contrast }: Design = designs[route];
-  const extra = additions[slice];
-  const limit = limits[limitation];
-  const safety = r.endpointType === "safety";
-  const applicability: Record<string, string> = {};
-  if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
-  if (r.analysis === "exploratory" || r.analysis === "post-hoc") applicability.analysis = limit;
-  if (r.analysis === "interim" || r.maturity?.final === false) applicability.immature = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
-    applicability.imprecise = limit;
-  }
-
-  extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
-  const id = result + "-claim";
-  extra.claims.push({
-    id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: r.timeOrigin },
-    kind: safety ? "safety" : "effect",
-    evidence: [{
-      result, direction: "supports", applicability,
-      inference: safety ? "rate-description" : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
-    }],
-  });
-  extra.defeaters.push({
-    id: id + "-limit", target: { claim: id }, basis: { result },
-    kind: "undercutting", status: "residual", statement: limit,
-  });
-}
-
-export function appendPool161(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {
-  const extra = additions[name];
-  if (!extra) return;
-  Object.assign(slice, {
-    cohorts: [...slice.cohorts, ...extra.cohorts],
-    bindings: [...slice.bindings, ...extra.bindings],
-    claims: [...slice.claims, ...extra.claims],
-    defeaters: [...slice.defeaters, ...extra.defeaters],
-  });
-}
+export const pool161 = definePool({
+  pool: 161, results: batch, additions, designs, limits, readings,
+});

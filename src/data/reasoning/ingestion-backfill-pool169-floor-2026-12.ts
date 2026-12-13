@@ -2,6 +2,7 @@ import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import batch from "../paper-results-fulltext-pool169-floor-2026-12.json";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import type { IngestionPool } from "./ingestion-pool";
 import { arms as ocular } from "./uveal-melanoma/bindings";
 
 // NCBI PMC efetch JATS, SHA-256 before parsing.
@@ -79,3 +80,5 @@ export function appendPool169(name: string, slice: { [K in keyof SliceAddition]:
     defeaters: [...slice.defeaters, ...extra.defeaters],
   });
 }
+
+export const pool169: IngestionPool = { results: batch, append: appendPool169 };

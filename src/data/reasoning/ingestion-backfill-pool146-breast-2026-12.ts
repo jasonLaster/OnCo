@@ -1,8 +1,8 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import batch from "../paper-results-fulltext-pool146-breast-2026-12.json";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { definePool, intervalSpansOne, type PoolRow } from "./ingestion-pool";
 import { first } from "./metastatic-tnbc/situations";
 
 // NCBI PMC efetch JATS, SHA-256 before parsing. TAILORx clocks for the
@@ -73,50 +73,21 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p146-lotus-severe", "lotus", ae, "lotusSafety", "Grade 3 or worse adverse events occurred in 33 of 61 women receiving ipatasertib and 26 of 62 receiving placebo alongside paclitaxel."],
 ];
 
-const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
-  .flatMap(r => "id" in r && r.id && "endpointType" in r ? [[r.id, r] as const] : []));
+const descriptive = (r: PoolRow) => r.kind === "observed-proportion" || r.kind === "reported-percentage";
 
-for (const [result, route, endpoint, limitation, statement] of readings) {
-  const r = results.get(result);
-  if (!r) throw new Error("Missing Pool 146 result " + result);
-  const { slice, population, comparatorKind, ...contrast }: Design = designs[route];
-  const extra = additions[slice];
-  extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
-
-  const limit = limits[limitation];
-  const applicability: Record<string, string> = {};
-  if (r.analysis === "interim" || r.maturity?.final === false) applicability.immature = limit;
-  if (r.analysis === "exploratory") applicability.analysis = limit;
-  if (result === "p146-soft-os" || result === "p146-aph-node-pos") applicability.superseded = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
-    applicability.imprecise = limit;
-  }
-
-  const id = result + "-claim";
-  const modifier = r.kind === "effect-modification-claim";
-  const descriptive = r.kind === "observed-proportion" || r.kind === "reported-percentage";
-  extra.claims.push({
-    id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: r.timeOrigin },
-    kind: r.endpointType === "safety" ? "safety" : descriptive ? "rate" : modifier ? "translation" : "effect",
-    evidence: [{
-      result, direction: "supports", applicability,
-      inference: r.groupBasis === "received-treatment" ? "observational-comparison" : descriptive ? "rate-description"
-        : r.subgroup || modifier || r.kind === "interaction-test" ? "randomized-subgroup" : "randomized-comparison",
-    }],
-  });
-  extra.defeaters.push({
-    id: id + "-limit", target: { claim: id }, basis: { result },
-    kind: "undercutting", status: "residual", statement: limit,
-  });
-}
-
-export function appendPool146(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {
-  const extra = additions[name];
-  if (!extra) return;
-  Object.assign(slice, {
-    cohorts: [...slice.cohorts, ...extra.cohorts],
-    bindings: [...slice.bindings, ...extra.bindings],
-    claims: [...slice.claims, ...extra.claims],
-    defeaters: [...slice.defeaters, ...extra.defeaters],
-  });
-}
+export const pool146 = definePool({
+  pool: 146, results: batch, additions, designs, limits, readings,
+  rules: {
+    applicability(r, { limit, result }) {
+      const notes: Record<string, string> = {};
+      if (r.analysis === "interim" || r.maturity?.final === false) notes.immature = limit;
+      if (r.analysis === "exploratory") notes.analysis = limit;
+      if (result === "p146-soft-os" || result === "p146-aph-node-pos") notes.superseded = limit;
+      if (intervalSpansOne(r)) notes.imprecise = limit;
+      return notes;
+    },
+    kind: r => r.endpointType === "safety" ? "safety" : descriptive(r) ? "rate" : r.kind === "effect-modification-claim" ? "translation" : "effect",
+    inference: r => r.groupBasis === "received-treatment" ? "observational-comparison" : descriptive(r) ? "rate-description"
+      : r.subgroup || r.kind === "effect-modification-claim" || r.kind === "interaction-test" ? "randomized-subgroup" : "randomized-comparison",
+  },
+});

@@ -138,8 +138,9 @@ latest-cut view read. Do not keep the earlier cut as a second evidence line on t
 such line into an undermining "superseded" doubt (`src/lib/reasoning/argument.ts`), which muddies the grade and the
 real-world eval, and `gates.test.ts` refuses a claim that rests only on superseded cuts.
 
-Add the results to a dated additive file such as `src/data/paper-results-backfill-2026-12.json` and register it in
-`src/data/paper-results.ts`. Where the result already exists in an older file, give that result its id and fields in
+Add the results to a dated additive file such as `src/data/paper-results-fulltext-pool171-gi-2026-12.json`. A pool
+registers it with its wiring (stage 4), in `src/data/reasoning/ingestion-pools.ts`; any other additive file is
+registered in `src/data/paper-results.ts`. Where the result already exists in an older file, give that result its id and fields in
 place rather than writing a second copy. Run `npx tsx scripts/reasoning/check-results.ts <file>` until it is clean.
 
 ### 4. Wire it into the graph, and say what is not known
@@ -147,9 +148,33 @@ place rather than writing a second copy. Run `npx tsx scripts/reasoning/check-re
 A result that no claim cites changes no page. For each paper: bind each citable result to a typed situation and
 endpoint, cite it from a claim, and write a defeater wherever the paper itself, or the way it was analysed, limits
 what the claim can say (a post hoc analysis, no alpha assigned, an interim cut, a small adaptive arm, a nested
-population). The additions go in a dated module such as `src/data/reasoning/ingestion-backfill-2026-12.ts`, which
-`src/data/reasoning/index.ts` appends to the slice it names, so a backfill never rewrites a slice's hand-built
-claims. `npx tsx scripts/reasoning/lint.ts` lists what each claim still owes (applicability notes for every gap
+population). The additions go in their own dated module, appended to the slice they name, so a backfill never
+rewrites a slice's hand-built claims.
+
+A full-text pool is a module of data and one call, `src/data/reasoning/ingestion-backfill-pool<N>-<area>-<date>.ts`:
+
+- `additions`: per slice, the cohorts the pool adds (`bindings`, `claims` and `defeaters` start empty);
+- `designs`: per contrast, `{ slice, population, intervention, comparator, comparatorKind, regimen }` (`PoolDesign`);
+- `limits`: the limitation of each kind of reading, in plain words;
+- `readings`: one tuple per result row, `[result, design, endpoint, limit, statement]`;
+- `export const pool<N> = definePool({ pool: <N>, results: batch, additions, designs, limits, readings })`, with
+  `prefix` when the readings leave off `p<N>-`, `complete: true` to fail on any `p<N>-` row left unread, and
+  `rules` where the pool reads its rows differently from `DEFAULT_RULES`.
+
+`definePool` (`src/data/reasoning/ingestion-pool.ts`) writes the binding, the claim and the `-limit` defeater for each
+reading. Its `DEFAULT_RULES` make safety rows safety claims described by rate, every other row a randomised (or
+subgroup) effect, and add a note for an unplanned subgroup, an exploratory or post hoc analysis, an interim or
+immature result and a hazard ratio whose interval spans 1. A pool with descriptive rates, single-arm rows, prognostic
+associations or effect modifiers overrides `kind`, `inference` or `applicability`; one with uncontrolled rows sets
+`uncontrolled` so their defeater is open and says so. Override the rule; do not copy the loop. Then register the pool
+with one line appended to `src/data/reasoning/ingestion-pools.ts`, which feeds both `paper-results.ts` (its results)
+and `index.ts` (its records). Edit neither of those two files for a pool: every parallel round conflicted on them.
+
+A pool module may not read `paperResults` when it is imported, because `paper-results.ts` imports the registry;
+`definePool` reads them only when `index.ts` first appends the pool. Older pools wire themselves in `index.ts` and
+list their results in `paper-results.ts`; leave them where they are, since order can change what a slice holds.
+`npx tsx scripts/reasoning/ingestion-identity.ts` fingerprints the built graph and results: a change to the
+generator or to the registration must leave every line identical at base and head. `npx tsx scripts/reasoning/lint.ts` lists what each claim still owes (applicability notes for every gap
 between the claim's population and the result's); the target is "0 owed". A dimension the situation vocabulary
 cannot express (a PD-L1 score below 1, for one) is a reason to leave a result unbound, not to bend the binding.
 

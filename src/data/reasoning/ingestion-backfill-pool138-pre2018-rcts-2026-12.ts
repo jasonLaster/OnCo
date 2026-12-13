@@ -1,8 +1,8 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import batch from "../paper-results-fulltext-pool138-pre2018-rcts-2026-12.json";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { definePool, intervalSpansOne } from "./ingestion-pool";
 import { advanced } from "./metastatic-hrpos/situations";
 import { MCRPC } from "./metastatic-prostate/situations";
 
@@ -157,51 +157,20 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p138-hera-secondary-cardiac", "hera", "cardiac-event", "cardiac", "A confirmed decline in heart function with mild or no symptoms occurred in 4.4% with one year of trastuzumab and 0.9% with observation."],
 ];
 
-const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
-  .flatMap(r => "id" in r && r.id && "endpointType" in r ? [[r.id, r] as const] : []));
-
-for (const [result, route, endpoint, limitation, reading] of readings) {
-  const r = results.get(result);
-  if (!r) throw new Error("Missing Pool 138 result " + result);
-  const { slice, population, comparatorKind, ...contrast }: Design = designs[route];
-  const extra = additions[slice];
-  extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
-
-  const limit = limits[limitation];
-  const applicability: Record<string, string> = {};
-  if (r.maturity?.final === false) applicability.immature = limit;
-  if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
-    applicability.imprecise = limit;
-  }
-
-  const safety = r.endpointType === "safety";
-  const rate = r.kind === "reported-percentage";
-  const statement = reading ?? (rate ? r.endpoint + " — " + r.groups.map(g => g.group + " (" + g.percent + "%)").join(" and ") + "." : undefined);
-  if (!statement) throw new Error("Missing Pool 138 reading " + result);
-  const id = result + "-claim";
-  extra.claims.push({
-    id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: r.timeOrigin },
-    kind: safety ? "safety" : rate ? "rate" : "effect",
-    evidence: [{
-      result, direction: "supports", applicability,
-      inference: safety ? "observational-comparison" : rate ? "rate-description"
-        : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
-    }],
-  });
-  extra.defeaters.push({
-    id: id + "-limit", target: { claim: id }, basis: { result },
-    kind: "undercutting", status: "residual", statement: limit,
-  });
-}
-
-export function appendPool138(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {
-  const extra = additions[name];
-  if (!extra) return;
-  Object.assign(slice, {
-    cohorts: [...slice.cohorts, ...extra.cohorts],
-    bindings: [...slice.bindings, ...extra.bindings],
-    claims: [...slice.claims, ...extra.claims],
-    defeaters: [...slice.defeaters, ...extra.defeaters],
-  });
-}
+export const pool138 = definePool({
+  pool: 138, results: batch, additions, designs, limits, readings,
+  rules: {
+    applicability(r, { limit }) {
+      const notes: Record<string, string> = {};
+      if (r.maturity?.final === false) notes.immature = limit;
+      if (r.subgroup && !r.subgroup.prespecified) notes.subgroup = limit;
+      if (intervalSpansOne(r)) notes.imprecise = limit;
+      return notes;
+    },
+    kind: r => r.endpointType === "safety" ? "safety" : r.kind === "reported-percentage" ? "rate" : "effect",
+    inference: r => r.endpointType === "safety" ? "observational-comparison" : r.kind === "reported-percentage" ? "rate-description"
+      : r.subgroup ? "randomized-subgroup" : "randomized-comparison",
+    describe: r => r.kind === "reported-percentage"
+      ? r.endpoint + " — " + r.groups.map(g => g.group + " (" + g.percent + "%)").join(" and ") + "." : undefined,
+  },
+});

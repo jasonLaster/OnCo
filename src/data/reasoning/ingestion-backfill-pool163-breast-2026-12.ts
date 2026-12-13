@@ -1,10 +1,10 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import batch from "../paper-results-fulltext-pool163-breast-2026-12.json";
 import { goserelin } from "./breast-survivorship/bindings";
 import { COHORT_2_READER, NODE_POSITIVE } from "./hr-positive-cdk46/situations";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { definePool, intervalSpansOne, type PoolRow } from "./ingestion-pool";
 import { STAGE_II_III_TNBC } from "./tnbc-residual/situations";
 
 // NCBI PMC efetch JATS, SHA-256 before parsing. NCT00021255 also confirms
@@ -115,50 +115,23 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["me-severe", "me", ae, "meSafety", "Grade 3 or worse adverse events occurred in 1393 of 2791 participants with abemaciclib plus endocrine therapy and 472 of 2800 with endocrine therapy alone."],
 ];
 
-const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
-  .flatMap(r => "id" in r && r.id && "endpointType" in r ? [[r.id, r] as const] : []));
+const associated = (r: PoolRow) => r.groupBasis === "observed-outcome" || r.groupBasis === "measured-characteristic";
 
-for (const [key, route, endpoint, limitation, statement] of readings) {
-  const result = "p163-" + key;
-  const r = results.get(result);
-  if (!r) throw new Error("Missing Pool 163 result " + result);
-  const { slice, population, comparatorKind, ...contrast }: Design = designs[route];
-  const extra = additions[slice];
-  const limit = limits[limitation];
-  const applicability: Record<string, string> = {};
-  if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
-  if (r.subgroup?.formedAt === "after-randomization" && r.groupBasis === "assigned-treatment") applicability["post-randomization"] = limit;
-  if (r.analysis === "exploratory" || r.analysis === "post-hoc") applicability.analysis = limit;
-  if (r.maturity?.final === false) applicability.immature = limit;
-  if (r.kind === "relative-effect" && r.confidenceInterval && r.confidenceInterval.lower < 1 && r.confidenceInterval.upper > 1) {
-    applicability.imprecise = limit;
-  }
-  const association = r.groupBasis === "observed-outcome" || r.groupBasis === "measured-characteristic";
-  const subgroup = r.subgroup || r.kind === "interaction-test" || r.kind === "effect-modification-claim";
-  const safety = r.endpointType === "safety";
-  const id = result + "-claim";
-  extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
-  extra.claims.push({
-    id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: r.timeOrigin },
-    kind: association ? "prognosis" : safety ? "safety" : r.kind === "effect-modification-claim" ? "translation" : "effect",
-    evidence: [{
-      result, direction: "supports", applicability,
-      inference: association ? "prognostic-association" : safety ? "rate-description" : subgroup ? "randomized-subgroup" : "randomized-comparison",
-    }],
-  });
-  extra.defeaters.push({
-    id: id + "-limit", target: { claim: id }, basis: { result },
-    kind: "undercutting", status: "residual", statement: limit,
-  });
-}
-
-export function appendPool163(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {
-  const extra = additions[name];
-  if (!extra) return;
-  Object.assign(slice, {
-    cohorts: [...slice.cohorts, ...extra.cohorts],
-    bindings: [...slice.bindings, ...extra.bindings],
-    claims: [...slice.claims, ...extra.claims],
-    defeaters: [...slice.defeaters, ...extra.defeaters],
-  });
-}
+export const pool163 = definePool({
+  pool: 163, results: batch, prefix: "p163-", additions, designs, limits, readings,
+  rules: {
+    applicability(r, { limit }) {
+      const notes: Record<string, string> = {};
+      if (r.subgroup && !r.subgroup.prespecified) notes.subgroup = limit;
+      if (r.subgroup?.formedAt === "after-randomization" && r.groupBasis === "assigned-treatment") notes["post-randomization"] = limit;
+      if (r.analysis === "exploratory" || r.analysis === "post-hoc") notes.analysis = limit;
+      if (r.maturity?.final === false) notes.immature = limit;
+      if (intervalSpansOne(r)) notes.imprecise = limit;
+      return notes;
+    },
+    kind: r => associated(r) ? "prognosis" : r.endpointType === "safety" ? "safety"
+      : r.kind === "effect-modification-claim" ? "translation" : "effect",
+    inference: r => associated(r) ? "prognostic-association" : r.endpointType === "safety" ? "rate-description"
+      : r.subgroup || r.kind === "interaction-test" || r.kind === "effect-modification-claim" ? "randomized-subgroup" : "randomized-comparison",
+  },
+});

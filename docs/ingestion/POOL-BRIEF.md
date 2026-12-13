@@ -9,7 +9,10 @@ you. Three rules decide most of the cost of a pool:
 1. Read papers only through `scripts/reasoning/fulltext-digest.ts` (`--pmid`, `--grep`, `--section`, `--table`,
    `--check`). Never print raw XML, a whole JSON data file or a whole source file into your context: everything you
    read is re-sent on every later step. Use `rg -n` with a narrow pattern, or `sed -n` on a known range.
-2. Copy the wiring from the newest `src/data/reasoning/ingestion-backfill-pool*.ts` once; do not read several.
+2. Write the pool as data plus one `definePool` call (`src/data/reasoning/ingestion-pool.ts`; docs/INGESTION-WORKFLOW.md,
+   stage 4) and register it with one line appended to `src/data/reasoning/ingestion-pools.ts`. Never copy another
+   pool's loop, and do not edit `paper-results.ts` or `reasoning/index.ts` for the pool. Read one migrated pool
+   (`rg -l definePool src/data/reasoning`) for the shape, once.
 3. Run `--check` on every span before writing it. A result quotes the paper it is keyed under.
 
 Gates, on Modal (onco-modal-runner skill), two batches at most. Script names are exact:

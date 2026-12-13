@@ -1,8 +1,8 @@
 import type { Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
-import { paperResults } from "../paper-results";
 import batch from "../paper-results-fulltext-pool126-heme-2026-12.json";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { definePool, type PoolRow } from "./ingestion-pool";
 import { arms as cml } from "./cml-treatment/bindings";
 import { arms as hodgkin } from "./hodgkin-lymphoma/bindings";
 import { arms as tcell } from "./t-cell-lymphoma/bindings";
@@ -135,49 +135,22 @@ const readings: [string, keyof typeof designs, Endpoint, keyof typeof limits, st
   ["p126-swog-alt", "swog", "adverse-event", "enzyme", "Alanine aminotransferase increased in 33% with nivolumab plus AVD and 42% with brentuximab vedotin plus AVD."],
 ];
 
-const results = new Map(Object.keys(batch).flatMap(pmid => paperResults[pmid])
-  .flatMap(r => "id" in r && r.id && "endpointType" in r ? [[r.id, r] as const] : []));
+const randomized = (r: PoolRow) => r.groupBasis !== "single-group" && r.endpointType !== "safety"
+  && (r.kind === "relative-effect" || r.kind === "landmark-rate" || r.kind === "median-time-to-event"
+    || r.kind === "effect-modification-claim");
 
-for (const [result, route, endpoint, limitation, statement] of readings) {
-  const r = results.get(result);
-  if (!r) throw new Error("Missing Pool 126 result " + result);
-  const { slice, population, comparatorKind, ...contrast }: Design = designs[route];
-  const extra = additions[slice];
-  extra.bindings.push({ result, population, endpoint, comparatorKind, ...contrast });
-
-  const id = result + "-claim";
-  const limit = limits[limitation];
-  const single = r.groupBasis === "single-group";
-  const randomized = !single && r.endpointType !== "safety"
-    && (r.kind === "relative-effect" || r.kind === "landmark-rate" || r.kind === "median-time-to-event"
-      || r.kind === "effect-modification-claim");
-  const applicability: Record<string, string> = {};
-  if (r.subgroup && !r.subgroup.prespecified) applicability.subgroup = limit;
-  if (r.analysis === "interim" || r.maturity?.final === false) applicability.immature = limit;
-
-  extra.claims.push({
-    id, statement, situation: population, ...contrast, outcome: { endpoint, timeOrigin: r.timeOrigin },
-    kind: r.endpointType === "safety" ? "safety" : randomized ? "effect" : "rate",
-    evidence: [{
-      result, direction: "supports", applicability,
-      inference: single ? "single-arm" : randomized ? (r.subgroup || r.kind === "effect-modification-claim" ? "randomized-subgroup" : "randomized-comparison")
-        : "rate-description",
-    }],
-  });
-  extra.defeaters.push({
-    id: id + (single ? "-no-control" : "-limit"), target: { claim: id }, basis: { result },
-    kind: "undercutting", status: single ? "open" : "residual",
-    statement: single ? "This analysis has no control group. " + limit : limit,
-  });
-}
-
-export function appendPool126(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {
-  const extra = additions[name];
-  if (!extra) return;
-  Object.assign(slice, {
-    cohorts: [...slice.cohorts, ...extra.cohorts],
-    bindings: [...slice.bindings, ...extra.bindings],
-    claims: [...slice.claims, ...extra.claims],
-    defeaters: [...slice.defeaters, ...extra.defeaters],
-  });
-}
+export const pool126 = definePool({
+  pool: 126, results: batch, additions, designs, limits, readings,
+  rules: {
+    applicability(r, { limit }) {
+      const notes: Record<string, string> = {};
+      if (r.subgroup && !r.subgroup.prespecified) notes.subgroup = limit;
+      if (r.analysis === "interim" || r.maturity?.final === false) notes.immature = limit;
+      return notes;
+    },
+    kind: r => r.endpointType === "safety" ? "safety" : randomized(r) ? "effect" : "rate",
+    inference: r => r.groupBasis === "single-group" ? "single-arm" : randomized(r)
+      ? (r.subgroup || r.kind === "effect-modification-claim" ? "randomized-subgroup" : "randomized-comparison") : "rate-description",
+    uncontrolled: { when: r => r.groupBasis === "single-group", note: "This analysis has no control group. " },
+  },
+});

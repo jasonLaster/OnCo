@@ -53,12 +53,18 @@ thing it can ship.
 4. **Extract down the checklist**: primary efficacy with interval and test; overall survival and its maturity;
    grade 3 or higher harms and discontinuations; subgroups and any interaction test; `timeOrigin` (write
    `not-stated` when the paper does not say); cohorts with sample sizes; supersession of an earlier cut.
-   Every result needs a verbatim `source.text`. Put the results in a dated file `src/data/paper-results-backfill-<yyyy>-<mm>.json`
-   registered in `src/data/paper-results.ts`.
+   Every result needs a verbatim `source.text`. Put the results in a dated file, `src/data/paper-results-fulltext-pool<N>-<area>-<yyyy>-<mm>.json`
+   for a pool; the pool's registry line (step 6) registers it.
 5. **Add the paper record** if the corpus has none, in a dated `src/data/papers-*.ts` file registered in
    `src/data/index.ts`: DOI, PMID, trial, registration, `studyRole`, and a caveat that says only what the paper says.
-6. **Wire it.** Cohorts, bindings, claims and defeaters in a dated module under `src/data/reasoning/`, appended to
-   its slice in `src/data/reasoning/index.ts`. Write a defeater wherever the analysis limits the claim.
+6. **Wire it.** A pool module under `src/data/reasoning/` is data plus one call: `additions` (cohorts per slice),
+   `designs`, `limits`, `readings` (`[result, design, endpoint, limit, statement]`) and
+   `export const pool<N> = definePool({ pool: <N>, results: batch, additions, designs, limits, readings })` from
+   `src/data/reasoning/ingestion-pool.ts`, which writes each binding, claim and `-limit` defeater. Where your rows read
+   differently from `DEFAULT_RULES` (rates, single-arm rows, prognostic associations, effect modifiers), pass `rules`;
+   never copy a loop. Register it with one line appended to `src/data/reasoning/ingestion-pools.ts`, and touch neither
+   `paper-results.ts` nor `reasoning/index.ts`. Write a defeater wherever the analysis limits the claim
+   (docs/INGESTION-WORKFLOW.md, stage 4).
 7. **Gate it, on Modal.** Every command below runs in a Modal sandbox through the `onco-modal-runner` skill; the
    recipes are under "Run the gates on Modal". Then work down the pre-commit checklist below.
 8. **Measure.** Re-run `ingestion-audit.ts --paper <pmid>` and report the before and after score and the items still
@@ -100,8 +106,10 @@ brief or let a pool choose its own papers.
   not compute (a `clinicalStage` note on a trial that does not need one) is a "stale note" and fails.
 - A claim statement may print a number only if a cited result carries it, sign included: a result quoting "−5.4" does not
   carry "5.4". Quote the figure as the source writes it, and keep trial names free of loose numbers ("ACCORD 11").
-- Register a new backfill file in `src/data/paper-results.ts` (the `batches` array) and in `extend()` in
-  `src/data/reasoning/index.ts`; the `SliceAddition` of each slice merges with the first backfill's.
+- A pool registers in `src/data/reasoning/ingestion-pools.ts` only: one appended line, which lists both its results and
+  its wiring. A pool module must not read `paperResults` at import (`paper-results.ts` imports the registry);
+  `definePool` defers that. A non-pool backfill file still goes in `src/data/paper-results.ts` (the `batches` array)
+  and `extend()` in `src/data/reasoning/index.ts`.
 - A PMC author manuscript can differ from the abstract (a 99.5% interval against a 95% one, 6.5 against 6.9 months). Keep both
   and mark the later one with `sourceConflict`; never choose silently.
 - Verify every `source.text` against the fetched abstract or full text with a script before writing the file, not after.

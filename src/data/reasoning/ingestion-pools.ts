@@ -1,0 +1,17 @@
+import type { IngestionPool } from "./ingestion-pool";
+
+/**
+ * The full-text ingestion pools registered in one place (docs/INGESTION-WORKFLOW.md, stage 4). A new pool is one
+ * line appended at the end of this file, and nowhere else.
+ *
+ * `paper-results.ts` merges each pool's results after every file it lists by hand, and `index.ts` appends each pool's
+ * records to its slices after every pool it wires by hand, both in this order. Order can change what a slice holds,
+ * so append; do not sort.
+ *
+ * `paper-results.ts` imports this file, so a pool listed here must not read the merged paper results when it is
+ * imported. A pool written with `definePool` reads them only when `index.ts` first appends it.
+ */
+export const ingestionPools: IngestionPool[] = [];
+
+import { pool168 } from "./ingestion-backfill-pool168-floor-2026-12"; ingestionPools.push(pool168);
+import { pool169 } from "./ingestion-backfill-pool169-floor-2026-12"; ingestionPools.push(pool169);

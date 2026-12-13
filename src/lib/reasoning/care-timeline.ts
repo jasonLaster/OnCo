@@ -746,7 +746,7 @@ const HERCEPTIN_BASIS = "Herceptin US prescribing information, sections 7 and 8.
 
 const toxicityDrugs = [
   ...CHECKPOINT_INHIBITORS, ...ILD_HIGH_RISK_ADCS, "paclitaxel", ...DRUG_CLASSES.platinum, "bevacizumab",
-  "enfortumab-vedotin", "rituximab", "thalidomide",
+  "enfortumab-vedotin", "rituximab", "thalidomide", "osimertinib", "dasatinib", "trametinib", "sunitinib",
 ];
 const normalizeEvent = (event: EventOf<"toxicity">) => normalizeToxicity(event, toxicityDrugs);
 const sjsTen = new Set(["sjs", "ten", "sjs-ten"]);
@@ -776,6 +776,14 @@ function projectToxicities(
       peak("priorEnfortumabSjsGrade", grade);
     if (grade > 0 && canonicalDrug === "thalidomide" && cutaneousReactions.has(canonicalTerm))
       peak("priorThalidomideRashGrade", grade);
+    if (grade > 0 && canonicalDrug === "osimertinib" && canonicalTerm === "symptomatic-chf")
+      peak("priorOsimertinibSymptomaticChfGrade", grade);
+    if (grade > 0 && canonicalDrug === "dasatinib" && canonicalTerm === "pah")
+      peak("priorDasatinibPahGrade", grade);
+    if (grade > 0 && canonicalDrug === "trametinib" && canonicalTerm === "rvo")
+      peak("priorTrametinibRvoGrade", grade);
+    if (grade > 0 && canonicalDrug === "sunitinib" && canonicalTerm === "tma")
+      peak("priorSunitinibTmaGrade", grade);
     // Both contraindications name a history of hypersensitivity. A rash alone does not establish it.
     // The attributed drug stays on the flag even when the label concerns another platinum.
     if (grade > 0 && canonicalDrug && ["anaphylaxis", "severe-hypersensitivity", "hypersensitivity"].includes(canonicalTerm) &&

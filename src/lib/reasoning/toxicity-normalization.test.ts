@@ -22,6 +22,14 @@ describe("controlled toxicity terms", () => {
     ["toxic epidermal necrolysis", "ten"], ["Toxic epidermal necrolysis (TEN)", "ten"], ["TEN", "ten"],
     ["progressive multifocal leukoencephalopathy", "pml"], ["Progressive multifocal leukoencephalopathy (PML)", "pml"],
     ["PML", "pml"], ["severe rash", "rash"], ["skin rash", "rash"],
+    ["symptomatic congestive heart failure", "symptomatic-chf"], ["symptomatic CHF", "symptomatic-chf"],
+    ["symptomatic congestive heart failure (CHF)", "symptomatic-chf"],
+    ["pulmonary arterial hypertension", "pah"], ["pulmonary arterial hypertension (PAH)", "pah"], ["PAH", "pah"],
+    ["confirmed pulmonary arterial hypertension", "pah"], ["confirmed pulmonary arterial hypertension (PAH)", "pah"],
+    ["confirmed PAH", "pah"],
+    ["retinal vein occlusion", "rvo"], ["retinal vein occlusion (RVO)", "rvo"], ["RVO", "rvo"],
+    ["documented retinal vein occlusion", "rvo"], ["documented retinal vein occlusion (RVO)", "rvo"], ["documented RVO", "rvo"],
+    ["thrombotic microangiopathy", "tma"], ["thrombotic microangiopathy (TMA)", "tma"], ["TMA", "tma"],
     ["severe cutaneous reaction", "cutaneous-reaction"], ["severe cutaneous adverse reaction", "cutaneous-reaction"],
   ])("retains the original term for %s", (toxicity, canonicalTerm) => {
     const source = { toxicity, grade: 4, resolved: true };
@@ -37,10 +45,13 @@ describe("controlled toxicity terms", () => {
 
   it.each(["no pneumonitis", "radiation-pneumonitis", "pneumonia", "optic-neuropathy", "rash", "wild",
     "no drug-induced ILD", "no anaphylaxis", "possible severe hypersensitivity", "no GI perforation", "ear drum perforation",
-    "no SJS", "possible Stevens-Johnson syndrome", "tenderness", "no TEN", "PML-RARA", "PML ruled out", "leukoencephalopathy"])(
+    "no SJS", "possible Stevens-Johnson syndrome", "tenderness", "no TEN", "PML-RARA", "PML ruled out", "leukoencephalopathy",
+    "CHF", "congestive heart failure", "asymptomatic CHF", "asymptomatic LVEF decline", "no symptomatic CHF",
+    "pulmonary hypertension", "suspected PAH", "unconfirmed pulmonary arterial hypertension", "PAH ruled out",
+    "retinal artery occlusion", "possible RVO", "no retinal vein occlusion", "microangiopathy", "TMA ruled out"])(
     "does not match fragments of %s", toxicity => {
       expect(["ild", "neuropathy", "anaphylaxis", "severe-hypersensitivity", "hypersensitivity", "gastrointestinal-perforation",
-        "sjs", "ten", "sjs-ten", "pml"])
+        "sjs", "ten", "sjs-ten", "pml", "symptomatic-chf", "pah", "rvo", "tma"])
         .not.toContain(normalizeToxicity({ toxicity, grade: 3 }).canonicalTerm);
     },
   );

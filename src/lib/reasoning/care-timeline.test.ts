@@ -1201,6 +1201,49 @@ describe("skin reaction history, active PML and simultaneous QTc reports (v16 B0
   });
 });
 
+describe.each([
+  ["osimertinib", "symptomatic congestive heart failure", "symptomatic CHF", 3, "priorOsimertinibSymptomaticChfGrade"],
+  ["dasatinib", "pulmonary arterial hypertension", "confirmed PAH", 3, "priorDasatinibPahGrade"],
+  ["trametinib", "retinal vein occlusion", "RVO", 3, "priorTrametinibRvoGrade"],
+  ["sunitinib", "thrombotic microangiopathy", "TMA", 4, "priorSunitinibTmaGrade"],
+] as const)("%s attributed toxicity history (v17 B01–B04)", (drugId, toxicity, alias, grade, atom) => {
+  const base = { cancer: "breast-cancer" };
+  const event = { ...day("tox", "2025-01-10", "2025-01-12"), kind: "toxicity" as const, drugId, toxicity, grade, resolved: true };
+
+  it("requires both dates and honours a later correction to grade zero", () => {
+    const events = [event, { ...event, id: "fix", knownAt: "2025-01-14", supersedesEventId: event.id, grade: 0 }];
+    const read = (asOfKnown: string, asOfClinical = feb.asOfClinical) =>
+      projectCareState(events, { asOfClinical, asOfKnown }).toPatientInput(base);
+    expect(read("2025-01-11").atoms).toEqual({});
+    expect(read("2025-01-12", "2025-01-09").atoms).toEqual({});
+    const visible = read("2025-01-12", "2025-01-10");
+    expect(visible.atoms).toEqual({ [atom]: grade });
+    expect(visible.timeline.toxicityHistory).toMatchObject([{ ...event, rawTerm: toxicity, canonicalDrug: drugId }]);
+    expect(read("2025-01-14").atoms).toEqual({});
+  });
+
+  it("keeps the highest attributed grade across aliases, resolution and later milder events", () => {
+    const mild = { ...event, ...day("mild", feb.asOfClinical), grade: 1, resolved: false };
+    const peak = { ...day("peak"), kind: "toxicity" as const, causality: drugId.toUpperCase(), toxicity: alias, grade: 3, resolved: true };
+    const other = { ...event, id: "other", drugId: "dabrafenib", grade: 4 };
+    expect(projectCareState([mild, other], feb).toPatientInput(base).atoms).toEqual({ [atom]: 1 });
+    expect(projectCareState([mild, other, peak], feb).toPatientInput(base).atoms).toEqual({ [atom]: 3 });
+  });
+
+  it("does not infer attribution from exposure or uncertain text, or flag a resolved grade 1 rash", () => {
+    const events: CareEvent[] = [
+      { ...day("start"), kind: "treatment-start", drugs: [drugId] },
+      { ...event, id: "unknown", drugId: undefined },
+      { ...event, id: "possible", drugId: undefined, causality: "possibly " + drugId },
+      { ...event, id: "other", drugId: "dabrafenib", causality: drugId },
+      { ...event, id: "rash", toxicity: "rash", grade: 1 },
+    ];
+    const input = projectCareState(events, feb).toPatientInput(base);
+    expect(input.atoms).toEqual({});
+    expect(input.safetyHolds).toEqual([]);
+  });
+});
+
 describe("Child-Pugh scores, classifications and discrepancies (v14 B04)", () => {
   const score = (value: number, categorical?: string, metric = "childPugh") =>
     ({ ...day("score"), kind: "observation" as const, metric, value, unit: "points", categorical });

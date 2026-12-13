@@ -288,6 +288,8 @@ import supplementPool159 from "./paper-results-fulltext-pool159-pre2018-rcts-202
 import supplementPool164 from "./paper-results-fulltext-pool164-gu-mel-hnscc-2026-12.json"; batches.push(supplementPool164);
 import supplementPool163 from "./paper-results-fulltext-pool163-breast-2026-12.json"; batches.push(supplementPool163);
 import supplementPool168 from "./paper-results-fulltext-pool168-floor-2026-12.json"; batches.push(supplementPool168);
+import supplementPool169 from "./paper-results-fulltext-pool169-floor-2026-12.json"; batches.push(supplementPool169);
+import supplementPool170 from "./paper-results-fulltext-pool170-cns-rare-2026-12.json"; batches.push(supplementPool170);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

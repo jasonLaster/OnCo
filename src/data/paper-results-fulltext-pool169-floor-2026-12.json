@@ -1,0 +1,210 @@
+{
+  "37870955": [
+    {
+      "id": "p169-teb-os-3y",
+      "cohort": "um-202",
+      "population": "Previously untreated HLA-A*02:01-positive metastatic uveal melanoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Tebentafusp",
+          "percent": 27
+        },
+        {
+          "group": "Investigator’s choice of pembrolizumab, ipilimumab or dacarbazine",
+          "percent": 18
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 43.3,
+        "unit": "months"
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11188986/",
+        "location": "Results, Overall Survival",
+        "text": "The percentage of patients who were surviving at 1, 2, and 3 years among those treated with tebentafusp was 72%, 45%, and 27%, respectively, as compared with 60%, 30%, and 18% among the patients in the control group (Fig. 1A and Table S4)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "At the time of the database lock on July 3, 2023, all the patients had the opportunity to have been followed for a minimum of 36 months. The median follow-up was 43.3 months."
+      }
+    },
+    {
+      "id": "p169-teb-os-crossover",
+      "cohort": "um-202",
+      "population": "Previously untreated HLA-A*02:01-positive metastatic uveal melanoma",
+      "endpoint": "Overall survival censoring at crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Tebentafusp",
+      "referenceGroup": "Investigator’s choice of pembrolizumab, ipilimumab or dacarbazine",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.9
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11188986/",
+        "location": "Results, Overall Survival",
+        "text": "When this analysis was repeated with data from patients who crossed over to the tebentafusp group censored at the start of treatment with tebentafusp, the effect on the hazard ratio for death was minimal (0.70; 95% CI, 0.54 to 0.90)."
+      },
+      "context": {
+        "location": "Results, Patients and Treatment",
+        "text": "Sixteen patients in the control group crossed over to receive tebentafusp after the primary analysis (Table S2)."
+      }
+    },
+    {
+      "id": "p169-teb-os-tmb",
+      "cohort": "p169-teb-biopsy",
+      "population": "Participants with tumour biopsies available for mutational burden analysis",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Tebentafusp versus Investigator’s choice of pembrolizumab, ipilimumab or dacarbazine",
+      "modifier": "Tumour mutational burden",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "High",
+        "Low"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11188986/",
+        "location": "Results, Overall Survival",
+        "text": "Tumor mutational burden was low in these patients (median, 0.46 mutations per megabase) and was not associated with overall survival in either the tebentafusp group or the control group (Fig. S3A), findings that were consistent with those reported in the literature18; overall survival was superior in the tebentafusp group, regardless of whether the tumor mutational burden was high or low (Fig. S3B)."
+      },
+      "context": {
+        "location": "Results, Overall Survival",
+        "text": "Because high tumor mutational burden can be associated with better outcomes in patients with diverse tumors treated with immune checkpoint inhibitors,17 we examined the association between tumor mutational burden and overall survival among patients with available biopsies."
+      }
+    },
+    {
+      "id": "p169-teb-pfs-median",
+      "cohort": "um-202",
+      "population": "Previously untreated HLA-A*02:01-positive metastatic uveal melanoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Tebentafusp",
+          "median": 3.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3,
+            "upper": 5.4
+          }
+        },
+        {
+          "group": "Investigator’s choice of pembrolizumab, ipilimumab or dacarbazine",
+          "median": 2.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 3
+          }
+        }
+      ],
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11188986/",
+        "location": "Results, Progression-Free Survival and Tumor Response",
+        "text": "Median progression-free survival was 3.4 months (95% CI, 3.0 to 5.4) in the tebentafusp group and 2.9 months (95% CI, 2.8 to 3.0) in the control group (stratified hazard ratio for progression or death, 0.76; 95% CI, 0.60 to 0.97) (Fig. 1B and Table S4)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Efficacy end points were assessed in the intention-to-treat population, which included all patients who had undergone randomization. Patients who had received at least one dose of investigational product were included in analyses of safety. Time-to-event estimates of overall survival and progression-free survival were calculated with the use of Kaplan–Meier methods."
+      }
+    },
+    {
+      "id": "p169-teb-pfs-hr",
+      "cohort": "um-202",
+      "population": "Previously untreated HLA-A*02:01-positive metastatic uveal melanoma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Tebentafusp",
+      "referenceGroup": "Investigator’s choice of pembrolizumab, ipilimumab or dacarbazine",
+      "estimate": 0.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.97
+      },
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11188986/",
+        "location": "Results, Progression-Free Survival and Tumor Response",
+        "text": "Median progression-free survival was 3.4 months (95% CI, 3.0 to 5.4) in the tebentafusp group and 2.9 months (95% CI, 2.8 to 3.0) in the control group (stratified hazard ratio for progression or death, 0.76; 95% CI, 0.60 to 0.97) (Fig. 1B and Table S4)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Efficacy end points were assessed in the intention-to-treat population, which included all patients who had undergone randomization. Patients who had received at least one dose of investigational product were included in analyses of safety. Time-to-event estimates of overall survival and progression-free survival were calculated with the use of Kaplan–Meier methods."
+      }
+    },
+    {
+      "id": "p169-teb-orr",
+      "cohort": "um-202",
+      "population": "Previously untreated HLA-A*02:01-positive metastatic uveal melanoma",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "RECIST best overall response at extended follow-up",
+      "groups": [
+        {
+          "group": "Tebentafusp",
+          "percent": 11
+        },
+        {
+          "group": "Investigator’s choice of pembrolizumab, ipilimumab or dacarbazine",
+          "percent": 5
+        }
+      ],
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11188986/",
+        "location": "Results, Progression-Free Survival and Tumor Response",
+        "text": "With extended follow-up, the percentage of patients who had an objective response continued to be higher in the tebentafusp group than in the control group (11% vs. 5%), with five additional patients in the tebentafusp group having a partial response since the previous analysis (Table 1 and Fig. S5)."
+      },
+      "context": {
+        "location": "Methods, End Points and Assessments",
+        "text": "Tumor response was assessed according to RECIST, version 1.1. Disease control is defined as complete response, partial response, or stable disease for at least 12 weeks, and objective response is defined as complete response or partial response."
+      }
+    }
+  ]
+}

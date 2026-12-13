@@ -1,0 +1,523 @@
+{
+  "20879881": [
+    {
+      "id": "p170-nbl-os",
+      "cohort": "nbl-anbl0032",
+      "population": "Randomised high-risk neuroblastoma responders after autologous transplantation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Anti-GD2 antibody, GM-CSF, interleukin-2 and isotretinoin",
+          "percent": 86
+        },
+        {
+          "group": "Isotretinoin alone",
+          "percent": 75
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.02
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "unit": "years",
+        "value": 2.1,
+        "method": "survivors-only"
+      },
+      "multiplicity": {
+        "adjusted": false,
+        "method": "No adjustment for interim analyses"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086629/",
+        "location": "Results",
+        "text": "Immunotherapy was also superior to standard therapy with regard to the estimated rate of overall survival (86±4% vs. 75±5% at 2 years, P = 0.02 without adjustment for interim analyses) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of follow-up after randomization for patients who were alive and had not had a study event was 2.1 years (range, 4 days to 6.9 years; see the Supplementary Appendix for details)."
+      }
+    },
+    {
+      "id": "p170-nbl-stage4-efs",
+      "cohort": "p170-nbl-stage4",
+      "population": "Randomised high-risk neuroblastoma responders after autologous transplantation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Event-free survival",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Anti-GD2 antibody, GM-CSF, interleukin-2 and isotretinoin",
+          "percent": 63
+        },
+        {
+          "group": "Isotretinoin alone",
+          "percent": 42
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.02
+      },
+      "subgroup": {
+        "definition": "Stage 4 at diagnosis and at least one year old at diagnosis",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086629/",
+        "location": "Results",
+        "text": "The rate of event-free survival was significantly greater in the immunotherapy group (63±6% at 2 years) than in the standard-therapy group (42±6% at 2 years, P = 0.02) (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The effect of immunotherapy on the subgroup of patients 1 year of age or older who had stage 4 disease, according to the International Neuroblastoma Staging System (INSS), at the time of diagnosis was also analyzed, since this subgroup accounts for the majority of high-risk cases (179 of 226 randomized patients)."
+      }
+    },
+    {
+      "id": "p170-nbl-stage4-os",
+      "cohort": "p170-nbl-stage4",
+      "population": "Randomised high-risk neuroblastoma responders after autologous transplantation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Anti-GD2 antibody, GM-CSF, interleukin-2 and isotretinoin",
+          "percent": 84
+        },
+        {
+          "group": "Isotretinoin alone",
+          "percent": 76
+        }
+      ],
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.1
+      },
+      "subgroup": {
+        "definition": "Stage 4 at diagnosis and at least one year old at diagnosis",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086629/",
+        "location": "Results",
+        "text": "There was also a trend toward improved overall survival with immunotherapy (84±4% at 2 years) as compared with standard therapy (76±5% at 2 years, P = 0.10) (Fig. 2D)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The effect of immunotherapy on the subgroup of patients 1 year of age or older who had stage 4 disease, according to the International Neuroblastoma Staging System (INSS), at the time of diagnosis was also analyzed, since this subgroup accounts for the majority of high-risk cases (179 of 226 randomized patients)."
+      }
+    }
+  ],
+  "23177515": [
+    {
+      "id": "p170-grid-line",
+      "cohort": "gist-grid",
+      "population": "Advanced GIST after failure of at least imatinib and sunitinib",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Progression-free survival by treatment line",
+      "kind": "effect-modification-claim",
+      "contrast": "Regorafenib versus Placebo",
+      "modifier": "Line of treatment",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Third line",
+        "Fourth or later line"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+        "location": "Discussion",
+        "text": "In particular, regorafenib had a similar benefit over placebo for patients receiving treatment either as third line or as fourth or later line of therapy."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Randomisation was stratified by (1) treatment line (failure of prior imatinib and sunitinib [“true third-line”] versus failure of prior imatinib, sunitinib, and other GIST therapies) and (2) geographical region (Asia versus rest of world)."
+      }
+    },
+    {
+      "id": "p170-grid-kit11",
+      "cohort": "p170-grid-kit11",
+      "population": "Advanced GIST after failure of at least imatinib and sunitinib",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "timeOrigin": "randomization",
+      "estimate": 0.212,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.098,
+        "upper": 0.458
+      },
+      "nAnalysed": 51,
+      "subgroup": {
+        "definition": "Primary KIT exon 11 mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+        "location": "Results",
+        "text": "Similar benefits of regorafenib were also observed in patients whose tumours harboured the two most common primary KIT mutations (exon 11 mutation, HR 0·212, 95% CI 0·098–0·458, n=51; exon 9 mutation, HR 0·239, 95% CI 0·065–0·876, n=15)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The impact of baseline factors on the treatment effect was analysed using a Cox proportional hazards model (Figure 3). The benefits of regorafenib on centrally assessed PFS were observed across all subgroups, including treatment line, duration of previous treatment, geographical region, age, ECOG performance status, and body mass index."
+      }
+    },
+    {
+      "id": "p170-grid-kit9",
+      "cohort": "p170-grid-kit9",
+      "population": "Advanced GIST after failure of at least imatinib and sunitinib",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Regorafenib",
+      "referenceGroup": "Placebo",
+      "timeOrigin": "randomization",
+      "estimate": 0.239,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.065,
+        "upper": 0.876
+      },
+      "nAnalysed": 15,
+      "subgroup": {
+        "definition": "Primary KIT exon 9 mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+        "location": "Results",
+        "text": "Similar benefits of regorafenib were also observed in patients whose tumours harboured the two most common primary KIT mutations (exon 11 mutation, HR 0·212, 95% CI 0·098–0·458, n=51; exon 9 mutation, HR 0·239, 95% CI 0·065–0·876, n=15)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The impact of baseline factors on the treatment effect was analysed using a Cox proportional hazards model (Figure 3). The benefits of regorafenib on centrally assessed PFS were observed across all subgroups, including treatment line, duration of previous treatment, geographical region, age, ECOG performance status, and body mass index."
+      }
+    },
+    {
+      "id": "p170-grid-response",
+      "cohort": "gist-grid",
+      "population": "Advanced GIST after failure of at least imatinib and sunitinib",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Objective response",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Regorafenib",
+          "numerator": 6,
+          "denominator": 133
+        },
+        {
+          "group": "Placebo",
+          "numerator": 1,
+          "denominator": 66
+        }
+      ],
+      "assessment": "Best response",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+        "location": "Results",
+        "text": "No patients in either group had a complete response, while six of the 133 patients in the regorafenib group and one of the 66 patients in the placebo group had a PR, giving ORRs of 4·5% and 1·5%, respectively."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Secondary endpoints included overall survival (OS), time to progression (TTP), objective response rate (ORR), and disease control rate (DCR), defined as rate of complete response or partial response (PR) plus stable disease (SD) lasting for at least 12 weeks."
+      }
+    },
+    {
+      "id": "p170-grid-serious",
+      "cohort": "gist-grid-safety",
+      "population": "Advanced GIST after failure of at least imatinib and sunitinib",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "endpoint": "Serious adverse events",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Regorafenib",
+          "numerator": 38,
+          "denominator": 132
+        },
+        {
+          "group": "Placebo",
+          "numerator": 14,
+          "denominator": 66
+        }
+      ],
+      "assessment": "Double-blind phase",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+        "location": "Results",
+        "text": "Serious adverse events were reported in 38 (28·8%) of 132 patients in the regorafenib group and 14 (21·2%) of 66 patients in the placebo group during the double-blind phase."
+      },
+      "context": {
+        "location": "Results",
+        "text": "During the double-blind period, all 132 evaluable patients in the regorafenib group and 61 (92·4%) of the 66 patients in the placebo group experienced adverse events."
+      }
+    },
+    {
+      "id": "p170-grid-stop",
+      "cohort": "gist-grid-safety",
+      "population": "Advanced GIST after failure of at least imatinib and sunitinib",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "endpoint": "Permanent treatment discontinuation due to adverse events",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Regorafenib",
+          "numerator": 8,
+          "denominator": 132
+        },
+        {
+          "group": "Placebo",
+          "numerator": 5,
+          "denominator": 66
+        }
+      ],
+      "assessment": "Double-blind phase",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+        "location": "Results",
+        "text": "Although dose modifications (see Online Tables 2–5) were more frequent in the regorafenib group (95/132 patients, 72·0%, vs 17/66 patients, 25·8%, in the placebo group), the incidence of adverse events that led to permanent discontinuation of treatment was similar between the groups (6·1%, 8/132 patients on regorafenib; 7·6%, 5/66 patients on placebo), indicating that adverse events were largely manageable by dose modification without the need to discontinue treatment in most cases."
+      },
+      "context": {
+        "location": "Results",
+        "text": "During the double-blind period, all 132 evaluable patients in the regorafenib group and 61 (92·4%) of the 66 patients in the placebo group experienced adverse events."
+      }
+    },
+    {
+      "id": "p170-grid-fatal",
+      "cohort": "gist-grid-safety",
+      "population": "Advanced GIST after failure of at least imatinib and sunitinib",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "endpoint": "Grade 5 adverse events",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Regorafenib",
+          "numerator": 7,
+          "denominator": 132
+        },
+        {
+          "group": "Placebo",
+          "numerator": 3,
+          "denominator": 66
+        }
+      ],
+      "assessment": "Double-blind phase",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3819942/",
+        "location": "Results",
+        "text": "Grade 5 adverse events were reported in seven (5·3%) of the 132 patients in the regorafenib group and three (4·5%) of the 66 patients in the placebo group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In three patients, the grade 5 adverse events were considered by the investigator to be drug-related: two (1·5%) in the regorafenib group (cardiac arrest and hepatic failure) and one (1·5%) in the placebo group (fatigue)."
+      }
+    }
+  ],
+  "20434400": [
+    {
+      "id": "p170-heat-deaths",
+      "cohort": "p13-rare-heat",
+      "population": "Localised high-risk soft-tissue sarcoma",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Death from any cause during follow-up",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EIA with regional hyperthermia",
+          "numerator": 74,
+          "denominator": 169
+        },
+        {
+          "group": "EIA alone",
+          "numerator": 79,
+          "denominator": 172
+        }
+      ],
+      "assessment": "Entire observation period",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 34
+      },
+      "nEvents": 153,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+        "location": "Results",
+        "text": "153 patients died during the whole follow up period of 128 months (74 in the combined treatment group vs 79 in the EIA-alone group)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "341 patients were randomly assigned to either EIA plus regional hyperthermia (n=169) or EIA alone (n=172) in nine centres, with 310 patients (90.9%) enrolled at three core centres with staff experienced in the use of the technology involved. Median follow-up was 34 months (IQR 20–67)."
+      }
+    },
+    {
+      "id": "p170-heat-site",
+      "cohort": "p13-rare-heat",
+      "population": "Localised high-risk soft-tissue sarcoma",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Local progression-free survival by tumour site",
+      "kind": "effect-modification-claim",
+      "contrast": "EIA with regional hyperthermia versus EIA alone",
+      "modifier": "Tumour site",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Extremity",
+        "Non-extremity"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+        "location": "Results",
+        "text": "Compared with EIA alone, combined therapy results in better LPFS in all patient subgroups (figure 5)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "For 149 patients with extremity STS, the local progression-free survival after 2 years was 92% (95%CI 85–98) vs 80% (71–89; HR 0.63, 95%CI 0.32–1.28, p=0.20; table 3). For the predominant group of non-extremity tumours with 192 patients, the benefit of regional hyperthermia was more pronounced and significant with a local progression-free survival after 2 years of 64% (95% CI 55–75) vs 45% (36–57; HR 0.60, 95%CI 0.40–0.90; p=0.012; table 4)."
+      }
+    },
+    {
+      "id": "p170-heat-local",
+      "cohort": "p13-rare-heat",
+      "population": "Localised high-risk soft-tissue sarcoma",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Cumulative incidence of local progression",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "EIA with regional hyperthermia",
+          "percent": 19,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13,
+            "upper": 24
+          }
+        },
+        {
+          "group": "EIA alone",
+          "percent": 30,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23,
+            "upper": 37
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.035
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+        "location": "Results",
+        "text": "Local progression at 2 years was 19% (95% CI 13%–24%) in the combined treatment group compared with 30% in the EIA-alone group (23–37; p=0.035)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Cumulative incidence functions for the competing risks of local progression, distant failure, and death were calculated, and the effect of treatment regimens was assessed by Gray’s test."
+      }
+    },
+    {
+      "id": "p170-heat-completion",
+      "cohort": "p13-rare-heat",
+      "population": "Localised high-risk soft-tissue sarcoma",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Completion of full post-induction chemotherapy",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "EIA with regional hyperthermia",
+          "numerator": 89,
+          "denominator": 169
+        },
+        {
+          "group": "EIA alone",
+          "numerator": 71,
+          "denominator": 172
+        }
+      ],
+      "assessment": "After local therapy",
+      "hypothesisTest": {
+        "pValue": 0.02
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3517819/",
+        "location": "Results",
+        "text": "More patients in the combined treatment group completed full post-induction chemotherapy compared with the EIA-alone group (89 [52.7%] vs 71 [41.3%]; p=0.02)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "341 patients were randomly assigned to either EIA plus regional hyperthermia (n=169) or EIA alone (n=172) in nine centres, with 310 patients (90.9%) enrolled at three core centres with staff experienced in the use of the technology involved. Median follow-up was 34 months (IQR 20–67)."
+      }
+    }
+  ]
+}

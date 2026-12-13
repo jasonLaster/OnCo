@@ -235,11 +235,18 @@ jakarta("p26-jakarta-stop", "treatment-discontinuation",
 jakarta("p26-jakarta-stop-related", "treatment-discontinuation",
   "In JAKARTA2, 10 of 97 patients (10%) stopped fedratinib permanently because of an event attributed to treatment.", fedratinibSafety);
 
-// Register only new keys in the existing backfill registry. Never replace an earlier slice.
+// Merge additively into the backfill registry so multiple pools can contribute to the same slice.
 export function registerPool26(registry: Record<string, SliceAddition>) {
   const additions = { "gynae-endometrial-cervical": gynae, "gtn-treatment": gtn, "mpn-treatment": mpn };
   for (const [name, addition] of Object.entries(additions)) {
-    if (registry[name]) throw new Error(`Pool 26 would replace an existing backfill for ${name}`);
-    registry[name] = addition;
+    const existing = registry[name];
+    if (!existing) { registry[name] = addition; continue; }
+    if (existing === addition) continue;
+    registry[name] = {
+      cohorts: [...existing.cohorts, ...addition.cohorts],
+      claims: [...existing.claims, ...addition.claims],
+      bindings: [...existing.bindings, ...addition.bindings],
+      defeaters: [...existing.defeaters, ...addition.defeaters],
+    };
   }
 }

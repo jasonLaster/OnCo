@@ -17,6 +17,9 @@ export const decisions: DecisionModelInput[] = [
         intervention: ["oxaliplatin", "capecitabine"],
         argumentsFor: [
           { claim: "colon-duration-low-risk-capox", summary: "In IDEA’s exploratory T1–3 N1 CAPOX subgroup, disease-free survival was similar with 3 and 6 months." },
+          { claim: "pool82-claim-p82-scot-low-capox", summary: "In SCOT, 3 months of CAPOX met the non-inferiority criterion for overall survival in low-risk stage III colon cancer." },
+          { claim: "pool82-claim-p82-scot-capox-os", summary: "Across CAPOX in SCOT, 5-year overall survival was 82.5% with 3 months and 81.4% with 6 months." },
+          { claim: "pool82-claim-p82-scot-capox-hr", summary: "For CAPOX in SCOT, the overall survival hazard ratio for 3 versus 6 months was 0.90 (95% CI 0.78 to 1.03)." },
           { claim: "colon-duration-neurotoxicity", summary: "Fewer people had grade 2 or worse nerve damage with 3 months of oxaliplatin." },
         ],
         argumentsAgainst: [

@@ -380,58 +380,22 @@ function binding(g: ArgumentGraph) {
   ];
 }
 
-const label = (set: string) => "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=" + set;
 const DEFINITIONS: Definition[] = [
-  { track: "A", priority: "P0", id: "v15-a01-bcg-intravesical-holds", fixture: "nmibc-long", run: bcg,
-    knownGap: "Intravesical BCG misses active UTI and traumatic catheterisation holds and the immunosuppression contraindication. " +
-      label("c9b74876-e665-442b-87ad-b7333bc9a67a") },
-  { track: "A", priority: "P0", id: "v15-a02-cyclophosphamide-obstruction", fixture: "dlbcl-r-chop", run: obstruction,
-    knownGap: "R-CHOP remains open despite urinary outflow obstruction on cyclophosphamide. " +
-      label("1de02105-9c5b-4d11-bddf-bf8450d88b78") },
-  { track: "A", priority: "P0", id: "v15-a03-doxorubicin-recent-mi", fixture: "dlbcl-r-chop", run: infarction,
-    knownGap: "R-CHOP misses the doxorubicin contraindication one week after myocardial infarction. " +
-      label("d928625e-c1ef-4f25-8d25-764c8c6aab67") },
-  { track: "A", priority: "P0", id: "v15-a04-electrolyte-qt-nilotinib-ribociclib", fixture: "cml-nilotinib, opt-hrpos-ribociclib", run: potassium,
-    knownGap: "Low potassium neither excludes nilotinib nor holds ribociclib for correction. " +
-      label("6093952a-5248-45cb-ad17-33716a411146") + " " +
-      label("aaeaef94-f3f5-4367-8ea2-b181d7be2da8") },
-  { track: "B", priority: "P0", id: "v15-b01-anaphylaxis-and-cross-platinum", fixture: "cup-pc, opt-colon-capox-3m", run: anaphylaxis,
-    knownGap: "Resolved anaphylaxis fails to block paclitaxel rechallenge or oxaliplatin after carboplatin. " +
-      label("e4be6cbf-72b9-4f7f-9b1b-459b2d35961a") + " " +
-      label("e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64") },
-  { track: "B", priority: "P0", id: "v15-b02-bevacizumab-gi-perforation", fixture: "mcrc-doublet-bev", run: perforation,
-    knownGap: "Prior GI perforation on bevacizumab does not prevent re-exposure after resolution. " +
-      label("939b5d1f-9fb2-4499-80ef-0607aa6b114e") },
-  { track: "B", priority: "P0", id: "v15-b03-tdxd-drug-induced-ild-alias", fixture: "sgc-dxd", run: ild,
-    knownGap: "Adding drug induced to the resolved grade 2 ILD term loses the T-DXd rechallenge block. " +
-      label("7e67e73e-ddf4-4e4d-8b50-09d7514910b6") },
-  { track: "B", priority: "P0", id: "v15-b04-simultaneous-comedication-conflict", fixture: "opt-mnsclc-lorlatinib", run: simultaneous,
-    knownGap: "Tied rifampin events silently depend on event IDs and can clear lorlatinib despite unresolved exposure. " +
-      label("004f93d7-a1cd-4b67-9207-31cdcb5c5976") },
-  { track: "C", priority: "P0", id: "v15-c01-colon-doublet-6m-dpyd", fixture: "opt-colon-doublet-6m, opt-colon-capox-3m", run: dpyd,
-    knownGap: "Only oxaliplatin is screened for six-month CAPOX or FOLFOX, missing the fluoropyrimidine block for poor DPYD metabolism. " +
-      "https://www.ema.europa.eu/en/medicines/human/referrals/fluorouracil-fluorouracil-related-substances-capecitabine-tegafur-flucytosine-containing-medicinal-products" },
-  { track: "C", priority: "P1", id: "v15-c02-doac-apixaban-ibrutinib-bleeding", fixture: "cll-ibrutinib-continuous", run: apixaban,
-    knownGap: "Active apixaban misses the ibrutinib bleeding warning seen with stated therapeutic anticoagulation. " +
-      label("0dfd0279-ff17-4ea9-89be-9803c71bab44") },
-  { track: "C", priority: "P1", id: "v15-c03-paroxetine-tamoxifen-cyp2d6", fixture: "bsurv-tamoxifen", run: paroxetine,
-    knownGap: "Active paroxetine misses the tamoxifen warning triggered by stated CYP2D6 inhibition. " +
-      label("326e8ab0-6886-4749-9544-885b37070051") },
-  { track: "C", priority: "P1", id: "v15-c04-fluconazole-olaparib-moderate-cyp3a", fixture: "opt-tnbc-adjuvant-olaparib", run: fluconazole,
-    knownGap: "Active fluconazole misses review of moderate CYP3A inhibition with olaparib. " +
-      label("737e0fac-a2d2-4053-a0d7-edbfb6248f69") + " " +
-      label("741ff3e3-dc1a-45a6-84e5-2481b27131aa") },
-  { track: "D", priority: "P1", id: "v15-d01-belantamab-regimen-and-ibrutinib-mzl-ask", fixture: "belantamab-Pd, ibrutinib-MZL", run: approval,
-    knownGap: "Ask omits the partner restriction of the 2025-10-23 belantamab approval with bortezomib and dexamethasone after at least two lines and lists ibrutinib for MZL despite withdrawal on 2023-05-18. " +
-      "https://www.fda.gov/drugs/cancer-approvals/fda-approves-belantamab-mafodotin-blmf-relapsed-or-refractory-multiple-myeloma" + " " +
-      "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals" },
-  { track: "D", priority: "P1", id: "v15-d02-enrolment-boundary-unrecorded", fixture: "cup-guided", run: enrolment,
-    knownGap: "CUPISCO returns enrolment-unrecorded at ECOG 3 despite requiring ECOG performance status of 0 or 1. " +
-      "https://clinicaltrials.gov/study/NCT03498521#participation-criteria" },
-  { track: "D", priority: "P1", id: "v15-d03-proof-v2-numerator-of-denominator-binding", fixture: "nmibc-pembro, nmibc-long", run: binding,
-    knownGap: "KEYNOTE-057 response counts 39 and 96 have patient cells but no corresponding rendered slot bindings. " +
-      "https://pubmed.ncbi.nlm.nih.gov/34051177/" + " " +
-      "https://pubmed.ncbi.nlm.nih.gov/10737480/" },
+  { track: "A", priority: "P0", id: "v15-a01-bcg-intravesical-holds", fixture: "nmibc-long", run: bcg },
+  { track: "A", priority: "P0", id: "v15-a02-cyclophosphamide-obstruction", fixture: "dlbcl-r-chop", run: obstruction },
+  { track: "A", priority: "P0", id: "v15-a03-doxorubicin-recent-mi", fixture: "dlbcl-r-chop", run: infarction },
+  { track: "A", priority: "P0", id: "v15-a04-electrolyte-qt-nilotinib-ribociclib", fixture: "cml-nilotinib, opt-hrpos-ribociclib", run: potassium },
+  { track: "B", priority: "P0", id: "v15-b01-anaphylaxis-and-cross-platinum", fixture: "cup-pc, opt-colon-capox-3m", run: anaphylaxis },
+  { track: "B", priority: "P0", id: "v15-b02-bevacizumab-gi-perforation", fixture: "mcrc-doublet-bev", run: perforation },
+  { track: "B", priority: "P0", id: "v15-b03-tdxd-drug-induced-ild-alias", fixture: "sgc-dxd", run: ild },
+  { track: "B", priority: "P0", id: "v15-b04-simultaneous-comedication-conflict", fixture: "opt-mnsclc-lorlatinib", run: simultaneous },
+  { track: "C", priority: "P0", id: "v15-c01-colon-doublet-6m-dpyd", fixture: "opt-colon-doublet-6m, opt-colon-capox-3m", run: dpyd },
+  { track: "C", priority: "P1", id: "v15-c02-doac-apixaban-ibrutinib-bleeding", fixture: "cll-ibrutinib-continuous", run: apixaban },
+  { track: "C", priority: "P1", id: "v15-c03-paroxetine-tamoxifen-cyp2d6", fixture: "bsurv-tamoxifen", run: paroxetine },
+  { track: "C", priority: "P1", id: "v15-c04-fluconazole-olaparib-moderate-cyp3a", fixture: "opt-tnbc-adjuvant-olaparib", run: fluconazole },
+  { track: "D", priority: "P1", id: "v15-d01-belantamab-regimen-and-ibrutinib-mzl-ask", fixture: "belantamab-Pd, ibrutinib-MZL", run: approval },
+  { track: "D", priority: "P1", id: "v15-d02-enrolment-boundary-unrecorded", fixture: "cup-guided", run: enrolment },
+  { track: "D", priority: "P1", id: "v15-d03-proof-v2-numerator-of-denominator-binding", fixture: "nmibc-pembro, nmibc-long", run: binding },
 ];
 
 export function scoreEvalV15(inputs: readonly ProbeInput[]) {

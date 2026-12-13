@@ -77,32 +77,24 @@ describe("Eval v15 clinical safety, longitudinal care, regimen expansion and pro
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.knownGaps).toBe(15);
-    expect(report.passed).toBe(0);
-    expect(report.compositePct).toBe(0);
-    for (const p of report.probes) {
-      expect(p.knownGap, p.id).toMatch(/^.{40,}https:\/\//);
-      const sources = p.knownGap!.split(" ").filter(token => token.startsWith("https://"));
-      for (const source of sources) {
-        expect(["dailymed.nlm.nih.gov", "www.ema.europa.eu", "www.fda.gov", "clinicaltrials.gov", "pubmed.ncbi.nlm.nih.gov"])
-          .toContain(new URL(source).hostname);
-      }
-    }
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(15);
+    expect(report.compositePct).toBe(100);
     expect(failsEvalV15(report, true)).toBe(false);
   });
 
   it("pins controls, requirements and passing requirements separately for every probe", () => {
     expect(report.observations).toBe(131);
-    expect(report.observationsPassed).toBe(53);
+    expect(report.observationsPassed).toBe(131);
     expect(report.probes.map(p => [
       p.observations.filter(o => o.kind === "control").length,
       p.observations.filter(o => o.kind === "fixture").length,
       p.observations.filter(o => o.kind === "fixture" && o.pass).length,
     ])).toEqual([
-      [3, 15, 0], [1, 5, 0], [1, 5, 0], [2, 10, 0],
-      [4, 4, 0], [2, 2, 0], [4, 2, 0], [1, 12, 4],
-      [6, 5, 0], [6, 5, 0], [6, 5, 0], [6, 6, 0],
-      [2, 3, 0], [3, 1, 0], [2, 2, 0],
+      [3, 15, 15], [1, 5, 5], [1, 5, 5], [2, 10, 10],
+      [4, 4, 4], [2, 2, 2], [4, 2, 2], [1, 12, 12],
+      [6, 5, 5], [6, 5, 5], [6, 5, 5], [6, 6, 6],
+      [2, 3, 3], [3, 1, 1], [2, 2, 2],
     ]);
     for (const p of report.probes.filter(p => p.track === "A" || p.track === "C")) {
       const names = p.observations.filter(o => o.kind === "fixture").map(o => o.name);
@@ -112,16 +104,16 @@ describe("Eval v15 clinical safety, longitudinal care, regimen expansion and pro
     }
   });
 
-  it("reproduces the CUPISCO caveat with KEYNOTE-057 as the positive boundary control", () => {
+  it("enforces the CUPISCO ECOG 0-1 boundary alongside KEYNOTE-057", () => {
     const p = report.probes.find(p => p.id === "v15-d02-enrolment-boundary-unrecorded")!;
     expect(p.fixture).toBe("cup-guided");
-    expect(p.knownGap).toContain("NCT03498521");
+    expect(p.knownGap).toBeUndefined();
     const [positive, challenge] = p.observations.filter(o => o.name.includes("ECOG 3"));
     expect(positive).toMatchObject({ kind: "control", pass: true });
     expect(JSON.parse(positive.detail)).toMatchObject({ cohort: "nmibc-keynote", outside: true, fit: "outside" });
-    expect(challenge).toMatchObject({ kind: "fixture", pass: false });
+    expect(challenge).toMatchObject({ kind: "fixture", pass: true });
     expect(JSON.parse(challenge.detail)).toMatchObject({
-      cohort: "cup-enrolled", outside: false, fit: "not-stated", caveats: [{ kind: "enrolment-unrecorded" }],
+      cohort: "cup-enrolled", outside: true, fit: "outside", caveats: [{ kind: "enrolment-outside" }],
     });
   });
 

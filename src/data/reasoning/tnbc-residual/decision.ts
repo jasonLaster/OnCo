@@ -185,6 +185,7 @@ export const decisions: DecisionModelInput[] = [
           { claim: "kn522-fatal-sepsis-with-mi", summary: "The label reports a fatal case of sepsis with a heart attack. It does not tell us how much the anthracycline contributed." },
           { claim: "carboplatin-efs-brightness", summary: "The event-free survival comparison for carboplatin alone in BrighTNess was post hoc." },
           { claim: "geparsixto-carboplatin-os", summary: "In GeparSixto, which used a different chemotherapy regimen, adding carboplatin did not show a statistically significant overall survival benefit." },
+          { claim: "p76-na-os", summary: "In NACATRINE, adding carboplatin did not show a statistically significant overall survival benefit." },
         ],
       },
       {

@@ -260,11 +260,37 @@
           "percent": 47
         }
       ]
+    },
+    {
+      "id": "wm-innovate-pfs-initial",
+      "cohort": "wm-innovate",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "population": "Symptomatic Waldenström macroglobulinaemia, untreated or recurrent",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "group": "Ibrutinib plus rituximab",
+      "referenceGroup": "Placebo plus rituximab",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "estimate": 0.2,
+      "source": {
+        "section": "abstract",
+        "text": "At 30 months, the progression-free survival rate was 82% with ibrutinib-rituximab versus 28% with placebo-rituximab (hazard ratio for progression or death, 0.20; P<0.001)."
+      },
+      "analysis": "primary",
+      "endpointDefinition": "Progression or death by independent review committee assessment",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
     }
   ],
   "34606378": [
     {
       "id": "wm-innovate-pfs",
+      "supersedes": "wm-innovate-pfs-initial",
       "cohort": "wm-innovate",
       "endpoint": "Progression-free survival",
       "population": "Symptomatic Waldenström macroglobulinaemia, untreated or recurrent",

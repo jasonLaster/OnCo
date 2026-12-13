@@ -677,6 +677,36 @@
         "section": "abstract",
         "text": "Key grade ≥3 adverse events (venetoclax vs LDAC alone) were febrile neutropenia (32% vs 29%), neutropenia (47% vs 16%), and thrombocytopenia (45% vs 37%)."
       }
+    },
+    {
+      "id": "aml-viale-c-efs-hr-2020",
+      "cohort": "aml-viale-c",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Event-free survival",
+      "population": "Newly diagnosed acute myeloid leukaemia in adults ineligible for intensive chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "group": "Venetoclax plus low-dose cytarabine",
+      "referenceGroup": "Placebo plus low-dose cytarabine",
+      "endpointType": "clinical",
+      "analysisSet": "intention-to-treat",
+      "estimate": 0.58,
+      "source": {
+        "section": "full-text",
+        "url": "https://doi.org/10.1182/blood.2020004856",
+        "location": "Results, secondary end points, Table 4",
+        "text": "median EFS of 4.7 months (95% CI, 3.7-6.4) vs 2.0 months (95% CI, 1.6-3.1) in the placebo arm (HR, 0.58; 95% CI, 0.42-0.82; Table 4)."
+      },
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.82
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "note": "Planned primary cutoff, before the additional six months of follow-up."
+      }
     }
   ],
   "34599139": [
@@ -754,6 +784,7 @@
     },
     {
       "id": "aml-viale-c-efs-hr-2021",
+      "supersedes": "aml-viale-c-efs-hr-2020",
       "cohort": "aml-viale-c",
       "endpoint": "Event-free survival",
       "endpointType": "clinical",

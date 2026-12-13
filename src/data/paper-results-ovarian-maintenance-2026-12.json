@@ -1096,11 +1096,46 @@
      "percent": 7.2
     }
    ]
+  },
+  {
+   "id": "gog218-os-throughout-interim",
+   "cohort": "gog218-throughout",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "endpoint": "Overall survival",
+   "population": "GOG-0218, concurrent and maintenance bevacizumab versus placebo arms only.",
+   "groupBasis": "assigned-treatment",
+   "timeOrigin": "randomization",
+   "group": "Chemotherapy with concurrent and maintenance bevacizumab",
+   "referenceGroup": "Chemotherapy with placebo",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "estimate": 0.915,
+   "source": {
+    "section": "full-text",
+    "url": "https://doi.org/10.1056/nejmoa1104390",
+    "location": "Results, overall survival, Figure 3A, bevacizumab throughout versus control",
+    "text": "0.915 (95% CI, 0.727 to 1.152; P=0.45) in the bevacizumab-throughout group."
+   },
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.727,
+    "upper": 1.152
+   },
+   "analysis": "secondary",
+   "maturity": {
+    "final": false
+   },
+   "hypothesisTest": {
+    "pValue": 0.45,
+    "relation": "equal"
+   }
   }
  ],
  "31216226": [
   {
    "id": "gog218-os-throughout",
+   "supersedes": "gog218-os-throughout-interim",
    "cohort": "gog218-throughout",
    "endpoint": "Overall survival",
    "population": "GOG-0218, concurrent and maintenance bevacizumab versus placebo arms only.",

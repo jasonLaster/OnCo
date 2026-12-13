@@ -58,6 +58,37 @@
         "section": "abstract",
         "text": "The estimated restricted mean survival after 24 months of follow-up was 13.7 months (range, 12.0 to 15.4) as compared with 10.8 months (range, 9.4 to 12.2)."
       }
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "unit": "months",
+      "analysis": "co-primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 32.4,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "median": 16.5
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "median": 8.2
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "text": "At the second interim analysis, after a median follow-up (from randomization to data cutoff) of 32.4 months (range, 24.0 to 48.3), pembrolizumab was superior to chemotherapy with respect to progression-free survival (median, 16.5 vs. 8.2 months; hazard ratio, 0.60; 95% confidence interval [CI], 0.45 to 0.80; P = 0.0002)."
+      },
+      "population": "KEYNOTE-177 intention-to-treat population: untreated microsatellite instability-high or mismatch repair-deficient metastatic colorectal cancer (n=307)",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "id": "mcrc-kn-pfs-median-interim",
+      "cohort": "mcrc-kn",
+      "timeOrigin": "randomization"
     }
   ],
   "39631622": [

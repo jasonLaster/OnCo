@@ -88,3 +88,4 @@ import { pool257 } from "./ingestion-backfill-pool257-liver-2026-12"; ingestionP
 import { pool258 } from "./ingestion-backfill-pool258-prevention-2026-12"; ingestionPools.push(pool258);
 import { pool259 } from "./ingestion-backfill-pool259-breast-2026-12"; ingestionPools.push(pool259);
 import { pool260 } from "./ingestion-backfill-pool260-registries-2026-12"; ingestionPools.push(pool260);
+import { pool262 } from "./ingestion-backfill-pool262-ivermectin-2026-12"; ingestionPools.push(pool262);

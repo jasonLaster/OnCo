@@ -185,7 +185,10 @@ export function checkedArticle(xml: string, id: DocumentId, provider: string) {
   return { article, provider, xml, sha256: createHash("sha256").update(xml).digest("hex") };
 }
 
-export async function fetchArticle(id: DocumentId, request: RequestXml = fetch, cloudFirst = false) {
+type ArticleFetch = (ReturnType<typeof checkedArticle> & { url: string; error?: never })
+  | { error: string; article?: never; provider?: never; sha256?: never; url?: never };
+
+export async function fetchArticle(id: DocumentId, request: RequestXml = fetch, cloudFirst = false): Promise<ArticleFetch> {
   if (!/^PMC[1-9]\d*$/.test(id.pmcid) || !/^[1-9]\d*$/.test(id.pmid)) throw new Error("Invalid PMID or PMCID");
   const errors: string[] = [];
   const cloud = "https://pmc-oa-opendata.s3.amazonaws.com/";

@@ -185,6 +185,8 @@
    }
   },
   {
+   "id": "prostate-pten-os",
+   "cohort": "prostate-pten-os-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival from start of abiraterone",
@@ -349,6 +351,8 @@
  ],
  "27415448": [
   {
+   "id": "protect-baseline-ui",
+   "cohort": "protect-baseline-ui-cohort",
    "kind": "observed-proportion",
    "endpoint": "No urinary incontinence (ICIQ-UI score of 0)",
    "patientReported": {
@@ -1652,6 +1656,8 @@
  ],
  "30355464": [
   {
+   "id": "stampede-local-early-os",
+   "cohort": "stampede-local-early-os-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -2121,6 +2127,8 @@
    }
   },
   {
+   "id": "stampede-local-early-ae",
+   "cohort": "stampede-local-early-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 or 4 acute RTOG toxicity from prostate radiotherapy",
    "endpointType": "safety",
@@ -2235,6 +2243,8 @@
    }
   },
   {
+   "id": "stampede-local-early-os-interaction",
+   "cohort": "stampede-local-early-os-cohort",
    "kind": "interaction-test",
    "endpoint": "Overall survival",
    "population": "Men with newly diagnosed metastatic prostate cancer, intention to treat",
@@ -3854,6 +3864,8 @@
    }
   },
   {
+   "id": "pace-b-urinary-ui",
+   "cohort": "pace-b-urinary-ui-cohort",
    "kind": "reported-percentage",
    "endpoint": "EPIC-26 urinary incontinence reduction past the clinically important threshold, at any time up to week 12",
    "endpointType": "patient-reported",
@@ -5172,6 +5184,8 @@
  ],
  "32215577": [
   {
+   "id": "oriole-composite-prog",
+   "cohort": "oriole-composite-prog-cohort",
    "kind": "observed-proportion",
    "endpoint": "Disease progression at 6 months, composite",
    "endpointDefinition": "PSA progression, radiologic or symptomatic progression, start of androgen deprivation for any reason, death, or withdrawal after randomization. PSA rise of at least 25% above nadir and at least 2 ng/mL in the registered protocol, confirmed at least four weeks later. The outcome article prints 2 ng/dL.",
@@ -6009,6 +6023,8 @@
    }
   },
   {
+   "id": "biopsy-strategy-ae",
+   "cohort": "biopsy-strategy-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "At least one adverse event",
    "endpointType": "safety",
@@ -6838,6 +6854,8 @@
    }
   },
   {
+   "id": "psma-occult-dm",
+   "cohort": "psma-occult-dm-cohort",
    "kind": "observed-proportion",
    "endpoint": "Suspected distant metastasis found by PSMA PET/CT where conventional imaging showed none distant",
    "endpointType": "biomarker",
@@ -6897,6 +6915,8 @@
  ],
  "33738495": [
   {
+   "id": "card-exclusion-rpfs",
+   "cohort": "card-exclusion-rpfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Radiographic progression-free survival",
@@ -6977,6 +6997,8 @@
    }
   },
   {
+   "id": "card-exclusion-os",
+   "cohort": "card-exclusion-rpfs-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
@@ -7194,6 +7216,8 @@
    }
   },
   {
+   "id": "card-exclusion-rpfs-interaction",
+   "cohort": "card-exclusion-rpfs-cohort",
    "kind": "interaction-test",
    "endpoint": "Radiographic progression-free survival",
    "endpointType": "clinical",
@@ -8068,6 +8092,8 @@
    }
   },
   {
+   "id": "card-exclusion-ae",
+   "cohort": "card-exclusion-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Adverse events leading to death in the assessment period",
    "endpointType": "safety",
@@ -8790,6 +8816,8 @@
    }
   },
   {
+   "id": "stampede-quality-fail",
+   "cohort": "stampede-quality-fail-cohort",
    "kind": "landmark-rate",
    "endpoint": "Failure-free survival within the 2-year analysis period",
    "endpointType": "surrogate",
@@ -8910,6 +8938,8 @@
    }
   },
   {
+   "id": "stampede-quality-qol-interaction",
+   "cohort": "stampede-quality-fail-cohort",
    "kind": "interaction-test",
    "endpoint": "QLQ-C30 global quality of life over 2 years",
    "endpointType": "patient-reported",
@@ -11036,6 +11066,8 @@
    }
   },
   {
+   "id": "prostate-mri-guidance-qol",
+   "cohort": "prostate-mri-guidance-qol-cohort",
    "kind": "observed-proportion",
    "endpoint": "Clinically relevant decrement in EPIC-26 bowel score at 1 month",
    "population": "Men with clinically localised prostate cancer who received SBRT as randomised and were analysable at 90 days (complete case)",
@@ -13601,6 +13633,8 @@
  ],
  "37269841": [
   {
+   "id": "vision-function-qol",
+   "cohort": "vision-function-qol-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Time to worsening, FACT-P total score",
    "endpointDefinition": "Composite: worsening in score, clinical disease progression excluding radiographic and PSA progression, or death",
@@ -14358,6 +14392,8 @@
    }
   },
   {
+   "id": "vision-function-ae",
+   "cohort": "vision-function-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Dose reduction for myelosuppression",
    "endpointType": "safety",
@@ -18309,6 +18345,8 @@
  ],
  "38664019": [
   {
+   "id": "staging-before-rt-pfs",
+   "cohort": "staging-before-rt-pfs-cohort",
    "kind": "landmark-rate",
    "endpoint": "Progression-free survival",
    "endpointDefinition": "From randomisation to PSA more than 2 ng/mL above the post-radiotherapy nadir, recurrence on imaging or biopsy, start of salvage therapy, or death",
@@ -18417,6 +18455,8 @@
  ],
  "39279580": [
   {
+   "id": "aranote-primary-rpfs",
+   "cohort": "aranote-primary-rpfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Radiological progression-free survival",
@@ -18937,6 +18977,8 @@
    }
   },
   {
+   "id": "aranote-primary-ae",
+   "cohort": "aranote-primary-ae-cohort",
    "kind": "reported-percentage",
    "endpoint": "Fatigue, any grade",
    "endpointType": "safety",
@@ -19588,6 +19630,8 @@
    }
   },
   {
+   "id": "psmafore-initial-os",
+   "cohort": "psmafore-itt",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
@@ -19874,6 +19918,8 @@
    }
   },
   {
+   "id": "psmafore-initial-ae",
+   "cohort": "psmafore-initial-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Treatment-emergent adverse events of grade 3 or higher",
    "endpointType": "safety",
@@ -21229,6 +21275,8 @@
    }
   },
   {
+   "id": "psma-fields-tx",
+   "cohort": "psma-fields-tx-cohort",
    "kind": "observed-proportion",
    "endpoint": "Prostate-only radiotherapy given",
    "endpointType": "clinical",
@@ -21803,6 +21851,8 @@
    }
   },
   {
+   "id": "splash-lead-os",
+   "cohort": "wave9h-splash-lead-in",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
@@ -22026,6 +22076,8 @@
    "endpointDefinition": "Investigator-assessed time from randomisation to radiographic progression (RECIST 1.1 soft tissue, PCWG3 bone with confirmation) or death"
   },
   {
+   "id": "amplitude-repair-rpfs",
+   "cohort": "amplitude-repair-rpfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Radiographic progression-free survival",
@@ -22252,6 +22304,8 @@
    }
   },
   {
+   "id": "amplitude-repair-os",
+   "cohort": "amplitude-repair-rpfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -22339,6 +22393,8 @@
    }
   },
   {
+   "id": "amplitude-repair-ae",
+   "cohort": "amplitude-repair-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 or 4 adverse events",
    "endpointType": "safety",
@@ -30336,6 +30392,8 @@
  ],
  "41101975": [
   {
+   "id": "veterans-psma-tx",
+   "cohort": "veterans-psma-tx-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Start of any androgen deprivation therapy",
@@ -32051,6 +32109,8 @@
    }
   },
   {
+   "id": "dktk-imaging-tx",
+   "cohort": "dktk-imaging-tx-cohort",
    "kind": "observed-proportion",
    "endpoint": "Planned surgery not performed after PSMA PET showed unknown metastases",
    "endpointType": "clinical",
@@ -32137,6 +32197,8 @@
    }
   },
   {
+   "id": "dktk-imaging-ae",
+   "cohort": "dktk-imaging-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Any treatment-emergent adverse event after 68Ga-PSMA-11",
    "endpointType": "safety",
@@ -32347,6 +32409,8 @@
  ],
  "41968137": [
   {
+   "id": "deutenzalutamide-trial-rpfs",
+   "cohort": "deutenzalutamide-trial-rpfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Radiographic progression-free survival, investigator",
@@ -32471,6 +32535,8 @@
    }
   },
   {
+   "id": "deutenzalutamide-trial-os",
+   "cohort": "deutenzalutamide-trial-rpfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -32596,6 +32662,8 @@
    }
   },
   {
+   "id": "deutenzalutamide-trial-ae",
+   "cohort": "deutenzalutamide-trial-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 or higher adverse events",
    "endpointType": "safety",
@@ -33405,6 +33473,8 @@
  ],
  "42225101": [
   {
+   "id": "aglatimagene-rt-dfs",
+   "cohort": "aglatimagene-rt-dfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Disease-free survival",
@@ -33647,6 +33717,8 @@
    }
   },
   {
+   "id": "aglatimagene-rt-ae",
+   "cohort": "aglatimagene-rt-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Treatment-emergent adverse events of grade 3 or worse",
    "endpointType": "safety",
@@ -34428,6 +34500,8 @@
  ],
  "35671327": [
   {
+   "id": "stampede-local-later-os",
+   "cohort": "stampede-local-early-os-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "group": "Standard care plus prostate radiotherapy",
@@ -36348,6 +36422,8 @@
    }
   },
   {
+   "id": "stampede-local-later-os-interaction",
+   "cohort": "stampede-local-early-os-cohort",
    "kind": "interaction-test",
    "population": "Men with newly diagnosed metastatic hormone-sensitive prostate cancer in the STAMPEDE radiotherapy comparison",
    "groupBasis": "assigned-treatment",
@@ -36682,6 +36758,8 @@
  ],
  "41896701": [
   {
+   "id": "protect-cribriform-fail",
+   "cohort": "protect-cribriform-fail-cohort",
    "kind": "landmark-rate",
    "population": "Assigned to upfront prostatectomy and operated per protocol",
    "analysis": "primary",
@@ -37436,6 +37514,8 @@
  ],
  "39031642": [
   {
+   "id": "vision-events-rpfs",
+   "cohort": "vision-events-rpfs-cohort",
    "kind": "observed-proportion",
    "endpoint": "Radiographic progression or death event",
    "assessment": "VISION analysis cutoff",
@@ -39129,6 +39209,8 @@
  ],
  "39266383": [
   {
+   "id": "pace-a-pads-ui",
+   "cohort": "pace-a-pads-ui-cohort",
    "kind": "observed-proportion",
    "population": "PACE-A participants with low- or intermediate-risk localized prostate cancer and an available outcome at the visit",
    "groupBasis": "received-treatment",
@@ -39973,6 +40055,8 @@
  ],
  "38261983": [
   {
+   "id": "presto-recurrence-fail",
+   "cohort": "presto-recurrence-fail-cohort",
    "kind": "relative-effect",
    "population": "Men with high-risk biochemical recurrence after prostatectomy and no metastases on conventional imaging",
    "groupBasis": "assigned-treatment",
@@ -40617,6 +40701,8 @@
    }
   },
   {
+   "id": "presto-recurrence-ae",
+   "cohort": "presto-recurrence-ae-cohort",
    "kind": "observed-proportion",
    "population": "Men with high-risk biochemical recurrence after prostatectomy and no metastases on conventional imaging in the safety population",
    "groupBasis": "received-treatment",
@@ -41090,6 +41176,8 @@
    }
   },
   {
+   "id": "therap-uptake-os",
+   "cohort": "therap-itt",
    "kind": "interaction-test",
    "population": "Men with post-docetaxel mCRPC eligible by both PSMA and FDG PET in TheraP",
    "groupBasis": "assigned-treatment",
@@ -41330,6 +41418,8 @@
    "estimator": "kaplan-meier"
   },
   {
+   "id": "registry-sequences-os",
+   "cohort": "registry-sequences-os-cohort",
    "kind": "median-time-to-event",
    "population": "Men in the observational Prostate Cancer Registry with one of seven documented first- and second-line mCRPC treatment sequences",
    "groupBasis": "received-treatment",
@@ -43220,6 +43310,8 @@
  ],
  "39262180": [
   {
+   "id": "brisbane-uptake-fail",
+   "cohort": "brisbane-uptake-fail-cohort",
    "kind": "model-estimated-proportion",
    "population": "Brisbane development cohort after robot-assisted radical prostatectomy",
    "groupBasis": "measured-characteristic",
@@ -43671,6 +43763,8 @@
    }
   },
   {
+   "id": "embark-monotherapy-os",
+   "cohort": "embark-monotherapy-os-cohort",
    "kind": "relative-effect",
    "population": "Randomized monotherapy and leuprolide control groups with high-risk nonmetastatic biochemical recurrence",
    "groupBasis": "assigned-treatment",
@@ -46511,6 +46605,8 @@
    }
   },
   {
+   "id": "prostate-psa-first-pfs",
+   "cohort": "prostate-psa-first-pfs-cohort",
    "kind": "relative-effect",
    "population": "Selected patients with metastatic castration-resistant prostate cancer who completed three treatment lines",
    "groupBasis": "measured-characteristic",
@@ -47845,6 +47941,8 @@
    }
   },
   {
+   "id": "pass-metastasis-dm",
+   "cohort": "pass-metastasis-dm-cohort",
    "kind": "landmark-rate",
    "population": "Canary PASS participants with clinically localized prostate cancer",
    "groupBasis": "single-group",
@@ -49955,6 +50053,8 @@
    }
   },
   {
+   "id": "psmafore-mouth-ae",
+   "cohort": "psmafore-initial-ae-cohort",
    "kind": "relative-effect",
    "population": "Participants receiving at least one administration of their randomized study treatment",
    "groupBasis": "assigned-treatment",
@@ -50952,6 +51052,8 @@
    }
   },
   {
+   "id": "erspc-long-pcm",
+   "cohort": "erspc-long-pcm-cohort",
    "kind": "relative-effect",
    "population": "ERSPC core-age participants aged 55 to 69 at randomization, excluding French centers",
    "groupBasis": "assigned-strategy",
@@ -52192,6 +52294,8 @@
    }
   },
   {
+   "id": "arches-psa-rpfs",
+   "cohort": "arches-psa-rpfs-cohort",
    "kind": "relative-effect",
    "population": "ARCHES patients with detectable baseline PSA and available six-month PSA",
    "groupBasis": "observed-outcome",
@@ -52229,6 +52333,8 @@
    }
   },
   {
+   "id": "arches-psa-os",
+   "cohort": "arches-psa-rpfs-cohort",
    "kind": "relative-effect",
    "population": "ARCHES patients with detectable baseline PSA and available six-month PSA",
    "groupBasis": "observed-outcome",
@@ -52848,6 +52954,8 @@
  ],
  "42080884": [
   {
+   "id": "precise-biopsy-prog",
+   "cohort": "precise-biopsy-prog-cohort",
    "kind": "relative-effect",
    "measure": "odds-ratio",
    "endpoint": "Overall biopsy progression",
@@ -55854,6 +55962,8 @@
  ],
  "42890411": [
   {
+   "id": "enzamet-economic-os",
+   "cohort": "enzamet-itt",
    "kind": "restricted-mean-time",
    "population": "Men randomized in ENZAMET with metastatic hormone-sensitive prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -58461,6 +58571,8 @@
    }
   },
   {
+   "id": "lucape-escalation-ae",
+   "cohort": "lucape-escalation-pfs-cohort",
    "kind": "reported-percentage",
    "population": "Twelve treated phase Ia LuCape participants with previously treated metastatic castration-resistant prostate cancer",
    "groupBasis": "single-group",
@@ -58667,6 +58779,8 @@
    }
   },
   {
+   "id": "lucape-escalation-pfs",
+   "cohort": "lucape-escalation-pfs-cohort",
    "kind": "median-time-to-event",
    "population": "Twelve treated phase Ia LuCape participants with previously treated metastatic castration-resistant prostate cancer",
    "groupBasis": "single-group",
@@ -58699,6 +58813,8 @@
    }
   },
   {
+   "id": "lucape-escalation-os",
+   "cohort": "lucape-escalation-pfs-cohort",
    "kind": "median-time-to-event",
    "population": "Twelve treated phase Ia LuCape participants with previously treated metastatic castration-resistant prostate cancer",
    "groupBasis": "single-group",
@@ -59314,6 +59430,8 @@
    }
   },
   {
+   "id": "goteborg-invitation-pcm",
+   "cohort": "goteborg-invitation-pcm-cohort",
    "kind": "relative-effect",
    "groupBasis": "assigned-strategy",
    "population": "Eligible men randomized in the Göteborg population-based screening trial",
@@ -59485,6 +59603,8 @@
    }
   },
   {
+   "id": "goteborg-invitation-os",
+   "cohort": "goteborg-invitation-pcm-cohort",
    "kind": "relative-effect",
    "groupBasis": "assigned-strategy",
    "population": "Eligible men randomized in the Göteborg population-based screening trial",
@@ -59993,6 +60113,8 @@
    }
   },
   {
+   "id": "decipher-dose-prog",
+   "cohort": "decipher-dose-prog-cohort",
    "kind": "relative-effect",
    "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
    "groupBasis": "measured-characteristic",
@@ -60178,6 +60300,8 @@
    }
   },
   {
+   "id": "decipher-dose-os",
+   "cohort": "decipher-dose-prog-cohort",
    "kind": "relative-effect",
    "population": "RTOG 0126 patients with intermediate-risk prostate cancer and a biopsy sample passing genomic quality control",
    "groupBasis": "measured-characteristic",
@@ -65005,6 +65129,8 @@
    }
   },
   {
+   "id": "decipher-dose-fail-interaction",
+   "cohort": "decipher-dose-prog-cohort",
    "kind": "interaction-test",
    "endpoint": "Biochemical failure by Phoenix criteria",
    "endpointType": "surrogate",
@@ -65953,6 +66079,8 @@
    }
   },
   {
+   "id": "barcode-sepsis-ae",
+   "cohort": "barcode-sepsis-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Sepsis requiring hospital admission after biopsy",
    "endpointType": "safety",
@@ -67677,6 +67805,8 @@
    }
   },
   {
+   "id": "galahad-quality-qol",
+   "cohort": "galahad-quality-qol-cohort",
    "kind": "relative-effect",
    "population": "GALAHAD participants with metastatic castration-resistant prostate cancer receiving niraparib",
    "groupBasis": "measured-characteristic",
@@ -67983,6 +68113,8 @@
    }
   },
   {
+   "id": "prisma-staging-pfs",
+   "cohort": "prisma-staging-pfs-cohort",
    "kind": "relative-effect",
    "population": "PRISMA-PET analyzed patients with newly diagnosed prostate cancer requiring staging",
    "groupBasis": "assigned-strategy",
@@ -68495,6 +68627,8 @@
  ],
  "41037308": [
   {
+   "id": "pet-salvage-fail",
+   "cohort": "pet-salvage-fail-cohort",
    "kind": "relative-effect",
    "population": "Randomized PSMAiSRT participants after prostatectomy who proceeded to salvage radiotherapy",
    "groupBasis": "assigned-strategy",
@@ -68909,6 +69043,8 @@
    }
   },
   {
+   "id": "pet-salvage-ae",
+   "cohort": "pet-salvage-fail-cohort",
    "kind": "relative-effect",
    "population": "Randomized PSMAiSRT participants after prostatectomy who proceeded to salvage radiotherapy",
    "groupBasis": "assigned-strategy",
@@ -72090,6 +72226,8 @@
    }
   },
   {
+   "id": "euproms-pads-ui",
+   "cohort": "euproms-pads-ui-cohort",
    "kind": "observed-proportion",
    "endpoint": "No pad or adult diaper use",
    "population": "Respondents to the EUPROMS 2.0 one-year follow-up survey after prostate cancer",
@@ -72625,6 +72763,8 @@
    }
   },
   {
+   "id": "ravens-composite-pfs",
+   "cohort": "ravens-composite-pfs-cohort",
    "kind": "relative-effect",
    "population": "Modified intention-to-treat RAVENS participants with oligometastatic castration-sensitive prostate cancer and at least one bone metastasis",
    "groupBasis": "assigned-treatment",
@@ -73008,6 +73148,8 @@
    }
   },
   {
+   "id": "ravens-composite-ae",
+   "cohort": "ravens-composite-pfs-cohort",
    "kind": "observed-proportion",
    "population": "Modified intention-to-treat RAVENS participants with oligometastatic castration-sensitive prostate cancer and at least one bone metastasis",
    "groupBasis": "assigned-treatment",
@@ -74662,6 +74804,8 @@
    }
   },
   {
+   "id": "arpi-practice-prog",
+   "cohort": "arpi-practice-prog-cohort",
    "kind": "relative-effect",
    "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
    "groupBasis": "received-treatment",
@@ -75790,6 +75934,8 @@
    }
   },
   {
+   "id": "parp-real-world-os",
+   "cohort": "parp-real-world-os-cohort",
    "kind": "relative-effect",
    "population": "US clinicogenomic real-world metastatic castration-resistant prostate cancer cohort receiving a first single-agent PARP inhibitor; Tumor tissue genomic profiling",
    "groupBasis": "measured-characteristic",
@@ -76942,6 +77088,8 @@
    }
   },
   {
+   "id": "real-pro-os",
+   "cohort": "real-pro-psa-cohort",
    "kind": "relative-effect",
    "population": "REAL-Pro randomized patients aged at least 75 years with metastatic castration-resistant prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -76978,6 +77126,8 @@
    }
   },
   {
+   "id": "real-pro-psa",
+   "cohort": "real-pro-psa-cohort",
    "kind": "observed-proportion",
    "population": "REAL-Pro randomized patients aged at least 75 years with metastatic castration-resistant prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -77007,6 +77157,8 @@
    }
   },
   {
+   "id": "real-pro-ae",
+   "cohort": "real-pro-psa-cohort",
    "kind": "observed-proportion",
    "population": "REAL-Pro randomized patients aged at least 75 years with metastatic castration-resistant prostate cancer",
    "groupBasis": "assigned-treatment",
@@ -78010,6 +78162,8 @@
    }
   },
   {
+   "id": "depromp-biopsy-qol",
+   "cohort": "depromp-biopsy-qol-cohort",
    "kind": "reported-percentage",
    "population": "Biopsy-naive DEPROMP participants undergoing systematic, MRI-targeted and PSMA-targeted transrectal biopsy at one session",
    "groupBasis": "single-group",
@@ -83461,6 +83615,8 @@
    }
   },
   {
+   "id": "spanish-long-term-os",
+   "cohort": "spanish-long-term-os-cohort",
    "kind": "observed-proportion",
    "population": "Prospective Spanish localized prostate cancer cohort treated with prostatectomy, external beam radiotherapy or brachytherapy",
    "groupBasis": "single-group",
@@ -93592,6 +93748,8 @@
  ],
  "36367998": [
   {
+   "id": "salv-enza-fail",
+   "cohort": "salv-enza-fail-cohort",
    "kind": "relative-effect",
    "population": "SALV-ENZA high-risk PSA recurrence after radical prostatectomy",
    "groupBasis": "assigned-treatment",
@@ -93862,6 +94020,8 @@
    }
   },
   {
+   "id": "salv-enza-fail-interaction",
+   "cohort": "salv-enza-fail-cohort",
    "kind": "interaction-test",
    "population": "SALV-ENZA high-risk PSA recurrence after radical prostatectomy",
    "groupBasis": "assigned-treatment",
@@ -95921,6 +96081,8 @@
    }
   },
   {
+   "id": "salv-enza-ae",
+   "cohort": "salv-enza-ae-cohort",
    "kind": "event-count",
    "endpoint": "Patients reporting grade 3 adverse events",
    "endpointType": "safety",
@@ -96755,6 +96917,8 @@
  ],
  "41223345": [
   {
+   "id": "lunar-recurrence-pfs",
+   "cohort": "lunar-recurrence-pfs-cohort",
    "kind": "relative-effect",
    "population": "LUNAR oligorecurrent hormone-sensitive prostate cancer with evaluable postrandomization data",
    "groupBasis": "assigned-treatment",

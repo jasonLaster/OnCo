@@ -100,6 +100,8 @@
    }
   },
   {
+   "id": "postoperative-colon-rfs",
+   "cohort": "postoperative-colon-rfs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Recurrence-free survival",
@@ -2061,6 +2063,8 @@
    }
   },
   {
+   "id": "uk-flexible-scope-dss",
+   "cohort": "uk-flexible-scope-dss-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Colorectal cancer mortality",
@@ -2647,6 +2651,8 @@
    }
   },
   {
+   "id": "uk-flexible-scope-os",
+   "cohort": "uk-flexible-scope-dss-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "All-cause mortality",
@@ -5319,6 +5325,8 @@
    }
   },
   {
+   "id": "uk-flexible-scope-os-interaction",
+   "cohort": "uk-flexible-scope-dss-cohort",
    "kind": "interaction-test",
    "endpoint": "All-cause mortality",
    "endpointType": "clinical",
@@ -15463,6 +15471,8 @@
  ],
  "29800179": [
   {
+   "id": "colofol-frequency-os",
+   "cohort": "colofol-frequency-os-cohort",
    "kind": "landmark-rate",
    "endpoint": "5-year overall mortality",
    "population": "2,509 patients who had curative resection of stage II or III colorectal cancer",
@@ -15910,6 +15920,8 @@
    }
   },
   {
+   "id": "colofol-frequency-os-interaction",
+   "cohort": "colofol-frequency-os-cohort",
    "kind": "interaction-test",
    "endpoint": "5-year overall mortality",
    "population": "2,509 patients who had curative resection of stage II or III colorectal cancer",
@@ -35034,6 +35046,8 @@
    }
   },
   {
+   "id": "lynch-colon-os",
+   "cohort": "lynch-colon-os-cohort",
    "kind": "landmark-rate",
    "endpoint": "Crude survival after colon cancer",
    "endpointType": "clinical",
@@ -56648,6 +56662,8 @@
    }
   },
   {
+   "id": "recurrence-care-tx",
+   "cohort": "recurrence-care-tx-cohort",
    "kind": "observed-proportion",
    "endpoint": "Curative-intent treatment of the recurrence",
    "population": "15 patients with confirmed recurrence",
@@ -77624,6 +77640,8 @@
  ],
  "39847361": [
   {
+   "id": "tme-route-dfs",
+   "cohort": "tme-route-dfs-cohort",
    "kind": "landmark-rate",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
@@ -85996,6 +86014,8 @@
    }
   },
   {
+   "id": "plasma-clonality-dna",
+   "cohort": "plasma-clonality-dna-cohort",
    "kind": "reported-percentage",
    "endpoint": "Primary tumor variants detected in plasma",
    "population": "Discovery cohort (Spain)",
@@ -86965,6 +86985,8 @@
  ],
  "41037274": [
   {
+   "id": "pooled-recurrence-ttr",
+   "cohort": "pooled-recurrence-ttr-cohort",
    "kind": "observed-proportion",
    "endpoint": "Recurrence in the peak 6-month interval",
    "endpointType": "clinical",
@@ -87518,6 +87540,8 @@
    "endpointDefinition": "10% or less residual viable tumour"
   },
   {
+   "id": "proficient-colon-pcr",
+   "cohort": "proficient-colon-pcr-cohort",
    "kind": "observed-proportion",
    "endpoint": "Pathological complete response",
    "endpointType": "surrogate",
@@ -87625,6 +87649,8 @@
    }
   },
   {
+   "id": "proficient-colon-stop",
+   "cohort": "proficient-colon-stop-cohort",
    "kind": "observed-proportion",
    "endpoint": "Celecoxib stopped for toxicity",
    "endpointType": "safety",
@@ -87839,6 +87865,8 @@
    }
   },
   {
+   "id": "proficient-colon-os",
+   "cohort": "proficient-colon-os-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
@@ -90097,6 +90125,8 @@
  ],
  "41237309": [
   {
+   "id": "height-crc-dss",
+   "cohort": "height-crc-dss-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Colorectal cancer-specific mortality",
@@ -97489,6 +97519,8 @@
    }
   },
   {
+   "id": "screesco-invitation-ae",
+   "cohort": "screesco-invitation-os-cohort",
    "kind": "incidence-rate",
    "endpoint": "Cardiovascular event",
    "endpointDefinition": "Registered during the diagnostic phase",
@@ -97812,6 +97844,8 @@
    }
   },
   {
+   "id": "screesco-invitation-os",
+   "cohort": "screesco-invitation-os-cohort",
    "kind": "relative-effect",
    "measure": "rate-ratio",
    "endpoint": "All-cause mortality",
@@ -98670,6 +98704,8 @@
    }
   },
   {
+   "id": "irrigation-harm-persistent",
+   "cohort": "irrigation-harm-persistent-cohort",
    "kind": "observed-proportion",
    "endpoint": "Still had major low anterior resection syndrome",
    "endpointType": "patient-reported",
@@ -98696,6 +98732,8 @@
    }
   },
   {
+   "id": "irrigation-harm-ae",
+   "cohort": "irrigation-harm-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Complications of irrigation",
    "endpointType": "safety",
@@ -99051,6 +99089,8 @@
    }
   },
   {
+   "id": "organoid-sensitive-orr",
+   "cohort": "organoid-sensitive-orr-cohort",
    "kind": "observed-proportion",
    "endpoint": "Clinical response, organoids sensitive by diameter change",
    "endpointType": "clinical",
@@ -99356,6 +99396,8 @@
    }
   },
   {
+   "id": "follow-up-recurrence-ttr",
+   "cohort": "follow-up-recurrence-ttr-cohort",
    "kind": "observed-proportion",
    "endpoint": "Disease recurrence",
    "endpointType": "clinical",
@@ -115676,6 +115718,8 @@
    }
   },
   {
+   "id": "serial-crc-os",
+   "cohort": "serial-crc-os-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival by ctDNA growth rate",

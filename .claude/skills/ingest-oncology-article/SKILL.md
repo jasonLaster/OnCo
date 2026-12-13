@@ -135,6 +135,9 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
 - A PMC author manuscript can differ from the abstract (a 99.5% interval against a 95% one, 6.5 against 6.9 months). Keep both
   and mark the later one with `sourceConflict`; never choose silently.
 - Verify every `source.text` against the fetched abstract or full text with a script before writing the file, not after.
+- `observed-proportion` and `reported-percentage` need `assessment`, safety rows included; a missing one fails every gate
+  at import (pool 188 lost a Modal batch to it). The number check reads number words ("eight", "Twenty-five") and
+  leading-dot p-values (".029"), so a count printed as a word can still be typed.
 
 ## Run the gates on Modal
 

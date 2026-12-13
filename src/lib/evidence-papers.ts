@@ -38,6 +38,7 @@ import gtnTreatmentPapers from "@/data/spikes/gtn-treatment-papers";
 import salivaryGlandPapers from "@/data/spikes/salivary-gland-papers";
 import nmibcPapers from "@/data/spikes/nmibc-papers";
 import cupPapers from "@/data/spikes/cup-papers";
+import neuroblastomaPapers from "@/data/spikes/neuroblastoma-papers";
 import penileCancerPapers from "@/data/spikes/penile-cancer-papers";
 import vulvarCancerPapers from "@/data/spikes/vulvar-cancer-papers";
 import mastectomyTypePapers from "@/data/spikes/mastectomy-type-papers";
@@ -124,6 +125,7 @@ const RECORDS = [
   salivaryGlandPapers.entities,
   nmibcPapers.entities,
   cupPapers.entities,
+  neuroblastomaPapers.entities,
   penileCancerPapers.entities,
   vulvarCancerPapers.entities,
   mastectomyTypePapers.entities,
@@ -163,7 +165,7 @@ const RECORDS = [
   waldenstromTreatmentPapers.entities,
 ];
 
-export const EVIDENCE_PAPER_FILES = 75;
+export const EVIDENCE_PAPER_FILES = RECORDS.length;
 
 /** Added to a search document's tags; one word that no question contains. */
 export const EVIDENCE_PAPER_TAG = "slicepaper";

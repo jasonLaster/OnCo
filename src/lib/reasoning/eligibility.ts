@@ -156,6 +156,7 @@ const dimensions = [
   "gtnSetting", "gtnCourse", "gtnInterval",
   "nmibcRisk", "nmibcBcgStatus", "nmibcSurgery", "nmibcInstillation",
   "cupPattern", "cupCourse", "cupChemotherapy", "cupMarker",
+  "nblSetting", "nblPhase", "nblPostAntibodyResponse",
   "salivarySetting", "salivaryAr", "salivaryHer2", "salivaryNtrk", "salivaryPrior",
   "penileHistology", "penileSetting", "penilePrior", "penileMarker",
   "vulvarHistology", "vulvarSetting", "vulvarEarlyTumour", "vulvarSentinelNode", "vulvarPriorDrugTreatment",

@@ -1608,6 +1608,33 @@ boundaries.push(
     single(cupModel, cupLater, { unknown: { "cup-braf": ["cupMarker"], "cup-ret": ["cupMarker"] } })],
 );
 
+const nblModel = "neuroblastoma-treatment-decision";
+const nblCase = (setting: NonNullable<Situation["nblSetting"]>[number], phase?: NonNullable<Situation["nblPhase"]>[number]): Situation =>
+  ({ cancer: "neuroblastoma", nblSetting: [setting], ...(phase && { nblPhase: [phase] }) });
+const afterAntibody = nblCase("high", "after-antibody");
+boundaries.push(
+  ["nbl-lower-risk", "How do infant observation, local surgery and intermediate-risk chemotherapy differ?",
+    single(nblModel, nblCase("infant"), { applies: ["nbl-observation"], excludes: ["nbl-surgery", "nbl-induction"] }),
+    single(nblModel, nblCase("local"), { applies: ["nbl-surgery"], excludes: ["nbl-observation", "nbl-intermediate"] }),
+    single(nblModel, nblCase("intermediate"), { applies: ["nbl-intermediate"], excludes: ["nbl-tandem", "nbl-dfmo"] })],
+  ["nbl-consolidation", "Which high-risk options come before and after induction?",
+    single(nblModel, nblCase("high", "induction"), { applies: ["nbl-induction"], excludes: ["nbl-tandem", "nbl-immunotherapy", "nbl-dfmo"] }),
+    single(nblModel, nblCase("high", "consolidation"), { applies: ["nbl-tandem"], excludes: ["nbl-induction", "nbl-immunotherapy"],
+      against: [["nbl-tandem", "nbl-tandem-os"]], open: [["nbl-tandem", "nbl-tandem-selection"]] })],
+  ["nbl-maintenance", "When can a family discuss eflornithine after anti-GD2 treatment?",
+    single(nblModel, nblCase("high", "immunotherapy"), { applies: ["nbl-immunotherapy"], excludes: ["nbl-dfmo"],
+      against: [["nbl-immunotherapy", "nbl-pregnancy"], ["nbl-immunotherapy", "nbl-pain"]] }),
+    single(nblModel, afterAntibody, { unknown: { "nbl-dfmo": ["nblPostAntibodyResponse"] } }),
+    single(nblModel, { ...afterAntibody, nblPostAntibodyResponse: ["less"] }, { excludes: ["nbl-dfmo"] }),
+    single(nblModel, { ...afterAntibody, nblPostAntibodyResponse: ["partial-or-better"] }, { applies: ["nbl-dfmo"], excludes: ["nbl-immunotherapy"],
+      open: [["nbl-dfmo", "nbl-dfmo-external"]], against: [["nbl-dfmo", "nbl-monitor"]] })],
+  ["nbl-relapse", "Does first relapse or refractory disease supersede the previous maintenance plan?",
+    single(nblModel, { ...nblCase("relapse", "after-antibody"), nblPostAntibodyResponse: ["partial-or-better"] }, {
+      applies: ["nbl-relapse"], excludes: ["nbl-dfmo", "nbl-immunotherapy", "nbl-tandem"],
+      open: [["nbl-relapse", "nbl-relapse-no-control"]], against: [["nbl-relapse", "nbl-relapse-pain"]] }),
+    single(nblModel, nblCase("other"), { excludes: ["nbl-relapse", "nbl-induction"] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

@@ -10,7 +10,7 @@ import {
   situationFor, toolInputs, type CompiledCardBinding, type CompileConfig, type CompiledQuestion,
 } from "./decision-compiler";
 import { compareOptions, gradeClaim, validatePlan } from "./reasoner";
-import { safetyRegimens } from "./patient-safety";
+import { contraindicationAlertsFor, safetyRegimens } from "./patient-safety";
 import { DIMENSIONS } from "./situation";
 import { TOOL_ADAPTERS } from "./tool-differential";
 
@@ -122,21 +122,21 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 74 compiled aids and no classic one, covering all 75 decision models across 70 slices", () => {
+  it("serves 75 compiled aids and no classic one, covering all 76 decision models across 71 slices", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cup-treatment-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
-      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nmibc-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "penile-cancer-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroblastoma-treatment-decision", "neuroendocrine-treatment-decision", "nmibc-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "penile-cancer-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "salivary-gland-decision",
       "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "t-cell-lymphoma-decision", "testicular-gct-decision", "thymic-tumours-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision", "uveal-melanoma-decision", "vulvar-cancer-decision", "waldenstrom-treatment-decision",
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(74);
-    expect(DECISION_TOOLS).toHaveLength(74);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(75);
+    expect(DECISION_TOOLS).toHaveLength(75);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -148,9 +148,9 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(reasoningSlices).toHaveLength(70);
-    expect(decisionModels).toHaveLength(75);
-    expect(covered.size).toBe(75);
+    expect(reasoningSlices).toHaveLength(71);
+    expect(decisionModels).toHaveLength(76);
+    expect(covered.size).toBe(76);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -227,6 +227,45 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("keeps neuroblastoma risk groups, consolidation, post-antibody response and first relapse separate", () => {
+    const tool = toolById("neuroblastoma-treatment-decision")!;
+    const high = { setting: "high", phase: "after-antibody", response: "partial-or-better" };
+    for (const [setting, option] of Object.entries({ infant: "observation", local: "surgery", intermediate: "intermediate", relapse: "relapse" })) {
+      expect(tool.decide({ ...high, setting })).toEqual(["nbl-" + option]);
+    }
+    expect(tool.decide(high)).toEqual(["nbl-dfmo"]);
+    expect(tool.decide({ ...high, response: "less" })).toEqual([GAP_CARD_ID]);
+    expect(tool.compiled!.status({ ...high, response: "unknown" })["nbl-dfmo"].eligibility).toBe("undetermined");
+    for (const [phase, option] of Object.entries({ induction: "induction", consolidation: "tandem", immunotherapy: "immunotherapy" })) {
+      expect(tool.decide({ ...high, phase })).toEqual(["nbl-" + option]);
+    }
+    expect(g.claims.get("nbl-dfmo")!.evidence[0].inference).toBe("observational-comparison");
+    expect(g.claims.get("nbl-relapse")!.evidence[0].inference).toBe("single-arm");
+    expect(g.claims.get("nbl-antibody")!.intervention).toContain("aldesleukin");
+  });
+
+  it("screens the actual neuroblastoma regimens and keeps drug-specific cautions on the cards", () => {
+    const tool = toolById("neuroblastoma-treatment-decision")!;
+    const model = modelOf(tool)!;
+    const regimen = (id: string) => safetyRegimens(model.options.find(o => o.id === "nbl-" + id)!);
+    expect(regimen("immunotherapy")).toEqual([["dinutuximab", "sargramostim", "isotretinoin"]]);
+    expect(regimen("relapse")).toEqual([["irinotecan", "temozolomide", "dinutuximab", "sargramostim"]]);
+    expect(regimen("intermediate")).toEqual([["carboplatin", "cyclophosphamide", "doxorubicin", "etoposide"]]);
+    expect(regimen("induction")).toEqual([["topotecan", "cyclophosphamide", "cisplatin", "etoposide", "doxorubicin", "vincristine"]]);
+    const patient = { cancer: "neuroblastoma", nblSetting: ["high" as const], nblPhase: ["induction" as const] };
+    const rows = evaluateDecision(g, model, patient, { atoms: { creatinineClearanceMlMin: 42 } });
+    expect(rows.find(row => row.id === "nbl-induction")!.eligibility).toBe("ineligible");
+    const alerts = contraindicationAlertsFor(g, model, patient, undefined, { atoms: { priorCisplatinMgM2: 350, priorDoxorubicinMgM2: 500 } });
+    expect(alerts.filter(a => a.option === "nbl-induction").map(a => a.gate)).toEqual(expect.arrayContaining(["cisplatin-cumulative", "anthracycline-cumulative"]));
+    const pregnancy = contraindicationAlertsFor(g, model, { ...patient, nblPhase: ["immunotherapy"], pregnancyStatus: ["pregnant"] });
+    expect(pregnancy.some(a => a.option === "nbl-immunotherapy" && a.drugs.includes("isotretinoin") &&
+      (a.severity === "hold" || a.severity === "contraindicated"))).toBe(true);
+    const text = (id: string) => tool.cards.find(c => c.id === "nbl-" + id)!.meaning;
+    expect(text("immunotherapy")).toContain("pregnancy");
+    for (const id of ["immunotherapy", "relapse"]) expect(text(id)).toContain("nerve pain");
+    expect(text("dfmo")).toContain("hearing and lower blood counts");
   });
 
   it("separates CUP work-up, favourable patterns, induction control and progression", () => {

@@ -57,7 +57,7 @@ export function appendPool169(name: string, slice: { [K in keyof SliceAddition]:
     const rate = row.kind === "observed-proportion" || row.kind === "reported-percentage";
     const applicability: Record<string, string> = {};
     if ("analysis" in row && (row.analysis === "exploratory" || row.analysis === "post-hoc")) applicability.analysis = limit;
-    if ("maturity" in row && row.maturity?.final === false) applicability.immature = limit;
+    if ("maturity" in row && (row.maturity as { final?: boolean } | undefined)?.final === false) applicability.immature = limit;
     extra.bindings.push({ result, population, intervention, comparator, comparatorKind, endpoint });
     extra.claims.push({
       id, statement, situation, intervention, comparator, kind: safety ? "safety" : rate ? "rate" : "effect",

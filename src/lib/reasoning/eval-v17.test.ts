@@ -180,7 +180,8 @@ describe("Eval v17 clinical safety, longitudinal rechallenge, named comedication
 
   it("distinguishes the dated FDA TNBC withdrawal from the active SCLC listing", () => {
     const [lung, breast, notice] = report.probes[12].observations.map(o => JSON.parse(o.detail));
-    expect([lung.template, breast.template]).toEqual(["regional-approvals", "regional-approvals"]);
+    // The TNBC question is answered from the scoped FDA withdrawal row (indication-status), not the regional list.
+    expect([lung.template, breast.template]).toEqual(["regional-approvals", "indication-status"]);
     expect(lung.relevant.join(" ")).toMatch(/products for small.cell lung cancer approved.*FDA.*atezolizumab/i);
     expect(breast.relevant.join(" ")).not.toMatch(/products for metastatic triple.negative breast cancer approved.*FDA.*atezolizumab/i);
     expect(notice.relevant.join(" ")).toMatch(/withdraw|withdrew/i);

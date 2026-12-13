@@ -1,0 +1,1688 @@
+{
+  "33151258": [
+    {
+      "id": "p124-chip-all",
+      "cohort": "p124-chip",
+      "population": "Advanced prostate cancer with paired plasma and whole-blood testing at the University of Washington",
+      "groupBasis": "single-group",
+      "endpoint": "Clonal hematopoiesis interfering with plasma cell-free DNA testing",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "At paired blood sampling",
+      "groups": [
+        {
+          "group": "Paired samples",
+          "numerator": 13,
+          "denominator": 69,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10,
+            "upper": 30
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7645740/",
+        "location": "Results, clonal hematopoiesis interference",
+        "text": "We detected CHIP interference clones at least 2% variant fraction in 13 of 69 patients (19%; 95% CI, 10%-30%)."
+      },
+      "context": {
+        "location": "Methods, paired samples and definition of interference",
+        "text": "We retrospectively reviewed cfDNA study results from 69 patients with advanced prostate cancer (metastatic disease or with rising PSA following localized therapy) sequenced by our Clinical Laboratory Improvement Amendments (CLIA)-certified and College of American Pathologists (CAP)-accredited clinical UW-OncoPlexCT protocol. Plasma cfDNA and a paired whole-blood control sample were tested in every patient.4,7 We defined CHIP interference as a pathogenic variant with variant allele fractions (VAFs) of at least 2% in both the whole blood and plasma."
+      }
+    },
+    {
+      "id": "p124-chip-repair",
+      "cohort": "p124-chip",
+      "population": "Advanced prostate cancer with paired plasma and whole-blood testing at the University of Washington",
+      "groupBasis": "single-group",
+      "endpoint": "Clonal hematopoiesis affecting DNA repair genes used for PARP inhibitor selection",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "At paired blood sampling",
+      "groups": [
+        {
+          "group": "Paired samples",
+          "numerator": 7,
+          "denominator": 69,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4,
+            "upper": 20
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7645740/",
+        "location": "Results, clonal hematopoiesis interference",
+        "text": "We detected CHIP interference clones at least 2% variant fraction in 13 of 69 patients (19%; 95% CI, 10%-30%). Seven patients (10%; 95% CI, 4%-20%) had CHIP variants in DNA repair genes that are used for PARPi selection (ATM n = 5, BRCA2, n = 1 and CHEK2, n = 1) (Figure) (Table)."
+      },
+      "context": {
+        "location": "Methods, paired samples and definition of interference",
+        "text": "We retrospectively reviewed cfDNA study results from 69 patients with advanced prostate cancer (metastatic disease or with rising PSA following localized therapy) sequenced by our Clinical Laboratory Improvement Amendments (CLIA)-certified and College of American Pathologists (CAP)-accredited clinical UW-OncoPlexCT protocol. Plasma cfDNA and a paired whole-blood control sample were tested in every patient.4,7 We defined CHIP interference as a pathogenic variant with variant allele fractions (VAFs) of at least 2% in both the whole blood and plasma."
+      }
+    },
+    {
+      "id": "p124-chip-age",
+      "cohort": "p124-chip",
+      "population": "Advanced prostate cancer with paired plasma and whole-blood testing at the University of Washington",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Clonal hematopoiesis interference by age at testing",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "At paired blood sampling",
+      "groups": [
+        {
+          "group": "40 to 50 years",
+          "numerator": 0,
+          "denominator": 6
+        },
+        {
+          "group": "51 to 60 years",
+          "numerator": 2,
+          "denominator": 16
+        },
+        {
+          "group": "61 to 70 years",
+          "numerator": 1,
+          "denominator": 16
+        },
+        {
+          "group": "71 to 80 years",
+          "numerator": 5,
+          "denominator": 24
+        },
+        {
+          "group": "81 to 90 years",
+          "numerator": 5,
+          "denominator": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7645740/",
+        "location": "Results, clonal hematopoiesis interference",
+        "text": "We observed that CHIP interference correlated exponentially with increasing age (R2 = 0.82). We detected CHIP in 0% (0/6) of men aged 40 to 50 years, 12.5% (2/16) of men aged 51 to 60 years, 6.3% (1/16) of men aged 61 to 70 years, 20.8% (5/24) of men aged 71 to 80 years, and 71% (5/7) of men aged 81 to 90 years (Figure, A)."
+      },
+      "context": {
+        "location": "Methods, paired samples and definition of interference",
+        "text": "We retrospectively reviewed cfDNA study results from 69 patients with advanced prostate cancer (metastatic disease or with rising PSA following localized therapy) sequenced by our Clinical Laboratory Improvement Amendments (CLIA)-certified and College of American Pathologists (CAP)-accredited clinical UW-OncoPlexCT protocol. Plasma cfDNA and a paired whole-blood control sample were tested in every patient.4,7 We defined CHIP interference as a pathogenic variant with variant allele fractions (VAFs) of at least 2% in both the whole blood and plasma."
+      }
+    },
+    {
+      "id": "p124-chip-variants",
+      "cohort": "p124-chip-repair-carriers",
+      "population": "Patients with pathogenic DNA repair variants in the paired testing series",
+      "groupBasis": "repeated-measurement",
+      "endpoint": "DNA repair variants classified as true positives among calls retained by each analysis",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "At paired blood sampling",
+      "groups": [
+        {
+          "group": "Plasma alone",
+          "numerator": 15,
+          "denominator": 23
+        },
+        {
+          "group": "Plasma with paired whole blood",
+          "numerator": 15,
+          "denominator": 15
+        }
+      ],
+      "analysisUnit": "variants",
+      "endpointDefinition": "The authors counted germline and non-CHIP somatic variants as true positives.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7645740/",
+        "location": "Results, variant classification",
+        "text": "Restricting the assay to a plasma-only analysis, only 65% of DNA repair gene variants detected were true positives (15/23). When incorporating a paired whole-blood control to remove CHIP interference, all DNA repair gene variants were true positives (15/15, 100%)."
+      },
+      "context": {
+        "location": "Results, sources of variants",
+        "text": "In 20 patients with advanced prostate cancer, we detected a total of 23 pathogenic variants in DNA repair gene variants used for selection of PARPi therapy, from the following source(s): CHIP interference somatic (n = 8, 1 patient had 2), non-CHIP somatic (n = 9), germline (n = 6) (Figure, B). We considered germline variants and non-CHIP somatic variants as true positives (n = 15) and CHIP interference as false positives (n = 8)."
+      }
+    }
+  ],
+  "39563287": [
+    {
+      "id": "p124-kcr-metastasis",
+      "cohort": "p124-kcr-staged",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre and known distant metastasis status",
+      "groupBasis": "single-group",
+      "endpoint": "Distant metastasis at presentation",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "At diagnosis",
+      "groups": [
+        {
+          "group": "Distant metastasis status available",
+          "numerator": 178,
+          "denominator": 408
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Results, disease at presentation",
+        "text": "Metastatic disease at initial presentation accounted for 178(43.6%) (Table 1)."
+      },
+      "context": {
+        "location": "Table 1, distant metastasis",
+        "text": "Distant Metastasis (n = 408)"
+      }
+    },
+    {
+      "id": "p124-kcr-surveillance",
+      "cohort": "p124-kcr-treated",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre with treatment records",
+      "groupBasis": "single-group",
+      "endpoint": "Surveillance offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Treatment record available",
+          "numerator": 17,
+          "denominator": 465
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Surveillance",
+        "text": "Surveillance* | 17(3.7)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-watchful",
+      "cohort": "p124-kcr-treated",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre with treatment records",
+      "groupBasis": "single-group",
+      "endpoint": "Watchful waiting offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Treatment record available",
+          "numerator": 2,
+          "denominator": 465
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Watchful waiting",
+        "text": "Watchful waiting | 2(0.4)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-surgery",
+      "cohort": "p124-kcr-treated",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre with treatment records",
+      "groupBasis": "single-group",
+      "endpoint": "Radical prostatectomy alone offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Treatment record available",
+          "numerator": 3,
+          "denominator": 465
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Radical prostatectomy alone",
+        "text": "Radical prostatectomy alone | 3(0.7)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-surgery-adt",
+      "cohort": "p124-kcr-treated",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre with treatment records",
+      "groupBasis": "single-group",
+      "endpoint": "Radical prostatectomy with androgen deprivation offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Treatment record available",
+          "numerator": 1,
+          "denominator": 465
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Radical prostatectomy with androgen deprivation",
+        "text": "Radical Prostatectomy and ADT | 1(0.2)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-rt-adt",
+      "cohort": "p124-kcr-treated",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre with treatment records",
+      "groupBasis": "single-group",
+      "endpoint": "Radical radiotherapy with androgen deprivation offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Treatment record available",
+          "numerator": 2,
+          "denominator": 465
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Radical radiotherapy with androgen deprivation",
+        "text": "Radical radiotherapy and ADT | 2(0.4)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-adt",
+      "cohort": "p124-kcr-treated",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre with treatment records",
+      "groupBasis": "single-group",
+      "endpoint": "Androgen deprivation alone offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Treatment record available",
+          "numerator": 440,
+          "denominator": 465
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Androgen deprivation alone",
+        "text": "Androgen deprivation therapy (ADT) only | 440(94.6)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-surgical",
+      "cohort": "p124-kcr-adt",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre offered androgen deprivation alone",
+      "groupBasis": "single-group",
+      "endpoint": "Surgical androgen deprivation alone offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Androgen deprivation alone",
+          "numerator": 293,
+          "denominator": 440
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Surgical androgen deprivation alone",
+        "text": "Surgical ADT (BTO) | 293(66.6)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-medical",
+      "cohort": "p124-kcr-adt",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre offered androgen deprivation alone",
+      "groupBasis": "single-group",
+      "endpoint": "Medical androgen deprivation alone offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Androgen deprivation alone",
+          "numerator": 97,
+          "denominator": 440
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Medical androgen deprivation alone",
+        "text": "Medical ADT** | 97(22.0)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    },
+    {
+      "id": "p124-kcr-combined",
+      "cohort": "p124-kcr-adt",
+      "population": "Northern Tanzania, histologically confirmed prostate cancer with records at Kilimanjaro Christian Medical Centre offered androgen deprivation alone",
+      "groupBasis": "single-group",
+      "endpoint": "Combined surgical and medical androgen deprivation offered",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "Treatment recorded in the chart",
+      "groups": [
+        {
+          "group": "Androgen deprivation alone",
+          "numerator": 50,
+          "denominator": 440
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11575071/",
+        "location": "Table 2, Combined surgical and medical androgen deprivation",
+        "text": "Combined surgical and medical ADT | 50(11.4)"
+      },
+      "context": {
+        "location": "Results, available treatment records",
+        "text": "Of the 714 Pca subjects, 465(65.1%) had their treatment record available, whereby 237(51%) had an unknown T stage with N0/Nx M0. A total of 440(94.6%) subjects were kept on ADT alone."
+      }
+    }
+  ],
+  "36353661": [
+    {
+      "id": "p124-pcr-ttp",
+      "cohort": "registry-sequences-os-cohort",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "population": "Men in the observational Prostate Cancer Registry with one of seven documented first- and second-line mCRPC treatment sequences",
+      "groupBasis": "received-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Time to progression",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Abiraterone plus prednisone then docetaxel",
+          "n": 178,
+          "median": 5.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 7.2
+          }
+        },
+        {
+          "group": "Abiraterone plus prednisone then enzalutamide",
+          "n": 99,
+          "median": 8.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.2,
+            "upper": 10.8
+          }
+        },
+        {
+          "group": "Abiraterone plus prednisone then radium-223",
+          "n": 27,
+          "median": 6.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.3,
+            "upper": 9.9
+          }
+        },
+        {
+          "group": "Docetaxel then abiraterone plus prednisone",
+          "n": 191,
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.7,
+            "upper": 8.0
+          }
+        },
+        {
+          "group": "Docetaxel then cabazitaxel",
+          "n": 74,
+          "median": 7.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.0,
+            "upper": 8.3
+          }
+        },
+        {
+          "group": "Docetaxel then enzalutamide",
+          "n": 116,
+          "median": 8.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.1,
+            "upper": 9.0
+          }
+        },
+        {
+          "group": "Enzalutamide then docetaxel",
+          "n": 42,
+          "median": 7.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.8,
+            "upper": 9.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Time to progression (mo)a, median (95% CI) | 5.8 (5.3–7.2) | 8.7 (6.2–10.8) | 6.2 (4.3–9.9) | 7.4 (6.7–8.0) | 7.1 (6.0–8.3) | 8.1 (7.1–9.0) | 7.6 (4.8–9.3)",
+        "tableHeader": "Treatment sequence | ABI-DOCE (n = 178) | ABI-ENZA (n = 99) | ABI-RAD (n = 27) | DOCE-ABI (n = 191) | DOCE-CABA (n = 74) | DOCE-ENZA (n = 116) | ENZA-DOCE (n = 42)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637537/"
+      },
+      "context": {
+        "location": "Results, eligible sequences",
+        "text": "Data from 727 patients in the PCR were eligible for inclusion, with seven treatment sequences analysed: abiraterone-docetaxel (ABI-DOCE; n = 178), abiraterone-enzalutamide (ABI-ENZA; n = 99), abiraterone–radium-223 (ABI-RAD; n = 27), docetaxel-abiraterone (DOCE-ABI; n = 191), docetaxel-cabazitaxel (DOCE-CABA; n = 74), docetaxel-enzalutamide (DOCE-ENZA; n = 116), and enzalutamide-docetaxel (ENZA-DOCE; n = 42)."
+      },
+      "endpointDefinition": "Follow-up from first mCRPC treatment. The footnote describes censoring after second-line treatment starts and censoring at registry end in patients without progression.",
+      "estimator": "kaplan-meier"
+    },
+    {
+      "id": "p124-pcr-pfs2",
+      "cohort": "registry-sequences-os-cohort",
+      "timeOrigin": "start-of-treatment",
+      "kind": "median-time-to-event",
+      "population": "Men in the observational Prostate Cancer Registry with one of seven documented first- and second-line mCRPC treatment sequences",
+      "groupBasis": "received-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Progression-free survival 2",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Abiraterone plus prednisone then docetaxel",
+          "n": 178,
+          "median": 15.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.4,
+            "upper": 17.6
+          }
+        },
+        {
+          "group": "Abiraterone plus prednisone then enzalutamide",
+          "n": 99,
+          "median": 20.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.3,
+            "upper": 22.5
+          }
+        },
+        {
+          "group": "Abiraterone plus prednisone then radium-223",
+          "n": 27,
+          "median": 16.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.6,
+            "upper": 23.6
+          }
+        },
+        {
+          "group": "Docetaxel then abiraterone plus prednisone",
+          "n": 191,
+          "median": 15.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.3,
+            "upper": 16.8
+          }
+        },
+        {
+          "group": "Docetaxel then cabazitaxel",
+          "n": 74,
+          "median": 11.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.9,
+            "upper": 14.4
+          }
+        },
+        {
+          "group": "Docetaxel then enzalutamide",
+          "n": 116,
+          "median": 16.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.1,
+            "upper": 17.1
+          }
+        },
+        {
+          "group": "Enzalutamide then docetaxel",
+          "n": 42,
+          "median": 16.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.9,
+            "upper": 18.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 3",
+        "text": "Progression-free survival 2 (mo)b, median (95% CI) | 15.9 (14.4–17.6) | 20.1 (16.3–22.5) | 16.5 (12.6–23.6) | 15.7 (14.3–16.8) | 11.0 (9.9–14.4) | 16.2 (13.1–17.1) | 16.9 (13.9–18.0)",
+        "tableHeader": "Treatment sequence | ABI-DOCE (n = 178) | ABI-ENZA (n = 99) | ABI-RAD (n = 27) | DOCE-ABI (n = 191) | DOCE-CABA (n = 74) | DOCE-ENZA (n = 116) | ENZA-DOCE (n = 42)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637537/"
+      },
+      "context": {
+        "location": "Results, eligible sequences",
+        "text": "Data from 727 patients in the PCR were eligible for inclusion, with seven treatment sequences analysed: abiraterone-docetaxel (ABI-DOCE; n = 178), abiraterone-enzalutamide (ABI-ENZA; n = 99), abiraterone–radium-223 (ABI-RAD; n = 27), docetaxel-abiraterone (DOCE-ABI; n = 191), docetaxel-cabazitaxel (DOCE-CABA; n = 74), docetaxel-enzalutamide (DOCE-ENZA; n = 116), and enzalutamide-docetaxel (ENZA-DOCE; n = 42)."
+      },
+      "endpointDefinition": "From first treatment to progression or death after second treatment starts, with registry-end censoring for patients with no progression.",
+      "estimator": "kaplan-meier"
+    },
+    {
+      "id": "p124-pcr-pain-abi",
+      "cohort": "p124-pcr-pain",
+      "population": "Prostate Cancer Registry participants with metastatic castration-resistant disease and paired pain scores",
+      "groupBasis": "received-treatment",
+      "endpoint": "Stable or improved EQ-5D-5L pain or discomfort",
+      "endpointType": "patient-reported",
+      "kind": "reported-percentage",
+      "assessment": "From baseline to the start of second-line treatment",
+      "groups": [
+        {
+          "group": "Abiraterone then docetaxel",
+          "percent": 62.3
+        },
+        {
+          "group": "Abiraterone then radium-223",
+          "percent": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637537/",
+        "location": "Results, pain or discomfort after first-line therapy",
+        "text": "The proportion of patients with no change or improvement in EQ-5D-5L pain/discomfort dimension scores ranged from 62.3% in the ABI-DOCE sequence to 50.0% in the ABI-RAD sequence (Table 2)."
+      },
+      "context": {
+        "location": "Results, eligible sequences",
+        "text": "Data from 727 patients in the PCR were eligible for inclusion, with seven treatment sequences analysed: abiraterone-docetaxel (ABI-DOCE; n = 178), abiraterone-enzalutamide (ABI-ENZA; n = 99), abiraterone–radium-223 (ABI-RAD; n = 27), docetaxel-abiraterone (DOCE-ABI; n = 191), docetaxel-cabazitaxel (DOCE-CABA; n = 74), docetaxel-enzalutamide (DOCE-ENZA; n = 116), and enzalutamide-docetaxel (ENZA-DOCE; n = 42)."
+      }
+    },
+    {
+      "id": "p124-pcr-pain-doce",
+      "cohort": "p124-pcr-pain",
+      "population": "Prostate Cancer Registry participants with metastatic castration-resistant disease and paired pain scores",
+      "groupBasis": "received-treatment",
+      "endpoint": "Stable or improved EQ-5D-5L pain or discomfort",
+      "endpointType": "patient-reported",
+      "kind": "reported-percentage",
+      "assessment": "From baseline to the start of second-line treatment",
+      "groups": [
+        {
+          "group": "Docetaxel then enzalutamide",
+          "percent": 78.9
+        },
+        {
+          "group": "Docetaxel then abiraterone",
+          "percent": 73.7
+        },
+        {
+          "group": "Docetaxel then cabazitaxel",
+          "percent": 57.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637537/",
+        "location": "Results, pain or discomfort after first-line therapy",
+        "text": "The proportion of patients with no change or improvement in EQ-5D-5L pain/discomfort dimension scores from baseline to the start of second-line therapy was 78.9% in the DOCE-ENZA sequence, 73.7% in the DOCE-ABI sequence, and 57.6% in the DOCE-CABA sequence (Table 2)."
+      },
+      "context": {
+        "location": "Results, eligible sequences",
+        "text": "Data from 727 patients in the PCR were eligible for inclusion, with seven treatment sequences analysed: abiraterone-docetaxel (ABI-DOCE; n = 178), abiraterone-enzalutamide (ABI-ENZA; n = 99), abiraterone–radium-223 (ABI-RAD; n = 27), docetaxel-abiraterone (DOCE-ABI; n = 191), docetaxel-cabazitaxel (DOCE-CABA; n = 74), docetaxel-enzalutamide (DOCE-ENZA; n = 116), and enzalutamide-docetaxel (ENZA-DOCE; n = 42)."
+      }
+    },
+    {
+      "id": "p124-pcr-pain-enza",
+      "cohort": "p124-pcr-pain",
+      "population": "Prostate Cancer Registry participants with metastatic castration-resistant disease and paired pain scores",
+      "groupBasis": "single-group",
+      "endpoint": "Stable or improved EQ-5D-5L pain or discomfort",
+      "endpointType": "patient-reported",
+      "kind": "reported-percentage",
+      "assessment": "From baseline to the start of second-line treatment",
+      "groups": [
+        {
+          "group": "Enzalutamide then docetaxel",
+          "percent": 55.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9637537/",
+        "location": "Results, pain or discomfort after first-line therapy",
+        "text": "There was no change or improvement in ECOG performance status from baseline to the start of second-line therapy in 40.9% of patients (Table 2). In the EQ-5D-5L pain/discomfort dimension, 55.5% of patients had no change or improvement from baseline to the start of second-line therapy."
+      },
+      "context": {
+        "location": "Results, eligible sequences",
+        "text": "Data from 727 patients in the PCR were eligible for inclusion, with seven treatment sequences analysed: abiraterone-docetaxel (ABI-DOCE; n = 178), abiraterone-enzalutamide (ABI-ENZA; n = 99), abiraterone–radium-223 (ABI-RAD; n = 27), docetaxel-abiraterone (DOCE-ABI; n = 191), docetaxel-cabazitaxel (DOCE-CABA; n = 74), docetaxel-enzalutamide (DOCE-ENZA; n = 116), and enzalutamide-docetaxel (ENZA-DOCE; n = 42)."
+      }
+    }
+  ],
+  "41851476": [
+    {
+      "id": "p124-dear-stop",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "observed-proportion",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Discontinuation of first androgen receptor inhibitor",
+      "endpointType": "clinical",
+      "assessment": "During the observed study period",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "numerator": 211,
+          "denominator": 565
+        },
+        {
+          "group": "Enzalutamide",
+          "numerator": 301,
+          "denominator": 609
+        },
+        {
+          "group": "Apalutamide",
+          "numerator": 99,
+          "denominator": 201
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "Overall, 611 patients (44.4%) discontinued their initial ARI treatment during the study period: 211 (37.3%) in the darolutamide group, 301 (49.4%) in the enzalutamide group, and 99 (49.3%) in the apalutamide group.",
+        "location": "Results, ARI Discontinuation",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "text": "Of these, 565 (41%) received darolutamide, 609 (44%) received enzalutamide, and 201 (15%) received apalutamide as their first ARI for nmCRPC.",
+        "location": "Results, Patient and Baseline Characteristics"
+      }
+    },
+    {
+      "id": "p124-dear-progression",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "observed-proportion",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression to metastatic castration-resistant prostate cancer",
+      "endpointType": "clinical",
+      "assessment": "During the observed study period",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "numerator": 128,
+          "denominator": 565
+        },
+        {
+          "group": "Enzalutamide",
+          "numerator": 196,
+          "denominator": 609
+        },
+        {
+          "group": "Apalutamide",
+          "numerator": 63,
+          "denominator": 201
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "Based on unadjusted KM plots, of the 1375 patients, 387 (28.1%) experienced disease progression to mCRPC: 128 (22.7%) in the darolutamide group, 196 (32.2%) in the enzalutamide group, and 63 (31.3%) in the apalutamide group (Fig. 2A).",
+        "location": "Results, Effectiveness Outcomes, observed mCRPC",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "text": "Of these, 565 (41%) received darolutamide, 609 (44%) received enzalutamide, and 201 (15%) received apalutamide as their first ARI for nmCRPC.",
+        "location": "Results, Patient and Baseline Characteristics"
+      }
+    },
+    {
+      "id": "p124-dear-mfs-events",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "observed-proportion",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Metastasis-free survival event",
+      "endpointType": "clinical",
+      "assessment": "During the observed study period",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "numerator": 175,
+          "denominator": 565
+        },
+        {
+          "group": "Enzalutamide",
+          "numerator": 270,
+          "denominator": 609
+        },
+        {
+          "group": "Apalutamide",
+          "numerator": 85,
+          "denominator": 201
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "MFS events (metastasis/death) were recorded in 530 (38.5%) of the 1375 patients overall, 175 (31.0%) in the darolutamide group, 270 (44.3%) in the enzalutamide group, and 85 (42.3%) in the apalutamide group (Fig. 2C).",
+        "location": "Results, Effectiveness Outcomes, observed MFS events",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "text": "Of these, 565 (41%) received darolutamide, 609 (44%) received enzalutamide, and 201 (15%) received apalutamide as their first ARI for nmCRPC.",
+        "location": "Results, Patient and Baseline Characteristics"
+      }
+    },
+    {
+      "id": "p124-dear-death",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "observed-proportion",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "All-cause death",
+      "endpointType": "clinical",
+      "assessment": "During the observed study period",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "numerator": 104,
+          "denominator": 565
+        },
+        {
+          "group": "Enzalutamide",
+          "numerator": 156,
+          "denominator": 609
+        },
+        {
+          "group": "Apalutamide",
+          "numerator": 47,
+          "denominator": 201
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "Overall, 307 of 1375 patients (22.3%) died: 104 (18.4%) in the darolutamide group, 156 (25.6%) in the enzalutamide group, and 47 (23.4%) in the apalutamide group (Table 2).",
+        "location": "Results, Effectiveness Outcomes, overall survival deaths",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "text": "Of these, 565 (41%) received darolutamide, 609 (44%) received enzalutamide, and 201 (15%) received apalutamide as their first ARI for nmCRPC.",
+        "location": "Results, Patient and Baseline Characteristics"
+      }
+    },
+    {
+      "id": "p124-dear-stop-dar-enz",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Discontinuation of first androgen receptor inhibitor",
+      "endpointDefinition": "From first inhibitor use to a stop without restart for more than 60 days, switch to another inhibitor, or death.",
+      "endpointType": "clinical",
+      "group": "Darolutamide",
+      "referenceGroup": "Enzalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 0.88
+      },
+      "source": {
+        "section": "full-text",
+        "text": "The risk of treatment discontinuation was significantly reduced by 27% for darolutamide vs enzalutamide (HR 0.73, 95% CI 0.61–0.88) and by 31% for darolutamide vs apalutamide (HR 0.69, 95% CI 0.54–0.89), whereas the risk of treatment discontinuation was similar for enzalutamide and apalutamide (HR 0.95, 95% CI 0.75–1.19).",
+        "location": "Results, ARI Discontinuation; Figure 1B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-stop-dar-apa",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Discontinuation of first androgen receptor inhibitor",
+      "endpointDefinition": "From first inhibitor use to a stop without restart for more than 60 days, switch to another inhibitor, or death.",
+      "endpointType": "clinical",
+      "group": "Darolutamide",
+      "referenceGroup": "Apalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 0.89
+      },
+      "source": {
+        "section": "full-text",
+        "text": "The risk of treatment discontinuation was significantly reduced by 27% for darolutamide vs enzalutamide (HR 0.73, 95% CI 0.61–0.88) and by 31% for darolutamide vs apalutamide (HR 0.69, 95% CI 0.54–0.89), whereas the risk of treatment discontinuation was similar for enzalutamide and apalutamide (HR 0.95, 95% CI 0.75–1.19).",
+        "location": "Results, ARI Discontinuation; Figure 1B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-stop-enz-apa",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Discontinuation of first androgen receptor inhibitor",
+      "endpointDefinition": "From first inhibitor use to a stop without restart for more than 60 days, switch to another inhibitor, or death.",
+      "endpointType": "clinical",
+      "group": "Enzalutamide",
+      "referenceGroup": "Apalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 1.19
+      },
+      "source": {
+        "section": "full-text",
+        "text": "The risk of treatment discontinuation was significantly reduced by 27% for darolutamide vs enzalutamide (HR 0.73, 95% CI 0.61–0.88) and by 31% for darolutamide vs apalutamide (HR 0.69, 95% CI 0.54–0.89), whereas the risk of treatment discontinuation was similar for enzalutamide and apalutamide (HR 0.95, 95% CI 0.75–1.19).",
+        "location": "Results, ARI Discontinuation; Figure 1B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-progression-dar-enz",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression to metastatic castration-resistant prostate cancer",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or the initiation of a treatment specific for metastatic prostate cancer.",
+      "endpointType": "clinical",
+      "group": "Darolutamide",
+      "referenceGroup": "Enzalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.8
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Adjusted HRs demonstrated a significantly lower risk of progression with darolutamide: a 37% lower risk of progression vs enzalutamide (HR 0.63, 95% CI 0.50–0.80) and a 28% lower risk vs apalutamide (HR 0.72, 95% CI 0.53–0.98); no difference in risk of progression was seen between enzalutamide and apalutamide (HR 1.14, 95% CI 0.85–1.52) (Fig. 2B, Supplementary Fig. 5B).",
+        "location": "Results, Effectiveness Outcomes; Figure 2B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-progression-dar-apa",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression to metastatic castration-resistant prostate cancer",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or the initiation of a treatment specific for metastatic prostate cancer.",
+      "endpointType": "clinical",
+      "group": "Darolutamide",
+      "referenceGroup": "Apalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.98
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Adjusted HRs demonstrated a significantly lower risk of progression with darolutamide: a 37% lower risk of progression vs enzalutamide (HR 0.63, 95% CI 0.50–0.80) and a 28% lower risk vs apalutamide (HR 0.72, 95% CI 0.53–0.98); no difference in risk of progression was seen between enzalutamide and apalutamide (HR 1.14, 95% CI 0.85–1.52) (Fig. 2B, Supplementary Fig. 5B).",
+        "location": "Results, Effectiveness Outcomes; Figure 2B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-progression-enz-apa",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Progression to metastatic castration-resistant prostate cancer",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or the initiation of a treatment specific for metastatic prostate cancer.",
+      "endpointType": "clinical",
+      "group": "Enzalutamide",
+      "referenceGroup": "Apalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 1.14,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.52
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Adjusted HRs demonstrated a significantly lower risk of progression with darolutamide: a 37% lower risk of progression vs enzalutamide (HR 0.63, 95% CI 0.50–0.80) and a 28% lower risk vs apalutamide (HR 0.72, 95% CI 0.53–0.98); no difference in risk of progression was seen between enzalutamide and apalutamide (HR 1.14, 95% CI 0.85–1.52) (Fig. 2B, Supplementary Fig. 5B).",
+        "location": "Results, Effectiveness Outcomes; Figure 2B",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-mfs-dar-enz",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Metastasis-free survival",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or death from any cause.",
+      "endpointType": "clinical",
+      "group": "Darolutamide",
+      "referenceGroup": "Enzalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.79
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Adjusted HRs show the risk of metastasis or death was significantly reduced by 35% with darolutamide vs enzalutamide (HR 0.65, 95% CI 0.53–0.79) and by 28% vs apalutamide (HR 0.72, 95% CI 0.55–0.93), whereas no difference in MFS was observed between enzalutamide and apalutamide (HR 1.11, 95% CI 0.86–1.42) (Fig. 2D, Supplementary Fig. 5C).",
+        "location": "Results, Effectiveness Outcomes; Figure 2D",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-mfs-dar-apa",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Metastasis-free survival",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or death from any cause.",
+      "endpointType": "clinical",
+      "group": "Darolutamide",
+      "referenceGroup": "Apalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.93
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Adjusted HRs show the risk of metastasis or death was significantly reduced by 35% with darolutamide vs enzalutamide (HR 0.65, 95% CI 0.53–0.79) and by 28% vs apalutamide (HR 0.72, 95% CI 0.55–0.93), whereas no difference in MFS was observed between enzalutamide and apalutamide (HR 1.11, 95% CI 0.86–1.42) (Fig. 2D, Supplementary Fig. 5C).",
+        "location": "Results, Effectiveness Outcomes; Figure 2D",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-mfs-enz-apa",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "relative-effect",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Metastasis-free survival",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or death from any cause.",
+      "endpointType": "clinical",
+      "group": "Enzalutamide",
+      "referenceGroup": "Apalutamide",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "name": "Covariate-adjusted conditional Cox model",
+        "covariates": [
+          "Age group",
+          "Race",
+          "Insurance coverage",
+          "Year first inhibitor started",
+          "Time from disease diagnosis to first inhibitor",
+          "Baseline PSA group",
+          "Baseline PSA doubling time",
+          "Gleason score at diagnosis"
+        ]
+      },
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.86,
+        "upper": 1.42
+      },
+      "source": {
+        "section": "full-text",
+        "text": "Adjusted HRs show the risk of metastasis or death was significantly reduced by 35% with darolutamide vs enzalutamide (HR 0.65, 95% CI 0.53–0.79) and by 28% vs apalutamide (HR 0.72, 95% CI 0.55–0.93), whereas no difference in MFS was observed between enzalutamide and apalutamide (HR 1.11, 95% CI 0.86–1.42) (Fig. 2D, Supplementary Fig. 5C).",
+        "location": "Results, Effectiveness Outcomes; Figure 2D",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-stop-median",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "median-time-to-event",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Discontinuation of first androgen receptor inhibitor",
+      "endpointDefinition": "From first inhibitor use to a stop without restart for more than 60 days, switch to another inhibitor, or death.",
+      "endpointType": "clinical",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "median": "not-reached"
+        },
+        {
+          "group": "Enzalutamide",
+          "median": 27.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23.9,
+            "upper": 35.6
+          }
+        },
+        {
+          "group": "Apalutamide",
+          "median": 26.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.6,
+            "upper": 42.8
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "Based on the unadjusted KM plots, the median time to ARI discontinuation was not reached in the darolutamide group, was 27.6 months (95% CI 23.9–35.6) in the enzalutamide group, and was 26.8 months (95% CI 22.6–42.8) in the apalutamide group (Fig. 1A).",
+        "location": "Results, ARI Discontinuation; Figure 1A",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-mfs-24m",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "landmark-rate",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Metastasis-free survival",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or death from any cause.",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "percent": 72.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 68.0,
+            "upper": 76.1
+          }
+        },
+        {
+          "group": "Enzalutamide",
+          "percent": 59.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54.9,
+            "upper": 63.3
+          }
+        },
+        {
+          "group": "Apalutamide",
+          "percent": 63.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 56.3,
+            "upper": 70.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "The estimated MFS rates at 24 months were 72.3% (95% CI 68.0–76.1) in the darolutamide group, 59.2% (95% CI 54.9–63.3) in the enzalutamide group, and 63.9% (95% CI 56.3–70.5) in the apalutamide group.",
+        "location": "Results, 24-month MFS",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-mfs-36m",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "landmark-rate",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Metastasis-free survival",
+      "endpointDefinition": "From first inhibitor use to recorded metastasis or death from any cause.",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "percent": 60.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 55.0,
+            "upper": 65.1
+          }
+        },
+        {
+          "group": "Enzalutamide",
+          "percent": 48.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.6,
+            "upper": 52.9
+          }
+        },
+        {
+          "group": "Apalutamide",
+          "percent": 47.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38.8,
+            "upper": 55.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "The estimated MFS rates at 36 months were 60.2% (95% CI 55.0–65.1) in the darolutamide group, 48.3% (95% CI 43.6–52.9) in the enzalutamide group, and 47.6% (95% CI 38.8–55.9) in the apalutamide group.",
+        "location": "Results, 36-month MFS",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-os-12m",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "landmark-rate",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "From first inhibitor use to any-cause death.",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "percent": 95.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 93.9,
+            "upper": 97.2
+          }
+        },
+        {
+          "group": "Enzalutamide",
+          "percent": 92.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 89.6,
+            "upper": 93.9
+          }
+        },
+        {
+          "group": "Apalutamide",
+          "percent": 94.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 90.8,
+            "upper": 97.2
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "KM estimates at month 12 demonstrated a 95.9% (95% CI 93.9–97.2) survival with darolutamide, 92.0% (95% CI 89.6–93.9) with enzalutamide, and 94.9% (95% CI 90.8–97.2) with apalutamide.",
+        "location": "Results, 12-month overall survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-os-36m",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "landmark-rate",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "From first inhibitor use to any-cause death.",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "percent": 77.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 73.0,
+            "upper": 81.4
+          }
+        },
+        {
+          "group": "Enzalutamide",
+          "percent": 70.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66.2,
+            "upper": 74.3
+          }
+        },
+        {
+          "group": "Apalutamide",
+          "percent": 74.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 65.7,
+            "upper": 80.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "text": "At month 36, OS estimates were 77.6% (95% CI 73.0–81.4) with darolutamide, 70.5% (95% CI 66.2–74.3) with enzalutamide, and 74.0% (95% CI 65.7–80.5) with apalutamide (Table 2).",
+        "location": "Results, 36-month overall survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Methods, index date and outcomes",
+        "text": "Endpoints included time from index date (initiation of first ARI for nmCRPC) to discontinuation of the initial ARI, reasons for discontinuation of initial ARI, time from index date to mCRPC progression, PSA response during initial ARI treatment, MFS, OS, and TEAEs. ARI treatment discontinuation was defined as the earliest occurrence of any of the following: evidence of stopping initial ARI treatment (and no restart of the same treatment within 60 days), switch to another ARI, or death."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-os-24m",
+      "cohort": "arpi-practice-prog-cohort",
+      "kind": "landmark-rate",
+      "population": "US practice cohort with nonmetastatic castration-resistant prostate cancer starting a first androgen receptor inhibitor",
+      "groupBasis": "received-treatment",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "From first inhibitor use to any-cause death.",
+      "endpointType": "clinical",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "percent": 87.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 85,
+            "upper": 91
+          }
+        },
+        {
+          "group": "Enzalutamide",
+          "percent": 78.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 75,
+            "upper": 82
+          }
+        },
+        {
+          "group": "Apalutamide",
+          "percent": 86.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 80,
+            "upper": 90
+          }
+        }
+      ],
+      "source": {
+        "text": "24 months | 87.9 (85–91) | 78.4 (75–82) | 86.0 (80–90)",
+        "section": "full-text",
+        "location": "Table 2, 24-month overall survival, rounded intervals",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "location": "Results, initial treatment groups",
+        "text": "In total, 1375 patients met the eligibility criteria and were included in the analyses (Supplementary Fig. 2). Of these, 565 (41%) received darolutamide, 609 (44%) received enzalutamide, and 201 (15%) received apalutamide as their first ARI for nmCRPC."
+      },
+      "timeOrigin": "start-of-treatment"
+    },
+    {
+      "id": "p124-dear-psa50",
+      "cohort": "p124-dear-psa",
+      "kind": "observed-proportion",
+      "population": "DEAR-EXT patients with PSA above 1.0 ng/mL at baseline and an eligible follow-up measurement",
+      "groupBasis": "received-treatment",
+      "endpoint": "PSA reduction of at least 50% from baseline",
+      "endpointType": "surrogate",
+      "assessment": "Any follow-up during treatment",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "numerator": 352,
+          "denominator": 402
+        },
+        {
+          "group": "Enzalutamide",
+          "numerator": 338,
+          "denominator": 409
+        },
+        {
+          "group": "Apalutamide",
+          "numerator": 112,
+          "denominator": 140
+        }
+      ],
+      "source": {
+        "text": "PSA response,a patients with event, n (%) | PSA50 | 352 (87.6) | 338 (82.6) | 112 (80.0)",
+        "section": "full-text",
+        "location": "Table 2, PSA reduction of at least 50% from baseline",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "text": "Outcome | Darolutamide (n = 402) | Enzalutamide (n = 409) | Apalutamide (n = 140)",
+        "location": "Table 2, PSA-evaluable denominators"
+      }
+    },
+    {
+      "id": "p124-dear-psa90",
+      "cohort": "p124-dear-psa",
+      "kind": "observed-proportion",
+      "population": "DEAR-EXT patients with PSA above 1.0 ng/mL at baseline and an eligible follow-up measurement",
+      "groupBasis": "received-treatment",
+      "endpoint": "PSA reduction of at least 90% from baseline",
+      "endpointType": "surrogate",
+      "assessment": "Any follow-up during treatment",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "numerator": 262,
+          "denominator": 402
+        },
+        {
+          "group": "Enzalutamide",
+          "numerator": 263,
+          "denominator": 409
+        },
+        {
+          "group": "Apalutamide",
+          "numerator": 85,
+          "denominator": 140
+        }
+      ],
+      "source": {
+        "text": "PSA90 | 262 (65.2) | 263 (64.3) | 85 (60.7)",
+        "section": "full-text",
+        "location": "Table 2, PSA reduction of at least 90% from baseline",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "text": "Outcome | Darolutamide (n = 402) | Enzalutamide (n = 409) | Apalutamide (n = 140)",
+        "location": "Table 2, PSA-evaluable denominators"
+      }
+    },
+    {
+      "id": "p124-dear-psa-low",
+      "cohort": "p124-dear-psa",
+      "kind": "observed-proportion",
+      "population": "DEAR-EXT patients with PSA above 1.0 ng/mL at baseline and an eligible follow-up measurement",
+      "groupBasis": "received-treatment",
+      "endpoint": "PSA below 0.2 ng/mL",
+      "endpointType": "surrogate",
+      "assessment": "Any follow-up during treatment",
+      "groups": [
+        {
+          "group": "Darolutamide",
+          "numerator": 214,
+          "denominator": 402
+        },
+        {
+          "group": "Enzalutamide",
+          "numerator": 207,
+          "denominator": 409
+        },
+        {
+          "group": "Apalutamide",
+          "numerator": 68,
+          "denominator": 140
+        }
+      ],
+      "source": {
+        "text": "PSA <0.2 ng/mL | 214 (53.2) | 207 (50.6) | 68 (48.6)",
+        "section": "full-text",
+        "location": "Table 2, PSA below 0.2 ng/mL",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719525/"
+      },
+      "context": {
+        "text": "Outcome | Darolutamide (n = 402) | Enzalutamide (n = 409) | Apalutamide (n = 140)",
+        "location": "Table 2, PSA-evaluable denominators"
+      }
+    }
+  ]
+}

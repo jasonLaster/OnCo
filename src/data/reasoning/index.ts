@@ -390,14 +390,12 @@ import { appendPool122, pool122Results } from "./ingestion-backfill-pool122-gi-2
 for (const [pmid, rows] of Object.entries(pool122Results)) {
   if (paperResults[pmid]) throw new Error("Pool 122 overlaps existing results for PMID " + pmid);
   paperResults[pmid] = rows;
-}
 namedSlices.forEach(([name, slice]) => appendPool122(name, slice));
 import { appendPool123, pool123Results } from "./ingestion-backfill-pool123-cns-rare-2026-12";
 for (const [pmid, rows] of Object.entries(pool123Results)) {
   if (paperResults[pmid]) throw new Error(`Pool 123 expected an unread paper for PMID ${pmid}`);
-  paperResults[pmid] = rows;
-}
 namedSlices.forEach(([name, slice]) => appendPool123(name, slice));
+import { appendPool124 } from "./ingestion-backfill-pool124-gu-mel-hnscc-2026-12"; namedSlices.forEach(([name, slice]) => appendPool124(name, slice));
 
 const slices = namedSlices.map(([, slice]) => slice);
 

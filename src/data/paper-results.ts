@@ -313,5 +313,6 @@ import { supplementPool82 } from "./reasoning/ingestion-backfill-pool82-gi-2026-
 import { extendPool83 } from "./reasoning/ingestion-backfill-pool83-gu-mel-2026-12"; extendPool83(byPmid);
 import { appendPool89Results } from "./reasoning/ingestion-backfill-pool89-thoracic-gynae-2026-12"; appendPool89Results(byPmid);
 import pool104GuMelResults from "./paper-results-fulltext-pool104-gu-mel-2026-12.json"; import { registerPool104 } from "./reasoning/ingestion-backfill-pool104-gu-mel-2026-12"; registerPool104(byPmid, pool104GuMelResults);
+import { supplementPool124 } from "./reasoning/ingestion-backfill-pool124-gu-mel-hnscc-2026-12"; supplementPool124(byPmid);
 
 export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);

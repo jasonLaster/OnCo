@@ -28,3 +28,4 @@ import { pool197 } from "./ingestion-backfill-pool197-mcrc-2026-12"; ingestionPo
 import { pool199 } from "./ingestion-backfill-pool199-prostate-2026-12"; ingestionPools.push(pool199);
 import { pool200 } from "./ingestion-backfill-pool200-breast-2026-12"; ingestionPools.push(pool200);
 import { pool201 } from "./ingestion-backfill-pool201-lung-2026-12"; ingestionPools.push(pool201);
+import { pool202 } from "./ingestion-backfill-pool202-screening-2026-12"; ingestionPools.push(pool202);

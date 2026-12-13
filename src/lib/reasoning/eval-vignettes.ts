@@ -1474,6 +1474,45 @@ sequencing.push(
       { applies: ["pscc-research"], excludes: ["pscc-orpheus", "pscc-pericles", "pscc-pembro-msi", "pscc-hercules"] })],
 );
 
+const gtnModel = "gtn-treatment-decision";
+const gtnFirst: Situation = { cancer: "gestational-trophoblastic", gtnCourse: ["untreated"] };
+const gtnLow: Situation = { ...gtnFirst, gtnSetting: ["low"] };
+const gtnHigh: Situation = { ...gtnFirst, gtnSetting: ["high"] };
+const psttLocal: Situation = { ...gtnFirst, gtnSetting: ["pstt-local"] };
+boundaries.push(
+  ["gtn-risk", "How does initial GTN risk change the choice of single drugs, combination therapy or induction?",
+    single(gtnModel, gtnLow, { applies: ["gtn-mtx-folinic", "gtn-weekly-mtx", "gtn-dactinomycin", "gtn-schedule-comparison"],
+      excludes: ["gtn-ema-co", "gtn-upfront-review"], against: [["gtn-weekly-mtx", "gtn-weekly"]] }),
+    single(gtnModel, { ...gtnFirst, gtnSetting: ["upper-low"] }, { applies: ["gtn-dactinomycin"], excludes: ["gtn-schedule-comparison"] }),
+    single(gtnModel, { ...gtnFirst, gtnSetting: ["adverse"] }, { applies: ["gtn-upfront-review"], excludes: ["gtn-mtx-folinic", "gtn-dactinomycin"],
+      open: [["gtn-upfront-review", "gtn-resistance-no-control"]] }),
+    single(gtnModel, gtnHigh, { applies: ["gtn-ema-co"], excludes: ["gtn-ep-induction"], open: [["gtn-ema-co", "gtn-bower-no-control"]] }),
+    single(gtnModel, { ...gtnFirst, gtnSetting: ["induction"] }, { applies: ["gtn-ep-induction"], excludes: ["gtn-ema-co"],
+      open: [["gtn-ep-induction", "gtn-early-no-control"]] })],
+);
+sequencing.push(
+  ["gtn-switch", "When can the team switch single drugs after resistance and when might it escalate?",
+    single(gtnModel, { ...gtnLow, gtnCourse: ["switch-from-mtx"] }, { applies: ["gtn-switch-act", "gtn-avelumab"],
+      excludes: ["gtn-switch-mtx", "gtn-escalation"], open: [["gtn-avelumab", "gtn-trophimmun-no-control"]],
+      against: [["gtn-avelumab", "gtn-avelumab-limit"]] }),
+    single(gtnModel, { ...gtnLow, gtnCourse: ["switch-from-act"] }, { applies: ["gtn-switch-mtx"], excludes: ["gtn-switch-act", "gtn-avelumab"] }),
+    single(gtnModel, { ...gtnLow, gtnCourse: ["primary-mtx"] }, { applies: ["gtn-primary-ema-co"], excludes: ["gtn-switch-act"],
+      open: [["gtn-primary-ema-co", "gtn-primary-no-control"]] }),
+    single(gtnModel, { ...gtnLow, gtnCourse: ["escalate"] }, { applies: ["gtn-escalation"], excludes: ["gtn-switch-act", "gtn-switch-mtx"] })],
+  ["gtn-salvage", "Which studies apply after EMA-CO and which after platinum salvage?",
+    single(gtnModel, { ...gtnHigh, gtnCourse: ["after-ema-co"] }, { applies: ["gtn-ep-ema"], excludes: ["gtn-ema-co", "gtn-pembrolizumab", "gtn-avelumab"],
+      open: [["gtn-ep-ema", "gtn-salvage-no-control"]] }),
+    single(gtnModel, { ...gtnHigh, gtnCourse: ["after-platinum"] }, { applies: ["gtn-pembrolizumab"], excludes: ["gtn-ep-ema", "gtn-avelumab"],
+      open: [["gtn-pembrolizumab", "gtn-pembro-no-control"]] })],
+);
+missing.push(
+  ["gtn-pstt-interval", "What can a team discuss for PSTT or ETT before it knows the interval since pregnancy?",
+    single(gtnModel, psttLocal, { applies: ["gtn-hysterectomy"], excludes: ["gtn-ema-co", "gtn-dactinomycin"], unknown: { "gtn-interval-review": ["gtnInterval"] } }),
+    single(gtnModel, { ...psttLocal, gtnInterval: ["long"] }, { applies: ["gtn-hysterectomy", "gtn-interval-review"],
+      open: [["gtn-interval-review", "gtn-interval-no-control"]] }),
+    single(gtnModel, { ...gtnFirst, gtnSetting: ["pstt-spread"] }, { applies: ["gtn-advanced-pstt"], excludes: ["gtn-hysterectomy", "gtn-ema-co"] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

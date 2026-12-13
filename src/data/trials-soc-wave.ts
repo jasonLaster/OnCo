@@ -884,14 +884,14 @@ export const trialsSocWave: TrialInput[] = [
   t({ id: "trophimmun", name: "TROPHIMMUN", aka: ["69HCL16_0123"], nct: "NCT03135769", phase: "2", status: "positive", yearReported: 2020, sponsor: "Hospices Civils de Lyon", enrolled: 24,
     technologies: ["checkpoint-inhibitor"],
     setting: "Gestational trophoblastic neoplasia resistant to chemotherapy: the PD-L1 antibody avelumab 10 mg/kg every two weeks in two cohorts, after single-agent methotrexate or actinomycin D failure (cohort A) and after combination chemotherapy failure (cohort B), with normalisation of hCG as the primary endpoint",
-    tldr: "TROPHIMMUN was the first immunotherapy trial in gestational trophoblastic disease, a rare tumour that arises from a pregnancy; the PD-L1 antibody avelumab cured about half of the women whose disease had stopped responding to single-drug chemotherapy, with mild side effects. After multi-drug chemotherapy had failed it worked in one of seven, and that part of the trial was stopped for futility.",
-    summary: "TROPHIMMUN was a French single-arm phase 2 trial at the Hospices Civils de Lyon in women with gestational trophoblastic neoplasia resistant to chemotherapy, treated with avelumab every two weeks until hCG normalised and for three cycles beyond. Cohort A enrolled 15 women resistant to single-agent methotrexate or actinomycin D; cohort B enrolled women resistant to combination chemotherapy. The primary endpoint was the rate of hCG normalisation.\n\nIn cohort A, eight of 15 women (53 percent) reached normal hCG after a median of nine cycles and none relapsed, with grade 1 to 2 fatigue, nausea and infusion reactions the main toxicities and one patient going on to a healthy pregnancy; those who did not respond were cured with actinomycin D or combination chemotherapy and surgery. Cohort B, reported in 2023, enrolled seven women after combination chemotherapy failure; one reached normal hCG and the cohort was stopped for futility. The corpus's low-risk gestational trophoblastic neoplasia page cites TROPHIMMUN for avelumab as a chemotherapy-sparing option.",
+    tldr: "In this uncontrolled trial hCG returned to normal in eight of 15 people after single-agent chemotherapy resistance and one of seven after combination chemotherapy resistance.",
+    summary: "TROPHIMMUN studied avelumab after chemotherapy resistance. In cohort A, eight of 15 people reached normal hCG after a median of nine cycles. Cohort B, after combination chemotherapy, stopped early for limited activity. The registry counts 24 participants overall. The publications report outcomes separately for each cohort.",
     result: "hCG normalisation in 8 of 15 women (53 percent) with single-agent chemotherapy-resistant disease, none of whom relapsed; grade 1 to 2 adverse events in 93 percent and no treatment-related grade 3 events.",
     outcomes: [
       { endpoint: "hCG normalisation, cohort A (resistance to single-agent chemotherapy)", primary: true, unit: "%", arms: [{ name: "Avelumab 10 mg/kg every 2 weeks", n: 15, value: 53.3, note: "8 of 15 after a median of 9 cycles; no relapse at a median follow-up of 25 months" }], source: doi("10.1200/JCO.20.00803") },
       { endpoint: "Treatment-related grade 1 to 2 adverse events, cohort A", unit: "%", arms: [{ name: "Avelumab 10 mg/kg every 2 weeks", n: 15, value: 93, note: "Fatigue 33.3%, nausea or vomiting 33.3%, infusion reaction 26.7%" }], source: doi("10.1200/JCO.20.00803") },
     ],
-    drugs: ["avelumab"], cancers: ["low-risk-gtn", "gestational-trophoblastic"], keyPapers: ["paper-trophimmun-avelumab-chemoresistant-gtn-you-jco-2020"], links: [ct("NCT03135769")] }),
+    drugs: ["avelumab"], cancers: ["low-risk-gtn", "gestational-trophoblastic"], keyPapers: ["paper-trophimmun-avelumab-chemoresistant-gtn-you-jco-2020"], links: [ct("NCT03135769"), { label: "Cohort B", url: "https://pubmed.ncbi.nlm.nih.gov/36401942/" }] }),
 
   t({ id: "ballad", name: "BALLAD", aka: ["PRODIGE 33 - BALLAD", "PRODIGE 33", "GLOBAL BALLAD"], nct: "NCT02502370", phase: "3", status: "withdrawn", sponsor: "Centre Hospitalier Universitaire Dijon (PRODIGE)", enrolled: 100,
     technologies: ["cytotoxic-chemotherapy"],
@@ -970,6 +970,6 @@ export const tldrZh: Record<string, string> = {
   "getug-13": "GETUG 13 显示，最高危睾丸癌患者若首周期化疗后肿瘤标志物下降过慢，强化治疗效果更好：三年无进展 59% 对标准 BEP 的 48%，需要大剂量挽救化疗者也更少。",
   adiuvo: "ADIUVO 探讨低级别肾上腺皮质癌完全切除后是否应服用毒性较大的米托坦 (mitotane) 两年以防复发；复发和生存与观察等待无差别，定期扫描观察成为该组患者的标准。",
   "adiuvo-2": "ADIUVO-2 检验术后在米托坦 (mitotane) 基础上加铂类化疗能否降低侵袭性肾上腺皮质癌的高复发率；正通过 MD 安德森和 ENSAT 网络招募。",
-  trophimmun: "TROPHIMMUN 是妊娠滋养细胞疾病（源于妊娠的罕见肿瘤）首个免疫治疗试验；PD-L1 抗体阿维鲁单抗 (avelumab) 治愈了约半数对单药化疗失效的患者，副作用轻微，一名患者之后健康妊娠。",
+  trophimmun: "在 TROPHIMMUN 单臂试验中，单药化疗耐药后接受阿维鲁单抗治疗的 15 人中有 8 人的 hCG 恢复正常。",
   ballad: "BALLAD 是小肠癌术后化疗的一项随机试验，这种罕见肿瘤的治疗一直借用结肠癌方案；它原计划同时检验化疗是否有益以及加奥沙利铂是否有益。2026 年的一篇综述称该试验因入组缓慢提前关闭，结果尚未公布。",
 };

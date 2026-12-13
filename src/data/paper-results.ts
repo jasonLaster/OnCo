@@ -291,6 +291,11 @@ import supplementPool170 from "./paper-results-fulltext-pool170-cns-rare-2026-12
 import { pool177Results } from "./reasoning/ingestion-backfill-pool177-cns-rare-2026-12"; batches.push(pool177Results());
 import supplementPool183 from "./paper-results-fulltext-pool183-gu-2026-12.json"; batches.push(supplementPool183);
 import supplementPool184 from "./paper-results-fulltext-pool184-breast-heme-2026-12.json"; batches.push(supplementPool184);
+import supplementPool186 from "./paper-results-fulltext-pool186-pre2020-2026-12.json";
+// QUARTZ already has three anonymous rows for these endpoints. Register their
+// citable versions in place, preserving the order and all existing result ids.
+const { "27604504": quartz186, ...other186 } = supplementPool186;
+batches.push(other186);
 // Every pool registered in reasoning/ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./reasoning/ingestion-pools"; for (const pool of ingestionPools) batches.push(pool.results);
 const byPmid: Record<string, unknown[]> = {};
@@ -298,6 +303,14 @@ for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {
     byPmid[pmid] = byPmid[pmid] ? [...byPmid[pmid], ...results] : [...results];
   }
+}
+
+const quartzRows = byPmid["27604504"];
+for (const row of quartz186) {
+  const existing = quartzRows.findIndex(r => typeof r === "object" && r !== null && !("id" in r)
+    && "kind" in r && r.kind === row.kind && "endpoint" in r && r.endpoint === row.endpoint);
+  if (existing === -1) quartzRows.push(row);
+  else quartzRows[existing] = row;
 }
 
 // Where Wave 9H cites an already extracted result, attach graph metadata to that row. The full-text

@@ -122,10 +122,10 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 70 compiled aids and no classic one, covering all 71 decision models", () => {
+  it("serves 71 compiled aids and no classic one, covering all 72 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
-      "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
+      "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
@@ -134,8 +134,8 @@ describe("decision compiler: compiled aids", () => {
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(70);
-    expect(DECISION_TOOLS).toHaveLength(70);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(71);
+    expect(DECISION_TOOLS).toHaveLength(71);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -147,8 +147,8 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(decisionModels).toHaveLength(71);
-    expect(covered.size).toBe(71);
+    expect(decisionModels).toHaveLength(72);
+    expect(covered.size).toBe(72);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -225,6 +225,39 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("separates GTN schedules, induction, salvage and the score-independent PSTT/ETT pathway", () => {
+    const tool = toolById("gtn-treatment-decision")!;
+    const first = { course: "first", interval: "unknown" };
+    expect(tool.decide({ ...first, setting: "low" })).toContain("gtn-schedule-comparison");
+    expect(tool.decide({ ...first, setting: "upper" })).not.toContain("gtn-schedule-comparison");
+    expect(tool.decide({ ...first, setting: "induction" })).toEqual(["gtn-ep-induction"]);
+    expect(tool.decide({ ...first, setting: "local", interval: "short" })).toEqual(["gtn-hysterectomy"]);
+    expect(tool.decide({ ...first, setting: "local", interval: "long" })).toEqual(["gtn-hysterectomy", "gtn-interval-review"]);
+    expect(tool.decide({ ...first, setting: "local", course: "ema" })).toEqual([GAP_CARD_ID]);
+    const model = modelOf(tool)!;
+    const regimens = (id: string) => safetyRegimens(model.options.find(o => o.id === id)!);
+    expect(regimens("gtn-ema-co")).toEqual([["etoposide", "methotrexate", "dactinomycin", "cyclophosphamide", "vincristine"]]);
+    expect(regimens("gtn-upfront-review")).toEqual(regimens("gtn-ema-co"));
+    expect(regimens("gtn-ep-ema")).toEqual([["etoposide", "methotrexate", "dactinomycin", "cisplatin"]]);
+    for (const [id, gtnCourse] of [["gtn-ep-induction", "untreated"], ["gtn-ep-ema", "after-ema-co"]] as const) {
+      const rows = evaluateDecision(g, model, { cancer: "gestational-trophoblastic", gtnSetting: ["induction"], gtnCourse: [gtnCourse] },
+        { atoms: { creatinineClearanceMlMin: 42 } });
+      expect(rows.find(row => row.id === id)!.eligibility).toBe("ineligible");
+    }
+  });
+
+  it("keeps every uncontrolled GTN estimate at low or very low certainty with a visible limitation", () => {
+    const seen = new Set<string>();
+    for (const card of Object.values(metaFor(toolById("gtn-treatment-decision")!))) for (const claim of card.claims) {
+      const line = g.claims.get(claim.id)!.evidence[0];
+      if (!["single-arm", "observational-comparison"].includes(line.inference)) continue;
+      expect(card.defeaters.map(d => d.id)).toContain(claim.id + "-no-control");
+      expect(["low", "very-low"], claim.id).toContain(claim.tier);
+      seen.add(claim.id);
+    }
+    expect(seen.size).toBe(9);
   });
 
   it("separates regional TIP, first-line treatment and biomarker-selected therapy after platinum", () => {

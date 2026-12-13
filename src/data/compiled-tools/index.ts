@@ -6,6 +6,7 @@ import { gallbladderPolypConfig } from "./gallbladder-polyp";
 import { incidentalGallbladderCompiledConfig } from "./incidental-gallbladder-cancer";
 import { lungEarlyStageCompiledConfig } from "./lung-early-stage";
 import { pancreaticFirstTreatmentCompiledConfig } from "./pancreatic-first-treatment";
+import { gtnTreatmentConfig } from "./gtn-treatment";
 import { penileCancerConfig } from "./penile-cancer";
 import { prostateLocalisedCompiledConfig } from "./prostate-localised";
 import { tnbcAfterChemotherapyCompiledConfig } from "./tnbc-after-chemotherapy";
@@ -24,6 +25,7 @@ export const COMPILED_TOOL_CONFIGS: Record<string, CompileConfig> = {
   "incidental-gallbladder-decision": incidentalGallbladderCompiledConfig,
   "nsclc-early-local-decision": lungEarlyStageCompiledConfig,
   "pancreatic-first-decision": pancreaticFirstTreatmentCompiledConfig,
+  "gtn-treatment-decision": gtnTreatmentConfig,
   "penile-cancer-decision": penileCancerConfig,
   "prostate-localised-decision": prostateLocalisedCompiledConfig,
   "tnbc-residual-adjuvant-decision": tnbcAfterChemotherapyCompiledConfig,

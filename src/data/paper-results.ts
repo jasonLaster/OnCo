@@ -112,6 +112,7 @@ import pool02ThoracicGynaeResults from "./paper-results-fulltext-pool02-thoracic
 import pool03GiResults from "./paper-results-fulltext-pool03-gi-2026-12.json";
 import kaposiSarcoma from "./paper-results-kaposi-sarcoma-2026-12.json";
 import thymicTumours from "./paper-results-thymic-tumours-2026-12.json";
+import gtnTreatment from "./paper-results-gtn-treatment-2026-12.json";
 import penileCancer from "./paper-results-penile-cancer-2026-12.json";
 import vulvarCancer from "./paper-results-vulvar-cancer-2026-12.json";
 
@@ -124,6 +125,7 @@ import vulvarCancer from "./paper-results-vulvar-cancer-2026-12.json";
 const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticNsclc, ovarian, ovarianMaintenance, prostate, colorectal, tnbcResidual, tnbcPerioperative, metastaticTnbc, her2Residual, metastaticHer2, nsclcResected, hrPositiveCdk46, metastaticHrpos, colonAdjuvant, breastSurgery, breastAxillaRt, breastRadiotherapy, breastSurvivorship, bccTreatment, prostateLocalised, metastaticProstate, pancreaticFirst, gallbladderPolyp, rectalNeoadjuvant, incidentalGallbladder, glioblastoma, melanomaIo, rccTreatment, gynae, biliaryTract, urothelialTreatment, myelomaTreatment, gastricGej, hccTreatment, mastectomyType, ingestionBackfill, ingestionBackfillWave8, ingestionBackfillWave9HemeGynae, hnscc, wave10hBreastResults, wave11iBreastResults, oesophageal, cll, wave11c, metastaticColorectal, amlMds, sclc, stageThree, ovarianRecurrent, indolentMantleLymphoma, wave13b, hodgkinLymphoma, thyroidTreatment, neuroendocrineTreatment, pleuralMesothelioma, allTreatment, gistTreatment, mpnTreatment, softTissueSarcoma, cutaneousSccMerkel, cmlTreatment, nasopharyngealCarcinoma, analScc, testicularGct, boneSarcoma, idhMutantGlioma, waldenstrom, uvealMelanoma, tCellLymphoma, adrenocorticalCarcinoma, pcnsl, kaposiSarcoma, thymicTumours,
   fulltextBreastGynae, fullTextGi, thoracicFullText, guMelHnsccResults, fullTextMyeloidCnsSarcoma, hemeLymphoidFullText,
   wave25ThoracicGynaeResults, wave25GuMelResults,
+  gtnTreatment,
   wave26GuMelResults,
   pool04GuMelResults,
   pool07GuMelResults,

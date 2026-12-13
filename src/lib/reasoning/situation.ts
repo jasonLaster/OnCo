@@ -720,6 +720,10 @@ export const DIMENSIONS = {
   // The carcinoma trial excluded even a past autoimmune diagnosis. The universal immuneHistory safety gate
   // separately checks active disease and transplant and must remain independent of option matching.
   thymicCheckpointHistory: ["neither", "autoimmune-history", "transplant"],
+  // Use the specialist's initial classification. PSTT and ETT are staged without the GTN score.
+  gtnSetting: ["low", "upper-low", "adverse", "high", "induction", "pstt-local", "pstt-spread", "other"],
+  gtnCourse: ["untreated", "switch-from-mtx", "switch-from-act", "primary-mtx", "escalate", "after-ema-co", "after-platinum", "other"],
+  gtnInterval: ["short", "long"],
   // Penile SCC. The primary tumour and the groins are separate decisions even at the same visit.
   penileHistology: ["squamous", "other"],
   penileSetting: ["superficial", "invasive-glans", "extensive", "cn0-low", "cn0-intermediate", "cn0-high",
@@ -1174,6 +1178,9 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   thymicSetting: { cancers: ["thymic-epithelial"] },
   thymicOctreotideScan: { cancers: ["thymic-epithelial"] },
   thymicCheckpointHistory: { cancers: ["thymic-epithelial"] },
+  gtnSetting: { cancers: ["gestational-trophoblastic"] },
+  gtnCourse: { cancers: ["gestational-trophoblastic"] },
+  gtnInterval: { cancers: ["gestational-trophoblastic"] },
   penileHistology: { cancers: ["penile"] },
   penileSetting: { cancers: ["penile"] },
   penilePrior: { cancers: ["penile"] },

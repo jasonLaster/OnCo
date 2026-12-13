@@ -62,6 +62,8 @@ export const ENDPOINTS = [
   // Melanoma neoadjuvant trials grade response as at most 10% viable tumour, which is not a complete response.
   "major-pathologic-response",
   // Lymphoma response is graded by the Lugano criteria. The glofitamab trial's primary endpoint was complete response, EPCORE NHL-1's overall response.
+  // GTN studies distinguish normalisation of a blood marker from clinical response and early mortality.
+  "hcg-normalisation", "early-death",
   "complete-response", "objective-response",
   // Months from leukapheresis to infusion: a CAR T-cell trial cannot start the comparison until the product is made.
   "time-to-treatment",
@@ -1360,6 +1362,7 @@ export const ENDPOINT_FAMILY: Record<Endpoint, string> = {
   "local-treatment-failure": "event", "local-treatment-success": "event", "second-primary": "event", "port-site-metastasis": "event",
   "pathologic-complete-response": "response", "major-pathologic-response": "response", "complete-response": "response", "objective-response": "response",
   "complete-response-or-better": "response", "stringent-complete-response": "response", "mrd-negativity": "response", "mrd-negative-complete-response": "response",
+  "hcg-normalisation": "response", "early-death": "death",
   "clinical-complete-response": "response", "psa-response": "response", "ctdna-detection": "response",
   "adverse-event": "harm", "treatment-discontinuation": "harm", "reconstruction-complication": "harm",
   "late-normal-tissue-effect": "harm", "cardiac-event": "harm", "premature-ovarian-insufficiency": "harm",

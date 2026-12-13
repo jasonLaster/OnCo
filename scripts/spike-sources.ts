@@ -27,6 +27,7 @@ import pcnslTreatmentPapers from "../src/data/spikes/pcnsl-treatment-papers";
 import adrenocorticalCarcinomaPapers from "../src/data/spikes/adrenocortical-carcinoma-papers";
 import kaposiSarcomaPapers from "../src/data/spikes/kaposi-sarcoma-papers";
 import thymicTumoursPapers from "../src/data/spikes/thymic-tumours-papers";
+import penileCancerPapers from "../src/data/spikes/penile-cancer-papers";
 import vulvarCancerPapers from "../src/data/spikes/vulvar-cancer-papers";
 import type { Spike } from "../src/data/spikes";
 import nsclc from "../src/data/spikes/nsclc";
@@ -207,6 +208,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "adrenocortical-carcinoma-papers": adrenocorticalCarcinomaPapers,
   "kaposi-sarcoma-papers": kaposiSarcomaPapers,
   "thymic-tumours-papers": thymicTumoursPapers,
+  "penile-cancer-papers": penileCancerPapers,
   "vulvar-cancer-papers": vulvarCancerPapers,
   "hcc-papers": hccPapers,
   "breast-survivorship-papers": breastSurvivorshipPapers,

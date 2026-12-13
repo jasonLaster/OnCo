@@ -1,0 +1,418 @@
+{
+  "18440124": [
+    {
+      "id": "pscc-local",
+      "cohort": "pscc-recurrence",
+      "kind": "reported-percentage",
+      "endpoint": "Local recurrence",
+      "groupBasis": "received-treatment",
+      "population": "Penile squamous cell carcinoma at two referral centres",
+      "endpointType": "clinical",
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Penile preservation",
+          "percent": 27.7
+        },
+        {
+          "group": "Partial or total amputation",
+          "percent": 5.3
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18440124/",
+        "text": "The local recurrence rate was 27.7% after penile-preserving therapy and 5.3% after amputation."
+      }
+    }
+  ],
+  "19414668": [
+    {
+      "id": "pscc-missed",
+      "cohort": "pscc-sentinel",
+      "kind": "reported-percentage",
+      "endpoint": "False-negative rate",
+      "groupBasis": "single-group",
+      "population": "Clinically node-negative groins",
+      "endpointType": "clinical",
+      "assessment": "Biopsy and follow-up",
+      "groups": [
+        {
+          "group": "Dynamic sentinel node biopsy",
+          "percent": 7
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19414668/",
+        "text": "The combined false-negative rate was 7%."
+      }
+    },
+    {
+      "id": "pscc-complications",
+      "cohort": "pscc-sentinel",
+      "kind": "reported-percentage",
+      "endpoint": "Complications in explored groins",
+      "groupBasis": "single-group",
+      "population": "Clinically node-negative groins",
+      "endpointType": "safety",
+      "assessment": "Biopsy and follow-up",
+      "groups": [
+        {
+          "group": "Dynamic sentinel node biopsy",
+          "percent": 4.7
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19414668/",
+        "text": "Complications occurred in 4.7% of explored groins."
+      }
+    }
+  ],
+  "20625118": [
+    {
+      "id": "pscc-tip-response",
+      "cohort": "pscc-tip",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Bulky regional nodes without distant metastases",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Neoadjuvant TIP",
+          "percent": 50,
+          "numerator": 15,
+          "denominator": 30
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/20625118/",
+        "text": "Thirty men received chemotherapy of whom 15 (50.0%) had an objective response and 22 (73.3%) subsequently underwent surgery."
+      }
+    },
+    {
+      "id": "pscc-tip-pcr",
+      "cohort": "pscc-tip",
+      "kind": "reported-percentage",
+      "endpoint": "Pathological complete response among all enrolled",
+      "groupBasis": "single-group",
+      "population": "Bulky regional nodes without distant metastases",
+      "endpointType": "surrogate",
+      "assessment": "At surgery, using all enrolled as the denominator",
+      "groups": [
+        {
+          "group": "Neoadjuvant TIP",
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Results, pathological response",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2940402/",
+        "text": "One additional patient experienced a pCR, for a total of three pCRs, or 10.0% of the enrolled patients and 13.6% of the 22 patients who completed the full neoadjuvant chemotherapy regimen and underwent consolidation surgery."
+      }
+    },
+    {
+      "id": "pscc-tip-os",
+      "cohort": "pscc-tip",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "groupBasis": "single-group",
+      "population": "Bulky regional nodes without distant metastases",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Neoadjuvant TIP",
+          "median": 17.1
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "full-text",
+        "location": "Results, Survival",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2940402/",
+        "text": "Twenty of the 30 patients have died, with an estimated median TTP of 8.1 months (95% CI, 5.4 to 50+) and OS of 17.1 months (95% CI, 10.3 to 60+; Figs 1A and 1B)."
+      }
+    },
+    {
+      "id": "pscc-tip-toxicity",
+      "cohort": "pscc-tip",
+      "kind": "event-count",
+      "endpoint": "Grade 4 neutropenia events in the fourth course",
+      "groupBasis": "single-group",
+      "population": "Bulky regional nodes without distant metastases",
+      "endpointType": "safety",
+      "groups": [
+        {
+          "group": "Neoadjuvant TIP",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Table 2, events by chemotherapy course",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2940402/",
+        "text": "Neutropenia, grade 4 0 0 0 1"
+      }
+    }
+  ],
+  "22958571": [
+    {
+      "id": "pscc-pf-response",
+      "cohort": "pscc-pf",
+      "kind": "reported-percentage",
+      "endpoint": "Partial response",
+      "groupBasis": "single-group",
+      "population": "Inoperable stage IV penile squamous cell carcinoma",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "First-line cisplatin and fluorouracil",
+          "percent": 32,
+          "numerator": 8
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22958571/",
+        "text": "Partial responses and stable disease were observed in 8 (32%) and 10 (40%) patients, respectively, with a median progression-free survival of 20 weeks."
+      }
+    },
+    {
+      "id": "pscc-pf-toxicity",
+      "cohort": "pscc-pf",
+      "kind": "reported-percentage",
+      "endpoint": "Severe neutropenia",
+      "groupBasis": "single-group",
+      "population": "Inoperable stage IV penile squamous cell carcinoma",
+      "endpointType": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "First-line cisplatin and fluorouracil",
+          "percent": 20
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22958571/",
+        "text": "Severe neutropenia was the most important grade 3-4 side effect observed, occurring in 20% of patients."
+      }
+    }
+  ],
+  "33770291": [
+    {
+      "id": "pscc-basket",
+      "cohort": "pscc-basket-msi",
+      "kind": "event-count",
+      "endpoint": "Partial response",
+      "groupBasis": "single-group",
+      "population": "MSI-H penile cancer after a platinum triplet",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33770291/",
+        "text": "One patient with a microsatellite instability high (MSI-H) tumor experienced a durable partial response to pembrolizumab, underwent surgical consolidation, and remains disease-free 38.7 months later."
+      }
+    }
+  ],
+  "37487169": [
+    {
+      "id": "pscc-pericles-response",
+      "cohort": "pscc-pericles-evaluable",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Response-evaluable advanced penile cancer",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Atezolizumab with or without radiotherapy",
+          "percent": 16.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 35
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37487169/",
+        "text": "In the objective response-evaluable population (n = 30; 93.8%), the ORR was 16.7% (95% CI, 6 to 35), including 2 (6.7%) complete responders and 3 (10%) partial responders."
+      }
+    },
+    {
+      "id": "pscc-pericles-pfs",
+      "cohort": "pscc-pericles",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "groupBasis": "single-group",
+      "population": "All participants with advanced penile cancer",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Atezolizumab with or without radiotherapy",
+          "percent": 12.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5,
+            "upper": 31.3
+          }
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/37487169/",
+        "text": "One-year PFS was 12.5% (95% CI, 5.0 to 31.3), which did not meet the study's primary end point."
+      }
+    }
+  ],
+  "38749903": [
+    {
+      "id": "pscc-orpheus-response",
+      "cohort": "pscc-orpheus",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "groupBasis": "single-group",
+      "population": "Advanced penile cancer without previous PD-1 or PD-L1 blockade",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Retifanlimab",
+          "percent": 16.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.8,
+            "upper": 39.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38749903/",
+        "text": "The ORR was 16.7% (95% confidence interval [CI] 5.8-39.2); three patients had a partial response."
+      }
+    }
+  ],
+  "40965911": [
+    {
+      "id": "pscc-hercules-response",
+      "cohort": "pscc-hercules-efficacy",
+      "kind": "reported-percentage",
+      "endpoint": "Investigator-assessed objective response",
+      "groupBasis": "single-group",
+      "population": "Advanced penile cancer beyond curative local treatment",
+      "endpointType": "surrogate",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab, fluorouracil and cisplatin or carboplatin",
+          "percent": 39.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.9,
+            "upper": 57.9
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40965911/",
+        "text": "ORR was 39.4% (95% CI, 22.9%-57.9%)."
+      }
+    },
+    {
+      "id": "pscc-hercules-pfs",
+      "cohort": "pscc-hercules-efficacy",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "groupBasis": "single-group",
+      "population": "Advanced penile cancer beyond curative local treatment",
+      "endpointType": "surrogate",
+      "groups": [
+        {
+          "group": "Pembrolizumab, fluorouracil and cisplatin or carboplatin",
+          "median": 5.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": 7.2
+          }
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "full-text",
+        "location": "Results, efficacy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12447286/",
+        "text": "The median PFS was 5.4 (95% CI, 2.7-7.2) months; with an estimated 6-month PFS of 40.6% (95% CI, 23.8%-56.8%; Figure 2C)."
+      }
+    },
+    {
+      "id": "pscc-hercules-os",
+      "cohort": "pscc-hercules-efficacy",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "groupBasis": "single-group",
+      "population": "Advanced penile cancer beyond curative local treatment",
+      "endpointType": "clinical",
+      "groups": [
+        {
+          "group": "Pembrolizumab, fluorouracil and cisplatin or carboplatin",
+          "median": 9.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.4,
+            "upper": 13.2
+          }
+        }
+      ],
+      "unit": "months",
+      "source": {
+        "section": "full-text",
+        "location": "Results, efficacy",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12447286/",
+        "text": "The median OS was 9.6 (95% CI, 6.4-13.2) months, with an estimated 6-month, 12-month, and 24-month OS of 69.7% (95% CI, 51.0%-82.4%), 41.4% (95% CI, 24.4%-57.6%), and 19.4% (95% CI, 7.5%-35.5%), respectively (Figure 2D)."
+      }
+    },
+    {
+      "id": "pscc-hercules-toxicity",
+      "cohort": "pscc-hercules",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 to 4 treatment-related adverse events",
+      "groupBasis": "single-group",
+      "population": "Advanced penile cancer beyond curative local treatment",
+      "endpointType": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab, fluorouracil and cisplatin or carboplatin",
+          "percent": 51.4
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/40965911/",
+        "text": "Treatment-related adverse events (AE) rates of any grade and grades 3 to 4 were 91.9% and 51.4%."
+      }
+    }
+  ]
+}

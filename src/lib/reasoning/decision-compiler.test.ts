@@ -10,6 +10,7 @@ import {
   situationFor, toolInputs, type CompiledCardBinding, type CompileConfig, type CompiledQuestion,
 } from "./decision-compiler";
 import { compareOptions, gradeClaim, validatePlan } from "./reasoner";
+import { safetyRegimens } from "./patient-safety";
 import { DIMENSIONS } from "./situation";
 import { TOOL_ADAPTERS } from "./tool-differential";
 
@@ -121,20 +122,20 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 69 compiled aids and no classic one, covering all 70 decision models", () => {
+  it("serves 70 compiled aids and no classic one, covering all 71 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
       "hcc-treatment-decision", "her2-residual-adjuvant-decision", "hnscc-treatment-decision", "hodgkin-lymphoma-decision", "hr-positive-cdk46-adjuvant-decision", "idh-mutant-glioma-decision", "incidental-gallbladder-decision",
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
-      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "penile-cancer-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
       "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "t-cell-lymphoma-decision", "testicular-gct-decision", "thymic-tumours-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision", "uveal-melanoma-decision", "vulvar-cancer-decision", "waldenstrom-treatment-decision",
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(69);
-    expect(DECISION_TOOLS).toHaveLength(69);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(70);
+    expect(DECISION_TOOLS).toHaveLength(70);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -146,8 +147,8 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(decisionModels).toHaveLength(70);
-    expect(covered.size).toBe(70);
+    expect(decisionModels).toHaveLength(71);
+    expect(covered.size).toBe(71);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -224,6 +225,53 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("separates regional TIP, first-line treatment and biomarker-selected therapy after platinum", () => {
+    const tool = toolById("penile-cancer-decision")!;
+    const base = { histology: "squamous", setting: "fixed", prior: "none", marker: "unknown" };
+    expect(tool.decide(base)).toEqual(["pscc-neoadjuvant-tip"]);
+    expect(tool.decide({ ...base, setting: "bulky" })).toEqual(["pscc-ilnd", "pscc-neoadjuvant-tip"]);
+    expect(tool.decide({ ...base, setting: "low" })).toEqual(["pscc-surveillance"]);
+    expect(tool.decide({ ...base, setting: "intermediate" })).toEqual(["pscc-discuss-surveillance", "pscc-dsnb", "pscc-modified-ilnd"]);
+    expect(tool.decide({ ...base, histology: "other" })).toEqual([GAP_CARD_ID]);
+    const spread = { ...base, setting: "spread" };
+    expect(tool.decide(spread)).toEqual(["pscc-metastatic-tip", "pscc-pf", "pscc-hercules", "pscc-orpheus", "pscc-pericles"]);
+    expect(tool.decide({ ...spread, prior: "both", marker: "msi" })).toEqual(["pscc-research"]);
+    expect(tool.decide({ ...spread, prior: "platinum", marker: "tmb" })).toContain("pscc-pembro-tmb");
+    expect(tool.compiled!.status({ ...spread, prior: "platinum" })["pscc-pembro-msi"].eligibility).toBe("undetermined");
+  });
+
+  it("keeps every penile cancer study limitation visible and quantitative findings at low or very low certainty", () => {
+    const tool = toolById("penile-cancer-decision")!;
+    const measured = new Set<string>();
+    for (const card of Object.values(metaFor(tool))) for (const claim of card.claims) {
+      if (g.claims.get(claim.id)!.kind === "practice") continue;
+      expect(card.defeaters.map(d => d.id)).toContain(claim.id + "-no-control");
+      // The systematic review gives a qualitative observation about appearance, with no numerical result to grade.
+      if (claim.id === "pscc-function") {
+        expect(claim.tier).toBe("untested");
+        continue;
+      }
+      measured.add(claim.id);
+      expect(["low", "very-low"], claim.id).toContain(claim.tier);
+    }
+    expect(measured.size).toBe(17);
+  });
+
+  it("keeps both HERCULES backbones visible and screens required cisplatin against measured organ function", () => {
+    const model = modelOf(toolById("penile-cancer-decision")!)!;
+    expect(safetyRegimens(model.options.find(o => o.id === "pscc-hercules")!)).toEqual([
+      ["pembrolizumab", "fluorouracil", "cisplatin"],
+      ["pembrolizumab", "fluorouracil", "carboplatin"],
+    ]);
+    for (const atoms of [{ creatinineClearanceMlMin: 42 }, { neuropathyGrade: 2 }, { hearingLossGrade: 2 }]) {
+      const rows = evaluateDecision(g, model, { cancer: "penile", penileHistology: ["squamous"], penileSetting: ["metastatic"], penilePrior: ["none"] }, { atoms });
+      for (const id of ["pscc-metastatic-tip", "pscc-pf"]) {
+        expect(rows.find(row => row.id === id)!.eligibility).toBe("ineligible");
+      }
+      expect(rows.find(row => row.id === "pscc-hercules")!.eligibility).toBe("applies");
+    }
   });
 
   it("keeps every uncontrolled vulvar cancer estimate at low or very low certainty on the aid", () => {

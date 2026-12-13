@@ -112,6 +112,7 @@ import pool02ThoracicGynaeResults from "./paper-results-fulltext-pool02-thoracic
 import pool03GiResults from "./paper-results-fulltext-pool03-gi-2026-12.json";
 import kaposiSarcoma from "./paper-results-kaposi-sarcoma-2026-12.json";
 import thymicTumours from "./paper-results-thymic-tumours-2026-12.json";
+import penileCancer from "./paper-results-penile-cancer-2026-12.json";
 import vulvarCancer from "./paper-results-vulvar-cancer-2026-12.json";
 
 /**
@@ -127,7 +128,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   pool04GuMelResults,
   pool07GuMelResults,
   wave24TbgResults, wave24GiResults, wave24GmhResults, wave24HemeFullText, wave24Csr,
-  wave25BreastResults, wave25GiResults, wave25HemeLymphoidFullText, wave25HemeMyeloid, wave25CnsRare, vulvarCancer,
+  wave25BreastResults, wave25GiResults, wave25HemeLymphoidFullText, wave25HemeMyeloid, wave25CnsRare, penileCancer, vulvarCancer,
   wave26BreastResults, wave26ThoracicGynaeResults, wave26GiResults, wave26HemeLymphoidFullText, wave26HemeMyeloid, wave26CnsRare,
   pool01BreastResults,
   pool02ThoracicGynaeResults,

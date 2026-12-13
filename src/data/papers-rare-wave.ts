@@ -1,7 +1,7 @@
 import type { PaperInput } from "@/lib/schema";
 
 const asOf = "2026-09-18";
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & { asOf?: string };
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 
 /**
@@ -76,15 +76,16 @@ export const papersRareWave: PaperInput[] = [
     cancers: ["localised-penile-cancer", "node-positive-penile-cancer"], journals: ["european-urology"] }),
 
   p({ id: "paper-pagliaro-neoadjuvant-tip-penile-cancer-jco-2010", name: "Neoadjuvant paclitaxel, ifosfamide and cisplatin (TIP) for penile cancer with bulky lymph node metastases",
-    tldr: "Giving three drugs before surgery to men with penile cancer that had spread to bulky groin or pelvic nodes shrank the cancer in half of them and allowed some to be cured, and TIP became the standard chemotherapy for node-positive penile cancer.",
-    summary: "Single-centre phase 2 study of 30 men with penile squamous cell carcinoma and bulky regional lymph node metastases (N2 to N3) treated with four cycles of paclitaxel, ifosfamide and cisplatin followed by lymphadenectomy where feasible.\n\nHalf of the patients had an objective response, 22 went on to surgery and three had no viable tumour in the resected nodes. Response to chemotherapy and absence of extranodal extension or bilateral disease at surgery predicted survival.",
+    tldr: "In a small study of people with bulky regional nodes and no distant spread, half had a response to chemotherapy before planned surgery.",
+    summary: "Single-centre phase 2 study of 30 men with penile squamous cell carcinoma and bulky regional lymph node metastases (N2 to N3) offered four cycles of paclitaxel, ifosfamide and cisplatin followed by lymphadenectomy where feasible.\n\nHalf of the patients had an objective response. Of the 22 who completed all four cycles and then had surgery, three had no viable tumour in the resected nodes. Median overall survival for the full group was 17.1 months.",
     journal: "Journal of Clinical Oncology", year: 2010, doi: "10.1200/JCO.2010.29.5477", pmid: "20625118",
-    authors: "Pagliaro LC, Williams DL, Daliani D, et al.", paperType: "observational", participants: 30, changedPractice: true,
-    findings: ["Objective response in 15 of 30 patients (50 percent) to neoadjuvant TIP.", "22 patients proceeded to lymphadenectomy; three had a complete pathological response."],
-    whatItMeans: "Neoadjuvant TIP followed by surgery is the standard approach to bulky node-positive penile cancer in guidelines, though its randomised test against surgery first is the InPACT trial.",
-    caveats: ["Single-arm study of 30 patients at one centre.", "Most patients still relapsed; long-term survival remained poor."],
+    authors: "Pagliaro LC, Williams DL, Daliani D, et al.", paperType: "nonrandomized-trial", participants: 30, changedPractice: true,
+    trials: ["penile-tip"], asOf: "2026-12-12",
+    findings: ["Objective response in 15 of 30 patients (50 percent) to neoadjuvant TIP.", "22 patients completed chemotherapy and proceeded to lymphadenectomy. Three had a complete pathological response."],
+    whatItMeans: "The results support discussing TIP before surgery for bulky regional nodes. Without a control group the study cannot tell us whether this sequence extends life.",
+    caveats: ["Single-arm study of 30 patients at one centre.", "The study excluded distant metastases. Its outcomes do not establish a benefit in that setting."],
     links: [{ label: "J Clin Oncol 2010", url: "https://doi.org/10.1200/JCO.2010.29.5477" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/20625118/" }],
-    cancers: ["node-positive-penile-cancer"], drugs: ["paclitaxel", "ifosfamide", "cisplatin"], journals: ["jco"] }),
+    cancers: ["penile", "node-positive-penile-cancer"], drugs: ["paclitaxel", "ifosfamide", "cisplatin"], journals: ["jco"] }),
 
   // ---------------------------------------------------------------------------------------------------------------------
   // Vulvar and vaginal cancer

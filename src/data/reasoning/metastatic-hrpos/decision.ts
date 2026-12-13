@@ -40,6 +40,7 @@ const endocrine: DecisionOptionInput[] = [
     argumentsFor: [
       arg("capivasertib-pfs", "The altered group included patients with and without previous CDK4/6 treatment."),
       { claim: "p09-br-faktion-expanded-positive-os-adjusted-claim", summary: "Phase 2 FAKTION also reported longer overall survival with capivasertib plus fulvestrant in pathway-altered disease before routine CDK4/6 inhibition." },
+      { claim: "p155-cap-altered-os-claim", summary: "In the pathway-altered group, CAPItello-291 has reported only an early, interim survival estimate. Its interval includes no effect, so it cannot show that people live longer." },
     ],
     uncertainties: ["mhrpos-no-dual-comparison"],
   },

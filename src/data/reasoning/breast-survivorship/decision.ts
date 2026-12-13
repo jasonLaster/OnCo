@@ -17,6 +17,7 @@ export const decisions: DecisionModelInput[] = [{
       argumentsFor: [
         argument("ovarian-protection", "POEMS found less ovarian failure with goserelin in stage I to IIIA disease treated with cyclophosphamide-containing chemotherapy."),
         argument("poems-pregnancy", "More participants reported a pregnancy during follow-up."),
+        { claim: "p163-po-os-claim", summary: "An earlier, exploratory POEMS survival analysis favoured goserelin. It included women who were not eligible and cannot establish a survival benefit. The later survival comparison was uncertain." },
         argument("pooled-ovarian", "The pooled analysis includes POEMS and PROMISE-GIM6 and supports an ovarian protection effect."),
         argument("pooled-pregnancy", "Post-treatment pregnancies were more frequent in the pooled analysis."),
         argument("promise-menses", "PROMISE-GIM6 studied triptorelin in both hormone receptor groups. Menstrual recovery differed after age adjustment."),

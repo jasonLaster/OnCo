@@ -81,7 +81,15 @@ export const GENOTYPE_REVIEWS = [
 ] as const;
 
 export const homozygous28 = (value: unknown) => value === "*28/*28" || value === "homozygous-28";
-export const CYP_CONFLICT_REVIEW = "Both a strong CYP3A4 inducer and a strong inhibitor are active. Hold treatment until a pharmacist reviews the medicines.";
+export const CYP_CONFLICT_REVIEW = "Both a strong CYP3A4 inducer and a CYP3A4 inhibitor are active. Hold treatment until a pharmacist reviews the medicines.";
+export const cypConflictValues = (values?: string | readonly string[]) =>
+  Array.isArray(values) && values.length ? [...values].sort() : ["hold"];
+// Only extend moderate inhibition to drugs whose label we have checked for this strength.
+export const MODERATE_CYP3A4 = {
+  drugs: ["olaparib"],
+  review: "Avoid combining olaparib with a moderate CYP3A inhibitor. If unavoidable, ask the team to review the olaparib dose before treatment.",
+  basis: "Lynparza, sections 7.2 and 2.4 (DailyMed setid 741ff3e3-dc1a-45a6-84e5-2481b27131aa). Fluconazole, Drug Interactions, Olaparib (DailyMed setid 737e0fac-a2d2-4053-a0d7-edbfb6248f69).",
+} as const;
 
 export const BLEOMYCIN_REVIEW_UNITS = 400;
 export const BLEOMYCIN_REVIEW = `Review lung toxicity before further bleomycin. Risk increases above a cumulative dose of ${BLEOMYCIN_REVIEW_UNITS} units and can occur at lower doses.`;
@@ -147,6 +155,30 @@ export type Suppression = { dimension: string; values: string[]; how: "any" | "a
 type AtomCondition =
   | { atom: string; values: readonly string[] }
   | { atom: string; comparator: Comparator; cutoff: number; unit: string };
+
+// A positive grade here identifies an attributed reaction, even after resolution.
+// Both hypersensitivity contraindications refer to history. Avastin calls for discontinuation.
+export const RECHALLENGE_RULES = {
+  paclitaxel: {
+    gate: "paclitaxel-hypersensitivity", drugs: ["paclitaxel"], severity: "contraindicated",
+    anyOf: [{ atom: "priorPaclitaxelHypersensitivityGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Paclitaxel injection is contraindicated after a hypersensitivity reaction to paclitaxel injection.",
+    basis: "Paclitaxel injection US prescribing information, Contraindications and Warnings (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a).",
+  },
+  oxaliplatin: {
+    gate: "oxaliplatin-hypersensitivity", drugs: ["oxaliplatin"], severity: "contraindicated",
+    anyOf: [{ atom: "priorPlatinumHypersensitivityGrade", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Oxaliplatin is contraindicated after a hypersensitivity reaction to oxaliplatin or another platinum drug.",
+    basis: "Oxaliplatin US prescribing information, section 4 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64).",
+  },
+  bevacizumab: {
+    gate: "bevacizumab-gi-perforation", drugs: ["bevacizumab", "bevacizumab-glioma"], severity: "hold",
+    anyOf: [{ atom: "priorBevacizumabGiPerforation", comparator: ">", cutoff: 0, unit: "grade" }],
+    detail: "Do not restart bevacizumab after gastrointestinal perforation. The Avastin label calls for discontinuation for any grade.",
+    basis: "Avastin US prescribing information, sections 2.9 and 5.1 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e).",
+  },
+} as const;
+export type RechallengeRule = typeof RECHALLENGE_RULES[keyof typeof RECHALLENGE_RULES];
 
 export const CHECKPOINT_HOLD = [
   { atom: "priorCheckpointMyocarditisGrade", comparator: ">=", cutoff: 2, unit: "grade" },
@@ -598,7 +630,7 @@ export function evaluateCompiledRules(
       if (!values?.length || !values.every(v => typeof v === "string" && c.allIn.includes(v))) continue;
       const found = routed(rule, everyDrug, option).filter(d => covers(rule, d));
       if (found.length) {
-        const reported = rule.gate === "comedication-conflict" ? ["strong-inducer", "strong-inhibitor"] : values.map(String);
+        const reported = rule.gate === "comedication-conflict" ? cypConflictValues(facts[c.dimension]) : values.map(String);
         out.push(finding(option, rule, rule.severity, found, { dimension: c.dimension, values: reported },
           { viaBackbone: found.every(d => !own.includes(d)) }));
       }
@@ -1077,6 +1109,11 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     escalate: [{ drugs: ["pacritinib"], severity: "contraindicated" }, { drugs: ["venetoclax"], severity: "hold", unlessLineage: ["aml"] }],
     condition: { kind: "stated", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"] }, requiredCheck: "pharmacist review of the co-medication", basisIndex: 1,
   });
+  gate({
+    ruleId: "drug-interaction-cyp3a4:moderate-inhibitor", gate: "drug-interaction-cyp3a4", family: "ddi", drugs: MODERATE_CYP3A4.drugs,
+    severity: "warning", mechanism: "cyp3a4-inhibitor", requiredCheck: MODERATE_CYP3A4.review, basisIndex: 2,
+    condition: { kind: "stated", dimension: "cyp3a4Comedication", when: ["moderate-inhibitor"] },
+  });
   // Pregnancy: every drug the option may give, backbones included, each on its route's label; an unread label holds.
   const P = source.pregnancy;
   const contra = sorted(P.contraindicated);
@@ -1244,7 +1281,7 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     requiredCheck: CYP_CONFLICT_REVIEW, sourceBasis: { citation: "onco:care-timeline.ts" },
   });
   if (source.board) {
-    for (const { gate, drugs, severity, anyOf, detail, basis } of source.board.labels) {
+    for (const { gate, drugs, severity, anyOf, detail, basis } of [...source.board.labels, ...Object.values(RECHALLENGE_RULES)]) {
       if (opts.includeBasisText) bases[gate] = basis;
       rules.push({
         ruleId: gate, gate, family: "comorbidity-or-exposure", mode: "gate", route: "systemic",

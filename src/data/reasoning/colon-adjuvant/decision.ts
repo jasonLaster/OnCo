@@ -28,8 +28,9 @@ export const decisions: DecisionModelInput[] = [
         id: "opt-colon-doublet-6m",
         label: "6 months of CAPOX or FOLFOX",
         appliesTo: { ...STAGE_III_HIGH_RISK, mismatchRepair: ["proficient"] },
-        // As in the pooled duration claim, list only the drug shared by both regimens.
+        // The pooled duration claim names the shared drug. Screen each alternative separately.
         intervention: ["oxaliplatin"],
+        coAdministered: [["capecitabine"], ["fluorouracil"]],
         argumentsFor: [
           { claim: "colon-duration-high-risk", summary: "For T4 or N2 disease, 6 months improved disease-free survival over 3 months across both regimens in IDEA." },
           { claim: "colon-duration-depends-on-regimen", summary: "Among people who chose FOLFOX, disease-free survival favoured 6 months. IDEA randomized duration after the regimen was chosen." },

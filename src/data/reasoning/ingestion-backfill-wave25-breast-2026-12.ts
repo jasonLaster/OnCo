@@ -179,7 +179,7 @@ targit("targit-os", os,
 const rt: Arms = { comparatorKind: "observation", regimen: "Radiation versus no radiation after breast-conserving surgery" };
 comparison(surgery, BCS, rt, "not-stated")("ebct-death", os,
   "In the EBCTCG trials after breast conservation, radiation reduced the 15-year risk of death from any cause by 3.0 percentage points (95% confidence interval 0.6 to 5.4).",
-  "The trials began before 2000. Changes in screening, surgery, radiation and drug treatment limit how closely the absolute difference applies today.", "systematic-review");
+  "Screening, surgery, radiation and drug treatment have changed since these trials began. That limits how well the absolute difference applies today.", "systematic-review");
 const ebct = comparison(surgery, { ...BCS, axillaryNodes: ["none"] }, rt, "not-stated");
 const absolute = "The test concerns absolute reductions in any first recurrence among women with negative nodes. Baseline risk influences the size of an absolute reduction.";
 ebct("ebct-age", "time-to-recurrence",

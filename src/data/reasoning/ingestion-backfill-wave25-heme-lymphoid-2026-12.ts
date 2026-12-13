@@ -4,6 +4,7 @@ import { THIRD_LINE_PLUS } from "./dlbcl-treatment/situations";
 import { ae, arms, orr, os, pfs } from "./indolent-mantle-lymphoma/bindings";
 import { flAugment, flFirst, indolentAugment, mclFirst, mclSympatico } from "./indolent-mantle-lymphoma/situations";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { limitationBasis, type Limitation } from "./ingestion-limitations";
 import { arms as cns } from "./pcnsl-treatment/bindings";
 
 const iml: SliceAddition = {
@@ -48,7 +49,7 @@ const imprecise = { imprecise: "The confidence interval includes no difference a
 
 function report(slice: SliceAddition, prefix: string, situation: Situation, contrast: Contrast,
   population: ResultBindingInput["population"] = situation) {
-  return (key: string, endpoint: Endpoint, statement: string, limitation: string,
+  return (key: string, endpoint: Endpoint, statement: string, limitation: Limitation,
     applicability?: Record<string, string>, subgroup = false) => {
     const id = prefix + key;
     const safety = endpoint === ae || endpoint === stop;
@@ -61,7 +62,7 @@ function report(slice: SliceAddition, prefix: string, situation: Situation, cont
     });
     slice.defeaters.push({
       id: id + "-limit", kind: "undercutting", status: "open",
-      target: { claim: id }, basis: { result: id }, statement: limitation,
+      target: { claim: id }, ...limitationBasis(id, limitation),
     });
   };
 }
@@ -204,7 +205,11 @@ survivalSummary(iml, "iml-sympatico-os-median", mclSympatico, arms.sympatico,
   "At final analysis, median survival was 44.9 months with ibrutinib and venetoclax and 38.6 months with ibrutinib and placebo.",
   "iml-sympatico-os", "The trial found no clear overall survival advantage. The upper confidence limit for the combination median could not be estimated.");
 sympatico("orr", orr, "Overall response was 82% with venetoclax and 74% with placebo alongside ibrutinib, without a statistically clear difference.", randomised);
-const treated = "The safety population included only treated patients. Events were collected through 30 days after the last dose.";
+const treated = {
+  statement: "The safety population included only treated patients. Events were collected through 30 days after the last dose.",
+  basis: { quote: { label: "SYMPATICO, Methods", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13462179/",
+    text: "Treatment‐emergent adverse events (TEAEs) were collected during and up to 30\u2009days after the last dose of study treatment", checkedOn: "2026-12-12" } },
+};
 sympatico("grade3", ae, "Grade 3 or higher events affected 84% with venetoclax and 76% with placebo alongside ibrutinib.", treated);
 sympatico("serious", ae, "Serious events affected 66% with venetoclax and 61% with placebo alongside ibrutinib.", treated);
 sympatico("stop", stop, "Adverse events led 32% on ibrutinib and venetoclax and 36% on ibrutinib and placebo to stop at least one study drug.",

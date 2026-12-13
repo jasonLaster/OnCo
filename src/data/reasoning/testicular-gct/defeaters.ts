@@ -47,7 +47,7 @@ export const defeaters: Defeater[] = [
 
   limit("dewit-bound", "dewit-pfs-2y", quote("BEP cycles equivalence rule", "11250991",
     "Equivalence for three versus four cycles is claimed because both the upper and lower bounds of the 80% CL are less than 5%."),
-  "Equivalence was judged with 80% confidence limits, which are less strict than the usual 95%."),
+  "The trial used 80% confidence limits. A higher confidence level would make equivalence harder to establish."),
 
   limit("culine-power", "culine-os", quote("GETUG T93BP power", "17351252",
     "As the trial was underpowered for survival analyses, conclusive data would require a larger randomized trial."),
@@ -63,5 +63,5 @@ export const defeaters: Defeater[] = [
     "Data on 9,728 men with metastatic nonseminomatous germ cell tumors treated with cisplatin- and etoposide-based first-line chemotherapy between 1990 and 2013 were collected from 30 institutions or collaborative groups in Europe, North America, and Australia."),
   "The figures pool people treated over many years with different regimens, so they are a benchmark and not the effect of any one regimen."),
   limit("igcccg-ns-erratum", "igcccg-ns-good-os", { result: tgctId("igcccg-ns-good-os") },
-    "The journal published an erratum to this report in 2022. Its text was not retrieved for this record, so check it before quoting a figure."),
+    "The journal published an erratum to this report. Its text was not retrieved for this record, so check it before quoting a figure."),
 ];

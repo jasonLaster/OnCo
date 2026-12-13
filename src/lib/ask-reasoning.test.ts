@@ -155,6 +155,14 @@ describe("comparisons: head to head, or incomparable", () => {
 });
 
 describe("a trial or a drug in a setting: the standing of the evidence", () => {
+  it("prioritises updated trial effects for efficacy and keeps harms for safety", () => {
+    const regimen = "first-line enfortumab vedotin plus pembrolizumab in EV-302";
+    const effects = must(`How effective is ${regimen}?`).claims;
+    expect(effects[0].headPmids).toContain("40460988");
+    expect(effects.map(c => c.id)).toEqual(expect.arrayContaining(["uro-ev-os", "uro-ev-pfs"]));
+    expect(must(`How safe is ${regimen}?`).claims[0].kind).toBe("safety");
+  });
+
   it("OlympiA overall survival is the newest cut, 2026, not the 2021 interim", () => {
     const card = must("OlympiA overall survival");
     expect(card.basis).toBe("standing");

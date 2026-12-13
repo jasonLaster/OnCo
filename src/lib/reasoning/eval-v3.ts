@@ -634,15 +634,27 @@ export function runV3Probes(ctx: ProbeContext): void {
     });
     L.check(control.some(r => r.status === "stale-figures" && r.trial === "olympia" && r.earlier.includes("olympia-idfs-hr-itt-2021") && r.acrossLandmark === false), "control: OlympiA's injected earlier iDFS estimate was missed or labelled another landmark");
     // (c) An input whose figures only a superseded cut carries.
-    const target = claims.find(c => c.evidence.some(l => l.result && g.supersededBy(l.result) && l.applicability.superseded && g.claims.get(c.id)!.evidence.some(x => x.result === g.supersededBy(l.result!)))
-      && c.evidence.some(l => l.result && g.supersededBy(l.result) && lmOf(l.result) === lmOf(g.supersededBy(l.result)!)));
-    L.check(Boolean(target), "fixture: no claim cites an earlier cut beside its head at the same landmark");
-    if (target) {
-      const early = target.evidence.find(l => l.result && g.supersededBy(l.result) && lmOf(l.result) === lmOf(g.supersededBy(l.result)!))!.result!;
-      const head = g.supersededBy(early)!;
-      const onlyEarly = Rz.headlineNumbers(g.results.get(early)!.result).filter(n => !A.resultEstimateNumbers(g.results.get(head)!.result).includes(n));
-      const inHead = Rz.headlineNumbers(g.results.get(head)!.result);
-      L.check(onlyEarly.length > 0 && inHead.length > 0, `fixture: ${early} has no figure its head ${head} lacks`);
+    // In a multi-cut series adjacent estimates can be identical. Select the line and
+    // its actual head together, with a value absent from every current cited result.
+    function inputFixture() {
+      for (const target of claims) {
+        for (const { result: early, applicability } of target.evidence) {
+          if (!early || !applicability.superseded) continue;
+          const head = g.supersededBy(early);
+          if (!head || g.supersededBy(head) || lmOf(early) !== lmOf(head) || !target.evidence.some(l => l.result === head)) continue;
+          const current = [target.id, ...g.premisesOf(target.id)].flatMap(id => g.claims.get(id)!.evidence)
+            .flatMap(l => l.result && !g.supersededForEstimand(l.result) ? A.resultEstimateNumbers(g.results.get(l.result)!.result) : []);
+          const onlyEarly = Rz.headlineNumbers(g.results.get(early)!.result).filter(n => !current.some(v => Math.abs(n - v) < 1e-9));
+          const inHead = Rz.headlineNumbers(g.results.get(head)!.result);
+          if (onlyEarly.length && inHead.length) return { target, early, head, onlyEarly, inHead };
+        }
+      }
+    }
+    const fixture = inputFixture();
+    L.check(Boolean(fixture), "fixture: no same-landmark pair with distinct earlier and current figures");
+    if (fixture) {
+      const { target, early, head, onlyEarly, inHead } = fixture;
+      L.check(onlyEarly.length > 0 && inHead.length > 0 && !A.resultEstimateNumbers(g.results.get(head)!.result).includes(onlyEarly[0]), `fixture: ${early} has no figure its head ${head} lacks`);
       const standing = (values: number[]) => mutate(g, d => { d.inputs = [...(d.inputs ?? []), { id: "eval-superseded-input", use: "eval", label: "eval", values, basis: "claim", claim: target.id }]; }).inputStanding({ id: "eval-superseded-input", use: "eval", label: "eval", values, basis: "claim", claim: target.id }) as ReturnType<ArgumentGraph["inputStanding"]> & { warnings?: string[] };
       const old = standing([onlyEarly[0]]);
       L.check((old.warnings ?? []).some(w => w.includes(early)), `an input carried only by ${early} (superseded by ${head}) carries no warning: ${JSON.stringify(old)}`);

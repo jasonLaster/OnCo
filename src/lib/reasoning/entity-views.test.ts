@@ -297,6 +297,17 @@ describe("the section", () => {
     expect(html).toContain("pubmed.ncbi.nlm.nih.gov");
   });
 
+  it("keeps each leading claim and one workbench link per compact cancer group with overflow", () => {
+    const html = section("pembrolizumab");
+    const groups = drugReasoningView("pembrolizumab")!.byCancer.slice(0, 5);
+    for (const c of groups) {
+      const lists = [c.efficacy, c.overallSurvival, c.safety, c.absence];
+      for (const [lead] of lists) if (lead) expect(html).toContain(renderToStaticMarkup(lead.statement));
+      const links = html.split(`tab=claims&amp;cancer=${encodeURIComponent(c.cancer)}"`).length - 1;
+      expect(links, c.cancer).toBe(lists.some(list => list.length > 1) ? 1 : 0);
+    }
+  });
+
   it("a medicine page groups its claims by cancer, and a cancer page counts its certainty and lists the open questions", () => {
     const drug = section("osimertinib");
     expect(drug).toContain("Overall survival");

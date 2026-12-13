@@ -1,6 +1,7 @@
 import type { ClaimInput, Endpoint, ResultBindingInput } from "@/lib/reasoning/argument";
 import type { Situation } from "@/lib/reasoning/situation";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { limitationBasis, type Limitation } from "./ingestion-limitations";
 import { advanced, arms as lung } from "./metastatic-nsclc/bindings";
 import { ALK } from "./metastatic-nsclc/situations";
 import { arms as consolidation } from "./nsclc-stage3/bindings";
@@ -18,7 +19,7 @@ const endometrial = empty(), nsclc = empty(), stageIII = empty(), ovarian = empt
 
 function comparison(slice: SliceAddition, situation: Situation, arms: Arms,
   population: ResultBindingInput["population"] = situation) {
-  return (key: string, endpoint: Endpoint, statement: string, limit: string,
+  return (key: string, endpoint: Endpoint, statement: string, limit: Limitation,
     inference: Line["inference"] = "rate-description", applicability: Line["applicability"] = {}) => {
     const result = "ft25-" + key;
     const id = result + "-claim";
@@ -31,7 +32,7 @@ function comparison(slice: SliceAddition, situation: Situation, arms: Arms,
       evidence: [{ result, direction: "supports", inference, applicability }],
     });
     slice.defeaters.push({
-      id: result + "-limit", target: { claim: id }, basis: { result }, statement: limit,
+      id: result + "-limit", target: { claim: id }, ...limitationBasis(result, limit),
       kind: "undercutting", status: "residual",
     });
   };
@@ -55,7 +56,7 @@ endometrial.cohorts.push(
 );
 portec("portec-os", os,
   "At the first PORTEC-3 final analysis in high-risk endometrial cancer, adding chemotherapy to pelvic radiotherapy did not establish an overall survival advantage (adjusted hazard ratio 0.76).",
-  "The trial switched to a time-based analysis after fewer deaths than expected. This estimate comes from the May 2017 cut.",
+  "Fewer patients died than expected, so the investigators based the timing of this analysis on elapsed time instead of the planned number of deaths.",
   "randomized-comparison", { imprecise });
 portec("portec-ffs", ffs,
   "In PORTEC-3, adding chemotherapy to radiotherapy improved failure-free survival in the adjusted analysis (hazard ratio 0.71).",
@@ -126,7 +127,11 @@ compel("compel-stop", stop,
   "The authors counted stopping platinum or pemetrexed separately. Stopping one component could leave others in place.");
 
 const crown = comparison(nsclc, advanced(ALK), { ...lung.crown, comparatorKind: "active" });
-const exposure = "Median exposure was 57 months on lorlatinib and 9.6 months on crizotinib. These percentages do not adjust for time on treatment.";
+const exposure = {
+  statement: "Median exposure was 57 months on lorlatinib and 9.6 months on crizotinib. These percentages do not adjust for time on treatment.",
+  basis: { quote: { label: "CROWN, Safety", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+    text: "The median duration of treatment was 57.0 months (IQR, 13.9-63.3) with lorlatinib and 9.6 months (IQR, 4.7-17.1) with crizotinib.", checkedOn: "2026-12-12" } },
+};
 const postHoc = { analysis: "The five-year CROWN analysis was post hoc." };
 crown("crown-severe", ae,
   "In the five-year CROWN report, 77% on lorlatinib and 57% on crizotinib had grade 3 or 4 adverse events of any cause.",
@@ -136,7 +141,7 @@ crown("crown-related-severe", ae,
   exposure, "rate-description", postHoc);
 crown("crown-fatal", ae,
   "CROWN recorded fatal adverse events in 14 people on lorlatinib and 7 on crizotinib.",
-  "These counts include deaths unrelated to the drugs. " + exposure, "rate-description", postHoc);
+  { ...exposure, statement: "These counts include deaths unrelated to the drugs. " + exposure.statement }, "rate-description", postHoc);
 crown("crown-related-fatal", ae,
   "CROWN investigators classified two fatal events on lorlatinib and none on crizotinib as treatment-related.",
   "These deaths are included in the totals for fatal events of any cause.", "rate-description", postHoc);
@@ -152,7 +157,11 @@ crown("crown-related-stop", stop,
 
 // PACIFIC-5 safety included treated patients outside the modified efficacy population.
 const five = comparison(stageIII, after, { ...consolidation.five, comparatorKind: "placebo" });
-const windowFive = "The safety analysis included everyone who started treatment and counted events from screening through 90 days after the last dose.";
+const windowFive = {
+  statement: "The safety analysis included everyone who started treatment and counted events from screening through 90 days after the last dose.",
+  basis: { quote: { label: "PACIFIC-5, Methods", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12696894/",
+    text: "AEs were collected from screening until 90 days after the last dose of study drug", checkedOn: "2026-12-12" } },
+};
 five("five-stop", stop,
   "In the PACIFIC-5 safety population, adverse events led 14.4% to stop durvalumab and 8.2% to stop placebo.",
   "The modified efficacy population excludes some treated patients and gives different discontinuation percentages.");
@@ -177,7 +186,11 @@ five("five-related-fatal", ae,
 // Preserve both germline and somatic routes to eligibility on the binding, as in the SOLO1 efficacy claims.
 const maintenance = comparison(ovarian, { ...response, firstLineBevacizumab: ["not-given"] },
   { intervention: ["olaparib"], comparator: [], comparatorKind: "placebo" }, solo);
-const serious = "Investigators recorded serious events during treatment and for 30 days afterwards. Seriousness and severity grade describe different aspects of an event.";
+const serious = {
+  statement: "Investigators recorded serious events during treatment and for 30 days afterwards. Seriousness and severity grade describe different aspects of an event.",
+  basis: { quote: { label: "SOLO1, Outcomes", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9870219/",
+    text: "throughout the treatment period and for 30 days after discontinuation of study treatment.", checkedOn: "2026-12-12" } },
+};
 maintenance("solo-serious", ae,
   "In BRCA-mutated ovarian cancer in SOLO1, serious adverse events affected 21.2% on maintenance olaparib and 13.8% on placebo.", serious);
 maintenance("solo-anaemia", ae,

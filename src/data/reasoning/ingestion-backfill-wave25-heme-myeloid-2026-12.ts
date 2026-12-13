@@ -4,6 +4,7 @@ import { arms as aml } from "./aml-mds-treatment/bindings";
 import { unfit } from "./aml-mds-treatment/situations";
 import { first } from "./cml-treatment/situations";
 import type { SliceAddition } from "./ingestion-backfill-2026-12";
+import { limitationBasis, type Limitation } from "./ingestion-limitations";
 import { arms as mpn } from "./mpn-treatment/bindings";
 import { comfort2 } from "./mpn-treatment/situations";
 import { cep } from "./myeloma-treatment/bindings";
@@ -50,7 +51,7 @@ const ae = "adverse-event";
 const stop = "treatment-discontinuation";
 
 function report(slice: SliceAddition, prefix: string, population: Situation, arms: Arms) {
-  return (key: string, endpoint: Endpoint, statement: string, limitation?: string,
+  return (key: string, endpoint: Endpoint, statement: string, limitation?: Limitation,
     inference: Line["inference"] = arms.comparatorKind === "none" ? "single-arm" : "rate-description",
     applicability?: Line["applicability"]) => {
     const id = prefix + key;
@@ -63,7 +64,7 @@ function report(slice: SliceAddition, prefix: string, population: Situation, arm
     });
     if (limitation) slice.defeaters.push({
       id: id + "-limit", kind: "undercutting", status: "open",
-      target: { claim: id }, basis: { result: id }, statement: limitation,
+      target: { claim: id }, ...limitationBasis(id, limitation),
     });
   };
 }
@@ -89,7 +90,11 @@ const donor = report(myeloid, "mds-1102-", mds, {
   intervention: [{ kind: "observation", id: "matched-donor-identified" }],
   comparator: [{ kind: "observation", id: "no-matched-donor-identified" }],
 });
-const selection = "The study grouped transplant candidates aged 50 to 75 by donor availability. Selection and deaths during the search could influence the comparison.";
+const selection = {
+  statement: "The study grouped transplant candidates aged 50 to 75 by donor availability. Selection and deaths during the search could influence the comparison.",
+  basis: { quote: { label: "BMT CTN 1102, Subjects and Treatment", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8791814/",
+    text: "Eligible subjects were between 50 and 75 years of age and were considered to be candidates for RIC HCT", checkedOn: "2026-12-12" } },
+};
 donor("os", os, "Adjusted three-year survival was 47.9% with a matched donor and 26.6% without one.", selection,
   "observational-comparison", { immature: "The monitoring board released the results after the second interim analysis." });
 donor("lfs", lfs, "At three years, 35.8% with a matched donor and 20.6% without one were alive without progression to acute myeloid leukaemia.", selection, "observational-comparison");
@@ -165,7 +170,11 @@ const cepheus = report(myeloma, "mm-cepheus-", situation, regimen);
 cepheus("os", os, "Overall survival remained uncertain with the addition of daratumumab to VRd.",
   "The pandemic affected deaths in both groups. Analyses excluding COVID deaths answer a different question.",
   "randomized-comparison", { imprecise: "The confidence interval includes benefit and harm.", immature: "Follow-up for survival was ongoing." });
-const safety = "The trial recorded events through 30 days after the last dose of any component. Time on treatment differed between groups.";
+const safety = {
+  statement: "The trial recorded events through 30 days after the last dose of any component. Time on treatment differed between groups.",
+  basis: { quote: { label: "CEPHEUS, Methods", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12003169/",
+    text: "TEAEs were reported until 30\u2009d after the last dose of any component of the treatment regimen.", checkedOn: "2026-12-12" } },
+};
 cepheus("platelets", ae, "Grade 3 or 4 low platelet counts affected 56 of 197 on D-VRd and 39 of 195 on VRd.", safety);
 cepheus("infection", ae, "Grade 3 or 4 infections affected 79 of 197 on D-VRd and 62 of 195 on VRd.", safety);
 cepheus("pneumonia", ae, "Grade 3 or 4 pneumonia affected 28 of 197 on D-VRd and 25 of 195 on VRd.", safety);

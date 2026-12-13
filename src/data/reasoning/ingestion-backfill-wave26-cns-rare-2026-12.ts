@@ -166,6 +166,9 @@ const cutaneous: SliceAddition = {
 };
 const skin = report(cutaneous, "csccm-kn629-rm-", spread, { intervention: ["pembrolizumab"], comparatorKind: "none" });
 const interim = { applicability: { immature: "First interim report of the recurrent or metastatic cohort." } };
+// The interim paper cites the assay manual. The joint LA and R/M report specifies the kit and CPS scoring.
+// Hughes et al., PMID 34293460, Methods: https://www.annalsofoncology.org/article/S0923-7534(21)02186-4/fulltext
+const skinCps = report(cutaneous, "csccm-kn629-rm-", spread, { intervention: ["pembrolizumab"], comparatorKind: "none", assay: "22C3" });
 const cps = { applicability: { analysis: "Exploratory response analysis.", subgroup: "Only participants with a reported PD-L1 score contribute to these groups." } };
 skin("os", os, "At the first analysis, 40 of 105 patients had died. Median survival on pembrolizumab had not been reached.", interim);
 skin("year", os, "At the first analysis, estimated survival at 12 months on pembrolizumab was 60.3%.", interim);
@@ -178,8 +181,8 @@ skin("related-stop", stop, "Side effects attributed to pembrolizumab led 5 of 10
 skin("interrupt", ae, "Side effects linked to pembrolizumab interrupted treatment for 9 of 105 people.", interim);
 skin("immune", ae, "On pembrolizumab, 23 of 105 people experienced an immune-mediated adverse event.", interim);
 skin("rash", ae, "Severe immune-mediated skin reactions of grade 3 or higher affected 5 of 105 people on pembrolizumab.", interim);
-skin("positive", orr, "With a PD-L1 combined positive score at least 1, 23 of 69 patients responded to pembrolizumab.", cps);
-skin("low", orr, "With a PD-L1 combined positive score below 1, 2 of 10 patients responded to pembrolizumab.", cps);
+skinCps("positive", orr, "With a PD-L1 combined positive score at least 1, 23 of 69 patients responded to pembrolizumab.", cps);
+skinCps("low", orr, "With a PD-L1 combined positive score below 1, 2 of 10 patients responded to pembrolizumab.", cps);
 limit(cutaneous, "csccm-kn629-rm-low", "The low-score group was small. Separate response rates cannot show whether PD-L1 modifies treatment benefit.", "csccm-kn629-rm-positive");
 
 const stromal: SliceAddition = {

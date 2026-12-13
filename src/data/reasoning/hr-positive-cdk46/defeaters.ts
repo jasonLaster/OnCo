@@ -78,7 +78,7 @@ export const defeaters: Defeater[] = [
     id: "hrpos-monarche-nac-exploratory-early-cut",
     target: { claim: "hrpos-abemaciclib-idfs-residual-after-nac" },
     kind: "undercutting",
-    statement: "The neoadjuvant-chemotherapy report of monarchE (Martin et al., JAMA Oncol 2022, PMID 35653145) is an exploratory, non-alpha-controlled analysis from the July 2020 primary-outcome cut at a median follow-up of 19 months, without complete pre- and post-chemotherapy tumour records for residual cancer burden scoring; in PENELOPE-B, an early curve separation in residual disease vanished by 42.8 months.",
+    statement: "The neoadjuvant-chemotherapy report of monarchE (Martin et al., JAMA Oncol 2022, PMID 35653145) is an exploratory, non-alpha-controlled analysis from the July 2020 primary-outcome cut at a median follow-up of 19 months, without complete pre- and post-chemotherapy tumour records for residual cancer burden scoring; in PENELOPE-B, the early separation of the curves in residual disease disappeared with longer follow-up.",
     basis: {
       quote: {
         label: "Martin et al., monarchE neoadjuvant chemotherapy analysis, JAMA Oncol 2022 (PMID 35653145), Limitations",

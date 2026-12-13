@@ -2543,17 +2543,13 @@
     {
       "id": "p61-eb-early-death",
       "cohort": "p61-eb",
-      "kind": "landmark-rate",
+      "kind": "reported-percentage",
       "endpoint": "Death without recorded recurrence",
       "endpointType": "safety",
       "groupBasis": "assigned-treatment",
       "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
-      "timeOrigin": "randomization",
-      "landmark": {
-        "value": 1,
-        "unit": "years"
-      },
-      "estimand": "cumulative-incidence",
+      "assessment": "During the first year after randomisation",
+      "endpointDefinition": "Death without recorded recurrence during the first year after randomisation",
       "groups": [
         {
           "group": "Dose-intense chemotherapy",

@@ -33,7 +33,10 @@ Before the first Modal batch, run both checks locally on the new JSON. Resolve f
   against cached XML. Check appendix spans separately. The independent strict gate below still applies.
 
 Run the following gates on Modal (onco-modal-runner skill), two batches at most. The coordinator runs
-the corpus-wide `eval.ts` separately on the integrated wave. Keep each gate in its own job.
+the corpus-wide `eval.ts` separately on the integrated wave. Leave `eval-v4-surfaces-stress.test.ts`
+to the coordinator too. Its setup repeats the entire benchmark, even for one named test. For a
+targeted numeric provenance check use `npx tsx scripts/reasoning/eval.ts --only v4-e2e-free-text-numbers --strict`
+and compare findings with the assigned base. Keep each gate in its own job.
 - `npm run validate && npm run typecheck`
 - `npx tsx scripts/reasoning/lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
   `verify-fulltext-spans.ts --pmid <your pmids> --cloud-first --strict --json --no-supplement` in its own job named spans,

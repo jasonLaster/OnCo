@@ -53,6 +53,8 @@ export type AxisScore = { axis: EvalAxis; passed: number; total: number; pct: nu
 
 export type EvalReport = {
   version: string;
+  /** Present only on a diagnostic subset. Scores then cover just these checks. */
+  selectedChecks?: string[];
   checks: EvalCheck[];
   axes: AxisScore[];
   compositePct: number;
@@ -234,7 +236,12 @@ const supportingResultLines = (c: Claim) => c.evidence.filter(l => l.result && l
 // The evaluation
 // ---------------------------------------------------------------------------------------------------------------------
 
-export function runReasoningEval(): EvalReport {
+export function runReasoningEval(options: {
+  only?: readonly string[];
+  onProgress?: (id: string, result?: { passed: boolean; elapsedMs: number }) => void;
+} = {}): EvalReport {
+  const selected = options.only && new Set(options.only);
+  if (selected && (!selected.size || selected.has(""))) throw new Error("Expected at least one nonempty check ID");
   const startedAt = performance.now();
   const corpus = corpusGraph();
   // Wiring: argumentGraph() itself should read the corpus cancer hierarchy. Checked before the harness sets it.
@@ -245,6 +252,9 @@ export function runReasoningEval(): EvalReport {
   const checks: EvalCheck[] = [];
 
   const probe = (axis: EvalAxis, id: string, label: string, run: (L: Ledger) => void) => {
+    if (selected && !selected.has(id)) return;
+    options.onProgress?.(id);
+    const start = performance.now();
     const L = new Ledger();
     try {
       run(L);
@@ -253,6 +263,7 @@ export function runReasoningEval(): EvalReport {
       const msg = e instanceof Error ? e.message.split("\n")[0] : String(e);
       checks.push({ axis, id, label, passed: false, detail: `threw: ${msg}${L.total ? ` (after ${L.passed}/${L.total} assertions)` : ""}`, assertions: { passed: L.passed, total: Math.max(L.total, L.passed + 1) } });
     }
+    options.onProgress?.(id, { passed: checks[checks.length - 1].passed, elapsedMs: Math.round(performance.now() - start) });
   };
   const model = (id: string) => {
     const m = decisionModels.find(x => x.id === id);
@@ -587,7 +598,7 @@ export function runReasoningEval(): EvalReport {
     const n = pat.gaps.filter(x => x.pattern === "adjuvant-drug-evidence").length;
     const totalSlots = Math.max(1, pat.drugsAudited * 2);
     const filled = totalSlots - n;
-    const pct = Math.round((filled / totalSlots) * 100);
+    const pct = ((filled / totalSlots) * 100).toFixed(2);
     L.check(filled / totalSlots >= 0.8, `${filled}/${totalSlots} filled (${pct}%, ${n} unfilled)`);
     L.note(`${filled}/${totalSlots} slots filled (${pct}%, ${n} unfilled across ${pat.drugsAudited} groups)`);
   });
@@ -1080,8 +1091,12 @@ export function runReasoningEval(): EvalReport {
   runV4StressProbes(v4);
 
   // ---------------------------------------------------------------------------------------------------------------------
+  if (selected) {
+    const missing = [...selected].filter(id => !checks.some(c => c.id === id));
+    if (missing.length) throw new Error(`Unknown reasoning checks: ${missing.join(", ")}`);
+  }
   const axisOrder: EvalAxis[] = ["adversarial", "decisions", "patterns", "inputs", "reasoning", "freshness", "bias", "tumor-board", "surfaces", "tool-safety", "stress"];
-  const axes: AxisScore[] = axisOrder.map(axis => {
+  const axes: AxisScore[] = axisOrder.filter(axis => !selected || checks.some(c => c.axis === axis)).map(axis => {
     const sub = checks.filter(c => c.axis === axis);
     const passed = sub.filter(c => c.passed).length;
     return { axis, passed, total: sub.length, pct: sub.length ? Math.round((passed / sub.length) * 100) : 0 };
@@ -1090,6 +1105,7 @@ export function runReasoningEval(): EvalReport {
   const ap = checks.reduce((n, c) => n + (c.assertions?.passed ?? 0), 0), at = checks.reduce((n, c) => n + (c.assertions?.total ?? 0), 0);
   return {
     version: "v4",
+    ...(selected && { selectedChecks: [...selected] }),
     checks,
     axes,
     compositePct: Math.round((totalPassed / checks.length) * 100),

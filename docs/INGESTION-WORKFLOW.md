@@ -215,7 +215,7 @@ uv run --script $R run --worktree "$PWD" --label "ingest <pmid>" \
   --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
   --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --strict --json --cloud-first"
 uv run --script $R run --worktree "$PWD" --label "integrated evaluation" \
-  --cmd "eval=npx tsx scripts/reasoning/eval.ts" \
+  --cmd "eval=npx tsx scripts/reasoning/eval.ts --strict --trace" \
   --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
 uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/reasoning/gates.test.ts \
@@ -229,6 +229,11 @@ Briefs have named scripts that do not exist. The real names are `trace-lineage.t
 `check-freshness-ratchet.ts --strict-all-fields` and `eval-multicancer-specialty.ts`; list `scripts/reasoning` before
 running a name you were given. `ask-reasoning.test.ts` is on the list because a new result can change which claim Ask
 puts first.
+
+Run the integrated evaluation once per wave. With `--strict`, any failed check exits nonzero, even when the rounded
+score is 100%. `--trace` writes each check's start and finish to stderr with its duration in milliseconds on finish.
+To investigate a failure, append `--only pat-drug-os-safety,v4-e2e-free-text-numbers` with the relevant check IDs.
+The resulting scores cover only the selected checks. Keep the full run as the wave's record.
 
 What each must say: `verify-fulltext-spans.ts` reports every non-abstract span as `matched-*` (a figure or appendix
 span is a lead, never a verified quote); `check-results.ts` clean (with no argument it checks the whole corpus); `lint.ts` "0 owed";

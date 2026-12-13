@@ -3,14 +3,28 @@
  *
  *   npx tsx scripts/reasoning/eval.ts          human-readable scorecard
  *   npx tsx scripts/reasoning/eval.ts --json   machine-readable JSON
+ *   npx tsx scripts/reasoning/eval.ts --strict --trace   timed integration gate
+ *   npx tsx scripts/reasoning/eval.ts --only sit-lattice,pat-drug-os-safety
  */
+import { parseArgs } from "node:util";
 import { runReasoningEval } from "../../src/lib/reasoning/eval";
 
-const report = runReasoningEval();
-if (process.argv.includes("--json")) {
+const { values } = parseArgs({ options: {
+  json: { type: "boolean" }, strict: { type: "boolean" },
+  trace: { type: "boolean" }, only: { type: "string" },
+} });
+const report = runReasoningEval({
+  only: values.only?.split(",").map(id => id.trim()),
+  onProgress: values.trace ? (id, result) => {
+    console.error(JSON.stringify({ id, event: result ? "finish" : "start", ...result }));
+  } : undefined,
+});
+if (values.strict && report.checks.some(c => !c.passed)) process.exitCode = 1;
+if (values.json) {
   console.log(JSON.stringify(report, null, 2));
 } else {
   const s = report.summary;
+  if (report.selectedChecks) console.log(`Selected checks only — ${report.selectedChecks.join(", ")}`);
   console.log(`OnCo Reasoning Eval (${report.version}) — ${s.slices} slices, ${s.claims} claims, ${s.defeaters} defeaters, ${s.inputs} inputs, ${s.decisions} decision models`);
   console.log("=".repeat(88));
   for (const a of report.axes) {

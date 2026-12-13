@@ -73,7 +73,7 @@ export type RegulatoryRecordInput = z.input<typeof RegulatoryRecordSchema>;
 
 // The registry audits all quotations of this document together. Ask scopes each row separately.
 const FDA_WITHDRAWAL_TABLE_IMPACT = {
-  affectedClaims: ["iml-fda-ibrutinib-mzl-withdrawal", "iml-fda-ibrutinib-withdrawal-date", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"],
+  affectedClaims: ["iml-fda-ibrutinib-mzl-withdrawal", "iml-fda-ibrutinib-withdrawal-date", "mtnbc-reg-fda-atezolizumab-withdrawn", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"],
   affectedToolCards: ["sclc-treatment-decision#sclc-lurbinectedin-relapse-evidence", "t-cell-lymphoma-decision#tcl-romidepsin"],
 };
 
@@ -3060,6 +3060,10 @@ const RECORDS: RegulatoryRecordInput[] = [
     url: "https://www.fda.gov/drugs/cancer-approvals/fda-approves-lurbinectedin-combination-atezolizumab-or-atezolizumab-and-hyaluronidase-tqjs-extensive",
     summary: "The FDA approved lurbinectedin with atezolizumab (with or without hyaluronidase) for maintenance in adults with extensive-stage small cell lung cancer without progression after first-line atezolizumab, carboplatin and etoposide.",
     affectedClaims: ["sclc-reg-fda-lurbinectedin-maintenance"], affectedToolCards: [] },
+  { id: "fda-tecentriq-tnbc-withdrawn-2021-10-06", ...ASK_INDICATIONS["fda-tecentriq-tnbc-withdrawn-2021-10-06"].decision,
+    identifier: "Tecentriq with protein-bound paclitaxel, withdrawal of the triple-negative breast cancer indication", checkedOn: "2026-12-12",
+    note: "The FDA table gives the earlier of the label update and the effective date in the Federal Register.",
+    ...FDA_WITHDRAWAL_TABLE_IMPACT },
   { id: "fda-sacituzumab-tnbc-2026-06-24", authority: "FDA", identifier: "sacituzumab govitecan for first-line TNBC, approval", status: "active-label", effectiveDate: "2026-06-24", checkedOn: "2026-12-12",
     url: "https://www.fda.gov/drugs/cancer-approvals/fda-approves-sacituzumab-govitecan-hziy-monotherapy-and-combination-pembrolizumab-first-line",
     summary: "The FDA approved first-line sacituzumab govitecan for adults with unresectable locally advanced or metastatic triple-negative breast cancer, alone when PD-1 or PD-L1 therapy is unsuitable or with pembrolizumab for PD-L1 CPS of at least 10.",
@@ -7651,6 +7655,8 @@ export const REGULATORY_CLAIMS: Partial<Record<string, ClaimInput[]>> = {
       "On November 23, 2026, the Food and Drug Administration approved giredestrant (Wilserdly, Genentech, Inc.), an oral estrogen receptor antagonist, as a single agent, for the adjuvant treatment of adults with estrogen receptor (ER)-positive, human epidermal growth factor receptor 2 (HER2)-negative, Stage I, II, and III breast cancer at intermediate to high risk of recurrence."),
   ],
   "metastatic-tnbc": [
+    practice("fda-tecentriq-tnbc-withdrawn-2021-10-06", "mtnbc-reg-fda-atezolizumab-withdrawn", "tnbc-metastatic", ["atezolizumab", "nab-paclitaxel"],
+      "Tecentriq (atezolizumab) In combination with paclitaxel protein-bound for unresectable locally advanced or metastatic triple-negative breast cancer whose tumors express PD-L1 (PD-L1 stained tumor-infiltrating immune cells of any intensity covering = 1% of the tumor area), as determined by an FDA-approved test. 3/8/2019 10/6/2021"),
     practice("fda-sacituzumab-tnbc-2026-06-24", "mtnbc-reg-fda-sacituzumab-alone", { cancer: "breast-cancer", receptorStatus: ["triple-negative"], phase: ["metastatic-first-line"], checkpointEligibility: ["ineligible"] }, ["sacituzumab-govitecan"],
       "On June 24, 2026, the Food and Drug Administration approved sacituzumab govitecan-hziy (Trodelvy, Gilead Sciences, Inc.) for two indications in adults with triple-negative breast cancer (TNBC). The first indication, supported by ASCENT-03, is for sacituzumab govitecan-hziy as a single agent for the first-line treatment of adults with unresectable locally advanced or metastatic TNBC who are not candidates for PD-1 or PD-L1 inhibitor-based therapy.",
       "The FDA approved first-line sacituzumab govitecan alone for adults with unresectable locally advanced or metastatic triple-negative breast cancer who cannot receive PD-1 or PD-L1 inhibitor therapy."),

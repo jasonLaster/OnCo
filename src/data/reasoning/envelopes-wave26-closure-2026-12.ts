@@ -60,12 +60,13 @@ export const envelopesWave26Closure: Wave16Envelope[] = [
   },
   {
     cohortId: "nbl-p9641", nctId: "NCT00003119",
+    ageMax: 20,
     enrolled: {},
     notes: {
       disease: "The study required histologically proven low-risk neuroblastoma and excluded ganglioneuroma.",
+      age: "The registry maximumAge field says “21 Years”, but the study-wide eligibility rule says “Under 21”. That makes 20 the oldest eligible age in completed years. The stage 2A or 2B criteria also name age 20.",
     },
     unverified: {
-      ageMax: "The upper age limit is strict. The text gives no inclusive maximum for the whole study.",
       renalMinCrCl: "The renal test was creatinine relative to normal.",
       lvefMin: "Shortening fraction and ejection fraction were alternatives.",
       ageMin: "The eligibility text gives no minimum age in years.",
@@ -74,7 +75,9 @@ export const envelopesWave26Closure: Wave16Envelope[] = [
     },
     sources: [
       registry("NCT00003119", "inclusion", ["notes.disease"], "Histologically proven low-risk neuroblastoma (excluding ganglioneuroma)"),
-      registry("NCT00003119", "inclusion", ["unverified.ageMax"], "Age:\n\n* Under 21"),
+      registry("NCT00003119", "inclusion", ["ageMax", "notes.age"], "Age:\n\n* Under 21"),
+      registry("NCT00003119", "inclusion", ["ageMax"], "INSS stage 2A or 2B tumor with nonamplified MYCN with any Shimada histology in patients ages 1 to 20 years"),
+      registry("NCT00003119", "inclusion", ["notes.age"], "21 Years", "maximum age field"),
       registry("NCT00003119", "inclusion", ["unverified.ecogMax"], "Performance status:\n\n* Not specified"),
       registry("NCT00003119", "inclusion", ["unverified.renalMinCrCl"], "Creatinine less than 1.5 times normal"),
       registry("NCT00003119", "inclusion", ["unverified.lvefMin"], "Shortening fraction greater than 27% by echocardiogram OR\n* Ejection fraction greater than 47% by radionuclide angiogram"),

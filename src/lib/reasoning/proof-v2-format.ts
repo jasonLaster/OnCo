@@ -120,6 +120,7 @@ export const invalidProof = (): VerificationV2 => ({
 function printedRole(before: string, value: string, after: string): string | undefined {
   if (/\bp(?:[- ]?value)?\s*(?:[=<>≤≥]|was|of)\s*$/i.test(before)) return "probability";
   if (/\b(?:HR|hazard ratio)\s*(?:[=:,]|was|of)?\s*$/i.test(before)) return "hazard-ratio";
+  if (/\bhazard ratio for (?:[a-z-]+ ){0,7}[a-z-]+(?:,| was)\s*$/i.test(before) && !value.endsWith("%")) return "hazard-ratio";
   if (/\bOR\s*(?:[=:,]|was|of)?\s*$/.test(before) || /\bodds ratio\s*(?:[=:,]|was|of)?\s*$/i.test(before)) return "odds-ratio";
   if (value.endsWith("%") || /^\s*(?:%|per ?cent\b)/i.test(after)) {
     // A confidence level and a negative difference are not an arm's rate.
@@ -221,7 +222,7 @@ export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds:
       const printed = Number(slot.value.replace(/%$/, "").replace(/·/g, ".").replace(/,(?=\d{3}\b)/g, ""));
       return { slot, role, printed, count };
     });
-    return tokens.map(({ slot, role, printed, count }) => {
+    const bindings: Rendering["slotBindings"] = tokens.map(({ slot, role, printed, count }) => {
       if (count === null || !role || !cells.length || tokens.some(t => t.slot !== slot && t.role === role && t.printed === printed)) return slot;
       const preceding = labelledArm(text.slice(0, slot.offset), cells, role);
       const following = role === "%" ? trailingRateArm(text.slice(slot.offset + slot.value.length), cells) : undefined;
@@ -232,6 +233,24 @@ export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds:
       const { resultId, resultField, group, unit, timePoint } = matches[0];
       return { ...slot, resultId, resultField, group, unit, timePoint };
     });
+    // Only a bound HR can anchor the next interval. Match both limits to
+    // that same result and leave the intervening confidence level positional.
+    for (const [i, hr] of bindings.entries()) {
+      if (hr.unit !== "hazard-ratio" || hr.resultField !== "estimate") continue;
+      const lower = tokens[i + 2], upper = tokens[i + 3];
+      if (!lower || !upper || lower.role || upper.role || lower.slot.value.endsWith("%") || upper.slot.value.endsWith("%")) continue;
+      const label = text.slice(hr.offset + hr.value.length, lower.slot.offset);
+      const separator = text.slice(lower.slot.offset + lower.slot.value.length, upper.slot.offset);
+      if (!/^\s*[;,(]\s*\d+(?:\.\d+)?%\s*(?:CI|confidence interval(?: \[CI\])?)\s*[:,]?\s*$/i.test(label) ||
+          !/^\s*(?:to|[-–])\s*$/i.test(separator)) continue;
+      const limit = (resultField: string, value: number) => cells.filter(c => c.resultId === hr.resultId &&
+        c.group === hr.group && c.timePoint === hr.timePoint && c.unit === hr.unit && c.resultField === resultField && c.number === value);
+      const lo = limit("confidenceInterval.lower", lower.printed), hi = limit("confidenceInterval.upper", upper.printed);
+      if (lo.length !== 1 || hi.length !== 1) continue;
+      bindings[i + 2] = { ...hr, ...lower.slot, resultField: lo[0].resultField };
+      bindings[i + 3] = { ...hr, ...upper.slot, resultField: hi[0].resultField };
+    }
+    return bindings;
   });
   return {
     text: fields.map(([, text]) => text).join("\n"),

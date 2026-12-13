@@ -209,6 +209,12 @@ export const REASONING_INDEX_URL = "/api/v1/ask-reasoning.json";
  * unrelated FDA decisions can share both a URL and an affectedClaims list.
  */
 export const ASK_INDICATIONS = {
+  "fda-tecentriq-tnbc-withdrawn-2021-10-06": {
+    drug: "atezolizumab", cancer: "tnbc-metastatic", partners: ["nab-paclitaxel"],
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2021-10-06",
+      url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+      summary: "The FDA lists the withdrawal of accelerated approval for atezolizumab (Tecentriq) with nab-paclitaxel for PD-L1-positive triple-negative breast cancer that is unresectable and locally advanced or metastatic." },
+  },
   "fda-trodelvy-urothelial-withdrawn-2024-11-22": {
     drug: "sacituzumab-govitecan", cancer: "urothelial",
     decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2024-11-22",

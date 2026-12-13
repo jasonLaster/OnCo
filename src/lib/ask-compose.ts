@@ -737,8 +737,10 @@ function tScopedApproval(c: Ctx, r: AskEntityRecord): boolean {
     }
     // A combination question can only use a decision that accounts for all named drugs.
     if (!("partners" in row)) continue;
-    const known = new Set<string>([row.drug, ...row.partners, row.alternative.drug]);
-    if (drugs.every(id => known.has(id))) citeDecision(c, row, drugs.includes(row.alternative.drug) ? row.alternative.text : undefined);
+    const alternative = "alternative" in row ? row.alternative : undefined;
+    const known = new Set<string>([row.drug, ...row.partners]);
+    if (alternative) known.add(alternative.drug);
+    if (drugs.every(id => known.has(id))) citeDecision(c, row, alternative && drugs.includes(alternative.drug) ? alternative.text : undefined);
   }
   return c.b.sentences.length > 0;
 }

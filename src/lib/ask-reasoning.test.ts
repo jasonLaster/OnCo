@@ -294,6 +294,19 @@ describe("it says nothing when it should say nothing", () => {
 });
 
 describe("through Ask OnCo's pipeline", () => {
+  it("distinguishes the US Tecentriq withdrawal in metastatic TNBC from the SCLC and EU listings", async () => {
+    const h = askHarness();
+    const lookup = (id: string) => h.index.entries.find(e => e.id === id);
+    const breast = h.load("tnbc-metastatic")!;
+    expect(regionDrugs(breast, lookup, "US").map(d => d.id)).not.toContain("atezolizumab");
+    expect(regionDrugs(breast, lookup, "EU").map(d => d.id)).toContain("atezolizumab");
+    const answer = await h.ask("Is atezolizumab with nab-paclitaxel approved in the US for PD-L1-positive metastatic triple-negative breast cancer?");
+    expect(answer.sentences.some(s => /FDA.*2021-10-06.*withdrawal.*atezolizumab.*nab-paclitaxel.*PD-L1-positive triple-negative breast cancer/i.test(s.text))).toBe(true);
+    expect(answer.readMore.some(r => r.href.endsWith("/withdrawn-cancer-accelerated-approvals"))).toBe(true);
+    const lung = await h.ask("Is atezolizumab approved in the US for small cell lung cancer?");
+    expect(lung.sentences.some(s => /products for small.cell lung cancer approved.*FDA.*atezolizumab/i.test(s.text))).toBe(true);
+  });
+
   it("removes only the withdrawn US urothelial indication for sacituzumab govitecan", async () => {
     const h = askHarness();
     const lookup = (id: string) => h.index.entries.find(e => e.id === id);

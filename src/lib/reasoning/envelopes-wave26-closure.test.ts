@@ -14,7 +14,7 @@ const quoteHashes: Record<string, string> = {
   NCT03278600: "b331c27ecccd1cf5960cbd3aa6df5409dd38eea0f0c66c83bae754a515608927",
   NCT04224740: "73170b5899044dac6e2f5e3d84989ab7a099f75935d969f744b9d9e6cedc478e",
   NCT00445718: "5a0924bfdd2a25b943e970f73db7ae518e3f819be0e9eef00604669155151874",
-  NCT00003119: "e91348a1654ff9d9ef3a02c1fb7a21c6530a190aaa7aead429b5c77f3f93de57",
+  NCT00003119: "309ae4559ba6c9b31a9a111eeddf466cda5a0df7635440c97b77056f9409a06e",
   NCT00499616: "e74769a60e3be120a685e3fbbc195bdf67c24052baec75e76977dd09d7796c7e",
   NCT00567567: "53a28eb5ec15446b5b8152dbabaad3ce353e2e09d03d00b64372ceea0a8b61ef",
   NCT00026312: "088a84f2fec76a592cfe9e5aaabb7b6534f536ae33a4c2db1189e5988f78fab7",
@@ -43,7 +43,7 @@ describe("Wave 26 registered trial eligibility", () => {
     const records = graph();
     const all = [...enrolmentEnvelopesWave15, ...enrolmentEnvelopesWave16];
     expect(rows.map(r => r.nctId).sort()).toEqual(Object.keys(quoteHashes).sort());
-    expect(rows.flatMap(r => r.sources)).toHaveLength(80);
+    expect(rows.flatMap(r => r.sources)).toHaveLength(82);
     for (const r of rows) {
       expect(all.filter(other => other.nctId === r.nctId || other.cohortId === r.cohortId)).toEqual([r]);
       const trial = g.cohorts.get(r.cohortId)?.trial;
@@ -86,7 +86,8 @@ describe("Wave 26 registered trial eligibility", () => {
       .findings.find(f => f.criterion === "age")?.fit;
     expect([49, 50, 77, 78].map(n => age("p67-g-all", n))).toEqual(["outside", "inside", "inside", "outside"]);
     expect([2, 3, 21, 22].map(n => age("p86-ind", n))).toEqual(["outside", "inside", "inside", "outside"]);
-    for (const id of ["p87-c-all", "nbl-matched", "nbl-p9641", "nbl-infants", "nbl-anbl0531", "p87-s-all"]) {
+    expect([20, 21].map(n => age("nbl-p9641", n))).toEqual(["inside", "outside"]);
+    for (const id of ["p87-c-all", "nbl-matched", "nbl-infants", "nbl-anbl0531", "p87-s-all"]) {
       expect(age(id, 30), id).toBe("not-stated");
     }
     expect([2, 3].map(ecogScore => evaluateEnrolmentEnvelope(g, "cup-fudan", {}, { ecogScore })

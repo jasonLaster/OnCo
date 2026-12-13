@@ -15,6 +15,22 @@ function slots(text: string, cells: ResultCell[]): Rendering["slotBindings"] {
 }
 
 describe("semantic roles in proof v2 quote slots", () => {
+  it("binds the HR and both confidence limits without treating the confidence level as an arm rate", () => {
+    const text = "hazard ratio for disease progression or death, 0.46; 95% confidence interval [CI], 0.37 to 0.57; P<0.001";
+    const cells = [cell(0.46, "estimate", "hazard-ratio"), cell(0.37, "confidenceInterval.lower", "hazard-ratio"),
+      cell(0.57, "confidenceInterval.upper", "hazard-ratio"), cell(95, "groups.0.percent", "%"), cell(0.001, "hypothesisTest.pValue", "probability")];
+    expect(slots(text, cells).map(s => s.resultField)).toEqual([
+      "estimate", undefined, "confidenceInterval.lower", "confidenceInterval.upper", "hypothesisTest.pValue",
+    ]);
+    for (const mismatch of [{ group: "B" }, { timePoint: "1 year" }, { resultId: "other" }, { unit: "odds-ratio" }, { number: 0.58 }]) {
+      const rows = slots(text, [cells[0], cells[1], { ...cells[2], ...mismatch }]);
+      expect(rows.filter(s => s.resultId).map(s => s.resultField)).toEqual(["estimate"]);
+    }
+    expect(slots(text, [...cells, { ...cells[0], resultId: "other" }]).filter(s => s.resultId)
+      .map(s => s.resultField)).toEqual(["hypothesisTest.pValue"]);
+    expect(slots("hazard ratio for death, 95% confidence interval", [cell(95, "estimate", "hazard-ratio")])[0].resultId).toBeUndefined();
+  });
+
   it("binds each percentage to its own trailing arm across a list with confidence intervals", () => {
     const text = "Rates were 39% (95% CI 24-61) for A, 78% (60-100) for B, 84% (70-100) for C, and 60% (37-97) for D.";
     const cells = [39, 78, 84, 60].map((n, i) => ({

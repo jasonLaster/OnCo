@@ -82,6 +82,7 @@ import { guMelHnsccBackfill } from "./ingestion-backfill-gu-mel-hnscc-2026-12";
 import { wave24HemeBackfill } from "./ingestion-backfill-wave24-heme-2026-12";
 import { wave25HemeLymphoidBackfill } from "./ingestion-backfill-wave25-heme-lymphoid-2026-12";
 import { wave26HemeLymphoidBackfill } from "./ingestion-backfill-wave26-heme-lymphoid-2026-12";
+import { pool05HemeBackfill } from "./ingestion-backfill-pool05-heme-2026-12";
 import { wave25HemeMyeloidBackfill } from "./ingestion-backfill-wave25-heme-myeloid-2026-12";
 import { wave26HemeMyeloidBackfill } from "./ingestion-backfill-wave26-heme-myeloid-2026-12";
 import { hemeLymphoidBackfill } from "./ingestion-backfill-heme-lymphoid-2026-12";
@@ -191,6 +192,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     wave24TbgBackfill[name], wave24GiBackfill[name], wave24GmhBackfill[name], wave24HemeBackfill[name], wave24CsrBackfill[name],
     wave25BreastBackfill[name], wave25GiBackfill[name], wave25HemeLymphoidBackfill[name], wave25HemeMyeloidBackfill[name], wave25CnsRareBackfill[name],
     wave26BreastBackfill[name], wave26ThoracicGynaeBackfill[name], wave26GiBackfill[name], wave26HemeLymphoidBackfill[name], wave26HemeMyeloidBackfill[name], wave26CnsRareBackfill[name], wave26UnboundBackfill[name],
+    pool05HemeBackfill[name],
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));
   const claims = [...slice.claims, ...adds.flatMap(a => a.claims)];
   const closure = surrogateClosureBackfill(name, claims, slice.defeaters);

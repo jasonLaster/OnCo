@@ -5,9 +5,9 @@ description: Ingest a peer-reviewed oncology paper into the OnCo corpus so that 
 
 # Ingest an oncology article
 
-The reference is `docs/INGESTION-WORKFLOW.md`; read it first on a new session. This file is the checklist to work
-down. The corpus is public and cited, and its readers are patients: a page that is confidently wrong is the worst
-thing it can ship.
+Use this checklist with `docs/INGESTION-WORKFLOW.md`. For an assigned pool, start with the reading guide in
+`docs/ingestion/POOL-BRIEF.md`. For other work read the workflow first. The corpus is public and cited.
+Its readers include patients.
 
 ## Before anything
 
@@ -140,6 +140,10 @@ shows whether it helped. A worker writing a pool reads `scripts/reasoning/pool-k
   leading-dot p-values (".029"), so a count printed as a word can still be typed.
 
 ## Run the gates on Modal
+
+For an assigned pool, use the commands in the pool brief. The coordinator runs the corpus evaluation
+and strict vignettes once on the combined wave. Keep the pre-commit checklist below, including the
+identity and style checks for new records and edited prose. The example below is for standalone work.
 
 `R=~/.claude/skills/onco-modal-runner/scripts/onco_modal.py`, run from the worktree. Call it as `uv run --script $R`;
 `python3 $R` fails with "No module named 'modal'". Each `--cmd` is `name=command` in its own sandbox; repeat it to run

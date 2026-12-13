@@ -3,8 +3,15 @@ Pool {{POOL}} (wave {{WAVE}}). OnCo repository. Commit locally on your own branc
 Papers, assigned to this pool only. Do not take others, even ones that look better: another pool may hold them.
 {{PMIDS}}
 
-Follow `.claude/skills/ingest-oncology-article/SKILL.md` and `docs/INGESTION-WORKFLOW.md`. AGENTS.md "Never" rules bind
-you. Start with `npx tsx scripts/reasoning/pool-kit.ts`: one read of about 4,000 tokens gives typical result rows,
+Follow AGENTS.md and read `.claude/skills/ingest-oncology-article/SKILL.md` once. In `docs/INGESTION-WORKFLOW.md`,
+read the source rules and stages 2 to 4 with the command below. Consult stage 1 for the retrieval method you
+need, including supplement and PDF handling. The coordinator owns queue selection, tracing and wave evaluation.
+
+```sh
+sed -n '/^### 2\. Deduplicate/,/^### 5\. Run the gates/p; /^## Rules this workflow/,/^## The December/p' docs/INGESTION-WORKFLOW.md
+```
+
+Run `npx tsx scripts/reasoning/pool-kit.ts` once. It gives typical result rows,
 the types a pool fills, the smallest pool and its registry line. Do not read `src/lib/paper-result.ts`,
 `ingestion-yield.ts`, `reasoning/index.ts` or other pools for the same: in pools 180 to 187 those reads, repeated,
 were half of all context. Three rules decide most of the rest:

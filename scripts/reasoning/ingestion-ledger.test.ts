@@ -6,6 +6,16 @@ const assign = (pool: string, pmids: string[], wave = "w1"): LedgerEvent =>
   ({ event: "assign", at: "2026-12-12T00:00:00Z", wave, pool, pmids });
 
 describe("ingestion ledger", () => {
+  it("attributes an in-flight pool to its original brief even if its run is recorded again", () => {
+    const run = { event: "run" as const, at: "2026-12-14T00:00:00Z", pool: "1", branch: "b", base: "a", commit: "c",
+      pmids: ["10"], resultsAdded: 1, resultsChanged: 0, filesChanged: 1, modalRuns: 2, modalSeconds: 5 };
+    const { improvements } = report([assign("1", ["10"]),
+      { event: "improve", at: "2026-12-13T00:00:00Z", hypothesis: "fewer retries", change: "x", metric: "modalRuns" },
+      run, { ...run, modalRuns: 3 }, { ...run, pool: "legacy" }]);
+    expect(improvements[0].before).toEqual({ runs: 1, value: 3 });
+    expect(improvements[0].after).toEqual({ runs: 1, value: 2 });
+  });
+
   it("filters covered, held and duplicate papers before doing any network work", async () => {
     const events = [assign("1", ["10"]), assign("2", ["20"]),
       { event: "merge", at: "", pool: "2", commit: "x", dropped: [] } as LedgerEvent];

@@ -339,8 +339,9 @@ one pool. `scripts/reasoning/pool-kit.ts` now prints what a pool needs from the 
 from the code so it cannot drift, and the pool brief says to read it instead. The next wave's `report` says whether
 cost per result fell.
 
-Run the loop with few workers. A change is judged against the runs after it, so a wave of twelve pools all briefed
-before the diagnosis teaches nothing about the change; a few at a time, recorded and diagnosed as each finishes, does.
+The report groups pools by when they received their assignments. A worker already running when a brief
+changes stays in the earlier group, even if its verification is recorded again. For legacy runs with no
+assignment the report uses the run timestamp. Check source coverage alongside cost per verified result.
 
 ## Rules this workflow does not relax
 

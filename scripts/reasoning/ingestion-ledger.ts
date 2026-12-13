@@ -431,8 +431,9 @@ export function report(events: LedgerEvent[], wave?: string) {
   const byProvider = Object.fromEntries([...new Set(pools.map(r => r.provider))].sort()
     .map(p => [p, mediansOf(pools.filter(r => r.provider === p))]));
   // Models differ in tokenisation and habits: compare a wave with the last one on the same provider.
-  // Each process change against the runs recorded before and after it, on the measure it named.
-  const atOf = new Map([...runs.values()].map(r => [r.pool, r.at]));
+  // A worker receives its brief at assignment. Finishing or re-recording an old
+  // pool after a change must not credit that change. Legacy runs lack assignments.
+  const atOf = new Map([...runs.values()].map(r => [r.pool, assignments.get(r.pool)?.at || r.at]));
   const improvements = events.filter((e): e is Improve => e.event === "improve").map(i => {
     const key = i.metric as keyof ReturnType<typeof mediansOf>;
     const before = pools.filter(r => (atOf.get(r.pool) ?? "") < i.at), after = pools.filter(r => (atOf.get(r.pool) ?? "") >= i.at);

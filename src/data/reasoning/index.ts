@@ -134,6 +134,7 @@ import { pool17BreastBackfill } from "./ingestion-backfill-pool17-breast-2026-12
 import { pool25BreastBackfill } from "./ingestion-backfill-pool25-breast-2026-12";
 import { myeloidCnsSarcomaBackfill } from "./ingestion-backfill-myeloid-cns-sarcoma-2026-12";
 import { ingestionBackfillWave9HemeGynae } from "./ingestion-backfill-wave9-heme-gynae-2026-12";
+import { registerPool26 } from "./ingestion-backfill-pool26-floor-2026-12"; registerPool26(ingestionBackfill);
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,

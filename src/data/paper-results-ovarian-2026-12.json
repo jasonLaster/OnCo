@@ -2103,6 +2103,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "ninja-os",
+   "cohort": "ninja-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -2547,6 +2549,8 @@
    "endpointType": "safety"
   },
   {
+   "id": "ninja-stop",
+   "cohort": "ninja-stop-cohort",
    "kind": "reported-percentage",
    "endpoint": "Discontinuation because of treatment-related adverse events",
    "population": "NINJA safety analysis set",
@@ -3152,6 +3156,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "logs-pfs",
+   "cohort": "logs-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival by investigator",
@@ -3320,6 +3326,8 @@
    }
   },
   {
+   "id": "logs-os",
+   "cohort": "logs-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "Recurrent low-grade serous ovarian or peritoneal carcinoma after at least one platinum regimen (GOG 281/LOGS), intention to treat",
@@ -3777,6 +3785,8 @@
    "analysisSet": "as-treated"
   },
   {
+   "id": "logs-stop",
+   "cohort": "logs-stop-cohort",
    "kind": "observed-proportion",
    "endpoint": "Discontinuation because of toxicity",
    "population": "GOG 281 safety population",
@@ -4134,6 +4144,8 @@
    "biomarker": "KRAS, BRAF and NRAS mutation"
   },
   {
+   "id": "logs-pfs-interaction",
+   "cohort": "logs-cohort",
    "kind": "interaction-test",
    "endpoint": "Progression-free survival by investigator",
    "population": "Recurrent low-grade serous ovarian or peritoneal carcinoma after at least one platinum regimen (GOG 281/LOGS), intention to treat",
@@ -8799,6 +8811,8 @@
    "analysis": "post-hoc"
   },
   {
+   "id": "gog218-unfavourable-pfs",
+   "cohort": "gog218-unfavourable-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
@@ -9951,6 +9965,8 @@
    "analysis": "secondary"
   },
   {
+   "id": "soraya-followup-os",
+   "cohort": "ovrec-soraya",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "Platinum-resistant high-grade serous ovarian cancer with high folate receptor alpha, one to three prior lines including bevacizumab (SORAYA, efficacy evaluable)",
@@ -10582,6 +10598,8 @@
  ],
  "37440217": [
   {
+   "id": "prime-pfs",
+   "cohort": "prime-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Progression-free survival by blinded independent central review",
    "population": "Newly diagnosed stage III or IV ovarian cancer responding to first-line platinum chemotherapy, China, all randomised (PRIME)",
@@ -10777,6 +10795,8 @@
    }
   },
   {
+   "id": "prime-os",
+   "cohort": "prime-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -11671,6 +11691,8 @@
    "validation": "apparent"
   },
   {
+   "id": "milo-kras-orr",
+   "cohort": "milo-kras-cohort",
    "kind": "relative-effect",
    "measure": "odds-ratio",
    "endpoint": "Response to binimetinib",
@@ -12346,6 +12368,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "atalante-pfs",
+   "cohort": "atalante-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival by investigator",
@@ -12753,6 +12777,8 @@
    }
   },
   {
+   "id": "atalante-os",
+   "cohort": "atalante-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -13073,6 +13099,8 @@
    "analysisSet": "safety"
   },
   {
+   "id": "atalante-ae",
+   "cohort": "atalante-ae-cohort",
    "kind": "reported-percentage",
    "endpoint": "Adverse events of grade 3 or higher",
    "population": "ATALANTE safety population",
@@ -14730,6 +14758,8 @@
    "analysis": "exploratory"
   },
   {
+   "id": "atalante-pfs-interaction",
+   "cohort": "atalante-cohort",
    "kind": "interaction-test",
    "endpoint": "Progression-free survival by investigator",
    "population": "Platinum-sensitive first or second relapse of non-mucinous epithelial ovarian cancer, all randomised (ATALANTE/ENGOT-ov29)",
@@ -14930,6 +14960,8 @@
  ],
  "37939124": [
   {
+   "id": "mediola-orr",
+   "cohort": "mediola-cohort",
    "kind": "reported-percentage",
    "endpoint": "Objective response",
    "population": "PARP inhibitor-naive, platinum-sensitive relapsed high-grade serous ovarian cancer after one or two lines (MEDIOLA ovarian cohorts)",
@@ -15206,6 +15238,8 @@
    "analysis": "secondary"
   },
   {
+   "id": "mediola-stop",
+   "cohort": "mediola-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Time to study treatment discontinuation or death",
    "population": "PARP inhibitor-naive, platinum-sensitive relapsed high-grade serous ovarian cancer after one or two lines (MEDIOLA ovarian cohorts)",
@@ -15248,6 +15282,8 @@
    "analysis": "secondary"
   },
   {
+   "id": "mediola-os",
+   "cohort": "mediola-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "PARP inhibitor-naive, platinum-sensitive relapsed high-grade serous ovarian cancer after one or two lines (MEDIOLA ovarian cohorts)",
@@ -17819,6 +17855,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "paola-higher-risk-pfs",
+   "cohort": "paola-higher-risk-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
@@ -17995,6 +18033,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "paola-higher-risk-os",
+   "cohort": "paola-higher-risk-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -18600,6 +18640,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "paola-higher-risk-ae",
+   "cohort": "paola-higher-risk-ae-cohort",
    "kind": "reported-percentage",
    "endpoint": "Myelodysplastic syndrome, acute myeloid leukaemia or aplastic anaemia",
    "population": "Newly diagnosed stage III or IV high-grade ovarian cancer in response after platinum plus bevacizumab (PAOLA-1), higher-risk, safety analysis set",
@@ -19306,6 +19348,8 @@
    }
   },
   {
+   "id": "octova-pfs",
+   "cohort": "octova-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
@@ -19544,6 +19588,8 @@
    "analysis": "secondary"
   },
   {
+   "id": "octova-os",
+   "cohort": "octova-cohort",
    "kind": "landmark-rate",
    "endpoint": "Overall survival",
    "population": "Ovarian, fallopian tube or primary peritoneal cancer relapsed within 12 months of platinum, UK (OCTOVA), intention to treat",
@@ -19642,6 +19688,8 @@
    }
   },
   {
+   "id": "octova-ae",
+   "cohort": "octova-ae-cohort",
    "kind": "reported-percentage",
    "endpoint": "Grade 3 anaemia",
    "population": "OCTOVA treated patients",
@@ -21070,6 +21118,8 @@
  ],
  "38745967": [
   {
+   "id": "nora-os",
+   "cohort": "nora-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "Platinum-sensitive recurrent ovarian cancer responding to platinum after at least two platinum lines, China (NORA)",
@@ -21515,6 +21565,8 @@
    }
   },
   {
+   "id": "nora-ae",
+   "cohort": "nora-ae-cohort",
    "kind": "reported-percentage",
    "endpoint": "Myelodysplastic syndrome or acute myeloid leukaemia",
    "population": "NORA niraparib arm; the paper reports none with placebo",
@@ -21669,6 +21721,8 @@
  ],
  "38754056": [
   {
+   "id": "opal-a-orr",
+   "cohort": "opal-a-cohort",
    "kind": "reported-percentage",
    "endpoint": "Confirmed objective response by investigator",
    "population": "Platinum-resistant, PARP inhibitor and anti-PD-1 naive recurrent high-grade ovarian cancer after one or two lines, USA (OPAL cohort A)",
@@ -21839,6 +21893,8 @@
    "analysis": "secondary"
   },
   {
+   "id": "opal-a-os",
+   "cohort": "opal-a-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "Platinum-resistant, PARP inhibitor and anti-PD-1 naive recurrent high-grade ovarian cancer after one or two lines, USA (OPAL cohort A)",
@@ -22134,6 +22190,8 @@
    "endpointType": "safety"
   },
   {
+   "id": "opal-a-stop",
+   "cohort": "opal-a-stop-cohort",
    "kind": "reported-percentage",
    "endpoint": "Discontinued at least one drug because of adverse events",
    "population": "OPAL cohort A safety population",
@@ -22636,6 +22694,8 @@
  ],
  "38755585": [
   {
+   "id": "lmoca-pfs",
+   "cohort": "lmoca-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Progression-free survival",
    "population": "Platinum-sensitive relapsed ovarian cancer responding to platinum, China and Malaysia, on olaparib maintenance (L-MOCA)",
@@ -23500,6 +23560,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "mocca-pfs",
+   "cohort": "mocca-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
@@ -23599,6 +23661,8 @@
    }
   },
   {
+   "id": "mocca-os",
+   "cohort": "mocca-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -23957,6 +24021,8 @@
    "gradingSystem": "CTCAE v4.0"
   },
   {
+   "id": "mocca-ae",
+   "cohort": "mocca-ae-cohort",
    "kind": "reported-percentage",
    "endpoint": "Treatment-related adverse events of grade 3 or 4",
    "population": "MOCCA safety population, patients with recurrent ovarian clear cell carcinoma who received treatment",
@@ -25377,6 +25443,8 @@
    "analysis": "exploratory"
   },
   {
+   "id": "logs-perk-pfs",
+   "cohort": "logs-perk-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival against chemotherapy only",

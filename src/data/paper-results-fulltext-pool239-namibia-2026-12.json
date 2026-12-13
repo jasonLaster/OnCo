@@ -2403,6 +2403,1126 @@
         "location": "Table 4, Diagnosis to first treatment",
         "text": "Median (IQR), d | 33 (21-58) | 30 (11-42)b | 31 (14-66)b"
       }
+    },
+    {
+      "id": "p239-sens-indicated-both-complete",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 112,
+          "denominator": 236,
+          "percent": 47.5
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 22,
+          "denominator": 39,
+          "percent": 56.4
+        },
+        {
+          "group": "White women",
+          "numerator": 23,
+          "denominator": 38,
+          "percent": 60.5
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "MT initiated and chemotherapy completed 112 (47.5) 22 (56.4) 23 (60.5)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-timely",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy with timely initiation",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 57,
+          "denominator": 236,
+          "percent": 24.2
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 15,
+          "denominator": 39,
+          "percent": 38.5
+        },
+        {
+          "group": "White women",
+          "numerator": 13,
+          "denominator": 38,
+          "percent": 34.2
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "MT timely initiatedc 57 (24.2) 15 (38.5) 13 (34.2)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-delayed",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy with delayed initiation",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 55,
+          "denominator": 236,
+          "percent": 23.3
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 7,
+          "denominator": 39,
+          "percent": 17.9
+        },
+        {
+          "group": "White women",
+          "numerator": 10,
+          "denominator": 38,
+          "percent": 26.3
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "MT initiation delayedc 55 (23.3) 7 (17.9) 10 (26.3)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-incomplete",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Both treatments started without documented chemotherapy completion",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 37,
+          "denominator": 236,
+          "percent": 15.7
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 7,
+          "denominator": 39,
+          "percent": 17.9
+        },
+        {
+          "group": "White women",
+          "numerator": 5,
+          "denominator": 38,
+          "percent": 13.2
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "MT initiated but chemotherapy not completed 37 (15.7) 7 (17.9) 5 (13.2)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-ended",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy ended before completion",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 33,
+          "denominator": 236,
+          "percent": 14.0
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 6,
+          "denominator": 39,
+          "percent": 15.4
+        },
+        {
+          "group": "White women",
+          "numerator": 4,
+          "denominator": 38,
+          "percent": 10.5
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "Chemotherapy ended before completion 33 (14.0) 6 (15.4) 4 (10.5)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-unknown",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy completion unknown",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 4,
+          "denominator": 236,
+          "percent": 1.7
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 1,
+          "denominator": 39,
+          "percent": 2.6
+        },
+        {
+          "group": "White women",
+          "numerator": 1,
+          "denominator": 38,
+          "percent": 2.6
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "Chemotherapy completion unknown 4 (1.7) 1 (2.6) 1 (2.6)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-not-both",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Did not start both recommended treatments",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 87,
+          "denominator": 236,
+          "percent": 36.9
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 10,
+          "denominator": 39,
+          "percent": 25.6
+        },
+        {
+          "group": "White women",
+          "numerator": 10,
+          "denominator": 38,
+          "percent": 26.3
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "MT not initiated 87 (36.9) 10 (25.6) 10 (26.3)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-no-chemo",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery without starting chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 26,
+          "denominator": 236,
+          "percent": 11.0
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 2,
+          "denominator": 39,
+          "percent": 5.1
+        },
+        {
+          "group": "White women",
+          "numerator": 7,
+          "denominator": 38,
+          "percent": 18.4
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "Chemotherapy not initiated 26 (11.0) 2 (5.1) 7 (18.4)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-no-surgery",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy without surgery",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 37,
+          "denominator": 236,
+          "percent": 15.7
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 5,
+          "denominator": 39,
+          "percent": 12.8
+        },
+        {
+          "group": "White women",
+          "numerator": 2,
+          "denominator": 38,
+          "percent": 5.3
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "Surgery not received 37 (15.7) 5 (12.8) 2 (5.3)"
+      }
+    },
+    {
+      "id": "p239-sens-indicated-both-neither",
+      "cohort": "p239-abc-indicated-both",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, whether or not either treatment was received",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Neither surgery nor chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 24,
+          "denominator": 236,
+          "percent": 10.2
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 3,
+          "denominator": 39,
+          "percent": 7.7
+        },
+        {
+          "group": "White women",
+          "numerator": 1,
+          "denominator": 38,
+          "percent": 2.6
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "Among women for whom MT was indicated, irrespective of whether it was received n=236 n=39 n=38"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, whether or not either treatment was received",
+        "text": "surgery nor chemotherapy 24 (10.2) 3 (7.7) 1 (2.6)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-complete",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 93,
+          "denominator": 178,
+          "percent": 52.2
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 21,
+          "denominator": 33,
+          "percent": 63.6
+        },
+        {
+          "group": "White women",
+          "numerator": 23,
+          "denominator": 37,
+          "percent": 62.2
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, at least one treatment received and HIV status negative or unknown",
+        "text": "MT initiated and chemotherapy completed 93 (52.2) 21 (63.6) 23 (62.2)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-timely",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy with timely initiation",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 50,
+          "denominator": 178,
+          "percent": 28.1
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 15,
+          "denominator": 33,
+          "percent": 45.5
+        },
+        {
+          "group": "White women",
+          "numerator": 13,
+          "denominator": 37,
+          "percent": 35.1
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, at least one treatment received and HIV status negative or unknown",
+        "text": "MT timely initiatedc 50 (28.1) 15 (45.5) 13 (35.1)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-delayed",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy with delayed initiation",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 43,
+          "denominator": 178,
+          "percent": 24.2
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 6,
+          "denominator": 33,
+          "percent": 18.2
+        },
+        {
+          "group": "White women",
+          "numerator": 10,
+          "denominator": 37,
+          "percent": 27.0
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, at least one treatment received and HIV status negative or unknown",
+        "text": "MT initiation delayedc 43 (24.2) 6 (18.2) 10 (27.0)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-incomplete",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Both treatments started without documented chemotherapy completion",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 30,
+          "denominator": 178,
+          "percent": 16.9
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 5,
+          "denominator": 33,
+          "percent": 15.2
+        },
+        {
+          "group": "White women",
+          "numerator": 5,
+          "denominator": 37,
+          "percent": 13.5
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, at least one treatment received and HIV status negative or unknown",
+        "text": "MT initiated but chemotherapy not completed 30 (16.9) 5 (15.2) 5 (13.5)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-ended",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy ended before completion",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 26,
+          "denominator": 178,
+          "percent": 14.6
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 4,
+          "denominator": 33,
+          "percent": 12.1
+        },
+        {
+          "group": "White women",
+          "numerator": 4,
+          "denominator": 37,
+          "percent": 10.8
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 20, at least one treatment received and HIV status negative or unknown",
+        "text": "Chemotherapy ended before completion 26 (14.6) 4 (12.1) 4 (10.8)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-unknown",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy completion unknown",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 4,
+          "denominator": 178,
+          "percent": 2.2
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 1,
+          "denominator": 33,
+          "percent": 3.0
+        },
+        {
+          "group": "White women",
+          "numerator": 1,
+          "denominator": 37,
+          "percent": 2.7
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and HIV status negative or unknown",
+        "text": "Chemotherapy completion unknown 4 (2.2) 1 (3.0) 1 (2.7)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-not-both",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Did not start both recommended treatments",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 55,
+          "denominator": 178,
+          "percent": 30.9
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 7,
+          "denominator": 33,
+          "percent": 21.2
+        },
+        {
+          "group": "White women",
+          "numerator": 9,
+          "denominator": 37,
+          "percent": 24.3
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and HIV status negative or unknown",
+        "text": "MT not initiated 55 (30.9) 7 (21.2) 9 (24.3)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-no-chemo",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery without starting chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 25,
+          "denominator": 178,
+          "percent": 14.0
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 2,
+          "denominator": 33,
+          "percent": 6.1
+        },
+        {
+          "group": "White women",
+          "numerator": 7,
+          "denominator": 37,
+          "percent": 18.9
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and HIV status negative or unknown",
+        "text": "Chemotherapy not initiated 25 (14.0) 2 (6.1) 7 (18.9)"
+      }
+    },
+    {
+      "id": "p239-sens-started-hiv-neg-unknown-no-surgery",
+      "cohort": "p239-abc-started-hiv-neg-unknown",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and HIV status negative or unknown",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy without surgery",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 30,
+          "denominator": 178,
+          "percent": 16.9
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 5,
+          "denominator": 33,
+          "percent": 15.2
+        },
+        {
+          "group": "White women",
+          "numerator": 2,
+          "denominator": 37,
+          "percent": 5.4
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 20, subgroup denominators",
+        "text": "n=178 n=33 n=37"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and HIV status negative or unknown",
+        "text": "Surgery not received 30 (16.9) 5 (15.2) 2 (5.4)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-complete",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 112,
+          "denominator": 200,
+          "percent": 56.0
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 22,
+          "denominator": 33,
+          "percent": 66.7
+        },
+        {
+          "group": "White women",
+          "numerator": 23,
+          "denominator": 33,
+          "percent": 69.7
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "MT initiated and chemotherapy completed 112 (56.0) 22 (66.7) 23 (69.7)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-timely",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy with timely initiation",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 57,
+          "denominator": 200,
+          "percent": 28.5
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 15,
+          "denominator": 33,
+          "percent": 45.5
+        },
+        {
+          "group": "White women",
+          "numerator": 13,
+          "denominator": 33,
+          "percent": 39.4
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "MT timely initiatedc 57 (28.5) 15 (45.5) 13 (39.4)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-delayed",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery and completion of chemotherapy with delayed initiation",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 55,
+          "denominator": 200,
+          "percent": 27.5
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 7,
+          "denominator": 33,
+          "percent": 21.2
+        },
+        {
+          "group": "White women",
+          "numerator": 10,
+          "denominator": 33,
+          "percent": 30.3
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "MT initiation delayedc 55 (27.5) 7 (21.2) 10 (30.3)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-incomplete",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Both treatments started without documented chemotherapy completion",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 36,
+          "denominator": 200,
+          "percent": 18.0
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 7,
+          "denominator": 33,
+          "percent": 21.2
+        },
+        {
+          "group": "White women",
+          "numerator": 4,
+          "denominator": 33,
+          "percent": 12.1
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "MT initiated but chemotherapy not completed 36 (18.0) 7 (21.2) 4 (12.1)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-ended",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy ended before completion",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 33,
+          "denominator": 200,
+          "percent": 16.5
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 6,
+          "denominator": 33,
+          "percent": 18.2
+        },
+        {
+          "group": "White women",
+          "numerator": 4,
+          "denominator": 33,
+          "percent": 12.1
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "Chemotherapy ended before completion 33 (16.5) 6 (18.2) 4 (12.1)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-unknown",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy completion unknown",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 3,
+          "denominator": 200,
+          "percent": 1.5
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 1,
+          "denominator": 33,
+          "percent": 3.0
+        },
+        {
+          "group": "White women",
+          "numerator": 0,
+          "denominator": 33,
+          "percent": 0.0
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "Chemotherapy completion unknown 3 (1.5) 1 (3.0) 0 (0.0)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-not-both",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Did not start both recommended treatments",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 52,
+          "denominator": 200,
+          "percent": 26.0
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 4,
+          "denominator": 33,
+          "percent": 12.1
+        },
+        {
+          "group": "White women",
+          "numerator": 6,
+          "denominator": 33,
+          "percent": 18.2
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "MT not initiated 52 (26.0) 4 (12.1) 6 (18.2)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-no-chemo",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Surgery without starting chemotherapy",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 19,
+          "denominator": 200,
+          "percent": 9.5
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 0,
+          "denominator": 33,
+          "percent": 0.0
+        },
+        {
+          "group": "White women",
+          "numerator": 4,
+          "denominator": 33,
+          "percent": 12.1
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "Chemotherapy not initiated 19 (9.5) 0 (0.0) 4 (12.1)"
+      }
+    },
+    {
+      "id": "p239-sens-started-age75-no-surgery",
+      "cohort": "p239-abc-started-age75",
+      "population": "Namibian women with nonmetastatic breast cancer alive six months after diagnosis for whom surgery and chemotherapy were indicated, at least one treatment received and age 75 years or younger",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Chemotherapy without surgery",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Black women",
+          "numerator": 33,
+          "denominator": 200,
+          "percent": 16.5
+        },
+        {
+          "group": "Women of mixed ancestry",
+          "numerator": 4,
+          "denominator": 33,
+          "percent": 12.1
+        },
+        {
+          "group": "White women",
+          "numerator": 2,
+          "denominator": 33,
+          "percent": 6.1
+        }
+      ],
+      "assessment": "Sensitivity analysis using the full subgroup as denominator. Timely initiation means surgery or chemotherapy within 30 days of diagnosis. Completion follows the regimen criteria in eTable 7.",
+      "context": {
+        "location": "Supplement 1, eTable 7, PDF page 21, subgroup denominators",
+        "text": "n=200 n=33 n=33"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10625043/",
+        "location": "Supplement 1, eTable 7, PDF page 21, at least one treatment received and age 75 years or younger",
+        "text": "Surgery not received 33 (16.5) 4 (12.1) 2 (6.1)"
+      }
     }
   ],
   "37972109": [

@@ -363,9 +363,6 @@ import { appendPool110 } from "./ingestion-backfill-pool110-gi-2026-12"; namedSl
 import { appendPool111 } from "./ingestion-backfill-pool111-gu-mel-2026-12"; namedSlices.forEach(([name, slice]) => appendPool111(name, slice));
 import { appendPool112 } from "./ingestion-backfill-pool112-breast-2026-12"; namedSlices.forEach(([name, slice]) => appendPool112(name, slice));
 import { appendPool113 } from "./ingestion-backfill-pool113-cns-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool113(name, slice));
-import { appendPool114, registerPool114 } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
-registerPool114(paperResults, graph().kind("paper"));
-namedSlices.forEach(([name, slice]) => appendPool114(name, slice));
 import { appendPool115, pool115Results } from "./ingestion-backfill-pool115-thoracic-gynae-2026-12";
 for (const [pmid, rows] of Object.entries(pool115Results)) {
   const paper = ALL_INPUTS.find(p => p.kind === "paper" && p.pmid === pmid);
@@ -375,6 +372,9 @@ for (const [pmid, rows] of Object.entries(pool115Results)) {
   paper.reportedResults = paperResults[pmid] = rows;
 }
 namedSlices.forEach(([name, slice]) => appendPool115(name, slice));
+import { appendPool114, registerPool114 } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
+registerPool114(paperResults, graph().kind("paper"));
+namedSlices.forEach(([name, slice]) => appendPool114(name, slice));
 import { appendPool116, appendPool116Results } from "./ingestion-backfill-pool116-heme-2026-12";
 appendPool116Results(paperResults);
 namedSlices.forEach(([name, slice]) => appendPool116(name, slice));

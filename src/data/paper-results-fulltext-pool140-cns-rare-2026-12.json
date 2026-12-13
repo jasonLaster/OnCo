@@ -1,0 +1,1290 @@
+{
+  "22521086": [
+    {
+      "id": "p140-gep-success",
+      "cohort": "p140-gep",
+      "population": "Prospectively collected posterior uveal melanomas",
+      "endpoint": "Successful gene expression classification",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Posterior uveal melanoma",
+          "numerator": 446,
+          "denominator": 459
+        }
+      ],
+      "assessment": "Gene expression profiling of tumour samples",
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404209/",
+        "location": "Results, Initial performance of the GEP assay",
+        "text": "The GEP assay was successful in rendering a classification in 446/459 (97.2%) cases."
+      },
+      "context": {
+        "location": "Results, Baseline information",
+        "text": "The gene expression profile (GEP) prognostic assay was performed on 459 posterior uveal melanomas obtained prospectively from twelve participating institutions."
+      }
+    },
+    {
+      "id": "p140-gep-protocol",
+      "cohort": "p140-gep-failed",
+      "population": "Samples without a gene expression result",
+      "endpoint": "Protocol deviations in failed samples",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Unclassified samples",
+          "numerator": 5,
+          "denominator": 13
+        }
+      ],
+      "assessment": "Review of sample handling",
+      "analysisUnit": "specimens",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404209/",
+        "location": "Results, Initial performance of the GEP assay",
+        "text": "Among the 13 samples that failed to yield a GEP result, 5 did not adhere to study protocol (improper buffer, handling or shipping)."
+      },
+      "context": {
+        "location": "Results, Initial performance of the GEP assay",
+        "text": "The GEP assay was successful in rendering a classification in 446/459 (97.2%) cases."
+      }
+    },
+    {
+      "id": "p140-gep-classes",
+      "cohort": "p140-gep-called",
+      "population": "Classified posterior uveal melanomas",
+      "endpoint": "Gene expression class",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Classified tumours",
+          "denominator": 446,
+          "counts": [
+            {
+              "category": "Class 1",
+              "n": 276,
+              "percent": 61.9
+            },
+            {
+              "category": "Class 2",
+              "n": 170,
+              "percent": 38.1
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Class 1",
+        "Class 2"
+      ],
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404209/",
+        "location": "Results, Initial performance of the GEP assay",
+        "text": "Of the 446 cases, 276 (61.9%) were class 1 and 170 (38.1%) were class 2."
+      },
+      "context": {
+        "location": "Results, Initial performance of the GEP assay",
+        "text": "The GEP assay was successful in rendering a classification in 446/459 (97.2%) cases."
+      }
+    },
+    {
+      "id": "p140-gep-spread",
+      "cohort": "p140-gep-called",
+      "population": "Patients with a gene expression class result",
+      "endpoint": "Metastasis by gene expression class",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Class 1",
+          "numerator": 3,
+          "denominator": 276
+        },
+        {
+          "group": "Class 2",
+          "numerator": 44,
+          "denominator": 170
+        }
+      ],
+      "assessment": "Metastasis detected during follow-up",
+      "followUp": {
+        "statistic": "median",
+        "value": 17.4,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "test": "Log-rank test of time to metastasis",
+        "relation": "less-than",
+        "pValue": 0.0001
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404209/",
+        "location": "Results, Initial performance of the GEP assay",
+        "text": "Median follow-up was 17.4 months (mean, 18.0 months). Metastasis was detected in 3 (1.1%) patients with class 1 tumors and 44 (25.9%) patients with class 2 tumors (log rank, P<0.0001)."
+      },
+      "context": {
+        "location": "Results, Initial performance of the GEP assay",
+        "text": "Of the 446 cases, 276 (61.9%) were class 1 and 170 (38.1%) were class 2."
+      }
+    },
+    {
+      "id": "p140-gep-discord",
+      "cohort": "p140-gep-paired",
+      "population": "First cases tested for both gene expression class and chromosome 3 status",
+      "endpoint": "Disagreement between gene expression class and chromosome 3 status",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Paired assays",
+          "numerator": 54,
+          "denominator": 260
+        }
+      ],
+      "assessment": "Comparison of assay results",
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404209/",
+        "location": "Results, Comparison of GEP to chromosome 3 status",
+        "text": "However, the GEP and chromosome 3 results were discordant in 54 (20.8%) cases."
+      },
+      "context": {
+        "location": "Results, Baseline information",
+        "text": "The status of chromosome 3 was assessed by a multi-SNP assay in the first 260 cases."
+      }
+    },
+    {
+      "id": "p140-gep-discord-spread",
+      "cohort": "p140-gep-discordant",
+      "population": "Patients whose gene expression and chromosome 3 results disagreed",
+      "endpoint": "Metastasis among discordant tumours",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Class 2 with disomy 3",
+          "percent": 43.8
+        },
+        {
+          "group": "Class 1 with monosomy 3",
+          "percent": 2.6
+        }
+      ],
+      "assessment": "Metastasis detected during follow-up",
+      "hypothesisTest": {
+        "test": "Log-rank test of time to metastasis",
+        "relation": "equal",
+        "pValue": 0.0001
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404209/",
+        "location": "Results, Comparison of GEP to chromosome 3 status",
+        "text": "Among 16 cases that were class 2/disomy 3, 7 (43.8%) metastasized, whereas among 38 cases that were class 1/monosomy 3 only one metastasized (2.6%). Thus, GEP was more strongly associated with metastasis than chromosome 3 status among the discordant cases (log rank test, P=0.0001) (Figure 3B)."
+      },
+      "context": {
+        "location": "Results, Comparison of GEP to chromosome 3 status",
+        "text": "However, the GEP and chromosome 3 results were discordant in 54 (20.8%) cases."
+      }
+    },
+    {
+      "id": "p140-gep-deaths",
+      "cohort": "p140-gep-deaths",
+      "population": "Deaths in the posterior uveal melanoma cohort",
+      "endpoint": "Deaths due to metastatic disease among all deaths",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Deaths",
+          "numerator": 28,
+          "denominator": 34
+        }
+      ],
+      "assessment": "Cause of death at last follow-up",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3404209/",
+        "location": "Results, Baseline information",
+        "text": "34 deaths occurred, 28 (82.4%) of which were due to metastatic disease."
+      },
+      "context": {
+        "location": "Results, Baseline information",
+        "text": "The gene expression profile (GEP) prognostic assay was performed on 459 posterior uveal melanomas obtained prospectively from twelve participating institutions."
+      }
+    }
+  ],
+  "25240283": [
+    {
+      "id": "p140-prkd-hotspot",
+      "cohort": "p140-prkd-series",
+      "population": "Polymorphous low-grade adenocarcinomas of the salivary glands",
+      "endpoint": "PRKD1 p.Glu710Asp mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Discovery and validation series",
+          "numerator": 43,
+          "denominator": 59
+        }
+      ],
+      "assessment": "Tumour sequencing",
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208689/",
+        "location": "Main text, discovery and validation cohorts",
+        "text": "Taken together, 43 of 59 (72.9%) PLGAs tested harbored the PRKD1 p.Glu710Asp mutation."
+      },
+      "context": {
+        "location": "Main text, discovery and validation cohorts",
+        "text": "We therefore subjected a validation cohort of 53 PLGAs to Sanger sequencing and targeted amplicon sequencing of PRKD1 exon 15, and confirmed the presence of somatic c.2130A>T and c.2130A>C mutations in 41.5% and 30.2% of PLGAs, respectively (Fig. 1b, Supplementary Fig. 3, Supplementary Table 4)."
+      }
+    },
+    {
+      "id": "p140-prkd-t",
+      "cohort": "p140-prkd-validation",
+      "population": "Polymorphous low-grade adenocarcinomas of the salivary glands in the validation cohort",
+      "endpoint": "PRKD1 c.2130A>T mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Validation cohort",
+          "percent": 41.5
+        }
+      ],
+      "nAnalysed": 53,
+      "assessment": "Sanger and targeted amplicon sequencing of exon 15",
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208689/",
+        "location": "Main text, discovery and validation cohorts",
+        "text": "We therefore subjected a validation cohort of 53 PLGAs to Sanger sequencing and targeted amplicon sequencing of PRKD1 exon 15, and confirmed the presence of somatic c.2130A>T and c.2130A>C mutations in 41.5% and 30.2% of PLGAs, respectively (Fig. 1b, Supplementary Fig. 3, Supplementary Table 4)."
+      },
+      "context": {
+        "location": "Main text, discovery and validation cohorts",
+        "text": "By contrast, whole exome sequencing identified two somatic heterozygous single nucleotide variants (SNVs) in the PRKD1 gene, c.2130A>T and c.2130A>C, affecting a highly conserved amino acid residue in the catalytic loop (Fig. 1a) and resulting in the same amino acid substitution p.Glu710Asp (E710D) in five of six cases (Fig. 1b, Supplementary Table 1, Supplementary Fig. 1)."
+      }
+    },
+    {
+      "id": "p140-prkd-c",
+      "cohort": "p140-prkd-validation",
+      "population": "Polymorphous low-grade adenocarcinomas of the salivary glands in the validation cohort",
+      "endpoint": "PRKD1 c.2130A>C mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Validation cohort",
+          "percent": 30.2
+        }
+      ],
+      "nAnalysed": 53,
+      "assessment": "Sanger and targeted amplicon sequencing of exon 15",
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208689/",
+        "location": "Main text, discovery and validation cohorts",
+        "text": "We therefore subjected a validation cohort of 53 PLGAs to Sanger sequencing and targeted amplicon sequencing of PRKD1 exon 15, and confirmed the presence of somatic c.2130A>T and c.2130A>C mutations in 41.5% and 30.2% of PLGAs, respectively (Fig. 1b, Supplementary Fig. 3, Supplementary Table 4)."
+      },
+      "context": {
+        "location": "Main text, discovery and validation cohorts",
+        "text": "By contrast, whole exome sequencing identified two somatic heterozygous single nucleotide variants (SNVs) in the PRKD1 gene, c.2130A>T and c.2130A>C, affecting a highly conserved amino acid residue in the catalytic loop (Fig. 1a) and resulting in the same amino acid substitution p.Glu710Asp (E710D) in five of six cases (Fig. 1b, Supplementary Table 1, Supplementary Fig. 1)."
+      }
+    },
+    {
+      "id": "p140-prkd-panel",
+      "cohort": "p140-prkd-panel",
+      "population": "Polymorphous low-grade adenocarcinomas of the salivary glands in a series of mixed salivary gland tumours",
+      "endpoint": "PRKD1 p.Glu710Asp mutation in the pathology series",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Polymorphous low-grade adenocarcinomas",
+          "numerator": 8,
+          "denominator": 12
+        }
+      ],
+      "assessment": "Tumour mutation testing",
+      "analysisUnit": "tumours",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10208689/",
+        "location": "Main text, salivary gland tumour series",
+        "text": "The PRKD1 p.Glu710Asp mutation was found in 8 of the PLGAs, but not in any of the other salivary gland tumors studied (Fig. 1f, Supplementary Methods, Supplementary Table 5)."
+      },
+      "context": {
+        "location": "Main text, salivary gland tumour series",
+        "text": "To determine whether the PRKD1 p.Glu710Asp mutation would be pathognomonic of PLGAs, we investigated the presence of this mutation in a series of 311 tumors of the salivary glands (186 malignant and 125 benign lesions), of which 12 were PLGAs."
+      }
+    }
+  ],
+  "31336704": [
+    {
+      "id": "p140-teb-01-pr",
+      "cohort": "p140-teb-01-response",
+      "population": "Metastatic uveal melanoma, IMCgp100-01 as summarised in the review",
+      "endpoint": "Partial response to tebentafusp",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "IMCgp100-01",
+          "percent": 14,
+          "numerator": 2,
+          "denominator": 14
+        }
+      ],
+      "assessment": "Response in evaluable patients as reported in the review",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679206/",
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "Two partial responses in patients with mUM (14%; n = 14 evaluable) were observed, and eight patients (57%) with mUM achieved disease control for ≥ 16 weeks (5)."
+      },
+      "context": {
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "The IMCgp100-01 study was the first-in-human study of tebentafusp in patients with advanced or metastatic melanoma, who had received any number of prior therapies (N = 84; a cohort with UM was included, n = 16) [5]. The primary objective was to determine a recommended phase II dose for tebentafusp; safety and efficacy of the therapy were secondary objectives."
+      }
+    },
+    {
+      "id": "p140-teb-01-os",
+      "cohort": "p140-teb-01-survival",
+      "population": "Metastatic uveal melanoma, IMCgp100-01 as summarised in the review",
+      "endpoint": "Overall survival at one year",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "IMCgp100-01",
+          "percent": 73,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 38,
+            "upper": 91
+          },
+          "n": 15
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679206/",
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "In contrast, the OS rates at 1 year in the IMCgp100-01 and IMCgp100-102 (phase I arm) studies were 73% (95% confidence interval [CI] 38–91) [95] and 74% (95% CI 48–88) [4], respectively (Figure 5)."
+      },
+      "context": {
+        "location": "Table 2, IMCgp100-01",
+        "text": "IMCgp100-01 [96] | 15 (evaluable in UM cohort) | 1 | Tebentafusp | Not reached after 16 months follow-up | 73"
+      }
+    },
+    {
+      "id": "p140-teb-01-median",
+      "cohort": "p140-teb-01-survival",
+      "population": "Metastatic uveal melanoma, IMCgp100-01 as summarised in the review",
+      "endpoint": "Median overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "IMCgp100-01",
+          "n": 15,
+          "median": "not-reached"
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679206/",
+        "location": "Table 2, IMCgp100-01",
+        "text": "IMCgp100-01 [96] | 15 (evaluable in UM cohort) | 1 | Tebentafusp | Not reached after 16 months follow-up | 73"
+      },
+      "context": {
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "Particularly encouraging is the overall survival (OS) data from the IMCgp100-01 and IMCgp100-102 trials, especially when compared with other studies in mUM (OS was a secondary endpoint in IMCgp100-01 and IMCgp100-102)."
+      }
+    },
+    {
+      "id": "p140-teb-102-pr",
+      "cohort": "p140-teb-102-response",
+      "population": "Metastatic uveal melanoma, IMCgp100-102 phase I as summarised in the review",
+      "endpoint": "Partial response to tebentafusp",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "IMCgp100-102",
+          "numerator": 3,
+          "denominator": 17
+        }
+      ],
+      "assessment": "Response in evaluable patients as reported in the review",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679206/",
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "To date, results are available for the phase I arm of this trial—3/17 (18%) patients achieved a partial response and 11/17 (65%) achieved disease control for ≥ 16 weeks [4]."
+      },
+      "context": {
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "Based on this activity in mUM, IMCgp100-102 was initiated to study patients with mUM exclusively."
+      }
+    },
+    {
+      "id": "p140-teb-102-os",
+      "cohort": "p140-teb-102-survival",
+      "population": "Metastatic uveal melanoma, IMCgp100-102 phase I as summarised in the review",
+      "endpoint": "Overall survival at one year",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "IMCgp100-102",
+          "percent": 74,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 48,
+            "upper": 88
+          },
+          "n": 19
+        }
+      ],
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679206/",
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "In contrast, the OS rates at 1 year in the IMCgp100-01 and IMCgp100-102 (phase I arm) studies were 73% (95% confidence interval [CI] 38–91) [95] and 74% (95% CI 48–88) [4], respectively (Figure 5)."
+      },
+      "context": {
+        "location": "Table 2, IMCgp100-102",
+        "text": "IMCgp100-102 [4] | 19 | 1 | Tebentafusp | Not reached after 16 months follow-up | 74"
+      }
+    },
+    {
+      "id": "p140-teb-102-median",
+      "cohort": "p140-teb-102-survival",
+      "population": "Metastatic uveal melanoma, IMCgp100-102 phase I as summarised in the review",
+      "endpoint": "Median overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "IMCgp100-102",
+          "n": 19,
+          "median": "not-reached"
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "not-stated",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6679206/",
+        "location": "Table 2, IMCgp100-102",
+        "text": "IMCgp100-102 [4] | 19 | 1 | Tebentafusp | Not reached after 16 months follow-up | 74"
+      },
+      "context": {
+        "location": "Section 7, Tebentafusp in Clinical Studies",
+        "text": "Particularly encouraging is the overall survival (OS) data from the IMCgp100-01 and IMCgp100-102 trials, especially when compared with other studies in mUM (OS was a secondary endpoint in IMCgp100-01 and IMCgp100-102)."
+      }
+    }
+  ],
+  "28988646": [
+    {
+      "id": "p140-sts-orr",
+      "cohort": "p140-sts-eval",
+      "population": "SARC028, advanced soft tissue sarcoma evaluable for response",
+      "endpoint": "Confirmed objective response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Soft tissue sarcoma",
+          "numerator": 7,
+          "denominator": 40,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7,
+            "upper": 33
+          }
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator assessment of best response on pembrolizumab",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, soft tissue sarcoma",
+        "text": "ORR was therefore observed in 7 (18%, 95% CI, 7%−33%) out of 40 evaluable patients (Figure 1a, and Table 3)."
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-sts-pfs",
+      "cohort": "p140-sts-eval",
+      "population": "SARC028, advanced soft tissue sarcoma",
+      "endpoint": "Median progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Soft tissue sarcoma",
+          "median": 18,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8,
+            "upper": 21
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "unit": "weeks",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, soft tissue sarcoma",
+        "text": "In the overall STS population, 37 out of 40 evaluable patients have progressed and the median PFS was 18 weeks [95% CI, 8–21] (Webappendix Figures S1a, page 3), and the 12-weeks PFR was 55% [95% CI, 40–70] which is statistically significantly higher than the historical threshold of 40% expected from an active regimen in STS."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Progression-free survival was calculated from the first date of study treatment to the earlier date of progression or death, and patients who did not progress or die were censored at their date of last contact."
+      }
+    },
+    {
+      "id": "p140-sts-os",
+      "cohort": "p140-sts-survival",
+      "population": "SARC028, advanced soft tissue sarcoma",
+      "endpoint": "Median overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Soft tissue sarcoma",
+          "median": 49,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34,
+            "upper": 73
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "unit": "weeks",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, soft tissue sarcoma",
+        "text": "The median OS was 49 weeks [95% CI, 34–73] in the overall STS population where 25 deaths have occurred, all were related to disease progression, and in UPS the median OS has not been reached at the time of this analysis (Webappendix Figure S1b, page 3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "The Kaplan-Meier method was used to estimate OS and PFS(19), with two-sided confidence intervals (CIs) for the medians calculated using the method of Brookmeyer and Crowley(20), and for the point estimates using standard methods."
+      }
+    },
+    {
+      "id": "p140-sts-pfr",
+      "cohort": "p140-sts-eval",
+      "population": "SARC028, advanced soft tissue sarcoma",
+      "endpoint": "Progression-free survival at 12 weeks",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Soft tissue sarcoma",
+          "percent": 55,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40,
+            "upper": 70
+          }
+        }
+      ],
+      "landmark": {
+        "value": 12,
+        "unit": "weeks"
+      },
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "test": "Comparison with the historical threshold of 40%",
+        "relation": "equal",
+        "pValue": 0.001
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Discussion, progression-free rate",
+        "text": "Despite the response rate in STS being short of reaching the primary endpoint (which required 8 responses out of 40), the 12-weeks PFR in STS was 55% (95% CI, 40–70) and was significantly higher (p=0.001) than the 40% 12-weeks PFR required for an active regimen, suggesting meaningful clinical activity in this population."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Progression-free survival was calculated from the first date of study treatment to the earlier date of progression or death, and patients who did not progress or die were censored at their date of last contact."
+      }
+    },
+    {
+      "id": "p140-sts-stop",
+      "cohort": "p140-sts-treated",
+      "population": "SARC028, advanced soft tissue sarcoma treated with pembrolizumab",
+      "endpoint": "Discontinuation because of toxicity",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Soft tissue sarcoma",
+          "numerator": 3,
+          "denominator": 42
+        }
+      ],
+      "analysisSet": "safety",
+      "assessment": "Among patients given at least one dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, discontinuation",
+        "text": "Pembrolizumab was well tolerated in this population but 9 patients discontinued secondary to toxicity (3 on STS arm and 6 on BS arm)."
+      },
+      "context": {
+        "location": "Results, patients treated",
+        "text": "A total of 86 patients were enrolled, 84 were treated with at least one dose of pembrolizumab, 42 on either arm."
+      }
+    },
+    {
+      "id": "p140-sts-sae",
+      "cohort": "p140-sts-treated",
+      "population": "SARC028, advanced soft tissue sarcoma treated with pembrolizumab",
+      "endpoint": "Treatment-related serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Soft tissue sarcoma",
+          "numerator": 4,
+          "denominator": 42
+        }
+      ],
+      "analysisSet": "safety",
+      "assessment": "Among patients given at least one dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, treatment-related serious adverse events",
+        "text": "While most patients experienced AEs of any grade (Webappendix Toxicity Data-All AEs, page 5), only 9 patients (11%, 5 BS, 4 STS) out of 84 treated patients had treatment-related serious adverse events (SAEs), of which only pneumonitis was seen in both arms."
+      },
+      "context": {
+        "location": "Results, patients treated",
+        "text": "A total of 86 patients were enrolled, 84 were treated with at least one dose of pembrolizumab, 42 on either arm."
+      }
+    },
+    {
+      "id": "p140-bs-orr",
+      "cohort": "p140-bs-eval",
+      "population": "SARC028, advanced bone sarcoma evaluable for response",
+      "endpoint": "Confirmed objective response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Bone sarcoma",
+          "numerator": 2,
+          "denominator": 40
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Investigator assessment of best response on pembrolizumab",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, bone sarcomas",
+        "text": "BS Total | 0 | 2 (5%) | 9 | 29 | 40",
+        "tableHeader": "Bone Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-bs-pfs",
+      "cohort": "p140-bs-eval",
+      "population": "SARC028, advanced bone sarcoma",
+      "endpoint": "Median progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Bone sarcoma",
+          "median": 8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7,
+            "upper": 9
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "unit": "weeks",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, bone sarcoma",
+        "text": "Thirty-eight patients have progressed, one patient was censored, and the median PFS was 8 weeks [95% CI, 7–9] indicating that most patients with BS had progressed at the time of first disease assessment (Webappendix Figure S2a, page 4)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Progression-free survival was calculated from the first date of study treatment to the earlier date of progression or death, and patients who did not progress or die were censored at their date of last contact."
+      }
+    },
+    {
+      "id": "p140-bs-os",
+      "cohort": "p140-bs-survival",
+      "population": "SARC028, advanced bone sarcoma",
+      "endpoint": "Median overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Bone sarcoma",
+          "median": 52,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40,
+            "upper": 72
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "unit": "weeks",
+      "estimator": "kaplan-meier",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, bone sarcoma",
+        "text": "Twenty-five deaths have occurred in the overall BS population, all were related to disease progression, and the median OS was 52 weeks [95% CI, 40–72] and the median OS was not reached in CS patients as would be expected for this population."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "The Kaplan-Meier method was used to estimate OS and PFS(19), with two-sided confidence intervals (CIs) for the medians calculated using the method of Brookmeyer and Crowley(20), and for the point estimates using standard methods."
+      }
+    },
+    {
+      "id": "p140-bs-stop",
+      "cohort": "p140-bs-treated",
+      "population": "SARC028, advanced bone sarcoma treated with pembrolizumab",
+      "endpoint": "Discontinuation because of toxicity",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Bone sarcoma",
+          "numerator": 6,
+          "denominator": 42
+        }
+      ],
+      "analysisSet": "safety",
+      "assessment": "Among patients given at least one dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, discontinuation",
+        "text": "Pembrolizumab was well tolerated in this population but 9 patients discontinued secondary to toxicity (3 on STS arm and 6 on BS arm)."
+      },
+      "context": {
+        "location": "Results, patients treated",
+        "text": "A total of 86 patients were enrolled, 84 were treated with at least one dose of pembrolizumab, 42 on either arm."
+      }
+    },
+    {
+      "id": "p140-bs-sae",
+      "cohort": "p140-bs-treated",
+      "population": "SARC028, advanced bone sarcoma treated with pembrolizumab",
+      "endpoint": "Treatment-related serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Bone sarcoma",
+          "numerator": 5,
+          "denominator": 42
+        }
+      ],
+      "analysisSet": "safety",
+      "assessment": "Among patients given at least one dose",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Results, treatment-related serious adverse events",
+        "text": "While most patients experienced AEs of any grade (Webappendix Toxicity Data-All AEs, page 5), only 9 patients (11%, 5 BS, 4 STS) out of 84 treated patients had treatment-related serious adverse events (SAEs), of which only pneumonitis was seen in both arms."
+      },
+      "context": {
+        "location": "Results, patients treated",
+        "text": "A total of 86 patients were enrolled, 84 were treated with at least one dose of pembrolizumab, 42 on either arm."
+      }
+    },
+    {
+      "id": "p140-ups-best",
+      "cohort": "p140-ups",
+      "population": "SARC028, evaluable patients with Undifferentiated pleomorphic sarcoma",
+      "endpoint": "Best response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Undifferentiated pleomorphic sarcoma",
+          "denominator": 10,
+          "counts": [
+            {
+              "category": "Complete response",
+              "n": 1
+            },
+            {
+              "category": "Partial response",
+              "n": 3
+            },
+            {
+              "category": "Stable disease",
+              "n": 3
+            },
+            {
+              "category": "Progressive disease",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Complete response",
+        "Partial response",
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Undifferentiated pleomorphic sarcoma",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, Undifferentiated Pleomorphic Sarcoma",
+        "text": "Undifferentiated Pleomorphic Sarcoma | 1 (10%) | 3 (30%) | 3 | 3 | 10",
+        "tableHeader": "Soft Tissue Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-lps-best",
+      "cohort": "p140-lps",
+      "population": "SARC028, evaluable patients with Liposarcoma",
+      "endpoint": "Best response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Liposarcoma",
+          "denominator": 10,
+          "counts": [
+            {
+              "category": "Complete response",
+              "n": 0
+            },
+            {
+              "category": "Partial response",
+              "n": 2
+            },
+            {
+              "category": "Stable disease",
+              "n": 4
+            },
+            {
+              "category": "Progressive disease",
+              "n": 4
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Complete response",
+        "Partial response",
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Liposarcoma",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, Liposarcoma",
+        "text": "Liposarcoma | 0 | 2 (20%) | 4 | 4 | 10",
+        "tableHeader": "Soft Tissue Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-ss-best",
+      "cohort": "p140-ss",
+      "population": "SARC028, evaluable patients with Synovial sarcoma",
+      "endpoint": "Best response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Synovial sarcoma",
+          "denominator": 10,
+          "counts": [
+            {
+              "category": "Complete response",
+              "n": 0
+            },
+            {
+              "category": "Partial response",
+              "n": 1
+            },
+            {
+              "category": "Stable disease",
+              "n": 2
+            },
+            {
+              "category": "Progressive disease",
+              "n": 7
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Complete response",
+        "Partial response",
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Synovial sarcoma",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, Synovial sarcoma",
+        "text": "Synovial sarcoma | 0 | 1 (10%) | 2 | 7 | 10",
+        "tableHeader": "Soft Tissue Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-lms-best",
+      "cohort": "p140-lms",
+      "population": "SARC028, evaluable patients with Leiomyosarcoma",
+      "endpoint": "Best response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Leiomyosarcoma",
+          "denominator": 10,
+          "counts": [
+            {
+              "category": "Complete response",
+              "n": 0
+            },
+            {
+              "category": "Partial response",
+              "n": 0
+            },
+            {
+              "category": "Stable disease",
+              "n": 6
+            },
+            {
+              "category": "Progressive disease",
+              "n": 4
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Complete response",
+        "Partial response",
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Leiomyosarcoma",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, Leiomyosarcoma",
+        "text": "Leiomyosarcoma | 0 | 0 | 6 | 4 | 10",
+        "tableHeader": "Soft Tissue Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-cs-best",
+      "cohort": "p140-cs",
+      "population": "SARC028, evaluable patients with Chondrosarcoma",
+      "endpoint": "Best response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Chondrosarcoma",
+          "denominator": 5,
+          "counts": [
+            {
+              "category": "Complete response",
+              "n": 0
+            },
+            {
+              "category": "Partial response",
+              "n": 1
+            },
+            {
+              "category": "Stable disease",
+              "n": 1
+            },
+            {
+              "category": "Progressive disease",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Complete response",
+        "Partial response",
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Chondrosarcoma",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, Chondrosarcoma",
+        "text": "Chondrosarcoma | 0 | 1 (20%) | 1 | 3 | 5",
+        "tableHeader": "Bone Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-ewing-best",
+      "cohort": "p140-ewing",
+      "population": "SARC028, evaluable patients with Ewing sarcoma",
+      "endpoint": "Best response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Ewing sarcoma",
+          "denominator": 13,
+          "counts": [
+            {
+              "category": "Complete response",
+              "n": 0
+            },
+            {
+              "category": "Partial response",
+              "n": 0
+            },
+            {
+              "category": "Stable disease",
+              "n": 2
+            },
+            {
+              "category": "Progressive disease",
+              "n": 11
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Complete response",
+        "Partial response",
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Ewing sarcoma",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, Ewing’s",
+        "text": "Ewing’s | 0 | 0 (0%) | 2 | 11 | 13",
+        "tableHeader": "Bone Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    },
+    {
+      "id": "p140-osteo-best",
+      "cohort": "p140-osteo",
+      "population": "SARC028, evaluable patients with Osteosarcoma",
+      "endpoint": "Best response by RECIST v1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "groups": [
+        {
+          "group": "Osteosarcoma",
+          "denominator": 22,
+          "counts": [
+            {
+              "category": "Complete response",
+              "n": 0
+            },
+            {
+              "category": "Partial response",
+              "n": 1
+            },
+            {
+              "category": "Stable disease",
+              "n": 6
+            },
+            {
+              "category": "Progressive disease",
+              "n": 15
+            }
+          ]
+        }
+      ],
+      "categories": [
+        "Complete response",
+        "Partial response",
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Osteosarcoma",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7939029/",
+        "location": "Table 3, Osteosarcoma",
+        "text": "Osteosarcoma | 0 | 1 (5%) | 6 | 15 | 22",
+        "tableHeader": "Bone Sarcomas | CR | PR | SD | PD | Total"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The primary endpoint was objective response by RECIST v1.1. Objective response rate (ORR) was defined as the proportion of patients in each cohort with best overall response; complete or partial response assessed by the investigator. Responses were confirmed with a second scan at least 4 weeks after criteria for objective response were met."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1626 @@
+{
+  "28581356": [
+    {
+      "cohort": "aphinity-itt",
+      "population": "APHINITY, operable HER2-positive breast cancer after primary surgery with positive nodes or high-risk node-negative disease",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-aph-idfs",
+      "endpoint": "Invasive disease-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pertuzumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.045,
+        "relation": "equal",
+        "test": "Stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "EFFICACY",
+        "text": "The 3-year rate of invasive-disease–free survival was 94.1% in the pertuzumab group and 93.2% in the placebo group, with a hazard ratio for an invasive-disease event of 0.81 (95% confidence interval [CI], 0.66 to 1.00; P = 0.045) in favor of pertuzumab."
+      },
+      "context": {
+        "location": "Primary End Point",
+        "text": "The stratified log-rank test was used to compare the rates of invasive-disease–free survival between the two treatment groups. The Kaplan–Meier approach was used to estimate 3-year percentages for each treatment group. The stratified Cox proportional-hazards model was used to estimate the hazard ratio and its 95% confidence interval. The primary analysis was based on the intention-to-treat population. The trial was designed to have 80% power to detect a hazard ratio of 0.75 at a 5%, two-sided significance level."
+      }
+    },
+    {
+      "cohort": "aphinity-itt",
+      "population": "APHINITY, operable HER2-positive breast cancer after primary surgery with positive nodes or high-risk node-negative disease",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-aph-idfs-3y",
+      "endpoint": "Invasive disease-free survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Pertuzumab plus trastuzumab and chemotherapy",
+          "percent": 94.1
+        },
+        {
+          "group": "Placebo plus trastuzumab and chemotherapy",
+          "percent": 93.2
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "EFFICACY",
+        "text": "The 3-year rate of invasive-disease–free survival was 94.1% in the pertuzumab group and 93.2% in the placebo group, with a hazard ratio for an invasive-disease event of 0.81 (95% confidence interval [CI], 0.66 to 1.00; P = 0.045) in favor of pertuzumab."
+      },
+      "context": {
+        "location": "Primary End Point",
+        "text": "The primary end point, invasive-disease–free survival, was defined as the time from randomization until the date of the first occurrence of one of the following events (hereafter referred to as invasive-disease events): recurrence of ipsilateral invasive breast tumor, recurrence of ipsilateral locoregional invasive disease, a distant disease recurrence, contralateral invasive breast cancer, or death from any cause."
+      }
+    },
+    {
+      "cohort": "aphinity-itt",
+      "population": "APHINITY, operable HER2-positive breast cancer after primary surgery with positive nodes or high-risk node-negative disease",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-aph-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pertuzumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.21
+      },
+      "timeOrigin": "randomization",
+      "analysis": "interim",
+      "maturity": {
+        "eventsObserved": 169,
+        "eventsPlanned": 640,
+        "final": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.47,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 1e-05
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "EFFICACY",
+        "text": "A total of 169 patients died, 80 (3.3%) in the pertuzumab group and 89 (3.7%) in the placebo group. There was no significant treatment effect with regard to mortality at this first interim overall survival analysis (hazard ratio, 0.89; 95% CI, 0.66 to 1.21; P = 0.47)"
+      },
+      "context": {
+        "location": "Secondary End Points",
+        "text": "The secondary end points included overall survival, disease-free survival (including noninvasive breast cancers), invasive-disease–free survival (including second primary nonbreast cancer, per the STEEP definition), relapse-free interval and distant-relapse–free interval, safety, and health-related quality of life. The final (event-driven) overall survival analysis is planned to be conducted when 640 deaths have occurred. Three interim overall survival analyses are planned, with the first reported here at an adjusted two-sided significance level of 0.00001 to control the overall alpha level at 0.05."
+      }
+    },
+    {
+      "cohort": "aphinity-itt",
+      "population": "APHINITY, operable HER2-positive breast cancer after primary surgery with positive nodes or high-risk node-negative disease",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-aph-nodes",
+      "endpoint": "Invasive disease-free survival",
+      "kind": "effect-modification-claim",
+      "contrast": "Pertuzumab plus trastuzumab and chemotherapy versus Placebo plus trastuzumab and chemotherapy",
+      "modifier": "Nodal status",
+      "strata": [
+        "Node-positive",
+        "Node-negative"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "EFFICACY",
+        "text": "The tests for interaction of the treatment effect were not significant for any of the patient subgroups considered, including those based on nodal status and hormone-receptor status"
+      },
+      "context": {
+        "location": "EFFICACY",
+        "text": "The effect of pertuzumab on invasive-disease–free survival was homogeneous among the different patient subgroups (Fig. 2). Preplanned subgroup analysis revealed that the number of invasive-disease events was low among patients with node-negative disease (32 patients [3.6%] in the pertuzumab group and 29 patients [3.2%] in the placebo group), and no treatment effect was detectable (hazard ratio, 1.13; 95% CI, 0.68 to 1.86; P = 0.64)"
+      }
+    },
+    {
+      "cohort": "aphinity-node-positive",
+      "population": "APHINITY, node-positive HER2-positive breast cancer after primary surgery",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-aph-positive",
+      "endpoint": "Invasive disease-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pertuzumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.96
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Node-positive disease",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "EFFICACY",
+        "text": "In the cohort of patients with node-positive disease, 139 patients (9.2%) in the pertuzumab group and 181 patients (12.1%) in the placebo group had invasive-disease events; the 3-year rate of invasive-disease–free survival was 92.0% in the pertuzumab group and 90.2% in the placebo group (hazard ratio for an invasive-disease event, 0.77; 95% CI, 0.62 to 0.96; P = 0.02)"
+      },
+      "context": {
+        "location": "EFFICACY",
+        "text": "The tests for interaction of the treatment effect were not significant for any of the patient subgroups considered, including those based on nodal status and hormone-receptor status"
+      }
+    },
+    {
+      "cohort": "p147-aph-negative",
+      "population": "APHINITY, high-risk node-negative HER2-positive breast cancer after primary surgery",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-aph-negative",
+      "endpoint": "Invasive disease-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pertuzumab plus trastuzumab and chemotherapy",
+      "referenceGroup": "Placebo plus trastuzumab and chemotherapy",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.86
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Node-negative disease",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.64,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "EFFICACY",
+        "text": "Preplanned subgroup analysis revealed that the number of invasive-disease events was low among patients with node-negative disease (32 patients [3.6%] in the pertuzumab group and 29 patients [3.2%] in the placebo group), and no treatment effect was detectable (hazard ratio, 1.13; 95% CI, 0.68 to 1.86; P = 0.64)"
+      },
+      "context": {
+        "location": "EFFICACY",
+        "text": "The tests for interaction of the treatment effect were not significant for any of the patient subgroups considered, including those based on nodal status and hormone-receptor status"
+      }
+    },
+    {
+      "cohort": "p147-aph-safe",
+      "population": "APHINITY participants who received study medication, grouped by actual exposure to pertuzumab",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "id": "p147-aph-severe",
+      "endpoint": "Grade 3 or higher adverse events",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Received pertuzumab",
+          "numerator": 1518,
+          "denominator": 2364
+        },
+        {
+          "group": "No pertuzumab",
+          "numerator": 1379,
+          "denominator": 2405
+        }
+      ],
+      "assessment": "From first dose through 28 days after the final dose",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "Table 3",
+        "text": "Grade ≥3 adverse event | 1518 (64.2) | 1379 (57.3)",
+        "tableHeader": "Event | Pertuzumab Group (N = 2364) | Placebo Group (N = 2405)"
+      },
+      "context": {
+        "location": "SAFETY",
+        "text": "The safety analysis populations included 2364 patients who were treated with at least one dose of pertuzumab and 2405 patients who received study medication (including chemotherapy or trastuzumab) but no pertuzumab (placebo group) (Table 3). The adverse-event profile during the treatment period was generally balanced between the two groups."
+      }
+    },
+    {
+      "cohort": "p147-aph-safe",
+      "population": "APHINITY participants who received study medication, grouped by actual exposure to pertuzumab",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "id": "p147-aph-diarrhoea",
+      "endpoint": "Grade 3 or higher diarrhoea",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Received pertuzumab",
+          "percent": 9.8
+        },
+        {
+          "group": "No pertuzumab",
+          "percent": 3.7
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "SAFETY",
+        "text": "Diarrhea, anemia, and neutropenia were the most common (in >5% of patients) grade 3 or higher adverse events reported in the trial (Table 3). The largest absolute difference between the treatment groups was found for diarrhea (9.8% in the pertuzumab group and 3.7% in the placebo group)."
+      },
+      "context": {
+        "location": "SAFETY",
+        "text": "The safety analysis populations included 2364 patients who were treated with at least one dose of pertuzumab and 2405 patients who received study medication (including chemotherapy or trastuzumab) but no pertuzumab (placebo group) (Table 3). The adverse-event profile during the treatment period was generally balanced between the two groups."
+      }
+    },
+    {
+      "cohort": "p147-aph-safe",
+      "population": "APHINITY participants who received study medication, grouped by actual exposure to pertuzumab",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "id": "p147-aph-cardiac",
+      "endpoint": "Primary cardiac events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Received pertuzumab",
+          "percent": 0.7
+        },
+        {
+          "group": "No pertuzumab",
+          "percent": 0.3
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5538020/",
+        "location": "SAFETY",
+        "text": "Primary cardiac events occurred in 17 patients (0.7%) in the pertuzumab group and in 8 patients (0.3%) in the placebo group (95% CI of the treatment difference, 0.0 to 0.8 percentage points); 15 patients in the pertuzumab group and 6 patients in the placebo group had NYHA class III or IV heart failure and a substantial decrease in left ventricular ejection fraction, and 2 patients in each group died from cardiac causes (Table 3)."
+      },
+      "context": {
+        "location": "Cardiac Safety",
+        "text": "Patients who received at least one dose of study treatment were included in safety analyses, according to the treatment that was actually received. The primary cardiac end point was defined as heart failure of New York Heart Association (NYHA) class III or IV and a substantial decrease in left ventricular ejection fraction, defined as a decrease of at least 10 percentage points from baseline and to below 50%, or cardiac death. Cardiac death was identified by the cardiac advisory board for the trial in accordance with a prospective definition."
+      }
+    }
+  ],
+  "25495490": [
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-dfs",
+      "endpoint": "Disease-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tamoxifen with ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.66,
+        "upper": 1.04
+      },
+      "timeOrigin": "randomization",
+      "nEvents": 299,
+      "followUp": {
+        "statistic": "median",
+        "value": 67,
+        "unit": "months"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal",
+        "test": "Stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "At a median follow-up of 67 months, 299 patients (14.7%) had recurrent disease or a second invasive cancer or had died. The rate of disease-free survival at 5 years was 86.6% (95% confidence interval [CI], 84.2 to 88.7) among patients assigned to receive tamoxifen plus ovarian suppression, as compared with 84.7% (95% CI, 82.2 to 86.9) among those assigned to tamoxifen alone (hazard ratio for recurrence, second invasive cancer, or death, 0.83; 95% CI, 0.66 to 1.04; P = 0.10)"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Analyses were performed according to the intention-to-treat principle. Kaplan–Meier estimates of time-to-event end points were calculated. Hypothesis tests compared the two groups with the use of log-rank tests, stratified according to prior use of chemotherapy (yes vs. no) and lymph-node status (positive vs. negative). Stratified Cox proportional-hazards regression was used to estimate hazard ratios and 95% confidence intervals. In prespecified secondary analyses, heterogeneity of the treatment effect according to subgroup was investigated by tests of treatment-by-covariate interaction, and an adjusted hazard ratio for the treatment effect was estimated."
+      }
+    },
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-dfs-5y",
+      "endpoint": "Disease-free survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Tamoxifen with ovarian suppression",
+          "percent": 86.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 84.2,
+            "upper": 88.7
+          }
+        },
+        {
+          "group": "Tamoxifen alone",
+          "percent": 84.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 82.2,
+            "upper": 86.9
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "At a median follow-up of 67 months, 299 patients (14.7%) had recurrent disease or a second invasive cancer or had died. The rate of disease-free survival at 5 years was 86.6% (95% confidence interval [CI], 84.2 to 88.7) among patients assigned to receive tamoxifen plus ovarian suppression, as compared with 84.7% (95% CI, 82.2 to 86.9) among those assigned to tamoxifen alone (hazard ratio for recurrence, second invasive cancer, or death, 0.83; 95% CI, 0.66 to 1.04; P = 0.10)"
+      },
+      "context": {
+        "location": "STUDY DESIGN",
+        "text": "The primary end point was disease-free survival, defined as the time from randomization to the first appearance of one of the following: recurrence of invasive breast cancer (local, regional, or distant), invasive contralateral breast cancer, second (nonbreast) invasive cancer, or death without recurrence or second cancer."
+      }
+    },
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-adjusted",
+      "endpoint": "Disease-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tamoxifen with ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.62,
+        "upper": 0.98
+      },
+      "timeOrigin": "randomization",
+      "adjustment": "adjusted",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "In the multivariable Cox proportional-hazards model, with adjustment for covariates, tamoxifen plus ovarian suppression significantly reduced the hazard of recurrence, a second invasive cancer, or death, as compared with tamoxifen alone (hazard ratio, 0.78; 95% CI, 0.62 to 0.98; P = 0.03)"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Analyses were performed according to the intention-to-treat principle. Kaplan–Meier estimates of time-to-event end points were calculated. Hypothesis tests compared the two groups with the use of log-rank tests, stratified according to prior use of chemotherapy (yes vs. no) and lymph-node status (positive vs. negative). Stratified Cox proportional-hazards regression was used to estimate hazard ratios and 95% confidence intervals. In prespecified secondary analyses, heterogeneity of the treatment effect according to subgroup was investigated by tests of treatment-by-covariate interaction, and an adjusted hazard ratio for the treatment effect was estimated."
+      }
+    },
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-bcfi",
+      "endpoint": "Breast cancer-free interval",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tamoxifen with ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "estimate": 0.81,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 1.03
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "At 5 years, 88.4% (95% CI, 86.1 to 90.3) of the patients assigned to receive tamoxifen plus ovarian suppression remained free from breast cancer, as compared with 86.4% (95% CI, 84.0 to 88.5) of those assigned to receive tamoxifen alone (hazard ratio for recurrence, 0.81; 95% CI, 0.63 to 1.03; P = 0.09)"
+      },
+      "context": {
+        "location": "STUDY DESIGN",
+        "text": "Secondary end points included the interval without breast cancer, defined as the time from randomization to the recurrence of invasive breast cancer (local, regional, or distant) or invasive contralateral breast cancer; the interval from randomization to the recurrence of breast cancer at a distant site; and overall survival, defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tamoxifen with ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 1.09
+      },
+      "timeOrigin": "randomization",
+      "maturity": {
+        "eventsObserved": 106,
+        "final": false
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "Death was reported in 106 patients (5.2%); 4 patients died without a breast-cancer recurrence or a second invasive cancer. Overall survival at 5 years was 96.7% (95% CI, 95.2 to 97.7) among patients assigned to tamoxifen plus ovarian suppression and 95.1% (95% CI, 93.4 to 96.3) among those assigned to tamoxifen alone (hazard ratio for death, 0.74; 95% CI, 0.51 to 1.09; P = 0.13)"
+      },
+      "context": {
+        "location": "DISCUSSION",
+        "text": "Longer follow-up is required, because SOFT is currently underpowered, and the overall survival analysis is premature after 5% of patients have died."
+      }
+    },
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-os-5y",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Tamoxifen with ovarian suppression",
+          "percent": 96.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 95.2,
+            "upper": 97.7
+          }
+        },
+        {
+          "group": "Tamoxifen alone",
+          "percent": 95.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 93.4,
+            "upper": 96.3
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "Death was reported in 106 patients (5.2%); 4 patients died without a breast-cancer recurrence or a second invasive cancer. Overall survival at 5 years was 96.7% (95% CI, 95.2 to 97.7) among patients assigned to tamoxifen plus ovarian suppression and 95.1% (95% CI, 93.4 to 96.3) among those assigned to tamoxifen alone (hazard ratio for death, 0.74; 95% CI, 0.51 to 1.09; P = 0.13)"
+      },
+      "context": {
+        "location": "STUDY DESIGN",
+        "text": "Secondary end points included the interval without breast cancer, defined as the time from randomization to the recurrence of invasive breast cancer (local, regional, or distant) or invasive contralateral breast cancer; the interval from randomization to the recurrence of breast cancer at a distant site; and overall survival, defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-her2",
+      "endpoint": "Disease-free survival",
+      "kind": "effect-modification-claim",
+      "contrast": "Tamoxifen with ovarian suppression versus Tamoxifen alone",
+      "modifier": "HER2 status",
+      "strata": [
+        "HER2-positive",
+        "HER2-negative"
+      ],
+      "claim": "differs",
+      "support": "statement-only",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "Planned subgroup analyses did not reveal heterogeneity of treatment effect across most subgroups (Fig. S2 in the Supplementary Appendix). However, the subgroup of patients with human epidermal growth factor receptor 2–positive tumors appeared to have a greater benefit with tamoxifen plus ovarian suppression than with tamoxifen alone."
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Analyses were performed according to the intention-to-treat principle. Kaplan–Meier estimates of time-to-event end points were calculated. Hypothesis tests compared the two groups with the use of log-rank tests, stratified according to prior use of chemotherapy (yes vs. no) and lymph-node status (positive vs. negative). Stratified Cox proportional-hazards regression was used to estimate hazard ratios and 95% confidence intervals. In prespecified secondary analyses, heterogeneity of the treatment effect according to subgroup was investigated by tests of treatment-by-covariate interaction, and an adjusted hazard ratio for the treatment effect was estimated."
+      }
+    },
+    {
+      "cohort": "p147-soft-chemo",
+      "population": "SOFT primary comparison among women who remained premenopausal after chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-soft-chemo",
+      "endpoint": "Breast cancer-free interval",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tamoxifen with ovarian suppression",
+      "referenceGroup": "Tamoxifen alone",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.02
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Prior chemotherapy with persistent premenopausal status",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "EFFICACY",
+        "text": "Most recurrences of breast cancer were in patients who remained premenopausal after receiving chemotherapy (Fig. 3E). In this cohort, the rate of freedom from breast cancer at 5 years was 82.5% (95% CI, 78.8 to 85.6) among those assigned to receive tamoxifen plus ovarian suppression and 78.0% (95% CI, 74.0 to 81.5) among those assigned to receive tamoxifen alone (hazard ratio for recurrence, 0.78; 95% CI, 0.60 to 1.02)."
+      },
+      "context": {
+        "location": "DISCUSSION",
+        "text": "By contrast, the second cohort included 1084 women who remained premenopausal after completing chemotherapy, as shown by estradiol measurement regardless of menses."
+      }
+    },
+    {
+      "cohort": "p147-soft-safe",
+      "population": "SOFT safety population for the two tamoxifen arms, grouped by assignment",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p147-soft-severe",
+      "endpoint": "Targeted adverse events of grade 3 or higher",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Tamoxifen with ovarian suppression",
+          "percent": 31.3
+        },
+        {
+          "group": "Tamoxifen alone",
+          "percent": 23.7
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "TREATMENT AND ADVERSE EVENTS",
+        "text": "Targeted adverse events of grade 3 or higher were reported in 31.3% of the patients assigned to receive tamoxifen plus ovarian suppression, as compared with 23.7% of those assigned to receive tamoxifen alone"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "*Data are for the 2011 patients in the safety population who received a protocol-assigned treatment (except for 3 patients who withdrew consent within 1 month after randomization and had no adverse-event data submitted). Targeted adverse events (22 events; see Table S6 in the Supplementary Appendix) and other adverse events of grade 3 or higher were categorized according to the Common Terminology Criteria for Adverse Events, version 3.0.11"
+      }
+    },
+    {
+      "cohort": "p147-soft",
+      "population": "SOFT primary comparison in premenopausal women with hormone receptor-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p147-soft-stop",
+      "endpoint": "Early discontinuation of tamoxifen with or without switching endocrine therapy",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Tamoxifen with ovarian suppression",
+          "percent": 16.7
+        },
+        {
+          "group": "Tamoxifen alone",
+          "percent": 21.7
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4341825/",
+        "location": "TREATMENT AND ADVERSE EVENTS",
+        "text": "At a median follow-up of 67 months, 25.8% of the patients were continuing to receive some or all of the protocol-assigned treatment. Tamoxifen was discontinued early, with or without the substitution of alternative endocrine therapy, in 16.7% of the tamoxifen–ovarian suppression group and 21.7% of the tamoxifen group"
+      },
+      "context": {
+        "location": "STUDY DESIGN",
+        "text": "Women were randomly assigned to receive oral tamoxifen at a dose of 20 mg daily, tamoxifen plus ovarian suppression, or oral exemestane (Aromasin, Pfizer) at a dose of 25 mg daily plus ovarian suppression. Treatment was for 5 years from the date of randomization, according to the study protocol, available at NEJM.org."
+      }
+    }
+  ],
+  "23550669": [
+    {
+      "cohort": "p147-swog",
+      "population": "SWOG 9346 primary analysis in metastatic hormone-sensitive prostate cancer after PSA response to induction",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-swog-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Intermittent androgen deprivation",
+      "referenceGroup": "Continuous androgen deprivation",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 90,
+        "lower": 0.99,
+        "upper": 1.23
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "adjustment": "adjusted",
+      "maturity": {
+        "eventsObserved": 928
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.2,
+        "marginScale": "hazard-ratio",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.05
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "SURVIVAL",
+        "text": "Of 928 deaths that occurred among patients who were randomly assigned to a study group, 445 occurred in the continuous-therapy group and 483 in the intermittent-therapy group. The median survival after randomization was 5.8 years in the continuous-therapy group as compared with 5.1 years in the intermittent-therapy group (5.7 years vs. 6.4 years after initial enrollment) (Fig. 1), representing a 10% relative increase in the risk of death with intermittent therapy (hazard ratio for death with intermittent therapy, adjusted for stratification factors, 1.10; 90% confidence interval [CI], 0.99 to 1.23)."
+      },
+      "context": {
+        "location": "SURVIVAL",
+        "text": "The hypothesis that the hazard ratio for death would be less than 1.20 was not rejected because the upper limit of the 90% confidence interval (equivalent to a one-sided 0.05 test) was 1.23, extending beyond the noninferiority threshold of 1.20."
+      }
+    },
+    {
+      "cohort": "p147-swog",
+      "population": "SWOG 9346 primary analysis in metastatic hormone-sensitive prostate cancer after PSA response to induction",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-swog-os-secondary",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Intermittent androgen deprivation",
+      "referenceGroup": "Continuous androgen deprivation",
+      "estimate": 1.1,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.97,
+        "upper": 1.25
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.2,
+        "marginScale": "hazard-ratio",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "SURVIVAL",
+        "text": "The results of the secondary analysis, a two-sided test of the noninferiority hypothesis (similar to assessment of the 95% confidence interval) led to a similar conclusion (95% CI, 0.97 to 1.25)."
+      },
+      "context": {
+        "location": "SURVIVAL",
+        "text": "representing a 10% relative increase in the risk of death with intermittent therapy (hazard ratio for death with intermittent therapy, adjusted for stratification factors, 1.10; 90% confidence interval [CI], 0.99 to 1.23). The hypothesis that the hazard ratio for death would be less than 1.20 was not rejected because the upper limit of the 90% confidence interval (equivalent to a one-sided 0.05 test) was 1.23, extending beyond the noninferiority threshold of 1.20."
+      }
+    },
+    {
+      "cohort": "p147-swog",
+      "population": "SWOG 9346 primary analysis in metastatic hormone-sensitive prostate cancer after PSA response to induction",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-swog-median",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "unit": "years",
+      "groups": [
+        {
+          "group": "Intermittent androgen deprivation",
+          "median": 5.1
+        },
+        {
+          "group": "Continuous androgen deprivation",
+          "median": 5.8
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "SURVIVAL",
+        "text": "The median survival after randomization was 5.8 years in the continuous-therapy group as compared with 5.1 years in the intermittent-therapy group"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Survival was measured from the date of randomization to the date of death from any cause or to the last known contact date, at which time the data for that patient were censored."
+      }
+    },
+    {
+      "cohort": "p147-swog",
+      "population": "SWOG 9346 primary analysis in metastatic hormone-sensitive prostate cancer after PSA response to induction",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-swog-extent",
+      "endpoint": "Overall survival",
+      "kind": "effect-modification-claim",
+      "contrast": "Intermittent androgen deprivation versus Continuous androgen deprivation",
+      "modifier": "Extent of disease",
+      "strata": [
+        "Extensive disease",
+        "Minimal disease"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "SURVIVAL",
+        "text": "A post hoc analysis showed that the overall treatment effect was generally consistent across the subgroups of patients. The hazard-ratio estimate slightly favored continuous therapy and the 95% confidence interval included 1.20, the non-inferiority margin (Fig. 2). The P values for the interaction of treatment with various subgroup characteristics are shown in Figure 2. The median survival according to subgroups is provided in Table S2 in the Supplementary Appendix."
+      },
+      "context": {
+        "location": "TREATMENT PLAN, STRATIFICATION, AND RANDOMIZATION",
+        "text": "Before randomization, patients were stratified according to performance status (0 or 1 vs. 2), prior hormone therapy (neoadjuvant or adjuvant androgen-deprivation therapy or finasteride therapy vs. no therapy), and extent of the disease (minimal vs. extensive). As previously defined in the SWOG trials,1,2 minimal disease was disease confined to the spine, pelvic bones, or lymph nodes, and extensive disease was disease present in the ribs, long bones, or visceral organs."
+      }
+    },
+    {
+      "cohort": "p147-swog-extensive",
+      "population": "SWOG 9346 with extensive metastatic disease by SWOG criteria",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-swog-extensive",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Intermittent androgen deprivation",
+      "referenceGroup": "Continuous androgen deprivation",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.22
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Extensive disease by SWOG criteria",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "SURVIVAL",
+        "text": "The median survival after randomization among patients with extensive disease was 4.9 years in the intermittent-therapy group, as compared with 4.4 years in the continuous-therapy group (hazard ratio for death with intermittent therapy, 1.02; 95% CI, 0.85 to 1.22)."
+      },
+      "context": {
+        "location": "TREATMENT PLAN, STRATIFICATION, AND RANDOMIZATION",
+        "text": "Before randomization, patients were stratified according to performance status (0 or 1 vs. 2), prior hormone therapy (neoadjuvant or adjuvant androgen-deprivation therapy or finasteride therapy vs. no therapy), and extent of the disease (minimal vs. extensive). As previously defined in the SWOG trials,1,2 minimal disease was disease confined to the spine, pelvic bones, or lymph nodes, and extensive disease was disease present in the ribs, long bones, or visceral organs."
+      }
+    },
+    {
+      "cohort": "p147-swog-minimal",
+      "population": "SWOG 9346 with minimal metastatic disease by SWOG criteria",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-swog-minimal",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Intermittent androgen deprivation",
+      "referenceGroup": "Continuous androgen deprivation",
+      "estimate": 1.19,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.98,
+        "upper": 1.43
+      },
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Minimal disease by SWOG criteria",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "SURVIVAL",
+        "text": "The median survival after randomization among patients with minimal disease was 5.4 years in the intermittent-therapy group, as compared with 6.9 years in the continuous-therapy group (hazard ratio for death with intermittent therapy, 1.19; 95% CI, 0.98 to 1.43)."
+      },
+      "context": {
+        "location": "TREATMENT PLAN, STRATIFICATION, AND RANDOMIZATION",
+        "text": "Before randomization, patients were stratified according to performance status (0 or 1 vs. 2), prior hormone therapy (neoadjuvant or adjuvant androgen-deprivation therapy or finasteride therapy vs. no therapy), and extent of the disease (minimal vs. extensive). As previously defined in the SWOG trials,1,2 minimal disease was disease confined to the spine, pelvic bones, or lymph nodes, and extensive disease was disease present in the ribs, long bones, or visceral organs."
+      }
+    },
+    {
+      "cohort": "p147-swog",
+      "population": "SWOG 9346 primary analysis in metastatic hormone-sensitive prostate cancer after PSA response to induction",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p147-swog-severe",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Intermittent androgen deprivation",
+          "percent": 30.4
+        },
+        {
+          "group": "Continuous androgen deprivation",
+          "percent": 32.7
+        }
+      ],
+      "assessment": "During trial follow-up",
+      "hypothesisTest": {
+        "pValue": 0.53,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "PATIENTS",
+        "text": "There were no significant between-group differences in the number of grade 3 or grade 4 treatment-related adverse events (30.4% in the intermittent-therapy group and 32.7% in the continuous-therapy group, P=0.53), including cardiovascular events, and no treatment-related grade 5 events were reported"
+      },
+      "context": {
+        "location": "TREATMENT PLAN, STRATIFICATION, AND RANDOMIZATION",
+        "text": "Patients who were randomly assigned to the continuous-therapy group continued to receive androgen-deprivation therapy; those randomly assigned to the intermittent-therapy group discontinued androgen-deprivation therapy."
+      }
+    },
+    {
+      "cohort": "p147-swog-qol",
+      "population": "SWOG 9346 respondents with a paired assessment for erectile dysfunction",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "id": "p147-swog-erectile",
+      "endpoint": "Erectile dysfunction change at three months",
+      "kind": "continuous-summary",
+      "analysis": "co-primary",
+      "analysisSet": "evaluable",
+      "measure": "Mean change from randomisation",
+      "measureUnit": "percentage points",
+      "timepoint": "Three months",
+      "timeOrigin": "randomization",
+      "patientReported": {
+        "instrument": "SWOG quality-of-life questionnaire",
+        "domain": "Erectile dysfunction",
+        "higherIsBetter": false
+      },
+      "groups": [
+        {
+          "group": "Intermittent androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": -7
+          }
+        },
+        {
+          "group": "Continuous androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": 2
+          }
+        }
+      ],
+      "difference": {
+        "value": -10,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -14,
+          "upper": -5
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.01
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "Table 2, Erectile dysfunction, 3-mo analysis",
+        "text": "Change from randomization | −7% | 2% | −10 percentage points (−14 to −5) | <0.001",
+        "tableHeader": "Outcome | Intermittent Therapy | Continuous Therapy | Difference, Intermittent-Continuous (95% CI) | P Value"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Our decision to include quality of life as a coprimary end point was based on the importance of improvements in quality of life even if they occur in the context of similar efficacy. The primary objective was to compare the two groups with respect to the effects of androgen-deprivation therapy on impotence, libido, and vitality and on physical functioning and mental health from randomization to 3 months. A P value of 0.01 was used for testing each of the five primary quality-of-life outcomes to control the overall type I error rate at 0.05."
+      }
+    },
+    {
+      "cohort": "p147-swog-qol",
+      "population": "SWOG 9346 respondents with a paired assessment for high libido",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "id": "p147-swog-libido",
+      "endpoint": "High libido change at three months",
+      "kind": "continuous-summary",
+      "analysis": "co-primary",
+      "analysisSet": "evaluable",
+      "measure": "Mean change from randomisation",
+      "measureUnit": "percentage points",
+      "timepoint": "Three months",
+      "timeOrigin": "randomization",
+      "patientReported": {
+        "instrument": "SWOG quality-of-life questionnaire",
+        "domain": "High libido",
+        "higherIsBetter": true
+      },
+      "groups": [
+        {
+          "group": "Intermittent androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": 16
+          }
+        },
+        {
+          "group": "Continuous androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": -2
+          }
+        }
+      ],
+      "difference": {
+        "value": 18,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1,
+          "upper": 36
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.01
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "Table 2, High libido, 3-mo analysis",
+        "text": "Change from randomization | 16% | −2% | 18 percentage points (1 to 36) | 0.04",
+        "tableHeader": "Outcome | Intermittent Therapy | Continuous Therapy | Difference, Intermittent-Continuous (95% CI) | P Value"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Our decision to include quality of life as a coprimary end point was based on the importance of improvements in quality of life even if they occur in the context of similar efficacy. The primary objective was to compare the two groups with respect to the effects of androgen-deprivation therapy on impotence, libido, and vitality and on physical functioning and mental health from randomization to 3 months. A P value of 0.01 was used for testing each of the five primary quality-of-life outcomes to control the overall type I error rate at 0.05."
+      }
+    },
+    {
+      "cohort": "p147-swog-qol",
+      "population": "SWOG 9346 respondents with a paired assessment for vitality",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "id": "p147-swog-vitality",
+      "endpoint": "Vitality change at three months",
+      "kind": "continuous-summary",
+      "analysis": "co-primary",
+      "analysisSet": "evaluable",
+      "measure": "Mean change from randomisation",
+      "measureUnit": "points",
+      "timepoint": "Three months",
+      "timeOrigin": "randomization",
+      "patientReported": {
+        "instrument": "SWOG quality-of-life questionnaire",
+        "domain": "Vitality",
+        "higherIsBetter": true
+      },
+      "groups": [
+        {
+          "group": "Intermittent androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": -0.11
+          }
+        },
+        {
+          "group": "Continuous androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": -1.42
+          }
+        }
+      ],
+      "difference": {
+        "value": 1.32,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -0.83,
+          "upper": 3.46
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.23,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.01
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "Table 2, Vitality, 3-mo analysis",
+        "text": "Change from randomization | −0.11 | −1.42 | 1.32 (−0.83 to 3.46) | 0.23",
+        "tableHeader": "Outcome | Intermittent Therapy | Continuous Therapy | Difference, Intermittent-Continuous (95% CI) | P Value"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Our decision to include quality of life as a coprimary end point was based on the importance of improvements in quality of life even if they occur in the context of similar efficacy. The primary objective was to compare the two groups with respect to the effects of androgen-deprivation therapy on impotence, libido, and vitality and on physical functioning and mental health from randomization to 3 months. A P value of 0.01 was used for testing each of the five primary quality-of-life outcomes to control the overall type I error rate at 0.05."
+      }
+    },
+    {
+      "cohort": "p147-swog-qol",
+      "population": "SWOG 9346 respondents with a paired assessment for mental health",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "id": "p147-swog-mental",
+      "endpoint": "Mental health change at three months",
+      "kind": "continuous-summary",
+      "analysis": "co-primary",
+      "analysisSet": "evaluable",
+      "measure": "Mean change from randomisation",
+      "measureUnit": "points",
+      "timepoint": "Three months",
+      "timeOrigin": "randomization",
+      "patientReported": {
+        "instrument": "SWOG quality-of-life questionnaire",
+        "domain": "Mental health",
+        "higherIsBetter": true
+      },
+      "groups": [
+        {
+          "group": "Intermittent androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": 1.92
+          }
+        },
+        {
+          "group": "Continuous androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": -0.95
+          }
+        }
+      ],
+      "difference": {
+        "value": 2.88,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1,
+          "upper": 4.76
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.01
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "Table 2, Mental health, 3-mo analysis",
+        "text": "Change from randomization | 1.92 | −0.95 | 2.88 (1.00 to 4.76) | 0.003",
+        "tableHeader": "Outcome | Intermittent Therapy | Continuous Therapy | Difference, Intermittent-Continuous (95% CI) | P Value"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Our decision to include quality of life as a coprimary end point was based on the importance of improvements in quality of life even if they occur in the context of similar efficacy. The primary objective was to compare the two groups with respect to the effects of androgen-deprivation therapy on impotence, libido, and vitality and on physical functioning and mental health from randomization to 3 months. A P value of 0.01 was used for testing each of the five primary quality-of-life outcomes to control the overall type I error rate at 0.05."
+      }
+    },
+    {
+      "cohort": "p147-swog-qol",
+      "population": "SWOG 9346 respondents with a paired assessment for physical functioning",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "patient-reported",
+      "id": "p147-swog-physical",
+      "endpoint": "Physical functioning change at three months",
+      "kind": "continuous-summary",
+      "analysis": "co-primary",
+      "analysisSet": "evaluable",
+      "measure": "Mean change from randomisation",
+      "measureUnit": "points",
+      "timepoint": "Three months",
+      "timeOrigin": "randomization",
+      "patientReported": {
+        "instrument": "SWOG quality-of-life questionnaire",
+        "domain": "Physical functioning",
+        "higherIsBetter": true
+      },
+      "groups": [
+        {
+          "group": "Intermittent androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": 0.09
+          }
+        },
+        {
+          "group": "Continuous androgen deprivation",
+          "summary": {
+            "statistic": "mean",
+            "value": -1.74
+          }
+        }
+      ],
+      "difference": {
+        "value": 1.83,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -0.31,
+          "upper": 3.97
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.01
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3682658/",
+        "location": "Table 2, Physical functioning, 3-mo analysis",
+        "text": "Change from randomization | 0.09 | −1.74 | 1.83 (−0.31 to 3.97) | 0.09",
+        "tableHeader": "Outcome | Intermittent Therapy | Continuous Therapy | Difference, Intermittent-Continuous (95% CI) | P Value"
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "Our decision to include quality of life as a coprimary end point was based on the importance of improvements in quality of life even if they occur in the context of similar efficacy. The primary objective was to compare the two groups with respect to the effects of androgen-deprivation therapy on impotence, libido, and vitality and on physical functioning and mental health from randomization to 3 months. A P value of 0.01 was used for testing each of the five primary quality-of-life outcomes to control the overall type I error rate at 0.05."
+      }
+    }
+  ],
+  "28687377": [
+    {
+      "cohort": "p147-n107c",
+      "population": "N107C/CEC.3, adults with one resected brain metastasis and a surgical cavity under 5 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-n107c-cognition",
+      "endpoint": "Cognitive-deterioration-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Stereotactic radiosurgery to the cavity",
+      "referenceGroup": "Whole-brain radiotherapy",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.63
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Cognitive decline on at least one test, including presumed deterioration for early death or missing assessments under the protocol",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Log-rank",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "Median cognitive-deterioration-free survival was longer after SRS to the surgical cavity (3·7 months [95% CI 3·45–5·06]) than after WBRT (3·0 months [2·86–3·25]; HR 0·47 [95% CI 0·35–0·63], p<0·0001; figure 2)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "We defined overall survival as the time from randomisation to death from any cause and cognitive-deterioration-free survival as the time from randomisation to a drop of greater than 1 SD from baseline in at least one of the six cognitive tests (all tests are standardised on the basis of published norms). For cognitive-deterioration-free survival, patients who died before 6 months or were alive and did not complete all the neurocognitive tests were judged as having cognitive deterioration at the time of death or at the time they missed their first cognitive evaluation (if there were no subsequent cognitive evaluations)."
+      }
+    },
+    {
+      "cohort": "p147-n107c",
+      "population": "N107C/CEC.3, adults with one resected brain metastasis and a surgical cavity under 5 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-n107c-cognition-median",
+      "endpoint": "Cognitive-deterioration-free survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery to the cavity",
+          "median": 3.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.45,
+            "upper": 5.06
+          }
+        },
+        {
+          "group": "Whole-brain radiotherapy",
+          "median": 3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.86,
+            "upper": 3.25
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "Median cognitive-deterioration-free survival was longer after SRS to the surgical cavity (3·7 months [95% CI 3·45–5·06]) than after WBRT (3·0 months [2·86–3·25]; HR 0·47 [95% CI 0·35–0·63], p<0·0001; figure 2)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "We defined overall survival as the time from randomisation to death from any cause and cognitive-deterioration-free survival as the time from randomisation to a drop of greater than 1 SD from baseline in at least one of the six cognitive tests (all tests are standardised on the basis of published norms). For cognitive-deterioration-free survival, patients who died before 6 months or were alive and did not complete all the neurocognitive tests were judged as having cognitive deterioration at the time of death or at the time they missed their first cognitive evaluation (if there were no subsequent cognitive evaluations)."
+      }
+    },
+    {
+      "cohort": "p147-n107c",
+      "population": "N107C/CEC.3, adults with one resected brain metastasis and a surgical cavity under 5 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-n107c-os",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Stereotactic radiosurgery to the cavity",
+      "referenceGroup": "Whole-brain radiotherapy",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.76,
+        "upper": 1.5
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 11.1,
+        "unit": "months"
+      },
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.7,
+        "relation": "equal",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "After 69 deaths in the SRS group and 67 deaths in the WBRT group, median overall survival was 12·2 months (95% CI 9·7–16·0) versus 11·6 months (9·9–18·0; HR 1·07 [95% CI 0·76–1·50]; p=0·70; figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median follow-up was 11·1 months (IQR 5·1–18·0) for all patients and 22·6 months (13·8–34·6) for patients who had not died."
+      }
+    },
+    {
+      "cohort": "p147-n107c",
+      "population": "N107C/CEC.3, adults with one resected brain metastasis and a surgical cavity under 5 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-n107c-os-median",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery to the cavity",
+          "median": 12.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.7,
+            "upper": 16
+          }
+        },
+        {
+          "group": "Whole-brain radiotherapy",
+          "median": 11.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.9,
+            "upper": 18
+          }
+        }
+      ],
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "After 69 deaths in the SRS group and 67 deaths in the WBRT group, median overall survival was 12·2 months (95% CI 9·7–16·0) versus 11·6 months (9·9–18·0; HR 1·07 [95% CI 0·76–1·50]; p=0·70; figure 3)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The co-primary endpoints were overall survival and cognitive-deterioration-free survival. We defined overall survival as the time from randomisation to death from any cause and cognitive-deterioration-free survival as the time from randomisation to a drop of greater than 1 SD from baseline in at least one of the six cognitive tests (all tests are standardised on the basis of published norms)."
+      }
+    },
+    {
+      "cohort": "p147-n107c",
+      "population": "N107C/CEC.3, adults with one resected brain metastasis and a surgical cavity under 5 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-n107c-intracranial",
+      "endpoint": "Time to intracranial tumour progression",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Stereotactic radiosurgery to the cavity",
+      "referenceGroup": "Whole-brain radiotherapy",
+      "estimate": 2.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.62,
+        "upper": 3.72
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Intracranial progression from randomisation with death as a competing risk",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "SRS was associated with a shorter time to intracranial tumour progression than was WBRT (median 6·4 months [95% CI 5·16–8·90], 66 events vs 27·5 months [14·85–not reached], 34 events; HR 2·45 [95% CI 1·62–3·72]; p<0·0001; appendix p 6)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "We analysed time until intracranial progression (including surgical bed recurrence, local recurrence, development of leptomeningeal disease, and distant brain failure) using competing risks with death counted as a competing risk.21,22"
+      }
+    },
+    {
+      "cohort": "p147-n107c-tested",
+      "population": "N107C participants with cognitive evaluations at six months",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-n107c-decline",
+      "endpoint": "Cognitive deterioration at six months",
+      "kind": "observed-proportion",
+      "assessment": "Six months",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery to the cavity",
+          "numerator": 28,
+          "denominator": 54
+        },
+        {
+          "group": "Whole-brain radiotherapy",
+          "numerator": 41,
+          "denominator": 48
+        }
+      ],
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.00031,
+        "relation": "equal"
+      },
+      "difference": {
+        "percentagePoints": -33.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -45.3,
+          "upper": -21.8
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "At 6 months, for patients with a cognitive evaluation, cognitive deterioration was less frequent in the SRS group than in the WBRT group (28 [52%] of 54 patients vs 41 [85%] of 48 patients, difference −33·6% [95% CI −45·3 to −21·8], p=0·00031) and was documented for all cognitive domains evaluated (table 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "66 (77%) of 86 patients in the SRS group and 60 (77%) of 78 patients in the WBRT group completed cognitive testing at 3 months, and 54 (77%) of 70 patients in the SRS group and 48 (75%) of 64 patients in the WBRT group did so at 6 months, including only patients that were alive at the timepoint and who had the baseline cognitive evaluation."
+      }
+    },
+    {
+      "cohort": "p147-n107c-long",
+      "population": "N107C long-term survivors with cognitive assessments at twelve months",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p147-n107c-long",
+      "endpoint": "Cognitive deterioration at twelve months among long-term survivors",
+      "kind": "observed-proportion",
+      "assessment": "Twelve months",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery to the cavity",
+          "numerator": 15,
+          "denominator": 25
+        },
+        {
+          "group": "Whole-brain radiotherapy",
+          "numerator": 21,
+          "denominator": 23
+        }
+      ],
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Survivors with cognitive evaluation at or beyond twelve months",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0188,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "There were 54 (28%) long-term survivors (patients who had a cognitive evaluation 12 or more months from time of randomisation) out of 194 patients enrolled in our study (27 assigned to SRS and 27 assigned to WBRT). In these patients, cognitive deterioration was less frequent after SRS than after WBRT (ten [37%] of 27 patients in the SRS group vs 24 [89%] of 27 patients in the WBRT group who had assessments at 3 months, p=0·00016; 12 [46%] of 26 vs 23 [88%] of 26 at 6 months, p=0·0025; 12 [48%] of 25 vs 21 [81%] of 26 at 9 months, p=0·020; and 15 [60%] of 25 vs 21 [91%] of 23 at 12 months, p=0·0188)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "To assess long-term cognitive status, we did a subset analysis for long-term survivors (defined as a patient who had a cognitive evaluation 12 or more months from time of randomisation).5"
+      }
+    },
+    {
+      "cohort": "p147-n107c-safe",
+      "population": "N107C treated patients with at least one adverse event evaluation",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "id": "p147-n107c-severe",
+      "endpoint": "Grade 3 or worse toxic effects regardless of attribution",
+      "kind": "observed-proportion",
+      "assessment": "During trial follow-up",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery to the cavity",
+          "numerator": 36,
+          "denominator": 93
+        },
+        {
+          "group": "Whole-brain radiotherapy",
+          "numerator": 37,
+          "denominator": 92
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "93 patients in the SRS group and 92 patients in the WBRT group were evaluable for treatment toxic effects. 220 individual toxicities of any grade (irrespective of attribution) were reported by patients receiving SRS (71 [76%] patients reported at least one toxicity), compared with 362 individual toxicities reported by patients receiving WBRT (79 [86%] patients reported at least one toxicity). Of these, grade 3 or worse toxic effects were reported in 36 (39%) patients in the SRS group and 37 (40%) patients in the WBRT group (table 3)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "The safety population was defined as all patients that began treatment and had at least one adverse event evaluation."
+      }
+    },
+    {
+      "cohort": "p147-n107c-safe",
+      "population": "N107C treated patients with at least one adverse event evaluation",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "id": "p147-n107c-related",
+      "endpoint": "Grade 3 or worse toxic effects at least possibly related to treatment",
+      "kind": "observed-proportion",
+      "assessment": "During trial follow-up",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery to the cavity",
+          "numerator": 11,
+          "denominator": 93
+        },
+        {
+          "group": "Whole-brain radiotherapy",
+          "numerator": 17,
+          "denominator": 92
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5568757/",
+        "location": "Results",
+        "text": "Individual toxic effects of any grade that were at least possibly related to treatment were reported as 78 toxic effects by 47 (51%) of 93 patients in the SRS group compared with 199 toxic effects reported by 65 (71%) or 92 patients in the WBRT group. Grade 3 or worse toxic effects were reported by 11 (12%) patients in the SRS group compared with 17 (18%) patients in the WBRT group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "93 patients in the SRS group and 92 patients in the WBRT group were evaluable for treatment toxic effects."
+      }
+    }
+  ]
+}

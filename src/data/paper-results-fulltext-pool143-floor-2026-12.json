@@ -1,0 +1,1134 @@
+{
+  "26244877": [
+    {
+      "id": "p143-ch-os",
+      "cohort": "chaarted-itt",
+      "population": "CHAARTED participants with metastatic hormone-sensitive prostate cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "ADT plus docetaxel",
+          "median": 57.6
+        },
+        {
+          "group": "ADT alone",
+          "median": 44
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 28.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Results",
+        "text": "The median overall survival was 13.6 months longer with the addition to ADT of early docetax-el than with ADT alone (57.6 months vs. 44.0 months; hazard ratio for death in the combination group, 0.61; 95% confidence interval [CI], 0.47 to 0.80; P<0.001) (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "This report represents data with a cutoff date for survival of December 23, 2013; the median follow-up was 28.9 months, with 136 deaths in the ADT-alone group and 101 deaths in the combination group."
+      }
+    },
+    {
+      "id": "p143-ch-deaths",
+      "cohort": "chaarted-itt",
+      "population": "CHAARTED participants with metastatic hormone-sensitive prostate cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Deaths from prostate cancer",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "ADT plus docetaxel",
+          "events": 85
+        },
+        {
+          "group": "ADT alone",
+          "events": 114
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Results",
+        "text": "There were 85 prostate-cancer deaths in the combination group and 114 prostate-cancer deaths in the ADT-alone group (Table S1 in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "This report represents data with a cutoff date for survival of December 23, 2013; the median follow-up was 28.9 months, with 136 deaths in the ADT-alone group and 101 deaths in the combination group."
+      }
+    },
+    {
+      "id": "p143-ch-high",
+      "cohort": "chaarted-high-volume",
+      "population": "CHAARTED participants with high-volume metastatic hormone-sensitive disease",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "ADT plus docetaxel",
+          "median": 49.2
+        },
+        {
+          "group": "ADT alone",
+          "median": 32.2
+        }
+      ],
+      "subgroup": {
+        "definition": "High-volume disease at entry",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Results",
+        "text": "The benefit at the last analysis was more apparent in the subgroup with high-volume disease than in the overall study population (Fig. 1B), with a median overall survival that was 17.0 months longer in the combination group than in the ADT-alone group (49.2 months vs. 32.2 months; hazard ratio for death, 0.60; 95% CI, 0.45 to 0.81; P<0.001)."
+      },
+      "context": {
+        "location": "Methods, Randomization",
+        "text": "Patients were also stratified according to the duration of prior adjuvant ADT (<12 months vs. ≥12 months) and the extent of metastases (high volume [defined as the presence of visceral metastases or ≥4 bone lesions with ≥1 beyond the vertebral bodies and pelvis] vs. low volume)."
+      }
+    },
+    {
+      "id": "p143-ch-low",
+      "cohort": "chaarted-low-volume",
+      "population": "CHAARTED participants with low-volume metastatic hormone-sensitive disease",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "ADT plus docetaxel",
+          "median": "not-reached"
+        },
+        {
+          "group": "ADT alone",
+          "median": "not-reached"
+        }
+      ],
+      "subgroup": {
+        "definition": "Low-volume disease at entry",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Results",
+        "text": "The median survival at the time of the analysis had not been reached in the subgroup with low-volume disease in either study group (Fig. 1C)."
+      },
+      "context": {
+        "location": "Methods, Randomization",
+        "text": "Patients were also stratified according to the duration of prior adjuvant ADT (<12 months vs. ≥12 months) and the extent of metastases (high volume [defined as the presence of visceral metastases or ≥4 bone lesions with ≥1 beyond the vertebral bodies and pelvis] vs. low volume)."
+      }
+    },
+    {
+      "id": "p143-ch-volume",
+      "cohort": "chaarted-itt",
+      "population": "CHAARTED participants with metastatic hormone-sensitive prostate cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "effect-modification-claim",
+      "contrast": "ADT plus docetaxel versus ADT alone",
+      "modifier": "Extent of metastases",
+      "strata": [
+        "High-volume disease",
+        "Overall trial population"
+      ],
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Results",
+        "text": "The benefit at the last analysis was more apparent in the subgroup with high-volume disease than in the overall study population (Fig. 1B), with a median overall survival that was 17.0 months longer in the combination group than in the ADT-alone group (49.2 months vs. 32.2 months; hazard ratio for death, 0.60; 95% CI, 0.45 to 0.81; P<0.001)."
+      },
+      "context": {
+        "location": "Methods, Randomization",
+        "text": "Patients were also stratified according to the duration of prior adjuvant ADT (<12 months vs. ≥12 months) and the extent of metastases (high volume [defined as the presence of visceral metastases or ≥4 bone lesions with ≥1 beyond the vertebral bodies and pelvis] vs. low volume)."
+      }
+    },
+    {
+      "id": "p143-ch-progression",
+      "cohort": "chaarted-itt",
+      "population": "CHAARTED participants with metastatic hormone-sensitive prostate cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Time to clinical progression",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "ADT plus docetaxel",
+          "median": 33
+        },
+        {
+          "group": "ADT alone",
+          "median": 19.8
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Results",
+        "text": "The median time to clinical progression was 33.0 months with combination therapy, as compared with 19.8 months with ADT alone (hazard ratio, 0.61; 95% CI, 0.50 to 0.75; P<0.001) (Table 2, and Fig. S2B in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "Methods, Monitoring of toxic effects and efficacy",
+        "text": "All time-to-event end points were determined from the time of randomization. Overall survival was defined as the time until death from any cause. The time to castration-resistant prostate cancer was defined as the time until documented clinical or serologic progression with a testosterone level of less than 50 ng per deciliter (or source documentation of medical castration or surgical castration). The time to clinical progression was defined as the time until increasing symptoms of bone metastases; progression according to RECIST, version 1.0; or clinical deterioration due to cancer according to the investigator’s opinion."
+      }
+    },
+    {
+      "id": "p143-ch-progression-hr",
+      "cohort": "chaarted-itt",
+      "population": "CHAARTED participants with metastatic hormone-sensitive prostate cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Time to clinical progression",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "ADT plus docetaxel",
+      "referenceGroup": "ADT alone",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.75
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Results",
+        "text": "The median time to clinical progression was 33.0 months with combination therapy, as compared with 19.8 months with ADT alone (hazard ratio, 0.61; 95% CI, 0.50 to 0.75; P<0.001) (Table 2, and Fig. S2B in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "Methods, Monitoring of toxic effects and efficacy",
+        "text": "All time-to-event end points were determined from the time of randomization. Overall survival was defined as the time until death from any cause. The time to castration-resistant prostate cancer was defined as the time until documented clinical or serologic progression with a testosterone level of less than 50 ng per deciliter (or source documentation of medical castration or surgical castration). The time to clinical progression was defined as the time until increasing symptoms of bone metastases; progression according to RECIST, version 1.0; or clinical deterioration due to cancer according to the investigator’s opinion."
+      }
+    },
+    {
+      "id": "p143-ch-fever-3",
+      "cohort": "p143-ch-treated",
+      "population": "CHAARTED participants who received docetaxel and had follow-up data",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "endpoint": "Grade 3 febrile neutropenia",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "ADT plus docetaxel",
+          "numerator": 15,
+          "percent": 3.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Table 3",
+        "text": "Febrile neutropenia | 15 (3.8) | 9 (2.3) | 0"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Event | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p143-ch-fever-4",
+      "cohort": "p143-ch-treated",
+      "population": "CHAARTED participants who received docetaxel and had follow-up data",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "endpoint": "Grade 4 febrile neutropenia",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "ADT plus docetaxel",
+          "numerator": 9,
+          "percent": 2.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4562797/",
+        "location": "Table 3",
+        "text": "Febrile neutropenia | 15 (3.8) | 9 (2.3) | 0"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Event | Grade 3 | Grade 4 | Grade 5"
+      }
+    }
+  ],
+  "31157963": [
+    {
+      "id": "panc-polo-pfs-hr",
+      "cohort": "panc-polo",
+      "population": "POLO participants with germline BRCA-mutated metastatic pancreatic cancer without progression on first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Maintenance olaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.82
+      },
+      "hypothesisTest": {
+        "pValue": 0.004
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "The median progression-free survival was significantly longer in the olaparib group than in the placebo group (7.4 months vs. 3.8 months; hazard ratio for disease progression or death, 0.53; 95% confidence interval [CI], 0.35 to 0.82; P = 0.004), and from 6 months onward, the percentage of patients who were alive and free from disease progression was more than twice as high in the olaparib group as in the placebo group (Fig. 2A)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "The primary end point was progression-free survival, which was defined as the time from randomization until objective radiologic disease progression, as assessed by blinded independent central review according to modified RECIST, version 1.1, or death from any cause. Prespecified sensitivity analyses of progression-free survival were performed (see the Methods section in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p143-po-investigator",
+      "cohort": "panc-polo",
+      "population": "POLO participants with germline BRCA-mutated metastatic pancreatic cancer without progression on first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Maintenance olaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.78
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "The results of a prespecified sensitivity analysis of investigator-assessed progression-free survival, performed to evaluate for ascertainment bias, were consistent with those of the primary analysis (hazard ratio for disease progression or death, 0.51; 95% CI, 0.34 to 0.78) (Table S5 in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "The primary end point was progression-free survival, which was defined as the time from randomization until objective radiologic disease progression, as assessed by blinded independent central review according to modified RECIST, version 1.1, or death from any cause. Prespecified sensitivity analyses of progression-free survival were performed (see the Methods section in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p143-po-subgroups",
+      "cohort": "panc-polo",
+      "population": "POLO participants with germline BRCA-mutated metastatic pancreatic cancer without progression on first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Progression-free survival",
+      "kind": "effect-modification-claim",
+      "contrast": "Maintenance olaparib versus Placebo",
+      "modifier": "Best response to prior platinum chemotherapy",
+      "strata": [
+        "Response",
+        "Stable disease"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "Prespecified subgroup analyses of progression-free survival showed no evidence of differences with respect to the benefit of olaparib, including between the subgroup of patients who had had a response to previous platinum-based chemotherapy and those who had stable disease (Fig. 3)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "The primary end point was progression-free survival, which was defined as the time from randomization until objective radiologic disease progression, as assessed by blinded independent central review according to modified RECIST, version 1.1, or death from any cause. Prespecified sensitivity analyses of progression-free survival were performed (see the Methods section in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p143-po-os-hr",
+      "cohort": "panc-polo",
+      "population": "POLO participants with germline BRCA-mutated metastatic pancreatic cancer without progression on first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Maintenance olaparib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.46
+      },
+      "hypothesisTest": {
+        "pValue": 0.68
+      },
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": false,
+        "eventsPlanned": 106,
+        "note": "Data maturity of 46% at the planned interim analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "At the primary data cutoff date, 41 patients in the olaparib group and 30 patients in the placebo group had died. A planned interim analysis of overall survival that took place at a data maturity of 46% showed no evidence of a difference in overall survival between the groups (median, 18.9 months in the olaparib group and 18.1 months in the placebo group; hazard ratio for death, 0.91; 95% CI, 0.56 to 1.46; P = 0.68) (Fig. 2B). A primary analysis of overall survival was planned after 106 events (data maturity, 69%)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Data on efficacy were analyzed in the intention-to-treat population (all patients who underwent randomization). Data on safety were summarized in the safety population (patients who received ≥1 dose of a trial agent), and data on health-related quality of life were analyzed in all patients with a form on baseline health-related quality of life that could be evaluated (see the Methods section in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p143-po-os-median",
+      "cohort": "panc-polo",
+      "population": "POLO participants with germline BRCA-mutated metastatic pancreatic cancer without progression on first-line platinum chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Maintenance olaparib",
+          "median": 18.9
+        },
+        {
+          "group": "Placebo",
+          "median": 18.1
+        }
+      ],
+      "analysis": "interim",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": false,
+        "eventsPlanned": 106,
+        "note": "Data maturity of 46% at the planned interim analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "At the primary data cutoff date, 41 patients in the olaparib group and 30 patients in the placebo group had died. A planned interim analysis of overall survival that took place at a data maturity of 46% showed no evidence of a difference in overall survival between the groups (median, 18.9 months in the olaparib group and 18.1 months in the placebo group; hazard ratio for death, 0.91; 95% CI, 0.56 to 1.46; P = 0.68) (Fig. 2B). A primary analysis of overall survival was planned after 106 events (data maturity, 69%)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Data on efficacy were analyzed in the intention-to-treat population (all patients who underwent randomization). Data on safety were summarized in the safety population (patients who received ≥1 dose of a trial agent), and data on health-related quality of life were analyzed in all patients with a form on baseline health-related quality of life that could be evaluated (see the Methods section in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p143-po-response",
+      "cohort": "p143-po-measurable",
+      "population": "POLO participants with measurable disease at baseline",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Objective response by blinded independent central review",
+      "kind": "observed-proportion",
+      "assessment": "At the primary data cutoff",
+      "groups": [
+        {
+          "group": "Maintenance olaparib",
+          "numerator": 18,
+          "denominator": 78
+        },
+        {
+          "group": "Placebo",
+          "numerator": 6,
+          "denominator": 52
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "Among patients with measurable disease at baseline, the response rate as assessed by blinded independent central review was 23% in the olaparib group (18 of 78 patients) and 12% in the placebo group (6 of 52 patients) (odds ratio, 2.30; 95% CI, 0.89 to 6.76)."
+      },
+      "context": {
+        "location": "Methods, End points and assessments",
+        "text": "Secondary end points included the following: overall survival; second progression-free survival, defined as the time from randomization to second progression (investigator-assessed objective radiologic or symptomatic progression) or death; the objective response rate, assessed by blinded independent central review according to modified RECIST, version 1.1, in patients with data that could be evaluated; and the change in scores for global health-related quality of life (measured as the adjusted mean change from baseline)."
+      }
+    },
+    {
+      "id": "p143-po-serious",
+      "cohort": "p143-po-treated",
+      "population": "POLO participants who received at least one dose of trial treatment",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Serious adverse events",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "Maintenance olaparib",
+          "percent": 24
+        },
+        {
+          "group": "Placebo",
+          "percent": 15
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "Serious adverse events occurred in 24% of the patients who received olaparib and in 15% of the patients who received placebo."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Data on efficacy were analyzed in the intention-to-treat population (all patients who underwent randomization). Data on safety were summarized in the safety population (patients who received ≥1 dose of a trial agent), and data on health-related quality of life were analyzed in all patients with a form on baseline health-related quality of life that could be evaluated (see the Methods section in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p143-po-stop",
+      "cohort": "p143-po-treated",
+      "population": "POLO participants who received at least one dose of trial treatment",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Discontinuation due to adverse events",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "Maintenance olaparib",
+          "percent": 5
+        },
+        {
+          "group": "Placebo",
+          "percent": 2
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6810605/",
+        "location": "Results",
+        "text": "Adverse events led to discontinuation of the trial agent in 5% of the patients who received olaparib and in 2% of the patients who received placebo (Table S8 in the Supplementary Appendix); adverse events were usually managed by dose interruption or reduction."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Data on efficacy were analyzed in the intention-to-treat population (all patients who underwent randomization). Data on safety were summarized in the safety population (patients who received ≥1 dose of a trial agent), and data on health-related quality of life were analyzed in all patients with a form on baseline health-related quality of life that could be evaluated (see the Methods section in the Supplementary Appendix)."
+      }
+    }
+  ],
+  "34161051": [
+    {
+      "id": "p143-vi-os",
+      "cohort": "vision-itt",
+      "population": "VISION participants with PSMA-positive metastatic castration-resistant prostate cancer after androgen receptor pathway inhibition and taxane chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617 plus standard care",
+          "median": 15.3
+        },
+        {
+          "group": "Standard care alone",
+          "median": 11.3
+        }
+      ],
+      "analysis": "co-primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Results",
+        "text": "The median overall survival among all 831 patients who had undergone randomization was 15.3 months in the 177Lu-PSMA-617 group, as compared with 11.3 months in the control group (hazard ratio for death, 0.62; 95% CI, 0.52 to 0.74; P<0.001 [significance level, 0.05]) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The data-cutoff date for the final analyses was January 27, 2021. The median follow-up was 20.9 months."
+      }
+    },
+    {
+      "id": "p143-vi-consistency",
+      "cohort": "vision-itt",
+      "population": "VISION participants with PSMA-positive metastatic castration-resistant prostate cancer after androgen receptor pathway inhibition and taxane chemotherapy",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "effect-modification-claim",
+      "contrast": "177Lu-PSMA-617 plus standard care versus Standard care alone",
+      "modifier": "Inclusion in the imaging analysis set",
+      "strata": [
+        "All randomised patients",
+        "Patients randomised after enhanced site education"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Results",
+        "text": "The results regarding overall survival were similar in a prespecified supplementary analysis involving the 581 patients who were in the analysis set for imaging-based progression-free survival (hazard ratio for death, 0.63; 95% CI, 0.51 to 0.79) (Fig. S3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median overall survival among all 831 patients who had undergone randomization was 15.3 months in the 177Lu-PSMA-617 group, as compared with 11.3 months in the control group (hazard ratio for death, 0.62; 95% CI, 0.52 to 0.74; P<0.001 [significance level, 0.05]) (Fig. 2B)."
+      }
+    },
+    {
+      "id": "p143-vi-subset",
+      "cohort": "vision-events-rpfs-cohort",
+      "population": "VISION patients randomised on or after implementation of enhanced trial-site education",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "177Lu-PSMA-617 plus standard care",
+      "referenceGroup": "Standard care alone",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.79
+      },
+      "subgroup": {
+        "definition": "Randomised on or after implementation of enhanced trial-site education",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Results",
+        "text": "The results regarding overall survival were similar in a prespecified supplementary analysis involving the 581 patients who were in the analysis set for imaging-based progression-free survival (hazard ratio for death, 0.63; 95% CI, 0.51 to 0.79) (Fig. S3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these 831 patients, 581 were randomly assigned to the 177Lu-PSMA-617 group (385 patients) or the control group (196) after the enhanced trial-site education measures were implemented (on or after March 5, 2019)."
+      }
+    },
+    {
+      "id": "p143-vi-rpfs",
+      "cohort": "vision-events-rpfs-cohort",
+      "population": "VISION patients randomised on or after implementation of enhanced trial-site education",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Imaging-based progression-free survival",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617 plus standard care",
+          "median": 8.7
+        },
+        {
+          "group": "Standard care alone",
+          "median": 3.4
+        }
+      ],
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Results",
+        "text": "Among the 581 patients in the analysis set, the median imaging-based progression-free survival was 8.7 months in the 177Lu-PSMA-617 group, as compared with 3.4 months in the control group (hazard ratio for progression or death, 0.40; 99.2% confidence interval [CI], 0.29 to 0.57; P<0.001 [significance level, 0.008]) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Methods, End points",
+        "text": "Imaging-based progression-free survival and overall survival were alternate primary end points, which meant that the trial would be deemed to be positive if the results with respect to either or both of these primary end points were significant at the allocated significance level (alpha) with the use of the stratified log-rank test (see below). Imaging-based progression-free survival was defined as the time from randomization to independently centrally reviewed disease progression (defined according to the Prostate Cancer Clinical Trials Working Group 3 criteria29) or death. Overall survival was defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "id": "p143-vi-skeletal-median",
+      "cohort": "vision-events-rpfs-cohort",
+      "population": "VISION patients randomised on or after implementation of enhanced trial-site education",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Time to first symptomatic skeletal event or death",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617 plus standard care",
+          "median": 11.5
+        },
+        {
+          "group": "Standard care alone",
+          "median": 6.8
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Results",
+        "text": "Among the 581 patients in the analysis set, the median time to the first symptomatic skeletal event or death was 11.5 months in the 177Lu-PSMA-617 group, as compared with 6.8 months in the control group (hazard ratio, 0.50; 95% CI, 0.40 to 0.62; P<0.001 [significance level, 0.05]) (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these 831 patients, 581 were randomly assigned to the 177Lu-PSMA-617 group (385 patients) or the control group (196) after the enhanced trial-site education measures were implemented (on or after March 5, 2019)."
+      }
+    },
+    {
+      "id": "p143-vi-skeletal-hr",
+      "cohort": "vision-events-rpfs-cohort",
+      "population": "VISION patients randomised on or after implementation of enhanced trial-site education",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Time to first symptomatic skeletal event or death",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "177Lu-PSMA-617 plus standard care",
+      "referenceGroup": "Standard care alone",
+      "estimate": 0.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.62
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Results",
+        "text": "Among the 581 patients in the analysis set, the median time to the first symptomatic skeletal event or death was 11.5 months in the 177Lu-PSMA-617 group, as compared with 6.8 months in the control group (hazard ratio, 0.50; 95% CI, 0.40 to 0.62; P<0.001 [significance level, 0.05]) (Fig. 2C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these 831 patients, 581 were randomly assigned to the 177Lu-PSMA-617 group (385 patients) or the control group (196) after the enhanced trial-site education measures were implemented (on or after March 5, 2019)."
+      }
+    },
+    {
+      "id": "p143-vi-anaemia",
+      "cohort": "p143-vi-treated",
+      "population": "VISION safety analysis by treatment received",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Grade 3 or higher anemia",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617 plus standard care",
+          "percent": 12.9
+        },
+        {
+          "group": "Standard care alone",
+          "percent": 4.9
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Table 2",
+        "text": "Anemia | 168 (31.8) | 68 (12.9) | 27 (13.2) | 10 (4.9)",
+        "tableHeader": "Event | 177Lu-PSMA-617 plus Standard Care(N = 529) | Standard Care Alone(N = 205)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | All Grades | Grade ≥3 | All Grades | Grade ≥3"
+      }
+    },
+    {
+      "id": "p143-vi-platelets",
+      "cohort": "p143-vi-treated",
+      "population": "VISION safety analysis by treatment received",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Grade 3 or higher thrombocytopenia",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617 plus standard care",
+          "percent": 7.9
+        },
+        {
+          "group": "Standard care alone",
+          "percent": 1.0
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Table 2",
+        "text": "Thrombocytopenia | 91 (17.2) | 42 (7.9) | 9 (4.4) | 2 (1.0)",
+        "tableHeader": "Event | 177Lu-PSMA-617 plus Standard Care(N = 529) | Standard Care Alone(N = 205)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | All Grades | Grade ≥3 | All Grades | Grade ≥3"
+      }
+    },
+    {
+      "id": "p143-vi-fatigue",
+      "cohort": "p143-vi-treated",
+      "population": "VISION safety analysis by treatment received",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Grade 3 or higher fatigue",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617 plus standard care",
+          "percent": 5.9
+        },
+        {
+          "group": "Standard care alone",
+          "percent": 1.5
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8446332/",
+        "location": "Table 2",
+        "text": "Fatigue | 228 (43.1) | 31 (5.9) | 47 (22.9) | 3 (1.5)",
+        "tableHeader": "Event | 177Lu-PSMA-617 plus Standard Care(N = 529) | Standard Care Alone(N = 205)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": " | All Grades | Grade ≥3 | All Grades | Grade ≥3"
+      }
+    }
+  ],
+  "35179323": [
+    {
+      "id": "p143-ar-os",
+      "cohort": "p143-ar-full",
+      "population": "ARASENS full analysis set with metastatic hormone-sensitive prostate cancer on ADT and docetaxel",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Darolutamide plus ADT and docetaxel",
+          "percent": 62.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 58.7,
+            "upper": 66.7
+          }
+        },
+        {
+          "group": "Placebo plus ADT and docetaxel",
+          "percent": 50.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46.3,
+            "upper": 54.6
+          }
+        }
+      ],
+      "maturity": {
+        "eventsObserved": 533
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "The overall survival at 4 years was 62.7% (95% CI, 58.7 to 66.7) in the darolutamide group and 50.4% (95% CI, 46.3 to 54.6) in the placebo group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The primary analysis of overall survival was performed after 533 patients had died (229 patients in the darolutamide group and 304 patients in the placebo group)."
+      }
+    },
+    {
+      "id": "p143-ar-deaths",
+      "cohort": "p143-ar-full",
+      "population": "ARASENS full analysis set with metastatic hormone-sensitive prostate cancer on ADT and docetaxel",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Deaths from any cause",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Darolutamide plus ADT and docetaxel",
+          "events": 229
+        },
+        {
+          "group": "Placebo plus ADT and docetaxel",
+          "events": 304
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "The primary analysis of overall survival was performed after 533 patients had died (229 patients in the darolutamide group and 304 patients in the placebo group)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 1305 patients (651 in the darolutamide group and 654 in the placebo group) were included in the full analysis set, and 1302 patients (652 in the darolutamide group and 650 in the placebo group) were included in the safety analysis set."
+      }
+    },
+    {
+      "id": "p143-ar-subgroups",
+      "cohort": "p143-ar-full",
+      "population": "ARASENS full analysis set with metastatic hormone-sensitive prostate cancer on ADT and docetaxel",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Overall survival",
+      "kind": "effect-modification-claim",
+      "contrast": "Darolutamide plus ADT and docetaxel versus Placebo plus ADT and docetaxel",
+      "modifier": "Prespecified subgroup membership",
+      "strata": [
+        "Full analysis set",
+        "Most prespecified subgroups, not individually identified in the text"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figures S2 and S3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "The treatment effect of darolutamide with respect to overall survival was favorable across most subgroups (Figs. S2 and S3)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "For subgroup analyses, intervals were not adjusted for multiplicity and cannot be used to infer effects. Descriptive statistics were used to summarize baseline characteristics in the full analysis set, and safety end points were assessed in the safety analysis set (i.e., all the patients who received at least one dose of darolutamide or placebo and were assessed in accordance with the treatment that they actually received). For the primary efficacy end point, subgroup analyses were prespecified to assess the consistency of treatment effect."
+      }
+    },
+    {
+      "id": "p143-ar-skeletal",
+      "cohort": "p143-ar-full",
+      "population": "ARASENS full analysis set with metastatic hormone-sensitive prostate cancer on ADT and docetaxel",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Symptomatic skeletal event-free survival",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Darolutamide plus ADT and docetaxel",
+      "referenceGroup": "Placebo plus ADT and docetaxel",
+      "estimate": 0.61,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.72
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "The time to pain progression was also significantly longer in the darolutamide group (hazard ratio, 0.79; 95% CI, 0.66 to 0.95; P=0.01), as were symptomatic skeletal event–free survival (hazard ratio, 0.61; 95% CI, 0.52 to 0.72; P<0.001) and the time to a first symptomatic skeletal event (hazard ratio, 0.71; 95% CI, 0.54 to 0.94; P=0.02)."
+      },
+      "context": {
+        "location": "Methods, End points",
+        "text": "The primary end point was overall survival, which was defined as the time from randomization until death from any cause. The secondary end points were time to castration-resistant prostate cancer, time to pain progression, symptomatic skeletal event–free survival, time to a first symptomatic skeletal event, time to initiation of subsequent systemic antineoplastic therapy, time to worsening of disease-related physical symptoms, time to initiation of opioid treatment for 7 or more consecutive days, and safety. Definitions of the secondary efficacy end points are provided in the Supplementary Appendix."
+      }
+    },
+    {
+      "id": "p143-ar-serious",
+      "cohort": "p143-ar-treated",
+      "population": "ARASENS participants who received darolutamide or placebo grouped by treatment received",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Serious adverse events",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "Darolutamide plus ADT and docetaxel",
+          "percent": 44.8
+        },
+        {
+          "group": "Placebo plus ADT and docetaxel",
+          "percent": 42.3
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "Serious adverse events occurred in 44.8% of the patients in the darolutamide group and in 42.3% of those in the placebo group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 1305 patients (651 in the darolutamide group and 654 in the placebo group) were included in the full analysis set, and 1302 patients (652 in the darolutamide group and 650 in the placebo group) were included in the safety analysis set."
+      }
+    },
+    {
+      "id": "p143-ar-stop",
+      "cohort": "p143-ar-treated",
+      "population": "ARASENS participants who received darolutamide or placebo grouped by treatment received",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Discontinuation due to adverse events",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "Darolutamide plus ADT and docetaxel",
+          "percent": 13.5
+        },
+        {
+          "group": "Placebo plus ADT and docetaxel",
+          "percent": 10.6
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "Few patients discontinued darolutamide or placebo as a result of adverse events (13.5% of the patients in the darolutamide group and 10.6% of those in the placebo group)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 1305 patients (651 in the darolutamide group and 654 in the placebo group) were included in the full analysis set, and 1302 patients (652 in the darolutamide group and 650 in the placebo group) were included in the safety analysis set."
+      }
+    },
+    {
+      "id": "p143-ar-fatal",
+      "cohort": "p143-ar-treated",
+      "population": "ARASENS participants who received darolutamide or placebo grouped by treatment received",
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "endpoint": "Death due to adverse events",
+      "kind": "reported-percentage",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "Darolutamide plus ADT and docetaxel",
+          "percent": 4.1
+        },
+        {
+          "group": "Placebo plus ADT and docetaxel",
+          "percent": 4.0
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "The frequency of death due to adverse events was low and similar in the two groups (27 of 652 patients in the darolutamide group [4.1%] and 26 of 650 patients in the placebo group [4.0%]) (Table S4)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 1305 patients (651 in the darolutamide group and 654 in the placebo group) were included in the full analysis set, and 1302 patients (652 in the darolutamide group and 650 in the placebo group) were included in the safety analysis set."
+      }
+    },
+    {
+      "id": "p143-ar-docetaxel",
+      "cohort": "p143-ar-treated",
+      "population": "ARASENS safety analysis by treatment received",
+      "groupBasis": "received-treatment",
+      "endpointType": "clinical",
+      "endpoint": "Completion of six cycles of docetaxel",
+      "kind": "observed-proportion",
+      "assessment": "During trial treatment",
+      "groups": [
+        {
+          "group": "Darolutamide plus ADT and docetaxel",
+          "numerator": 571,
+          "denominator": 652
+        },
+        {
+          "group": "Placebo plus ADT and docetaxel",
+          "numerator": 556,
+          "denominator": 650
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9844551/",
+        "location": "Results",
+        "text": "Six cycles of docetaxel were completed in 571 of 652 patients (87.6%) in the darolutamide group and in 556 of 650 patients (85.5%) in the placebo group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of these patients, 1305 patients (651 in the darolutamide group and 654 in the placebo group) were included in the full analysis set, and 1302 patients (652 in the darolutamide group and 650 in the placebo group) were included in the safety analysis set."
+      },
+      "analysisSet": "safety"
+    }
+  ]
+}

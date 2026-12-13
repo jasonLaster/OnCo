@@ -1,0 +1,1175 @@
+{
+  "29658845": [
+    {
+      "id": "p152-cm-pfs",
+      "cohort": "p152-cm-high",
+      "population": "CheckMate 227 — Patients with at least 10 mutations per megabase assigned to nivolumab plus ipilimumab or chemotherapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "At least 10 mutations per megabase",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum doublet chemotherapy",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 97.5,
+        "lower": 0.41,
+        "upper": 0.81
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Log-rank"
+      },
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true,
+        "note": "Final progression-free survival analysis. The monitoring committee recommended continuing the trial for overall survival."
+      },
+      "endpointDefinition": "Time from randomisation to progression on blinded independent central review or death.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193684/",
+        "location": "Results",
+        "text": "Analysis of the coprimary end point in patients with a high tumor mutational burden (≥10 mutations per megabase) showed significantly longer progression-free survival with nivolumab plus ipilimumab than with chemotherapy; the 1-year progression-free survival rate was 42.6% versus 13.2%, and the median progression-free survival was 7.2 months (95% CI, 5.5 to 13.2) versus 5.5 months (95% CI, 4.4 to 5.8) (hazard ratio for disease progression or death, 0.58; 97.5% CI, 0.41 to 0.81; P<0.001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "This initial report is based on a final analysis of progression-free survival data from the patient population selected on the basis of tumor mutational burden (database lock, January 24, 2018). On the basis of an interim analysis for overall survival, the data and safety monitoring committee recommended that the trial continue. Therefore, overall survival data, including results for the overall survival coprimary end point, are not included in this report."
+      }
+    },
+    {
+      "id": "p152-cm-median",
+      "cohort": "p152-cm-high",
+      "population": "CheckMate 227 — Patients with at least 10 mutations per megabase assigned to nivolumab plus ipilimumab or chemotherapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "At least 10 mutations per megabase",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "median": 7.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": 13.2
+          },
+          "n": 139
+        },
+        {
+          "group": "Platinum doublet chemotherapy",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.4,
+            "upper": 5.8
+          },
+          "n": 160
+        }
+      ],
+      "analysis": "co-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193684/",
+        "location": "Results",
+        "text": "Analysis of the coprimary end point in patients with a high tumor mutational burden (≥10 mutations per megabase) showed significantly longer progression-free survival with nivolumab plus ipilimumab than with chemotherapy; the 1-year progression-free survival rate was 42.6% versus 13.2%, and the median progression-free survival was 7.2 months (95% CI, 5.5 to 13.2) versus 5.5 months (95% CI, 4.4 to 5.8) (hazard ratio for disease progression or death, 0.58; 97.5% CI, 0.41 to 0.81; P<0.001)"
+      },
+      "context": {
+        "location": "Results, tumour mutational burden",
+        "text": "Of the 1004 patients whose tumor mutational burden could be evaluated across all treatment groups, 444 (44.2%) had at least 10 mutations per megabase, including 139 patients assigned to nivolumab plus ipilimumab and 160 patients assigned to chemotherapy."
+      }
+    },
+    {
+      "id": "p152-cm-orr",
+      "cohort": "p152-cm-high",
+      "population": "CheckMate 227 — Patients with at least 10 mutations per megabase assigned to nivolumab plus ipilimumab or chemotherapy.",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "At least 10 mutations per megabase",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "At the progression-free survival analysis",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 45.3
+        },
+        {
+          "group": "Platinum doublet chemotherapy",
+          "percent": 26.9
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193684/",
+        "location": "Results",
+        "text": "The response rate was 45.3% with nivolumab plus ipilimumab and 26.9% with chemotherapy (Table 2)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Response rate, duration of response, and safety were exploratory end points."
+      }
+    },
+    {
+      "id": "p152-cm-pdl1",
+      "cohort": "p152-cm-high",
+      "population": "CheckMate 227 — Patients with at least 10 mutations per megabase assigned to nivolumab plus ipilimumab or chemotherapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "subgroup": {
+        "definition": "At least 10 mutations per megabase",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "kind": "effect-modification-claim",
+      "contrast": "Nivolumab plus ipilimumab versus Platinum doublet chemotherapy",
+      "modifier": "Tumour PD-L1 expression",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "At least 1%",
+        "Below 1%"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3A",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193684/",
+        "location": "Results",
+        "text": "Subgroup analysis among patients with a high tumor mutational burden according to PD-L1 status showed that progression-free survival was longer with nivolumab plus ipilimumab than with chemotherapy among patients with a PD-L1 expression level of at least 1% and those with a level of less than 1% (Fig. 3A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Part 1 of the CheckMate 227 trial had two coprimary end points. One coprimary end point was progression-free survival (assessed by blinded independent central review) with nivolumab plus ipilimumab versus chemotherapy in a patient population selected on the basis of tumor mutational burden. On the basis of previous findings,17 a prespecified cutoff for tumor mutational burden of at least 10 mutations per megabase was selected for preplanned analysis of the coprimary end point."
+      }
+    },
+    {
+      "id": "p152-cm-low-pfs",
+      "cohort": "p152-cm-low",
+      "population": "CheckMate 227 — Patients with fewer than 10 mutations per megabase assigned to nivolumab plus ipilimumab or chemotherapy.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Platinum doublet chemotherapy",
+      "estimate": 1.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.84,
+        "upper": 1.35
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Fewer than 10 mutations per megabase",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193684/",
+        "location": "Results",
+        "text": "Among patients with a low tumor mutational burden (<10 mutations per megabase), the median progression-free survival was 3.2 months (95% CI, 2.7 to 4.3) with nivolumab plus ipilimumab and 5.5 months (95% CI, 4.3 to 5.6) with chemotherapy. The between-group difference was not significant (hazard ratio for disease progression or death, 1.07; 95% CI, 0.84 to 1.35) (Fig. S4 in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Estimates of hazard ratios with corresponding two-sided 97.5% confidence intervals were computed for primary and secondary comparisons specified in the hierarchical hypothesis testing involving patients selected on the basis of tumor mutational burden (Table S1 in the Supplementary Appendix); for all other estimates, two-sided 95% confidence intervals were computed that should not be used to infer differences in treatment effects."
+      }
+    },
+    {
+      "id": "p152-cm-severe",
+      "cohort": "p152-cm-safe",
+      "population": "CheckMate 227 — Patients treated with nivolumab plus ipilimumab or chemotherapy regardless of tumour mutational burden.",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 31.2,
+          "numerator": 180
+        },
+        {
+          "group": "Platinum doublet chemotherapy",
+          "percent": 36.1,
+          "numerator": 206
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193684/",
+        "location": "Table 3",
+        "text": "Any event | 433 (75.2) | 180 (31.2) | 251 (64.2) | 74 (18.9) | 460 (80.7) | 206 (36.1)",
+        "tableHeader": "Event | Nivolumab plus Ipilimumab (N = 576) | Nivolumab (N = 391) | Chemotherapy (N = 57O)\n | Any Grade | Grade 3 or 4 | Any Grade | Grade 3 or 4 | Any Grade | Grade 3 or 4"
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "Safety summaries for nivolumab plus ipilimumab, nivolumab monotherapy, and chemotherapy in all treated patients are shown in Table 3. The rates of adverse events that were considered by the investigator to be treatment-related, including events of grade 3 or 4, were similar in the nivolumab-plus-ipilimumab group and the chemotherapy group."
+      }
+    },
+    {
+      "id": "p152-cm-stop",
+      "cohort": "p152-cm-safe",
+      "population": "CheckMate 227 — Patients treated with nivolumab plus ipilimumab or chemotherapy regardless of tumour mutational burden.",
+      "endpoint": "Treatment-related adverse events leading to discontinuation",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "analysis": "exploratory",
+      "kind": "reported-percentage",
+      "assessment": "During safety follow-up",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 17.4
+        },
+        {
+          "group": "Platinum doublet chemotherapy",
+          "percent": 8.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7193684/",
+        "location": "Results",
+        "text": "Treatment-related adverse events leading to discontinuation were more common with nivolumab plus ipilimumab than with chemotherapy (17.4% vs. 8.9%); however, patients continued to receive nivolumab plus ipilimumab longer than chemotherapy."
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "Safety summaries for nivolumab plus ipilimumab, nivolumab monotherapy, and chemotherapy in all treated patients are shown in Table 3."
+      }
+    }
+  ],
+  "31229240": [
+    {
+      "id": "p152-en-orr",
+      "cohort": "p152-en",
+      "population": "ENLIVEN — Adults with symptomatic advanced tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Objective response by RECIST 1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Week 25",
+      "groups": [
+        {
+          "group": "Pexidartinib",
+          "percent": 39
+        },
+        {
+          "group": "Placebo",
+          "percent": 0
+        }
+      ],
+      "difference": {
+        "percentagePoints": 39,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 27,
+          "upper": 52
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Fisher’s exact",
+        "prespecifiedAlpha": 0.025
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "Overall response rate (CR or PR) by RECIST at week 25 was 39% in the pexidartinib group versus 0% in the placebo group (95% CI for difference, 27–52%; p<0·0001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Primary and secondary efficacy endpoints were analyzed using a hierarchical procedure; details are in the appendix. The primary endpoint and other binary endpoints were analyzed using one-sided α=0·025 significance level by Fisher’s exact test. The two-sided 95% confidence interval (CI) for the difference between responder proportions in the treatment groups was calculated using the Wilson method."
+      },
+      "sourceConflict": {
+        "location": "Published abstract, Findings (Europe PMC MED/31229240)",
+        "text": "The proportion of patients who achieved overall response was higher for pexidartinib than placebo at week 25 by RECIST (24 [39%] of 61 vs none of 59; absolute difference 39% [95% CI 27-53]; p<0·0001).",
+        "note": "The indexed abstract gives 53% as the upper limit. The PMC manuscript results and Table 2 both give 52%."
+      }
+    },
+    {
+      "id": "p152-en-tvs",
+      "cohort": "p152-en",
+      "population": "ENLIVEN — Adults with symptomatic advanced tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Response by tumour volume score",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Week 25",
+      "groups": [
+        {
+          "group": "Pexidartinib",
+          "percent": 56
+        },
+        {
+          "group": "Placebo",
+          "percent": 0
+        }
+      ],
+      "difference": {
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 42,
+          "upper": 68
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Fisher’s exact",
+        "prespecifiedAlpha": 0.025
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "Overall response rate by TVS at week 25 was 56% with pexidartinib versus 0% with placebo (95% CI for difference, 42–68%; p<0·0001)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Primary and secondary efficacy endpoints were analyzed using a hierarchical procedure; details are in the appendix. The primary endpoint and other binary endpoints were analyzed using one-sided α=0·025 significance level by Fisher’s exact test. The two-sided 95% confidence interval (CI) for the difference between responder proportions in the treatment groups was calculated using the Wilson method."
+      }
+    },
+    {
+      "id": "p152-en-pain",
+      "cohort": "p152-en",
+      "population": "ENLIVEN — Adults with symptomatic advanced tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Pain response by Pain-30",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Week 25",
+      "groups": [
+        {
+          "group": "Pexidartinib",
+          "percent": 31
+        },
+        {
+          "group": "Placebo",
+          "percent": 15
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Fisher’s exact",
+        "prespecifiedAlpha": 0.025
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "The proportion of Pain-30 responders was higher with pexidartinib (31%; 95% CI 21–44%) than with placebo (15%; 95% CI 8–27%); however, the result did not reach statistical significance (one-sided p=0·032) (table 3)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary endpoint and other binary endpoints were analyzed using one-sided α=0·025 significance level by Fisher’s exact test. The two-sided 95% confidence interval (CI) for the difference between responder proportions in the treatment groups was calculated using the Wilson method. Stiffness rating was based on an NRS ranging from 0 (“no stiffness”) to 10 (“stiffness as bad as you can imagine”). Pain-30 responders were defined as patients who experienced a ≥30% decrease in mean BPI worst pain NRS item and did not experience a ≥30% increase in narcotic analgesic use over a 7-day period at the end of part 1 compared with baseline."
+      }
+    },
+    {
+      "id": "p152-en-dor",
+      "cohort": "p152-en-responders",
+      "population": "ENLIVEN — Responders to pexidartinib by RECIST in the original pexidartinib group.",
+      "endpoint": "Duration of response by RECIST",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Pexidartinib",
+          "median": "not-reached"
+        }
+      ],
+      "subgroup": {
+        "definition": "Patients with an objective response by RECIST",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 22,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "endpointDefinition": "From first recorded response to documented progression, censored at the last MRI without progression.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "At the January 31, 2018 data cutoff, with 22 months median follow-up, median duration of response by RECIST (range: 0+ to 25+ months) or TVS (range: 0+ to 28+ months) was not reached, as few patients had experienced disease progression."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Duration of response was defined from date of the first recorded response to date of the first documented disease progression. For patients with no radiologic progression, duration was censored from date of the last MRI scan. The Kaplan-Meier method was used to compute the median."
+      }
+    },
+    {
+      "id": "p152-en-cross",
+      "cohort": "p152-en-cross",
+      "population": "ENLIVEN — Participants who switched from placebo to open-label pexidartinib in part 2.",
+      "endpoint": "Objective response by RECIST",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Open-label pexidartinib",
+          "numerator": 9,
+          "denominator": 30,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17,
+            "upper": 48
+          }
+        }
+      ],
+      "assessment": "Week 25 of pexidartinib after crossover",
+      "subgroup": {
+        "definition": "Placebo recipients who crossed over to pexidartinib",
+        "basis": "received-treatment",
+        "formedAt": "after-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "Of the crossover pexidartinib patients (n=30), 9 (30%; 95% CI 17–48%) had a RECIST response at week 25 of pexidartinib treatment, and 17 (57%; 95% CI 39–73%) had a TVS response at week 25 (figure 2)."
+      },
+      "context": {
+        "location": "Results, part 2",
+        "text": "A total of 30 patients who were randomized to placebo in part 1, entered part 2 and received open-label pexidartinib (crossover pexidartinib group), all starting at 800 mg/d, before the DMC-recommended stop of crossover (see CONSORT diagram in appendix figure 1)."
+      }
+    },
+    {
+      "id": "p152-en-severe",
+      "cohort": "p152-en",
+      "population": "ENLIVEN — Adults with symptomatic advanced tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Double-blind period",
+      "groups": [
+        {
+          "group": "Pexidartinib",
+          "percent": 44,
+          "numerator": 27,
+          "denominator": 61
+        },
+        {
+          "group": "Placebo",
+          "percent": 12,
+          "numerator": 7,
+          "denominator": 59
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "Treatment-emergent AEs of any grade occurred in 60 of 61 (98%) patients who received pexidartinib and 55 of 59 (93%) patients who received placebo; grade 3 or 4 AEs occurred in 27 (44%) and 7 (12%) patients receiving pexidartinib or placebo, respectively."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Efficacy analyses were performed using the intention-to-treat population; safety analyses were performed using the safety population, ie, all patients who received at least one dose of study treatment. Intention-to-treat and safety analysis sets were identical. The crossover pexidartinib group included patients who received placebo in part 1 and open-label pexidartinib in part 2."
+      }
+    },
+    {
+      "id": "p152-en-serious",
+      "cohort": "p152-en",
+      "population": "ENLIVEN — Adults with symptomatic advanced tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Double-blind period",
+      "groups": [
+        {
+          "group": "Pexidartinib",
+          "percent": 13,
+          "numerator": 8,
+          "denominator": 61
+        },
+        {
+          "group": "Placebo",
+          "percent": 2,
+          "numerator": 1,
+          "denominator": 59
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "Serious AEs occurred in 8 of 61 (13%) patients in the pexidartinib group and 1 of 59 (2%) in the placebo group."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Efficacy analyses were performed using the intention-to-treat population; safety analyses were performed using the safety population, ie, all patients who received at least one dose of study treatment. Intention-to-treat and safety analysis sets were identical. The crossover pexidartinib group included patients who received placebo in part 1 and open-label pexidartinib in part 2."
+      }
+    },
+    {
+      "id": "p152-en-interrupt",
+      "cohort": "p152-en",
+      "population": "ENLIVEN — Adults with symptomatic advanced tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Treatment interruption or dose reduction due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Double-blind period",
+      "groups": [
+        {
+          "group": "Pexidartinib",
+          "percent": 38,
+          "numerator": 23,
+          "denominator": 61
+        },
+        {
+          "group": "Placebo",
+          "percent": 10,
+          "numerator": 6,
+          "denominator": 59
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860022/",
+        "location": "Results",
+        "text": "Treatment interruption or dose reduction due to AEs occurred in 23 of 61 (38%) patients in the pexidartinib group and 6 of 59 (10%) in the placebo group"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Efficacy analyses were performed using the intention-to-treat population; safety analyses were performed using the safety population, ie, all patients who received at least one dose of study treatment. Intention-to-treat and safety analysis sets were identical. The crossover pexidartinib group included patients who received placebo in part 1 and open-label pexidartinib in part 2."
+      }
+    }
+  ],
+  "38843860": [
+    {
+      "id": "p152-mo-orr",
+      "cohort": "p152-mo",
+      "population": "MOTION — Adults with tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Objective response by RECIST 1.1",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Week 25",
+      "groups": [
+        {
+          "group": "Vimseltinib",
+          "percent": 40,
+          "numerator": 33,
+          "denominator": 83
+        },
+        {
+          "group": "Placebo",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 40
+        }
+      ],
+      "difference": {
+        "percentagePoints": 40,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 29,
+          "upper": 51
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified Cochran-Mantel-Haenszel",
+        "prespecifiedAlpha": 0.05
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740396/",
+        "location": "Results",
+        "text": "The primary endpoint of ORR by IRR per RECIST v1.1 at week 25 was 40% (33 of 83 patients) for vimseltinib versus 0% (zero of 40 patients) for placebo (difference, 40%; 95% CI, 29% to 51%; p<0·0001; table 2)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "ORR per RECIST v1.1, ORR per TVS, and BPI worst pain response were compared between treatment arms using a two-sided Cochran-Mantel-Haenszel test stratified by randomization stratification factors on the ITT population with α=0·05."
+      }
+    },
+    {
+      "id": "p152-mo-tvs",
+      "cohort": "p152-mo",
+      "population": "MOTION — Adults with tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Response by tumour volume score",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Week 25",
+      "groups": [
+        {
+          "group": "Vimseltinib",
+          "percent": 67,
+          "numerator": 56,
+          "denominator": 83
+        },
+        {
+          "group": "Placebo",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 40
+        }
+      ],
+      "difference": {
+        "percentagePoints": 67,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 56,
+          "upper": 77
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified Cochran-Mantel-Haenszel",
+        "prespecifiedAlpha": 0.05
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740396/",
+        "location": "Results",
+        "text": "A key secondary endpoint, ORR by IRR per TVS at week 25, was significantly higher for vimseltinib versus placebo (vimseltinib: 67% [56 of 83 patients]; placebo: 0% [zero of 40 patients]; difference, 67%; 95% CI, 56% to 77%; p<0·0001; table 2)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "ORR per RECIST v1.1, ORR per TVS, and BPI worst pain response were compared between treatment arms using a two-sided Cochran-Mantel-Haenszel test stratified by randomization stratification factors on the ITT population with α=0·05."
+      }
+    },
+    {
+      "id": "p152-mo-pain",
+      "cohort": "p152-mo",
+      "population": "MOTION — Adults with tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Worst pain response",
+      "endpointType": "patient-reported",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Week 25",
+      "groups": [
+        {
+          "group": "Vimseltinib",
+          "percent": 48,
+          "numerator": 40,
+          "denominator": 83
+        },
+        {
+          "group": "Placebo",
+          "percent": 23,
+          "numerator": 9,
+          "denominator": 40
+        }
+      ],
+      "difference": {
+        "percentagePoints": 26,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 4,
+          "upper": 42
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.0056,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stratified Cochran-Mantel-Haenszel"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740396/",
+        "location": "Results",
+        "text": "The BPI worst pain response rate for patients receiving vimseltinib was 48% (40 of 83 patients) versus 23% (9 of 40 patients) for placebo (difference, 26%; 95%, CI 4% to 42%; p=0·0056)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "BPI worst pain response was defined as at least a 30% improvement without a 30% or greater increase in narcotic analgesic use. Narcotic analgesic use was recorded in a patient diary and reviewed by site staff and the principal investigator at each visit."
+      }
+    },
+    {
+      "id": "p152-mo-sex",
+      "cohort": "p152-mo",
+      "population": "MOTION — Adults with tenosynovial giant cell tumour for whom surgery risked worse function or severe morbidity.",
+      "endpoint": "Objective response by RECIST 1.1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "Vimseltinib versus Placebo",
+      "modifier": "Patient sex",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Female",
+        "Male"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 2",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740396/",
+        "location": "Results",
+        "text": "The ORR at week 25 in subgroups defined by baseline characteristics, including patient sex, all favored treatment with vimseltinib (figure 2, appendix p 10)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Sex was self-reported (options were “Male” or “Female”), and patients provided written informed consent prior to participation in any study-specific activity."
+      }
+    },
+    {
+      "id": "p152-mo-dor",
+      "cohort": "p152-mo-responders",
+      "population": "MOTION — Vimseltinib recipients with a RECIST response at week 25.",
+      "endpoint": "Duration of response by RECIST",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Vimseltinib",
+          "median": "not-reached"
+        }
+      ],
+      "subgroup": {
+        "definition": "Patients with an objective response by RECIST",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "maturity": {
+        "note": "Median duration of response had not been reached at the data cutoff."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740396/",
+        "location": "Results",
+        "text": "The median DOR for responders at week 25 was not reached at data cutoff (range, 0·03+ to 11·7+ months)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The primary endpoint of ORR by IRR per RECIST v1.1 at week 25 was 40% (33 of 83 patients) for vimseltinib versus 0% (zero of 40 patients) for placebo (difference, 40%; 95% CI, 29% to 51%; p<0·0001; table 2). Responses with vimseltinib included four (5%) patients with complete response and 29 (35%) with partial response."
+      }
+    },
+    {
+      "id": "p152-mo-severe",
+      "cohort": "p152-mo-safe",
+      "population": "MOTION — Patients who received study drug in the double-blind period.",
+      "endpoint": "Grade 3 or 4 treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Double-blind period",
+      "groups": [
+        {
+          "group": "Vimseltinib",
+          "percent": 37,
+          "numerator": 31,
+          "denominator": 83
+        },
+        {
+          "group": "Placebo",
+          "percent": 10,
+          "numerator": 4,
+          "denominator": 39
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740396/",
+        "location": "Results",
+        "text": "Grade 3 or 4 TEAEs occurred in 37% (31 of 83 patients) and 10% (four of 39 patients) of patients receiving vimseltinib and placebo, respectively (appendix p 8). There was one treatment-related serious TEAE in a patient receiving vimseltinib (subcutaneous abscess; the patient had a medical history of abscess) and none with placebo. Treatment-related grade 3 or 4 TEAEs were reported in 30% (25 of 83 patients) and 3% (one of 39 patients) of patients receiving vimseltinib and placebo, respectively."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The safety population was patients who received at least one dose of study treatment."
+      }
+    },
+    {
+      "id": "p152-mo-related",
+      "cohort": "p152-mo-safe",
+      "population": "MOTION — Patients who received study drug in the double-blind period.",
+      "endpoint": "Treatment-related grade 3 or 4 adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Double-blind period",
+      "groups": [
+        {
+          "group": "Vimseltinib",
+          "percent": 30,
+          "numerator": 25,
+          "denominator": 83
+        },
+        {
+          "group": "Placebo",
+          "percent": 3,
+          "numerator": 1,
+          "denominator": 39
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11740396/",
+        "location": "Results",
+        "text": "Treatment-related grade 3 or 4 TEAEs were reported in 30% (25 of 83 patients) and 3% (one of 39 patients) of patients receiving vimseltinib and placebo, respectively."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The safety population was patients who received at least one dose of study treatment."
+      }
+    }
+  ],
+  "42842849": [
+    {
+      "id": "p152-br-pfs",
+      "cohort": "p152-br-eligible",
+      "population": "NRG-BR002 — Eligible patients with oligometastatic breast cancer without progression on imaging at entry.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic therapy plus ablation",
+      "referenceGroup": "Systemic therapy alone",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 1.47
+      },
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.36,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Log-rank",
+        "prespecifiedAlpha": 0.15
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 29.9,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 72,
+        "eventsPlanned": 69,
+        "final": true,
+        "note": "Phase II decision analysis. The trial stopped before phase III."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647293/",
+        "location": "Results",
+        "text": "At the phase II go/no-go analysis, with a median [IQR] follow up of 29.9 months (20.8–44.1), there were 72 PFS events (66 progression and 6 deaths): 42 in the No-Ablation arm and 30 in the Ablation arm. Median (70% CI; 95% CI) and 2-year (70% CI; 95% CI) PFS estimates were 23.0 months (18.0–29.2; 15.1–34.0) and 45.7% (38.9–52.5; 32.8–58.5) in No-Ablation arm and 19.5 months (17.0–35.6; 11.9–36.6) and 46.8% (39.2–54.3; 32.5–61.1) in the Ablation arm (Table 2, HR 0.92, 70% CI 0.71–1.17, 95% CI 0.57–1.47, 1-sided log-rank test p=0.36; stratified p=0.42)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The randomized phase 2 (phaseIIR) study was designed with 92% power to test the primary endpoint hypothesis that ablative therapy would reduce PFS failure (progression or death) by a relative 45% for an effect size hazard ratio (HR) of 0.55 (experimental/control), corresponding to an improved median PFS from 10.5 to 19 months; warranting continuation to an integrated phase III trial to test OS improvement. With these assumptions, 116 patients would provide the required 69 PFS events using a log-rank test with a 1-sided significance level of 0.15."
+      }
+    },
+    {
+      "id": "p152-br-median",
+      "cohort": "p152-br-eligible",
+      "population": "NRG-BR002 — Eligible patients with oligometastatic breast cancer without progression on imaging at entry.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Systemic therapy plus ablation",
+          "median": 19.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 36.6
+          }
+        },
+        {
+          "group": "Systemic therapy alone",
+          "median": 23,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.1,
+            "upper": 34
+          }
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647293/",
+        "location": "Results",
+        "text": "Median (70% CI; 95% CI) and 2-year (70% CI; 95% CI) PFS estimates were 23.0 months (18.0–29.2; 15.1–34.0) and 45.7% (38.9–52.5; 32.8–58.5) in No-Ablation arm and 19.5 months (17.0–35.6; 11.9–36.6) and 46.8% (39.2–54.3; 32.5–61.1) in the Ablation arm (Table 2, HR 0.92, 70% CI 0.71–1.17, 95% CI 0.57–1.47, 1-sided log-rank test p=0.36; stratified p=0.42)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The randomized phase 2 (phaseIIR) study was designed with 92% power to test the primary endpoint hypothesis that ablative therapy would reduce PFS failure (progression or death) by a relative 45% for an effect size hazard ratio (HR) of 0.55 (experimental/control), corresponding to an improved median PFS from 10.5 to 19 months; warranting continuation to an integrated phase III trial to test OS improvement. With these assumptions, 116 patients would provide the required 69 PFS events using a log-rank test with a 1-sided significance level of 0.15."
+      }
+    },
+    {
+      "id": "p152-br-extended",
+      "cohort": "p152-br-eligible",
+      "population": "NRG-BR002 — Eligible patients with oligometastatic breast cancer without progression on imaging at entry.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic therapy plus ablation",
+      "referenceGroup": "Systemic therapy alone",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 1.44
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 57.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 81
+      },
+      "analysis": "exploratory",
+      "hypothesisTest": {
+        "pValue": 0.38,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647293/",
+        "location": "Results",
+        "text": "Median PFS was 23.0 months (70% CI 17.3–26.0; 95% CI 15.1–34.3) and 29.5 months (70% CI 17.2–36.6; 95% CI 11.9–42.1), respectively, in the No-Ablation versus Ablation arms (HR 0.93; 70% CI: 0.74–1.18; 95% CI: 0.60–1.44) (Table 2). With the extended follow-up, there remained no statistically significant differences in PFS with the addition of ablation to systemic therapy (1-sided log-rank test p=0.38; stratified p=0.52)."
+      },
+      "context": {
+        "location": "Results, extended follow-up",
+        "text": "With extended follow-up, September 4, 2025 data cutoff, at a median follow-up of 57.5 months (IQR 25.5–77.4), there were 81 PFS events: 43 in the No-Ablation arm and 38 in the Ablation arm."
+      }
+    },
+    {
+      "id": "p152-br-os",
+      "cohort": "p152-br-eligible",
+      "population": "NRG-BR002 — Eligible patients with oligometastatic breast cancer without progression on imaging at entry.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Systemic therapy plus ablation",
+      "referenceGroup": "Systemic therapy alone",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.56,
+        "upper": 1.6
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 57.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 56
+      },
+      "hypothesisTest": {
+        "pValue": 0.41,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Log-rank"
+      },
+      "sourceConflict": {
+        "location": "PMC abstract, Results",
+        "text": "OS did not differ significantly between arms (HR 1.07; 95% CI, 0.60–1.89; 1-sided p=0.41; stratified p=0.52).",
+        "note": "The extended results and the overall survival plot give 0.94 with no ablation as reference. The abstract gives 1.07 without specifying the comparison direction or a distinct cutoff."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647293/",
+        "location": "Results",
+        "text": "OS by treatment arm is shown in Figure 3. There were 56 deaths, 31 and 25 on the No-Ablation and Ablation arms, respectively (HR 0.94, 95% CI 0.56–1.60, 1-sided log-rank test p=0.41; stratified p=0.52)."
+      },
+      "context": {
+        "location": "Results, extended follow-up",
+        "text": "With extended follow-up, September 4, 2025 data cutoff, at a median follow-up of 57.5 months (IQR 25.5–77.4), there were 81 PFS events: 43 in the No-Ablation arm and 38 in the Ablation arm."
+      }
+    },
+    {
+      "id": "p152-br-hd",
+      "cohort": "p152-br-hd",
+      "population": "NRG-BR002 — Patients with pretreatment circulating tumour cell counts by HDSCA.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "kind": "interaction-test",
+      "contrast": "Systemic therapy plus ablation versus Systemic therapy alone",
+      "modifier": "Pretreatment circulating tumour cell count by HDSCA",
+      "strata": [
+        "Below the first quartile",
+        "At or above the first quartile"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647293/",
+        "location": "Results",
+        "text": "However, the results indicated that absent or very low pretreatment CTC levels were predictive of improved PFS with ablation: patients with pretreatment HDSCA CTC counts below the first quartile (Q1) experienced better PFS when treated with ablation, whereas those with counts at or above Q1 did not (Figure 2, interaction p=0.029)."
+      },
+      "context": {
+        "location": "Results, translational endpoints",
+        "text": "Of the 108 patients who consented to blood collection, 62 (57%) patients had pretreatment CellSearch CTCs and 60 (56%) patients had pretreatment HDSCA CTCs (Supplement eFigure 2)."
+      }
+    },
+    {
+      "id": "p152-br-cs",
+      "cohort": "p152-br-cs",
+      "population": "NRG-BR002 — Patients with pretreatment circulating tumour cell counts by CellSearch.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "kind": "interaction-test",
+      "contrast": "Systemic therapy plus ablation versus Systemic therapy alone",
+      "modifier": "Pretreatment circulating tumour cell count by CellSearch",
+      "strata": [
+        "None detected",
+        "Detected"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647293/",
+        "location": "Results",
+        "text": "Similarly, patients with no pretreatment CellSearch CTCs showed improved PFS with ablation (Figure 2, interaction p=0.03)."
+      },
+      "context": {
+        "location": "Results, translational endpoints",
+        "text": "Of the 108 patients who consented to blood collection, 62 (57%) patients had pretreatment CellSearch CTCs and 60 (56%) patients had pretreatment HDSCA CTCs (Supplement eFigure 2)."
+      }
+    },
+    {
+      "id": "p152-br-tox",
+      "cohort": "p152-br-safe",
+      "population": "NRG-BR002 — Eligible patients who started protocol treatment, grouped by assigned arm.",
+      "endpoint": "Grade 3 toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Systemic therapy plus ablation",
+          "events": 3
+        },
+        {
+          "group": "Systemic therapy alone",
+          "events": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13647293/",
+        "location": "Results",
+        "text": "In the No-Ablation arm, grade 4 toxicity was reported in one patient (2%) and grade 3 toxicities in seven. In the Ablation arm, no grade 4 toxicities were reported, and grade 3 (5%) toxicities were reported in three patients"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Toxicity was assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 4.0. The toxicity analysis population includes eligible patients that started protocol treatment. All analyses were done with patients grouped by randomized treatment."
+      }
+    }
+  ]
+}

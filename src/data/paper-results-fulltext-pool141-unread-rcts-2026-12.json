@@ -1,0 +1,1396 @@
+{
+  "29713086": [
+    {
+      "id": "p141-tn-response",
+      "cohort": "p141-tn",
+      "population": "TNT — Advanced triple-negative breast cancer or advanced breast cancer of any receptor status with a known germline BRCA1 or BRCA2 mutation.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Best response by RECIST",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "numerator": 59,
+          "denominator": 188
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 64,
+          "denominator": 188
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.66,
+        "relation": "equal"
+      },
+      "difference": {
+        "percentagePoints": -2.6,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -12.1,
+          "upper": 6.9
+        }
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "There was no evidence of a difference between carboplatin and docetaxel in objective response rate in the overall population (ORR: 59/188 (31·4%) vs. 64/188 (34·0%), absolute difference -2·6%, (95%CI: -12·1 to 6·9), p=0·66; Figure 2A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary endpoint was objective tumour response rate (complete or partial). The version of RECIST reporting criteria used for tumour assessment was documented and, where possible, cases assessed using RECIST version 1.0 were subsequently reassessed locally according to RECIST version 1.1. An independent Response Evaluation Committee at study completion reviewed reported responses centrally (local assessment was used for primary analysis)."
+      }
+    },
+    {
+      "id": "p141-tn-central",
+      "cohort": "p141-tn",
+      "population": "TNT — Advanced triple-negative breast cancer or advanced breast cancer of any receptor status with a known germline BRCA1 or BRCA2 mutation.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Best response by RECIST",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "numerator": 48,
+          "denominator": 188
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 55,
+          "denominator": 188
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.49,
+        "relation": "equal"
+      },
+      "difference": {
+        "percentagePoints": -3.8,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -12.8,
+          "upper": 5.2
+        }
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "Following central review of locally classified responses, response rates were 48/188 (25·5%) carboplatin vs. 55/188 (29·3%) docetaxel, absolute difference (C-D) = -3·8 (95%CI: -12·8, 5·2); exact p=0·49, consistent with findings from the main analysis."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary endpoint was objective tumour response rate (complete or partial). The version of RECIST reporting criteria used for tumour assessment was documented and, where possible, cases assessed using RECIST version 1.0 were subsequently reassessed locally according to RECIST version 1.1. An independent Response Evaluation Committee at study completion reviewed reported responses centrally (local assessment was used for primary analysis)."
+      }
+    },
+    {
+      "id": "p141-tn-pfs",
+      "cohort": "p141-tn",
+      "population": "TNT — Advanced triple-negative breast cancer or advanced breast cancer of any receptor status with a known germline BRCA1 or BRCA2 mutation.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "median": 3.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.4,
+            "upper": 4.2
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "median": 4.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.1,
+            "upper": 5.1
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "maturity": {
+        "eventsObserved": 372
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "372 (98·9%) patients have had PFS events reported. Median PFS in patients allocated carboplatin was 3·1 months (95%CI: 2·4, 4·2) and 4·4 months (95%CI: 4·1, 5·1) for those allocated docetaxel. No difference in restricted mean PFS was found (difference -0·30 months, p=0·40; Figure 3A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Secondary endpoints included progression free survival (PFS), overall survival (OS), response to crossover treatment (as per primary endpoint), tolerability and safety."
+      }
+    },
+    {
+      "id": "p141-tn-os",
+      "cohort": "p141-tn",
+      "population": "TNT — Advanced triple-negative breast cancer or advanced breast cancer of any receptor status with a known germline BRCA1 or BRCA2 mutation.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "median": 12.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.6,
+            "upper": 15.3
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "median": 12,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.2,
+            "upper": 13
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "eventsObserved": 347
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "347 patients are reported to have died. Median OS was 12·8 months (95%CI: 10·6, 15·3) and 12·0 months (95%CI: 10·2, 13·0) for those allocated carboplatin and docetaxel respectively. Consistent with the PFS result, no evidence of a difference was found between treatment groups (difference -0·03 months, p=0·96; Figure S2A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Secondary endpoints included progression free survival (PFS), overall survival (OS), response to crossover treatment (as per primary endpoint), tolerability and safety."
+      }
+    },
+    {
+      "id": "p141-tn-brca",
+      "cohort": "p141-tn-mut",
+      "population": "TNT — Participants with a deleterious germline BRCA1 or BRCA2 mutation, including some with hormone receptor-positive disease.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Best response by RECIST",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "numerator": 17,
+          "denominator": 25
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 6,
+          "denominator": 18
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "difference": {
+        "percentagePoints": 34.7
+      },
+      "subgroup": {
+        "definition": "Deleterious germline BRCA1 or BRCA2 mutation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "Patients with a deleterious BRCA1/2 germline mutation had a significantly better response to carboplatin than docetaxel (ORR: 17/25 (68·0%) vs. 6/18 (33·3%), absolute difference 34·7%, p=0·03), with no evidence of differential treatment activity in patients with no germline mutation (ORR: 36/128 (28·1%) vs. 50/145 (34·5%), absolute difference -6·4%, p=0·30), resulting in a statistically significant interaction (p=0·01, Figure 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Protocol pre-specified subgroup analyses by BRCA1/2 mutation were conducted at the time of the main analysis."
+      }
+    },
+    {
+      "id": "p141-tn-noncarrier",
+      "cohort": "p141-tn-wt",
+      "population": "TNT — Participants without a germline BRCA1 or BRCA2 mutation.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Best response by RECIST",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "numerator": 36,
+          "denominator": 128
+        },
+        {
+          "group": "Docetaxel",
+          "numerator": 50,
+          "denominator": 145
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "relation": "equal"
+      },
+      "difference": {
+        "percentagePoints": -6.4
+      },
+      "subgroup": {
+        "definition": "No germline BRCA1 or BRCA2 mutation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "Patients with a deleterious BRCA1/2 germline mutation had a significantly better response to carboplatin than docetaxel (ORR: 17/25 (68·0%) vs. 6/18 (33·3%), absolute difference 34·7%, p=0·03), with no evidence of differential treatment activity in patients with no germline mutation (ORR: 36/128 (28·1%) vs. 50/145 (34·5%), absolute difference -6·4%, p=0·30), resulting in a statistically significant interaction (p=0·01, Figure 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Protocol pre-specified subgroup analyses by BRCA1/2 mutation were conducted at the time of the main analysis."
+      }
+    },
+    {
+      "id": "p141-tn-brca-interaction",
+      "cohort": "p141-tn-tested",
+      "population": "TNT — Participants with germline BRCA1 and BRCA2 status available for the treatment interaction analysis.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Carboplatin versus Docetaxel",
+      "modifier": "Germline BRCA1 or BRCA2 mutation status",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "Patients with a deleterious BRCA1/2 germline mutation had a significantly better response to carboplatin than docetaxel (ORR: 17/25 (68·0%) vs. 6/18 (33·3%), absolute difference 34·7%, p=0·03), with no evidence of differential treatment activity in patients with no germline mutation (ORR: 36/128 (28·1%) vs. 50/145 (34·5%), absolute difference -6·4%, p=0·30), resulting in a statistically significant interaction (p=0·01, Figure 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Protocol pre-specified subgroup analyses by BRCA1/2 mutation were conducted at the time of the main analysis."
+      }
+    },
+    {
+      "id": "p141-tn-brca-pfs-interaction",
+      "cohort": "p141-tn-tested",
+      "population": "TNT — Participants with germline BRCA1 and BRCA2 status available for the treatment interaction analysis.",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Carboplatin versus Docetaxel",
+      "modifier": "Germline BRCA1 or BRCA2 mutation status",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "PFS also favoured carboplatin for patients with a BRCA1/2 germline mutation (median PFS 6·8 months vs. 4·4 months, difference in restricted mean PFS 2·6 months, interaction p=0·002; Figure 3B) but no difference was found in overall survival (Figure S2B), with interpretation confounded by the pre-planned crossover at progression (Figure S1B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Protocol pre-specified subgroup analyses by BRCA1/2 mutation were conducted at the time of the main analysis."
+      }
+    },
+    {
+      "id": "p141-tn-hrd-interaction",
+      "cohort": "p141-tn-hrd",
+      "population": "TNT — Participants with a Myriad HRD score available from untreated primary tumour tissue.",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Carboplatin versus Docetaxel",
+      "modifier": "High versus low Myriad HRD score",
+      "hypothesisTest": {
+        "pValue": 0.75,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "We find that the great majority of patients with either germline BRCA1/2 mutation or BRCA1 methylation have an high Dichotomized “HRD Score” (Figure S4A, S4B) but “HRD Score” high patients, unlike germline BRCA1/2 mutation carriers, did not have better response to carboplatin than docetaxel (ORR: 13/34 (38.2%) vs. 19/47 (40.4%), absolute difference -2.2%, p=1.0) with no evidence of an interaction observed (p=0·75, Figure 4A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The HRD score is calculated as the sum of the three individual scores, and a previously validated threshold of 42 was utilized in these analyses 26."
+      }
+    },
+    {
+      "id": "p141-tn-serious",
+      "cohort": "p141-tn-safe",
+      "population": "TNT — Serious adverse events reported during the trial by drug, including the period when patients could cross over.",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Carboplatin",
+          "events": 102
+        },
+        {
+          "group": "Docetaxel",
+          "events": 174
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6372067/",
+        "location": "Results",
+        "text": "276 Serious Adverse Events (SAEs) were reported throughout the trial (102 carboplatin; 174 docetaxel)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Adverse events were assessed throughout treatment; graded according to National Cancer Institute Common Toxicity Criteria (version 3·0) and coded according to the Medical Dictionary for Regulatory Activities (MedDRA version 14·0) with central clinical review (by the Chief Investigator) at study completion."
+      }
+    }
+  ],
+  "29860917": [
+    {
+      "id": "p141-tx-idfs",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Endocrine therapy alone",
+      "referenceGroup": "Chemotherapy plus endocrine therapy",
+      "estimate": 1.08,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.94,
+        "upper": 1.24
+      },
+      "hypothesisTest": {
+        "pValue": 0.26,
+        "relation": "equal",
+        "testType": "non-inferiority",
+        "margin": 1.322,
+        "marginScale": "hazard-ratio",
+        "test": "Test of equality under the trial’s noninferiority design"
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "The primary end point was invasive disease–free survival, defined as freedom from invasive disease recurrence, second primary cancer, or death.",
+      "maturity": {
+        "final": true
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "In the intention-to-treat population, endocrine therapy was noninferior to chemoendocrine therapy in the analysis of invasive disease–free survival (hazard ratio for invasive disease recurrence, second primary cancer, or death [endocrine vs. chemoendocrine therapy], 1.08; 95% confidence interval [CI], 0.94 to 1.24; P = 0.26)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "A 5-year rate of invasive disease–free survival of 90% with chemoendocrine therapy and of 87% or less with endocrine therapy alone, which corresponds to a 32.2% higher risk of an invasive disease recurrence, second primary cancer, or death as a result of not administering chemotherapy (hazard ratio, 1.322), was prespecified as unacceptable."
+      }
+    },
+    {
+      "id": "p141-tx-idfs-nine",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 9,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 83.3
+        },
+        {
+          "group": "Chemotherapy plus endocrine therapy",
+          "percent": 84.3
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 90,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "At 9 years in the intention-to-treat population, among patients with a recurrence score of 11 to 25, the rate of invasive disease– free survival was 83.3% in the endocrine-therapy group and 84.3% in the chemoendocrine-therapy group; the corresponding rates were 94.5% and 95.0% for freedom from recurrence of breast cancer at a distant site, 92.2% and 92.9% for freedom from recurrence of breast cancer at a distant or local–regional site, and 93.9% and 93.8% for overall survival."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of follow-up in the cohort of patients with a recurrence score of 11 to 25 was 90 months for invasive disease–free survival and 96 months for overall survival."
+      }
+    },
+    {
+      "id": "p141-tx-os",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Endocrine therapy alone",
+      "referenceGroup": "Chemotherapy plus endocrine therapy",
+      "estimate": 0.99,
+      "hypothesisTest": {
+        "pValue": 0.89,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 96,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "Endocrine therapy was likewise noninferior to chemoendocrine therapy in the analyses of other end points, including freedom from recurrence of breast cancer at a distant site (hazard ratio for recurrence, 1.10; P = 0.48) (Fig. 2B), freedom from recurrence of breast cancer at a distant or local–regional site (hazard ratio for recurrence, 1.11; P = 0.33), and overall survival (hazard ratio for death, 0.99; P = 0.89)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of follow-up in the cohort of patients with a recurrence score of 11 to 25 was 90 months for invasive disease–free survival and 96 months for overall survival."
+      }
+    },
+    {
+      "id": "p141-tx-os-nine",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 9,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 93.9
+        },
+        {
+          "group": "Chemotherapy plus endocrine therapy",
+          "percent": 93.8
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 96,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "At 9 years in the intention-to-treat population, among patients with a recurrence score of 11 to 25, the rate of invasive disease– free survival was 83.3% in the endocrine-therapy group and 84.3% in the chemoendocrine-therapy group; the corresponding rates were 94.5% and 95.0% for freedom from recurrence of breast cancer at a distant site, 92.2% and 92.9% for freedom from recurrence of breast cancer at a distant or local–regional site, and 93.9% and 93.8% for overall survival."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median duration of follow-up in the cohort of patients with a recurrence score of 11 to 25 was 90 months for invasive disease–free survival and 96 months for overall survival."
+      }
+    },
+    {
+      "id": "p141-tx-age",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Endocrine therapy alone versus Chemotherapy plus endocrine therapy",
+      "modifier": "Age at enrolment",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "There were significant interactions between chemotherapy treatment and age (≤50 vs. 51 to 65 vs. >65 years) for invasive disease–free survival (P = 0.03) and for freedom from recurrence of breast cancer at a distant or local–regional site (P = 0.02) but not at a distant site (P = 0.12)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "We performed exploratory analyses to determine whether any subgroups might have derived some benefit from chemotherapy in the intention-totreat population, with a focus on covariates that were prognostic or associated with greater benefit from chemotherapy, such as younger age (Section 6F and Fig. S11 in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p141-tx-age-score",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Endocrine therapy alone versus Chemotherapy plus endocrine therapy",
+      "modifier": "Age combined with recurrence-score category",
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "The effect of treatment also varied significantly over the six combinations of menopausal status and recurrence-score category (11 to 15 vs. 15 to 20 vs. 21 to 25) (P = 0.02) and over the nine combinations of age and recurrence-score category (P = 0.004) for invasive disease–free survival (Figs. S12 and S13 in the Supplementary Appendix) but not for freedom of recurrence of breast cancer at a distant site or distant or local–regional site."
+      },
+      "context": {
+        "location": "Results",
+        "text": "We performed exploratory analyses to determine whether any subgroups might have derived some benefit from chemotherapy in the intention-totreat population, with a focus on covariates that were prognostic or associated with greater benefit from chemotherapy, such as younger age (Section 6F and Fig. S11 in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p141-tx-menopause-score",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Endocrine therapy alone versus Chemotherapy plus endocrine therapy",
+      "modifier": "Menopausal status combined with recurrence-score category",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "The effect of treatment also varied significantly over the six combinations of menopausal status and recurrence-score category (11 to 15 vs. 15 to 20 vs. 21 to 25) (P = 0.02) and over the nine combinations of age and recurrence-score category (P = 0.004) for invasive disease–free survival (Figs. S12 and S13 in the Supplementary Appendix) but not for freedom of recurrence of breast cancer at a distant site or distant or local–regional site."
+      },
+      "context": {
+        "location": "Results",
+        "text": "We performed exploratory analyses to determine whether any subgroups might have derived some benefit from chemotherapy in the intention-totreat population, with a focus on covariates that were prognostic or associated with greater benefit from chemotherapy, such as younger age (Section 6F and Fig. S11 in the Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p141-tx-adherence",
+      "cohort": "p141-tx",
+      "population": "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25.",
+      "endpoint": "Nonadherence to assigned adjuvant therapy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 5.4
+        },
+        {
+          "group": "Chemotherapy plus endocrine therapy",
+          "percent": 18.4
+        }
+      ],
+      "assessment": "Adherence to assigned therapy",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6172658/",
+        "location": "Results",
+        "text": "The rate of nonadherence to the assigned treatment was 11.8% overall, including 5.4% among patients who were randomly assigned to receive endocrine therapy alone and 18.4% among those who were randomly assigned to receive chemoendocrine therapy (Table 1)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Women with a midrange score of 11 to 25 underwent randomization and were assigned to receive either endocrine therapy alone or chemoendocrine therapy."
+      }
+    }
+  ],
+  "29924955": [
+    {
+      "id": "p141-si-risk",
+      "cohort": "p141-si-ear",
+      "population": "SIOPEL 6 — Children with standard-risk hepatoblastoma who had evaluable hearing tests.",
+      "endpoint": "Hearing loss of Brock grade 1 or higher",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "group": "Cisplatin plus delayed sodium thiosulfate",
+      "referenceGroup": "Cisplatin alone",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.81
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "missingData": "Five children died before testing, two could not undergo testing for health reasons and one family declined follow-up.",
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Results",
+        "text": "Hearing loss occurred in 18 of 55 children (33%; 95% confidence interval [CI], 21 to 47) who could be evaluated in the cisplatin-sodium thiosulfate group, as compared with 29 of 46 (63%; 95% CI, 48 to 77) in the cisplatin-alone group (P=0.002 by the chi-square test). The relative risk of any hearing loss with cisplatin-sodium thiosulfate treatment was 0.52 (95% CI, 0.33 to 0.81), which translates to a 48% lower risk with cisplatin-sodium thiosulfate than with cisplatin alone."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Figure 1 shows the centrally reviewed Brock grading with pure-tone audiometry that was performed in children at a minimum age of 3.5 years. Final audiometry was performed at a median of 3 years (range, 3 months to 6.9 years) after randomization. The primary end point of any hearing loss (defined as grade 1, 2, 3, or 4) could be assessed in 101 children. A total of 5 children died before the definitive hearing assessment, definitive audiometry was not feasible for health reasons in 2 children, and the parents of 1 child declined further follow-up."
+      }
+    },
+    {
+      "id": "p141-si-hearing",
+      "cohort": "p141-si-ear",
+      "population": "SIOPEL 6 — Children with standard-risk hepatoblastoma who had evaluable hearing tests.",
+      "endpoint": "Hearing loss of Brock grade 1 or higher",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Pure-tone audiometry at age 3.5 years or older",
+      "groups": [
+        {
+          "group": "Cisplatin plus delayed sodium thiosulfate",
+          "numerator": 18,
+          "denominator": 55,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21,
+            "upper": 47
+          }
+        },
+        {
+          "group": "Cisplatin alone",
+          "numerator": 29,
+          "denominator": 46,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 48,
+            "upper": 77
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Results",
+        "text": "Hearing loss occurred in 18 of 55 children (33%; 95% confidence interval [CI], 21 to 47) who could be evaluated in the cisplatin-sodium thiosulfate group, as compared with 29 of 46 (63%; 95% CI, 48 to 77) in the cisplatin-alone group (P=0.002 by the chi-square test)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary end point in this trial was the absolute hearing threshold, as measured by pure-tone audiometry, at a minimum age of 3.5 years. Secondary end points were the response to preoperative chemotherapy, complete resection, complete remission, event-free survival, overall survival, toxic effects, long-term renal clearance or glomerular filtration rate, and the feasibility of central audiologic review."
+      }
+    },
+    {
+      "id": "p141-si-os",
+      "cohort": "p141-si",
+      "population": "SIOPEL 6 — Eligible children with standard-risk hepatoblastoma assigned to cisplatin with or without delayed sodium thiosulfate.",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Cisplatin plus delayed sodium thiosulfate",
+          "percent": 98,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 88,
+            "upper": 100
+          }
+        },
+        {
+          "group": "Cisplatin alone",
+          "percent": 92,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 81,
+            "upper": 97
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 52,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Results",
+        "text": "The median follow-up of the patients was 52 months. The 3-year data regarding overall survival and event-free survival were similar to those previously reported5 and are shown in Figure 2. The 3-year rate of overall survival was 98% (95% CI, 88 to 100) among children in the cisplatin-sodium thiosulfate group and 92% (95% CI, 81 to 97) among those in the cisplatin-alone group. The corresponding 3-year rates of event-free survival were 82% (95% CI, 69 to 90) and 79% (95% CI, 65 to 88)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Overall survival was calculated from the time of randomization to death or last follow-up. Event-free survival was calculated from the time of randomization until disease progression, disease relapse, second primary cancer, death, or last follow-up, whichever came first. The final evaluation was conducted once all surviving children had reached the age of 3.5 years."
+      }
+    },
+    {
+      "id": "p141-si-efs",
+      "cohort": "p141-si",
+      "population": "SIOPEL 6 — Eligible children with standard-risk hepatoblastoma assigned to cisplatin with or without delayed sodium thiosulfate.",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Cisplatin plus delayed sodium thiosulfate",
+          "percent": 82,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 69,
+            "upper": 90
+          }
+        },
+        {
+          "group": "Cisplatin alone",
+          "percent": 79,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 65,
+            "upper": 88
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 52,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Results",
+        "text": "The median follow-up of the patients was 52 months. The 3-year data regarding overall survival and event-free survival were similar to those previously reported5 and are shown in Figure 2. The 3-year rate of overall survival was 98% (95% CI, 88 to 100) among children in the cisplatin-sodium thiosulfate group and 92% (95% CI, 81 to 97) among those in the cisplatin-alone group. The corresponding 3-year rates of event-free survival were 82% (95% CI, 69 to 90) and 79% (95% CI, 65 to 88)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Overall survival was calculated from the time of randomization to death or last follow-up. Event-free survival was calculated from the time of randomization until disease progression, disease relapse, second primary cancer, death, or last follow-up, whichever came first. The final evaluation was conducted once all surviving children had reached the age of 3.5 years."
+      }
+    },
+    {
+      "id": "p141-si-infection",
+      "cohort": "p141-si",
+      "population": "SIOPEL 6 — Eligible children with standard-risk hepatoblastoma assigned to cisplatin with or without delayed sodium thiosulfate.",
+      "endpoint": "Grade 3 infection",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Highest grade over all cycles",
+      "groups": [
+        {
+          "group": "Cisplatin plus delayed sodium thiosulfate",
+          "percent": 23,
+          "numerator": 13
+        },
+        {
+          "group": "Cisplatin alone",
+          "percent": 31,
+          "numerator": 16
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Table 3",
+        "text": "Infection, grade 3 | 16 (31) | 13 (23)",
+        "tableHeader": "Adverse Event and Grade | CisplatinAlone(N = 52) | Cisplatin-SodiumThiosulfate(N = 57)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Adverse-event data for all 109 children who could be evaluated and the numbers of children with adverse events of grade 3 or 4 are presented in Table 3. The maximum grade of targeted events over all cycles is reported according to treatment group."
+      }
+    },
+    {
+      "id": "p141-si-fever",
+      "cohort": "p141-si",
+      "population": "SIOPEL 6 — Eligible children with standard-risk hepatoblastoma assigned to cisplatin with or without delayed sodium thiosulfate.",
+      "endpoint": "Grade 3 febrile neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Highest grade over all cycles",
+      "groups": [
+        {
+          "group": "Cisplatin plus delayed sodium thiosulfate",
+          "percent": 14,
+          "numerator": 8
+        },
+        {
+          "group": "Cisplatin alone",
+          "percent": 19,
+          "numerator": 10
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Table 3",
+        "text": "Febrile neutropenia, grade 3 | 10 (19) | 8 (14)",
+        "tableHeader": "Adverse Event and Grade | CisplatinAlone(N = 52) | Cisplatin-SodiumThiosulfate(N = 57)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Adverse-event data for all 109 children who could be evaluated and the numbers of children with adverse events of grade 3 or 4 are presented in Table 3. The maximum grade of targeted events over all cycles is reported according to treatment group."
+      }
+    },
+    {
+      "id": "p141-si-vomiting",
+      "cohort": "p141-si",
+      "population": "SIOPEL 6 — Eligible children with standard-risk hepatoblastoma assigned to cisplatin with or without delayed sodium thiosulfate.",
+      "endpoint": "Grade 3 vomiting",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Highest grade over all cycles",
+      "groups": [
+        {
+          "group": "Cisplatin plus delayed sodium thiosulfate",
+          "percent": 7,
+          "numerator": 4
+        },
+        {
+          "group": "Cisplatin alone",
+          "percent": 4,
+          "numerator": 2
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Table 3",
+        "text": "Vomiting, grade 3 | 2 (4) | 4 (7)",
+        "tableHeader": "Adverse Event and Grade | CisplatinAlone(N = 52) | Cisplatin-SodiumThiosulfate(N = 57)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Adverse-event data for all 109 children who could be evaluated and the numbers of children with adverse events of grade 3 or 4 are presented in Table 3. The maximum grade of targeted events over all cycles is reported according to treatment group."
+      }
+    },
+    {
+      "id": "p141-si-nausea",
+      "cohort": "p141-si",
+      "population": "SIOPEL 6 — Eligible children with standard-risk hepatoblastoma assigned to cisplatin with or without delayed sodium thiosulfate.",
+      "endpoint": "Grade 3 nausea",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Highest grade over all cycles",
+      "groups": [
+        {
+          "group": "Cisplatin plus delayed sodium thiosulfate",
+          "percent": 4,
+          "numerator": 2
+        },
+        {
+          "group": "Cisplatin alone",
+          "percent": 6,
+          "numerator": 3
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6117111/",
+        "location": "Table 3",
+        "text": "Nausea, grade 3 | 3 (6) | 2 (4)",
+        "tableHeader": "Adverse Event and Grade | CisplatinAlone(N = 52) | Cisplatin-SodiumThiosulfate(N = 57)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Adverse-event data for all 109 children who could be evaluated and the numbers of children with adverse events of grade 3 or 4 are presented in Table 3. The maximum grade of targeted events over all cycles is reported according to treatment group."
+      }
+    }
+  ],
+  "34914339": [
+    {
+      "id": "p141-rx-score",
+      "cohort": "p141-rx",
+      "population": "RxPONDER — Women with hormone receptor-positive, HER2-negative breast cancer, one to three positive axillary nodes and a recurrence score of 0 to 25 in the survival analysis.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus endocrine therapy versus Endocrine therapy alone",
+      "modifier": "Continuous recurrence score",
+      "hypothesisTest": {
+        "pValue": 0.35,
+        "relation": "equal"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "adjustment": "adjusted",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "The interaction between the treatment group and the continuous recurrence score, when adjusted for the continuous recurrence score, menopausal status, and treatment group, was not significant (P = 0.35) (Table S3A)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "In the primary analysis, we conducted tests for an interaction between chemotherapy and the continuous recurrence score with respect to invasive disease–free survival. This analysis was conducted with the use of a Cox regression model that included treatment, the continuous recurrence score, the interaction of treatment and the recurrence score, and menopausal status at randomization."
+      }
+    },
+    {
+      "id": "p141-rx-menopause",
+      "cohort": "p141-rx",
+      "population": "RxPONDER — Women with hormone receptor-positive, HER2-negative breast cancer, one to three positive axillary nodes and a recurrence score of 0 to 25 in the survival analysis.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus endocrine therapy versus Endocrine therapy alone",
+      "modifier": "Menopausal status at randomisation",
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "In a prespecified analysis conducted to determine the interaction of stratification factors with treatment group, a significant interaction was noted between a chemotherapy benefit and menopausal status with respect to invasive disease–free survival (P = 0.008 for the comparison of chemotherapy benefit in premenopausal and postmenopausal participants)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "We also performed prespecified testing for the interaction between treatment and each stratification factor, with separate analyses conducted according to stratum if the interaction was significant."
+      }
+    },
+    {
+      "id": "p141-rx-idfs-five",
+      "cohort": "p141-rx",
+      "population": "RxPONDER — Women with hormone receptor-positive, HER2-negative breast cancer, one to three positive axillary nodes and a recurrence score of 0 to 25 in the survival analysis.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Chemotherapy plus endocrine therapy",
+          "percent": 92.2
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 91
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal",
+        "test": "Log-rank test"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature.",
+        "eventsObserved": 481
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 5.3,
+        "unit": "years"
+      },
+      "endpointDefinition": "Invasive disease–free survival was defined as the time from the date of randomization to the date of a first invasive recurrence (local, regional, or distant), a new invasive primary cancer (breast cancer or another type of cancer), or death from any cause.",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "Invasive disease–free survival at 5 years was 92.2% among participants in the chemoendocrine group, as compared with 91.0% among those in the endocrine-only group (P = 0.10 by the log-rank test)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "With a median follow-up of 5.3 years, the current analysis included 481 events of invasive disease recurrence, new primary cancer, or death (the components of invasive disease-free survival), which corresponded to 58% of the total expected events."
+      }
+    },
+    {
+      "id": "p141-rx-pre-idfs",
+      "cohort": "p141-rx-pre",
+      "population": "RxPONDER — Premenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy plus endocrine therapy",
+      "referenceGroup": "Endocrine therapy alone",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.83
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Invasive disease–free survival was defined as the time from the date of randomization to the date of a first invasive recurrence (local, regional, or distant), a new invasive primary cancer (breast cancer or another type of cancer), or death from any cause.",
+      "subgroup": {
+        "definition": "Premenopausal at randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "In premenopausal women, the rate of invasive disease–free survival at 5 years among those in the chemoendocrine group was 93.9%, as compared with 89.0% among those in the endocrine-only group (absolute difference, 4.9 percentage points), with a significant chemotherapy benefit (hazard ratio for invasive disease recurrence, new primary cancer [breast cancer or another type], or death, 0.60; 95% CI, 0.43 to 0.83; P = 0.002)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Invasive disease–free survival was defined as the time from the date of randomization to the date of a first invasive recurrence (local, regional, or distant), a new invasive primary cancer (breast cancer or another type of cancer), or death from any cause."
+      }
+    },
+    {
+      "id": "p141-rx-pre-five",
+      "cohort": "p141-rx-pre",
+      "population": "RxPONDER — Premenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Chemotherapy plus endocrine therapy",
+          "percent": 93.9
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 89
+        }
+      ],
+      "subgroup": {
+        "definition": "Premenopausal at randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "In premenopausal women, the rate of invasive disease–free survival at 5 years among those in the chemoendocrine group was 93.9%, as compared with 89.0% among those in the endocrine-only group (absolute difference, 4.9 percentage points), with a significant chemotherapy benefit (hazard ratio for invasive disease recurrence, new primary cancer [breast cancer or another type], or death, 0.60; 95% CI, 0.43 to 0.83; P = 0.002)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "We also performed prespecified testing for the interaction between treatment and each stratification factor, with separate analyses conducted according to stratum if the interaction was significant."
+      }
+    },
+    {
+      "id": "p141-rx-pre-distant",
+      "cohort": "p141-rx-pre",
+      "population": "RxPONDER — Premenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25.",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy plus endocrine therapy",
+      "referenceGroup": "Endocrine therapy alone",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.87
+      },
+      "hypothesisTest": {
+        "pValue": 0.009,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Premenopausal at randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "In contrast, among premenopausal participants, a significant increase in distant relapse–free survival was observed in the chemoendocrine group as compared with the endocrine-only group (hazard ratio, 0.58; 95% CI, 0.39 to 0.87; P = 0.009; absolute difference at 5 years, 3.3 percentage points; 95% CI, 0.8 to 5.8) (Fig. 2F)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Secondary end points included distant relapse–free survival (i.e., the time to distant recurrence or death from any cause) and overall survival."
+      }
+    },
+    {
+      "id": "p141-rx-post-idfs",
+      "cohort": "p141-rx-post",
+      "population": "RxPONDER — Postmenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy plus endocrine therapy",
+      "referenceGroup": "Endocrine therapy alone",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.82,
+        "upper": 1.26
+      },
+      "hypothesisTest": {
+        "pValue": 0.89,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Invasive disease–free survival was defined as the time from the date of randomization to the date of a first invasive recurrence (local, regional, or distant), a new invasive primary cancer (breast cancer or another type of cancer), or death from any cause.",
+      "subgroup": {
+        "definition": "Postmenopausal at randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "There was no significant between-group difference in invasive disease–free survival among postmenopausal women. Estimates of invasive disease–free survival at 5 years were 91.3% in the chemoendocrine group and 91.9% in the endocrine-only group (hazard ratio for invasive disease recurrence, new primary cancer [breast cancer or another type], or death, 1.02; 95% CI, 0.82 to 1.26; P = 0.89)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Invasive disease–free survival was defined as the time from the date of randomization to the date of a first invasive recurrence (local, regional, or distant), a new invasive primary cancer (breast cancer or another type of cancer), or death from any cause."
+      }
+    },
+    {
+      "id": "p141-rx-post-five",
+      "cohort": "p141-rx-post",
+      "population": "RxPONDER — Postmenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Chemotherapy plus endocrine therapy",
+          "percent": 91.3
+        },
+        {
+          "group": "Endocrine therapy alone",
+          "percent": 91.9
+        }
+      ],
+      "subgroup": {
+        "definition": "Postmenopausal at randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "There was no significant between-group difference in invasive disease–free survival among postmenopausal women. Estimates of invasive disease–free survival at 5 years were 91.3% in the chemoendocrine group and 91.9% in the endocrine-only group (hazard ratio for invasive disease recurrence, new primary cancer [breast cancer or another type], or death, 1.02; 95% CI, 0.82 to 1.26; P = 0.89)"
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "Overall survival data are not mature."
+      }
+    },
+    {
+      "id": "p141-rx-post-distant",
+      "cohort": "p141-rx-post",
+      "population": "RxPONDER — Postmenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25.",
+      "endpoint": "Distant relapse-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy plus endocrine therapy",
+      "referenceGroup": "Endocrine therapy alone",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.81,
+        "upper": 1.37
+      },
+      "hypothesisTest": {
+        "pValue": 0.7,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Postmenopausal at randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "Among postmenopausal participants, the two treatment groups were not significantly different with respect to distant relapse–free survival (hazard ratio for distant recurrence or death, 1.05; 95% CI, 0.81 to 1.37; P = 0.70; absolute difference at 5 years, 0.1 percentage point; 95% CI, −0.8 to 1.7) (Fig. 2E)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Secondary end points included distant relapse–free survival (i.e., the time to distant recurrence or death from any cause) and overall survival."
+      }
+    }
+  ]
+}

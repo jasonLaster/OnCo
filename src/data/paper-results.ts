@@ -265,6 +265,14 @@ import supplementPool128 from "./paper-results-fulltext-pool128-gi-2026-12.json"
 import supplementPool126 from "./paper-results-fulltext-pool126-heme-2026-12.json"; batches.push(supplementPool126);
 import supplementPool129 from "./paper-results-fulltext-pool129-cns-rare-2026-12.json"; batches.push(supplementPool129);
 import supplementPool131 from "./paper-results-fulltext-pool131-unread-rcts-2026-12.json"; batches.push(supplementPool131);
+import supplementPool137 from "./paper-results-fulltext-pool137-gi-2026-12.json"; batches.push(supplementPool137);
+import supplementPool138 from "./paper-results-fulltext-pool138-pre2018-rcts-2026-12.json"; batches.push(supplementPool138);
+import supplementPool139 from "./paper-results-fulltext-pool139-heme-2026-12.json"; batches.push(supplementPool139);
+import supplementPool140 from "./paper-results-fulltext-pool140-cns-rare-2026-12.json"; batches.push(supplementPool140);
+import supplementPool141 from "./paper-results-fulltext-pool141-unread-rcts-2026-12.json"; batches.push(supplementPool141);
+import supplementPool147 from "./paper-results-fulltext-pool147-pre2018-rcts-2026-12.json"; batches.push(supplementPool147);
+import supplementPool150 from "./paper-results-fulltext-pool150-floor-2026-12.json"; batches.push(supplementPool150);
+import supplementPool152 from "./paper-results-fulltext-pool152-unread-rcts-2026-12.json"; batches.push(supplementPool152);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {
@@ -322,5 +330,24 @@ import pool104GuMelResults from "./paper-results-fulltext-pool104-gu-mel-2026-12
 import { supplementPool124 } from "./reasoning/ingestion-backfill-pool124-gu-mel-hnscc-2026-12"; supplementPool124(byPmid);
 import { supplementPool125 } from "./reasoning/ingestion-backfill-pool125-thoracic-gynae-2026-12"; supplementPool125(byPmid);
 import { supplementPool130 } from "./reasoning/ingestion-backfill-pool130-floor-2026-12"; supplementPool130(byPmid);
+import { supplementPool133 } from "./reasoning/ingestion-backfill-pool133-floor-2026-12"; supplementPool133(byPmid);
+import { supplementPool134 } from "./reasoning/ingestion-backfill-pool134-gu-mel-hnscc-2026-12"; supplementPool134(byPmid);
+import { supplementPool135 } from "./reasoning/ingestion-backfill-pool135-thoracic-gynae-2026-12"; supplementPool135(byPmid);
+import { supplementPool136 } from "./reasoning/ingestion-backfill-pool136-breast-2026-12"; supplementPool136(byPmid);
+import { supplementPool143 } from "./reasoning/ingestion-backfill-pool143-floor-2026-12"; supplementPool143(byPmid);
+// Pool 147 supplies earlier estimates of these same contrasts. Keep the later
+// reports as the current readings and preserve the existing SOFT follow-up chain.
+for (const [pmid, later, earlier] of [
+  ["39259927", "aphinity-idfs-hr-node-positive-2024", "p147-aph-positive"],
+  ["36493334", "bsurv-soft-os", "p147-soft-os"],
+] as const) {
+  const rows = byPmid[pmid];
+  const index = rows.findIndex(row => (row as { id?: string }).id === later);
+  const cut = PaperResultSchema.parse(rows[index]);
+  if (cut.kind !== "relative-effect" || cut.measure !== "hazard-ratio" || cut.supersedes) {
+    throw new Error("Check the follow-up for " + later);
+  }
+  rows[index] = { ...cut, supersedes: earlier };
+}
 
 export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);

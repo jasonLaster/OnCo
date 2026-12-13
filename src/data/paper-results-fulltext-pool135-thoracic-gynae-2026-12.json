@@ -1,0 +1,759 @@
+{
+  "22960745": [
+    {
+      "id": "p135-sq-alive",
+      "cohort": "p135-sq",
+      "population": "TCGA, previously untreated stage I–IV squamous cell carcinoma of the lung",
+      "endpoint": "Alive at last follow-up",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Last available follow-up",
+      "groups": [
+        {
+          "group": "Patients with lung squamous cell carcinoma",
+          "percent": 60
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 15.8,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Samples and clinical data",
+        "text": "The median follow-up for the cohort was 15.8 months, and 60% of patients were alive at the time of last follow-up (data updated in November 2011).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/"
+      },
+      "context": {
+        "location": "Samples and clinical data",
+        "text": "Tumor samples were obtained from 178 patients with previously untreated stage I–IV lung SqCC."
+      }
+    },
+    {
+      "id": "p135-sq-stress",
+      "cohort": "p135-sq",
+      "population": "TCGA, previously untreated stage I–IV squamous cell carcinoma of the lung",
+      "endpoint": "Alteration of NFE2L2, KEAP1 or CUL3",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Squamous tumours",
+          "percent": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Somatically altered pathways",
+        "text": "We observed mutations and copy number alterations of NFE2L2 and KEAP1 and/or deletion or mutation of CUL3 in 34% of cases (Figure 2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/"
+      },
+      "context": {
+        "location": "Samples and clinical data",
+        "text": "Tumor samples were obtained from 178 patients with previously untreated stage I–IV lung SqCC."
+      }
+    },
+    {
+      "id": "p135-sq-differentiation",
+      "cohort": "p135-sq",
+      "population": "TCGA, previously untreated stage I–IV squamous cell carcinoma of the lung",
+      "endpoint": "Alteration in a squamous differentiation gene",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Squamous tumours",
+          "percent": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Somatically altered pathways",
+        "text": "We also found alterations in genes with known roles in squamous cell differentiation in 44% of samples, including overexpression and amplification of SOX2 and TP63, loss-of-function mutations in NOTCH1, NOTCH2, and ASCL4 and focal deletions in FOXP1 (Figure 2).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/"
+      },
+      "context": {
+        "location": "Samples and clinical data",
+        "text": "Tumor samples were obtained from 178 patients with previously untreated stage I–IV lung SqCC."
+      }
+    },
+    {
+      "id": "p135-sq-broad",
+      "cohort": "p135-sq",
+      "population": "TCGA, previously untreated stage I–IV squamous cell carcinoma of the lung",
+      "endpoint": "Mutation in at least one of the protein families screened for potential targets",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Squamous tumours",
+          "numerator": 171,
+          "denominator": 178
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Therapeutic targets",
+        "text": "The presence of new potential therapeutic targets in lung SqCC was suggested by the observation that 96% of tumors (171 of 178) contain one or more mutations in tyrosine kinases, serine/threonine kinases, PI3K catalytic and regulatory subunits, nuclear hormone receptors, G protein-coupled receptors, proteases and tyrosine phosphatases (Supplementary Figure S7.D.1a and Supplementary Data S7.2 and S7.3).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/"
+      },
+      "context": {
+        "location": "Samples and clinical data",
+        "text": "Tumor samples were obtained from 178 patients with previously untreated stage I–IV lung SqCC."
+      }
+    },
+    {
+      "id": "p135-sq-candidate",
+      "cohort": "p135-sq",
+      "population": "TCGA, previously untreated stage I–IV squamous cell carcinoma of the lung",
+      "endpoint": "Somatic alteration in a potentially targetable gene under the study criteria",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Squamous tumours",
+          "percent": 64,
+          "numerator": 114
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Therapeutic targets",
+        "text": "Using those criteria, we identified 114 cases with somatic alteration of a potentially targetable gene (64%) (Supplementary Figure S7.D.1b and Supplementary Data S7.4).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/"
+      },
+      "context": {
+        "location": "Therapeutic targets",
+        "text": "We selected potential therapeutic targets based on several features, including (i) availability of an FDA-approved targeted therapeutic agent or one under study in current clinical trials (Supplementary Data S7.2) (ii) confirmation of the altered allele in RNA-sequencing; and (iii) Mutation Assessor score40."
+      }
+    },
+    {
+      "id": "p135-sq-pathway",
+      "cohort": "p135-sq",
+      "population": "TCGA, previously untreated stage I–IV squamous cell carcinoma of the lung",
+      "endpoint": "Alteration in the PI3K/AKT, RTK or RAS pathways after expression filtering",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Squamous tumours",
+          "percent": 69
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Therapeutic targets",
+        "text": "To complement a gene-centered search for potential therapeutic targets, we analyzed core cellular pathways known to represent potential therapeutic vulnerabilities: PI3K/AKT, RTK and RAS. Analysis of the 178 lung SqCCs revealed alteration in at least one of those pathways in 69% of samples after restriction of the analysis to mutations confirmed by RNA-sequencing and to amplifications associated with overexpression of the target gene (Figure 5).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/"
+      },
+      "context": {
+        "location": "Samples and clinical data",
+        "text": "Tumor samples were obtained from 178 patients with previously untreated stage I–IV lung SqCC."
+      }
+    }
+  ],
+  "25079552": [
+    {
+      "id": "p135-ad-alive",
+      "cohort": "p135-ad",
+      "population": "TCGA, previously untreated lung adenocarcinoma with matched normal tissue",
+      "endpoint": "Alive at last follow-up",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Last available follow-up",
+      "groups": [
+        {
+          "group": "Patients with lung adenocarcinoma",
+          "numerator": 163,
+          "denominator": 230
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 19,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Clinical samples and histopathologic data",
+        "text": "Median follow-up was 19 months, and 163 patients were alive at the time of last follow-up.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/"
+      },
+      "context": {
+        "location": "Clinical samples and histopathologic data",
+        "text": "We analysed tumour and matched normal material from 230 previously untreated lung adenocarcinoma patients who provided informed consent (Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "p135-ad-driver",
+      "cohort": "p135-ad",
+      "population": "TCGA, previously untreated lung adenocarcinoma with matched normal tissue",
+      "endpoint": "Known activating driver oncogene mutation",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Lung adenocarcinomas",
+          "numerator": 143,
+          "denominator": 230
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Candidate driver genes",
+        "text": "Sixty-two percent (143/230) of tumours harboured known activating mutations in known driver oncogenes, as defined by others30.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/"
+      },
+      "context": {
+        "location": "Clinical samples and histopathologic data",
+        "text": "We analysed tumour and matched normal material from 230 previously untreated lung adenocarcinoma patients who provided informed consent (Supplementary Table 1)."
+      }
+    },
+    {
+      "id": "p135-ad-kras",
+      "cohort": "p135-ad",
+      "population": "TCGA, previously untreated lung adenocarcinoma with matched normal tissue",
+      "endpoint": "KRAS mutation classified as a driver",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Lung adenocarcinomas",
+          "numerator": 74,
+          "denominator": 230
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Candidate driver genes",
+        "text": "Sixty-two percent (143/230) of tumours harboured known activating mutations in known driver oncogenes, as defined by others30. Cancer-associated mutations in KRAS (32%, n =74), EGFR (11%, n =26) and BRAF (7%, n =16) were common.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/"
+      },
+      "context": {
+        "location": "Candidate driver genes",
+        "text": "Additional, previously uncharacterized KRAS, EGFR and BRAF mutations were observed, but were not classified as driver oncogenes for the purposes of our analyses (see Supplementary Fig. 9a for depiction of all mutations of known and unknown significance); explaining the differing mutation frequencies in each gene between this analysis and the overall mutational analysis described above."
+      }
+    },
+    {
+      "id": "p135-ad-egfr",
+      "cohort": "p135-ad",
+      "population": "TCGA, previously untreated lung adenocarcinoma with matched normal tissue",
+      "endpoint": "EGFR mutation classified as a driver",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Lung adenocarcinomas",
+          "numerator": 26,
+          "denominator": 230
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Candidate driver genes",
+        "text": "Sixty-two percent (143/230) of tumours harboured known activating mutations in known driver oncogenes, as defined by others30. Cancer-associated mutations in KRAS (32%, n =74), EGFR (11%, n =26) and BRAF (7%, n =16) were common.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/"
+      },
+      "context": {
+        "location": "Candidate driver genes",
+        "text": "Additional, previously uncharacterized KRAS, EGFR and BRAF mutations were observed, but were not classified as driver oncogenes for the purposes of our analyses (see Supplementary Fig. 9a for depiction of all mutations of known and unknown significance); explaining the differing mutation frequencies in each gene between this analysis and the overall mutational analysis described above."
+      }
+    },
+    {
+      "id": "p135-ad-braf",
+      "cohort": "p135-ad",
+      "population": "TCGA, previously untreated lung adenocarcinoma with matched normal tissue",
+      "endpoint": "BRAF mutation classified as a driver",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Lung adenocarcinomas",
+          "numerator": 16,
+          "denominator": 230
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Candidate driver genes",
+        "text": "Sixty-two percent (143/230) of tumours harboured known activating mutations in known driver oncogenes, as defined by others30. Cancer-associated mutations in KRAS (32%, n =74), EGFR (11%, n =26) and BRAF (7%, n =16) were common.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/"
+      },
+      "context": {
+        "location": "Candidate driver genes",
+        "text": "Additional, previously uncharacterized KRAS, EGFR and BRAF mutations were observed, but were not classified as driver oncogenes for the purposes of our analyses (see Supplementary Fig. 9a for depiction of all mutations of known and unknown significance); explaining the differing mutation frequencies in each gene between this analysis and the overall mutational analysis described above."
+      }
+    },
+    {
+      "id": "p135-ad-expanded",
+      "cohort": "p135-ad",
+      "population": "TCGA, previously untreated lung adenocarcinoma with matched normal tissue",
+      "endpoint": "Putative RTK/RAS/RAF driver event after expanded analysis",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Lung adenocarcinomas",
+          "percent": 76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Candidate driver genes",
+        "text": "This analysis increases the rate at which putative somatic lung adenocarcinoma driver events can be identified within the RTK/RAS/RAF pathway to 76% (Fig. 3d).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/"
+      },
+      "context": {
+        "location": "Candidate driver genes",
+        "text": "Sixty-two percent (143/230) of tumours harboured known activating mutations in known driver oncogenes, as defined by others30."
+      }
+    }
+  ],
+  "23636398": [
+    {
+      "id": "p135-ec-recurred",
+      "cohort": "p135-ec",
+      "population": "TCGA, endometrial carcinoma with matched germline DNA",
+      "endpoint": "Recurrence during follow-up",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During available follow-up",
+      "groups": [
+        {
+          "group": "Endometrial carcinoma cohort",
+          "percent": 21
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 195
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "The median follow-up of the cohort was 32 months (range, 1–195 months); 21% of the patients have recurred, and 11% have died.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704730/"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Tumour samples and corresponding germline DNA were collected from 373 patients, including 307 endometrioid and 66 serous (53) or mixed histology (13) cases."
+      }
+    },
+    {
+      "id": "p135-ec-died",
+      "cohort": "p135-ec",
+      "population": "TCGA, endometrial carcinoma with matched germline DNA",
+      "endpoint": "Death during follow-up",
+      "endpointType": "clinical",
+      "analysisUnit": "patients",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During available follow-up",
+      "groups": [
+        {
+          "group": "Endometrial carcinoma cohort",
+          "percent": 11
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 32,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1,
+          "upper": 195
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Results",
+        "text": "The median follow-up of the cohort was 32 months (range, 1–195 months); 21% of the patients have recurred, and 11% have died.",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704730/"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Tumour samples and corresponding germline DNA were collected from 373 patients, including 307 endometrioid and 66 serous (53) or mixed histology (13) cases."
+      }
+    },
+    {
+      "id": "p135-ec-serous",
+      "cohort": "p135-ec-serous",
+      "population": "TCGA, endometrial carcinoma with matched germline DNA, serous tumours",
+      "endpoint": "Assignment to copy-number cluster 4",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Serous tumours",
+          "numerator": 50,
+          "denominator": 53
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Somatic copy number alterations",
+        "text": "Most of the serous (50 out of 53; 94%) and mixed histology (8 out of 13; 62%) tumours clustered with 36 (12%) of the 289 endometrioid tumours, including 24% of grade 3 and 5% of grade 1 or 2, into copy-number cluster 4; a single group characterized by a very high degree of SCNAs (Supplementary Fig. 2.1; focal SCNAs with false discovery rate (FDR) < 0.15, and Supplementary Data 2.1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704730/"
+      },
+      "context": {
+        "location": "Somatic copy number alterations",
+        "text": "Somatic copy number alterations (SCNAs) were assessed in 363 endometrial carcinomas. Unsupervised hierarchical clustering grouped the tumours into four clusters (Fig. 1a)."
+      }
+    },
+    {
+      "id": "p135-ec-mixed",
+      "cohort": "p135-ec-mixed",
+      "population": "TCGA, endometrial carcinoma with matched germline DNA, mixed histology tumours",
+      "endpoint": "Assignment to copy-number cluster 4",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Mixed histology tumours",
+          "numerator": 8,
+          "denominator": 13
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Somatic copy number alterations",
+        "text": "Most of the serous (50 out of 53; 94%) and mixed histology (8 out of 13; 62%) tumours clustered with 36 (12%) of the 289 endometrioid tumours, including 24% of grade 3 and 5% of grade 1 or 2, into copy-number cluster 4; a single group characterized by a very high degree of SCNAs (Supplementary Fig. 2.1; focal SCNAs with false discovery rate (FDR) < 0.15, and Supplementary Data 2.1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704730/"
+      },
+      "context": {
+        "location": "Somatic copy number alterations",
+        "text": "Somatic copy number alterations (SCNAs) were assessed in 363 endometrial carcinomas. Unsupervised hierarchical clustering grouped the tumours into four clusters (Fig. 1a)."
+      }
+    },
+    {
+      "id": "p135-ec-endometrioid",
+      "cohort": "p135-ec-endometrioid",
+      "population": "TCGA, endometrial carcinoma with matched germline DNA, endometrioid tumours",
+      "endpoint": "Assignment to copy-number cluster 4",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Endometrioid tumours",
+          "numerator": 36,
+          "denominator": 289
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Somatic copy number alterations",
+        "text": "Most of the serous (50 out of 53; 94%) and mixed histology (8 out of 13; 62%) tumours clustered with 36 (12%) of the 289 endometrioid tumours, including 24% of grade 3 and 5% of grade 1 or 2, into copy-number cluster 4; a single group characterized by a very high degree of SCNAs (Supplementary Fig. 2.1; focal SCNAs with false discovery rate (FDR) < 0.15, and Supplementary Data 2.1).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704730/"
+      },
+      "context": {
+        "location": "Somatic copy number alterations",
+        "text": "Somatic copy number alterations (SCNAs) were assessed in 363 endometrial carcinomas. Unsupervised hierarchical clustering grouped the tumours into four clusters (Fig. 1a)."
+      }
+    },
+    {
+      "id": "p135-ec-pfs",
+      "cohort": "p135-ec-copy",
+      "population": "TCGA, endometrial carcinoma with matched germline DNA, copy-number analysis",
+      "endpoint": "Progression-free survival by copy-number cluster",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Serous-like cluster",
+        "Endometrioid clusters"
+      ],
+      "referenceGroup": "Endometrioid clusters",
+      "direction": "Shorter progression-free survival in the serous-like cluster",
+      "hypothesisTest": {
+        "test": "log-rank",
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "location": "Somatic copy number alterations",
+        "text": "As expected, tumours in the ‘serous-like’ cluster (cluster 4) had significantly worse progression-free survival than tumours in the endometrioid cluster groups (P = 0.003, log-rank, Fig. 1b).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704730/"
+      },
+      "context": {
+        "location": "Somatic copy number alterations",
+        "text": "Somatic copy number alterations (SCNAs) were assessed in 363 endometrial carcinomas. Unsupervised hierarchical clustering grouped the tumours into four clusters (Fig. 1a)."
+      }
+    },
+    {
+      "id": "p135-ec-ultra",
+      "cohort": "p135-ec-exome",
+      "population": "TCGA, endometrial carcinoma with matched germline DNA",
+      "endpoint": "Ultramutated tumours with POLE exonuclease domain mutations",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Tumours with paired exomes",
+          "numerator": 17,
+          "denominator": 248
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Exome sequence analysis",
+        "text": "The ultramutated group consisted of 17 (7%) tumours exemplified by an increased C→A transversion frequency, all with mutations in the exonuclease domain of POLE, and an improved progression-free survival (Fig. 2a, c).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3704730/"
+      },
+      "context": {
+        "location": "Exome sequence analysis",
+        "text": "We sequenced the exomes of 248 tumour/normal pairs."
+      }
+    }
+  ],
+  "31477716": [
+    {
+      "id": "p135-moc-cdkn2a",
+      "cohort": "p135-moc-profile",
+      "population": "Pathology-reviewed primary mucinous ovarian carcinoma",
+      "endpoint": "CDKN2A copy number loss or mutation",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Profiled mucinous carcinomas",
+          "percent": 76
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "The most frequent genetic event in MOC was copy number loss or mutation in CDKN2A (76% of cases), followed by mutations in KRAS and TP53 (both 64%). Amplification of ERBB2 (26% of cases) and mutations in RNF43, BRAF, PIK3CA and ARID1A (8–12% of cases) were the next most frequent (Fig. 1a).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6718426/"
+      },
+      "context": {
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "We amassed over 500 potential mucinous ovarian tumors, including putative precursors, and undertook extensive pathological and clinical review to define a cohort of 255 primary MOC (Supplementary Data 1)."
+      }
+    },
+    {
+      "id": "p135-moc-kras",
+      "cohort": "p135-moc-profile",
+      "population": "Pathology-reviewed primary mucinous ovarian carcinoma",
+      "endpoint": "KRAS mutation",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Profiled mucinous carcinomas",
+          "percent": 64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "The most frequent genetic event in MOC was copy number loss or mutation in CDKN2A (76% of cases), followed by mutations in KRAS and TP53 (both 64%). Amplification of ERBB2 (26% of cases) and mutations in RNF43, BRAF, PIK3CA and ARID1A (8–12% of cases) were the next most frequent (Fig. 1a).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6718426/"
+      },
+      "context": {
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "We amassed over 500 potential mucinous ovarian tumors, including putative precursors, and undertook extensive pathological and clinical review to define a cohort of 255 primary MOC (Supplementary Data 1)."
+      }
+    },
+    {
+      "id": "p135-moc-tp53",
+      "cohort": "p135-moc-profile",
+      "population": "Pathology-reviewed primary mucinous ovarian carcinoma",
+      "endpoint": "TP53 mutation",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Profiled mucinous carcinomas",
+          "percent": 64
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "The most frequent genetic event in MOC was copy number loss or mutation in CDKN2A (76% of cases), followed by mutations in KRAS and TP53 (both 64%). Amplification of ERBB2 (26% of cases) and mutations in RNF43, BRAF, PIK3CA and ARID1A (8–12% of cases) were the next most frequent (Fig. 1a).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6718426/"
+      },
+      "context": {
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "We amassed over 500 potential mucinous ovarian tumors, including putative precursors, and undertook extensive pathological and clinical review to define a cohort of 255 primary MOC (Supplementary Data 1)."
+      }
+    },
+    {
+      "id": "p135-moc-erbb2",
+      "cohort": "p135-moc-profile",
+      "population": "Pathology-reviewed primary mucinous ovarian carcinoma",
+      "endpoint": "ERBB2 amplification",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Profiled mucinous carcinomas",
+          "percent": 26
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "The most frequent genetic event in MOC was copy number loss or mutation in CDKN2A (76% of cases), followed by mutations in KRAS and TP53 (both 64%). Amplification of ERBB2 (26% of cases) and mutations in RNF43, BRAF, PIK3CA and ARID1A (8–12% of cases) were the next most frequent (Fig. 1a).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6718426/"
+      },
+      "context": {
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "We amassed over 500 potential mucinous ovarian tumors, including putative precursors, and undertook extensive pathological and clinical review to define a cohort of 255 primary MOC (Supplementary Data 1)."
+      }
+    },
+    {
+      "id": "p135-moc-one",
+      "cohort": "p135-moc-one",
+      "population": "Pathology-reviewed primary mucinous ovarian carcinoma, grade 1 mucinous carcinomas",
+      "endpoint": "Mutation in KRAS, BRAF or CDKN2A",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Grade 1 mucinous carcinomas",
+          "numerator": 83,
+          "denominator": 87
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Progression of MOC from precursor tumors: mutation analysis",
+        "text": "For example, a mutation in KRAS, BRAF and/or CDKN2A was observed in 95% of grade 1 (83/87), 88.6% of grade 2 (70/79) and 83% of grade 3 (20/24) MOC and was also present in 95% of MBT (Supplementary Tables 5 and 6).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6718426/"
+      },
+      "context": {
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "We amassed over 500 potential mucinous ovarian tumors, including putative precursors, and undertook extensive pathological and clinical review to define a cohort of 255 primary MOC (Supplementary Data 1)."
+      }
+    },
+    {
+      "id": "p135-moc-two",
+      "cohort": "p135-moc-two",
+      "population": "Pathology-reviewed primary mucinous ovarian carcinoma, grade 2 mucinous carcinomas",
+      "endpoint": "Mutation in KRAS, BRAF or CDKN2A",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Grade 2 mucinous carcinomas",
+          "numerator": 70,
+          "denominator": 79
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Progression of MOC from precursor tumors: mutation analysis",
+        "text": "For example, a mutation in KRAS, BRAF and/or CDKN2A was observed in 95% of grade 1 (83/87), 88.6% of grade 2 (70/79) and 83% of grade 3 (20/24) MOC and was also present in 95% of MBT (Supplementary Tables 5 and 6).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6718426/"
+      },
+      "context": {
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "We amassed over 500 potential mucinous ovarian tumors, including putative precursors, and undertook extensive pathological and clinical review to define a cohort of 255 primary MOC (Supplementary Data 1)."
+      }
+    },
+    {
+      "id": "p135-moc-three",
+      "cohort": "p135-moc-three",
+      "population": "Pathology-reviewed primary mucinous ovarian carcinoma, grade 3 mucinous carcinomas",
+      "endpoint": "Mutation in KRAS, BRAF or CDKN2A",
+      "endpointType": "biomarker",
+      "analysisUnit": "tumours",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Tumour profiling",
+      "groups": [
+        {
+          "group": "Grade 3 mucinous carcinomas",
+          "numerator": 20,
+          "denominator": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "location": "Progression of MOC from precursor tumors: mutation analysis",
+        "text": "For example, a mutation in KRAS, BRAF and/or CDKN2A was observed in 95% of grade 1 (83/87), 88.6% of grade 2 (70/79) and 83% of grade 3 (20/24) MOC and was also present in 95% of MBT (Supplementary Tables 5 and 6).",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6718426/"
+      },
+      "context": {
+        "location": "Genetic analysis of mucinous ovarian tumors and other tumor sites",
+        "text": "We amassed over 500 potential mucinous ovarian tumors, including putative precursors, and undertook extensive pathological and clinical review to define a cohort of 255 primary MOC (Supplementary Data 1)."
+      }
+    }
+  ]
+}

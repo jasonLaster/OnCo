@@ -372,6 +372,8 @@ for (const [pmid, rows] of Object.entries(pool115Results)) {
   paper.reportedResults = paperResults[pmid] = rows;
 }
 namedSlices.forEach(([name, slice]) => appendPool115(name, slice));
+import { appendPool143, registerPool143Reports } from "./ingestion-backfill-pool143-floor-2026-12";
+registerPool143Reports(ALL_INPUTS);
 import { appendPool114, registerPool114 } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
 registerPool114(paperResults, graph().kind("paper"));
 namedSlices.forEach(([name, slice]) => appendPool114(name, slice));
@@ -407,6 +409,19 @@ import { appendPool126 } from "./ingestion-backfill-pool126-heme-2026-12"; named
 import { appendPool129 } from "./ingestion-backfill-pool129-cns-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool129(name, slice));
 import { appendPool131 } from "./ingestion-backfill-pool131-unread-rcts-2026-12"; namedSlices.forEach(([name, slice]) => appendPool131(name, slice));
 import { appendPool130 } from "./ingestion-backfill-pool130-floor-2026-12"; namedSlices.forEach(([name, slice]) => appendPool130(name, slice));
+import { appendPool133 } from "./ingestion-backfill-pool133-floor-2026-12"; namedSlices.forEach(([name, slice]) => appendPool133(name, slice));
+import { appendPool134 } from "./ingestion-backfill-pool134-gu-mel-hnscc-2026-12"; namedSlices.forEach(([name, slice]) => appendPool134(name, slice));
+import { appendPool135 } from "./ingestion-backfill-pool135-thoracic-gynae-2026-12"; namedSlices.forEach(([name, slice]) => appendPool135(name, slice));
+import { appendPool136 } from "./ingestion-backfill-pool136-breast-2026-12"; namedSlices.forEach(([name, slice]) => appendPool136(name, slice));
+import { appendPool137 } from "./ingestion-backfill-pool137-gi-2026-12"; namedSlices.forEach(([name, slice]) => appendPool137(name, slice));
+import { appendPool138 } from "./ingestion-backfill-pool138-pre2018-rcts-2026-12"; namedSlices.forEach(([name, slice]) => appendPool138(name, slice));
+import { appendPool139 } from "./ingestion-backfill-pool139-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool139(name, slice));
+import { appendPool140 } from "./ingestion-backfill-pool140-cns-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool140(name, slice));
+import { appendPool141 } from "./ingestion-backfill-pool141-unread-rcts-2026-12"; namedSlices.forEach(([name, slice]) => appendPool141(name, slice));
+namedSlices.forEach(([name, slice]) => appendPool143(name, slice));
+import { appendPool147 } from "./ingestion-backfill-pool147-pre2018-rcts-2026-12"; namedSlices.forEach(([name, slice]) => appendPool147(name, slice));
+import { appendPool150 } from "./ingestion-backfill-pool150-floor-2026-12"; namedSlices.forEach(([name, slice]) => appendPool150(name, slice));
+import { appendPool152 } from "./ingestion-backfill-pool152-unread-rcts-2026-12"; namedSlices.forEach(([name, slice]) => appendPool152(name, slice));
 
 const slices = namedSlices.map(([, slice]) => slice);
 

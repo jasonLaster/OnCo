@@ -122,7 +122,7 @@ describe("decision compiler: card evidence", () => {
 });
 
 describe("decision compiler: compiled aids", () => {
-  it("serves 71 compiled aids and no classic one, covering all 72 decision models", () => {
+  it("serves 72 compiled aids and no classic one, covering all 73 decision models", () => {
     expect([...COMPILED_MODEL_IDS].sort()).toEqual([
       "adrenocortical-carcinoma-decision", "all-treatment-decision", "aml-mds-treatment-decision", "anal-scc-decision", "bcc-treatment-decision", "biliary-tract-treatment-decision", "bone-sarcoma-decision", "breast-axilla-nodal-rt-decision", "breast-radiotherapy-decision", "breast-surgery-decision", "breast-survivorship-decision",
       "cll-treatment-decision", "cml-treatment-decision", "colon-adjuvant-decision", "cutaneous-scc-decision", "dlbcl-treatment-decision", "follicular-lymphoma-decision", "gallbladder-polyp-decision", "gastric-gej-treatment-decision", "gist-treatment-decision", "glioblastoma-1l-decision", "gtn-treatment-decision", "gyn-cervical-decision", "gyn-endometrial-decision",
@@ -130,12 +130,13 @@ describe("decision compiler: compiled aids", () => {
       "kaposi-sarcoma-decision", "mantle-cell-lymphoma-decision", "mastectomy-type-decision", "melanoma-io-decision", "melanoma-stage-iii-perioperative-decision", "merkel-cell-decision", "metastatic-colorectal-decision", "metastatic-her2-decision",
       "metastatic-hrpos-sequencing-decision", "metastatic-nsclc-1l-decision", "metastatic-prostate-decision", "metastatic-tnbc-sequencing-decision", "mpn-treatment-decision",
       "myeloma-treatment-decision", "nasopharyngeal-carcinoma-decision", "neuroendocrine-treatment-decision", "nsclc-early-local-decision", "nsclc-stage3-decision", "oesophageal-treatment-decision", "ovarian-maintenance-decision", "ovarian-recurrent-decision", "pancreatic-first-decision", "pcnsl-treatment-decision", "penile-cancer-decision", "pleural-mesothelioma-decision", "prostate-localised-decision", "rcc-treatment-decision", "rectal-neoadjuvant-decision",
+      "salivary-gland-decision",
       "sclc-treatment-decision", "soft-tissue-sarcoma-decision", "t-cell-lymphoma-decision", "testicular-gct-decision", "thymic-tumours-decision", "thyroid-treatment-decision", "tnbc-neoadjuvant-backbone-decision", "tnbc-residual-adjuvant-decision", "urothelial-treatment-decision", "uveal-melanoma-decision", "vulvar-cancer-decision", "waldenstrom-treatment-decision",
     ]);
     // All nine classic aids are compiled and served under the hand-written aids' ids, in their slots. The colorectal aid
     // reads the colon and the rectal models, and the lung aid the local, resection and stage 3 models (G4).
-    expect(COMPILED_DECISION_TOOLS).toHaveLength(71);
-    expect(DECISION_TOOLS).toHaveLength(71);
+    expect(COMPILED_DECISION_TOOLS).toHaveLength(72);
+    expect(DECISION_TOOLS).toHaveLength(72);
     expect(CLASSIC_DECISION_TOOLS).toHaveLength(0);
     expect(compiledModelIds(toolById("colorectal-adjuvant-chemotherapy")!.compiled!)).toEqual(["colon-adjuvant-decision", "rectal-neoadjuvant-decision"]);
     expect(compiledModelIds(toolById("lung-early-stage")!.compiled!)).toEqual(["nsclc-early-local-decision", "nsclc-resected-adjuvant-decision", "nsclc-stage3-decision"]);
@@ -147,8 +148,8 @@ describe("decision compiler: compiled aids", () => {
     }
     const notYet = decisionModels.map(m => m.id).filter(id => !covered.has(id)).sort();
     expect(notYet).toEqual([]);
-    expect(decisionModels).toHaveLength(72);
-    expect(covered.size).toBe(72);
+    expect(decisionModels).toHaveLength(73);
+    expect(covered.size).toBe(73);
     for (const id of COMPILED_MODEL_IDS) {
       const config = compiledToolConfig(id)!;
       const t = toolById(config.toolId ?? id)!;
@@ -225,6 +226,35 @@ describe("decision compiler: compiled aids", () => {
     expect(tool.compiled!.status({ ...carcinoma, immune: "unknown" })["tet-pembrolizumab"].eligibility).toBe("undetermined");
     const missing = tool.compiled!.status({ ...answers, histology: "unknown" });
     expect(Object.values(missing).every(x => x.eligibility === "undetermined")).toBe(true);
+  });
+
+  it("separates salivary histology, molecular results and the prior treatment requirement", () => {
+    const tool = toolById("salivary-gland-decision")!;
+    const base = { setting: "duct", ar: "yes", her2: "both", ntrk: "no", prior: "yes" };
+    expect(tool.decide(base)).toEqual(["sgc-testing", "sgc-cab", "sgc-enza", "sgc-doc", "sgc-tdm", "sgc-dxd"]);
+    expect(tool.compiled!.status({ ...base, prior: "unknown" })["sgc-dxd"].eligibility).toBe("undetermined");
+    expect(tool.decide({ ...base, her2: "ish" })).not.toContain("sgc-dxd");
+    expect(tool.decide({ ...base, setting: "lung" })).toEqual(["sgc-watch"]);
+    const pending = tool.compiled!.status({ ...base, setting: "secretory", her2: "unknown", ntrk: "unknown" });
+    expect(pending["sgc-testing"].eligibility).toBe("applies");
+    for (const id of ["sgc-laro", "sgc-entre", "sgc-dxd"]) expect(pending[id].eligibility).toBe("undetermined");
+    expect(tool.decide({ ...base, setting: "other" })).toEqual([GAP_CARD_ID]);
+    const model = modelOf(tool)!;
+    const drugs = (id: string) => safetyRegimens(model.options.find(o => o.id === id)!);
+    expect(drugs("sgc-cab")).toEqual([["leuprolide", "bicalutamide"]]);
+    expect(drugs("sgc-doc")).toEqual([["trastuzumab", "docetaxel"]]);
+  });
+
+  it("retains the design limits for every uncontrolled salivary estimate", () => {
+    const seen = new Set<string>();
+    for (const card of Object.values(metaFor(toolById("salivary-gland-decision")!))) for (const claim of card.claims) {
+      const line = g.claims.get(claim.id)!.evidence[0];
+      if (!line || !["single-arm", "observational-comparison"].includes(line.inference)) continue;
+      expect(card.defeaters.map(d => d.id)).toContain(claim.id + "-no-control");
+      expect(["low", "very-low"], claim.id).toContain(claim.tier);
+      seen.add(claim.id);
+    }
+    expect(seen.size).toBe(11);
   });
 
   it("separates GTN schedules, induction, salvage and the score-independent PSTT/ETT pathway", () => {

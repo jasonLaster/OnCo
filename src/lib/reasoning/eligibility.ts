@@ -154,6 +154,7 @@ const dimensions = [
   "acidReducer", "pgpComedication", "cyp2c8Comedication", "cyp1a2Comedication", "anc", "platelets", "her2Reflex",
   "thymicHistology", "thymicSetting", "thymicOctreotideScan", "thymicCheckpointHistory",
   "gtnSetting", "gtnCourse", "gtnInterval",
+  "salivarySetting", "salivaryAr", "salivaryHer2", "salivaryNtrk", "salivaryPrior",
   "penileHistology", "penileSetting", "penilePrior", "penileMarker",
   "vulvarHistology", "vulvarSetting", "vulvarEarlyTumour", "vulvarSentinelNode", "vulvarPriorDrugTreatment",
 ];

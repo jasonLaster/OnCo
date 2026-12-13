@@ -10,7 +10,8 @@ import type { CountryDive } from "@/data/country-dive";
  * campaign, the Medicines and Related Substances Control Act 2003 (text on WIPO Lex), WHO's August 2026 list of
  * regulators at maturity level 3 and 4, the African Union's treaty status list, IAEA DIRAC's public table of centres,
  * the World Bank's health expenditure series, two reports in The Namibian (February and June 2026), and the indexed
- * abstracts of five papers resolved through Europe PMC.
+ * abstracts of five papers resolved through Europe PMC. The breast cancer and childhood cancer cards
+ * were checked against the full Boucheron and Kaholongo papers on 13 December 2026.
  *
  * Not reached: the Ministry of Health and Social Services, the Ministry of Finance's medical aid page and the
  * Namibia Medicines Regulatory Council's site did not answer a plain request. Each is named under `gaps`.
@@ -91,18 +92,18 @@ export const NA_DIVE: CountryDive = {
           id: "breast-journey",
           title: "Breast cancer at Windhoek Central Hospital: survival differed sharply between groups of women",
           plain:
-            "A study followed 405 women diagnosed with breast cancer at the public oncology centre of Windhoek Central Hospital between 2014 and 2016. Three years on, 60% of Black women were alive, against 80% of women of mixed ancestry and 89% of White women.",
+            "Among 405 women with breast cancer seen at Windhoek Central Hospital, estimated survival three years after diagnosis was 60% for Black women, 80% for women of mixed ancestry and 89% for White women.",
           detail:
-            "The study, the Namibian part of the African Breast Cancer: Disparities in Outcomes cohort, was published in JAMA Network Open in 2023. Of the 405 women, 300 were Black, 49 of mixed ancestry and 56 White. Early-stage diagnosis (stage I or II) was recorded in 37% of Black women and 75% of the other two groups combined; 60% and 77% respectively had reached a health worker within 60 days. Completion of surgery plus chemotherapy was 53% in Black women and 63% in the others, which the authors describe as low in all women. The cohort is women who reached the public centre in Windhoek, not every woman with breast cancer in the country.",
+            "The study recruited women from 2014 to 2016. Doctors diagnosed early disease (stage I or II) in 110 of 300 Black women, 37 of 49 women of mixed ancestry and 42 of 56 White women. From the first visit to a health worker to diagnosis, the median waits were 31, 23 and 8 days, respectively. The treatment analysis covered women without distant spread who were alive six months after diagnosis. Among those who received at least one of the two recommended treatments, 112 of 212 Black women, 22 of 36 women of mixed ancestry and 23 of 37 White women had surgery and completed chemotherapy. The study missed women who could not reach the centre.",
           links: [{ label: "Boucheron and colleagues: Analysis of the Breast Cancer Journey in Namibia (JAMA Network Open, 2023)", url: DOI_BOUCHERON }],
         },
         {
           id: "children",
           title: "Children with cancer are treated at Windhoek Central Hospital",
           plain:
-            "Two published reviews of children's cancer in Namibia both come from the paediatric oncology unit at Windhoek Central Hospital. The more recent counted 174 children admitted with cancer from 2011 to 2020, with blood cancers the commonest group.",
+            "Blood cancers were the most common diagnoses in a review of 174 children's files at Windhoek Central Hospital. The review covered admissions from 2011 to 2020.",
           detail:
-            "The 2023 review in PLoS One analysed 174 files of children aged 0 to 16 admitted from 1 January 2011 to 31 December 2020: 44.8% had haematopoietic cancers, leukaemias the commonest among them, 37.9% embryonal cancers, 13.8% soft tissue and bone sarcomas and 3.4% brain or central nervous system cancers; the median age at diagnosis was 5.13 years. An earlier review of 2003 to 2010, published in 2014, described the hospital as the only centre in Namibia to which children with cancer are referred, found a recorded incidence of 29.4 per million, lower than a study twenty years before, and concluded that many cancers were not being diagnosed or reported. WHO's 2020 profile estimated 93 cancers a year in children aged 0 to 14 and recorded no early detection programme or defined referral system for childhood cancer in 2019.",
+            "Of 1,000 available files, 463 fell outside the study period and 363 had poor documentation. Among the 174 children included, 44.8% had blood cancers, 37.9% embryonal cancers, 13.8% soft tissue and bone sarcomas and 3.4% brain or central nervous system cancers. The main results give a median age of 5 years at diagnosis. The study recorded deaths up to discharge, with no measure of survival after children went home. An earlier review of 2003 to 2010, published in 2014, described the hospital as the only centre in Namibia to which children with cancer are referred, found a recorded incidence of 29.4 per million, lower than a study twenty years before, and concluded that many cancers were not being diagnosed or reported. WHO's 2020 profile estimated 93 cancers a year in children aged 0 to 14 and recorded no early detection programme or defined referral system for childhood cancer in 2019.",
           links: [
             { label: "Kaholongo and Mashingaidze-Mano: Paediatric cancer burden in Namibia, 2011 to 2020 (PLoS One, 2023)", url: DOI_KAHOLONGO },
             { label: "Stefan and colleagues: Incidence of childhood cancer in Namibia (Pan African Medical Journal, 2014)", url: DOI_STEFAN },
@@ -320,7 +321,7 @@ export const NA_DIVE: CountryDive = {
   ],
   people: [],
   how:
-    "Every card was written from public sources read as raw text on 16 November 2026: IARC's GLOBOCAN 2024 fact sheet, the African Cancer Registry Network's page for the national registry, the Cancer Association of Namibia's page, the ministry's 2017 plan against non-communicable diseases, WHO's 2020 and 2021 country profiles and immunisation data, a WHO Africa report on the HPV campaign, the 2003 medicines Act, WHO's list of regulators, the African Union's treaty list, the IAEA's public radiotherapy table, the World Bank's health expenditure series, two newspaper reports and the abstracts of five papers resolved through Europe PMC. Trials were recounted from OnCo's graph on 18 November 2026, after its trial statuses were refreshed from the registry on 17 November, and the count on this page is unchanged.",
+    "Every card was written from public sources read as raw text on 16 November 2026: IARC's GLOBOCAN 2024 fact sheet, the African Cancer Registry Network's page for the national registry, the Cancer Association of Namibia's page, the ministry's 2017 plan against non-communicable diseases, WHO's 2020 and 2021 country profiles and immunisation data, a WHO Africa report on the HPV campaign, the 2003 medicines Act, WHO's list of regulators, the African Union's treaty list, the IAEA's public radiotherapy table, the World Bank's health expenditure series, two newspaper reports and the abstracts of five papers resolved through Europe PMC. The breast cancer and childhood cancer cards were checked against the full Boucheron and Kaholongo papers on 13 December 2026. Trials were recounted from OnCo's graph on 18 November 2026, after its trial statuses were refreshed from the registry on 17 November, and the count on this page is unchanged.",
   verify:
     "The registry's description dates from 2017, WHO's profile from 2019 data, and several government sites could not be read. Check with the Ministry of Health and Social Services, the treating hospital or the Cancer Association of Namibia before relying on anything here.",
   verifyLinks: [L_AFCRN, L_IARC, L_CAN],

@@ -3,14 +3,14 @@ import type { EntityInput, PaperInput } from "@/lib/schema";
 /**
  * Namibia: the papers behind /countries/na/ (wave 15) that the corpus did not hold. The institutions the page relies
  * on already exist (src/data/institutions/countries-2026-11-east-southern-africa.ts) and are linked, not repeated.
- * Each DOI was resolved through Europe PMC on 16 November 2026 and the figures in `findings` are taken from the
- * indexed abstract; nothing here comes from a full text OnCo did not read.
+ * Each DOI was resolved through Europe PMC on 16 November 2026 using the indexed abstracts. The Boucheron and
+ * Kaholongo records were checked against the full papers on 13 December 2026.
  *
  * Inbound links: the four papers list each other in `related`. No existing record links to them yet; the Namibian
  * registry, Windhoek Central Hospital's cancer centre and the ministry could carry them in `keyPapers`.
  */
 const asOf = "2026-11-16";
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & Partial<Pick<PaperInput, "asOf">>;
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -21,18 +21,26 @@ const KAHOLONGO = "paper-kaholongo-paediatric-cancer-windhoek-plosone-2023";
 const STEFAN = "paper-stefan-childhood-cancer-incidence-namibia-pamj-2014";
 
 const papers: PaperInput[] = [
-  p({ id: BOUCHERON, name: "The breast cancer journey in Namibia: stage, treatment and three-year survival at Windhoek Central Hospital",
+  p({ id: BOUCHERON, asOf: "2026-12-13", name: "The breast cancer journey in Namibia: stage, treatment and three-year survival at Windhoek Central Hospital",
     journal: "JAMA Network Open", year: 2023, doi: "10.1001/jamanetworkopen.2023.41402", pmid: "37921764", authors: "Boucheron P, Zietsman A, Pontac J, et al.", paperType: "observational", participants: 405,
-    tldr: "Among 405 women diagnosed with breast cancer at Namibia's main public cancer centre from 2014 to 2016, 60% of Black women were alive three years later, against 80% of women of mixed ancestry and 89% of White women. Black women were diagnosed later, and fewer than two thirds of all women completed surgery plus chemotherapy.",
-    summary: "Published as \"Analysis of the Breast Cancer Journey in Namibia\". The study used the Namibian part of the African Breast Cancer: Disparities in Outcomes cohort: all Namibian residents with confirmed new breast cancer who presented at the public oncology centre of Windhoek Central Hospital, recruited from September 2014 to October 2016 and followed for up to three years. It measured the journey against the indicators of WHO's Global Breast Cancer Initiative: early-stage diagnosis, prompt diagnosis and completed treatment.",
+    tldr: "Among 405 women with breast cancer seen at Windhoek Central Hospital, estimated survival three years after diagnosis was 60% for Black women, 80% for women of mixed ancestry and 89% for White women. Black women were also less likely to have an early diagnosis.",
+    summary: "The study recruited 504 women with newly diagnosed breast cancer at the public cancer centre from September 2014 to October 2016. The researchers followed the 405 Namibian residents in this analysis through medical records and phone calls. They grouped women by self-reported ethnicity and looked at stage, delays in care, treatment and survival.",
     findings: [
-      "405 women: 300 Black (74%), 49 of mixed ancestry (12%) and 56 White (14%).",
-      "Three-year overall survival was 60% (95% CI 54 to 66) in Black women, 80% (65 to 89) in women of mixed ancestry and 89% (77 to 95) in White women.",
-      "Early-stage diagnosis (stage I or II) was recorded in 37% of Black women and 75% of the other two groups combined; 60% and 77% respectively were diagnosed promptly.",
-      "Completion of surgery plus chemotherapy was 53% in Black women and 63% in the other two groups, described as low in all women.",
+      "By three years after diagnosis, 135 women had died. Follow-up ended earlier for five others. The researchers estimated that 66.5% of the women were alive at three years.",
+      "Three-year survival was 60.2% among 300 Black women, 79.6% among 49 women of mixed ancestry and 89.1% among 56 White women. The corresponding 95% confidence intervals were 54.4% to 65.5%, 65.4% to 88.5% and 77.3% to 94.9%.",
+      "Doctors diagnosed stage I or II disease in 110 of 300 Black women, 37 of 49 women of mixed ancestry and 42 of 56 White women.",
+      "From the first visit to a health worker to diagnosis, the median wait was 31 days for Black women, 23 days for women of mixed ancestry and 8 days for White women. The researchers excluded six women because the dates of their first visits were incorrect.",
+      "Within 60 days of their first visit, 178 Black women (60.1%), 35 women of mixed ancestry (71.4%) and 45 White women (83.3%) received a diagnosis (Table 3).",
+      "The authors assessed treatment in women without distant spread who were alive six months after diagnosis. Among those who received at least one of the two recommended treatments, 112 of 212 Black women, 22 of 36 women of mixed ancestry and 23 of 37 White women had surgery and completed chemotherapy.",
+      "When the authors included everyone for whom both treatments were recommended, the same counts became 112 of 236, 22 of 39 and 23 of 38, respectively (Supplement 1, eTable 7).",
     ],
-    whatItMeans: "The authors conclude that survival differences were matched by inequities along the whole journey, and that earlier diagnosis for Black Namibian women and better completion of treatment for all women are where improvement is needed.",
-    caveats: ["The cohort is women who reached the public centre in Windhoek, not all women with breast cancer in Namibia.", "Recruitment ended in 2016; services may have changed since."],
+    whatItMeans: "The authors call for earlier diagnosis for Black women and more support for women in all three groups to start and complete treatment.",
+    caveats: [
+      "The study excluded women treated privately and those unable to reach the centre. The study cannot establish what caused the differences in survival.",
+      "Survival included deaths from any cause. The researchers measured survival from diagnosis. They started counting time at risk at diagnosis or the first study interview, whichever came later.",
+      "Among the six-month survivors without distant spread, the researchers knew the treatment status of 240 of 247 Black women, 45 of 46 women of mixed ancestry and all 52 White women.",
+      "The abstract gives a combined completion figure of 63% for women of mixed ancestry and White women. Table 4 gives 61.1% and 62.2% separately, so the combined figure does not agree with the table. Completion was unknown for four Black women, one woman of mixed ancestry and one White woman.",
+    ],
     institutions: ["windhoek-central-hospital-oncology", "cancer-association-of-namibia", "iarc"], cancers: ["breast-cancer"], related: [KORN, KAHOLONGO],
     links: [doi("10.1001/jamanetworkopen.2023.41402", "JAMA Network Open 2023"), pubmed("37921764")] }),
 
@@ -50,17 +58,22 @@ const papers: PaperInput[] = [
     institutions: ["namibia-ministry-of-health"], cancers: ["cervical"], related: [BOUCHERON, STEFAN],
     links: [doi("10.1371/journal.pone.0263920", "PLoS One 2022"), pubmed("35171941")] }),
 
-  p({ id: KAHOLONGO, name: "Childhood cancers admitted to Windhoek Central Hospital, 2011 to 2020",
+  p({ id: KAHOLONGO, asOf: "2026-12-13", name: "Childhood cancers admitted to Windhoek Central Hospital, 2011 to 2020",
     journal: "PLoS One", year: 2023, doi: "10.1371/journal.pone.0292794", pmid: "37972109", authors: "Kaholongo NO, Mashingaidze-Mano R", paperType: "observational", participants: 174,
-    tldr: "A review of 174 children admitted with cancer to the paediatric oncology unit at Windhoek Central Hospital over ten years found that blood cancers, leukaemias the commonest among them, were the largest group. The median age at diagnosis was about five years.",
-    summary: "Published as \"Paediatric cancer burden in Namibia: A 10-year retrospective, analytical cohort study of patients admitted at Windhoek Central Hospital\". The authors reviewed the files of children aged 0 to 16 admitted to the paediatric oncology unit with a cancer diagnosis between 1 January 2011 and 31 December 2020, to update two earlier studies of the pattern of childhood cancer in Namibia.",
+    tldr: "Blood cancers were the most common diagnoses in the 174 childhood cancer files that researchers could analyse at Windhoek Central Hospital. The records tell us what happened up to discharge or death. They cannot tell us how many children survived in the years that followed.",
+    summary: "Researchers reviewed files from the paediatric oncology unit for children aged 0 to 16 admitted between January 2011 and December 2020. Of 1,000 available files, 463 fell outside the admission period and 363 had poor documentation. Only 174 met the study criteria.",
     findings: [
-      "174 files met the inclusion criteria; 55.7% of the children were boys.",
-      "Haematopoietic cancers made up 44.8% of diagnoses, embryonal cancers 37.9%, soft tissue and bone sarcomas 13.8% and brain or central nervous system cancers 3.4%.",
-      "The median age at diagnosis was 5.13 years.",
+      "Blood cancers accounted for 78 of 174 diagnoses (44.8%), including 59 leukaemias. Another 66 children had embryonal cancers (37.9%). Soft tissue and bone sarcomas accounted for 13.8% and brain or central nervous system cancers for 3.4%.",
+      "The main results give a median age of 5 years at diagnosis and a mean of 5.13 years. Of the 174 children, 104 were aged 5 or younger.",
+      "The median hospital stay was 185.5 days. The authors recorded death before discharge for 17.2% of the children. Deaths occurred before, during or after treatment.",
+      "Among the children who died, 46.7% had embryonal tumours. This tells us the share of deaths in that group. It does not tell us the chance of dying for a child with an embryonal tumour.",
     ],
-    whatItMeans: "The pattern of childhood cancer seen at the country's referral unit has shifted over three decades, though blood cancers remain the commonest; the authors recommend prospective studies.",
-    caveats: ["A single hospital's admissions, read from files; it does not measure incidence.", "The abstract does not examine whether the 3.4% share of brain tumours reflects who is referred and diagnosed."],
+    whatItMeans: "These figures describe the children admitted to this unit whose records were usable. The authors recommend following children prospectively so that fewer cases are lost to incomplete records.",
+    caveats: [
+      "Children who never reached the unit and those with incomplete records may have had different diagnoses and outcomes. This study cannot measure national incidence or survival after discharge. It did not report cancer stage.",
+      "The abstract calls 5.13 years the median. The main results identify it as the mean and give a different minimum age. The age table also gives 3.5% for brain and central nervous system cancers, while the results text and Table 5 give 3.4%.",
+      "The paper reports unknown HIV status for 10.3% in Table 5 and 0.6% in Table 1. The tables use different categories and the paper does not explain the discrepancy.",
+    ],
     institutions: ["windhoek-central-hospital-oncology"], cancers: ["childhood-cancers"], related: [STEFAN, BOUCHERON],
     links: [doi("10.1371/journal.pone.0292794", "PLoS One 2023"), pubmed("37972109")] }),
 

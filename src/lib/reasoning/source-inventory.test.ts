@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { matchesFullTextSpan, normalizeFullTextXml, verifyPaper } from "../../../scripts/reasoning/verify-fulltext-spans";
+import { matchesFullTextSpan, normalizeFullTextXml, selectPapers, verifyPaper } from "../../../scripts/reasoning/verify-fulltext-spans";
 import { samplingGroups, sourceInventory, supportedCriteria, type InventoryInput } from "./source-inventory";
 
 const cancerGroups = ["lung", "gastrointestinal", "genitourinary", "haematologic", "gynaecologic", "central nervous system", "skin", "breast"];
@@ -77,6 +77,16 @@ const xml = `<article><front><article-meta><article-id pub-id-type="pmid">123</a
 const source = { ...body, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/", text: "A 14 35" };
 
 describe("JATS source spans", () => {
+  it("combines PMID lists and repeated flags before limiting the audit", () => {
+    const all: Parameters<typeof selectPapers>[0] = [["1", []], ["12", []], ["23", []], ["34", []]];
+    expect(selectPapers(all, []).papers).toEqual(all);
+    const args = ["--pmid", "34, 12", "--pmid", "23,12"];
+    expect(selectPapers(all, args).papers).toEqual(all.slice(1));
+    expect(selectPapers(all, [...args, "--limit", "1", "--json"])).toEqual({ papers: [all[1]], json: true });
+    expect(selectPapers(all, ["--pmid", "99"]).papers).toEqual([]);
+    expect(() => selectPapers(all, ["--pmid", "12,"])).toThrow("--pmid");
+  });
+
   it("preserves inline text, entity values, cell order and numeric boundaries", () => {
     const text = normalizeFullTextXml(xml);
     expect(matchesFullTextSpan("Results & harms: 12  vs 21 (P < 0.05).", text)).toBe(true);

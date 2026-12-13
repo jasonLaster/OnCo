@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-wave15";
+import { cohortProtocols, poolEnvelopes } from "@/data/reasoning/enrolment-envelopes-pool-closure-2026-12";
 import { enrolmentEnvelopesWave16 as rows, Wave16EnvelopeSchema, type Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-wave16";
 import { graph } from "@/lib/graph";
 import { optionSituations } from "./decision";
@@ -76,8 +77,30 @@ describe("Wave 16 enrolment envelopes", () => {
           kind: "trial", id: "act-ii", participation: expect.arrayContaining([expect.objectContaining({ nct: row.nctId })]),
           links: expect.arrayContaining([expect.objectContaining({ label: "ISRCTN26715889" })]),
         });
+      } else if (poolEnvelopes.includes(row)) {
+        expect(trial, row.cohortId).toMatchObject({
+          kind: "trial", participation: expect.arrayContaining([expect.objectContaining({ nct: row.nctId })]),
+        });
       } else expect(trial, row.cohortId).toMatchObject({ kind: "trial", nct: row.nctId });
     }
+  });
+
+  it("keeps direct protocols on their own cohorts and preserves uncertain and strict boundaries", () => {
+    const g = envelopeGraph(argumentGraph());
+    for (const { cohorts, trial, envelope } of cohortProtocols) for (const id of cohorts) {
+      expect(g.cohorts.get(id), id).toMatchObject({ trial, envelope });
+      expect(envelopeNumberGrounding(envelope), id).toEqual([]);
+    }
+    const renal = (creatinineClearanceMlMin: number) =>
+      evaluateEnrolmentEnvelope(g, "create-x-itt", {}, { creatinineClearanceMlMin })
+        .findings.find(f => f.criterion === "renal")?.fit;
+    expect([50, 51].map(renal)).toEqual(["outside", "inside"]);
+    expect(rowFor("gbm-noa").kpsMin).toBe(60);
+    expect(rowFor("gbm-noa").ageMin).toBeUndefined();
+    expect(rowFor("bcc-sins").ageMin).toBeUndefined();
+    expect(rowFor("igbc-bilcap").ecogMax).toBeUndefined();
+    expect(g.cohorts.get("sts-geddis")?.envelope?.renalMinCrCl).toBeUndefined();
+    expect(g.cohorts.get("idea-high-risk-stage2")?.envelope).toBeUndefined();
   });
 
   it("preserves published enrolment alongside the rechecked thoracic protocols", () => {

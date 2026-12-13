@@ -3,13 +3,14 @@ import { wave25GuMelBackfill } from "./ingestion-backfill-wave25-gu-mel-2026-12"
 import { wave26GuMelBackfill } from "./ingestion-backfill-wave26-gu-mel-2026-12";
 import { pool04GuMelBackfill } from "./ingestion-backfill-pool04-gu-mel-2026-12";
 import { REGULATORY_CLAIMS } from "./regulatory";
+import { cohortProtocols } from "./enrolment-envelopes-pool-closure-2026-12";
 import { incidentalGallbladder } from "./incidental-gallbladder";
 import { rccTreatment } from "./rcc-treatment";
 import { z } from "zod";
 import { paperResults } from "@/data/paper-results";
 import { graph } from "@/lib/graph";
 import {
-  ArgumentGraph, cancerParentsFrom, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
+  ArgumentGraph, cancerParentsFrom, ClaimSchema, CohortSchema, ConsumerSchema, DefeaterSchema, EnrolmentEnvelopeSchema, ModelInputSchema, ResultBindingSchema, type CitedResult,
 } from "@/lib/reasoning/argument";
 import { DecisionModelSchema, type DecisionModel, type DecisionModelInput } from "@/lib/reasoning/decision";
 import { breastAxillaNodalRt } from "./breast-axilla-nodal-rt";
@@ -246,11 +247,24 @@ export function citableResults(): Map<string, CitedResult> {
   return out;
 }
 
+function protocolCohorts() {
+  const cohorts = z.array(CohortSchema).parse(slices.flatMap(s => s.cohorts));
+  const byId = new Map(cohorts.map(c => [c.id, c]));
+  for (const row of cohortProtocols) for (const id of row.cohorts) {
+    const cohort = byId.get(id);
+    if (!cohort || cohort.trial !== row.trial || cohort.envelope) {
+      throw new Error(`Missing, mismatched or already covered cohort: ${row.trial}/${id}`);
+    }
+    cohort.envelope = EnrolmentEnvelopeSchema.parse(row.envelope);
+  }
+  return cohorts;
+}
+
 export const argumentData = {
   claims: z.array(ClaimSchema).parse(slices.flatMap(s => s.claims)),
   defeaters: z.array(DefeaterSchema).parse(slices.flatMap(s => s.defeaters)),
   bindings: z.array(ResultBindingSchema).parse(slices.flatMap(s => s.bindings)),
-  cohorts: z.array(CohortSchema).parse(slices.flatMap(s => s.cohorts)),
+  cohorts: protocolCohorts(),
   consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
   inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),
 };

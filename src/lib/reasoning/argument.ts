@@ -153,6 +153,8 @@ export const EnrolmentEnvelopeSchema = z.strictObject({
   leptomeningeal: z.enum(["excluded", "allowed"]).optional(),
   /** The lowest creatinine clearance admitted, in mL/min. */
   renalMinCrCl: z.number().positive().optional(),
+  /** Strict lower bound, e.g. CREATE-X required clearance above 50 mL/min. */
+  renalMinCrClExclusive: z.boolean().optional(),
   /** The lowest left ventricular ejection fraction admitted, in percent. */
   lvefMin: percent.optional(),
   /** Other organ-function criteria in the protocol's words. Printed, never evaluated. */

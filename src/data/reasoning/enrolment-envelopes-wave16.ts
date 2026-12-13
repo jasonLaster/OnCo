@@ -1,4 +1,5 @@
 import { registry, Wave16EnvelopeSchema, type Wave16Envelope } from "./enrolment-envelopes-schema";
+import { poolEnvelopes, supplementNoa08 } from "./enrolment-envelopes-pool-closure-2026-12";
 import { envelopesWave23BreastGynae } from "./envelopes-wave23-breast-gynae";
 import { envelopesWave23Gi } from "./envelopes-wave23-gi";
 import { envelopesWave23GuMelanomaHnscc } from "./envelopes-wave23-gu-melanoma-hnscc";
@@ -973,5 +974,6 @@ export const enrolmentEnvelopesWave16: Wave16Envelope[] = [
   ...envelopesWave24Gi,
   ...envelopesWave24GuMelHnscc,
   ...envelopesWave24Heme,
-  ...envelopesWave24CnsSarcomaRare,
+  ...envelopesWave24CnsSarcomaRare.map(supplementNoa08),
+  ...poolEnvelopes,
 ];

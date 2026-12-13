@@ -1,5 +1,6 @@
 /**
- * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--limit 25] [--json]
+ * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json]
+ * Repeat --pmid to add IDs. Apply the limit after filtering in corpus order.
  * Read-only audit. One check per non-abstract result, even for shared spans.
  * A table match checks cell order, not the interpretation of merged headings.
  * Figure and appendix locations are leads, never verified quotes.
@@ -188,13 +189,23 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
   return checks;
 }
 
-async function main() {
-  const { values } = parseArgs({ options: { limit: { type: "string" }, json: { type: "boolean" } } });
+export function selectPapers(all: [string, Span[]][], args: string[]) {
+  const { values } = parseArgs({ args, options: {
+    pmid: { type: "string", multiple: true }, limit: { type: "string" }, json: { type: "boolean" },
+  } });
   if (values.limit !== undefined && (!/^\d+$/.test(values.limit) || !Number.isSafeInteger(Number(values.limit)))) {
     throw new Error("Expected --limit <non-negative paper count>");
   }
+  const ids = values.pmid?.flatMap(value => value.split(",").map(id => id.trim()));
+  if (ids?.some(id => !/^[1-9]\d*$/.test(id))) throw new Error("Expected --pmid <id1,id2,...>");
+  const requested = ids && new Set(ids);
+  const selected = requested ? all.filter(([id]) => requested.has(id)) : all;
+  return { papers: selected.slice(0, values.limit === undefined ? selected.length : Number(values.limit)), json: values.json };
+}
+
+async function main() {
   const all = loadPapers();
-  const papers = all.slice(0, values.limit === undefined ? all.length : Number(values.limit));
+  const { papers, json } = selectPapers(all, process.argv.slice(2));
   // Allow slow responses to overlap, spacing request starts across both providers.
   let ready = Promise.resolve();
   const request: RequestXml = async (url, init) => {
@@ -208,7 +219,7 @@ async function main() {
     const batch = await Promise.all(papers.slice(i, i + 3).map(([pmid, spans]) => verifyPaper(pmid, spans, request)));
     for (const results of batch) {
       checks.push(...results);
-      if (!values.json) for (const c of results) {
+      if (!json) for (const c of results) {
         if (!c.status.startsWith("matched-")) console.log([c.status, c.pmid, c.pmcid, c.result, c.location, c.reason, c.supplements?.map(s => s.href).join(", ")].join("\t"));
       }
     }
@@ -220,7 +231,7 @@ async function main() {
     totals[c.status]++;
     if (c.status.startsWith("matched-")) totals.matched++;
   }
-  if (values.json) console.log(JSON.stringify({ totals, checks }, null, 2));
+  if (json) console.log(JSON.stringify({ totals, checks }, null, 2));
   else console.log(JSON.stringify(totals));
 }
 

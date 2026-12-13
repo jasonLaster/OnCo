@@ -1,6 +1,6 @@
 /** Shared screening rules. The browser needs only the projection below, never the graph or interaction corpus. */
 export type DdiGate = "acid-suppression" | "pgp-inhibitor" | "cyp2c8-inhibitor" | "cyp1a2-inhibitor"
-  | "in-plan-cyp3a4-inducer" | "in-plan-cyp3a4-inhibitor" | "warfarin-inr";
+  | "in-plan-cyp3a4-inducer" | "in-plan-cyp3a4-inhibitor" | "warfarin-inr" | "methotrexate-ppi";
 
 export const DDI_EXPOSURES = ["acidReducer", "pgpComedication", "cyp2c8Comedication", "cyp1a2Comedication"] as const;
 type Dimension = typeof DDI_EXPOSURES[number] | "anticoagulation" | "cyp3a4Comedication";
@@ -112,6 +112,14 @@ export const DDI_LITE: DdiIndex = {
   ],
 };
 
+/**
+ * Drugs outside the interaction table whose own US label avoids a strong CYP3A4 inhibitor and a strong inducer alike
+ * (DailyMed, read 2026-12-12): sirolimus and thiotepa. They are stated-exposure targets in both directions, not
+ * substrates of the in-plan screen, whose substrates carry management text in the table.
+ */
+export const CYP3A4_LABEL_TARGETS: readonly string[] = ["sirolimus", "thiotepa"];
+const CYP3A4_LABEL_QUOTES = "The sirolimus and thiotepa labels ask to avoid both (DailyMed, read 2026-12-12). \"Avoid concomitant use of sirolimus with strong inhibitors of CYP3A4 and/or P-gp (such as ketoconazole, voriconazole, itraconazole, erythromycin, telithromycin, or clarithromycin) or strong inducers of CYP3A4 and/or P-gp (such as rifampin or rifabutin)\" (sirolimus, 5.20). \"Avoid coadministration of strong CYP3A4 inhibitors (e.g., itraconazole, clarithromycin, ritonavir) and strong CYP3A4 inducers (e.g., rifampin, phenytoin) with thiotepa due to the potential effects on efficacy and toxicity\" (thiotepa, 7.1).";
+
 const PACRITINIB_CYP3A4 = "the pacritinib label (Vonjo, section 4) says: \"VONJO is contraindicated in patients concomitantly using strong CYP3A4 inhibitors or inducers\"";
 
 type CypSetting = { cancer: string; parents?: ReadonlyMap<string, string> };
@@ -145,7 +153,7 @@ export function statedCyp3a4Gates(
           ? { drugs: found, severity: "contraindicated" as const, note: [...barred, guidance].filter(Boolean).join("; ") }
           : { drugs: found, severity: "warning" as const, note: guidance };
       },
-      basis: "A strong CYP3A4 inducer lowers the exposure of drugs cleared by CYP3A4 (the substrates and inducer guidance of the interaction table, src/data/interactions.ts), so the dose the trials tested may not reach the effect they measured. Their labels avoid the combination or adjust the dose; a pharmacist reviews the medicines before starting. The lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity, and the pacritinib label (Vonjo, section 4) a strong CYP3A4 inhibitor or inducer.",
+      basis: `A strong CYP3A4 inducer lowers the exposure of drugs cleared by CYP3A4 (the substrates and inducer guidance of the interaction table, src/data/interactions.ts), so the dose the trials tested may not reach the effect they measured. Their labels avoid the combination or adjust the dose; a pharmacist reviews the medicines before starting. The lorlatinib label contraindicates a strong CYP3A inducer, for liver toxicity, and the pacritinib label (Vonjo, section 4) a strong CYP3A4 inhibitor or inducer. ${CYP3A4_LABEL_QUOTES}`,
     },
     {
       id: "drug-interaction-cyp3a4", kind: "contraindication", dimension: "cyp3a4Comedication", when: ["strong-inhibitor"],
@@ -162,7 +170,7 @@ export function statedCyp3a4Gates(
           ? { drugs: found, severity: "hold" as const, note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during the dose ramp-up in CLL/SLL, for tumour lysis syndrome" }
           : { drugs: found, severity: "hold" as const, note: "the venetoclax label contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL and gives a reduced ramp-up for AML; for this cancer it gives neither, so the interaction is reviewed before starting" };
       },
-      basis: "A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4 (the substrates and inhibitor guidance of the interaction table, src/data/interactions.ts), and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead. For pacritinib the US label (Vonjo, section 4) contraindicates a strong CYP3A4 inhibitor or inducer.",
+      basis: `A strong CYP3A4 inhibitor raises the exposure of drugs cleared by CYP3A4 (the substrates and inhibitor guidance of the interaction table, src/data/interactions.ts), and with it their toxicity. Their labels avoid the combination or reduce the dose; a pharmacist reviews the medicines before starting. For venetoclax the US label (Venclexta, sections 2.6, 4 and 7.1) contraindicates a strong CYP3A inhibitor at initiation and during ramp-up in CLL/SLL, for tumour lysis syndrome, and in AML reduces the dose instead. For pacritinib the US label (Vonjo, section 4) contraindicates a strong CYP3A4 inhibitor or inducer. ${CYP3A4_LABEL_QUOTES}`,
     },
   ] as const;
 }
@@ -170,8 +178,8 @@ export function statedCyp3a4Gates(
 // Directions with label guidance beyond the substrate list. These do not
 // establish substrate status for the separate in-plan interaction screen.
 export const STATED_CYP3A4_LITE = statedCyp3a4Gates(
-  [...DDI_LITE.substrates, "fruquintinib", "vandetanib"],
-  [...DDI_LITE.substrates, "sacituzumab-govitecan"],
+  [...DDI_LITE.substrates, "fruquintinib", "vandetanib", ...CYP3A4_LABEL_TARGETS],
+  [...DDI_LITE.substrates, "sacituzumab-govitecan", ...CYP3A4_LABEL_TARGETS],
 );
 
 const inhibitors = [
@@ -179,6 +187,10 @@ const inhibitors = [
   ["cyp2c8", "cyp2c8Comedication", "strong-inhibitor", "cyp2c8-inhibitor", "CYP2C8"],
   ["cyp1a2", "cyp1a2Comedication", "strong-inhibitor", "cyp1a2-inhibitor", "CYP1A2"],
 ] as const;
+
+// Methotrexate Injection (DailyMed, setid a63364d5-4dfa-49d7-8a5e-c8959ae1d37a, read 2026-12-12), 7.1. The table
+// holds no acid-reducer row for methotrexate, so the label's own words are carried here, under their own gate.
+const METHOTREXATE_PPI = "The methotrexate label (7.1) says: \"If coadministration cannot be avoided, monitor closely for methotrexate adverse reactions when coadministered with: ... Proton pump inhibitors\". The treating team and pharmacist review the proton pump inhibitor before methotrexate is given, and monitor for its adverse reactions.";
 
 // Warfarin sodium, Drug Interactions, DailyMed setid 26b8e43e-1a87-6655-e063-6394a90a1eaf.
 // Treatment-dose anticoagulation alone does not identify the anticoagulant.
@@ -206,6 +218,9 @@ export function ddiWarnings(option: string, regimens: string[][], patient: Facts
     if (option === "bcc-fluorouracil" && drug === "fluorouracil") continue;
     if (Array.isArray(acid) && acid.length && acid.every(v => ["ppi", "h2", "antacid"].includes(v)) && Object.hasOwn(index.acid, drug)) {
       warn("acid-suppression", "acidReducer", acid, [drug], `Check the acid reducer with ${drug}. ${index.acid[drug]}`);
+    }
+    if (drug === "methotrexate" && Array.isArray(acid) && acid.length && acid.every(v => v === "ppi")) {
+      warn("methotrexate-ppi", "acidReducer", acid, [drug], METHOTREXATE_PPI);
     }
     for (const [key, dimension, value, gate, name] of inhibitors) {
       const values = patient[dimension];

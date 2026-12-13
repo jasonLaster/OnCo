@@ -2,7 +2,7 @@ import { enrolmentEnvelopesWave15 } from "@/data/reasoning/enrolment-envelopes-w
 import { enrolmentEnvelopesWave16, type Wave16Envelope } from "@/data/reasoning/enrolment-envelopes-wave16";
 import type { ArgumentGraph } from "./argument";
 import { HER2_DIMENSIONS, evaluateDecision, resolveHer2Reflex, type DecisionModel, type DecisionOption, type EvaluationContext, type MissingDimension, type OptionEvaluation, type PriorLine } from "./decision";
-import { ENVELOPE_CRITERIA, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
+import { ENVELOPE_CRITERIA, PRIOR_THERAPY_EXCLUSIONS, optionEnrolment, resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFinding, type EnvelopeGraph, type OptionEnrolment, type ReadEnvelope } from "./enrolment-envelope";
 import { DRUG_CLASSES, interventionDrugs, lineInClass } from "./intervention";
 import {
   contraindicationAlertsFor, excludedOptions, fertilityCounsellingFor, optionDrugs, readDimensions, safetyRegimens, unreadFactsFor, type ContraindicatedOption, type SafetyAlert, type UnreadFact,
@@ -384,8 +384,10 @@ export type BoardOption = Omit<OptionComparison, "verdict" | "dominatedBy"> & {
  */
 export type BoardCaveat = {
   option: string;
-  kind: "enrolment-outside" | "enrolment-uncertain" | "enrolment-unrecorded" | "cns-evidence-restricted" | "leptomeningeal" | "receptor-conversion" | "her2-reflex" | "acquired-resistance";
-  dimension: Dimension;
+  kind: "enrolment-outside" | "enrolment-uncertain" | "enrolment-unrecorded" | "cns-evidence-restricted" | "leptomeningeal" | "receptor-conversion" | "her2-reflex" | "acquired-resistance"
+    | "prior-therapy-outside";
+  /** The stated dimension, or "priorTherapy" for a treatment history the protocol barred (a stated atom, not a dimension). */
+  dimension: Dimension | "priorTherapy";
   values: readonly string[];
   detail: string;
   basis: string;
@@ -564,7 +566,9 @@ const ENVELOPE_ATOMS = Object.values(CRITERION_ATOM);
 
 /** Whether the patient states a fact an enrolment envelope reads, so that `optionEnrolment` can say something. */
 function envelopeFactsStated(patient: Situation, atoms?: AtomicValues): boolean {
-  return ENVELOPE_CRITERIA.some(c => valuesOf(patient, CRITERION_DIMENSION[c])?.length) || ENVELOPE_ATOMS.some(a => typeof atoms?.[a!] === "number");
+  return ENVELOPE_CRITERIA.some(c => valuesOf(patient, CRITERION_DIMENSION[c])?.length) || ENVELOPE_ATOMS.some(a => typeof atoms?.[a!] === "number")
+    // A treatment history a protocol bars (`PRIOR_THERAPY_EXCLUSIONS`) is read beside the envelope, so it alone is enough.
+    || PRIOR_THERAPY_EXCLUSIONS.some(x => typeof atoms?.[x.atom] === "string");
 }
 
 const ACTIVE_CNS: readonly string[] = ["active-untreated", "active-progressing"];
@@ -606,6 +610,11 @@ function factWords(dimension: Dimension, values: readonly string[]): string {
   return values.map(say).join(" or ");
 }
 const sentence = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** A treatment history a protocol barred, as a reader reads it, by its atom (`PRIOR_THERAPY_EXCLUSIONS`). */
+const HISTORY_WORDS: Readonly<Record<string, string>> = {
+  priorDefinitivePelvicRadiotherapy: "definitive pelvic radiotherapy already given for the cervical cancer",
+};
 
 /** A cohort as a reader knows it: its description, without a closing full stop; never its id. */
 function cohortWords(g: ArgumentGraph, cohort: string | undefined): string {
@@ -672,6 +681,17 @@ export function boardCaveats(
       out.push({ option: opt.id, kind: "enrolment-unrecorded", dimension, values: [...values!], basis: ENVELOPE_BASIS,
         detail: `${sentence(factWords("cnsMetastasisStatus", values!))}: no brain-metastasis limit is recorded here for the trials behind this option, so whether they admitted active brain metastases is not known; CNS-directed treatment and the protocol's brain-metastasis criteria need review before relying on its result` });
     }
+  }
+
+  // A treatment the protocol barred, already given (`PRIOR_THERAPY_EXCLUSIONS`): the history behind an "outside" verdict,
+  // in words. The envelope has no field for it, so the criteria above never print it. One caveat per bar.
+  const said = new Set<string>();
+  for (const c of enrolment?.cohorts ?? []) for (const h of c.history ?? []) {
+    const key = `${h.from}\u0000${h.atom}`;
+    if (said.has(key)) continue;
+    said.add(key);
+    out.push({ option: opt.id, kind: "prior-therapy-outside", dimension: "priorTherapy", values: [h.value], cohorts: [h.from], basis: ENVELOPE_BASIS,
+      detail: `${sentence(HISTORY_WORDS[h.atom] ?? "a treatment already given")} is outside the enrolment of the trial behind this option (${cohortWords(g, h.from)}: ${h.bound}): its protocol barred it, so the result was not measured in people like this patient and is extrapolated here` });
   }
 
   // A supporting analysis of people without brain metastases, for a patient with them.

@@ -99,3 +99,31 @@ describe("patient drug interaction review", () => {
     expect(screen(["fluorouracil"], therapeutic, undefined, "bcc-fluorouracil")).toEqual([]);
   });
 });
+
+describe("label interactions added from the red-team review", () => {
+  it("warns on a proton pump inhibitor with methotrexate only when every stated value is one", () => {
+    expect(screen(["methotrexate"], { acidReducer: ["ppi"] })).toMatchObject([{ gate: "methotrexate-ppi", dimension: "acidReducer", drugs: ["methotrexate"] }]);
+    expect(screen(["methotrexate"], { acidReducer: ["ppi"] })[0].basis).toMatch(/proton pump inhibitors/i);
+    const others: Situation["acidReducer"][] = [["h2"], ["none"], ["none", "ppi"]];
+    for (const values of others) expect(screen(["methotrexate"], { acidReducer: values })).toEqual([]);
+  });
+
+  it("names a stated strong CYP3A4 inhibitor or inducer for sirolimus and thiotepa", () => {
+    // A stated gate, not a table warning: the browser carries its gate, severity and drugs, as the parity sweep compares.
+    const stated = (drug: string, value: "none" | "strong-inhibitor" | "strong-inducer") => {
+      const patient = { ...situation, cyp3a4Comedication: [value] } as Situation;
+      const model: DecisionModel = { id: "screen", title: "Interaction review", situation, options: [{
+        id: drug, label: drug, intervention: [drug], appliesTo: situation, argumentsFor: [], argumentsAgainst: [],
+        uncertainties: [], requiresPrior: [], conflictsWith: [],
+      }] };
+      const pick = (a: { gate: string; severity: string; drugs: readonly string[] }) => `${a.gate}/${a.severity}/${a.drugs.join("+")}`;
+      const full = contraindicationAlertsFor(g, model, patient, [{ id: drug, eligibility: "applies" }]).map(pick);
+      expect(safetyAlertsLite([{ id: drug, intervention: [drug], branches: [situation] }], situation, patient, g.cancerParents).map(pick)).toEqual(full);
+      return full;
+    };
+    for (const drug of ["sirolimus", "thiotepa"]) {
+      for (const value of ["strong-inhibitor", "strong-inducer"] as const) expect(stated(drug, value), `${drug} ${value}`).toEqual([`drug-interaction-cyp3a4/warning/${drug}`]);
+      expect(stated(drug, "none")).toEqual([]);
+    }
+  });
+});

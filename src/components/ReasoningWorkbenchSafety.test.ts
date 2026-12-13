@@ -7,6 +7,7 @@ import {
   ANTHRACYCLINES, BLEEDING_HIGH_RISK_LABELLED, CARDIAC_LVEF_LABELLED_DRUGS, CHECKPOINT_INHIBITORS, HER2_DIRECTED, ILD_HIGH_RISK_ADCS, ILD_LABELLED, NEUROTOXIC,
   REGIMEN_COMPONENTS, SAFETY_GATES, BTK_INHIBITORS, HEPATIC_DELIVERY_PROCEDURES, contraindicationAlertsFor, optionDrugs, optionProcedures, safetyRegimens, unreadFactsFor,
   ANTI_VEGF, FLUOROPYRIMIDINES, INDETERMINATE_ASSAY_VALUES, PLATINUMS, QT_PROLONGING, QT_START_LIMIT_MS, QT_START_THRESHOLD, SN38_DRUGS, qtcBarsStart,
+  ANTI_CD20, ASSAY_NEGATIVE_VALUES, HBV_LABELLED, HORMONAL, PDL1_DIMENSIONS, SAFETY_DIMENSIONS,
 } from "@/lib/reasoning/patient-safety";
 import { evaluateEligibilityLite, INDETERMINATE_ASSAY_VALUES_LITE, unreadDimensionsLite, withoutIndeterminateLite } from "@/lib/reasoning/eligibility";
 import {
@@ -17,7 +18,7 @@ import { DIMENSIONS, type Situation } from "@/lib/reasoning/situation";
 import {
   DRUG_LISTS_LITE, RADIOTHERAPY_LITE, REGIMEN_COMPONENTS_LITE, SAFETY_GATES_LITE, SAFETY_TOGGLES, optionDrugsLite, proceduresLite, radiotherapyItemsLite, safetyAlertsLite,
   safetyRegimensLite, safetyTogglesFor, STANDARD_SAFETY_TOGGLES, type SafetyOptionLite,
-  SCREEN_GATES_LITE, SCREEN_LISTS_LITE, qtcBarsStartLite, strategyAlternativesLite,
+  SCREEN_GATES_LITE, SCREEN_LISTS_LITE, qtcBarsStartLite, strategyAlternativesLite, ASSAY_LITE,
 } from "./ReasoningWorkbenchSafety";
 
 /**
@@ -512,5 +513,153 @@ describe("workbench safety: the Wave 26A screens mirror the engine", () => {
     }
     const pending = safetyAlertsLite(liteOptions(gbm), gbm.situation, { cancer: "glioblastoma", mgmtMethylation: ["indeterminate"], performanceStatus: ["2"] }, parents);
     expect(pending.filter((a) => a.option === "tmz-alone")).toMatchObject([{ gate: "performance-status-2", severity: "warning", drugs: ["temozolomide"], deferredToModel: true }]);
+  });
+});
+
+/**
+ * The clinical-safety sweep (December 2026): every decision model, every value of every dimension a safety gate reads,
+ * and the measured atoms the board reads, on the engine and in the browser. An alert is its option, gate, severity,
+ * dimension, drugs and deferral. The sweep prints its counts (`PARITY-SWEEP`) and fails on any alert one surface raises
+ * and the other does not.
+ */
+describe("clinical-safety sweep: the browser raises every alert the board raises", () => {
+  const SWEEP_MS = Number(process.env.SLOW_TEST_MS ?? 600_000);
+  const values = DIMENSIONS as unknown as Record<string, readonly string[]>;
+  const sig = (a: { option: string; gate: string; severity: string; dimension: string; drugs: readonly string[]; deferredToModel: boolean }) =>
+    [a.option, a.gate, a.severity, a.dimension, sorted(a.drugs).join("+"), a.deferredToModel ? "deferred" : "direct"].join("/");
+  /** The multiset difference of two signature lists: what `a` has that `b` lacks, as often as it lacks it. */
+  const minus = (a: readonly string[], b: readonly string[]) => {
+    const left = [...b];
+    return a.filter((x) => {
+      const i = left.indexOf(x);
+      if (i < 0) return true;
+      left.splice(i, 1);
+      return false;
+    });
+  };
+  const atomCases: Record<string, number>[] = [
+    { anc: 800 }, { anc: 1200 }, { anc: 1500 }, { creatinineClearanceMlMin: 25 }, { creatinineClearanceMlMin: 45 }, { creatinineClearanceMlMin: 75 },
+    { priorDoxorubicinMgM2: 450 }, { priorEpirubicinMgM2: 900 }, { priorLiposomalDoxorubicinMgM2: 450 }, { priorCisplatinMgM2: 300 },
+    { qtcMs: 485 }, { platinumFreeMonths: 5 },
+  ];
+
+  it("copies the hepatitis B lists and the assay dimensions word for word", () => {
+    expect(sorted(SCREEN_LISTS_LITE.antiCd20)).toEqual(sorted(ANTI_CD20));
+    expect(sorted(SCREEN_LISTS_LITE.hbvLabelled)).toEqual(sorted(HBV_LABELLED));
+    expect(sorted(SCREEN_LISTS_LITE.hormonal)).toEqual(sorted(HORMONAL));
+    expect(sorted(ASSAY_LITE.pdl1Dimensions)).toEqual(sorted(PDL1_DIMENSIONS));
+    expect(ASSAY_LITE.negativeValues).toEqual(ASSAY_NEGATIVE_VALUES);
+    expect(ANTHRACYCLINES).toEqual(expect.arrayContaining(["pegylated-liposomal-doxorubicin", "liposomal-daunorubicin", "mitoxantrone"]));
+    expect(ILD_LABELLED).toEqual(expect.arrayContaining(["everolimus", "methotrexate", "carmustine", "busulfan"]));
+  });
+
+  it("has no server-only and no browser-only alert on any model, for any value of any safety dimension or measured atom", () => {
+    let runs = 0, server = 0, browser = 0;
+    const serverOnly: string[] = [], browserOnly: string[] = [];
+    for (const m of decisionModels) {
+      const options = liteOptions(m);
+      const cases: [string, Situation, Record<string, number> | undefined][] = [
+        ...SAFETY_DIMENSIONS.flatMap((d) => (values[d] ?? []).map((v) => [`${d}=${v}`, { ...m.situation, [d]: [v] } as Situation, undefined] as [string, Situation, undefined])),
+        ...atomCases.map((atoms) => [JSON.stringify(atoms), m.situation as Situation, atoms] as [string, Situation, Record<string, number>]),
+      ];
+      for (const [label, patient, atoms] of cases) {
+        runs++;
+        const context = atoms ? { atoms } : {};
+        const rows = evaluateDecision(g, m, patient, context);
+        // An option the engine closes on a measured trial criterion the browser cannot read is not a gate to compare.
+        const closed = new Set(atoms ? rows.filter((r) => r.criteria.some((c) => c.kind === "atomic-criteria" && c.eligibility === "ineligible")).map((r) => r.id) : []);
+        const full = contraindicationAlertsFor(g, m, patient, rows, context).filter((a) => !closed.has(a.option)).map(sig);
+        const lite = safetyAlertsLite(options, m.situation as never, patient as never, parents, atoms).filter((a) => !closed.has(a.option)).map(sig);
+        server += full.length;
+        browser += lite.length;
+        serverOnly.push(...minus(full, lite).map((x) => `${m.id} ${label} ${x}`));
+        browserOnly.push(...minus(lite, full).map((x) => `${m.id} ${label} ${x}`));
+      }
+    }
+    console.log(`PARITY-SWEEP ${JSON.stringify({ models: decisionModels.length, dimensions: SAFETY_DIMENSIONS.length, runs, server, browser, serverOnly: serverOnly.length, browserOnly: browserOnly.length })}`);
+    expect(decisionModels.length).toBeGreaterThan(60);
+    expect(SAFETY_DIMENSIONS.length).toBeGreaterThanOrEqual(29);
+    expect(server).toBeGreaterThan(1000);
+    expect(serverOnly.slice(0, 40), "server-only").toEqual([]);
+    expect(browserOnly.slice(0, 40), "browser-only").toEqual([]);
+  }, SWEEP_MS);
+
+  const model = (id: string) => decisionModels.find((m) => m.options.some((o) => o.id === id))!;
+  const both = (option: string, facts: Record<string, readonly string[]>, atoms?: Record<string, number | string>) => {
+    const m = model(option);
+    const o = m.options.find((x) => x.id === option)!;
+    const patient = { ...optionSituations(o)[0], ...facts } as Situation;
+    const context = atoms ? { atoms: atoms as never } : {};
+    const pick = (a: { gate: string; severity: string; drugs: readonly string[] }) => [a.gate, a.severity, sorted(a.drugs).join("+")].join("/");
+    return {
+      server: contraindicationAlertsFor(g, m, patient, undefined, context).filter((a) => a.option === option).map(pick).sort(),
+      browser: safetyAlertsLite(liteOptions(m), m.situation as never, patient as never, parents, atoms).filter((a) => a.option === option).map(pick).sort(),
+    };
+  };
+
+  it("holds liposomal doxorubicin and liposomal daunorubicin for Kaposi sarcoma on a reduced ejection fraction (P0-1)", () => {
+    for (const option of ["ks-art-pld", "ks-art-liposomal-daunorubicin", "ks-classic-pld"]) {
+      const { server, browser } = both(option, { cardiacFunction: ["lvef-reduced"] });
+      expect(server.some((x) => x.startsWith("cardiac-lvef/hold/")), option).toBe(true);
+      expect(browser, option).toEqual(server);
+    }
+  });
+
+  it("holds a further anthracycline once the cumulative dose is reached, on the board and in the browser (P0-2)", () => {
+    for (const [atom, dose] of [["priorDoxorubicinMgM2", 400], ["priorEpirubicinMgM2", 900], ["priorLiposomalDoxorubicinMgM2", 450]] as const) {
+      const { server, browser } = both("tet-cap", {}, { [atom]: dose });
+      expect(server, atom).toContain("anthracycline-cumulative/hold/doxorubicin");
+      expect(browser, atom).toEqual(server);
+      expect(both("tet-cap", {}, { [atom]: dose - 1 }).server.filter((x) => x.startsWith("anthracycline-cumulative")), `${atom} below`).toEqual([]);
+    }
+    expect(both("ks-art-pld", {}, { priorDoxorubicinMgM2: 450 }).server).toContain("anthracycline-cumulative/hold/pegylated-liposomal-doxorubicin");
+  });
+
+  it("holds paclitaxel on the label's baseline neutrophil floor, 1,000 in AIDS-related Kaposi sarcoma and 1,500 otherwise (P0-3)", () => {
+    for (const option of ["ks-art-paclitaxel", "ks-classic-paclitaxel", "tet-doublet-t", "tet-doublet-c"]) {
+      const low = both(option, { anc: ["below-1000"] });
+      expect(low.server, option).toContain("paclitaxel-anc/hold/paclitaxel");
+      expect(low.browser, option).toEqual(low.server);
+    }
+    // AIDS-related Kaposi sarcoma: the label's floor is 1,000, so a count of 1,200 does not hold it, and 900 does.
+    expect(both("ks-art-paclitaxel", {}, { anc: 1200 }).server.filter((x) => x.startsWith("paclitaxel-anc"))).toEqual([]);
+    expect(both("ks-art-paclitaxel", {}, { anc: 900 }).server).toContain("paclitaxel-anc/hold/paclitaxel");
+    expect(both("ks-classic-paclitaxel", {}, { anc: 1200 }).server).toContain("paclitaxel-anc/hold/paclitaxel");
+    expect(both("tet-doublet-t", {}, { anc: 1500 }).server.filter((x) => x.startsWith("paclitaxel-anc"))).toEqual([]);
+  });
+
+  it("holds methotrexate for primary CNS lymphoma at a creatinine clearance of 25 mL/min (P0-4)", () => {
+    for (const option of ["pcnsl-matrix", "pcnsl-mtx"]) {
+      const measured = both(option, {}, { creatinineClearanceMlMin: 25 });
+      expect(measured.server, option).toContain("methotrexate-renal/hold/methotrexate");
+      expect(measured.browser, option).toEqual(measured.server);
+      const stated = both(option, { renalFunction: ["crcl-under-30"] });
+      expect(stated.server, option).toContain("methotrexate-renal/hold/methotrexate");
+      expect(stated.browser, option).toEqual(stated.server);
+      expect(both(option, {}, { creatinineClearanceMlMin: 75 }).server, option).toContain("methotrexate-renal/warning/methotrexate");
+      expect(both(option, {}, { creatinineClearanceMlMin: 95 }).server.filter((x) => x.startsWith("methotrexate-renal")), option).toEqual([]);
+    }
+  });
+
+  it("mirrors hepatitis B, transplant and autoimmune history in the browser (P0-7)", () => {
+    const rchop = both("dlbcl-r-chop", { hbvStatus: ["hbsag-positive"] });
+    expect(rchop.server).toContain("hbv-reactivation/hold/rituximab");
+    expect(rchop.browser).toEqual(rchop.server);
+    const pembro = both("tet-pembrolizumab", { immuneHistory: ["solid-organ-transplant"] });
+    expect(pembro.server).toContain("transplant-autoimmune/hold/pembrolizumab");
+    expect(pembro.browser).toEqual(pembro.server);
+  });
+
+  it("warns on everolimus after interstitial lung disease, and on sirolimus and thiotepa with a strong CYP3A4 inhibitor (P1)", () => {
+    const ild = both("tet-everolimus-t", { priorIld: ["history-of-ild"] });
+    expect(ild.server).toContain("ild-labelled/warning/everolimus");
+    expect(ild.browser).toEqual(ild.server);
+    const sirolimus = both("ks-sirolimus-switch", { cyp3a4Comedication: ["strong-inhibitor"] });
+    expect(sirolimus.server).toContain("drug-interaction-cyp3a4/warning/sirolimus");
+    expect(sirolimus.browser).toEqual(sirolimus.server);
+    const matrix = both("pcnsl-matrix", { cyp3a4Comedication: ["strong-inducer"], acidReducer: ["ppi"] });
+    expect(matrix.server.some((x) => x.startsWith("drug-interaction-cyp3a4/warning/") && x.includes("thiotepa"))).toBe(true);
+    expect(matrix.server).toContain("methotrexate-ppi/warning/methotrexate");
+    expect(matrix.browser).toEqual(matrix.server);
   });
 });

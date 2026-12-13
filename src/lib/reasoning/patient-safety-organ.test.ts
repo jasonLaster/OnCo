@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { safetyAlertsLite } from "@/components/ReasoningWorkbenchSafety";
-import { organRulesLite } from "@/components/ReasoningWorkbenchSafetyOrgan";
+import { LABEL_ANC_FLOORS, organRulesLite } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import { argumentGraph } from "@/data/reasoning";
 import type { DecisionModel } from "./decision";
 import { contraindicationAlertsFor } from "./patient-safety";
@@ -123,3 +123,48 @@ describe("blood count floors", () => {
     expect(screen("osimertinib", {}, { anc: 0 }, [["talazoparib"], ["carboplatin"]])[0].severity).toBe("warning");
   });
 });
+
+describe("label neutrophil floors", () => {
+  for (const drug of new Set(LABEL_ANC_FLOORS.filter(f => !f.when).map(f => f.drug))) {
+    it(`uses the label's own baseline floor for ${drug}`, () => {
+      const floors = LABEL_ANC_FLOORS.filter(f => f.drug === drug && !f.when);
+      const top = floors[floors.length - 1];
+      expect(screen(drug, {}, { anc: top.floor + 1 })).toEqual([]);
+      expect(screen(drug, {}, { anc: top.floor })).toHaveLength(top.inclusive ? 1 : 0);
+      for (const f of floors) {
+        const rows = screen(drug, {}, { anc: f.floor - 1 });
+        const first = floors.find(x => f.floor - 1 < x.floor || (x.inclusive && f.floor - 1 <= x.floor))!;
+        expect(rows).toMatchObject([{ gate: `${drug}-anc`, dimension: "anc", drugs: [drug], severity: first.hold ? "hold" : "warning" }]);
+      }
+      expect(screen(drug)).toEqual([]);
+      expect(screen(drug, { anc: ["below-1500"] })).toHaveLength(top.floor >= 1500 ? 1 : 0);
+    });
+  }
+
+  it("holds gemcitabine below 500 and reviews it below 1,000, as the label's table does", () => {
+    expect(screen("gemcitabine", {}, { anc: 400 })).toMatchObject([{ severity: "hold" }]);
+    expect(screen("gemcitabine", {}, { anc: 800 })).toMatchObject([{ severity: "warning" }]);
+    expect(screen("gemcitabine", {}, { anc: 1000 })).toEqual([]);
+  });
+
+  it("gives paclitaxel the lower floor only in AIDS-related Kaposi sarcoma", () => {
+    expect(screen("paclitaxel", {}, { anc: 1200 })).toMatchObject([{ severity: "hold" }]);
+    expect(screen("paclitaxel", { ksType: ["hiv-associated"] }, { anc: 1200 })).toEqual([]);
+    expect(screen("paclitaxel", { ksType: ["hiv-associated"] }, { anc: 900 })).toMatchObject([{ severity: "hold" }]);
+    expect(screen("paclitaxel", { ksType: ["hiv-associated", "classic"] }, { anc: 1200 })).toMatchObject([{ severity: "hold" }]);
+  });
+});
+
+describe("methotrexate renal gate", () => {
+  it("holds methotrexate under 30 mL/min and reviews it under 90", () => {
+    const at = (n: number) => screen("methotrexate", {}, { creatinineClearanceMlMin: n });
+    expect(at(25)).toMatchObject([{ gate: "methotrexate-renal", dimension: "renalFunction", severity: "hold" }]);
+    expect(at(45)).toMatchObject([{ gate: "methotrexate-renal", severity: "warning" }]);
+    expect(at(89)).toMatchObject([{ gate: "methotrexate-renal", severity: "warning" }]);
+    expect(at(90)).toEqual([]);
+    expect(screen("methotrexate", { renalFunction: ["crcl-under-30"] })).toMatchObject([{ severity: "hold" }]);
+    expect(screen("methotrexate", { renalFunction: ["crcl-30-to-59"] })).toMatchObject([{ severity: "warning" }]);
+    expect(screen("methotrexate", { renalFunction: ["crcl-60-or-higher"] })).toEqual([]);
+  });
+});
+

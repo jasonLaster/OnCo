@@ -84,10 +84,11 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
   },
   {
     dimension: "cardiacFunction", test: "left ventricular ejection fraction, LVEF, by echocardiogram or MUGA scan", drugs: [...ANTHRACYCLINES, ...HER2_DIRECTED, ...LVEF_LABELLED],
-    basis: "The labels ask for the left ventricular ejection fraction before the first dose: doxorubicin, \"Assess left ventricular ejection fraction (LVEF) before and regularly during and after treatment\"; trastuzumab, \"Assess left ventricular ejection fraction (LVEF) prior to initiation\"; trastuzumab emtansine, \"Assess LVEF prior to initiation\"; trametinib, \"Assess LVEF by echocardiogram or multigated acquisition (MUGA) scan before initiation of MEKINIST as a single agent or with dabrafenib\"; ripretinib, \"Assess ejection fraction by echocardiogram or MUGA scan prior to initiating QINLOCK\" (DailyMed, read 2026-12-12).",
+    basis: "The labels ask for the left ventricular ejection fraction before the first dose: doxorubicin, \"Assess left ventricular ejection fraction (LVEF) before and regularly during and after treatment\"; trastuzumab, \"Assess left ventricular ejection fraction (LVEF) prior to initiation\"; trastuzumab emtansine, \"Assess LVEF prior to initiation\"; trametinib, \"Assess LVEF by echocardiogram or multigated acquisition (MUGA) scan before initiation of MEKINIST as a single agent or with dabrafenib\"; ripretinib, \"Assess ejection fraction by echocardiogram or MUGA scan prior to initiating QINLOCK\" (DailyMed, read 2026-12-12). The liposomal anthracyclines and mitoxantrone ask for it too (DailyMed, read 2026-12-12). Doxorubicin hydrochloride liposome injection: \"Assess left ventricular cardiac function prior to initiation of doxorubicin hydrochloride liposome injection and during and after treatment\". Mitoxantrone: \"All patients should have baseline quantitative evaluation of left ventricular ejection fraction (LVEF) using appropriate methodology (ex. Echocardiogram, multi-gated radionuclide angiography (MUGA), MRI, etc.)\". Vyxeos, the liposomal daunorubicin with cytarabine: \"VYXEOS treatment is not recommended in patients with LVEF that is less than normal\". No current US label of DaunoXome, the liposomal daunorubicin given on its own for Kaposi sarcoma, was found on DailyMed.",
     sources: [
       dailymed("00634b2b-4e48-4178-8877-28582af894ad"), dailymed("492dbdb2-077e-4064-bff3-372d6af0a7a2"), dailymed("23f3c1f4-0fc8-4804-a9e3-04cf25dd302e"),
       dailymed("0002ad27-779d-42ab-83b5-bc65453412a1"), dailymed("9f18e462-03dd-4296-a02a-a0577e3ee78d"),
+      dailymed("cf25a018-e795-49e4-8533-a581f8366dd9"), dailymed("1634528a-30c5-4309-acc8-4c0293ae14ae"), dailymed("7ea701ce-e7d3-4349-a9c2-642a501d45c8"),
     ],
   },
   {
@@ -97,6 +98,12 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
       dailymed("aaeaef94-f3f5-4367-8ea2-b181d7be2da8"), dailymed("e5721cb8-4185-47b9-bbb3-1c587e558a03"),
       dailymed("29cdbcfe-497d-4e78-bb7b-2d4acafe8e86"), dailymed("4b5ab444-0e1a-4984-99db-76ad11a298ee"),
     ],
+  },
+  {
+    // Methotrexate's renal function before the first dose (December 2026); a measured clearance settles it.
+    dimension: "renalFunction", test: "creatinine clearance (Cockcroft-Gault) and serum creatinine", drugs: ["methotrexate"],
+    basis: "The methotrexate injection label asks for renal function before treatment: \"Monitor serum creatinine, electrolytes, at baseline and at least daily during therapy\" (2.2). It says \"Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault]\" (8.6) and \"Methotrexate can cause renal toxicity including irreversible acute renal failure.\" (5.6) (DailyMed, read 2026-12-12).",
+    sources: [dailymed("a63364d5-4dfa-49d7-8a5e-c8959ae1d37a")],
   },
   {
     dimension: "pemetrexedSupplementation", test: "oral folic acid and vitamin B12 injections", drugs: ["pemetrexed"],
@@ -128,6 +135,13 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
   },
 ];
 
+/** A measured creatinine clearance in mL/min, which answers the renal screen whatever band is stated. */
+function measuredClearance(atoms: AtomicValues | undefined): number | undefined {
+  const v = atoms?.creatinineClearanceMlMin;
+  const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) && n >= 0 ? n : undefined;
+}
+
 /**
  * Whether the patient's statement on a dimension settles a screen for these drugs: every stated value cleared (no
  * safety gate acts on it), or every stated value one that a single gate acts on, and that gate acts on one of the drugs,
@@ -158,6 +172,7 @@ export function requiredScreensFor(o: DecisionOption, patient: Situation, cancer
     }
     const dimension = rule.dimension;
     if (dimension === "baselineQtc" && measuredQtcMs(atoms) !== undefined) continue;
+    if (dimension === "renalFunction" && measuredClearance(atoms) !== undefined) continue;
     const unstated = dimension === "thiamineLevel";
     const stated = unstated ? undefined : patient[dimension] as readonly string[] | undefined;
     if (!unstated && stated?.length && settled(dimension, stated, found, patient, topical)) continue;

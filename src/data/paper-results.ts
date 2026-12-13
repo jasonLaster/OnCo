@@ -274,6 +274,7 @@ import supplementPool147 from "./paper-results-fulltext-pool147-pre2018-rcts-202
 import supplementPool150 from "./paper-results-fulltext-pool150-floor-2026-12.json"; batches.push(supplementPool150);
 import supplementPool152 from "./paper-results-fulltext-pool152-unread-rcts-2026-12.json"; batches.push(supplementPool152);
 import supplementPool149 from "./paper-results-fulltext-pool149-heme-2026-12.json"; batches.push(supplementPool149);
+import supplementPool142 from "./paper-results-fulltext-pool142-floor-2026-12.json"; batches.push(supplementPool142);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {
@@ -336,6 +337,8 @@ import { supplementPool134 } from "./reasoning/ingestion-backfill-pool134-gu-mel
 import { supplementPool135 } from "./reasoning/ingestion-backfill-pool135-thoracic-gynae-2026-12"; supplementPool135(byPmid);
 import { supplementPool136 } from "./reasoning/ingestion-backfill-pool136-breast-2026-12"; supplementPool136(byPmid);
 import { supplementPool143 } from "./reasoning/ingestion-backfill-pool143-floor-2026-12"; supplementPool143(byPmid);
+import { supplementPool145 } from "./reasoning/ingestion-backfill-pool145-thoracic-gynae-2026-12"; supplementPool145(byPmid);
+import { supplementPool151 } from "./reasoning/ingestion-backfill-pool151-cns-rare-2026-12"; supplementPool151(byPmid);
 // Pool 147 supplies earlier estimates of these same contrasts. Keep the later
 // reports as the current readings and preserve the existing SOFT follow-up chain.
 for (const [pmid, later, earlier] of [

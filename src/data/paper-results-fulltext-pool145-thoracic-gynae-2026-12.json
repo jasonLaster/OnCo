@@ -1,0 +1,1758 @@
+{
+  "35995953": [
+    {
+      "id": "blood-tmb-pfs",
+      "cohort": "blood-tmb-pfs-cohort",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "reader": "local",
+      "group": "Atezolizumab",
+      "referenceGroup": "Platinum-based chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.59,
+        "upper": 1.0,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "randomization stratification factors"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.053,
+        "test": "stratified log-rank",
+        "sidedness": "two-sided",
+        "prespecifiedAlpha": 0.05
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "At clinical cutoff (21 May 2020), the minimum follow up in the bTMB ≥16 population was 6.0 months (median, 18.2 months). For the primary efficacy endpoint, INV-PFS, there was no significant difference in PFS between arms, with 243 (84%) of events having occurred (stratified HR, 0.77; 95% CI: 0.59, 1.00; P = 0.053; Fig. 2a and Table 2)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "The primary PFS endpoint in the bTMB ≥16 population was statistically tested at the α = 0.05 two-sided significance level using a stratified Cox regression model to estimate effect size and a log-rank test to calculate P values."
+      },
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.2,
+        "unit": "months"
+      },
+      "maturity": {
+        "eventsObserved": 243
+      }
+    },
+    {
+      "id": "blood-tmb-os",
+      "cohort": "blood-tmb-pfs-cohort",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "group": "Atezolizumab",
+      "referenceGroup": "Platinum-based chemotherapy",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "lower": 0.64,
+        "upper": 1.17,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "randomization stratification factors"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.129,
+        "test": "stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "In the bTMB ≥16 population, there was no statistically significant improvement in OS with a median of 13.3 months (95% CI: 8.6, 18.4) in the atezolizumab arm versus 10.3 months (95% CI: 8.5, 13.8) in the chemotherapy arm (stratified HR, 0.87; 95% CI: 0.64, 1.17; descriptive P = 0.129; Fig. 2b and Table 2)."
+      },
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18.2,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Efficacy in the bTMB ≥16 population",
+        "text": "At clinical cutoff (21 May 2020), the minimum follow up in the bTMB ≥16 population was 6.0 months (median, 18.2 months)."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 10 or more mutations on the trial assay (intention-to-treat)",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "reader": "local",
+      "group": "Atezolizumab",
+      "referenceGroup": "Platinum-based chemotherapy",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "lower": 0.74,
+        "upper": 1.11,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "randomization stratification factors"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "In the ITT population (bTMB ≥10), there was no difference between treatment arms in either PFS (stratified HR, 0.91; 95% CI: 0.74, 1.11; Table 2) or OS (stratified HR, 0.99; 95% CI: 0.79, 1.25)."
+      },
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "id": "p145-bf-all-pfs",
+      "cohort": "p145-bf-all",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "From 22 September 2017 to 21 November 2019, 6,507 patients were screened, 1,437 of whom (22.1%) had a score of bTMB of ≥10; 472 patients were enrolled in the intent-to-treat (ITT) population and randomized to atezolizumab (n = 234) or chemotherapy (n = 237; Fig. 1). One patient randomized in error was subsequently excluded from the analysis."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 10 or more mutations on the trial assay (intention-to-treat)",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "group": "Atezolizumab",
+      "referenceGroup": "Platinum-based chemotherapy",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "lower": 0.79,
+        "upper": 1.25,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "randomization stratification factors"
+        ]
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "In the ITT population (bTMB ≥10), there was no difference between treatment arms in either PFS (stratified HR, 0.91; 95% CI: 0.74, 1.11; Table 2) or OS (stratified HR, 0.99; 95% CI: 0.79, 1.25)."
+      },
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "id": "p145-bf-all-os",
+      "cohort": "p145-bf-all",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "From 22 September 2017 to 21 November 2019, 6,507 patients were screened, 1,437 of whom (22.1%) had a score of bTMB of ≥10; 472 patients were enrolled in the intent-to-treat (ITT) population and randomized to atezolizumab (n = 234) or chemotherapy (n = 237; Fig. 1). One patient randomized in error was subsequently excluded from the analysis."
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "reader": "local",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 4.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.9,
+            "upper": 5.6
+          },
+          "n": 145
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "median": 4.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 5.5
+          },
+          "n": 146
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "For the primary efficacy endpoint, INV-PFS, there was no significant difference in PFS between arms, with 243 (84%) of events having occurred (stratified HR, 0.77; 95% CI: 0.59, 1.00; P = 0.053; Fig. 2a and Table 2). The median PFS was 4.5 months (95% CI: 3.9, 5.6) for the atezolizumab arm and 4.3 months (95% CI: 4.2, 5.5) for the chemotherapy arm."
+      },
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "The bTMB of ≥16 population included 145 patients in the atezolizumab arm and 146 in the chemotherapy arm."
+      },
+      "id": "p145-bf-pfs-med",
+      "cohort": "blood-tmb-pfs-cohort",
+      "timeOrigin": "randomization"
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 13.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.6,
+            "upper": 18.4
+          },
+          "n": 145
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "median": 10.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.5,
+            "upper": 13.8
+          },
+          "n": 146
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "In the bTMB ≥16 population, there was no statistically significant improvement in OS with a median of 13.3 months (95% CI: 8.6, 18.4) in the atezolizumab arm versus 10.3 months (95% CI: 8.5, 13.8) in the chemotherapy arm (stratified HR, 0.87; 95% CI: 0.64, 1.17; descriptive P = 0.129; Fig. 2b and Table 2)."
+      },
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "The bTMB of ≥16 population included 145 patients in the atezolizumab arm and 146 in the chemotherapy arm."
+      },
+      "id": "p145-bf-os-med",
+      "cohort": "blood-tmb-pfs-cohort",
+      "timeOrigin": "randomization"
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 10 or more mutations on the trial assay (intention-to-treat)",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "reader": "local",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 4.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.9,
+            "upper": 5.2
+          },
+          "n": 234
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "median": 4.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.3,
+            "upper": 5.6
+          },
+          "n": 237
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "In the ITT population (bTMB ≥10), there was no difference between treatment arms in either PFS (stratified HR, 0.91; 95% CI: 0.74, 1.11; Table 2) or OS (stratified HR, 0.99; 95% CI: 0.79, 1.25). Median INV-PFS was 4.1 months (95% CI: 2.9, 5.2) for the atezolizumab arm versus 4.4 months (95% CI: 4.3, 5.6) in the chemotherapy arm. Median OS was 10.8 months (95% CI: 8.2, 14.0) versus 10.4 months (95% CI: 9.2, 12.2)."
+      },
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "From 22 September 2017 to 21 November 2019, 6,507 patients were screened, 1,437 of whom (22.1%) had a score of bTMB of ≥10; 472 patients were enrolled in the intent-to-treat (ITT) population and randomized to atezolizumab (n = 234) or chemotherapy (n = 237; Fig. 1). One patient randomized in error was subsequently excluded from the analysis."
+      },
+      "id": "p145-bf-all-pfs-med",
+      "cohort": "p145-bf-all",
+      "timeOrigin": "randomization"
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 10 or more mutations on the trial assay (intention-to-treat)",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 10.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.2,
+            "upper": 14.0
+          },
+          "n": 234
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.2,
+            "upper": 12.2
+          },
+          "n": 237
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "In the ITT population (bTMB ≥10), there was no difference between treatment arms in either PFS (stratified HR, 0.91; 95% CI: 0.74, 1.11; Table 2) or OS (stratified HR, 0.99; 95% CI: 0.79, 1.25). Median INV-PFS was 4.1 months (95% CI: 2.9, 5.2) for the atezolizumab arm versus 4.4 months (95% CI: 4.3, 5.6) in the chemotherapy arm. Median OS was 10.8 months (95% CI: 8.2, 14.0) versus 10.4 months (95% CI: 9.2, 12.2)."
+      },
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "From 22 September 2017 to 21 November 2019, 6,507 patients were screened, 1,437 of whom (22.1%) had a score of bTMB of ≥10; 472 patients were enrolled in the intent-to-treat (ITT) population and randomized to atezolizumab (n = 234) or chemotherapy (n = 237; Fig. 1). One patient randomized in error was subsequently excluded from the analysis."
+      },
+      "id": "p145-bf-all-os-med",
+      "cohort": "p145-bf-all",
+      "timeOrigin": "randomization"
+    },
+    {
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "reader": "local",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 24,
+          "confidenceInterval": {
+            "lower": 17,
+            "upper": 31,
+            "levelPercent": 95
+          },
+          "n": 145
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 7,
+          "confidenceInterval": {
+            "lower": 2,
+            "upper": 11,
+            "levelPercent": 95
+          },
+          "n": 146
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "The PFS rate was 24% (95% CI: 17, 31) in the atezolizumab arm versus 7% (95% CI: 2, 11; descriptive P < 0.0001) in the chemotherapy arm at 12 months and 14% (95% CI: 7, 21) versus 1% (95% CI: 0, 4; descriptive P = 0.0006), respectively, at 18 months (Fig. 2a)."
+      },
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "The bTMB of ≥16 population included 145 patients in the atezolizumab arm and 146 in the chemotherapy arm."
+      },
+      "id": "p145-bf-pfs-12",
+      "cohort": "blood-tmb-pfs-cohort",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "analysis": "primary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "reader": "local",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 14,
+          "confidenceInterval": {
+            "lower": 7,
+            "upper": 21,
+            "levelPercent": 95
+          },
+          "n": 145
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 1,
+          "confidenceInterval": {
+            "lower": 0,
+            "upper": 4,
+            "levelPercent": 95
+          },
+          "n": 146
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "The PFS rate was 24% (95% CI: 17, 31) in the atezolizumab arm versus 7% (95% CI: 2, 11; descriptive P < 0.0001) in the chemotherapy arm at 12 months and 14% (95% CI: 7, 21) versus 1% (95% CI: 0, 4; descriptive P = 0.0006), respectively, at 18 months (Fig. 2a)."
+      },
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "The bTMB of ≥16 population included 145 patients in the atezolizumab arm and 146 in the chemotherapy arm."
+      },
+      "id": "p145-bf-pfs-18",
+      "cohort": "blood-tmb-pfs-cohort",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal"
+      }
+    },
+    {
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 52,
+          "confidenceInterval": {
+            "lower": 43,
+            "upper": 60,
+            "levelPercent": 95
+          },
+          "n": 145
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 42,
+          "confidenceInterval": {
+            "lower": 34,
+            "upper": 51,
+            "levelPercent": 95
+          },
+          "n": 146
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "The OS probability was 52% (95% CI: 43, 60) in the atezolizumab arm versus 42% (95% CI: 34, 51) in the chemotherapy arm at 12 months and 42% (95% CI: 33, 52) versus 28% (95% CI: 19, 37; descriptive P = 0.025), respectively, at 18 months (Fig. 2b)."
+      },
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "The bTMB of ≥16 population included 145 patients in the atezolizumab arm and 146 in the chemotherapy arm."
+      },
+      "id": "p145-bf-os-12",
+      "cohort": "blood-tmb-pfs-cohort",
+      "timeOrigin": "randomization"
+    },
+    {
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "landmark": {
+        "value": 18,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 42,
+          "confidenceInterval": {
+            "lower": 33,
+            "upper": 52,
+            "levelPercent": 95
+          },
+          "n": 145
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 28,
+          "confidenceInterval": {
+            "lower": 19,
+            "upper": 37,
+            "levelPercent": 95
+          },
+          "n": 146
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "The OS probability was 52% (95% CI: 43, 60) in the atezolizumab arm versus 42% (95% CI: 34, 51) in the chemotherapy arm at 12 months and 42% (95% CI: 33, 52) versus 28% (95% CI: 19, 37; descriptive P = 0.025), respectively, at 18 months (Fig. 2b)."
+      },
+      "groupBasis": "assigned-treatment",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "The bTMB of ≥16 population included 145 patients in the atezolizumab arm and 146 in the chemotherapy arm."
+      },
+      "id": "p145-bf-os-18",
+      "cohort": "blood-tmb-pfs-cohort",
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "equal"
+      }
+    },
+    {
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response rate",
+      "endpointType": "surrogate",
+      "assessment": "Investigator-assessed, RECIST 1.1",
+      "analysis": "secondary",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "biomarker": "Blood tumour mutational burden, trial assay",
+      "reader": "local",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 26,
+          "confidenceInterval": {
+            "lower": 19,
+            "upper": 33,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 18,
+          "confidenceInterval": {
+            "lower": 12,
+            "upper": 25,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "Confirmed ORR was 26% (95% CI: 19, 33; Table 2) versus 18% (95% CI: 12, 25)."
+      },
+      "groupBasis": "assigned-treatment",
+      "id": "p145-bf-response",
+      "cohort": "blood-tmb-pfs-cohort",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "The bTMB of ≥16 population included 145 patients in the atezolizumab arm and 146 in the chemotherapy arm."
+      }
+    },
+    {
+      "kind": "reported-percentage",
+      "endpoint": "Follow-up immunotherapy",
+      "endpointType": "clinical",
+      "assessment": "After study treatment",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 10 or more mutations on the trial assay (intention-to-treat)",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 3.4
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 42.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "In the ITT population, 3.4% of patients in the atezolizumab arm and 42.2% in the chemotherapy arm received follow up immunotherapy (Supplementary Table 1)."
+      },
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "id": "p145-bf-later",
+      "cohort": "p145-bf-all",
+      "context": {
+        "location": "Results, Baseline characteristics",
+        "text": "From 22 September 2017 to 21 November 2019, 6,507 patients were screened, 1,437 of whom (22.1%) had a score of bTMB of ≥10; 472 patients were enrolled in the intent-to-treat (ITT) population and randomized to atezolizumab (n = 234) or chemotherapy (n = 237; Fig. 1). One patient randomized in error was subsequently excluded from the analysis."
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 4.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.1,
+            "upper": 5.8
+          }
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "median": 4.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.0,
+            "upper": 5.5
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "PFS in patients above the prespecified bTMB ≥13.6 mutations per megabase cutoff according to F1L CDx was a median of 4.9 months (95% CI: 3.1, 5.8) for atezolizumab versus 4.2 months (95% CI: 4.0, 5.5) for chemotherapy (HR 0.71; 95% CI: 0.52, 0.97; descriptive P = 0.029; Extended Data Fig. 5a)."
+      },
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "biomarker": "Blood tumour mutational burden, FoundationOne Liquid CDx",
+      "reader": "local",
+      "population": "Cohort C patients with 13.6 or more mutations per megabase on FoundationOne Liquid CDx",
+      "groupBasis": "assigned-treatment",
+      "id": "p145-bf-cdx-pfs-med",
+      "cohort": "p145-bf-cdx",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "A post hoc exploratory analysis compared the bTMB CTA used to select patients in BFAST with the F1L CDx assay, and clinical outcomes were analyzed in patients who were bTMB positive (13.6 mut Mb–1) by F1L CDx."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "group": "Atezolizumab",
+      "referenceGroup": "Platinum-based chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "lower": 0.52,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.029
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "PFS in patients above the prespecified bTMB ≥13.6 mutations per megabase cutoff according to F1L CDx was a median of 4.9 months (95% CI: 3.1, 5.8) for atezolizumab versus 4.2 months (95% CI: 4.0, 5.5) for chemotherapy (HR 0.71; 95% CI: 0.52, 0.97; descriptive P = 0.029; Extended Data Fig. 5a)."
+      },
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "biomarker": "Blood tumour mutational burden, FoundationOne Liquid CDx",
+      "reader": "local",
+      "population": "Cohort C patients with 13.6 or more mutations per megabase on FoundationOne Liquid CDx",
+      "groupBasis": "assigned-treatment",
+      "id": "p145-bf-cdx-pfs",
+      "cohort": "p145-bf-cdx",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "A post hoc exploratory analysis compared the bTMB CTA used to select patients in BFAST with the F1L CDx assay, and clinical outcomes were analyzed in patients who were bTMB positive (13.6 mut Mb–1) by F1L CDx."
+      }
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "median": 15.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.2,
+            "upper": 20.4
+          }
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "median": 10.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.1,
+            "upper": 16.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "Median OS in patients with bTMB above the ≥13.6 mutations per megabase cutoff according to F1L CDx was 15.4 months (95% CI: 10.2, 20.4) with atezolizumab versus 10.6 months (95% CI: 9.1, 16.0) with chemotherapy (HR, 0.75; 95% CI: 0.53, 1.08; Extended Data Fig. 6a)."
+      },
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "biomarker": "Blood tumour mutational burden, FoundationOne Liquid CDx",
+      "population": "Cohort C patients with 13.6 or more mutations per megabase on FoundationOne Liquid CDx",
+      "groupBasis": "assigned-treatment",
+      "id": "p145-bf-cdx-os-med",
+      "cohort": "p145-bf-cdx",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "A post hoc exploratory analysis compared the bTMB CTA used to select patients in BFAST with the F1L CDx assay, and clinical outcomes were analyzed in patients who were bTMB positive (13.6 mut Mb–1) by F1L CDx."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "group": "Atezolizumab",
+      "referenceGroup": "Platinum-based chemotherapy",
+      "estimate": 0.75,
+      "confidenceInterval": {
+        "lower": 0.53,
+        "upper": 1.08,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "Median OS in patients with bTMB above the ≥13.6 mutations per megabase cutoff according to F1L CDx was 15.4 months (95% CI: 10.2, 20.4) with atezolizumab versus 10.6 months (95% CI: 9.1, 16.0) with chemotherapy (HR, 0.75; 95% CI: 0.53, 1.08; Extended Data Fig. 6a)."
+      },
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "biomarker": "Blood tumour mutational burden, FoundationOne Liquid CDx",
+      "population": "Cohort C patients with 13.6 or more mutations per megabase on FoundationOne Liquid CDx",
+      "groupBasis": "assigned-treatment",
+      "id": "p145-bf-cdx-os",
+      "cohort": "p145-bf-cdx",
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "A post hoc exploratory analysis compared the bTMB CTA used to select patients in BFAST with the F1L CDx assay, and clinical outcomes were analyzed in patients who were bTMB positive (13.6 mut Mb–1) by F1L CDx."
+      }
+    },
+    {
+      "id": "p145-bf-histology",
+      "cohort": "blood-tmb-pfs-cohort",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "endpoint": "Progression-free survival by histology",
+      "kind": "effect-modification-claim",
+      "groupBasis": "assigned-treatment",
+      "contrast": "Atezolizumab versus platinum-based chemotherapy",
+      "modifier": "histology",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Nonsquamous",
+        "Squamous"
+      ],
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results",
+        "text": "Subgroup analysis of PFS in the bTMB ≥16 population was generally similar across groups, except in patients with nonsquamous histology who showed a benefit with atezolizumab versus chemotherapy (unstratified HR, 0.65; 95% CI: 0.48, 0.88; Fig. 3); those with squamous histology did not (unstratified HR, 1.14; 95% CI: 0.68, 1.92)."
+      },
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "The primary endpoint evaluated in the bTMB ≥16 population, as determined by the bTMB CTA, was INV-PFS, defined as time from randomization to disease progression according to RECIST 1.1 or death. Secondary endpoints included OS, defined as time from randomization to death from any cause, in the bTMB ≥16 population, INV-PFS and OS in the bTMB ≥10 (ITT) population, PFS by independent review, ORR and DOR by INV and independent review."
+      },
+      "endpointType": "clinical",
+      "sourceConflict": {
+        "text": "In the PFS analysis for atezolizumab versus chemotherapy in subgroups defined by baseline disease characteristics, the nonsquamous histological group with bTMB ≥10 had an HR of 0.82 (95% CI: 0.65, 1.05), while those with bTMB ≥16 had an HR of 0.68 (95% CI: 0.48, 0.88).",
+        "location": "Discussion",
+        "note": "For nonsquamous disease at the higher cutoff, the Results and Discussion give different point estimates with the same interval."
+      }
+    },
+    {
+      "id": "p145-bf-central",
+      "cohort": "blood-tmb-pfs-cohort",
+      "population": "Previously untreated stage IIIB or IV non-small-cell lung cancer with blood tumour mutational burden of 16 or more mutations on the trial assay, without sensitizing EGFR mutation or ALK fusion",
+      "endpoint": "Progression-free survival by independent review",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.45
+      },
+      "group": "Atezolizumab",
+      "referenceGroup": "Platinum-based chemotherapy",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Table 2, HR following median IRF-PFS, bTMB ≥16 column",
+        "text": "HR (95% CI) | 1.22 (0.99, 1.50) | 1.11 (0.85, 1.45)"
+      },
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "The primary endpoint evaluated in the bTMB ≥16 population, as determined by the bTMB CTA, was INV-PFS, defined as time from randomization to disease progression according to RECIST 1.1 or death. Secondary endpoints included OS, defined as time from randomization to death from any cause, in the bTMB ≥16 population, INV-PFS and OS in the bTMB ≥10 (ITT) population, PFS by independent review, ORR and DOR by INV and independent review."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "id": "p145-bf-grade34",
+      "cohort": "p145-bf-safe",
+      "population": "BFAST cohort C, all treated patients",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 18
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 46
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results, Safety data",
+        "text": "The incidence of all-grade treatment-related adverse events was 59% with atezolizumab versus 88% with chemotherapy; the incidence of grade 3/4 events was 18% versus 46%, respectively."
+      },
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "Safety and tolerability were assessed by incidence, type and severity of adverse events according to the National Cancer Institute Common Terminology Criteria for Adverse events v.4.0."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      }
+    },
+    {
+      "id": "p145-bf-stop",
+      "cohort": "p145-bf-safe",
+      "population": "BFAST cohort C, all treated patients",
+      "endpoint": "Adverse events leading to treatment withdrawal",
+      "kind": "reported-percentage",
+      "groupBasis": "assigned-treatment",
+      "groups": [
+        {
+          "group": "Atezolizumab",
+          "percent": 10
+        },
+        {
+          "group": "Platinum-based chemotherapy",
+          "percent": 20
+        }
+      ],
+      "assessment": "During treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9499854/",
+        "location": "Results, Safety data",
+        "text": "Adverse events leading to treatment withdrawal occurred in 10% of patients in the atezolizumab arm and 20% in the chemotherapy arm."
+      },
+      "context": {
+        "location": "Methods, Assessments",
+        "text": "Safety and tolerability were assessed by incidence, type and severity of adverse events according to the National Cancer Institute Common Terminology Criteria for Adverse events v.4.0."
+      }
+    }
+  ],
+  "40705396": [
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, intention to treat (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "median": 7.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.0,
+            "upper": 16.0
+          }
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "median": 14.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.0,
+            "upper": 32.9
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Primary outcome",
+        "text": "The median PFS was 7.6 weeks (95% CI, 7.0–16.0) in the durvalumab group compared with 14.0 weeks (95% CI, 7.0–32.9) in the PCC group (HR = 1.6; 95% CI, 0.8–3.0; one-sided log-rank P = 0.92; Fig. 2A and B; Supplementary Fig. S1)."
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "id": "p145-mo-pfs-med",
+      "cohort": "mocca-cohort",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results, Patient disposition",
+        "text": "Between November 7, 2017, and February 17, 2020, 57 patients were assessed for eligibility, and 48 were randomly assigned to treatment with durvalumab (N = 31) or PCC (N = 17). One patient who was randomized to PCC withdrew from the trial without receiving any treatment. Chemotherapy regimens received by patients randomized to PCC are described in Supplementary Table S1. A total of 47 patients were included in the intention-to-treat analyses (Fig. 1)."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "id": "mocca-pfs",
+      "cohort": "mocca-cohort",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, intention to treat (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "estimate": 1.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.8,
+        "upper": 3.0
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Primary outcome",
+        "text": "The median PFS was 7.6 weeks (95% CI, 7.0–16.0) in the durvalumab group compared with 14.0 weeks (95% CI, 7.0–32.9) in the PCC group (HR = 1.6; 95% CI, 0.8–3.0; one-sided log-rank P = 0.92; Fig. 2A and B; Supplementary Fig. S1)."
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.92,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "one-sided"
+      },
+      "context": {
+        "location": "Results, Patient disposition",
+        "text": "Between November 7, 2017, and February 17, 2020, 57 patients were assessed for eligibility, and 48 were randomly assigned to treatment with durvalumab (N = 31) or PCC (N = 17). One patient who was randomized to PCC withdrew from the trial without receiving any treatment. Chemotherapy regimens received by patients randomized to PCC are described in Supplementary Table S1. A total of 47 patients were included in the intention-to-treat analyses (Fig. 1)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 47,
+      "endpointType": "clinical"
+    },
+    {
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free at 6 months",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, intention to treat (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 10,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.0,
+            "upper": 28.0
+          }
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "percent": 38,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20.0,
+            "upper": 71.0
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Primary outcome",
+        "text": "The 6-month PFS rate was 10% (95% CI, 3.0%–28.0%) in the durvalumab group and 38% (95% CI, 20.0%–71.0%) in the PCC group."
+      },
+      "id": "p145-mo-pfs-6",
+      "cohort": "mocca-cohort",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results, Patient disposition",
+        "text": "Between November 7, 2017, and February 17, 2020, 57 patients were assessed for eligibility, and 48 were randomly assigned to treatment with durvalumab (N = 31) or PCC (N = 17). One patient who was randomized to PCC withdrew from the trial without receiving any treatment. Chemotherapy regimens received by patients randomized to PCC are described in Supplementary Table S1. A total of 47 patients were included in the intention-to-treat analyses (Fig. 1)."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, intention to treat (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "unit": "weeks",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "median": 37.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21.7,
+            "upper": 143.0
+          }
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "median": 40.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.0,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Secondary efficacy outcomes",
+        "text": "The median OS was 37.9 weeks (95% CI, 21.7–143.0) in the durvalumab group compared with 40.6 weeks (95% CI, 25.0 to NR) in the PCC group (HR = 1.5; 95% CI, 0.7–3.3; one-sided log-rank P = 0.85)."
+      },
+      "id": "p145-mo-os-med",
+      "cohort": "mocca-cohort",
+      "timeOrigin": "start-of-treatment",
+      "maturity": {
+        "note": "Median follow-up was 126.7 weeks with durvalumab and 97 weeks with chemotherapy."
+      },
+      "context": {
+        "location": "Results, Primary outcome",
+        "text": "At the data cutoff date of August 23, 2022, the median duration of follow-up was 126.7 weeks (IQR = 102–153.4) for durvalumab and 97 (IQR = 83–157.9) for PCC."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "id": "mocca-os",
+      "cohort": "mocca-cohort",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Overall survival",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, intention to treat (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "estimate": 1.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 3.3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Secondary efficacy outcomes",
+        "text": "The median OS was 37.9 weeks (95% CI, 21.7–143.0) in the durvalumab group compared with 40.6 weeks (95% CI, 25.0 to NR) in the PCC group (HR = 1.5; 95% CI, 0.7–3.3; one-sided log-rank P = 0.85)."
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.85,
+        "relation": "equal",
+        "test": "log-rank",
+        "sidedness": "one-sided"
+      },
+      "timeOrigin": "start-of-treatment",
+      "maturity": {
+        "note": "Median follow-up was 126.7 weeks with durvalumab and 97 weeks with chemotherapy."
+      },
+      "context": {
+        "location": "Results, Primary outcome",
+        "text": "At the data cutoff date of August 23, 2022, the median duration of follow-up was 126.7 weeks (IQR = 102–153.4) for durvalumab and 97 (IQR = 83–157.9) for PCC."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, intention to treat (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "assessment": "RECIST 1.1",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 9.7
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "percent": 18.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Secondary efficacy outcomes",
+        "text": "There was no evidence of difference in ORRs between groups (durvalumab 9.7% vs. PCC 18.8%; −9.1% difference, 95% CI, −31.3% to 12.9%; P = 0.83; Fig. 2D; Table 2)."
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.83,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "conditional exact binomial"
+      },
+      "difference": {
+        "percentagePoints": -9.1,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -31.3,
+          "upper": 12.9
+        }
+      },
+      "id": "p145-mo-orr",
+      "cohort": "mocca-cohort",
+      "context": {
+        "location": "Results, Patient disposition",
+        "text": "Between November 7, 2017, and February 17, 2020, 57 patients were assessed for eligibility, and 48 were randomly assigned to treatment with durvalumab (N = 31) or PCC (N = 17). One patient who was randomized to PCC withdrew from the trial without receiving any treatment. Chemotherapy regimens received by patients randomized to PCC are described in Supplementary Table S1. A total of 47 patients were included in the intention-to-treat analyses (Fig. 1)."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "kind": "reported-percentage",
+      "endpoint": "Any treatment-related adverse event",
+      "population": "MOCCA safety population, patients with recurrent ovarian clear cell carcinoma who received treatment",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 35.5
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "percent": 68.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Safety",
+        "text": "Durvalumab was well-tolerated with a lower incidence of all-grade (35.5% vs. 68.8%; RR, 0.52; 95% CI, 0.29–0.92) TRAEs compared with PCC."
+      },
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Secondary outcomes included the following: overall survival (OS; Supplementary Data S1); ORR; safety assessed by the type, grade, and frequency of treatment-related adverse events (TRAE); and irAEs. TRAEs were evaluated using the NCI Common Terminology Criteria for Adverse Events v4.0."
+      },
+      "id": "p145-mo-tox",
+      "cohort": "mocca-ae-cohort"
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Any treatment-related adverse event",
+      "population": "MOCCA safety population, patients with recurrent ovarian clear cell carcinoma who received treatment",
+      "groupBasis": "assigned-treatment",
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 0.92
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Safety",
+        "text": "Durvalumab was well-tolerated with a lower incidence of all-grade (35.5% vs. 68.8%; RR, 0.52; 95% CI, 0.29–0.92) TRAEs compared with PCC."
+      },
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Secondary outcomes included the following: overall survival (OS; Supplementary Data S1); ORR; safety assessed by the type, grade, and frequency of treatment-related adverse events (TRAE); and irAEs. TRAEs were evaluated using the NCI Common Terminology Criteria for Adverse Events v4.0."
+      },
+      "id": "p145-mo-tox-rr",
+      "cohort": "mocca-ae-cohort"
+    },
+    {
+      "id": "mocca-ae",
+      "cohort": "mocca-ae-cohort",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events of grade 3 or 4",
+      "population": "MOCCA safety population, patients with recurrent ovarian clear cell carcinoma who received treatment",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 9.7
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "percent": 31.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Safety",
+        "text": "Fewer grade 3 to 4 TRAEs occurred in patients receiving durvalumab compared with PCC (9.7% vs. 31.3%)."
+      },
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Secondary outcomes included the following: overall survival (OS; Supplementary Data S1); ORR; safety assessed by the type, grade, and frequency of treatment-related adverse events (TRAE); and irAEs. TRAEs were evaluated using the NCI Common Terminology Criteria for Adverse Events v4.0."
+      }
+    },
+    {
+      "kind": "score-difference",
+      "endpoint": "Emotional functioning",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, quality-of-life evaluable (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "instrument": "EORTC QLQ-C30 emotional functioning",
+      "measureUnit": "points",
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "difference": 7.0,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -3.4,
+        "upper": 17.4
+      },
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Quality of life",
+        "text": "However, durvalumab was associated with higher emotional functioning (mean difference of 7.0; 95% CI, −3.4 to 17.4; P = 0.09; Supplementary Fig. S4A), less patient-reported constipation (mean difference −18.6; 95% CI, −28.8 to −8.3; P = 0.001; Supplementary Fig. S4B), reduced peripheral neuropathy (mean difference of −10.2; 95% CI, −20.3 to −0.1; P = 0.024; Supplementary Fig. S4C), and less hair loss (mean difference of −19.5; 95% CI, −35.7 to −3.4; P = 0.010; Supplementary Fig. S4D)."
+      },
+      "model": {
+        "type": "Linear mixed model with random intercept, adjusted for baseline and time"
+      },
+      "id": "p145-mo-emotion",
+      "cohort": "p145-mo-qol",
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "QoL analyses were performed on patients who had QoL scores available at baseline and at least one visit from cycles two to seven. The mean difference in domain scores were assessed using a linear mixed model which was generated by including a random intercept and adjusting for the respective baseline QoL measure and time."
+      }
+    },
+    {
+      "kind": "score-difference",
+      "endpoint": "Constipation",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, quality-of-life evaluable (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "instrument": "EORTC QLQ-C30 constipation",
+      "measureUnit": "points",
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "difference": -18.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -28.8,
+        "upper": -8.3
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Quality of life",
+        "text": "However, durvalumab was associated with higher emotional functioning (mean difference of 7.0; 95% CI, −3.4 to 17.4; P = 0.09; Supplementary Fig. S4A), less patient-reported constipation (mean difference −18.6; 95% CI, −28.8 to −8.3; P = 0.001; Supplementary Fig. S4B), reduced peripheral neuropathy (mean difference of −10.2; 95% CI, −20.3 to −0.1; P = 0.024; Supplementary Fig. S4C), and less hair loss (mean difference of −19.5; 95% CI, −35.7 to −3.4; P = 0.010; Supplementary Fig. S4D)."
+      },
+      "model": {
+        "type": "Linear mixed model with random intercept, adjusted for baseline and time"
+      },
+      "id": "p145-mo-constipation",
+      "cohort": "p145-mo-qol",
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "QoL analyses were performed on patients who had QoL scores available at baseline and at least one visit from cycles two to seven. The mean difference in domain scores were assessed using a linear mixed model which was generated by including a random intercept and adjusting for the respective baseline QoL measure and time."
+      }
+    },
+    {
+      "kind": "score-difference",
+      "endpoint": "Peripheral neuropathy",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, quality-of-life evaluable (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "instrument": "EORTC QLQ-OV28 peripheral neuropathy",
+      "measureUnit": "points",
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "difference": -10.2,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -20.3,
+        "upper": -0.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.024,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Quality of life",
+        "text": "However, durvalumab was associated with higher emotional functioning (mean difference of 7.0; 95% CI, −3.4 to 17.4; P = 0.09; Supplementary Fig. S4A), less patient-reported constipation (mean difference −18.6; 95% CI, −28.8 to −8.3; P = 0.001; Supplementary Fig. S4B), reduced peripheral neuropathy (mean difference of −10.2; 95% CI, −20.3 to −0.1; P = 0.024; Supplementary Fig. S4C), and less hair loss (mean difference of −19.5; 95% CI, −35.7 to −3.4; P = 0.010; Supplementary Fig. S4D)."
+      },
+      "model": {
+        "type": "Linear mixed model with random intercept, adjusted for baseline and time"
+      },
+      "id": "p145-mo-neuropathy",
+      "cohort": "p145-mo-qol",
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "QoL analyses were performed on patients who had QoL scores available at baseline and at least one visit from cycles two to seven. The mean difference in domain scores were assessed using a linear mixed model which was generated by including a random intercept and adjusting for the respective baseline QoL measure and time."
+      }
+    },
+    {
+      "kind": "score-difference",
+      "endpoint": "Hair loss",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, quality-of-life evaluable (MOCCA)",
+      "groupBasis": "assigned-treatment",
+      "instrument": "EORTC QLQ-OV28 hair loss",
+      "measureUnit": "points",
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "difference": -19.5,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": -35.7,
+        "upper": -3.4
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "endpointType": "patient-reported",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Quality of life",
+        "text": "However, durvalumab was associated with higher emotional functioning (mean difference of 7.0; 95% CI, −3.4 to 17.4; P = 0.09; Supplementary Fig. S4A), less patient-reported constipation (mean difference −18.6; 95% CI, −28.8 to −8.3; P = 0.001; Supplementary Fig. S4B), reduced peripheral neuropathy (mean difference of −10.2; 95% CI, −20.3 to −0.1; P = 0.024; Supplementary Fig. S4C), and less hair loss (mean difference of −19.5; 95% CI, −35.7 to −3.4; P = 0.010; Supplementary Fig. S4D)."
+      },
+      "model": {
+        "type": "Linear mixed model with random intercept, adjusted for baseline and time"
+      },
+      "id": "p145-mo-hair",
+      "cohort": "p145-mo-qol",
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "QoL analyses were performed on patients who had QoL scores available at baseline and at least one visit from cycles two to seven. The mean difference in domain scores were assessed using a linear mixed model which was generated by including a random intercept and adjusting for the respective baseline QoL measure and time."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Time to progression of 12 weeks or more on durvalumab",
+      "population": "MOCCA patients with tumour sequencing who received durvalumab, including after crossover",
+      "groupBasis": "measured-characteristic",
+      "group": "PIK3CA mutated",
+      "referenceGroup": "PIK3CA wild type",
+      "estimate": 2.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 14.17
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Translational analysis",
+        "text": "As an exploratory analysis, when analyzing outcomes of all patients who received durvalumab, including those who crossed over to receive durvalumab after progression on PCC, pathogenic tumor mutations in PIK3CA were associated with longer time to progression on durvalumab ≥12 weeks (Supplementary Data S1), compared with those with tumors which were PIK3CA wild-type [RR (mutated vs. -wild-type) 2.83, 95% CI, 1.16–14.17; Supplementary Fig. S5B; Supplementary Table S3]."
+      },
+      "analysis": "exploratory",
+      "validation": "apparent",
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "associated"
+      },
+      "id": "p145-mo-pik3ca",
+      "cohort": "p145-mo-exposed",
+      "context": {
+        "location": "Results, Translational analysis",
+        "text": "A total of 74.2% (23/31) and 75.0% (12/16) of patients randomized to durvalumab and PCC had successful FoundationOneCDX profiling (Supplementary Fig. S5A)."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "risk-ratio",
+      "endpoint": "Objective response to durvalumab",
+      "population": "MOCCA patients with tumour sequencing who received durvalumab, including after crossover",
+      "groupBasis": "measured-characteristic",
+      "group": "PI3K pathway altered",
+      "referenceGroup": "PI3K pathway not altered",
+      "estimate": 4.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.96,
+        "upper": 14.0
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Translational analysis",
+        "text": "Pathogenic alterations in the PI3K pathway (PIK3C2B, PIK3C2G, PIK3CA, PIK3R1, RPTOR, and PTEN) were associated with trend toward objective response to durvalumab (RR = 4.67; 95% CI, 0.96–14.00; Supplementary Fig. S5C; Supplementary Table S3)."
+      },
+      "analysis": "exploratory",
+      "validation": "apparent",
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "associated"
+      },
+      "id": "p145-mo-pi3k",
+      "cohort": "p145-mo-exposed",
+      "context": {
+        "location": "Results, Translational analysis",
+        "text": "A total of 74.2% (23/31) and 75.0% (12/16) of patients randomized to durvalumab and PCC had successful FoundationOneCDX profiling (Supplementary Fig. S5A)."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival on durvalumab",
+      "population": "MOCCA patients with tumour sequencing who received durvalumab, assigned durvalumab",
+      "groupBasis": "measured-characteristic",
+      "group": "ERBB2 amplified",
+      "referenceGroup": "ERBB2 not amplified",
+      "estimate": 3.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2.25,
+        "upper": 89.94
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Translational analysis",
+        "text": "Amongst durvalumab-assigned patients with successful tumor profiling, ERBB2 amplification was associated with worse PFS (log-rank HR = 3.87; 95% CI, 2.25–89.94; Supplementary Fig. S6)."
+      },
+      "analysis": "exploratory",
+      "validation": "apparent",
+      "biomarkerRole": {
+        "supports": "single-regimen-association",
+        "describedAs": "associated"
+      },
+      "id": "p145-mo-erbb2",
+      "cohort": "p145-mo-assigned",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results, Translational analysis",
+        "text": "A total of 74.2% (23/31) and 75.0% (12/16) of patients randomized to durvalumab and PCC had successful FoundationOneCDX profiling (Supplementary Fig. S5A)."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "kind": "reported-percentage",
+      "endpoint": "One prior treatment line",
+      "population": "MOCCA, intention to treat",
+      "groupBasis": "assigned-treatment",
+      "assessment": "At study entry",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 71.0,
+          "numerator": 22,
+          "denominator": 31
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "percent": 75.0,
+          "numerator": 12,
+          "denominator": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Table 1, Number of prior treatment lines",
+        "text": "1 | 12 (75.0%) | 22 (71.0%) | 34 (72.3%)",
+        "tableHeader": "PCC (N = 16) | Durvalumab (N = 31) | Overall (N = 47)"
+      },
+      "endpointType": "clinical",
+      "id": "p145-mo-prior",
+      "cohort": "mocca-cohort",
+      "context": {
+        "location": "Table 1",
+        "text": "PCC (N = 16) | Durvalumab (N = 31) | Overall (N = 47)"
+      }
+    },
+    {
+      "kind": "reported-percentage",
+      "endpoint": "Prior bevacizumab",
+      "population": "MOCCA, intention to treat",
+      "groupBasis": "assigned-treatment",
+      "assessment": "At study entry",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 38.7,
+          "numerator": 12,
+          "denominator": 31
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "percent": 25.0,
+          "numerator": 4,
+          "denominator": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Table 1, Prior use of bevacizumab",
+        "text": "Yes | 4 (25.0%) | 12 (38.7%) | 16 (34.0%)",
+        "tableHeader": "PCC (N = 16) | Durvalumab (N = 31) | Overall (N = 47)"
+      },
+      "endpointType": "clinical",
+      "id": "p145-mo-bev",
+      "cohort": "mocca-cohort",
+      "context": {
+        "location": "Table 1",
+        "text": "PCC (N = 16) | Durvalumab (N = 31) | Overall (N = 47)"
+      }
+    },
+    {
+      "id": "p145-mo-stratified",
+      "cohort": "mocca-cohort",
+      "population": "Recurrent ovarian clear cell carcinoma after platinum, Singapore, South Korea and Australia, intention to treat (MOCCA)",
+      "endpoint": "Progression-free survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 3.7
+      },
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "Baseline ECOG performance status"
+        ]
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Primary outcome",
+        "text": "The median PFS was 7.6 weeks (95% CI, 7.0–16.0) in the durvalumab group compared with 14.0 weeks (95% CI, 7.0–32.9) in the PCC group (HR = 1.6; 95% CI, 0.8–3.0; one-sided log-rank P = 0.92; Fig. 2A and B; Supplementary Fig. S1). A stratified analysis based on baseline ECOG PS did not alter the results (HR = 1.8; 95% CI, 0.9–3.7)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "Further analysis based on Cox proportional hazards regression was conducted for the evaluation of PFS, with ECOG PS as the stratification factor."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "id": "p145-mo-regimens",
+      "cohort": "p145-mo-chemo",
+      "population": "MOCCA patients who received chemotherapy in the control group",
+      "endpoint": "Progression-free survival",
+      "kind": "median-time-to-event",
+      "groupBasis": "received-treatment",
+      "unit": "weeks",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Patients receiving physician’s choice chemotherapy",
+        "basis": "received-treatment",
+        "prespecified": false,
+        "containedIn": "MOCCA analysis population"
+      },
+      "groups": [
+        {
+          "group": "Platinum-based combination chemotherapy",
+          "median": 17.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7,
+            "upper": "not-reached"
+          }
+        },
+        {
+          "group": "Single-agent chemotherapy",
+          "median": 10.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Primary outcome",
+        "text": "On post hoc subgroup analysis, median PFS duration was the longest amongst patients receiving platinum-based combination chemotherapy (Supplementary Fig. S2). It was 17.3 weeks [95% CI 7.0–not reached (NR)] for patients receiving platinum-based chemotherapy vs 10.7 weeks (95% CI, 7.0–NR) for patients receiving single-agent chemotherapy."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Patients randomized to PCC were allowed to receive any systemic cytotoxic chemotherapy chosen by the investigator; however, the addition of targeted therapy, including bevacizumab, or oral tyrosine kinase inhibitors was prohibited."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "id": "p145-mo-no-switch",
+      "cohort": "p145-mo-no-switch",
+      "population": "MOCCA excluding patients who crossed over to durvalumab",
+      "endpoint": "Overall survival",
+      "kind": "relative-effect",
+      "groupBasis": "assigned-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.34,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.46,
+        "upper": 3.91
+      },
+      "group": "Durvalumab",
+      "referenceGroup": "Physician's choice chemotherapy",
+      "analysis": "post-hoc",
+      "timeOrigin": "start-of-treatment",
+      "subgroup": {
+        "definition": "Excluding chemotherapy patients who crossed over to durvalumab",
+        "basis": "received-treatment",
+        "formedAt": "after-randomization",
+        "prespecified": false,
+        "containedIn": "MOCCA analysis population"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Secondary efficacy outcomes",
+        "text": "On post hoc analysis, when patients who subsequently crossed over to receive durvalumab were excluded, no statistically significant difference in OS was observed between the durvalumab and PCC groups (HR = 1.34; 95% CI, 0.46–3.91; Supplementary Fig. S3)."
+      },
+      "context": {
+        "location": "Methods, Procedures",
+        "text": "Upon discontinuation of PCC due to disease progression or intolerable toxicity, patients randomized to PCC were allowed to cross over to receive durvalumab after completing a washout period of 4 weeks."
+      },
+      "endpointType": "clinical"
+    },
+    {
+      "id": "p145-mo-fatal",
+      "cohort": "mocca-ae-cohort",
+      "population": "MOCCA safety population, patients with recurrent ovarian clear cell carcinoma who received treatment",
+      "endpoint": "Treatment-related deaths",
+      "kind": "event-count",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "events": 0
+        },
+        {
+          "group": "Physician's choice chemotherapy",
+          "events": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12440240/",
+        "location": "Results, Safety",
+        "text": "No treatment-related deaths were observed in either group."
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Secondary outcomes included the following: overall survival (OS; Supplementary Data S1); ORR; safety assessed by the type, grade, and frequency of treatment-related adverse events (TRAE); and irAEs. TRAEs were evaluated using the NCI Common Terminology Criteria for Adverse Events v4.0."
+      }
+    }
+  ]
+}

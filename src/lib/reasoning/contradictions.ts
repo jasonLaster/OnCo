@@ -36,9 +36,14 @@ export type Contradiction =
   | { category: "single-arm-overgrading"; claim: string; tier: GradeTier; results: string[] };
 
 const arm = (items: Claim["intervention"]) => items.map(interventionKey).sort();
-const overlaps = (g: ArgumentGraph, a: Situation, b: Situation) =>
-  cancerRelation(a.cancer, b.cancer, g.cancerParents) !== "differs"
-  && DIMENSION_NAMES.every(d => dimensionRelation(a, b, d, g.cancerParents) !== "differs");
+const overlaps = (g: ArgumentGraph, a: Situation, b: Situation) => {
+  if (cancerRelation(a.cancer, b.cancer, g.cancerParents) === "differs") return false;
+  for (const k in a) {
+    if (k !== "cancer" && b[k as keyof Situation] !== undefined
+      && dimensionRelation(a, b, k as (typeof DIMENSION_NAMES)[number], g.cancerParents) === "differs") return false;
+  }
+  return true;
+};
 
 // Interpret only oriented estimates. An interval spanning the null does not change which
 // side its point lies on, nor does an opposition imply statistical significance.
@@ -130,19 +135,18 @@ function counterargument(g: ArgumentGraph, claim: Claim, options: DecisionOption
  * that says so for the same trial and treatment. A trial's design also applies at longer follow-up, even when
  * enrolment grew. A caveat on a comparison across several trials cannot speak for each trial individually.
  */
-function siblingNoControl(g: ArgumentGraph, claim: Claim, result: string): boolean {
+function siblingNoControl(g: ArgumentGraph, claim: Claim, result: string, noControlDefeaters: readonly Defeater[], claimArmKey: string): boolean {
   const trial = (rid: string) => {
     const r = g.results.get(rid)?.result;
     return r && "cohort" in r && r.cohort ? g.cohorts.get(r.cohort)?.trial : undefined;
   };
   const own = trial(result);
   const covers = (rid: string) => g.sameProvenance(result, rid) || (own && own === trial(rid));
-  return g.defeaters.some(d => {
-    if (!noControl(d)) return false;
+  return noControlDefeaters.some(d => {
     if ("result" in d.target) return g.sameProvenance(result, d.target.result);
     if (d.target.claim === claim.id) return false;
     const other = g.claims.get(d.target.claim);
-    if (!other || JSON.stringify(arm(other.intervention)) !== JSON.stringify(arm(claim.intervention))) return false;
+    if (!other || JSON.stringify(arm(other.intervention)) !== claimArmKey) return false;
     const lines = other.evidence.filter(l => l.direction === "supports");
     return lines.length > 0 && lines.every(l => l.result && l.inference === "single-arm" && covers(l.result));
   });
@@ -153,6 +157,7 @@ function siblingNoControl(g: ArgumentGraph, claim: Claim, result: string): boole
  * for an option: cited against one, or as an uncertainty, its grade does not lift the option.
  */
 function auditClaims(g: ArgumentGraph, models: readonly DecisionModel[], out: Contradiction[]) {
+  const noControlDefeaters = g.defeaters.filter(noControl);
   const argued = new Map<string, DecisionOption[]>();
   for (const model of models) for (const option of model.options) for (const { claim } of option.argumentsFor) {
     const options = argued.get(claim) ?? [];
@@ -165,7 +170,7 @@ function auditClaims(g: ArgumentGraph, models: readonly DecisionModel[], out: Co
     const options = argued.get(c.id);
     if (options && !c.premises.length && support.length && support.every(l => l.result && l.inference === "single-arm")
       && !g.defeatersOn(c.id).some(d => !("result" in d.target) && noControl(d))
-      && !support.every(l => siblingNoControl(g, c, l.result!))
+      && !support.every(l => siblingNoControl(g, c, l.result!, noControlDefeaters, JSON.stringify(arm(c.intervention))))
       && !counterargument(g, c, options)) {
       const { tier } = g.gradeClaim(c.id);
       out.push({ category: "single-arm-overgrading", claim: c.id, tier, results: support.map(l => l.result!) });

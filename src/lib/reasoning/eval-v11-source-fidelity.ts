@@ -163,8 +163,8 @@ function droppedDefeater(g: ArgumentGraph, baseline: Contradiction[]) {
     { pass: !!after, detail: after?.category ?? "No finding at tier " + edited.gradeClaim(singleArm).tier });
 }
 
-function clauseTamper(g: ArgumentGraph) {
-  const { registry } = corpusLineageContext(g);
+function clauseTamper(ctx: ReturnType<typeof corpusLineageContext>) {
+  const { registry } = ctx;
   const id = "nsclc3-nice-ta798-access";
   const rec = registry.records.find(r => r.jurisdiction === "UK" && registry.links.get(r.id)?.citedByClaims.includes(id));
   requireFixture(rec && rec.text.includes("1% or more"), id);
@@ -208,8 +208,7 @@ function envelopeBound() {
     { pass: after.some(n => n.field === "renalMinCrCl" && n.value === copy.renalMinCrCl), detail: "Ungrounded: " + JSON.stringify(after) });
 }
 
-function proofLeaf(g: ArgumentGraph) {
-  const ctx = corpusLineageContext(g);
+function proofLeaf(g: ArgumentGraph, ctx: ReturnType<typeof corpusLineageContext>) {
   const bundle = buildProofBundle(g, { kind: "claim", claimId: singleArm }, ctx);
   const copy = structuredClone(bundle), leaf = copy.claims.find(c => c.id === singleArm);
   requireFixture(leaf && leaf.openDefeaters.includes(defeater), defeater);
@@ -292,11 +291,12 @@ export function runEvalV11(g = argumentGraph()) {
   // Public model witness only. Narrow the PD-L1 band to one eligible value.
   const patient: Situation = { ...structuredClone(optionSituations(option)[0]), pdl1TumourCells: ["1-to-49"] };
   const baseline = auditContradictions(g, decisionModels, REGULATORY_RECORDS, graph()).findings;
+  const ctx = corpusLineageContext(g);
   return scoreEvalV11([
     swappedFigure(g), cohortAlias(g), alteredClock(g),
     staleHead(g), proseDrift(g), droppedDefeater(g, baseline),
-    clauseTamper(g), scopeLeak(g, model, baseline), envelopeBound(),
-    proofLeaf(g), safetyDrop(g, model, patient), untested(g, model, patient),
+    clauseTamper(ctx), scopeLeak(g, model, baseline), envelopeBound(),
+    proofLeaf(g, ctx), safetyDrop(g, model, patient), untested(g, model, patient),
   ]);
 }
 

@@ -9,7 +9,7 @@ import {
   resolveCohortEnvelope, type EnvelopeCriterion, type EnvelopeFit, type EnvelopeGraph, type ReadEnvelope,
 } from "./enrolment-envelope";
 import { DIMENSIONS, numericBands, type Situation } from "./situation";
-import { compareOptionsForBoard } from "./tumor-board";
+import { compareOptionsForBoard, envelopeGraph } from "./tumor-board";
 
 const quote = (text: string) => ({ label: "Protocol eligibility criteria", url: "https://example.org/protocol", text, checkedOn: "2026-12-12" });
 
@@ -446,6 +446,7 @@ describe("the corpus", () => {
   beforeAll(() => { g = argumentGraph(); }, 300_000);
 
   it("avoids a spurious under-70 caveat on the 29 adult boards from Wave 17I", () => {
+    const eg = envelopeGraph(g);
     const adult = new Set(enrolmentEnvelopesWave16.filter(e => e.ageMin === 18 && (e.ageMax ?? Infinity) >= 70).map(e => e.cohortId));
     const checked = new Set<string>();
     for (const model of decisionModels) for (const option of model.options) {
@@ -459,7 +460,7 @@ describe("the corpus", () => {
         expect(f.bound).not.toContain(f.dimension);
       }
       const ageMins = optionRootCohorts(g, option)
-        .map(id => resolveCohortEnvelope(g, id)?.envelope?.ageMin)
+        .map(id => resolveCohortEnvelope(eg, id).envelope?.ageMin)
         .filter((n): n is number => typeof n === "number");
       const underAge = Math.min(...ageMins) - 1;
       const minor = compareOptionsForBoard(g, model, patient, { priorDrugs: option.requiresPrior, atoms: { ageYears: underAge } });

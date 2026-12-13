@@ -1,0 +1,1726 @@
+{
+ "34380663": [
+  {
+   "id": "p06-rare-dart-orr",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "RECIST 1.1",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 4,
+     "denominator": 16,
+     "confidenceInterval": {
+      "lower": 9,
+      "upper": 45,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "primary",
+   "missingData": "Two patients without measurements counted as failures.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Results, Outcomes",
+    "text": "Of the 16 eligible patients (online supplemental figure 1), 14 patients were assessable by RECIST; 2 patients were not assessed because they did not have tumor measurements available, having stopped protocol therapy due to AEs before first scan (n=1) or death before first assessment (n=1); these two patients are counted as failures in the ORR calculation. ORR for all 16 patients was 25% (N=4 patients with confirmed response, table 4, figure 1; 95% CI 9% to 45%)."
+   },
+   "context": {
+    "location": "Methods, Endpoints",
+    "text": "The primary endpoint of the study was objective response rate (ORR) (confirmed complete and partial response (CR and PR, respectively)) as assessed by RECIST 1.1 measurement.21"
+   }
+  },
+  {
+   "id": "p06-rare-dart-face-orr",
+   "cohort": "p06-rare-dart-face",
+   "population": "Primary cutaneous angiosarcoma of the scalp or face",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "RECIST 1.1",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 3,
+     "denominator": 5
+    }
+   ],
+   "subgroup": {
+    "definition": "Primary cutaneous tumour of the scalp or face",
+    "basis": "measured-characteristic",
+    "prespecified": false
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Results, Outcomes",
+    "text": "Subgroup analysis revealed that 60% (n=3/5) of patients with primary cutaneous tumors of the scalp or face had a confirmed objective response."
+   },
+   "context": {
+    "location": "Methods, Endpoints",
+    "text": "Subset analyses within the cohort were not prespecified."
+   }
+  },
+  {
+   "id": "p06-rare-dart-pfs",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "percent": 38,
+     "confidenceInterval": {
+      "lower": 20,
+      "upper": 71,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Results, Outcomes",
+    "text": "The overall 6 month PFS rate was 38% (95% CI 20% to 71%, figure 2)."
+   },
+   "context": {
+    "location": "Methods, Endpoints",
+    "text": "PFS was measured from the initiation of study treatment to the first date of progression by RECIST 1.1 or death for any reason, with participants last known to be alive without progression censored at the date of last communication. Overall survival (OS) was evaluated from the date of clinical trial registration to the date of death, with patients last known to be alive censored at the date of last contact."
+   }
+  },
+  {
+   "id": "p06-rare-dart-os",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "registration",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "median": "not-reached"
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Results, Outcomes",
+    "text": "The median survival has not been reached after a median follow-up of 12.1 months for patients still alive (figure 2)."
+   },
+   "context": {
+    "location": "Methods, Endpoints",
+    "text": "PFS was measured from the initiation of study treatment to the first date of progression by RECIST 1.1 or death for any reason, with participants last known to be alive without progression censored at the date of last communication. Overall survival (OS) was evaluated from the date of clinical trial registration to the date of death, with patients last known to be alive censored at the date of last contact."
+   }
+  },
+  {
+   "id": "p06-rare-dart-any",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Any treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 12,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Table 3, treatment-related adverse events, any grade",
+    "text": "Any | 12 (75.0%) | 4 (25.0%)"
+   },
+   "context": {
+    "location": "Table 3, caption and grade columns",
+    "text": "Treatment-related adverse events (N=16 patients)\n | Any grade | Grade 3–4"
+   }
+  },
+  {
+   "id": "p06-rare-dart-severe",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Grade 3 or 4 treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 4,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Table 3, treatment-related adverse events, grade 3–4",
+    "text": "Any | 12 (75.0%) | 4 (25.0%)"
+   },
+   "context": {
+    "location": "Table 3, caption and grade columns",
+    "text": "Treatment-related adverse events (N=16 patients)\n | Any grade | Grade 3–4"
+   }
+  },
+  {
+   "id": "p06-rare-dart-serious",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Serious treatment-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 3,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Table 3, treatment-related adverse events, any grade",
+    "text": "Serious | 3 (18.8%) | 2 (12.5%)"
+   },
+   "context": {
+    "location": "Table 3, caption and grade columns",
+    "text": "Treatment-related adverse events (N=16 patients)\n | Any grade | Grade 3–4"
+   }
+  },
+  {
+   "id": "p06-rare-dart-stop",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Treatment discontinuation due to toxicity",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 2,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Table 3, treatment-related adverse events, any grade",
+    "text": "Led to discontinuation | 2 (12.5%) | 2 (12.5%)"
+   },
+   "context": {
+    "location": "Table 3, caption and grade columns",
+    "text": "Treatment-related adverse events (N=16 patients)\n | Any grade | Grade 3–4"
+   }
+  },
+  {
+   "id": "p06-rare-dart-fatal",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Treatment-related death",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 0,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Table 3, treatment-related adverse events, any grade",
+    "text": "Lead to death | 0 (0.0%) | 0 (0.0%)"
+   },
+   "context": {
+    "location": "Table 3, caption and grade columns",
+    "text": "Treatment-related adverse events (N=16 patients)\n | Any grade | Grade 3–4"
+   }
+  },
+  {
+   "id": "p06-rare-dart-immune",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Immune-mediated adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 11,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Table 3, treatment-related adverse events, any grade",
+    "text": "Immune-mediated | 11 (68.8%) | 2 (12.5%)"
+   },
+   "context": {
+    "location": "Table 3, caption and grade columns",
+    "text": "Treatment-related adverse events (N=16 patients)\n | Any grade | Grade 3–4"
+   }
+  },
+  {
+   "id": "p06-rare-dart-immune-severe",
+   "cohort": "p06-rare-dart",
+   "population": "Metastatic or unresectable angiosarcoma",
+   "endpoint": "Grade 3 or 4 immune-mediated adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During protocol therapy",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Ipilimumab plus nivolumab",
+     "numerator": 2,
+     "denominator": 16
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8330584/",
+    "location": "Table 3, treatment-related adverse events, grade 3–4",
+    "text": "Immune-mediated | 11 (68.8%) | 2 (12.5%)"
+   },
+   "context": {
+    "location": "Table 3, caption and grade columns",
+    "text": "Treatment-related adverse events (N=16 patients)\n | Any grade | Grade 3–4"
+   }
+  }
+ ],
+ "35864254": [
+  {
+   "id": "p06-rare-g47-os-year",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 1,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "percent": 84.2,
+     "confidenceInterval": {
+      "lower": 60.4,
+      "upper": 96.6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "The primary endpoint was the 1-yr survival rate and the secondary endpoints included OS and progression-free survival (PFS), all after G47∆ initiation. For the FAS population, the 1-yr survival rate after G47∆ initiation was 84.2% (95% CI, 60.4–96.6)."
+   },
+   "context": {
+    "location": "Results, full analysis set",
+    "text": "This confirmed that the prespecified primary endpoint of this study was met and, therefore, the trial was terminated early by the recommendation of the Independent Data Monitoring Committee and as predetermined by the protocol. Of 28 patients who gave informed consent, 19 patients who matched the eligibility criteria had been enrolled and composed the full analysis set (FAS) (Extended Data Fig. 1)."
+   }
+  },
+  {
+   "id": "p06-rare-g47-os",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "median": 20.2,
+     "confidenceInterval": {
+      "lower": 16.8,
+      "upper": 23.6,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "estimator": "kaplan-meier",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "The median OS was 20.2 (16.8–23.6) months after G47∆ initiation (Fig. 1a and Table 2), and the median PFS was 4.7 (3.3–6.1) months after G47Δ initiation (Fig. 1b)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "For the secondary endpoints, an OS after G47∆ initiation, a PFS after G47∆ initiation and an OS from the initial surgery with respective 95% CIs were calculated by the Kaplan–Meier method."
+   }
+  },
+  {
+   "id": "p06-rare-g47-pfs",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "start-of-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "median": 4.7,
+     "confidenceInterval": {
+      "lower": 3.3,
+      "upper": 6.1,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "estimator": "kaplan-meier",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "The median OS was 20.2 (16.8–23.6) months after G47∆ initiation (Fig. 1a and Table 2), and the median PFS was 4.7 (3.3–6.1) months after G47Δ initiation (Fig. 1b)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "For the secondary endpoints, an OS after G47∆ initiation, a PFS after G47∆ initiation and an OS from the initial surgery with respective 95% CIs were calculated by the Kaplan–Meier method."
+   }
+  },
+  {
+   "id": "p06-rare-g47-surgery-os",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "surgery",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "median": 28.8,
+     "confidenceInterval": {
+      "lower": 20.1,
+      "upper": 37.5,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "exploratory",
+   "estimator": "kaplan-meier",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "As an exploratory endpoint, the Kaplan–Meier curve for OS from the initial surgery (initial diagnosis) showed a median OS of 28.8 (20.1–37.5) months (Extended Data Fig. 2a)."
+   },
+   "context": {
+    "location": "Methods, Statistical analysis",
+    "text": "For the secondary endpoints, an OS after G47∆ initiation, a PFS after G47∆ initiation and an OS from the initial surgery with respective 95% CIs were calculated by the Kaplan–Meier method."
+   }
+  },
+  {
+   "id": "p06-rare-g47-idh-os",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "start-of-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "analysis": "post-hoc",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   },
+   "groups": [
+    {
+     "group": "IDH1 wild type",
+     "median": 20.9,
+     "confidenceInterval": {
+      "lower": 13.6,
+      "upper": 28.2
+     }
+    },
+    {
+     "group": "IDH1 mutant",
+     "median": 19.4,
+     "confidenceInterval": {
+      "lower": 17.4,
+      "upper": 21.4
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.899,
+    "test": "log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "Kaplan–Meier analysis showed that median OS after G47Δ initiation was not affected by IDH1 status (wild type, 20.9 (13.6–28.2) months; mutant type, 19.4 (17.4–21.4) months; P = 0.899, log-rank test) (Fig. 1c)."
+   },
+   "context": {
+    "location": "Methods, post hoc immunohistochemistry",
+    "text": "IDH1 mutation status and MGMT expression were tested post hoc by immunohistochemistry using paraffin-embedded formalin-fixed slide sections of the initial surgery provided by referring hospitals. Primary antibodies for IDH1 mutation (R132H) and MGMT were anti-IDH1 R132H/DIA-H09 Mouse monoclonal anti-brain tumor marker Clone H09 (Dianova; DIA-H09) and anti-MGMT antibody [MT3.1] (Abcam; ab39253), respectively."
+   }
+  },
+  {
+   "id": "p06-rare-g47-idh-surgery-os",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "surgery",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "analysis": "post-hoc",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   },
+   "groups": [
+    {
+     "group": "IDH1 wild type",
+     "median": 28.8,
+     "confidenceInterval": {
+      "lower": 17.6,
+      "upper": 40
+     }
+    },
+    {
+     "group": "IDH1 mutant",
+     "median": 23.6,
+     "confidenceInterval": {
+      "lower": 16.1,
+      "upper": 31.1
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.769,
+    "test": "log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "Kaplan–Meier analysis also showed that median OS from the initial surgery was not affected by IDH1 status (wild type, 28.8 (17.6–40.0) months; mutant type, 23.6 (16.1–31.1) months; P = 0.769, log-rank test; Extended Data Fig. 2b)."
+   },
+   "context": {
+    "location": "Methods, post hoc immunohistochemistry",
+    "text": "IDH1 mutation status and MGMT expression were tested post hoc by immunohistochemistry using paraffin-embedded formalin-fixed slide sections of the initial surgery provided by referring hospitals. Primary antibodies for IDH1 mutation (R132H) and MGMT were anti-IDH1 R132H/DIA-H09 Mouse monoclonal anti-brain tumor marker Clone H09 (Dianova; DIA-H09) and anti-MGMT antibody [MT3.1] (Abcam; ab39253), respectively."
+   }
+  },
+  {
+   "id": "p06-rare-g47-mgmt-os",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "start-of-treatment",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "analysis": "post-hoc",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   },
+   "groups": [
+    {
+     "group": "MGMT protein negative",
+     "median": 20.2,
+     "confidenceInterval": {
+      "lower": 8.4,
+      "upper": 32
+     }
+    },
+    {
+     "group": "MGMT protein positive",
+     "median": 16.2,
+     "confidenceInterval": {
+      "lower": 7.3,
+      "upper": 25.1
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.428,
+    "test": "log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "MGMT immunohistochemistry was negative (−) in 11 of 19 patients (57.9%), positive (+) in 8 of 19 (42.1%) and strongly positive (++) in none (Table 1). Kaplan–Meier analyses showed that median OS was not affected by MGMT expression, both after G47Δ initiation (MGMT−, 20.2 (8.4–32.0) months; MGMT+, 16.2 (7.3–25.1) months; P = 0.428, log-rank test) and from the initial surgery (MGMT−, 23.6 (0.4–46.8) months; MGMT+, 28.8 (25.3–32.3) months; P = 0.621, log-rank test) (Extended Data Fig. 3)."
+   },
+   "context": {
+    "location": "Methods, post hoc immunohistochemistry",
+    "text": "IDH1 mutation status and MGMT expression were tested post hoc by immunohistochemistry using paraffin-embedded formalin-fixed slide sections of the initial surgery provided by referring hospitals. Primary antibodies for IDH1 mutation (R132H) and MGMT were anti-IDH1 R132H/DIA-H09 Mouse monoclonal anti-brain tumor marker Clone H09 (Dianova; DIA-H09) and anti-MGMT antibody [MT3.1] (Abcam; ab39253), respectively."
+   }
+  },
+  {
+   "id": "p06-rare-g47-mgmt-surgery-os",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "surgery",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "estimator": "kaplan-meier",
+   "analysis": "post-hoc",
+   "biomarkerRole": {
+    "supports": "single-regimen-association"
+   },
+   "groups": [
+    {
+     "group": "MGMT protein negative",
+     "median": 23.6,
+     "confidenceInterval": {
+      "lower": 0.4,
+      "upper": 46.8
+     }
+    },
+    {
+     "group": "MGMT protein positive",
+     "median": 28.8,
+     "confidenceInterval": {
+      "lower": 25.3,
+      "upper": 32.3
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.621,
+    "test": "log-rank test"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "MGMT immunohistochemistry was negative (−) in 11 of 19 patients (57.9%), positive (+) in 8 of 19 (42.1%) and strongly positive (++) in none (Table 1). Kaplan–Meier analyses showed that median OS was not affected by MGMT expression, both after G47Δ initiation (MGMT−, 20.2 (8.4–32.0) months; MGMT+, 16.2 (7.3–25.1) months; P = 0.428, log-rank test) and from the initial surgery (MGMT−, 23.6 (0.4–46.8) months; MGMT+, 28.8 (25.3–32.3) months; P = 0.621, log-rank test) (Extended Data Fig. 3)."
+   },
+   "context": {
+    "location": "Methods, post hoc immunohistochemistry",
+    "text": "IDH1 mutation status and MGMT expression were tested post hoc by immunohistochemistry using paraffin-embedded formalin-fixed slide sections of the initial surgery provided by referring hospitals. Primary antibodies for IDH1 mutation (R132H) and MGMT were anti-IDH1 R132H/DIA-H09 Mouse monoclonal anti-brain tumor marker Clone H09 (Dianova; DIA-H09) and anti-MGMT antibody [MT3.1] (Abcam; ab39253), respectively."
+   }
+  },
+  {
+   "id": "p06-rare-g47-pr",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Best response of partial response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "From first administration through 24 months after last administration",
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "numerator": 1,
+     "denominator": 19
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Efficacy",
+    "text": "As one of the secondary endpoints, the best overall response between the first G47∆ administration and 24 months after the last administration was PR in 1 patient (5.3%) and stable disease in 18 patients (94.7%)."
+   },
+   "context": {
+    "location": "Results, full analysis set",
+    "text": "This confirmed that the prespecified primary endpoint of this study was met and, therefore, the trial was terminated early by the recommendation of the Independent Data Monitoring Committee and as predetermined by the protocol. Of 28 patients who gave informed consent, 19 patients who matched the eligibility criteria had been enrolled and composed the full analysis set (FAS) (Extended Data Fig. 1)."
+   }
+  },
+  {
+   "id": "p06-rare-g47-any",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Any adverse event attributed to G47∆",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "On study",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "numerator": 19,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Safety",
+    "text": "For the total study population, 19 patients (100.0%) experienced G47∆-related adverse events (Table 3)."
+   },
+   "context": {
+    "location": "Methods, adverse event grading",
+    "text": "Adverse events were classified and graded using the National Cancer Institute Common Terminology Criteria for Adverse Events (CTCAE v.4.03) terminology. Differentiation of adverse events caused by G47∆ and those caused by surgical injection procedures was judged by the investigator (neurosurgeon)."
+   }
+  },
+  {
+   "id": "p06-rare-g47-lymphocytes",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Grade 3 or higher decrease in lymphocyte count attributed to G47∆",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "On study",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "numerator": 5,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Safety",
+    "text": "The G47∆-related grade ≥3 adverse event of lymphocyte count decrease occurred in five patients (26.3%), but all recovered without any treatment."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "For the total study population, 19 patients (100.0%) experienced G47∆-related adverse events (Table 3)."
+   }
+  },
+  {
+   "id": "p06-rare-g47-fever",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Serious fever attributed to G47∆",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "On study",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "numerator": 1,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Safety",
+    "text": "The only serious adverse event attributable to G47∆ was fever (grade 2) in one patient (5.3%) that caused a prolongation of hospitalization."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "For the total study population, 19 patients (100.0%) experienced G47∆-related adverse events (Table 3)."
+   }
+  },
+  {
+   "id": "p06-rare-g47-fatal",
+   "cohort": "p06-rare-g47",
+   "population": "Residual or recurrent supratentorial glioblastoma by trial-era histology after radiotherapy and temozolomide",
+   "endpoint": "Fatal event judged unrelated to G47∆",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "After the last administration",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Intratumoral G47∆",
+     "numerator": 1,
+     "denominator": 19
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9388376/",
+    "location": "Results, Safety",
+    "text": "A grade 5 event occurred in one patient who died in the bath 15 months after the last G47∆ administration. Autopsy revealed that the lesion was well controlled and the death ‘not related’ to G47Δ."
+   },
+   "context": {
+    "location": "Results, Safety",
+    "text": "For the total study population, 19 patients (100.0%) experienced G47∆-related adverse events (Table 3)."
+   }
+  }
+ ],
+ "38574312": [
+  {
+   "id": "p06-rare-gog-ccr",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Complete clinical response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Following primary chemoradiation",
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 37,
+     "denominator": 52,
+     "confidenceInterval": {
+      "lower": 59,
+      "upper": 81,
+      "levelPercent": 90
+     }
+    }
+   ],
+   "analysisSet": "evaluable",
+   "analysis": "secondary",
+   "missingData": "Clinical status was unreported for six patients.",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "At a median follow-up of 51 months (90%CI 32.4 –59.9 months) , 37 of the 52 evaluable patients (71%, 90% CI 59–81%) had a CCR, nine (17.3%) had clinically persistent disease, and for six (11%) the clinical status was not reported."
+   },
+   "context": {
+    "location": "Methods, Statistical Design",
+    "text": "The secondary outcomes were complete clinical response (CCR) defined as no clinical or radiographic evidence of primary disease (vulvar or groin) following primary chemo-radiation, assessment of treatment toxicity, and PFS."
+   }
+  },
+  {
+   "id": "p06-rare-gog-pfs",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "percent": 74,
+     "confidenceInterval": {
+      "lower": 62,
+      "upper": 83,
+      "levelPercent": 90
+     }
+    }
+   ],
+   "analysisSet": "evaluable",
+   "analysis": "secondary",
+   "sourceConflict": {
+    "location": "Abstract, Results",
+    "text": "With a median follow-up of 51 months: 12-month PFS was 74% (90%CI 62.2–82.7%) and 24-month OS was 70% (90%CI 57 – 79%).",
+    "note": "The body rounds the limits of the progression-free interval to whole percentages."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "Median PFS and OS have not been reached but PFS at 12 months was 74% (90%CI 62– 83%) and overall survival at 24 months was 70% (90%CI 57 – 79%) (Figure 1)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Fifty-seven patients were enrolled. Three patients never received treatment and two were deemed ineligible based on central pathology review, leaving 52 evaluable patients. Demographic and tumor characteristics of the 52 evaluable patients are shown in Table 1."
+   }
+  },
+  {
+   "id": "p06-rare-gog-os",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "percent": 70,
+     "confidenceInterval": {
+      "lower": 57,
+      "upper": 79,
+      "levelPercent": 90
+     }
+    }
+   ],
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "Median PFS and OS have not been reached but PFS at 12 months was 74% (90%CI 62– 83%) and overall survival at 24 months was 70% (90%CI 57 – 79%) (Figure 1)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Fifty-seven patients were enrolled. Three patients never received treatment and two were deemed ineligible based on central pathology review, leaving 52 evaluable patients. Demographic and tumor characteristics of the 52 evaluable patients are shown in Table 1."
+   }
+  },
+  {
+   "id": "p06-rare-gog-median-pfs",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "median": "not-reached"
+    }
+   ],
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "Median PFS and OS have not been reached but PFS at 12 months was 74% (90%CI 62– 83%) and overall survival at 24 months was 70% (90%CI 57 – 79%) (Figure 1)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Fifty-seven patients were enrolled. Three patients never received treatment and two were deemed ineligible based on central pathology review, leaving 52 evaluable patients. Demographic and tumor characteristics of the 52 evaluable patients are shown in Table 1."
+   }
+  },
+  {
+   "id": "p06-rare-gog-median-os",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "median": "not-reached"
+    }
+   ],
+   "analysisSet": "evaluable",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "Median PFS and OS have not been reached but PFS at 12 months was 74% (90%CI 62– 83%) and overall survival at 24 months was 70% (90%CI 57 – 79%) (Figure 1)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Fifty-seven patients were enrolled. Three patients never received treatment and two were deemed ineligible based on central pathology review, leaving 52 evaluable patients. Demographic and tumor characteristics of the 52 evaluable patients are shown in Table 1."
+   }
+  },
+  {
+   "id": "p06-rare-gog-severe",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Grade 3 to 5 adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Highest reported grade",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 44,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "Forty-four participants experienced a grade 3,4, or 5 adverse events as their highest reported grade and eight participants experienced a grade 1 or 2 adverse event as their highest reported grade. Exploratory analysis did not support the association between patient age and incidence of grade 3, 4, or 5 toxicity at 10% significance level."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Fifty-seven patients were enrolled. Three patients never received treatment and two were deemed ineligible based on central pathology review, leaving 52 evaluable patients. Demographic and tumor characteristics of the 52 evaluable patients are shown in Table 1."
+   }
+  },
+  {
+   "id": "p06-rare-gog-stop",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Early withdrawal for toxicity",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Before completing protocol treatment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 6,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "Nine patients (17%) came off trial early due to toxicity (n=6, 11%) or patient request (n=3, 6%), and one patient (2%) died while on trial before completing treatment."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Fifty-seven patients were enrolled. Three patients never received treatment and two were deemed ineligible based on central pathology review, leaving 52 evaluable patients. Demographic and tumor characteristics of the 52 evaluable patients are shown in Table 1."
+   }
+  },
+  {
+   "id": "p06-rare-gog-fatal",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Sudden death considered unlikely to be treatment related",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 1,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Results",
+    "text": "The patient who died on therapy had a grade 5 sudden death not otherwise specified, occurring during the 4th course of treatment and its attribution to study treatment was unlikely."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Fifty-seven patients were enrolled. Three patients never received treatment and two were deemed ineligible based on central pathology review, leaving 52 evaluable patients. Demographic and tumor characteristics of the 52 evaluable patients are shown in Table 1."
+   }
+  },
+  {
+   "id": "p06-rare-gog-anaemia",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Grade 3 anaemia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Any relationship to protocol treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 20,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Table 2, grade 3 column",
+    "text": "Anemia | 22 | 20 | 0"
+   },
+   "context": {
+    "location": "Table 2, caption and grade columns",
+    "text": "Toxicity and adverse events (n =52) with any relationship to protocol treatment\nToxicity/Adverse Event | Grade\n | 1 or 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p06-rare-gog-leukopenia",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Grade 4 leukopenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Any relationship to protocol treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 8,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Table 2, grade 4 column",
+    "text": "Leukopenia | 14 | 19 | 8"
+   },
+   "context": {
+    "location": "Table 2, caption and grade columns",
+    "text": "Toxicity and adverse events (n =52) with any relationship to protocol treatment\nToxicity/Adverse Event | Grade\n | 1 or 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p06-rare-gog-neutropenia",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Grade 4 neutropenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Any relationship to protocol treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 6,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Table 2, grade 4 column",
+    "text": "Neutropenia | 11 | 14 | 6"
+   },
+   "context": {
+    "location": "Table 2, caption and grade columns",
+    "text": "Toxicity and adverse events (n =52) with any relationship to protocol treatment\nToxicity/Adverse Event | Grade\n | 1 or 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p06-rare-gog-platelets",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Grade 4 thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Any relationship to protocol treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 7,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Table 2, grade 4 column",
+    "text": "Thrombocytopenia | 18 | 13 | 7"
+   },
+   "context": {
+    "location": "Table 2, caption and grade columns",
+    "text": "Toxicity and adverse events (n =52) with any relationship to protocol treatment\nToxicity/Adverse Event | Grade\n | 1 or 2 | 3 | 4"
+   }
+  },
+  {
+   "id": "p06-rare-gog-dermatitis",
+   "cohort": "vul-gog279",
+   "population": "Locally advanced vulvar squamous cell carcinoma not amenable to surgery",
+   "endpoint": "Grade 3 radiation dermatitis",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Any relationship to protocol treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "groups": [
+    {
+     "group": "Weekly cisplatin and gemcitabine with intensity-modulated radiotherapy",
+     "numerator": 18,
+     "denominator": 52
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11585925/",
+    "location": "Table 2, grade 3 column",
+    "text": "Radiation Dermatitis | 16 | 18 | 0"
+   },
+   "context": {
+    "location": "Table 2, caption and grade columns",
+    "text": "Toxicity and adverse events (n =52) with any relationship to protocol treatment\nToxicity/Adverse Event | Grade\n | 1 or 2 | 3 | 4"
+   }
+  }
+ ],
+ "40796223": [
+  {
+   "id": "p06-rare-pod-cr",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Independent central review per RECIST V.1.1",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 18,
+     "denominator": 101
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "The ORR by ICR was 54.5% (95% CI: 44.2% to 64.4%; n=55) (table 2), including 18 patients (17.8%) with CR and 37 patients (36.6%) with PR."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, including 91 patients with stage IV and 10 with recurrent, inoperable locally advanced disease (online supplemental figure 1). The data cut-off date for this analysis was July 1, 2024, and the median follow-up duration was 35.7 months (range: 0.3 to >60.4)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-pfs",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "percent": 54,
+     "confidenceInterval": {
+      "lower": 43,
+      "upper": 63,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "central",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.3,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "With a median follow-up of 9.3 months (range: 0.0–57.1), the estimated median PFS was 16.0 months (95% CI: 9.0 months to 32.2) (figure 2A) and 12-month PFS rate was 54% (95% CI: 43% to 63%)."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, including 91 patients with stage IV and 10 with recurrent, inoperable locally advanced disease (online supplemental figure 1). The data cut-off date for this analysis was July 1, 2024, and the median follow-up duration was 35.7 months (range: 0.3 to >60.4)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-os",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "median": "not-reached",
+     "confidenceInterval": {
+      "lower": 45.2,
+      "upper": "not-estimable",
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "estimator": "kaplan-meier",
+   "followUp": {
+    "statistic": "median",
+    "value": 35.7,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "With a median follow-up duration of 35.7 months (range: 0.7–60.4), median OS had not been reached (95% CI: 45.2 months to NE) and the 12-month, 24-month, 36-month, and 48-month median OS rates were 79% (95% CI: 69% to 86%), 67% (95% CI: 57% to 75%), 63% (95% CI: 52% to 72%), and 58% (95% CI: 46% to 68%), respectively (figure 2B)."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, including 91 patients with stage IV and 10 with recurrent, inoperable locally advanced disease (online supplemental figure 1). The data cut-off date for this analysis was July 1, 2024, and the median follow-up duration was 35.7 months (range: 0.3 to >60.4)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-os-12",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "percent": 79,
+     "confidenceInterval": {
+      "lower": 69,
+      "upper": 86,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "With a median follow-up duration of 35.7 months (range: 0.7–60.4), median OS had not been reached (95% CI: 45.2 months to NE) and the 12-month, 24-month, 36-month, and 48-month median OS rates were 79% (95% CI: 69% to 86%), 67% (95% CI: 57% to 75%), 63% (95% CI: 52% to 72%), and 58% (95% CI: 46% to 68%), respectively (figure 2B)."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, including 91 patients with stage IV and 10 with recurrent, inoperable locally advanced disease (online supplemental figure 1). The data cut-off date for this analysis was July 1, 2024, and the median follow-up duration was 35.7 months (range: 0.3 to >60.4)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-os-24",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 24,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "percent": 67,
+     "confidenceInterval": {
+      "lower": 57,
+      "upper": 75,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "With a median follow-up duration of 35.7 months (range: 0.7–60.4), median OS had not been reached (95% CI: 45.2 months to NE) and the 12-month, 24-month, 36-month, and 48-month median OS rates were 79% (95% CI: 69% to 86%), 67% (95% CI: 57% to 75%), 63% (95% CI: 52% to 72%), and 58% (95% CI: 46% to 68%), respectively (figure 2B)."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, including 91 patients with stage IV and 10 with recurrent, inoperable locally advanced disease (online supplemental figure 1). The data cut-off date for this analysis was July 1, 2024, and the median follow-up duration was 35.7 months (range: 0.3 to >60.4)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-os-48",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 48,
+    "unit": "months"
+   },
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "percent": 58,
+     "confidenceInterval": {
+      "lower": 46,
+      "upper": 68,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "With a median follow-up duration of 35.7 months (range: 0.7–60.4), median OS had not been reached (95% CI: 45.2 months to NE) and the 12-month, 24-month, 36-month, and 48-month median OS rates were 79% (95% CI: 69% to 86%), 67% (95% CI: 57% to 75%), 63% (95% CI: 52% to 72%), and 58% (95% CI: 46% to 68%), respectively (figure 2B)."
+   },
+   "context": {
+    "location": "Results, Patients",
+    "text": "A total of 101 patients were enrolled between February 12, 2019, and June 16, 2021, including 91 patients with stage IV and 10 with recurrent, inoperable locally advanced disease (online supplemental figure 1). The data cut-off date for this analysis was July 1, 2024, and the median follow-up duration was 35.7 months (range: 0.3 to >60.4)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-tps-low",
+   "cohort": "p06-rare-pod-tps-low",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "median": "not-reached"
+    }
+   ],
+   "subgroup": {
+    "definition": "PD-L1 tumour proportion score <1%",
+    "basis": "measured-characteristic"
+   },
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "Median OS was not reached for patients with either PD-L1-expressing (TPS ≥1%) or low-expressing (TPS <1%) tumors (online supplemental figure 4)."
+   },
+   "context": {
+    "location": "Methods, Outcomes and assessments",
+    "text": "Biopsies were also analyzed centrally for tumor and immune cell PD-L1 expression using a validated PD-L1 IHC assay (22C3)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-tps-positive",
+   "cohort": "p06-rare-pod-tps-positive",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "not-stated",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "median": "not-reached"
+    }
+   ],
+   "subgroup": {
+    "definition": "PD-L1 tumour proportion score ≥1%",
+    "basis": "measured-characteristic"
+   },
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Efficacy",
+    "text": "Median OS was not reached for patients with either PD-L1-expressing (TPS ≥1%) or low-expressing (TPS <1%) tumors (online supplemental figure 4)."
+   },
+   "context": {
+    "location": "Methods, Outcomes and assessments",
+    "text": "Biopsies were also analyzed centrally for tumor and immune cell PD-L1 expression using a validated PD-L1 IHC assay (22C3)."
+   }
+  },
+  {
+   "id": "p06-rare-pod-severe",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Grade 3 or higher treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Treatment-emergent safety assessment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 32,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Safety",
+    "text": "32 patients (31.7%) experienced grade ≥3 TEAEs."
+   },
+   "context": {
+    "location": "Table 3, study cohort and grade columns",
+    "text": "Preferred term, n (%) | Study cohort (N=101)\nAny grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p06-rare-pod-serious",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Serious treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Treatment-emergent safety assessment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 26,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Safety",
+    "text": "Serious TEAEs of any grade occurred in 26 patients (25.7%); the most common were COVID-19 (4 (4.0%)), asthenia (3 (3.0%)), atrial fibrillation, bone pain, pneumonitis, and urinary tract infection (each 2 (2.0%))."
+   },
+   "context": {
+    "location": "Table 3, study cohort and grade columns",
+    "text": "Preferred term, n (%) | Study cohort (N=101)\nAny grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p06-rare-pod-stop",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Discontinuation due to a treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Treatment-emergent safety assessment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 21,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Safety",
+    "text": "Overall, TEAEs led to a dose delay in 39 patients (38.6%) and discontinuation in 21 patients (20.8%)."
+   },
+   "context": {
+    "location": "Table 3, study cohort and grade columns",
+    "text": "Preferred term, n (%) | Study cohort (N=101)\nAny grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p06-rare-pod-fatal",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Fatal treatment-emergent adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Treatment-emergent safety assessment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 4,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Safety",
+    "text": "Fatal TEAEs occurred in 4 patients (4.0%); 1 patient experienced suspected progression of pre-existing chronic lymphocytic leukemia."
+   },
+   "context": {
+    "location": "Table 3, study cohort and grade columns",
+    "text": "Preferred term, n (%) | Study cohort (N=101)\nAny grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p06-rare-pod-immune",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Immune-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Treatment-emergent safety assessment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 35,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Safety",
+    "text": "IrAEs occurred in 35 patients (34.7%) (online supplemental table 2), and most were of grade 1 or 2 severity."
+   },
+   "context": {
+    "location": "Table 3, study cohort and grade columns",
+    "text": "Preferred term, n (%) | Study cohort (N=101)\nAny grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p06-rare-pod-immune-stop",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Discontinuation due to an immune-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Treatment-emergent safety assessment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 9,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Safety",
+    "text": "IrAEs led to a delayed dose of retifanlimab in 11 patients (10.9%) and treatment discontinuation in 9 patients (8.9%)."
+   },
+   "context": {
+    "location": "Table 3, study cohort and grade columns",
+    "text": "Preferred term, n (%) | Study cohort (N=101)\nAny grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p06-rare-pod-infusion",
+   "cohort": "csccm-pod",
+   "population": "Recurrent locally advanced or metastatic Merkel cell carcinoma without prior systemic treatment",
+   "endpoint": "Infusion-related reaction",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "kind": "observed-proportion",
+   "assessment": "Treatment-emergent safety assessment",
+   "analysisSet": "safety",
+   "groups": [
+    {
+     "group": "Retifanlimab",
+     "numerator": 5,
+     "denominator": 101
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12359524/",
+    "location": "Results, Safety",
+    "text": "Five patients (5.0%) experienced infusion-related reactions, only 2 of which led to discontinuation of retifanlimab treatment."
+   },
+   "context": {
+    "location": "Table 3, study cohort and grade columns",
+    "text": "Preferred term, n (%) | Study cohort (N=101)\nAny grade | Grade ≥3"
+   }
+  }
+ ]
+}

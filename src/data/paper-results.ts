@@ -98,6 +98,7 @@ import wave24Csr from "./paper-results-fulltext-wave24-csr-2026-12.json";
 import wave25BreastResults from "./paper-results-fulltext-wave25-breast-2026-12.json";
 import wave25CnsRare from "./paper-results-fulltext-wave25-cns-rare-2026-12.json";
 import wave26CnsRare from "./paper-results-fulltext-wave26-cns-rare-2026-12.json";
+import pool06CnsRare from "./paper-results-fulltext-pool06-cns-rare-2026-12.json";
 import wave26BreastResults from "./paper-results-fulltext-wave26-breast-2026-12.json";
 import wave26ThoracicGynaeResults from "./paper-results-fulltext-wave26-thoracic-gynae-2026-12.json";
 import hemeLymphoidFullText from "./paper-results-fulltext-heme-lymphoid-2026-12.json";
@@ -118,6 +119,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   wave24TbgResults, wave24GiResults, wave24GmhResults, wave24HemeFullText, wave24Csr,
   wave25BreastResults, wave25GiResults, wave25HemeLymphoidFullText, wave25HemeMyeloid, wave25CnsRare, vulvarCancer,
   wave26BreastResults, wave26ThoracicGynaeResults, wave26GiResults, wave26HemeLymphoidFullText, wave26HemeMyeloid, wave26CnsRare,
+  pool06CnsRare,
 ];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {

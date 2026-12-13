@@ -132,6 +132,7 @@ import { pool02Unbound } from "./unbound-wiring-pool02-2026-12";
 import { pool17BreastBackfill } from "./ingestion-backfill-pool17-breast-2026-12";
 import { myeloidCnsSarcomaBackfill } from "./ingestion-backfill-myeloid-cns-sarcoma-2026-12";
 import { ingestionBackfillWave9HemeGynae } from "./ingestion-backfill-wave9-heme-gynae-2026-12";
+import { registerPool29 } from "./ingestion-backfill-pool29-gu-mel-2026-12"; registerPool29(ingestionBackfill);
 
 /**
  * Argument graphs over the corpus's publication results, one folder per pilot slice. Each slice exports its claims,

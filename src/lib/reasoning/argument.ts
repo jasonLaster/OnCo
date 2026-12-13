@@ -1,3 +1,4 @@
+import { compileDepth, type Publication } from "./cohort-depth";
 import { z } from "zod";
 import { TIME_ORIGINS, numericText, resultNumbers, type PaperResult } from "@/lib/paper-result";
 import type { DecisionModel, EvaluationContext } from "./decision";
@@ -345,6 +346,8 @@ export type Doubt = {
 export type LineGap = { key: string; detail: string; population?: DimensionGap; advisory?: true };
 
 export type ArgumentGraphOptions = {
+  /** Opt-in during the parallel cohort audit. */
+  publications?: Publication[];
   /** Corpus cancer id to its parent (`colon-cancer` -> `colorectal`), so that cancer containment is not a difference. */
   cancerParents?: ReadonlyMap<string, string>;
 };
@@ -411,6 +414,7 @@ export type ClaimStanding = ReturnType<typeof computeStanding>;
 
 /** The analysis the argument graph runs over its data and the corpus results. */
 export class ArgumentGraph {
+  readonly analysisLinks: ReadonlyMap<string, string[]>;
   readonly claims = new Map<string, Claim>();
   readonly bindings = new Map<string, ResultBinding>();
   readonly cohorts = new Map<string, Cohort>();
@@ -428,6 +432,7 @@ export class ArgumentGraph {
     for (const c of data.cohorts) this.cohorts.set(c.id, c);
     this.defeaters = data.defeaters;
     this.consumers = data.consumers;
+    this.analysisLinks = compileDepth(this, options.publications ?? []);
   }
 
   /** All cohorts a cohort lies inside (BFS across multi-parent `containedIn`), itself first. */
@@ -707,7 +712,8 @@ export class ArgumentGraph {
         add("unblinded-assessment", "undermining", line, "progression assessed by the investigators, with no blinded independent central review of the same people cited", note("unblinded-assessment"), true);
       }
       // A subgroup of a randomized trial carries the test that the effect differs across subgroups, or says it has none.
-      if (claim.kind === "effect" && RANDOMIZED_INFERENCES.has(line.inference) && r.groupBasis === "assigned-treatment" && r.kind !== "interaction-test" && r.subgroup) {
+      if (claim.kind === "effect" && (this.analysisLinks.has(line.result) ||
+          (RANDOMIZED_INFERENCES.has(line.inference) && r.groupBasis === "assigned-treatment")) && r.kind !== "interaction-test" && r.subgroup) {
         const tests = this.interactionTestsFor(line.result);
         const cited = tests.filter(t => claim.evidence.some(l => l.result === t));
         const judged = cited.length ? cited : tests;
@@ -820,6 +826,8 @@ export class ArgumentGraph {
    * what the line's subgroup is defined by, and that no later cut replaces.
    */
   interactionTestsFor(resultId: string): string[] {
+    const explicit = this.analysisLinks.get(resultId);
+    if (explicit) return [...explicit].sort();
     const r = clinical(this.results.get(resultId)?.result);
     if (!r?.subgroup || !r.cohort) return [];
     if (!this.interactionByRoot) {

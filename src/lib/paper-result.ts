@@ -63,7 +63,7 @@ const groupBasis = z.enum(GROUP_BASES);
 const analysis = z.enum(["primary", "co-primary", "secondary", "exploratory", "post-hoc", "interim"]);
 
 /** Which patients the analysis counts, when the publication names the set. */
-const analysisSet = z.enum(["intention-to-treat", "modified-intention-to-treat", "per-protocol", "as-treated", "safety", "evaluable"]);
+export const analysisSet = z.enum(["intention-to-treat", "modified-intention-to-treat", "per-protocol", "as-treated", "safety", "evaluable"]);
 
 /**
  * What one observation is. Results default to patients; preclinical and molecular papers count other things, and a
@@ -287,7 +287,7 @@ const maturity = z.strictObject({
  * Comparability, adjustment, co-intervention, clustering and confounding context for a result, as stated in the
  * publication.
  */
-const comparisonContext = z.strictObject({
+export const comparisonContext = z.strictObject({
   comparatorKind: z.enum(["concurrent-randomized", "concurrent-nonrandomized", "historical", "mixed-era", "external"]).optional(),
   adjustment: z.strictObject({
     status: z.enum(["adjusted", "matched", "weighted", "unadjusted"]),

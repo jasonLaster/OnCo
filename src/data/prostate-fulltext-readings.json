@@ -1294,5 +1294,160 @@
    }
   ],
   "asOf": "2026-12-11"
+ },
+ "paper-szmulewitz-j-clin-oncol": {
+  "paperType": "rct",
+  "studyRole": "primary-report",
+  "participants": 72,
+  "tldr": "In this small trial, a lower dose of abiraterone with breakfast met the study’s goal for lowering a blood marker of prostate cancer. The trial could not tell whether people lived as long on each schedule.",
+  "summary": "The researchers randomly assigned 72 people whose prostate cancer was progressing despite low testosterone. One group took 250 mg of abiraterone with a low-fat breakfast. The other took 1,000 mg while fasting. Both groups also took prednisone. Four people withdrew before treatment, leaving 34 treated in each group.\n\nThe main measure was the change in prostate-specific antigen (PSA) over 12 weeks. The researchers analysed PSA on a logarithmic scale. The lower dose met their prespecified criterion for noninferiority on that measure. The trial did not establish that the two schedules have the same long-term effects.",
+  "findings": [
+   "The mean change in log PSA was −1.59 with breakfast and −1.19 while fasting. The upper one-sided 90% confidence limit for the difference was 0.11.",
+   "At 12 weeks, PSA fell by at least half in 58% of the lower-dose group and 50% of the standard-dose group.",
+   "Median time to progression by PSA or scans was 8.6 months in both groups.",
+   "Grade 3 or higher adverse events occurred in 32.4% with the lower dose and 17.6% with the standard dose. The comparison was uncertain.",
+   "Blood concentrations of abiraterone were higher with the standard dose."
+  ],
+  "whatItMeans": "Food affects how much abiraterone reaches the blood. The trial changed both the dose and the timing of food. A similar PSA response alone cannot establish that the schedules are interchangeable.",
+  "caveats": [
+   "The trial was small and open label. It did not track scans after PSA progression or establish an effect on overall survival.",
+   "The published appendix with the detailed noninferiority calculation was unavailable for independent review.",
+   "The abstract reports seven institutions and the methods section reports six sites. The paper gives no explanation for the difference.",
+   "For high blood pressure in the fasting group, the table prints 10 of 34 alongside 34%. Those figures disagree. The result preserves the count.",
+   "Only four patients per group had previously received ketoconazole. The authors did not analyse outcomes separately by prior use."
+  ],
+  "cancers": [
+   "prostate"
+  ],
+  "drugs": [
+   "abiraterone",
+   "prednisone"
+  ],
+  "studyDesign": {
+   "allocation": {
+    "method": "randomized",
+    "ratio": "1:1",
+    "masking": "open-label",
+    "designType": "parallel",
+    "stratifiedBy": [
+     "Prior ketoconazole use"
+    ],
+    "country": "United States and Singapore",
+    "period": "January 2012 to March 2016"
+   },
+   "arms": [
+    {
+     "name": "Low dose with breakfast",
+     "role": "experimental",
+     "n": 36,
+     "regimen": [
+      {
+       "agent": "Abiraterone acetate",
+       "drugId": "abiraterone",
+       "dose": "250 mg",
+       "schedule": "Daily",
+       "timing": "With or within 30 minutes of a low-fat breakfast"
+      },
+      {
+       "agent": "Prednisone",
+       "drugId": "prednisone",
+       "dose": "5 mg",
+       "schedule": "Twice daily"
+      }
+     ]
+    },
+    {
+     "name": "Standard dose fasting",
+     "role": "active-comparator",
+     "n": 36,
+     "regimen": [
+      {
+       "agent": "Abiraterone acetate",
+       "drugId": "abiraterone",
+       "dose": "1,000 mg",
+       "schedule": "Daily",
+       "timing": "After an overnight fast and at least two hours before eating"
+      },
+      {
+       "agent": "Prednisone",
+       "drugId": "prednisone",
+       "dose": "5 mg",
+       "schedule": "Twice daily"
+      }
+     ]
+    }
+   ]
+  },
+  "sampleFlow": [
+   {
+    "stage": "Randomised",
+    "n": 72,
+    "excluded": [
+     {
+      "reason": "Withdrew consent before treatment",
+      "n": 4
+     }
+    ]
+   },
+   {
+    "stage": "Treated per protocol",
+    "n": 68
+   }
+  ],
+  "endpoints": [
+   {
+    "name": "Change in log PSA",
+    "role": "primary",
+    "endpointType": "surrogate",
+    "clockStart": "Baseline",
+    "assessmentWindow": "12 weeks"
+   },
+   {
+    "name": "PSA response",
+    "role": "secondary",
+    "endpointType": "surrogate",
+    "definition": "A fall of at least 50% after 12 weeks of treatment"
+   },
+   {
+    "name": "Progression-free survival",
+    "role": "secondary",
+    "endpointType": "surrogate",
+    "definition": "First progression by PSA or imaging",
+    "components": [
+     "PSA progression",
+     "Radiographic progression"
+    ]
+   },
+   {
+    "name": "Overall survival",
+    "role": "not-assessed",
+    "endpointType": "clinical",
+    "rationale": "Follow-up beyond PSA progression was not required."
+   }
+  ],
+  "safetyReporting": {
+   "status": "tabulated",
+   "note": "Table 2 lists events regardless of cause and separately reports severe events of special interest."
+  },
+  "registrations": [
+   {
+    "registry": "ClinicalTrials.gov",
+    "id": "NCT01543776",
+    "url": "https://clinicaltrials.gov/study/NCT01543776",
+    "relation": "primary-study",
+    "note": "The registry lists this publication and both treatment schedules. The identifier comes from the registry."
+   }
+  ],
+  "links": [
+   {
+    "label": "Full text on PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5941614/"
+   },
+   {
+    "label": "ClinicalTrials.gov NCT01543776",
+    "url": "https://clinicaltrials.gov/study/NCT01543776"
+   }
+  ],
+  "asOf": "2026-12-13"
  }
 }

@@ -9,7 +9,7 @@ const papers = () => graph().kind("paper");
 const byPmid = (pmid: string) => papers().find(p => p.pmid === pmid)!;
 const pmids = () => [...prostateFulltextPapers.map(p => p.pmid!), ...Object.keys(readings).map(id => graph().must(id) as { pmid?: string }).map(p => p.pmid!)];
 const followUpPmids = new Set([
-  "29552975", "35671327", "41896701", "38440792", "39031642",
+  "29590007", "29552975", "35671327", "41896701", "38440792", "39031642",
   "39413377", "39266383", "38261983", "38043558", "36353661",
   "41198235", "39262180", "41349040", "40854410", "37866028",
   "38814624", "40680993", "42941658", "41160819", "40332939",
@@ -36,6 +36,16 @@ describe("prostate papers read in full", () => {
     expect(paper.tags).not.toContain("europepmc-ingest");
     expect(paper.tldr).not.toMatch(/matched/i);
     expect(paper.findings?.length).toBeGreaterThan(0);
+  });
+
+  it("keeps the abiraterone trial’s PSA endpoint separate from survival and the treated cohort separate from enrolment", () => {
+    const paper = byPmid("29590007");
+    expect(paper.tags).not.toContain("europepmc-ingest");
+    expect(paper.sampleFlow?.map(step => step.n)).toEqual([72, 68]);
+    expect(paper.endpoints).toContainEqual(expect.objectContaining({ name: "Overall survival", role: "not-assessed" }));
+    expect(paper.reportedResults).toContainEqual(expect.objectContaining({
+      id: "p206-abi-log", analysis: "primary", endpointType: "surrogate", cohort: "p206-abi-treated",
+    }));
   });
 
   it("leaves an editor's record in its own words", () => {

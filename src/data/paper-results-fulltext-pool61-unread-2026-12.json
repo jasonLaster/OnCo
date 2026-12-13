@@ -1,0 +1,3735 @@
+{
+  "27528719": [
+    {
+      "id": "p61-dc-clear",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "Negative",
+      "referenceGroup": "Positive",
+      "estimate": 0.45,
+      "credibleInterval": {
+        "lower": 0.3,
+        "upper": 0.62,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "After adjustment for study-level follow up, patients with negative margins were significantly less likely to experience IBTR than patients with positive margins (OR 0.45, 95% credible interval [CrI] 0.30-0.62).",
+        "location": "Positive margins"
+      }
+    },
+    {
+      "id": "p61-dc-close",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "Negative",
+      "referenceGroup": "Positive or close",
+      "estimate": 0.53,
+      "confidenceInterval": {
+        "lower": 0.45,
+        "upper": 0.62,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "Similar findings were observed in the frequentist analysis which necessitated combining positive and close margins (OR 0.53, 95% CI 0.45-0.62; P < .001).",
+        "location": "Positive margins"
+      }
+    },
+    {
+      "id": "p61-dc-two",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "2 mm",
+      "referenceGroup": "> 0 or 1 mm",
+      "estimate": 0.51,
+      "confidenceInterval": {
+        "lower": 0.31,
+        "upper": 0.85,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The ORs for 2 mm (0.51 [95% CI 0.31-0.85], P = .01), 3 or 5 mm (0.42 [95% CI 0.18-0.97], P = .04), and 10 mm (0.60 [0.33-1.08], P = .09) showed comparable reductions in the odds of IBTR compared with > 0 mm or 1 mm, and pairwise comparisons found no significant differences in the odds of IBTR between the 2 mm, 3 or 5 mm, and 10 mm margin thresholds (all P > 0.40).",
+        "location": "Negative margin widths"
+      }
+    },
+    {
+      "id": "p61-dc-three-five",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "3 or 5 mm",
+      "referenceGroup": "> 0 or 1 mm",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "lower": 0.18,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The ORs for 2 mm (0.51 [95% CI 0.31-0.85], P = .01), 3 or 5 mm (0.42 [95% CI 0.18-0.97], P = .04), and 10 mm (0.60 [0.33-1.08], P = .09) showed comparable reductions in the odds of IBTR compared with > 0 mm or 1 mm, and pairwise comparisons found no significant differences in the odds of IBTR between the 2 mm, 3 or 5 mm, and 10 mm margin thresholds (all P > 0.40).",
+        "location": "Negative margin widths"
+      }
+    },
+    {
+      "id": "p61-dc-ten",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "10 mm",
+      "referenceGroup": "> 0 or 1 mm",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "lower": 0.33,
+        "upper": 1.08,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The ORs for 2 mm (0.51 [95% CI 0.31-0.85], P = .01), 3 or 5 mm (0.42 [95% CI 0.18-0.97], P = .04), and 10 mm (0.60 [0.33-1.08], P = .09) showed comparable reductions in the odds of IBTR compared with > 0 mm or 1 mm, and pairwise comparisons found no significant differences in the odds of IBTR between the 2 mm, 3 or 5 mm, and 10 mm margin thresholds (all P > 0.40).",
+        "location": "Negative margin widths"
+      }
+    },
+    {
+      "id": "p61-dc-predicted",
+      "cohort": "p61-dc",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "2 mm",
+          "percent": 10.1,
+          "confidenceInterval": {
+            "lower": 6.3,
+            "upper": 16,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "3 or 5 mm",
+          "percent": 8.5,
+          "confidenceInterval": {
+            "lower": 3.6,
+            "upper": 18.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "10 mm",
+          "percent": 11.7,
+          "confidenceInterval": {
+            "lower": 6.7,
+            "upper": 19.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "endpointDefinition": "Model-predicted probability of ipsilateral breast tumour recurrence",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "In this model, the predicted 10-year IBTR probability for 2 mm negative margins was 10.1% (95% CI 6.3%-16.0%) compared with 8.5% for 3 or 5 mm (95% CI 3.6%-18.9%) and 11.7% (95% CI 6.7%-19.4%) for 10 mm margins.",
+        "location": "Negative margin widths"
+      }
+    },
+    {
+      "id": "p61-dc-network-minimal",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "> 0 or 1 mm",
+      "referenceGroup": "Positive margin",
+      "estimate": 0.45,
+      "credibleInterval": {
+        "lower": 0.32,
+        "upper": 0.61,
+        "levelPercent": 95
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "the ORs of incrementally wider negative margins relative to the positive margin category were 0.45 (95% CrI 0.32-0.61) for > 0 or 1 mm, 0.32 (95% CrI 0.21-0.48) for 2 mm, 0.30 (95% CrI 0.12-0.76) for 3 mm, and 0.32 (95% CrI 0.19-0.49) for 10 mm.",
+        "location": "Network meta-analysis"
+      }
+    },
+    {
+      "id": "p61-dc-network-two",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "2 mm",
+      "referenceGroup": "Positive margin",
+      "estimate": 0.32,
+      "credibleInterval": {
+        "lower": 0.21,
+        "upper": 0.48,
+        "levelPercent": 95
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "the ORs of incrementally wider negative margins relative to the positive margin category were 0.45 (95% CrI 0.32-0.61) for > 0 or 1 mm, 0.32 (95% CrI 0.21-0.48) for 2 mm, 0.30 (95% CrI 0.12-0.76) for 3 mm, and 0.32 (95% CrI 0.19-0.49) for 10 mm.",
+        "location": "Network meta-analysis"
+      }
+    },
+    {
+      "id": "p61-dc-network-three",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "3 mm",
+      "referenceGroup": "Positive margin",
+      "estimate": 0.3,
+      "credibleInterval": {
+        "lower": 0.12,
+        "upper": 0.76,
+        "levelPercent": 95
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "the ORs of incrementally wider negative margins relative to the positive margin category were 0.45 (95% CrI 0.32-0.61) for > 0 or 1 mm, 0.32 (95% CrI 0.21-0.48) for 2 mm, 0.30 (95% CrI 0.12-0.76) for 3 mm, and 0.32 (95% CrI 0.19-0.49) for 10 mm.",
+        "location": "Network meta-analysis"
+      }
+    },
+    {
+      "id": "p61-dc-network-ten",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "10 mm",
+      "referenceGroup": "Positive margin",
+      "estimate": 0.32,
+      "credibleInterval": {
+        "lower": 0.19,
+        "upper": 0.49,
+        "levelPercent": 95
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "the ORs of incrementally wider negative margins relative to the positive margin category were 0.45 (95% CrI 0.32-0.61) for > 0 or 1 mm, 0.32 (95% CrI 0.21-0.48) for 2 mm, 0.30 (95% CrI 0.12-0.76) for 3 mm, and 0.32 (95% CrI 0.19-0.49) for 10 mm.",
+        "location": "Network meta-analysis"
+      }
+    },
+    {
+      "id": "p61-dc-ten-two",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "10 mm",
+      "referenceGroup": "2 mm",
+      "estimate": 0.99,
+      "credibleInterval": {
+        "lower": 0.61,
+        "upper": 1.64,
+        "levelPercent": 95
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "endpointDefinition": "Relative odds ratio in the Bayesian network model",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "In this analysis, the relative odds ratio (ROR) of IBTR between the 10 mm and 2 mm threshold groups compared with positive margins was 0.99 (95% CrI 0.61-1.64), indicating no statistically meaningful difference.",
+        "location": "Network meta-analysis"
+      }
+    },
+    {
+      "id": "p61-dc-two-small",
+      "cohort": "p61-dc",
+      "kind": "relative-effect",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Marinovich meta-analysis of ipsilateral breast tumour recurrence after excision of ductal carcinoma in situ (DCIS)",
+      "measure": "odds-ratio",
+      "group": "2 mm",
+      "referenceGroup": "Smaller margins",
+      "estimate": 0.72,
+      "credibleInterval": {
+        "lower": 0.47,
+        "upper": 1.08,
+        "levelPercent": 95
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 78.3
+      },
+      "context": {
+        "text": "The median follow up was 78.3 months, and the median incidence of IBTR was 8.3% (IQR 5.0%-11.9%).",
+        "location": "Meta-analysis"
+      },
+      "endpointDefinition": "Relative odds ratio in the Bayesian network model",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The choice of the 2 mm threshold rather than > 0 (no ink on tumor) or 1 mm was based upon evidence of a statistically significant decrease in IBTR for 2 mm compared with 0 or 1 mm in the frequentist analysis (OR 0.51, 95% CI 0.31-0.85; P = .01) coupled with weak evidence in the Bayesian model of a reduction in IBTR with the 2 mm distance compared with smaller distances (ROR 0.72, 95% CrI 0.47-1.08).",
+        "location": "Choice of margin threshold"
+      }
+    },
+    {
+      "id": "p61-dc-rt-status",
+      "cohort": "p61-dc-rt",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "EBCTCG randomised DCIS radiotherapy trials reported by the margin panel",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Positive",
+          "percent": 24
+        },
+        {
+          "group": "Negative",
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "patients with positive margins had a twofold higher IBTR risk compared with patients with negative margins despite receiving WBRT (10-year IBTR rate 24% vs 12%), and approximately 50% were invasive recurrences.",
+        "location": "Positive margins"
+      }
+    },
+    {
+      "id": "p61-dc-rt-negative",
+      "cohort": "p61-dc-rt",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG randomised DCIS radiotherapy trials reported by the margin panel",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Excision alone",
+          "percent": 26
+        },
+        {
+          "group": "Excision plus whole-breast irradiation",
+          "percent": 12
+        }
+      ],
+      "subgroup": {
+        "definition": "negative margins",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.00001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The EBCTCG DCIS meta-analysis showed that the 10-year IBTR rate for patients treated with excision alone was higher than with excision and WBRT, both for those with negative margins (26.0% vs 12.0%, P < .00001) and positive margins (48.3% vs 24.2%; P = .00004).",
+        "location": "Excision alone"
+      }
+    },
+    {
+      "id": "p61-dc-rt-positive",
+      "cohort": "p61-dc-rt",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG randomised DCIS radiotherapy trials reported by the margin panel",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Excision alone",
+          "percent": 48.3
+        },
+        {
+          "group": "Excision plus whole-breast irradiation",
+          "percent": 24.2
+        }
+      ],
+      "subgroup": {
+        "definition": "positive margins",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.00004,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The EBCTCG DCIS meta-analysis showed that the 10-year IBTR rate for patients treated with excision alone was higher than with excision and WBRT, both for those with negative margins (26.0% vs 12.0%, P < .00001) and positive margins (48.3% vs 24.2%; P = .00004).",
+        "location": "Excision alone"
+      }
+    },
+    {
+      "id": "p61-dc-good",
+      "cohort": "p61-dc-low",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "RTOG 9804, mammographically detected low or intermediate grade DCIS with margins of at least 3 mm",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 7,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Excision alone",
+          "percent": 6.7
+        },
+        {
+          "group": "Excision plus whole-breast irradiation",
+          "percent": 0.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0003,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "In the Radiation Therapy Oncology Group (RTOG) 9804 trial where patients with small, mammographically detected low-to-intermediate grade DCIS and margins ≥ 3 mm were randomized to excision alone or excision plus WBRT, 7-year IBTR rates were 6.7% and 0.9% (P = .0003), respectively.",
+        "location": "Excision alone"
+      }
+    },
+    {
+      "id": "p61-dc-grade",
+      "cohort": "p61-dc-ecog",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "ECOG E5194, selected DCIS after excision with margins of at least 3 mm and no radiotherapy",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 12,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Nonhigh grade, up to 2.5 cm",
+          "percent": 14.4
+        },
+        {
+          "group": "High grade, up to 1 cm",
+          "percent": 24.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The prospective, multi-institutional Eastern Cooperative Oncology Group (ECOG) E5194 study of patients with low-risk DCIS treated with excision alone (negative margin width ≥ 3 mm) reported 12-year rates of IBTR of 14.4% for nonhigh grade DCIS ≤ 2.5 cm in size and 24.6% for high-grade DCIS ≤ 1 cm in size.",
+        "location": "Excision alone"
+      }
+    },
+    {
+      "id": "p61-dc-van",
+      "cohort": "p61-dc-van",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "Van Zee cohort with DCIS treated by excision alone",
+      "timeOrigin": "surgery",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "> 10 mm",
+          "percent": 16
+        },
+        {
+          "group": "2.1 to 10 mm",
+          "percent": 23
+        },
+        {
+          "group": "> 0 to 2 mm",
+          "percent": 27
+        },
+        {
+          "group": "Positive",
+          "percent": 41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "In contrast, Van Zee et al found in 1266 patients treated with excision alone that 10-year IBTR rates were 16% for margins > 10 mm, and increased to 23% for margins between 2.1 and 10 mm, 27% for > 0-2 mm, and 41% for positive margins.",
+        "location": "Excision alone"
+      }
+    },
+    {
+      "id": "p61-dc-tam-positive",
+      "cohort": "p61-dc-tam",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "NSABP B-24, tamoxifen versus placebo after lumpectomy and whole-breast irradiation for DCIS",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 15,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Placebo",
+          "percent": 17.4
+        },
+        {
+          "group": "Tamoxifen",
+          "percent": 11.5
+        }
+      ],
+      "subgroup": {
+        "definition": "positive margins",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The 15-year IBTR rate for the placebo group was 17.4% in those with positive margins compared with 7.4% for clear margins. Adjuvant tamoxifen lowered IBTR rates among those with positive margins to levels similar to those in the negative margin cohort (17.4% placebo, 11.5% tamoxifen); conversely, there was little impact of tamoxifen in the negative margin cohort (IBTR 7.4% placebo, 7.5% tamoxifen).",
+        "location": "Endocrine therapy"
+      }
+    },
+    {
+      "id": "p61-dc-tam-negative",
+      "cohort": "p61-dc-tam",
+      "kind": "landmark-rate",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "NSABP B-24, tamoxifen versus placebo after lumpectomy and whole-breast irradiation for DCIS",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 15,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Placebo",
+          "percent": 7.4
+        },
+        {
+          "group": "Tamoxifen",
+          "percent": 7.5
+        }
+      ],
+      "subgroup": {
+        "definition": "negative margins",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The 15-year IBTR rate for the placebo group was 17.4% in those with positive margins compared with 7.4% for clear margins. Adjuvant tamoxifen lowered IBTR rates among those with positive margins to levels similar to those in the negative margin cohort (17.4% placebo, 11.5% tamoxifen); conversely, there was little impact of tamoxifen in the negative margin cohort (IBTR 7.4% placebo, 7.5% tamoxifen).",
+        "location": "Endocrine therapy"
+      }
+    },
+    {
+      "id": "p61-dc-b17-alone",
+      "cohort": "p61-dc-b17",
+      "kind": "reported-percentage",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "NSABP B-17 participants with central pathology review",
+      "assessment": "Annual hazard after lumpectomy",
+      "endpointDefinition": "Annual hazard of ipsilateral breast tumour recurrence",
+      "groups": [
+        {
+          "group": "Positive margin",
+          "percent": 8.1
+        },
+        {
+          "group": "Negative margin",
+          "percent": 3.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The annual hazard rate for IBTR after lumpectomy alone was 8.1% for those with positive margins compared with 3.3% for patients with negative margins, reduced by WBRT to 2.7% and 1.2%, respectively.",
+        "location": "Positive margins"
+      }
+    },
+    {
+      "id": "p61-dc-b17-irradiated",
+      "cohort": "p61-dc-b17",
+      "kind": "reported-percentage",
+      "endpoint": "Ipsilateral breast tumour recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "population": "NSABP B-17 participants with central pathology review",
+      "assessment": "Annual hazard after lumpectomy",
+      "endpointDefinition": "Annual hazard of ipsilateral breast tumour recurrence",
+      "groups": [
+        {
+          "group": "Positive margin",
+          "percent": 2.7
+        },
+        {
+          "group": "Negative margin",
+          "percent": 1.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477830/",
+        "text": "The annual hazard rate for IBTR after lumpectomy alone was 8.1% for those with positive margins compared with 3.3% for patients with negative margins, reduced by WBRT to 2.7% and 1.2%, respectively.",
+        "location": "Positive margins"
+      }
+    }
+  ],
+  "30518635": [
+    {
+      "id": "p61-hp-mail-pp",
+      "cohort": "p61-hp-mail",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Self-sampling kits sent directly by mail",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "assessment": "Response to screening invitation",
+      "groups": [
+        {
+          "group": "Completed self-sampling",
+          "percent": 19.2,
+          "confidenceInterval": {
+            "lower": 15.7,
+            "upper": 23,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Conventional screening invitation or reminder",
+          "percent": 11.5,
+          "confidenceInterval": {
+            "lower": 8.3,
+            "upper": 15.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 7.3,
+        "confidenceInterval": {
+          "lower": 4.1,
+          "upper": 10.6,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Mail-to-all 19/21* 19.2 (15.7 to 23.0) 11.5 (8.3 to 15.1) 7.3 (4.1 to 10.6) 1.87 (1.43 to 2.44)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-mail-pp-relative",
+      "cohort": "p61-hp-mail",
+      "kind": "relative-effect",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Self-sampling kits sent directly by mail",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "measure": "risk-ratio",
+      "group": "Completed self-sampling",
+      "referenceGroup": "Conventional screening invitation or reminder",
+      "estimate": 1.87,
+      "confidenceInterval": {
+        "lower": 1.43,
+        "upper": 2.44,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Mail-to-all 19/21* 19.2 (15.7 to 23.0) 11.5 (8.3 to 15.1) 7.3 (4.1 to 10.6) 1.87 (1.43 to 2.44)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-opt-pp",
+      "cohort": "p61-hp-opt",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Women had to request the kit",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "assessment": "Response to screening invitation",
+      "groups": [
+        {
+          "group": "Completed self-sampling",
+          "percent": 7.8,
+          "confidenceInterval": {
+            "lower": 5.2,
+            "upper": 10.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Conventional screening invitation or reminder",
+          "percent": 13.4,
+          "confidenceInterval": {
+            "lower": 10.2,
+            "upper": 16.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -5.1,
+        "confidenceInterval": {
+          "lower": -10,
+          "upper": -0.2,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Opt-in 6/8* 7.8 (5.2 to 10.9) 13.4 (10.2 to 16.9) −5.1 (−10.0 to −0.2) 0.73 (0.51 to 1.04)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-opt-pp-relative",
+      "cohort": "p61-hp-opt",
+      "kind": "relative-effect",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Women had to request the kit",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "measure": "risk-ratio",
+      "group": "Completed self-sampling",
+      "referenceGroup": "Conventional screening invitation or reminder",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "lower": 0.51,
+        "upper": 1.04,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Opt-in 6/8* 7.8 (5.2 to 10.9) 13.4 (10.2 to 16.9) −5.1 (−10.0 to −0.2) 0.73 (0.51 to 1.04)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-community-pp",
+      "cohort": "p61-hp-community",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Community campaign offering self-sampling",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "assessment": "Response to screening invitation",
+      "groups": [
+        {
+          "group": "Completed self-sampling",
+          "percent": 15.6,
+          "confidenceInterval": {
+            "lower": 12.4,
+            "upper": 19.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Conventional screening invitation or reminder",
+          "percent": 6,
+          "confidenceInterval": {
+            "lower": 4.2,
+            "upper": 8.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 9.5,
+        "confidenceInterval": {
+          "lower": 5.4,
+          "upper": 13.7,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Community campaign 1 15.6 (12.4 to 19.5) 6.0 (4.2 to 8.7) 9.5 (5.4 to 13.7) 2.58 (1.67 to 3.99)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-community-pp-relative",
+      "cohort": "p61-hp-community",
+      "kind": "relative-effect",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Community campaign offering self-sampling",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "measure": "risk-ratio",
+      "group": "Completed self-sampling",
+      "referenceGroup": "Conventional screening invitation or reminder",
+      "estimate": 2.58,
+      "confidenceInterval": {
+        "lower": 1.67,
+        "upper": 3.99,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Community campaign 1 15.6 (12.4 to 19.5) 6.0 (4.2 to 8.7) 9.5 (5.4 to 13.7) 2.58 (1.67 to 3.99)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-door-pp",
+      "cohort": "p61-hp-door",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Health workers delivered kits to homes or workplaces",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "assessment": "Response to screening invitation",
+      "groups": [
+        {
+          "group": "Completed self-sampling",
+          "percent": 94.2,
+          "confidenceInterval": {
+            "lower": 80.2,
+            "upper": 100,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Conventional screening invitation or reminder",
+          "percent": 53.3,
+          "confidenceInterval": {
+            "lower": 10.5,
+            "upper": 93.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 39.7,
+        "confidenceInterval": {
+          "lower": 4,
+          "upper": 75.4,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Door-to-door 4 94.2 (80.2 to 100.0) 53.3 (10.5 to 93.2) 39.7 (4.0 to 75.4) 1.99 (0.68 to 5.85)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-door-pp-relative",
+      "cohort": "p61-hp-door",
+      "kind": "relative-effect",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Health workers delivered kits to homes or workplaces",
+      "analysisSet": "per-protocol",
+      "endpointDefinition": "Only self-sampling counted in the intervention group",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "measure": "risk-ratio",
+      "group": "Completed self-sampling",
+      "referenceGroup": "Conventional screening invitation or reminder",
+      "estimate": 1.99,
+      "confidenceInterval": {
+        "lower": 0.68,
+        "upper": 5.85,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Door-to-door 4 94.2 (80.2 to 100.0) 53.3 (10.5 to 93.2) 39.7 (4.0 to 75.4) 1.99 (0.68 to 5.85)",
+        "location": "Table 3, per protocol"
+      }
+    },
+    {
+      "id": "p61-hp-mail-itt",
+      "cohort": "p61-hp-mail",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Self-sampling kits sent directly by mail",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "Includes clinician sampling after a self-sampling offer",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "assessment": "Response to screening invitation",
+      "groups": [
+        {
+          "group": "Screened after self-sampling offer",
+          "percent": 24.8,
+          "confidenceInterval": {
+            "lower": 21.6,
+            "upper": 28.1,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Conventional screening invitation or reminder",
+          "percent": 11.5,
+          "confidenceInterval": {
+            "lower": 8.3,
+            "upper": 15.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 12.8,
+        "confidenceInterval": {
+          "lower": 10.4,
+          "upper": 15.1,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Mail-to-all 19/21* 24.8 (21.6 to 28.1) 11.5 (8.3 to 15.1) 12.8 (10.4 to 15.1) 2.33 (1.86 to 2.91)",
+        "location": "Table 3, intention to treat"
+      }
+    },
+    {
+      "id": "p61-hp-mail-itt-relative",
+      "cohort": "p61-hp-mail",
+      "kind": "relative-effect",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Self-sampling kits sent directly by mail",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "Includes clinician sampling after a self-sampling offer",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "measure": "risk-ratio",
+      "group": "Screened after self-sampling offer",
+      "referenceGroup": "Conventional screening invitation or reminder",
+      "estimate": 2.33,
+      "confidenceInterval": {
+        "lower": 1.86,
+        "upper": 2.91,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Mail-to-all 19/21* 24.8 (21.6 to 28.1) 11.5 (8.3 to 15.1) 12.8 (10.4 to 15.1) 2.33 (1.86 to 2.91)",
+        "location": "Table 3, intention to treat"
+      }
+    },
+    {
+      "id": "p61-hp-opt-itt",
+      "cohort": "p61-hp-opt",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Women had to request the kit",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "Includes clinician sampling after a self-sampling offer",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "assessment": "Response to screening invitation",
+      "groups": [
+        {
+          "group": "Screened after self-sampling offer",
+          "percent": 17.7,
+          "confidenceInterval": {
+            "lower": 12.3,
+            "upper": 23.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Conventional screening invitation or reminder",
+          "percent": 13.4,
+          "confidenceInterval": {
+            "lower": 10.2,
+            "upper": 16.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 3.3,
+        "confidenceInterval": {
+          "lower": -0.7,
+          "upper": 7.3,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Opt-in 6/8* 17.7 (12.3 to 23.9) 13.4 (10.2 to 16.9) 3.3 (−0.7 to 7.3) 1.22 (0.93 to 1.61)",
+        "location": "Table 3, intention to treat"
+      }
+    },
+    {
+      "id": "p61-hp-opt-itt-relative",
+      "cohort": "p61-hp-opt",
+      "kind": "relative-effect",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Women had to request the kit",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "Includes clinician sampling after a self-sampling offer",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "measure": "risk-ratio",
+      "group": "Screened after self-sampling offer",
+      "referenceGroup": "Conventional screening invitation or reminder",
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "lower": 0.93,
+        "upper": 1.61,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Opt-in 6/8* 17.7 (12.3 to 23.9) 13.4 (10.2 to 16.9) 3.3 (−0.7 to 7.3) 1.22 (0.93 to 1.61)",
+        "location": "Table 3, intention to treat"
+      }
+    },
+    {
+      "id": "p61-hp-door-itt",
+      "cohort": "p61-hp-door",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Health workers delivered kits to homes or workplaces",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "Includes clinician sampling after a self-sampling offer",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "assessment": "Response to screening invitation",
+      "groups": [
+        {
+          "group": "Screened after self-sampling offer",
+          "percent": 94.6,
+          "confidenceInterval": {
+            "lower": 83,
+            "upper": 99.9,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Conventional screening invitation or reminder",
+          "percent": 53.3,
+          "confidenceInterval": {
+            "lower": 10.5,
+            "upper": 93.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 40.5,
+        "confidenceInterval": {
+          "lower": 3,
+          "upper": 78,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Door-to-door 4 94.6 (83.0 to 99.9) 53.3 (10.5 to 93.2) 40.5 (3.0 to 78.0) 2.01 (0.66 to 6.15)",
+        "location": "Table 3, intention to treat"
+      }
+    },
+    {
+      "id": "p61-hp-door-itt-relative",
+      "cohort": "p61-hp-door",
+      "kind": "relative-effect",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Health workers delivered kits to homes or workplaces",
+      "analysisSet": "intention-to-treat",
+      "endpointDefinition": "Includes clinician sampling after a self-sampling offer",
+      "context": {
+        "text": "In the per protocol analyses of randomized clinical trials, only women who took a self sample in the experimental arm were counted. In the intention-to-treat analyses, which reflected the overall public health effect in a real world situation, we additionally included women in the experimental arm who had been offered self sampling but choose to have a clinician sample taken instead.",
+        "location": "Methods"
+      },
+      "measure": "risk-ratio",
+      "group": "Screened after self-sampling offer",
+      "referenceGroup": "Conventional screening invitation or reminder",
+      "estimate": 2.01,
+      "confidenceInterval": {
+        "lower": 0.66,
+        "upper": 6.15,
+        "levelPercent": 95
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "Door-to-door 4 94.6 (83.0 to 99.9) 53.3 (10.5 to 93.2) 40.5 (3.0 to 78.0) 2.01 (0.66 to 6.15)",
+        "location": "Table 3, intention to treat"
+      }
+    },
+    {
+      "id": "p61-hp-reminder",
+      "cohort": "p61-hp-belgium",
+      "kind": "reported-percentage",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Belgian trial comparing invitation strategies for non-responders",
+      "assessment": "Response among non-responders",
+      "groups": [
+        {
+          "group": "Reminder",
+          "percent": 10.5,
+          "confidenceInterval": {
+            "lower": 9.9,
+            "upper": 11.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "No reminder",
+          "percent": 8,
+          "confidenceInterval": {
+            "lower": 7.5,
+            "upper": 8.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "In the first control arm (reminder letter) the response rate was 10.5% (95% confidence interval 9.9% to 11.2%), whereas in the second control arm (no letter), the response rate was slightly lower (8.0%, 95% confidence interval 7.5% to 8.6%).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-hp-history",
+      "cohort": "p61-hp",
+      "kind": "effect-modification-claim",
+      "endpoint": "Cervical screening participation",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Arbyn review of randomised invitations to cervical screening among women who were never screened, under-screened or did not respond",
+      "contrast": "Offer of self-sampling versus conventional screening invitation",
+      "modifier": "Prior screening history",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Never screened or last screened at least five years ago",
+        "More recently screened"
+      ],
+      "claim": "differs",
+      "support": "statement-only",
+      "numbersIn": "Supplementary table 16",
+      "context": {
+        "text": "Since the categorization was different throughout studies, subgroup meta-analysis or meta-regressions were not possible and, therefore, we analyzed participation rates and relative participation separately for the trials with stratified data (supplementary table 16).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "For instance, relative participation tended to be highest among women who were never screened or who were last screened five or more years ago (supplementary table 16).",
+        "location": "Discussion"
+      }
+    },
+    {
+      "id": "p61-hp-follow",
+      "cohort": "p61-hp-follow",
+      "kind": "reported-percentage",
+      "endpoint": "Attendance for follow-up examination after a positive self-sample",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "population": "Women with a positive high-risk HPV test in trials reporting follow-up",
+      "analysis": "secondary",
+      "assessment": "Follow-up after high-risk HPV detection",
+      "groups": [
+        {
+          "group": "Positive self-sample",
+          "percent": 80.6,
+          "confidenceInterval": {
+            "lower": 67,
+            "upper": 91.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "In 20 trials in which adherence to follow-up among women with self samples that tested positive for hrHPV was reported, on average, 80.6% (95% confidence interval 67.0% to 91.5%, range 41% to 100%, I2=98.7%) had a follow-up examination.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-hp-adherence",
+      "cohort": "p61-hp-follow",
+      "kind": "relative-effect",
+      "endpoint": "Attendance for follow-up examination after a positive test",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-strategy",
+      "population": "Women with a positive high-risk HPV test in trials reporting follow-up",
+      "measure": "risk-ratio",
+      "group": "Self-sampling arm",
+      "referenceGroup": "Control arm",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "lower": 0.8,
+        "upper": 1.04,
+        "levelPercent": 95
+      },
+      "analysis": "secondary",
+      "subgroup": {
+        "definition": "Positive high-risk HPV test",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6278587/",
+        "text": "The adherence to follow-up was lower in women who tested positive for hrHPV in the self sampling arm versus women in the control arm, but the difference was not significant in 10 trials in which the follow-up adherence was reported in both arms (relative proportion of 0.91, 95% confidence interval 0.80 to 1.04; proportion difference of −4.8%, 95% confidence interval −13.1% to 3.5%).",
+        "location": "Results"
+      }
+    }
+  ],
+  "30739743": [
+    {
+      "id": "p61-eb-recurrence",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.82,
+        "upper": 0.89,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3).",
+        "location": "Results"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Combining the recurrence results for all 26 trials to test for some effect of dose intensification, the RR was 0·86 (95% CI 0·82–0·89, p<0·0001).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-recurrence-ten",
+      "cohort": "p61-eb",
+      "kind": "landmark-rate",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "percent": 28
+        },
+        {
+          "group": "Standard schedule",
+          "percent": 31.4
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3).",
+        "location": "Results"
+      },
+      "difference": {
+        "percentagePoints": 3.4,
+        "confidenceInterval": {
+          "lower": 2.2,
+          "upper": 4.5,
+          "levelPercent": 95
+        }
+      },
+      "endpointDefinition": "Cumulative risk. The reported gain is standard minus dose-intense risk.",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Combining data from all 37 298 women in the 26 dose-intensification studies, the 10-year risk of recurrence for the dose-intense treatment arms was 28·0% compared with 31·4% for standard treatment (gain of 3·4%, 95% CI 2·2–4·5; p<0·0001), with similar improvements in breast cancer mortality (18·9% vs 21·3%; gain of 2·4%, 1·3–3·4; p<0·0001), and all-cause mortality (22·1% vs 24·8%; gain of 2·7%, 1·6–3·8; p<0·0001; figure 4).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-breast-death-ten",
+      "cohort": "p61-eb",
+      "kind": "landmark-rate",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "percent": 18.9
+        },
+        {
+          "group": "Standard schedule",
+          "percent": 21.3
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3).",
+        "location": "Results"
+      },
+      "difference": {
+        "percentagePoints": 2.4,
+        "confidenceInterval": {
+          "lower": 1.3,
+          "upper": 3.4,
+          "levelPercent": 95
+        }
+      },
+      "endpointDefinition": "Cumulative risk. The reported gain is standard minus dose-intense risk.",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Combining data from all 37 298 women in the 26 dose-intensification studies, the 10-year risk of recurrence for the dose-intense treatment arms was 28·0% compared with 31·4% for standard treatment (gain of 3·4%, 95% CI 2·2–4·5; p<0·0001), with similar improvements in breast cancer mortality (18·9% vs 21·3%; gain of 2·4%, 1·3–3·4; p<0·0001), and all-cause mortality (22·1% vs 24·8%; gain of 2·7%, 1·6–3·8; p<0·0001; figure 4).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-death-ten",
+      "cohort": "p61-eb",
+      "kind": "landmark-rate",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "percent": 22.1
+        },
+        {
+          "group": "Standard schedule",
+          "percent": 24.8
+        }
+      ],
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 7.4,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 5.9,
+          "upper": 10.3
+        }
+      },
+      "context": {
+        "text": "Median follow-up was 7·4 years (IQR 5·9–10·3).",
+        "location": "Results"
+      },
+      "difference": {
+        "percentagePoints": 2.7,
+        "confidenceInterval": {
+          "lower": 1.6,
+          "upper": 3.8,
+          "levelPercent": 95
+        }
+      },
+      "endpointDefinition": "Cumulative risk. The reported gain is standard minus dose-intense risk.",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Combining data from all 37 298 women in the 26 dose-intensification studies, the 10-year risk of recurrence for the dose-intense treatment arms was 28·0% compared with 31·4% for standard treatment (gain of 3·4%, 95% CI 2·2–4·5; p<0·0001), with similar improvements in breast cancer mortality (18·9% vs 21·3%; gain of 2·4%, 1·3–3·4; p<0·0001), and all-cause mortality (22·1% vs 24·8%; gain of 2·7%, 1·6–3·8; p<0·0001; figure 4).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-same-absolute",
+      "cohort": "p61-eb-same",
+      "kind": "landmark-rate",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials keeping drugs, doses and cycle counts fixed",
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Two-weekly chemotherapy",
+          "percent": 24
+        },
+        {
+          "group": "Three-weekly chemotherapy",
+          "percent": 28.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The 10-year risk of recurrence was 24·0% in the dose-dense arm and 28·3% in the standard-schedule arm (RR 0·83, 95% CI 0·76–0·91; p<0·0001).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-same",
+      "cohort": "p61-eb-same",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials keeping drugs, doses and cycle counts fixed",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Two-weekly chemotherapy",
+      "referenceGroup": "Three-weekly chemotherapy",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "lower": 0.76,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The 10-year risk of recurrence was 24·0% in the dose-dense arm and 28·3% in the standard-schedule arm (RR 0·83, 95% CI 0·76–0·91; p<0·0001).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-omit",
+      "cohort": "p61-eb-same",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials keeping drugs, doses and cycle counts fixed",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Two-weekly chemotherapy",
+      "referenceGroup": "Three-weekly chemotherapy",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "lower": 0.75,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "Excluding GONO and Pisa/Genoa",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Exclusion of two studies (GONO and Pisa/Genoa) that used lower doses of anthracycline than are currently standard did not affect the risk reduction (18% without these studies vs 17% with these studies; RR 0·82, 95% CI 0·75–0·91; p<0·0001).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-same-breast-death",
+      "cohort": "p61-eb-same",
+      "kind": "relative-effect",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials keeping drugs, doses and cycle counts fixed",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Two-weekly chemotherapy",
+      "referenceGroup": "Three-weekly chemotherapy",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 0.96,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0054,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The proportional reductions were similar for recurrence, breast cancer mortality (RR 0·86, 95% CI 0·77–0·96; p=0·0054), and all-cause mortality (0·88, 0·80–0·97; p=0·007).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-same-death",
+      "cohort": "p61-eb-same",
+      "kind": "relative-effect",
+      "endpoint": "All-cause mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials keeping drugs, doses and cycle counts fixed",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Two-weekly chemotherapy",
+      "referenceGroup": "Three-weekly chemotherapy",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "lower": 0.8,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.007,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The proportional reductions were similar for recurrence, breast cancer mortality (RR 0·86, 95% CI 0·77–0·96; p=0·0054), and all-cause mortality (0·88, 0·80–0·97; p=0·007).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-er-negative",
+      "cohort": "p61-eb-same",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials keeping drugs, doses and cycle counts fixed",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Two-weekly chemotherapy",
+      "referenceGroup": "Three-weekly chemotherapy",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "ER-negative tumours",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The proportional reduction in recurrence was similar for ER-negative and ER-positive tumours (RR 0·82, 95% CI 0·71–0·95 vs 0·83, 0·75–0·93).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-er-positive",
+      "cohort": "p61-eb-same",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials keeping drugs, doses and cycle counts fixed",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Two-weekly chemotherapy",
+      "referenceGroup": "Three-weekly chemotherapy",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "lower": 0.75,
+        "upper": 0.93,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "ER-positive tumours",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The proportional reduction in recurrence was similar for ER-negative and ER-positive tumours (RR 0·82, 95% CI 0·71–0·95 vs 0·83, 0·75–0·93).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-extra-control",
+      "cohort": "p61-eb-extra",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials with additional treatment in one arm",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-dense schedule",
+      "referenceGroup": "Control schedule",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "lower": 0.76,
+        "upper": 1.03,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "extra drugs in the control arm",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "As might be expected, the recurrence RR appeared somewhat less extreme in trials with extra drugs in the control arm (RR 0·89, 95% CI 0·76–1·03) than in trials with higher doses or extra drugs in the dose-dense arm (0·79, 0·67–0·92).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-extra-dense",
+      "cohort": "p61-eb-extra",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Dose-dense trials with additional treatment in one arm",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-dense schedule",
+      "referenceGroup": "Control schedule",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.67,
+        "upper": 0.92,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "higher doses or extra drugs in the dose-dense arm",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "As might be expected, the recurrence RR appeared somewhat less extreme in trials with extra drugs in the control arm (RR 0·89, 95% CI 0·76–1·03) than in trials with higher doses or extra drugs in the dose-dense arm (0·79, 0·67–0·92).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-dense-recurrence",
+      "cohort": "p61-eb-dense",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "All trials shortening the interval between cycles",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-dense schedule",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "lower": 0.78,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Combining all trials of dose-dense versus standard-schedule chemotherapy (A1–3, n=15 512) yielded results similar to those in figure 2, but with narrower confidence intervals (recurrence RR 0·84, 95% CI 0·78–0·90; p<0·0001; breast cancer mortality 0·86, 0·79–0·93; p=0·0004; figure 3A; appendix p 13).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-dense-breast-death",
+      "cohort": "p61-eb-dense",
+      "kind": "relative-effect",
+      "endpoint": "Breast cancer mortality",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "All trials shortening the interval between cycles",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-dense schedule",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "lower": 0.79,
+        "upper": 0.93,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0004,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Combining all trials of dose-dense versus standard-schedule chemotherapy (A1–3, n=15 512) yielded results similar to those in figure 2, but with narrower confidence intervals (recurrence RR 0·84, 95% CI 0·78–0·90; p<0·0001; breast cancer mortality 0·86, 0·79–0·93; p=0·0004; figure 3A; appendix p 13).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-sequential",
+      "cohort": "p61-eb-seq",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Sequential versus concurrent chemotherapy using the same drugs",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Sequential",
+      "referenceGroup": "Concurrent",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "lower": 0.8,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0016,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The dose-intensity ratio achieved by giving drugs sequentially ranged from 1·0 to 1·5, with a weighted average of 1·23 for anthracycline and 1·32 for docetaxel, and there was a 13% proportional reduction in recurrence (RR 0·87, 95% CI 0·80–0·95; p=0·0016).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-combined",
+      "cohort": "p61-eb-both",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Shorter intervals plus sequential chemotherapy",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Shorter intervals and sequential treatment",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "lower": 0.74,
+        "upper": 0.9,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "There was an 18% reduction in recurrence (RR 0·82, 95% CI 0·74–0·90; p<0·0001; figure 3C), again favouring the more dose-intense treatment schedule.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-higher",
+      "cohort": "p61-eb-high",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "Higher anthracycline doses in fewer cycles",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Higher dose per cycle",
+      "referenceGroup": "Standard dose per cycle",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 1.04,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.19,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "In group D, two trials (n=4226) achieved a dose-intensity ratio of 1·5 by administering a 50% higher dose of anthracycline per cycle for four rather than six cycles. The effect on recurrence rates was not significant (RR 0·93, 95% CI 0·84–1·04; p=0·19), but also did not differ significantly from that in the other groups of trials.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-schedule-test",
+      "cohort": "p61-eb",
+      "kind": "interaction-test",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "contrast": "Dose-intense versus standard schedule",
+      "modifier": "Method of dose intensification",
+      "hypothesisTest": {
+        "pValue": 0.52,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Despite substantial variation in chemotherapy schedules and trial designs, rate ratios for recurrence for all seven trial groupings shown in figure 1 consistently favoured the more dose-intense treatment arm (p=0·52 for heterogeneity between subtotals).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-long-a",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "lower": 0.73,
+        "upper": 0.95,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0056,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "six to eight accelerated anthracycline-based cycles",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "In the trials with six to eight cycles of 2-weekly versus 3-weekly treatment, 2-weekly chemotherapy was significantly better than standard schedule chemotherapy in preventing recurrence both for anthracycline-based regimens (RR 0·83, 95% CI 0·73–0·95; p=0·0056) and for regimens containing anthracycline plus taxane (0·78, 0·71–0·87; p<0·0001).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-long-at",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 0.87,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "six to eight accelerated cycles including a taxane",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "In the trials with six to eight cycles of 2-weekly versus 3-weekly treatment, 2-weekly chemotherapy was significantly better than standard schedule chemotherapy in preventing recurrence both for anthracycline-based regimens (RR 0·83, 95% CI 0·73–0·95; p=0·0056) and for regimens containing anthracycline plus taxane (0·78, 0·71–0·87; p<0·0001).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-short-at",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "lower": 0.63,
+        "upper": 1.13,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "three to four accelerated cycles including a taxane",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "By contrast, in the trials with only three to four accelerated cycles, reductions in recurrence were not significant regardless of whether taxanes were included or not, although the confidence intervals were wide (RR 0·84, 95% CI 0·63–1·13 with a taxane vs 0·94, 0·82–1·09 without a taxane).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-short-a",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.94,
+      "confidenceInterval": {
+        "lower": 0.82,
+        "upper": 1.09,
+        "levelPercent": 95
+      },
+      "subgroup": {
+        "definition": "three to four accelerated cycles without a taxane",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "By contrast, in the trials with only three to four accelerated cycles, reductions in recurrence were not significant regardless of whether taxanes were included or not, although the confidence intervals were wide (RR 0·84, 95% CI 0·63–1·13 with a taxane vs 0·94, 0·82–1·09 without a taxane).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-no-taxane-intensification",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "anthracycline intensification without taxane intensification",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "After combining all trials of dose intensification of anthracycline regimens without a taxane dose-intensification component, including those in group D, the recurrence reduction for such regimens remained significant (RR 0·90, 95% CI 0·84–0·97; p=0·005).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-early",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence in years 0–1",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "lower": 0.76,
+        "upper": 0.92,
+        "levelPercent": 99
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "Follow-up years 0–1",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The proportional recurrence reduction was highly significant in years 0–1 (RR 0·83, 99% CI 0·76–0·92; p<0·0001) and in years 2–4 (0·84, 0·77–0·92; p<0·0001). The reduction was less definite in years 5–9 (RR 0·91, 99% CI 0·81–1·03; p=0·049) and there were few events thereafter.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-middle",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence in years 2–4",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 0.92,
+        "levelPercent": 99
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "Follow-up years 2–4",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The proportional recurrence reduction was highly significant in years 0–1 (RR 0·83, 99% CI 0·76–0·92; p<0·0001) and in years 2–4 (0·84, 0·77–0·92; p<0·0001). The reduction was less definite in years 5–9 (RR 0·91, 99% CI 0·81–1·03; p=0·049) and there were few events thereafter.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-late",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Invasive breast cancer recurrence in years 5–9",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "lower": 0.81,
+        "upper": 1.03,
+        "levelPercent": 99
+      },
+      "hypothesisTest": {
+        "pValue": 0.049,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "Follow-up years 5–9",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "The proportional recurrence reduction was highly significant in years 0–1 (RR 0·83, 99% CI 0·76–0·92; p<0·0001) and in years 2–4 (0·84, 0·77–0·92; p<0·0001). The reduction was less definite in years 5–9 (RR 0·91, 99% CI 0·81–1·03; p=0·049) and there were few events thereafter.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-distant",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Distant recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Distant recurrence (RR 0·87, 95% CI 0·84–0·91; p<0·0001), local recurrence (0·79, 0·71–0·88; p<0·0001), and new contralateral breast cancer (0·77, 0·65–0·91; p=0·0028) were all reduced (appendix p 17).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-local",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Local recurrence as first event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 0.88,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Distant recurrence (RR 0·87, 95% CI 0·84–0·91; p<0·0001), local recurrence (0·79, 0·71–0·88; p<0·0001), and new contralateral breast cancer (0·77, 0·65–0·91; p=0·0028) were all reduced (appendix p 17).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-contralateral",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "New contralateral breast cancer as first event",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "analysisSet": "intention-to-treat",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "lower": 0.65,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0028,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Distant recurrence (RR 0·87, 95% CI 0·84–0·91; p<0·0001), local recurrence (0·79, 0·71–0·88; p<0·0001), and new contralateral breast cancer (0·77, 0·65–0·91; p=0·0028) were all reduced (appendix p 17).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-other-death",
+      "cohort": "p61-eb",
+      "kind": "relative-effect",
+      "endpoint": "Death without recurrence",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "measure": "rate-ratio",
+      "group": "Dose-intense chemotherapy",
+      "referenceGroup": "Standard schedule",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "lower": 0.78,
+        "upper": 0.99,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.034,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Unexpectedly, the 10-year risk of death without recurrence appeared to be somewhat lower in the dose-intense arms than in the standard-schedule arms (4·1% vs 4·6%; figure 4C), although this difference was only of borderline significance (RR 0·88, 95% CI 0·78–0·99; p=0·034).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-other-ten",
+      "cohort": "p61-eb",
+      "kind": "landmark-rate",
+      "endpoint": "Death without recurrence",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 10,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "percent": 4.1
+        },
+        {
+          "group": "Standard schedule",
+          "percent": 4.6
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "Unexpectedly, the 10-year risk of death without recurrence appeared to be somewhat lower in the dose-intense arms than in the standard-schedule arms (4·1% vs 4·6%; figure 4C), although this difference was only of borderline significance (RR 0·88, 95% CI 0·78–0·99; p=0·034).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-early-death",
+      "cohort": "p61-eb",
+      "kind": "landmark-rate",
+      "endpoint": "Death without recorded recurrence",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "estimand": "cumulative-incidence",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "percent": 0.3
+        },
+        {
+          "group": "Standard schedule",
+          "percent": 0.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.053,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "There was no increase in deaths without recorded recurrence during the first year after randomisation (0·3% in the dose-intense arm vs 0·4% in the standard arm, p=0·053; appendix p 22).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-cardiac",
+      "cohort": "p61-eb",
+      "kind": "event-count",
+      "endpoint": "Deaths from cardiovascular disease",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "events": 17
+        },
+        {
+          "group": "Standard schedule",
+          "events": 18
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.92,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "There was no difference in deaths from cardiovascular disease (17 vs 18, p=0·92), from acute myeloid leukaemia (33 vs 27; p=0·53), or from other cancers (56 vs 66; p=0·27; appendix p 22).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-aml",
+      "cohort": "p61-eb",
+      "kind": "event-count",
+      "endpoint": "Deaths from acute myeloid leukaemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "events": 33
+        },
+        {
+          "group": "Standard schedule",
+          "events": 27
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.53,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "There was no difference in deaths from cardiovascular disease (17 vs 18, p=0·92), from acute myeloid leukaemia (33 vs 27; p=0·53), or from other cancers (56 vs 66; p=0·27; appendix p 22).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-cancer",
+      "cohort": "p61-eb",
+      "kind": "event-count",
+      "endpoint": "Deaths from other cancers",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "events": 56
+        },
+        {
+          "group": "Standard schedule",
+          "events": 66
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.27,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "There was no difference in deaths from cardiovascular disease (17 vs 18, p=0·92), from acute myeloid leukaemia (33 vs 27; p=0·53), or from other cancers (56 vs 66; p=0·27; appendix p 22).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-incomplete",
+      "cohort": "p61-eb",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation before completing all chemotherapy cycles",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "assessment": "End of scheduled chemotherapy",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy",
+          "percent": 11.9
+        },
+        {
+          "group": "Standard schedule",
+          "percent": 9.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "There was a moderate increase in the proportion of patients who did not complete all cycles of chemotherapy in the dose-intense compared with standard-schedule arms (11·9% vs 9·2%, p<0·0001; appendix p 33), which was mainly explained by patients failing to complete the final courses of the longer sequential therapy regimens.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-neutropenia",
+      "cohort": "p61-eb-dense",
+      "kind": "stated-comparison",
+      "endpoint": "Grade 3–4 neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "All trials shortening the interval between cycles",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy"
+        },
+        {
+          "group": "Standard schedule"
+        }
+      ],
+      "direction": "lower",
+      "numbersIn": "Appendix pp 24–30",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "For the 2-weekly dose-dense chemotherapy schedules, primary prophylaxis with G-CSF was mandated in all trials, leading to lower levels of grade 3–4 neutropenia and neutropenic sepsis than in control arms.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-sepsis",
+      "cohort": "p61-eb-dense",
+      "kind": "stated-comparison",
+      "endpoint": "Neutropenic sepsis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "All trials shortening the interval between cycles",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy"
+        },
+        {
+          "group": "Standard schedule"
+        }
+      ],
+      "direction": "lower",
+      "numbersIn": "Appendix pp 24–30",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "For the 2-weekly dose-dense chemotherapy schedules, primary prophylaxis with G-CSF was mandated in all trials, leading to lower levels of grade 3–4 neutropenia and neutropenic sepsis than in control arms.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-anaemia",
+      "cohort": "p61-eb",
+      "kind": "stated-comparison",
+      "endpoint": "Grade 3–4 anaemia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy"
+        },
+        {
+          "group": "Standard schedule"
+        }
+      ],
+      "direction": "higher in some trials",
+      "numbersIn": "Appendix pp 24–30",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "For the 2-weekly dose-dense chemotherapy schedules, primary prophylaxis with G-CSF was mandated in all trials, leading to lower levels of grade 3–4 neutropenia and neutropenic sepsis than in control arms. There were, however, higher levels of grade 3–4 anaemia in the dose-intense arms of some trials. There was no consistent difference in cardiotoxicity or other reported non-haematological toxicity between dose-intense and control arms.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-eb-cardiotoxicity",
+      "cohort": "p61-eb",
+      "kind": "stated-comparison",
+      "endpoint": "Cardiotoxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "EBCTCG individual participant meta-analysis of early breast cancer chemotherapy schedules",
+      "groups": [
+        {
+          "group": "Dose-intense chemotherapy"
+        },
+        {
+          "group": "Standard schedule"
+        }
+      ],
+      "direction": "no consistent difference",
+      "numbersIn": "Appendix pp 24–30",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6451189/",
+        "text": "For the 2-weekly dose-dense chemotherapy schedules, primary prophylaxis with G-CSF was mandated in all trials, leading to lower levels of grade 3–4 neutropenia and neutropenic sepsis than in control arms. There were, however, higher levels of grade 3–4 anaemia in the dose-intense arms of some trials. There was no consistent difference in cardiotoxicity or other reported non-haematological toxicity between dose-intense and control arms.",
+        "location": "Results"
+      }
+    }
+  ],
+  "35693874": [
+    {
+      "id": "p61-ke-two-rate",
+      "cohort": "p61-ke-two",
+      "kind": "incidence-rate",
+      "endpoint": "Persistent HPV 16/18 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "The incidence of persistent HPV 16/18 was 0.17/100 woman-years in the bivalent and nonavalent vaccine groups, compared to 6.83/100 woman-years in the meningococcal vaccine control group.",
+        "location": "Results"
+      },
+      "analysis": "primary",
+      "perPersonYears": 100,
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "events": 1,
+          "personYears": 596.27,
+          "rate": 0.17,
+          "confidenceInterval": {
+            "lower": 0,
+            "upper": 0.93,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Bivalent HPV vaccine",
+          "events": 1,
+          "personYears": 589.38,
+          "rate": 0.17,
+          "confidenceInterval": {
+            "lower": 0,
+            "upper": 0.95,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "events": 36,
+          "personYears": 527.35,
+          "rate": 6.83,
+          "confidenceInterval": {
+            "lower": 4.78,
+            "upper": 9.45,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Nonavalent HPV 758 496 1 596.27 0.17 0.00 0.93 Nonavalent v. Meningococcal 97.5% (81.7%, 99.7%) <.0001 Bivalent HPV 760 489 1 589.38 0.17 0.00 0.95 Bivalent v. Meningococcal 97.5% (81.6%, 99.7%) <.0001 Meningococcal 757 473 36 527.35 6.83 4.78 9.45",
+        "location": "Table 2a"
+      }
+    },
+    {
+      "id": "p61-ke-two-observed",
+      "cohort": "p61-ke-two",
+      "kind": "observed-proportion",
+      "endpoint": "Persistent HPV 16/18 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Primary cohort by month eighteen, enrolled eligible participants including those without follow-up",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "numerator": 1,
+          "denominator": 496
+        },
+        {
+          "group": "Bivalent HPV vaccine",
+          "numerator": 1,
+          "denominator": 489
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "numerator": 36,
+          "denominator": 473
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Nonavalent HPV 758 496 1 596.27 0.17 0.00 0.93 Nonavalent v. Meningococcal 97.5% (81.7%, 99.7%) <.0001 Bivalent HPV 760 489 1 589.38 0.17 0.00 0.95 Bivalent v. Meningococcal 97.5% (81.6%, 99.7%) <.0001 Meningococcal 757 473 36 527.35 6.83 4.78 9.45",
+        "location": "Table 2a"
+      }
+    },
+    {
+      "id": "p61-ke-seven-rate",
+      "cohort": "p61-ke-seven",
+      "kind": "incidence-rate",
+      "endpoint": "Persistent HPV 16/18/31/33/45/52/58 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for all seven oncogenic vaccine types at the corresponding antibody and DNA assessments, excluding the bivalent arm",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "The incidence of persistent HPV 16/18/31/33/45/52/58 was 1.03/100 woman-years in the nonavalent vaccine group compared to 9.42/100 woman-years in the meningococcal group.",
+        "location": "Results"
+      },
+      "analysis": "primary",
+      "perPersonYears": 100,
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "events": 4,
+          "personYears": 389.18,
+          "rate": 1.03,
+          "confidenceInterval": {
+            "lower": 0.28,
+            "upper": 2.63,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "events": 29,
+          "personYears": 307.81,
+          "rate": 9.42,
+          "confidenceInterval": {
+            "lower": 6.31,
+            "upper": 13.53,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Nonavalent HPV 758 325 4 389.18 1.03 0.28 2.63 Nonavalent v. Meningococcal 88.9% (68.5%, 96.1%) <.0001 Meningococcal 757 290 29 307.81 9.42 6.31 13.53",
+        "location": "Table 2b"
+      }
+    },
+    {
+      "id": "p61-ke-seven-observed",
+      "cohort": "p61-ke-seven",
+      "kind": "observed-proportion",
+      "endpoint": "Persistent HPV 16/18/31/33/45/52/58 infection",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for all seven oncogenic vaccine types at the corresponding antibody and DNA assessments, excluding the bivalent arm",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Primary cohort by month eighteen, enrolled eligible participants including those without follow-up",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "numerator": 4,
+          "denominator": 325
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "numerator": 29,
+          "denominator": 290
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Nonavalent HPV 758 325 4 389.18 1.03 0.28 2.63 Nonavalent v. Meningococcal 88.9% (68.5%, 96.1%) <.0001 Meningococcal 757 290 29 307.81 9.42 6.31 13.53",
+        "location": "Table 2b"
+      }
+    },
+    {
+      "id": "p61-ke-nona-ve",
+      "cohort": "p61-ke-two",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "The primary trial endpoint was incident persistent cervical HPV infection among participants who tested HPV DNA negative (external genital and cervical swabs) at enrollment and month three (self-collected vaginal swab) and HPV antibody negative at enrollment (the modified intent-to-treat (mITT) cohort). For inclusion in the HPV 16/18 mITT cohort, participants were HPV 16/18 naïve.",
+        "location": "Methods"
+      },
+      "assessment": "Vaccine efficacy relative to meningococcal vaccination by month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 97.5,
+          "confidenceInterval": {
+            "lower": 81.7,
+            "upper": 99.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Site-stratified log-rank"
+      },
+      "sourceConflict": {
+        "text": "Bivalent Vaccine Efficacy (VE) was 97.5% (95% CI 81.7-99.7%, p=<0.0001) and nonavalent VE was 97.5% (95% CI 81.6-99.7%, p=<0.0001) (Figure 2a).",
+        "location": "Results",
+        "note": "The prose reverses the two lower limits. Table 2a agrees with the abstract."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Nonavalent HPV 758 496 1 596.27 0.17 0.00 0.93 Nonavalent v. Meningococcal 97.5% (81.7%, 99.7%) <.0001",
+        "location": "Table 2a"
+      }
+    },
+    {
+      "id": "p61-ke-nona-extended",
+      "cohort": "p61-ke-two-extended",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE extended sensitivity cohort, also DNA negative at month six",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-six visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Extended sensitivity analysis using follow-up from month six including visits beyond month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 100
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "HPV 16/18 incidence was 0 per 100 women-years in the nonavalent and bivalent vaccine groups and 3.9 per 100 women years in the meningococcal control group; nonavalent VE was 100% (p<0.0001) and bivalent VE was 100% (p<0.0001) (Table S9).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-nona-swab",
+      "cohort": "p61-ke-two",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Vaccine efficacy relative to meningococcal vaccination by month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 97.3,
+          "confidenceInterval": {
+            "lower": 80,
+            "upper": 99.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "In post-hoc analysis, using only provider collected endpoint cervical swabs and excluding self-collected vaginal swabs, the results for the primary analysis were not different: the VE was 97.3% (95% CI 80.0-99.6 %) for each of the bivalent and nonavalent vaccines in the HPV 16/18 mITT cohort. Nonavalent vaccine efficacy was 91.4% (95% CI 71.8-97.4%) in the HPV 16/18/31/33/45/52/58 mITT cohort (Tables S11-12).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-nona-absolute",
+      "cohort": "p61-ke-two",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Cumulative incidence at study month eighteen after enrolment, with time at risk starting at the month-three swab",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Kaplan-Meier cumulative incidence at month eighteen, measured from the month-three visit",
+      "analysis": "post-hoc",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "percent": 0.2,
+          "confidenceInterval": {
+            "lower": 0,
+            "upper": 0.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 7.9,
+          "confidenceInterval": {
+            "lower": 5.4,
+            "upper": 10.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -7.7,
+        "confidenceInterval": {
+          "lower": -10.4,
+          "upper": -5,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "In post-hoc analysis, the absolute reduction in the HPV 16/18 mITT cohort for cumulative incident persistent HPV 16/18 infection was −7.7% (95% CI −10.4 – −5.0%) for both the bivalent and nonavalent vaccines; an absolute incidence of 0.2% (95% CI 0.0 – 0.6%) in the bivalent and nonavalent vaccine groups compared to 7.9% (95% CI 5.4 – 10.4%) in the meningococcal group.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-bi-ve",
+      "cohort": "p61-ke-two",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "The primary trial endpoint was incident persistent cervical HPV infection among participants who tested HPV DNA negative (external genital and cervical swabs) at enrollment and month three (self-collected vaginal swab) and HPV antibody negative at enrollment (the modified intent-to-treat (mITT) cohort). For inclusion in the HPV 16/18 mITT cohort, participants were HPV 16/18 naïve.",
+        "location": "Methods"
+      },
+      "assessment": "Vaccine efficacy relative to meningococcal vaccination by month eighteen",
+      "groups": [
+        {
+          "group": "Bivalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 97.5,
+          "confidenceInterval": {
+            "lower": 81.6,
+            "upper": 99.7,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Site-stratified log-rank"
+      },
+      "sourceConflict": {
+        "text": "Bivalent Vaccine Efficacy (VE) was 97.5% (95% CI 81.7-99.7%, p=<0.0001) and nonavalent VE was 97.5% (95% CI 81.6-99.7%, p=<0.0001) (Figure 2a).",
+        "location": "Results",
+        "note": "The prose reverses the two lower limits. Table 2a agrees with the abstract."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Bivalent HPV 760 489 1 589.38 0.17 0.00 0.95 Bivalent v. Meningococcal 97.5% (81.6%, 99.7%) <.0001",
+        "location": "Table 2a"
+      }
+    },
+    {
+      "id": "p61-ke-bi-extended",
+      "cohort": "p61-ke-two-extended",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE extended sensitivity cohort, also DNA negative at month six",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-six visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Extended sensitivity analysis using follow-up from month six including visits beyond month eighteen",
+      "groups": [
+        {
+          "group": "Bivalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 100
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "HPV 16/18 incidence was 0 per 100 women-years in the nonavalent and bivalent vaccine groups and 3.9 per 100 women years in the meningococcal control group; nonavalent VE was 100% (p<0.0001) and bivalent VE was 100% (p<0.0001) (Table S9).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-bi-swab",
+      "cohort": "p61-ke-two",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Vaccine efficacy relative to meningococcal vaccination by month eighteen",
+      "groups": [
+        {
+          "group": "Bivalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 97.3,
+          "confidenceInterval": {
+            "lower": 80,
+            "upper": 99.6,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "In post-hoc analysis, using only provider collected endpoint cervical swabs and excluding self-collected vaginal swabs, the results for the primary analysis were not different: the VE was 97.3% (95% CI 80.0-99.6 %) for each of the bivalent and nonavalent vaccines in the HPV 16/18 mITT cohort. Nonavalent vaccine efficacy was 91.4% (95% CI 71.8-97.4%) in the HPV 16/18/31/33/45/52/58 mITT cohort (Tables S11-12).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-bi-absolute",
+      "cohort": "p61-ke-two",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for HPV 16/18 antibodies at enrolment and DNA at enrolment and month three",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Cumulative incidence at study month eighteen after enrolment, with time at risk starting at the month-three swab",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Kaplan-Meier cumulative incidence at month eighteen, measured from the month-three visit",
+      "analysis": "post-hoc",
+      "groups": [
+        {
+          "group": "Bivalent HPV vaccine",
+          "percent": 0.2,
+          "confidenceInterval": {
+            "lower": 0,
+            "upper": 0.6,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 7.9,
+          "confidenceInterval": {
+            "lower": 5.4,
+            "upper": 10.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -7.7,
+        "confidenceInterval": {
+          "lower": -10.4,
+          "upper": -5,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "In post-hoc analysis, the absolute reduction in the HPV 16/18 mITT cohort for cumulative incident persistent HPV 16/18 infection was −7.7% (95% CI −10.4 – −5.0%) for both the bivalent and nonavalent vaccines; an absolute incidence of 0.2% (95% CI 0.0 – 0.6%) in the bivalent and nonavalent vaccine groups compared to 7.9% (95% CI 5.4 – 10.4%) in the meningococcal group.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-seven-ve",
+      "cohort": "p61-ke-seven",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18/31/33/45/52/58 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for all seven oncogenic vaccine types at the corresponding antibody and DNA assessments, excluding the bivalent arm",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Vaccine efficacy relative to meningococcal vaccination by month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 88.9,
+          "confidenceInterval": {
+            "lower": 68.5,
+            "upper": 96.1,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Site-stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Nonavalent HPV 758 325 4 389.18 1.03 0.28 2.63 Nonavalent v. Meningococcal 88.9% (68.5%, 96.1%) <.0001",
+        "location": "Table 2b"
+      }
+    },
+    {
+      "id": "p61-ke-seven-extended",
+      "cohort": "p61-ke-seven-extended",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18/31/33/45/52/58 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE extended sensitivity cohort, also DNA negative at month six",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-six visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Extended sensitivity analysis using follow-up from month six including visits beyond month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 95,
+          "confidenceInterval": {
+            "lower": 62.1,
+            "upper": 99.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "In the extended sensitivity analysis, there were a total of 15 incident persistent infections in the HPV 16/18/31/33/45/52/58 mITT cohort: one among participants assigned to the nonavalent group and 14 among those assigned to the meningococcal group; nonavalent VE was 95.0% (95% CI 62.1-99.4%, p=<0.0001) (Table S10).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-seven-swab",
+      "cohort": "p61-ke-seven",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18/31/33/45/52/58 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for all seven oncogenic vaccine types at the corresponding antibody and DNA assessments, excluding the bivalent arm",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Time from the month-three visit to incident persistent infection with the same vaccine type on consecutive samples at least four months apart",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Vaccine efficacy relative to meningococcal vaccination by month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine versus Meningococcal vaccine",
+          "percent": 91.4,
+          "confidenceInterval": {
+            "lower": 71.8,
+            "upper": 97.4,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "In post-hoc analysis, using only provider collected endpoint cervical swabs and excluding self-collected vaginal swabs, the results for the primary analysis were not different: the VE was 97.3% (95% CI 80.0-99.6 %) for each of the bivalent and nonavalent vaccines in the HPV 16/18 mITT cohort. Nonavalent vaccine efficacy was 91.4% (95% CI 71.8-97.4%) in the HPV 16/18/31/33/45/52/58 mITT cohort (Tables S11-12).",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-seven-absolute",
+      "cohort": "p61-ke-seven",
+      "kind": "reported-percentage",
+      "endpoint": "Persistent HPV 16/18/31/33/45/52/58 infection (vaccine efficacy)",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE, negative for all seven oncogenic vaccine types at the corresponding antibody and DNA assessments, excluding the bivalent arm",
+      "analysisSet": "modified-intention-to-treat",
+      "timeOrigin": "sample-collection",
+      "endpointDefinition": "Cumulative incidence at study month eighteen after enrolment, with time at risk starting at the month-three swab",
+      "context": {
+        "text": "Follow-up was calculated as days since the month three visit for the primary analysis, and days since month six for the extended sensitivity analysis. Participants who did not reach the efficacy endpoints were censored at the time of the last negative test at or before the month 18 visit.",
+        "location": "Statistical analysis"
+      },
+      "assessment": "Kaplan-Meier cumulative incidence at month eighteen, measured from the month-three visit",
+      "analysis": "post-hoc",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "percent": 1.3,
+          "confidenceInterval": {
+            "lower": 0,
+            "upper": 2.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 10.6,
+          "confidenceInterval": {
+            "lower": 6.9,
+            "upper": 14.2,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": -9.3,
+        "confidenceInterval": {
+          "lower": -13.6,
+          "upper": -5.1,
+          "levelPercent": 95
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "For the HPV 16/18/31/33/45/52/58 mITT cohort, the absolute reduction in persistent HPV 16/18/31/33/45/52/58 infection was −9.3% (95% CI −13.6 – −5.1%) for the nonavalent vaccine; an absolute incidence of 1.3% (95% CI 0.0 – 2.5%) in the nonavalent vaccine group compared to 10.6% (95% CI 6.9 – 14.2%) in the meningococcal group.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-sae-any",
+      "cohort": "p61-ke",
+      "kind": "reported-percentage",
+      "endpoint": "Participants with any serious adverse event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE in Kenya, all randomised participants aged 15 to 20 years",
+      "analysisSet": "safety",
+      "assessment": "Through month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "percent": 4.5,
+          "numerator": 34,
+          "denominator": 758
+        },
+        {
+          "group": "Bivalent HPV vaccine",
+          "percent": 5.1,
+          "numerator": 39,
+          "denominator": 760
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 5.2,
+          "numerator": 39,
+          "denominator": 757
+        }
+      ],
+      "context": {
+        "text": "Enrolled, n 758 760 757 2275",
+        "location": "Table 3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Any SAE, n(%) 34 (4.5%) 39 (5.1%) 39 (5.2%) 112 (4.9%)",
+        "location": "Table 3"
+      }
+    },
+    {
+      "id": "p61-ke-sae-pregnancy",
+      "cohort": "p61-ke",
+      "kind": "reported-percentage",
+      "endpoint": "Participants with a serious pregnancy-related event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE in Kenya, all randomised participants aged 15 to 20 years",
+      "analysisSet": "safety",
+      "assessment": "Through month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "percent": 3.2,
+          "numerator": 24,
+          "denominator": 758
+        },
+        {
+          "group": "Bivalent HPV vaccine",
+          "percent": 2.5,
+          "numerator": 19,
+          "denominator": 760
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 1.8,
+          "numerator": 14,
+          "denominator": 757
+        }
+      ],
+      "context": {
+        "text": "Enrolled, n 758 760 757 2275",
+        "location": "Table 3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Any pregnancy related, n (%) 24 (3.2%) 19 (2.5%) 14 (1.8%) 57 (2.5%)",
+        "location": "Table 3"
+      }
+    },
+    {
+      "id": "p61-ke-sae-infection",
+      "cohort": "p61-ke",
+      "kind": "reported-percentage",
+      "endpoint": "Participants with serious infection or inflammation",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE in Kenya, all randomised participants aged 15 to 20 years",
+      "analysisSet": "safety",
+      "assessment": "Through month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "percent": 1.2,
+          "numerator": 9,
+          "denominator": 758
+        },
+        {
+          "group": "Bivalent HPV vaccine",
+          "percent": 2.1,
+          "numerator": 16,
+          "denominator": 760
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 2.8,
+          "numerator": 21,
+          "denominator": 757
+        }
+      ],
+      "context": {
+        "text": "Enrolled, n 758 760 757 2275",
+        "location": "Table 3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Any infection/inflammation, n (%) 9 (1.2%) 16 (2.1%) 21 (2.8%) 46 (2.0%)",
+        "location": "Table 3"
+      }
+    },
+    {
+      "id": "p61-ke-sae-injury",
+      "cohort": "p61-ke",
+      "kind": "reported-percentage",
+      "endpoint": "Participants with serious injury",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE in Kenya, all randomised participants aged 15 to 20 years",
+      "analysisSet": "safety",
+      "assessment": "Through month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 758
+        },
+        {
+          "group": "Bivalent HPV vaccine",
+          "percent": 0.4,
+          "numerator": 3,
+          "denominator": 760
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 0.5,
+          "numerator": 4,
+          "denominator": 757
+        }
+      ],
+      "context": {
+        "text": "Enrolled, n 758 760 757 2275",
+        "location": "Table 3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Any injury, n (%) 0 (0.0%) 3 (0.4%) 4 (0.5%) 7 (0.3%)",
+        "location": "Table 3"
+      }
+    },
+    {
+      "id": "p61-ke-sae-mental",
+      "cohort": "p61-ke",
+      "kind": "reported-percentage",
+      "endpoint": "Participants with a serious mental health event",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "population": "KEN SHE in Kenya, all randomised participants aged 15 to 20 years",
+      "analysisSet": "safety",
+      "assessment": "Through month eighteen",
+      "groups": [
+        {
+          "group": "Nonavalent HPV vaccine",
+          "percent": 0.3,
+          "numerator": 2,
+          "denominator": 758
+        },
+        {
+          "group": "Bivalent HPV vaccine",
+          "percent": 0.1,
+          "numerator": 1,
+          "denominator": 760
+        },
+        {
+          "group": "Meningococcal vaccine",
+          "percent": 0.3,
+          "numerator": 2,
+          "denominator": 757
+        }
+      ],
+      "context": {
+        "text": "Enrolled, n 758 760 757 2275",
+        "location": "Table 3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Any mental health, n (%) 2 (0.3%) 1 (0.1%) 2 (0.3%) 5 (0.2%)",
+        "location": "Table 3"
+      }
+    },
+    {
+      "id": "p61-ke-social",
+      "cohort": "p61-ke",
+      "kind": "reported-percentage",
+      "endpoint": "Social harms associated with study participation",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "KEN SHE in Kenya, all randomised participants aged 15 to 20 years",
+      "assessment": "During trial participation",
+      "groups": [
+        {
+          "group": "All trial participants",
+          "percent": 0.09,
+          "numerator": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "Social harms were reported by 0.09% of participants (n=2) and included lack of social support from friends and family for trial participation.",
+        "location": "Results"
+      }
+    },
+    {
+      "id": "p61-ke-death",
+      "cohort": "p61-ke",
+      "kind": "observed-proportion",
+      "endpoint": "All-cause mortality during the trial",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "population": "KEN SHE in Kenya, all randomised participants aged 15 to 20 years",
+      "analysisSet": "safety",
+      "assessment": "During the reported study period",
+      "context": {
+        "text": "Between December 20th, 2018, and November 15th, 2019, 3,090 participants were screened for study eligibility and 2,275 (74%) were enrolled.",
+        "location": "Results"
+      },
+      "maturity": {
+        "eventsObserved": 1,
+        "note": "One death reported across the trial arms"
+      },
+      "groups": [
+        {
+          "group": "All enrolled participants",
+          "numerator": 1,
+          "denominator": 2275
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9172784/",
+        "text": "There was one death in the study as a result of a septic abortion and systemic sepsis. SAEs were assessed as not related to the study vaccines.",
+        "location": "Results"
+      }
+    }
+  ]
+}

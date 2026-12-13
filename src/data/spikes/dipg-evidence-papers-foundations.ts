@@ -8,7 +8,7 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  * of the deep dive.
  *
  * Every record was resolved on Europe PMC and carries that record's title, author string, journal, year, DOI and
- * PubMed id. The two registry reports by Veldhuijzen van Zanten and Baugh were checked against the full text.
+ * PubMed id. The two registry reports by Veldhuijzen van Zanten and Baugh and the Broniscer autopsy study were checked against the full text.
  * Other records draw on the indexed abstracts where available. Two papers (Castel 2020 and Cooney
  * 2017) have no indexed abstract and carry no figures.
  */
@@ -700,24 +700,30 @@ export const dipgFoundationPapers: PaperInput[] = [
   p({ id: "paper-broniscer-tissue-collection-autopsy-dipg-cancer-2010",
     name: "Prospective collection of tissue samples at autopsy in children with diffuse intrinsic pontine glioma",
     aka: ["Broniscer 2010"],
-    tldr: "A study across 29 US centres showed that tumour tissue donated at autopsy by children with diffuse intrinsic pontine glioma was good enough for genetic research: usable DNA came from every sample. At the coordinating hospital about 40 per cent of parents consented.",
-    summary: "A prospective, multicentre study of whether tissue can be collected at autopsy from children with diffuse intrinsic pontine glioma and whether it is suitable for molecular analysis. Tumour tissue was collected at diagnosis where a biopsy was clinically indicated, or at autopsy, together with normal brain tissue at autopsy. The integrity of DNA and RNA was evaluated in all samples. Feasibility was assessed for patients treated at a single coordinating institution over 43 months.\n\nTumour samples were collected at diagnosis in 3 cases and at autopsy in 38, at 29 centres across the United States; in 2 cases samples came from both. The median interval from death to autopsy was 7.7 hours. DNA and RNA with minimal or partial degradation, suitable for genome-wide analysis, were obtained from 100 per cent and 63 per cent of tumour samples respectively. At the coordinating institution approximately 40 per cent of parents consented to autopsy and 40 per cent declined. Twelve autopsies were performed on patients who had not been treated at the coordinating centre.",
+    tldr: "Across 29 US centres, tumour tissue donated at autopsy by families of children with diffuse intrinsic pontine glioma yielded DNA suitable for genetic research in every case. At the coordinating hospital, 21 of 53 families agreed to an autopsy, 21 declined and 11 were never asked.",
+    summary: "The researchers asked whether families and hospitals could arrange tissue donation after a child died and whether the tissue could be used for research. They collected tumour tissue from 38 children at autopsy. Three children had tissue collected at diagnosis, two of whom also had tissue collected at autopsy. The researchers assessed tissue quality using only the autopsy samples.\n\nThe median time from death to autopsy was 7.7 hours. All tumour samples yielded DNA suitable for the genetic analysis. RNA, which helps researchers study which genes are active, was suitable in 63 per cent of tumour samples and 79 per cent of the available normal brain samples.\n\nThe researchers also reviewed all 53 deaths after disease progression at the coordinating hospital over 43 months. They counted families who were never asked separately from those who declined. During that period, 12 other children whose families donated tissue had received treatment elsewhere.",
     journal: "Cancer", year: 2010, doi: "10.1002/cncr.25405", pmid: "20589749",
-    authors: "Broniscer A, Baker JN, Baker SJ, Chi SN, Geyer JR, Morris EB, Gajjar A", paperType: "observational",
+    authors: "Broniscer A, Baker JN, Baker SJ, Chi SN, Geyer JR, Morris EB, Gajjar A", paperType: "observational", studyRole: "primary-report",
+    cohorts: [
+      { name: "Tissue at diagnosis", role: "study-cohort", n: 3, unit: "patients", description: "Two children also contributed tissue at autopsy." },
+      { name: "Tumour tissue at autopsy", role: "study-cohort", n: 38, unit: "specimens", subgroups: [{ label: "Before study activation", n: 5 }, { label: "During the study", n: 33 }] },
+      { name: "Normal brain tissue available at autopsy", role: "study-cohort", n: 33, unit: "specimens", description: "Normal tissue available from a subset of the autopsies." },
+      { name: "Autopsies during the study", role: "study-cohort", n: 33, unit: "patients", period: "June 2006 to January 2010", subgroups: [{ label: "Treated at the coordinating hospital", n: 21 }, { label: "Treated elsewhere", n: 12 }] },
+      { name: "Deaths after progression at the coordinating hospital", role: "study-cohort", n: 53, unit: "patients", subgroups: [{ label: "Brain-only autopsy performed", n: 21 }, { label: "Parents declined", n: 21 }, { label: "Permission not sought", n: 11 }] },
+    ],
     findings: [
-      "Tumour samples were collected at diagnosis (3) or at autopsy (38) at 29 centres across the United States; in 2 cases samples were obtained at both.",
-      "The median interval from death to autopsy was 7.7 hours.",
-      "DNA and RNA with minimal or partial degradation, suitable for genome-wide analysis, were obtained from 100 per cent and 63 per cent of tumour samples respectively.",
-      "At the coordinating institution approximately 40 per cent of parents consented to autopsy and 40 per cent declined.",
-      "12 autopsies were performed on patients who did not receive therapy at the coordinating centre.",
+      "Of the 38 autopsies, 5 took place before the study opened and 33 during the study. Normal brain tissue was available from 33 autopsies.",
+      "DNA showed minimal degradation in 33 of 38 tumour samples. All yielded usable DNA, including those with partial degradation.",
+      "Of the 38 tumour samples, 13 had RNA with minimal degradation and 11 had partly degraded RNA that the researchers judged usable for studying gene activity.",
+      "RNA showed minimal degradation in 70 per cent of autopsies within five hours of death and 21 per cent of those later. The researchers also recovered high-quality RNA more than 17 hours after death.",
+      "At the coordinating hospital, 21 of 53 families agreed to autopsy and 21 declined. In the other 11 cases, the doctor chose not to ask in 6, the team had lost contact during follow-up in 2 and could not reach the parents in 3.",
     ],
-    whatItMeans: "Much of what is known about this tumour's biology comes from tissue that families chose to donate after their child's death. This study showed that such donation can be organised across many hospitals and yields material that research can use.",
+    whatItMeans: "The study showed that families who wished to donate tissue could do so across many hospitals. The range of times at which useful samples were collected means the study cannot give families a fixed deadline.",
     caveats: [
-      "The consent figures are approximate and come from one institution.",
-      "The abstract does not account for the remaining parents beyond those who consented or declined.",
-      "Read from the indexed abstract only.",
+      "The consent figures come from one hospital. The denominator includes families who were never asked. The researchers did not ask why families declined.",
+      "The paper gives no group sizes for the comparison at five hours. The statistical test assessed the association with time to autopsy.",
     ],
-    links: [doi("10.1002/cncr.25405", "Cancer 2010"), pubmed("20589749"), epmc("20589749")],
+    links: [doi("10.1002/cncr.25405", "Cancer 2010"), pubmed("20589749"), epmc("20589749"), { label: "Full text at PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2989604/" }],
     cancers: [CX.dipg], journals: ["cancer-wiley"] }),
 
   p({ id: "paper-angelini-post-mortem-examinations-dipg-j-neurooncol-2011",

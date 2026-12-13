@@ -6,7 +6,7 @@ import { CX, asOf, doi, epmc, pubmed } from "./dipg-evidence-shared";
  * diffuse midline glioma (cell therapies, re-irradiation, targeted and repurposed drugs, delivery methods, vaccines,
  * protocols and the dordaviprone approval papers). Facet C of the deep dive.
  *
- * Every title, author string, journal, year, DOI, PubMed id and figure here was copied from the raw Europe PMC
+ * The Ronsley analysis also draws on the full text. The original metadata and figures came from the raw Europe PMC
  * record for that paper, read as text on 30 November 2026. Nothing was added from memory. Where the indexed
  * abstract was visibly cut (Europe PMC drops text after a "less than" sign in several of these records), the
  * affected sentence was left out and the record's caveats say so.
@@ -42,23 +42,30 @@ export const dipgTrialPapersB: PaperInput[] = [
   p({ id: "paper-ronsley-tumour-inflammation-neurotoxicity-b7-h3-car-t-neurooncol-pract-2026",
     name: "Tumor inflammation-associated neurotoxicity in children with diffuse intrinsic pontine glioma receiving B7-H3-targeting CAR T cells on BrainChild-03",
     aka: ["Ronsley 2026", "BrainChild-03 neurotoxicity analysis"],
-    tldr: "A look back at 21 patients with diffuse intrinsic pontine glioma treated with engineered immune cells in the BrainChild-03 trial found that 16 had a defined pattern of brain inflammation side effects at least once. Most episodes were low grade and passed.",
-    summary: "When CAR T cells (engineered immune cells) are delivered directly to the brain, the inflammation they cause around the tumour can produce neurological side effects. This pattern was recently given a definition, tumour inflammation-associated neurotoxicity. This study applied those criteria in retrospect to patients with diffuse intrinsic pontine glioma or pontine diffuse midline glioma who received B7-H3-targeting CAR T cells into the ventricles of the brain in the BrainChild-03 trial. Neurological symptoms, headache, fever, hydrocephalus (a build-up of fluid in the brain) and inflammatory markers were taken from case reports and medical records. Events were classed as type 1 (mechanical damage, such as pressure from swelling) or type 2 (a disturbance in how nerve cells function).\n\nAmong 21 patients aged 2 to 22 who received at least one infusion, 16 (76 per cent) met the criteria at least once. The neurotoxicity occurred in 49 of 152 infusions (32 per cent): 34 events were grade 1, 14 were grade 2 and one was grade 3. Common presentations were headache with fever (51 per cent) and neurological changes with headache (31 per cent). In most patients the two types could not be told apart; one patient needed a procedure to drain cerebrospinal fluid (type 1) and 13 had a worsening of deficits they already had (type 2).",
+    tldr: "In the BrainChild-03 trial, 16 of 21 patients with pontine glioma had symptoms that met criteria for brain inflammation after treatment with engineered immune cells. Most episodes were mild. Symptoms returned in 7 of the 11 affected patients who continued infusions after the first eight weeks.",
+    summary: "Researchers looked back at records from arm C of BrainChild-03. Patients with diffuse intrinsic pontine glioma or diffuse midline glioma of the pons received CAR T cells, immune cells engineered to recognise B7-H3, into the fluid spaces of the brain. The researchers looked for a pattern called tumour inflammation-associated neurotoxicity. It can include headache with fever, or new or worsening neurological symptoms.\n\nThe team checked for side effects twice a week for eight weeks, then before and after later infusions. The review covered up to ten months of infusions per patient. Among 21 patients aged 2 to 22, 16 met the criteria at least once. All 16 first met them in the first eight weeks. Symptoms met the criteria after 49 of the 152 infusions reviewed.\n\nThe median time from symptom onset to resolution was under 24 hours. The researchers measured headache separately, starting the clock at infusion. New or worsening headaches resolved a median of two days after infusion.",
     journal: "Neuro-Oncology Practice", year: 2026, doi: "10.1093/nop/npaf080", pmid: "41798119",
-    authors: "Ronsley R, Choe M, Wright J, et al.", paperType: "observational", participants: 21,
+    authors: "Ronsley R, Choe M, Wright J, et al.", paperType: "observational", participants: 21, studyRole: "secondary-analysis",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT04185038", relation: "parent-trial", statedIn: "multiple", url: "https://clinicaltrials.gov/study/NCT04185038" }],
+    cohorts: [
+      { name: "Treated patients in arm C", role: "reanalysis", from: "BrainChild-03", n: 21, unit: "patients", description: "The review covered 152 infusions, up to ten months per patient.", subgroups: [{ label: "Four doses during the first eight weeks", n: 16 }, { label: "Three doses", n: 1 }, { label: "Two doses", n: 1 }, { label: "One dose", n: 3 }] },
+      { name: "Patients meeting neurotoxicity criteria", role: "reanalysis", from: "BrainChild-03 arm C", n: 16, unit: "patients", subgroups: [{ label: "Further infusions after the first eight weeks", n: 11 }, { label: "No further infusions", n: 5 }] },
+      { name: "Patients assessed for recurrence after the first eight weeks", role: "reanalysis", from: "BrainChild-03 arm C", n: 11, unit: "patients", description: "Patients with an early episode who received further infusions." },
+    ],
     findings: [
-      "Among 21 patients aged 2 to 22 who received at least one infusion, 16 (76 per cent) met the criteria for tumour inflammation-associated neurotoxicity at least once.",
-      "The neurotoxicity occurred in 49 of 152 infusions (32 per cent): 34 events were grade 1, 14 were grade 2 and one was grade 3.",
-      "Common presentations were headache with fever (51 per cent) and neurological changes with headache (31 per cent).",
-      "One patient required diversion of cerebrospinal fluid (type 1) and 13 had worsening of pre-existing deficits (type 2); in most patients the type could not be defined.",
+      "The review found neurotoxicity in 16 of 21 patients (76 per cent) and after 49 of 152 infusions (32 per cent). Of the 49 episodes, 34 were grade 1, 14 were grade 2 and one was grade 3.",
+      "The researchers grouped 25 of 49 episodes as headache with fever and 15 as neurological changes with headache. Six involved all three symptoms and three involved neurological changes without fever.",
+      "One patient needed a procedure to drain fluid from around the brain. Existing neurological symptoms worsened in 13 episodes.",
+      "Seven of the 16 affected patients received dexamethasone, five for headache and two for worsening neurological symptoms.",
+      "Five affected patients received no further infusions after the first eight weeks. Of the 11 who continued, 7 had another episode.",
     ],
-    whatItMeans: "Families considering a trial of immune cells delivered into the brain can expect that headache, fever and a temporary worsening of existing symptoms after an infusion are common, and that in this group they were mostly mild and passed. The authors conclude that the neurotoxicity was common but mostly low grade and transient.",
+    whatItMeans: "The chance of having symptoms at least once during repeated treatment is a different question from how often symptoms followed an individual infusion. In this small group symptoms usually passed quickly, but some patients needed hospital care and symptoms could return.",
     caveats: [
-      "A retrospective analysis of 21 patients in one trial, applying criteria that were defined after the patients were treated.",
-      "The abstract gives the median time for symptoms to resolve as under 24 hours; how each episode was treated is not described in it.",
-      "This abstract counts 152 infusions; the main trial report counts 253 doses in 21 treated patients. The abstract does not explain the difference.",
+      "The researchers applied the criteria retrospectively. Brain scans rarely coincided with symptoms, so the team could seldom distinguish increased pressure from other causes. The supplementary grading table was unavailable for this review.",
+      "The full text counts 13 episodes of worsening symptoms. The abstract can be read as counting patients. Several episodes could involve the same patient.",
+      "The review counts 152 infusions over at most ten months per patient. The main trial report counts 253 doses overall. The recurrence figure applies only to those who continued treatment.",
     ],
-    links: [doi("10.1093/nop/npaf080", "Neuro-Oncology Practice 2026"), pubmed("41798119"), epmc("41798119")],
+    links: [doi("10.1093/nop/npaf080", "Neuro-Oncology Practice 2026"), pubmed("41798119"), epmc("41798119"), { label: "Full text at PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12965641/" }],
     cancers: [CX.dipg], technologies: ["car-t", "glioma-car-t"], trials: ["brainchild-03"] }),
 
   p({ id: "paper-lin-gd2-car-t-interleukin-7-receptor-cns-tumours-jco-2024",

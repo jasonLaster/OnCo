@@ -6,10 +6,22 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 13 December 2026
+- Rare disease pages: ring 2, 247 rare tumours and growths; a drug's class is searchable
+- chore: draft change proposals that need review (#576)
+- chore: EU regional rows read from the EMA register pages (#575)
+
 ### 12 December 2026
-- Rare disease pages: the rest of the cancer-connected batch, 78 pages
+- Search: a drug's class is searchable, so a question about menin inhibitors finds the menin inhibitors
+- Ring 2 gates: a one-letter word tells two names apart (B-cell and T-cell ALL), the nail pattern no longer fires inside hobnail, and the Wikipedia gauge counts the rare-disease terms
+- Rare disease pages: ring 2, 247 rare tumours and growths from Orphanet, guidelines, reviews and FDA labels
+- Rare pipeline: never take a boxed-warning heading for a medicine's name
+- chore: draft change proposals that need review (#574)
+- chore: EU regional rows read from the EMA register pages (#573)
 
 ### 11 December 2026
+- Rare pipeline: ring 2 queued, commoner first; diseases with a curated cancer page are skipped, and nothing is paid for without three published sources
+- Rare disease pages: the rest of the cancer-connected batch, 78 pages
 - Rare disease pages: the rest of the cancer-connected batch, 78 pages from Orphanet, guidelines, reviews and FDA labels
 - Rare disease pages: hand-built NF1, systemic mastocytosis and VHL, and the first pages from the cancer-connected batch
 - Rare disease pages find a check-up schedule by their record as well as their address; VHL's belongs to its record

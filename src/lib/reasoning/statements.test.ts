@@ -425,7 +425,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
       "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
       "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
-      "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
+      "fda-lonsurf-label-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
       "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
       "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
     ];
@@ -438,6 +438,25 @@ describe("probe 10: the regulatory chain", () => {
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
+  });
+
+  it("separates the withdrawn EU thyroid application and US medullary indication from the retained US RET fusion label", () => {
+    const records = REGULATORY_RECORDS.filter(r => r.id.includes("-gavreto-"));
+    expect(replayRegulatoryAsOf(records, "2022-11-02", TODAY).transitions).toMatchObject([
+      { authority: "EMA", kind: "withdrawn", date: "2022-11-03", affectedClaims: ["thy-reg-eu-pralsetinib-withdrawn"] },
+      { authority: "FDA", kind: "withdrawn", date: "2023-07-20", affectedClaims: ["thy-reg-us-pralsetinib-mtc-withdrawn"] },
+      { authority: "FDA", kind: "published", date: "2026-11-19", to: "active-label", affectedClaims: ["thy-reg-us-pralsetinib-fusion"] },
+    ]);
+    const fusion = statementsOfRecord(registry, byId.get("fda-gavreto-label-2026-11-19")!);
+    expect(fusion.some(s => s.text.includes("RET fusion-positive thyroid cancer") && s.text.includes("accelerated approval"))).toBe(true);
+  });
+
+  it("keeps the high-risk GTN indication for etoposide phosphate on the EU referral alone", () => {
+    const eu = byId.get("ema-etopophos-referral-2017-06-26")!;
+    const us = byId.get("fda-etopophos-label-2026-07-31")!;
+    expect(derivedImpact(registry, eu).claims).toEqual(["gtn-reg-eu-etoposide-phosphate"]);
+    expect(derivedImpact(registry, us).claims.filter(c => c.startsWith("gtn-"))).toEqual(["gtn-reg-us-etoposide-phosphate"]);
+    expect(statementsOfRecord(registry, eu).some(s => s.text.includes("first line and second line therapy") && s.text.includes("high risk gestational trophoblastic neoplasia in adults"))).toBe(true);
   });
 
   it("keeps the withdrawn EU paclitaxel product separate from the US label quoted on the Kaposi card", () => {
@@ -457,6 +476,8 @@ describe("probe 10: the regulatory chain", () => {
       ["fda-keytruda-label-2026-10-16", ["us-pembrolizumab-immune", "us-pembrolizumab-msi-h", "us-pembrolizumab-tmb-h"]],
       ["ema-keytruda-epar", ["eu-pembrolizumab-msi-h"]],
       ["ema-keytruda-product-information", ["eu-pembrolizumab-immune"]],
+      ["fda-jemperli-label-2026-10-19", ["us-dostarlimab-dmmr"]],
+      ["ema-jemperli-epar", ["eu-dostarlimab-dmmr"]],
       ["nice-ta914-2023-09-20", ["nice-pembrolizumab-msi-h"]],
     ] as const;
     for (const [id, claims] of sources) {
@@ -481,6 +502,8 @@ describe("probe 10: the regulatory chain", () => {
       ["fda-carboplatin-label-2024-08-21", ["us-carboplatin"]],
       ["fda-opdivo-label-2026-08-12", ["us-nivolumab"]],
       ["fda-keytruda-label-2026-10-16", ["us-pembrolizumab-msi-h", "us-pembrolizumab-tmb-h", "us-pembrolizumab-tmb-h-data"]],
+      ["fda-jemperli-label-2026-10-19", ["us-dostarlimab-dmmr"]],
+      ["ema-jemperli-epar", ["eu-dostarlimab-dmmr"]],
       ["ema-keytruda-epar", ["eu-pembrolizumab-msi-h"]],
       ["nice-ta914-2023-09-20", ["nice-pembrolizumab-msi-h"]],
     ] as const;
@@ -564,6 +587,7 @@ describe("probe 10: the regulatory chain", () => {
       "fda-retifanlimab-scac-2025-05-15:published:certain", "fda-tasigna-label-2025-12-16:published:certain",
       "ema-voranigo-epar:published:certain", "fda-gleostine-label-2025-09-25:published:certain",
       "fda-rituxan-label-2025-01-06:published:certain", "nice-ta1027-2025-01-09:published:certain", "fda-dacarbazine-label-2025-09-22:published:certain",
+      "fda-hicon-label-2025-01-21:published:certain",
       "fda-beleodaq-label-2025-04-07:published:certain",
       "fda-pomalyst-label-2025-02-26:published:certain", "fda-vinblastine-label-2025-04-15:published:certain",
       "fda-panretin-label-2025-11-25:published:certain",

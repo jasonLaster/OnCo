@@ -216,23 +216,52 @@
     {
       "id": "nmibc-nado",
       "cohort": "nmibc-gene",
-      "kind": "observed-proportion",
       "endpoint": "Complete response",
-      "groupBasis": "single-group",
-      "population": "CS-003 per-protocol CIS group, BCG-unresponsive carcinoma in situ with or without papillary disease",
       "endpointType": "surrogate",
-      "assessment": "Within 3 months",
+      "population": "CS-003 per-protocol group with BCG-unresponsive carcinoma in situ with or without high-grade Ta or T1 disease",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "reported-percentage",
+      "assessment": "Within 12 months of the first dose, with all complete responses first observed at month 3 by urine cytology and cystoscopy",
       "groups": [
         {
           "group": "Nadofaragene firadenovec",
           "numerator": 55,
-          "denominator": 103
+          "denominator": 103,
+          "percent": 53.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.3,
+            "upper": 63.3
+          }
         }
       ],
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "relation": "less-than",
+        "pValue": 0.0001,
+        "sidedness": "one-sided"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 19.7,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 16,
+          "upper": 24.8
+        }
+      },
+      "analysisSet": "per-protocol",
       "source": {
-        "section": "abstract",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/33253641/",
-        "text": "55 (53·4%) of 103 patients with carcinoma in situ (with or without a high-grade Ta or T1 tumour) had a complete response within 3 months of the first dose and this response was maintained in 25 (45·5%) of 55 patients at 12 months."
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7988888/",
+        "location": "Results",
+        "text": "55 (53·4%) of 103 patients (95% CI 43·3 to 63·3) in the carcinoma in situ cohort had a complete response, with all complete responses noted at month 3 (table 2). Median follow-up for this cohort was 19·7 months (IQR 16·0–24·8). The pre-specified null hypothesis of a complete response rate no more than 27% is therefore rejected at p<0·0001."
+      },
+      "context": {
+        "text": "The primary endpoint was the proportion of patients with a complete response in the carcinoma in situ cohort at any time within 12 months after the first dose of nadofaragene firadenovec.",
+        "location": "Outcomes"
       }
     }
   ],

@@ -37,7 +37,9 @@ export function applyFulltextReview(e: EntityInput): EntityInput {
   }
   for (const [key, ids] of Object.entries(review.add ?? {})) out[key] = [...new Set([...((out[key] as string[] | undefined) ?? []), ...ids])];
   Object.assign(out, review.replace);
-  if (e.asOf < REVIEWED_ON) out.asOf = REVIEWED_ON;
+  // REVIEWED_ON is the date of the original lung batch. Later reviews carry their own dates.
+  const reviewedOn = typeof review.replace?.asOf === "string" ? review.replace.asOf : REVIEWED_ON;
+  out.asOf = e.asOf > reviewedOn ? e.asOf : reviewedOn;
   return out as EntityInput;
 }
 

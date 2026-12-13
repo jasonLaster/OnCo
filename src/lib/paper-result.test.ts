@@ -3,7 +3,8 @@ import { graph } from "./graph";
 import { PaperResultSchema, numericText, unsourcedNumbers, type PaperResult } from "./paper-result";
 import { PaperSchema, TrialSchema } from "./schema";
 import { paperResults } from "../data/paper-results";
-import { lungReviews } from "../data/fulltext-reviews-lung";
+import { applyFulltextReview, lungReviews } from "../data/fulltext-reviews-lung";
+import pool207Reviews from "../data/fulltext-reviews-pool207-2026-12.json";
 
 const all = Object.entries(paperResults).flatMap(([pmid, results]) => results.map(r => ({ pmid, r })));
 const pick = <K extends PaperResult["kind"]>(pmid: string, kind: K) =>
@@ -1188,7 +1189,18 @@ describe("shapes added by the lung full-text reviews", () => {
   });
 });
 
-describe("lung full-text reviews", () => {
+describe("full-text reviews", () => {
+  it("uses each review's date and preserves later updates to the record", () => {
+    for (const [id, review] of Object.entries(pool207Reviews)) {
+      const paper = graph().must(id);
+      expect(paper.asOf >= review.replace.asOf, id).toBe(true);
+      for (const asOf of ["2026-09-22", "2026-12-14"]) {
+        const updated = applyFulltextReview({ ...paper, asOf });
+        expect(updated.asOf).toBe(asOf > review.replace.asOf ? asOf : review.replace.asOf);
+      }
+    }
+  });
+
   it("reaches every record it names", () => {
     const g = graph();
     for (const [id, review] of Object.entries({ ...lungReviews.papers, ...lungReviews.trials })) {

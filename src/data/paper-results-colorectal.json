@@ -16170,6 +16170,8 @@
    "nEvents": 297
   },
   {
+   "id": "fresco-followup-os",
+   "cohort": "fresco-followup-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -16583,6 +16585,8 @@
    }
   },
   {
+   "id": "fresco-followup-pfs-interaction",
+   "cohort": "fresco-followup-cohort",
    "kind": "interaction-test",
    "endpoint": "Progression-free survival",
    "population": "416 patients with metastatic colorectal cancer after at least two chemotherapy regimens",
@@ -17537,6 +17541,8 @@
    }
   },
   {
+   "id": "fresco-followup-ae",
+   "cohort": "fresco-followup-ae-cohort",
    "kind": "event-count",
    "endpoint": "Fatal treatment-emergent adverse events",
    "population": "Safety analysis set",
@@ -20078,6 +20084,8 @@
    }
   },
   {
+   "id": "plasma-postop-rfs",
+   "cohort": "plasma-postop-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Recurrence-free survival",
@@ -20646,6 +20654,8 @@
  ],
  "31262657": [
   {
+   "id": "redos-received",
+   "cohort": "redos-cohort",
    "kind": "observed-proportion",
    "endpoint": "Completed two cycles and started cycle 3",
    "endpointDefinition": "Completed two cycles of treatment and initiated the third cycle",
@@ -20895,6 +20905,8 @@
    "analysis": "secondary"
   },
   {
+   "id": "redos-os",
+   "cohort": "redos-cohort",
    "kind": "relative-effect",
    "endpoint": "Overall survival",
    "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
@@ -21037,6 +21049,8 @@
    }
   },
   {
+   "id": "redos-received-interaction",
+   "cohort": "redos-cohort",
    "kind": "interaction-test",
    "endpoint": "Test for interaction between dosing strategy and clobetasol plan",
    "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
@@ -21208,6 +21222,8 @@
    }
   },
   {
+   "id": "redos-ae",
+   "cohort": "redos-cohort",
    "kind": "observed-proportion",
    "endpoint": "At least one serious adverse event",
    "endpointType": "safety",
@@ -39527,6 +39543,8 @@
    }
   },
   {
+   "id": "colon-postop-ttr",
+   "cohort": "colon-postop-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Recurrence-free interval",
@@ -44292,6 +44310,8 @@
    }
   },
   {
+   "id": "idea-duration-dfs-interaction",
+   "cohort": "idea-stage3-mitt",
    "kind": "interaction-test",
    "endpoint": "Disease-free survival",
    "population": "12,835 patients with stage III colon cancer who started adjuvant oxaliplatin-based chemotherapy in six randomized trials",
@@ -51682,6 +51702,8 @@
  ],
  "33928486": [
   {
+   "id": "apollon-pfs",
+   "cohort": "apollon-cohort",
    "kind": "reported-percentage",
    "endpoint": "Progression-free survival at 6 months",
    "endpointDefinition": "Alive without progression at 24 weeks by investigator; missing assessment counted as not progression-free",
@@ -52842,6 +52864,8 @@
    }
   },
   {
+   "id": "apollon-ae",
+   "cohort": "apollon-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Any grade 3 or 4 treatment-emergent adverse event",
    "population": "55 patients who received at least one dose of study treatment",
@@ -54153,6 +54177,8 @@
    }
   },
   {
+   "id": "apollon-os",
+   "cohort": "apollon-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "54 patients with RAS wild-type metastatic colorectal cancer in the full analysis set",
@@ -54203,6 +54229,8 @@
  ],
  "34792531": [
   {
+   "id": "rectal-sequencing-dfs",
+   "cohort": "rectal-sequencing-cohort",
    "kind": "landmark-rate",
    "endpoint": "Disease-free survival",
    "landmark": {
@@ -54402,6 +54430,8 @@
    }
   },
   {
+   "id": "rectal-sequencing-os",
+   "cohort": "rectal-sequencing-cohort",
    "kind": "landmark-rate",
    "endpoint": "Overall survival",
    "landmark": "time-not-stated",
@@ -54474,6 +54504,8 @@
    }
   },
   {
+   "id": "rectal-sequencing-ae",
+   "cohort": "rectal-sequencing-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 to 4 chronic toxicity",
    "endpointType": "safety",
@@ -62058,6 +62090,8 @@
    }
   },
   {
+   "id": "dostarlimab-safety-ae",
+   "cohort": "dostarlimab-safety-cohort",
    "kind": "observed-proportion",
    "endpoint": "Adverse event of any grade",
    "endpointType": "safety",
@@ -63293,6 +63327,8 @@
    }
   },
   {
+   "id": "galaxy-postop-dfs",
+   "cohort": "galaxy-postop-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Disease-free survival",
@@ -64749,6 +64785,8 @@
    }
   },
   {
+   "id": "rapido-followup-os",
+   "cohort": "rapido-followup-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -67154,6 +67192,8 @@
    }
   },
   {
+   "id": "paradigm-side-os-subgroups",
+   "cohort": "paradigm-side-cohort",
    "kind": "effect-modification-claim",
    "endpoint": "Overall survival",
    "population": "Overall population (802 patients)",
@@ -68122,6 +68162,8 @@
    }
   },
   {
+   "id": "methylation-postop-rfs",
+   "cohort": "methylation-postop-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Recurrence-free survival",
@@ -68865,6 +68907,8 @@
  ],
  "37200022": [
   {
+   "id": "velo-rechallenge-pfs-median",
+   "cohort": "velo-rechallenge-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Progression-free survival",
    "population": "62 patients with refractory RAS wild-type metastatic colorectal cancer, 31 per arm",
@@ -68905,6 +68949,8 @@
    "endpointDefinition": "Time from randomization to the earliest documented progression or death from any cause"
   },
   {
+   "id": "velo-rechallenge-pfs",
+   "cohort": "velo-rechallenge-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Progression-free survival",
@@ -69261,6 +69307,8 @@
    }
   },
   {
+   "id": "velo-rechallenge-pfs-subgroups",
+   "cohort": "velo-rechallenge-cohort",
    "kind": "effect-modification-claim",
    "endpoint": "Progression-free survival",
    "population": "62 patients with refractory RAS wild-type metastatic colorectal cancer, 31 per arm",
@@ -69371,6 +69419,8 @@
    }
   },
   {
+   "id": "velo-rechallenge-ae",
+   "cohort": "velo-rechallenge-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 or 4 adverse events",
    "population": "62 patients with refractory RAS wild-type metastatic colorectal cancer, 31 per arm",
@@ -70271,6 +70321,8 @@
    }
   },
   {
+   "id": "prospect-preop-ae",
+   "cohort": "prospect-treated",
    "kind": "reported-percentage",
    "endpoint": "Grade 3 or higher adverse events during preoperative treatment",
    "endpointType": "safety",
@@ -70456,6 +70508,8 @@
    "analysis": "primary"
   },
   {
+   "id": "opra-sequence-os",
+   "cohort": "opra-itt",
    "kind": "landmark-rate",
    "endpoint": "Overall survival",
    "endpointDefinition": "From randomization to death",
@@ -70981,6 +71035,8 @@
  ],
  "38052910": [
   {
+   "id": "divarasib-combination-orr",
+   "cohort": "divarasib-combination-cohort",
    "kind": "reported-percentage",
    "endpoint": "Confirmed objective response rate",
    "endpointType": "surrogate",
@@ -71170,6 +71226,8 @@
    }
   },
   {
+   "id": "divarasib-combination-pfs",
+   "cohort": "divarasib-combination-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Progression-free survival",
    "endpointType": "surrogate",
@@ -71628,6 +71686,8 @@
    }
   },
   {
+   "id": "divarasib-combination-ae",
+   "cohort": "divarasib-combination-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 treatment-related adverse event",
    "endpointType": "safety",
@@ -73990,6 +74050,8 @@
    }
   },
   {
+   "id": "fit-mortality-dss",
+   "cohort": "fit-mortality-cohort",
    "kind": "relative-effect",
    "measure": "odds-ratio",
    "endpoint": "Death from colorectal cancer",
@@ -80999,6 +81061,8 @@
    }
   },
   {
+   "id": "sakk-aspirin-dfs",
+   "cohort": "sakk-aspirin-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Disease-free survival",
@@ -81119,6 +81183,8 @@
    }
   },
   {
+   "id": "sakk-aspirin-os",
+   "cohort": "sakk-aspirin-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -81526,6 +81592,8 @@
    }
   },
   {
+   "id": "sakk-aspirin-ae",
+   "cohort": "sakk-aspirin-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 treatment-emergent adverse event",
    "endpointType": "safety",
@@ -89655,6 +89723,8 @@
    }
   },
   {
+   "id": "retrita-os",
+   "cohort": "retrita-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "population": "713 regorafenib-treated patients by starting strategy (313 escalation, 142 below 160 mg, 258 at 160 mg)",
@@ -95411,6 +95481,8 @@
    }
   },
   {
+   "id": "celecoxib-ctdna-dfs",
+   "cohort": "celecoxib-ctdna-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Disease-free survival",
@@ -95547,6 +95619,8 @@
    }
   },
   {
+   "id": "celecoxib-ctdna-dfs-interaction",
+   "cohort": "celecoxib-ctdna-dfs-interaction-cohort",
    "kind": "interaction-test",
    "endpoint": "Disease-free survival",
    "endpointType": "clinical",
@@ -96926,6 +97000,8 @@
    }
   },
   {
+   "id": "scot-regimen-os-subgroups",
+   "cohort": "scot-itt",
    "kind": "effect-modification-claim",
    "endpoint": "Overall survival",
    "population": "6,088 patients with stage III or high-risk stage II colorectal cancer after resection",
@@ -100070,6 +100146,8 @@
  ],
  "19269519": [
   {
+   "id": "rectal-preop-local",
+   "cohort": "rectal-preop-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Local recurrence",
@@ -100145,6 +100223,8 @@
    }
   },
   {
+   "id": "rectal-preop-os",
+   "cohort": "rectal-preop-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -101245,6 +101325,8 @@
    }
   },
   {
+   "id": "rectal-preop-local-interaction",
+   "cohort": "rectal-preop-cohort",
    "kind": "interaction-test",
    "endpoint": "Local recurrence",
    "endpointType": "clinical",
@@ -101860,6 +101942,8 @@
    "groupBasis": "assigned-treatment"
   },
   {
+   "id": "rectal-preop-ae",
+   "cohort": "rectal-preop-ae-cohort",
    "kind": "reported-percentage",
    "endpoint": "Clinical anastomotic leak at 1 month",
    "endpointType": "safety",
@@ -102729,6 +102813,8 @@
  ],
  "34764486": [
   {
+   "id": "triumph-tissue-orr",
+   "cohort": "triumph-tissue-cohort",
    "kind": "observed-proportion",
    "endpoint": "Confirmed objective response rate",
    "population": "HER2-amplified, RAS wild-type metastatic colorectal cancer refractory to chemotherapy and anti-EGFR therapy, given pertuzumab plus trastuzumab",
@@ -103084,6 +103170,8 @@
    }
   },
   {
+   "id": "triumph-tissue-os",
+   "cohort": "triumph-tissue-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
@@ -104640,6 +104728,8 @@
    }
   },
   {
+   "id": "triumph-tissue-ae",
+   "cohort": "triumph-tissue-ae-cohort",
    "kind": "observed-proportion",
    "endpoint": "Treatment-related deaths or unexpected adverse events",
    "population": "All patients given pertuzumab plus trastuzumab",
@@ -105826,6 +105916,8 @@
    "groupBasis": "assigned-treatment"
   },
   {
+   "id": "foxtrot-rfs",
+   "cohort": "foxtrot-cohort",
    "kind": "relative-effect",
    "measure": "rate-ratio",
    "endpoint": "Residual or recurrent disease within 2 years",
@@ -105884,6 +105976,8 @@
    "groupBasis": "assigned-treatment"
   },
   {
+   "id": "foxtrot-os",
+   "cohort": "foxtrot-cohort",
    "kind": "relative-effect",
    "measure": "rate-ratio",
    "endpoint": "Death from any cause",
@@ -106528,6 +106622,8 @@
    "groupBasis": "assigned-treatment"
   },
   {
+   "id": "foxtrot-ae",
+   "cohort": "foxtrot-ae-cohort",
    "kind": "relative-effect",
    "measure": "rate-ratio",
    "endpoint": "Anastomotic leak or intra-abdominal abscess",
@@ -115898,6 +115994,8 @@
    }
   },
   {
+   "id": "biologic-first-line-os",
+   "cohort": "biologic-first-line-cohort",
    "kind": "relative-effect",
    "measure": "hazard-ratio",
    "endpoint": "Overall survival",
@@ -116209,6 +116307,8 @@
    }
   },
   {
+   "id": "biologic-first-line-os-interaction",
+   "cohort": "biologic-first-line-cohort",
    "kind": "interaction-test",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
@@ -116336,6 +116436,8 @@
    "endpointType": "safety"
   },
   {
+   "id": "biologic-first-line-ae",
+   "cohort": "biologic-first-line-cohort",
    "kind": "reported-percentage",
    "endpoint": "Grade 3 or higher adverse events",
    "endpointType": "safety",
@@ -116739,6 +116841,8 @@
  ],
  "36546659": [
   {
+   "id": "krystal-monotherapy-orr",
+   "cohort": "krystal-monotherapy-cohort",
    "kind": "observed-proportion",
    "endpoint": "Objective response, blinded independent central review",
    "endpointType": "surrogate",
@@ -117174,6 +117278,8 @@
    "analysisSet": "intention-to-treat"
   },
   {
+   "id": "krystal-monotherapy-os",
+   "cohort": "krystal-monotherapy-os-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "endpointType": "clinical",
@@ -119767,6 +119873,8 @@
    }
   },
   {
+   "id": "krystal-monotherapy-stop",
+   "cohort": "krystal-monotherapy-os-cohort",
    "kind": "observed-proportion",
    "endpoint": "Treatment discontinuation for a treatment-related adverse event",
    "groups": [
@@ -119994,6 +120102,8 @@
  ],
  "28734759": [
   {
+   "id": "checkmate142-orr",
+   "cohort": "checkmate142-cohort",
    "kind": "observed-proportion",
    "endpoint": "Objective response, investigator assessment",
    "groups": [
@@ -120526,6 +120636,8 @@
    "endpointType": "surrogate"
   },
   {
+   "id": "checkmate142-os",
+   "cohort": "checkmate142-cohort",
    "kind": "median-time-to-event",
    "endpoint": "Overall survival",
    "unit": "months",
@@ -121442,6 +121554,8 @@
    }
   },
   {
+   "id": "checkmate142-ae",
+   "cohort": "checkmate142-cohort",
    "kind": "observed-proportion",
    "endpoint": "Grade 3 or 4 drug-related adverse events",
    "groups": [
@@ -122991,6 +123105,8 @@
    }
   },
   {
+   "id": "polyp-followup-dss",
+   "cohort": "polyp-followup-cohort",
    "kind": "relative-effect",
    "measure": "risk-ratio",
    "endpoint": "Colorectal cancer mortality in the first 10 years",
@@ -123335,6 +123451,8 @@
    }
   },
   {
+   "id": "dynamic-toxicity-stop",
+   "cohort": "dynamic-toxicity-cohort",
    "kind": "observed-proportion",
    "endpoint": "Stopped chemotherapy because of toxic effects",
    "population": "Patients with stage II colon cancer in the intention-to-treat population given adjuvant chemotherapy",

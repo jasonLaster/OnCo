@@ -6,7 +6,11 @@ All notable changes to OnCo are recorded here. The format follows [Keep a Change
 
 Regenerated from the commit log each time the site ships (`scripts/changelog-sync.ts`); the version sections below are written by hand when a release is cut.
 
+### 12 December 2026
+- Rare disease pages: the rest of the cancer-connected batch, 78 pages
+
 ### 11 December 2026
+- Rare disease pages: the rest of the cancer-connected batch, 78 pages from Orphanet, guidelines, reviews and FDA labels
 - Rare disease pages: hand-built NF1, systemic mastocytosis and VHL, and the first pages from the cancer-connected batch
 - Rare disease pages find a check-up schedule by their record as well as their address; VHL's belongs to its record
 - Systemic mastocytosis: a hand-built page; the rare pipeline mends a rejected claim twice and knows a medicine by its first name

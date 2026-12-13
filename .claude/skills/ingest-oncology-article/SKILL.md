@@ -46,7 +46,8 @@ thing it can ship.
    valid `source.text` for a table span. Run `--check` on every span before writing the JSON, then
    `verify-fulltext-spans.ts --pmid <pmid>` as the gate.
 3. **Check what exists.** `--available` above names every corpus file that already keys the PMID. A paper another
-   pool already took this round is not yours: CheckMate 9ER went into three pools and TOWER into two in one wave.
+   pool already took this round is not yours: CheckMate 9ER and TOWER each went into three pools in one wave. `--available` sees only merged files, not
+   pools still running, so in a parallel round take only the PMIDs your brief assigns.
    Search for the DOI and NCT id with `rg`; run `npm run dedupe` and, for a
    known paper, `ingestion-audit.ts --paper <pmid>`, both on Modal. Supplement the record that exists; do not write a second one.
 4. **Extract down the checklist**: primary efficacy with interval and test; overall survival and its maturity;
@@ -64,6 +65,10 @@ thing it can ship.
    below full credit, with the reason.
 
 ## Traps that have already cost a round
+
+- A result quotes the paper it is keyed under. A figure found only in a meeting abstract is not a result of the later
+  paper that restates it, and a sentence from a search snippet is not a verified quote: if no reachable page shows the
+  raw text, name the gap rather than record it (APHINITY, December 2026).
 
 - A PubMed query for an absence claim needs the valid tag `randomized controlled trial[pt]`; `RCT[pt]` is not a tag and
   silently returns zero. Re-run every recorded query with the valid tag before you cite its count.

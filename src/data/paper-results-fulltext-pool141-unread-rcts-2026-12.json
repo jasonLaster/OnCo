@@ -1391,6 +1391,131 @@
         "location": "Methods",
         "text": "Secondary end points included distant relapse–free survival (i.e., the time to distant recurrence or death from any cause) and overall survival."
       }
+    },
+    {
+      "id": "p141-rx-category-test",
+      "cohort": "p141-rx",
+      "population": "RxPONDER — Women with hormone receptor-positive, HER2-negative breast cancer, one to three positive axillary nodes and a recurrence score of 0 to 25 in the survival analysis.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus endocrine therapy versus Endocrine therapy alone",
+      "modifier": "Recurrence score categories",
+      "hypothesisTest": {
+        "pValue": 0.89,
+        "relation": "equal"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "No significant interactions were seen between chemotherapy benefit and the other two stratification factors — type of axillary surgery (P = 0.13) and recurrence-score categories 0 to 13 and 14 to 25 (P = 0.89)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "We also performed prespecified testing for the interaction between treatment and each stratification factor, with separate analyses conducted according to stratum if the interaction was significant."
+      }
+    },
+    {
+      "id": "p141-rx-surgery-test",
+      "cohort": "p141-rx",
+      "population": "RxPONDER — Women with hormone receptor-positive, HER2-negative breast cancer, one to three positive axillary nodes and a recurrence score of 0 to 25 in the survival analysis.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus endocrine therapy versus Endocrine therapy alone",
+      "modifier": "Axillary surgery",
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "No significant interactions were seen between chemotherapy benefit and the other two stratification factors — type of axillary surgery (P = 0.13) and recurrence-score categories 0 to 13 and 14 to 25 (P = 0.89)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "We also performed prespecified testing for the interaction between treatment and each stratification factor, with separate analyses conducted according to stratum if the interaction was significant."
+      }
+    },
+    {
+      "id": "p141-rx-age-test",
+      "cohort": "p141-rx-pre",
+      "population": "RxPONDER — Premenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Chemotherapy plus endocrine therapy versus Endocrine therapy alone",
+      "modifier": "Age",
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "In premenopausal women who were 50 years of age or older, no chemotherapy benefit was observed (hazard ratio, 0.98); in women younger than 50 years of age, the hazard ratio was 0.48 (95% CI, 0.32 to 0.72), although the interaction was not significant (P = 0.06)."
+      }
+    },
+    {
+      "id": "p141-rx-under50-hr",
+      "cohort": "p141-rx-pre",
+      "population": "RxPONDER — Premenopausal participants younger than 50 years.",
+      "endpoint": "Invasive disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Chemotherapy plus endocrine therapy",
+      "referenceGroup": "Endocrine therapy alone",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.32,
+        "upper": 0.72
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Invasive disease–free survival was defined as the time from the date of randomization to the date of a first invasive recurrence (local, regional, or distant), a new invasive primary cancer (breast cancer or another type of cancer), or death from any cause.",
+      "subgroup": {
+        "definition": "Premenopausal and younger than 50 years",
+        "basis": "measured-characteristic"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third interim analysis. Overall survival data were immature."
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9096864/",
+        "location": "Results",
+        "text": "In premenopausal women who were 50 years of age or older, no chemotherapy benefit was observed (hazard ratio, 0.98); in women younger than 50 years of age, the hazard ratio was 0.48 (95% CI, 0.32 to 0.72), although the interaction was not significant (P = 0.06)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Invasive disease–free survival was defined as the time from the date of randomization to the date of a first invasive recurrence (local, regional, or distant), a new invasive primary cancer (breast cancer or another type of cancer), or death from any cause."
+      }
     }
   ]
 }

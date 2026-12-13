@@ -94,7 +94,8 @@ const additions: Record<string, SliceAddition> = {
       { id: "p141-tx", trial: "tailorx", n: 6711, description: "TAILORx — Women with hormone receptor-positive, HER2-negative, node-negative breast cancer and a 21-gene recurrence score of 11 to 25." },
       // RxPONDER excluded 34 consent withdrawals from survival analyses.
       // The refusal counts in Results give the denominators by arm and menopause.
-      { id: "p141-rx", trial: "rxponder", n: 5018 - 34, description: "RxPONDER — Women with hormone receptor-positive, HER2-negative breast cancer, one to three positive axillary nodes and a recurrence score of 0 to 25 in the survival analysis." },
+      { id: "p141-rx-baseline", trial: "rxponder", n: 5018, description: "RxPONDER baseline characteristics, including the 34 participants who withdrew consent after assignment (Table 1 and Results)." },
+      { id: "p141-rx", containedIn: "p141-rx-baseline", trial: "rxponder", n: 5018 - 34, description: "RxPONDER — Women with hormone receptor-positive, HER2-negative breast cancer, one to three positive axillary nodes and a recurrence score of 0 to 25 in the survival analysis." },
       { id: "p141-rx-pre", trial: "rxponder", n: 829 + 826, containedIn: "p141-rx", description: "RxPONDER — Premenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25." },
       { id: "p141-rx-post", trial: "rxponder", n: 1658 + 1671, containedIn: "p141-rx", description: "RxPONDER — Postmenopausal women in the survival analysis with one to three positive nodes and a recurrence score of 0 to 25." },
     ],

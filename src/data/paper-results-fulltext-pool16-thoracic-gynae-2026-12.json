@@ -1,0 +1,2865 @@
+{
+  "35580297": [
+    {
+      "id": "p16-tg-aen-pfs",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Aumolertinib",
+      "referenceGroup": "Gefitinib",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.36,
+        "upper": 0.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "maturity": {
+        "final": true
+      },
+      "nAnalysed": 429,
+      "context": {
+        "location": "Results, participants",
+        "text": "A total of 409 patients failed screening, and 429 patients were enrolled and randomly assigned (Data Supplement). Forty-one patients (19.1%) on the gefitinib arm had crossed over and received at least one dose of aumolertinib as of the data cutoff date, the disposition of which is presented in the Data Supplement. All randomly assigned patients received one or more doses of study drug (ie, aumolertinib or gefitinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "The median duration of PFS (as defined by either progressive disease or death) was 19.3 months (95% CI, 17.8 to 20.8) in the aumolertinib group, which was significantly longer (P < .0001) than that of the gefitinib group at 9.9 months (95% CI, 8.3 to 12.6; Fig 1). The proportional hazard assumption was not violated per the testing results with a P value of .094. The HR between the two groups was 0.46 (95% CI, 0.36 to 0.60; Fig 1)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pfs-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "median": 19.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.8,
+            "upper": 20.8
+          }
+        },
+        {
+          "group": "Gefitinib",
+          "median": 9.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.3,
+            "upper": 12.6
+          }
+        }
+      ],
+      "analysis": "primary",
+      "context": {
+        "location": "Results, participants",
+        "text": "A total of 409 patients failed screening, and 429 patients were enrolled and randomly assigned (Data Supplement). Forty-one patients (19.1%) on the gefitinib arm had crossed over and received at least one dose of aumolertinib as of the data cutoff date, the disposition of which is presented in the Data Supplement. All randomly assigned patients received one or more doses of study drug (ie, aumolertinib or gefitinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "The median duration of PFS (as defined by either progressive disease or death) was 19.3 months (95% CI, 17.8 to 20.8) in the aumolertinib group, which was significantly longer (P < .0001) than that of the gefitinib group at 9.9 months (95% CI, 8.3 to 12.6; Fig 1)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pfs-y1",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 69.5
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 46.3
+        }
+      ],
+      "analysis": "primary",
+      "context": {
+        "location": "Results, participants",
+        "text": "A total of 409 patients failed screening, and 429 patients were enrolled and randomly assigned (Data Supplement). Forty-one patients (19.1%) on the gefitinib arm had crossed over and received at least one dose of aumolertinib as of the data cutoff date, the disposition of which is presented in the Data Supplement. All randomly assigned patients received one or more doses of study drug (ie, aumolertinib or gefitinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "As such, improvements in both 1-year (69.5% v 46.3%) and 2-year (32.5% v 12.9%) PFS rates were observed for the aumolertinib and gefitinib groups, respectively."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pfs-y2",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 32.5
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 12.9
+        }
+      ],
+      "analysis": "primary",
+      "context": {
+        "location": "Results, participants",
+        "text": "A total of 409 patients failed screening, and 429 patients were enrolled and randomly assigned (Data Supplement). Forty-one patients (19.1%) on the gefitinib arm had crossed over and received at least one dose of aumolertinib as of the data cutoff date, the disposition of which is presented in the Data Supplement. All randomly assigned patients received one or more doses of study drug (ie, aumolertinib or gefitinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "As such, improvements in both 1-year (69.5% v 46.3%) and 2-year (32.5% v 12.9%) PFS rates were observed for the aumolertinib and gefitinib groups, respectively."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pfs-ex19",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-ex19",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, EGFR exon 19 deletion",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Aumolertinib",
+      "referenceGroup": "Gefitinib",
+      "estimate": 0.39,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "EGFR exon 19 deletion",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "Among all patients with an EGFR exon 19 deletion mutation, the mPFS for the aumolertinib and gefitinib groups was 20.8 months and 12.3 months, respectively (HR, 0.39; P < .0001; Fig 3A)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-med-ex19",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-ex19",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, EGFR exon 19 deletion",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "median": 20.8
+        },
+        {
+          "group": "Gefitinib",
+          "median": 12.3
+        }
+      ],
+      "subgroup": {
+        "definition": "EGFR exon 19 deletion",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "Among all patients with an EGFR exon 19 deletion mutation, the mPFS for the aumolertinib and gefitinib groups was 20.8 months and 12.3 months, respectively (HR, 0.39; P < .0001; Fig 3A)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pfs-l858r",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-l858r",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, EGFR L858R",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Aumolertinib",
+      "referenceGroup": "Gefitinib",
+      "estimate": 0.6,
+      "hypothesisTest": {
+        "pValue": 0.0102,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "EGFR L858R",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "Among all patients with EGFR L858R, the mPFS for the aumolertinib and gefitinib groups was 13.4 months and 8.3 months, respectively (HR, 0.60; P = .0102; Fig 3B)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-med-l858r",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-l858r",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, EGFR L858R",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "median": 13.4
+        },
+        {
+          "group": "Gefitinib",
+          "median": 8.3
+        }
+      ],
+      "subgroup": {
+        "definition": "EGFR L858R",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "Among all patients with EGFR L858R, the mPFS for the aumolertinib and gefitinib groups was 13.4 months and 8.3 months, respectively (HR, 0.60; P = .0102; Fig 3B)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pfs-cns",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-cns",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, Baseline CNS metastases",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Aumolertinib",
+      "referenceGroup": "Gefitinib",
+      "estimate": 0.38,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "Baseline CNS metastases",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "Among all patients with CNS metastases, the mPFS for the aumolertinib and gefitinib groups was 15.3 months and 8.2 months, respectively (HR, 0.38;P < .0001; Fig 3C)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-med-cns",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-cns",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, Baseline CNS metastases",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "median": 15.3
+        },
+        {
+          "group": "Gefitinib",
+          "median": 8.2
+        }
+      ],
+      "subgroup": {
+        "definition": "Baseline CNS metastases",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "Among all patients with CNS metastases, the mPFS for the aumolertinib and gefitinib groups was 15.3 months and 8.2 months, respectively (HR, 0.38;P < .0001; Fig 3C)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pfs-no-cns",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-no-cns",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, No baseline CNS metastases",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Aumolertinib",
+      "referenceGroup": "Gefitinib",
+      "estimate": 0.51,
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "No baseline CNS metastases",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "By comparison, among patients without CNS metastases, the mPFS for both groups was 19.3 months and 12.6 months, respectively (HR, 0.51; P < .0001; Fig 3D)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-med-no-cns",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen-no-cns",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China, No baseline CNS metastases",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "median": 19.3
+        },
+        {
+          "group": "Gefitinib",
+          "median": 12.6
+        }
+      ],
+      "subgroup": {
+        "definition": "No baseline CNS metastases",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "context": {
+        "location": "Results, prespecified stratification factors",
+        "text": "Aumolertinib demonstrated a consistent PFS benefit across all prespecified stratification factors, namely, EGFR mutation type and the presence or absence of known or treated CNS metastases (Fig 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "By comparison, among patients without CNS metastases, the mPFS for both groups was 19.3 months and 12.6 months, respectively (HR, 0.51; P < .0001; Fig 3D)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-os",
+      "kind": "event-count",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "events": 54
+        },
+        {
+          "group": "Gefitinib",
+          "events": 69
+        }
+      ],
+      "maturity": {
+        "final": false,
+        "eventsObserved": 123
+      },
+      "nAnalysed": 429,
+      "context": {
+        "location": "Results, participants",
+        "text": "A total of 409 patients failed screening, and 429 patients were enrolled and randomly assigned (Data Supplement). Forty-one patients (19.1%) on the gefitinib arm had crossed over and received at least one dose of aumolertinib as of the data cutoff date, the disposition of which is presented in the Data Supplement. All randomly assigned patients received one or more doses of study drug (ie, aumolertinib or gefitinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "The summary of secondary efficacy end points is shown in Table 2. Preliminary analysis of OS at the time of the final PFS analysis showed that 123 patients had died (data maturity of 28.7%), including 54 patients (data maturity of 25.2%) in the aumolertinib group and 69 patients (data maturity of 32.1%) in the gefitinib group."
+      }
+    },
+    {
+      "id": "p16-tg-aen-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "assessment": "Best response",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 73.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 67.4,
+            "upper": 79.6
+          }
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 72.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 65.6,
+            "upper": 78
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.6939,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, response tests",
+        "text": "For both ORR and DCR, there was no statistically significant difference between the two groups (P = .6939 and .0884, respectively)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, efficacy",
+        "text": "Both ORR and DCR were similar in the aumolertinib and gefitinib groups, respectively, with ORRs of 73.8% (95% CI, 67.4 to 79.6) and 72.1% (95% CI, 65.6 to 78.0), respectively, and DCRs of 93.0% (95% CI, 88.7 to 96.0) and 96.7% (95% CI, 93.4 to 98.7), respectively."
+      }
+    },
+    {
+      "id": "p16-tg-aen-any",
+      "kind": "reported-percentage",
+      "endpoint": "Any treatment-emergent adverse event",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 429,
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 98.6,
+          "numerator": 211
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 99.1,
+          "numerator": 213
+        }
+      ],
+      "context": {
+        "location": "Results, participants",
+        "text": "A total of 409 patients failed screening, and 429 patients were enrolled and randomly assigned (Data Supplement). Forty-one patients (19.1%) on the gefitinib arm had crossed over and received at least one dose of aumolertinib as of the data cutoff date, the disposition of which is presented in the Data Supplement. All randomly assigned patients received one or more doses of study drug (ie, aumolertinib or gefitinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021. Of total, 211 patients (98.6%) in the aumolertinib group and 213 patients (99.1%) in the gefitinib group had experienced at least one treatment-emergent adverse event (TEAE; Table 3)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 429,
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 36.4
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 35.8
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results, treated population",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "TEAEs of grade ≥ 3 were similar in the aumolertinib and gefitinib groups (36.4% v 35.8%), respectively (Data Supplement)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-serious",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 429,
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 22
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 21.4
+        }
+      ],
+      "context": {
+        "location": "Results, treated population",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "Incidence of serious adverse events was similar in the aumolertinib and gefitinib groups (22.0% v 21.4%), respectively (Data Supplement)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-rash",
+      "kind": "reported-percentage",
+      "endpoint": "Rash",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 429,
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 23.4
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 41.4
+        }
+      ],
+      "context": {
+        "location": "Results, treated population",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "The most common AEs in the aumolertinib and gefitinib groups were blood creatine phosphokinase (CPK) increase (35.5% v 9.3%), aspartate transaminase increase (29.9% v 54.0%), ALT increase (29.4% v 55.8%), rash (23.4% v 41.4%), and diarrhea (16.4% v 35.8%; Table 3), respectively."
+      }
+    },
+    {
+      "id": "p16-tg-aen-diarrhoea",
+      "kind": "reported-percentage",
+      "endpoint": "Diarrhoea",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 429,
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 16.4
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 35.8
+        }
+      ],
+      "context": {
+        "location": "Results, treated population",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "The most common AEs in the aumolertinib and gefitinib groups were blood creatine phosphokinase (CPK) increase (35.5% v 9.3%), aspartate transaminase increase (29.9% v 54.0%), ALT increase (29.4% v 55.8%), rash (23.4% v 41.4%), and diarrhea (16.4% v 35.8%; Table 3), respectively."
+      }
+    },
+    {
+      "id": "p16-tg-aen-stop",
+      "kind": "reported-percentage",
+      "endpoint": "Permanent discontinuation due to adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 429,
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "percent": 3.7
+        },
+        {
+          "group": "Gefitinib",
+          "percent": 5.1
+        }
+      ],
+      "context": {
+        "location": "Results, treated population",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "Aumolertinib was associated with a lower rate of AEs leading to permanent discontinuation (3.7% compared with 5.1% with gefitinib)."
+      }
+    },
+    {
+      "id": "p16-tg-aen-fatal",
+      "kind": "event-count",
+      "endpoint": "Adverse events leading to death",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "assigned-treatment",
+      "nAnalysed": 429,
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Aumolertinib",
+          "events": 5
+        },
+        {
+          "group": "Gefitinib",
+          "events": 3
+        }
+      ],
+      "context": {
+        "location": "Results, treated population",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "A total of eight patients—five in the aumolertinib group and three in the gefitinib group—experienced AEs leading to death between the start of initial study drug and up to 28 days after their last dose of study drug treatment."
+      }
+    },
+    {
+      "id": "p16-tg-aen-pooled",
+      "kind": "reported-percentage",
+      "endpoint": "Any adverse event during study treatment",
+      "endpointType": "safety",
+      "cohort": "p16-tg-aen",
+      "population": "Previously untreated locally advanced or metastatic NSCLC with EGFR exon 19 deletion or L858R in China",
+      "groupBasis": "single-group",
+      "nAnalysed": 429,
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Both trial arms combined",
+          "percent": 98.8,
+          "numerator": 424,
+          "denominator": 429
+        }
+      ],
+      "context": {
+        "location": "Results, participants",
+        "text": "A total of 409 patients failed screening, and 429 patients were enrolled and randomly assigned (Data Supplement). Forty-one patients (19.1%) on the gefitinib arm had crossed over and received at least one dose of aumolertinib as of the data cutoff date, the disposition of which is presented in the Data Supplement. All randomly assigned patients received one or more doses of study drug (ie, aumolertinib or gefitinib)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9509093/",
+        "location": "Results, safety",
+        "text": "Of the 429 patients, 424 (98.8%) had experienced at least one AE during the study treatment period as of the data cutoff date, January 15, 2021. Of total, 211 patients (98.6%) in the aumolertinib group and 213 patients (99.1%) in the gefitinib group had experienced at least one treatment-emergent adverse event (TEAE; Table 3)."
+      }
+    }
+  ],
+  "41213939": [
+    {
+      "id": "p16-tg-boost-pfs",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "modified-intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Ablation plus maintenance immunotherapy",
+      "referenceGroup": "Maintenance immunotherapy alone",
+      "estimate": 0.198,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.09,
+        "upper": 0.432
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Results, patient enrollment",
+        "text": "Ultimately, 42 patients in the ablation plus immunotherapy group and 20 patients in the immunotherapy group were included in the final analysis (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, efficacy",
+        "text": "Furthermore, to account for the potential impact of the number of immunotherapy cycles prior to randomization, we also evaluated PFS and OS since randomization, both of which were superior in the ablation group (mPFS: 17.1 vs. 4.4, p < 0.001, HR = 0.198, 95%CI 0.090–0.432; mOS: NA vs. NA, p = 0.032, HR = 0.234, 95% CI 0.055–0.993, Supplementary Fig. 2)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-pfs-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "modified-intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "median": 17.1
+        },
+        {
+          "group": "Maintenance immunotherapy alone",
+          "median": 4.4
+        }
+      ],
+      "context": {
+        "location": "Results, patient enrollment",
+        "text": "Ultimately, 42 patients in the ablation plus immunotherapy group and 20 patients in the immunotherapy group were included in the final analysis (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, efficacy",
+        "text": "Furthermore, to account for the potential impact of the number of immunotherapy cycles prior to randomization, we also evaluated PFS and OS since randomization, both of which were superior in the ablation group (mPFS: 17.1 vs. 4.4, p < 0.001, HR = 0.198, 95%CI 0.090–0.432; mOS: NA vs. NA, p = 0.032, HR = 0.234, 95% CI 0.055–0.993, Supplementary Fig. 2)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "modified-intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Ablation plus maintenance immunotherapy",
+      "referenceGroup": "Maintenance immunotherapy alone",
+      "estimate": 0.234,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.055,
+        "upper": 0.993
+      },
+      "hypothesisTest": {
+        "pValue": 0.032,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, patient enrollment",
+        "text": "Ultimately, 42 patients in the ablation plus immunotherapy group and 20 patients in the immunotherapy group were included in the final analysis (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, efficacy",
+        "text": "Furthermore, to account for the potential impact of the number of immunotherapy cycles prior to randomization, we also evaluated PFS and OS since randomization, both of which were superior in the ablation group (mPFS: 17.1 vs. 4.4, p < 0.001, HR = 0.198, 95%CI 0.090–0.432; mOS: NA vs. NA, p = 0.032, HR = 0.234, 95% CI 0.055–0.993, Supplementary Fig. 2)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-os-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "modified-intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "median": "not-reached"
+        },
+        {
+          "group": "Maintenance immunotherapy alone",
+          "median": "not-reached"
+        }
+      ],
+      "context": {
+        "location": "Results, patient enrollment",
+        "text": "Ultimately, 42 patients in the ablation plus immunotherapy group and 20 patients in the immunotherapy group were included in the final analysis (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, efficacy",
+        "text": "Furthermore, to account for the potential impact of the number of immunotherapy cycles prior to randomization, we also evaluated PFS and OS since randomization, both of which were superior in the ablation group (mPFS: 17.1 vs. 4.4, p < 0.001, HR = 0.198, 95%CI 0.090–0.432; mOS: NA vs. NA, p = 0.032, HR = 0.234, 95% CI 0.055–0.993, Supplementary Fig. 2)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-pfs-modality",
+      "kind": "comparison-test",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-boost-ablation",
+      "population": "BOOSTER participants undergoing ablation",
+      "groupBasis": "received-treatment",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "groups": [
+        "Cryoablation",
+        "Thermal ablation"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.011,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "context": {
+        "location": "Discussion, ablation modalities",
+        "text": "Both thermal ablation and cryoablation were adopted in this study, with 13 patients receiving cryoablation and 29 patients receiving thermal ablation, which included 6 with MWA and 23 with RFA. Subgroup analysis showed that patients were more likely to benefit from cryoablation (median PFS: NA vs. 22.4 months, p = 0.011). However, since no multiple comparison correction was applied and patients in the thermal ablation group had significantly larger lung lesions in our cohort (p = 0.033), the observed superiority of cryoablation requires further validation in a larger population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, subgroup analysis",
+        "text": "Besides, the survival analysis showed that cryoablation was associated with a trend of longer PFS (mPFS: NA vs. 22.4 months, p = 0.011) and improved OS (mOS: NA vs.NA, p = 0.241) compared to thermal ablation (Fig. 3b, c, Supplementary Tables 1, 2)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-pfs-path",
+      "kind": "comparison-test",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "groups": [
+        "Negative pre-ablation biopsy",
+        "Positive pre-ablation biopsy",
+        "No ablation"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Results, patient enrollment",
+        "text": "Ultimately, 42 patients in the ablation plus immunotherapy group and 20 patients in the immunotherapy group were included in the final analysis (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, subgroup analysis",
+        "text": "Additionally, all patients in the ablation group underwent pre-ablation biopsy. Patients with negative pathology showed a trend toward prolonged PFS (median: NA vs. 22.4 vs. 11.7 months, p < 0.001) and OS (mOS: NA vs.NA, p = 0.104) compared to those with positive pathology or no ablation (Fig. 3d, e)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-os-modality",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-boost-ablation",
+      "population": "BOOSTER participants undergoing ablation",
+      "groupBasis": "received-treatment",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "groups": [
+        "Cryoablation",
+        "Thermal ablation"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.241,
+        "relation": "equal"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "context": {
+        "location": "Discussion, ablation modalities",
+        "text": "Both thermal ablation and cryoablation were adopted in this study, with 13 patients receiving cryoablation and 29 patients receiving thermal ablation, which included 6 with MWA and 23 with RFA. Subgroup analysis showed that patients were more likely to benefit from cryoablation (median PFS: NA vs. 22.4 months, p = 0.011). However, since no multiple comparison correction was applied and patients in the thermal ablation group had significantly larger lung lesions in our cohort (p = 0.033), the observed superiority of cryoablation requires further validation in a larger population."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, subgroup analysis",
+        "text": "Besides, the survival analysis showed that cryoablation was associated with a trend of longer PFS (mPFS: NA vs. 22.4 months, p = 0.011) and improved OS (mOS: NA vs.NA, p = 0.241) compared to thermal ablation (Fig. 3b, c, Supplementary Tables 1, 2)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-os-path",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "groups": [
+        "Negative pre-ablation biopsy",
+        "Positive pre-ablation biopsy",
+        "No ablation"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.104,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, patient enrollment",
+        "text": "Ultimately, 42 patients in the ablation plus immunotherapy group and 20 patients in the immunotherapy group were included in the final analysis (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Results, subgroup analysis",
+        "text": "Additionally, all patients in the ablation group underwent pre-ablation biopsy. Patients with negative pathology showed a trend toward prolonged PFS (median: NA vs. 22.4 vs. 11.7 months, p < 0.001) and OS (mOS: NA vs.NA, p = 0.104) compared to those with positive pathology or no ablation (Fig. 3d, e)."
+      }
+    },
+    {
+      "id": "p16-tg-boost-fatigue",
+      "kind": "reported-percentage",
+      "endpoint": "Fatigue attributed to immunotherapy",
+      "endpointType": "safety",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "percent": 19,
+          "numerator": 8,
+          "denominator": 42
+        },
+        {
+          "group": "Maintenance immunotherapy alone",
+          "percent": 15,
+          "numerator": 3,
+          "denominator": 20
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": " | With ablation (n = 42) | Without ablation (n = 20)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Table 2",
+        "text": "Fatigue | 8 (19.0) | 1 (2.3) | 3 (15.0) | 1 (5.0)"
+      }
+    },
+    {
+      "id": "p16-tg-boost-fatigue-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher fatigue attributed to immunotherapy",
+      "endpointType": "safety",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Grade 3 or higher during safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "percent": 2.3,
+          "numerator": 1,
+          "denominator": 42
+        },
+        {
+          "group": "Maintenance immunotherapy alone",
+          "percent": 5,
+          "numerator": 1,
+          "denominator": 20
+        }
+      ],
+      "context": {
+        "location": "Table 2, treatment groups and grades",
+        "text": "With ablation (n = 42) Without ablation (n = 20) All grades Grade ≥ 3 All grades Grade ≥ 3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Table 2",
+        "text": "Fatigue | 8 (19.0) | 1 (2.3) | 3 (15.0) | 1 (5.0)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p16-tg-boost-pneumonia",
+      "kind": "reported-percentage",
+      "endpoint": "Pneumonia attributed to immunotherapy",
+      "endpointType": "safety",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "percent": 14.3,
+          "numerator": 6,
+          "denominator": 42
+        },
+        {
+          "group": "Maintenance immunotherapy alone",
+          "percent": 10,
+          "numerator": 2,
+          "denominator": 20
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": " | With ablation (n = 42) | Without ablation (n = 20)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Table 2",
+        "text": "Pneumonia | 6 (14.3) | 1 (2.3) | 2 (10.0) | 1 (5.0)"
+      }
+    },
+    {
+      "id": "p16-tg-boost-pneumonia-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher pneumonia attributed to immunotherapy",
+      "endpointType": "safety",
+      "cohort": "p16-tg-boost-treated",
+      "population": "Advanced NSCLC with limited residual disease after first-line immunotherapy, excluding withdrawals before treatment",
+      "groupBasis": "assigned-treatment",
+      "assessment": "Grade 3 or higher during safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "percent": 2.3,
+          "numerator": 1,
+          "denominator": 42
+        },
+        {
+          "group": "Maintenance immunotherapy alone",
+          "percent": 5,
+          "numerator": 1,
+          "denominator": 20
+        }
+      ],
+      "context": {
+        "location": "Table 2, treatment groups and grades",
+        "text": "With ablation (n = 42) Without ablation (n = 20) All grades Grade ≥ 3 All grades Grade ≥ 3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Table 2",
+        "text": "Pneumonia | 6 (14.3) | 1 (2.3) | 2 (10.0) | 1 (5.0)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p16-tg-boost-pneumothorax",
+      "kind": "reported-percentage",
+      "endpoint": "Ablation-related pneumothorax",
+      "endpointType": "safety",
+      "cohort": "p16-tg-boost-ablation",
+      "population": "Patients receiving ablation plus maintenance immunotherapy",
+      "groupBasis": "single-group",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "percent": 35.7,
+          "numerator": 15,
+          "denominator": 42
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "As for ablation-related adverse events, pneumothorax (15/42, 35.7%), pleural effusion (10/42, 23.8%), bronchopulmonary hemorrhage (8/42, 19.0%), pleurodynia (6/42, 14.3%), asthenia (6/42, 14.3%), decreased appetite (5/42, 11.9%), fatigue (4/42, 9.5%), pneumonia (2/42, 4.8%) were reported. Notably, 1 patient was observed with grade 3 pneumothorax (Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Table 2",
+        "text": "Pneumothorax | 15 (35.7) | 1 (2.3)"
+      }
+    },
+    {
+      "id": "p16-tg-boost-pneumothorax-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Severe ablation-related pneumothorax",
+      "endpointType": "safety",
+      "cohort": "p16-tg-boost-ablation",
+      "population": "Patients receiving ablation plus maintenance immunotherapy",
+      "groupBasis": "single-group",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "percent": 2.3,
+          "numerator": 1,
+          "denominator": 42
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Results, safety",
+        "text": "As for ablation-related adverse events, pneumothorax (15/42, 35.7%), pleural effusion (10/42, 23.8%), bronchopulmonary hemorrhage (8/42, 19.0%), pleurodynia (6/42, 14.3%), asthenia (6/42, 14.3%), decreased appetite (5/42, 11.9%), fatigue (4/42, 9.5%), pneumonia (2/42, 4.8%) were reported. Notably, 1 patient was observed with grade 3 pneumothorax (Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Table 2",
+        "text": "Pneumothorax | 15 (35.7) | 1 (2.3)"
+      }
+    },
+    {
+      "id": "p16-tg-boost-effusion",
+      "kind": "reported-percentage",
+      "endpoint": "Ablation-related pleural effusion",
+      "endpointType": "safety",
+      "cohort": "p16-tg-boost-ablation",
+      "population": "Patients receiving ablation plus maintenance immunotherapy",
+      "groupBasis": "single-group",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Ablation plus maintenance immunotherapy",
+          "percent": 23.8,
+          "numerator": 10,
+          "denominator": 42
+        }
+      ],
+      "context": {
+        "location": "Results, safety",
+        "text": "As for ablation-related adverse events, pneumothorax (15/42, 35.7%), pleural effusion (10/42, 23.8%), bronchopulmonary hemorrhage (8/42, 19.0%), pleurodynia (6/42, 14.3%), asthenia (6/42, 14.3%), decreased appetite (5/42, 11.9%), fatigue (4/42, 9.5%), pneumonia (2/42, 4.8%) were reported. Notably, 1 patient was observed with grade 3 pneumothorax (Table 2)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12603194/",
+        "location": "Table 2",
+        "text": "Pleural effusion | 10 (23.8) | 0"
+      }
+    }
+  ],
+  "41896648": [
+    {
+      "id": "p16-tg-pres-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-pres-sq",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Gotistobart",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.84
+      },
+      "hypothesisTest": {
+        "pValue": 0.0102,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Nominal log rank"
+      },
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 14.5
+      },
+      "nEvents": 45,
+      "nAnalysed": 87,
+      "context": {
+        "location": "Table 2",
+        "text": "Nominal P value (two-sided log rank) | 0.0102"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, squamous NSCLC",
+        "text": "At a median follow-up of 14.5 months (range 0.1–18.8 months) and 45/87 (51.7%) events, median OS was not reached (95% confidence interval (CI) 9.3 months to not evaluable (NE)) with gotistobart and 10.0 months (95% CI 6.2 to 11.9 months) with docetaxel (hazard ratio (HR) 0.46, 95% CI 0.25 to 0.84, two-sided P value = 0.0102)."
+      }
+    },
+    {
+      "id": "p16-tg-pres-os-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-pres-sq",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "median": "not-reached",
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.3,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "median": 10,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.2,
+            "upper": 11.9
+          }
+        }
+      ],
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2",
+        "text": "Endpoint | Gotistobart (n = 45) | Docetaxel (n = 42)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, squamous NSCLC",
+        "text": "At a median follow-up of 14.5 months (range 0.1–18.8 months) and 45/87 (51.7%) events, median OS was not reached (95% confidence interval (CI) 9.3 months to not evaluable (NE)) with gotistobart and 10.0 months (95% CI 6.2 to 11.9 months) with docetaxel (hazard ratio (HR) 0.46, 95% CI 0.25 to 0.84, two-sided P value = 0.0102)."
+      }
+    },
+    {
+      "id": "p16-tg-pres-os-year",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-pres-sq",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 63.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46.9,
+            "upper": 75.5
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 30.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.2,
+            "upper": 45.6
+          }
+        }
+      ],
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2",
+        "text": "Endpoint | Gotistobart (n = 45) | Docetaxel (n = 42)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 2",
+        "text": "12-month OS rate, % (95% CI) | 63.1 (46.9 to 75.5) | 30.3 (16.2 to 45.6)"
+      }
+    },
+    {
+      "id": "p16-tg-pres-pfs",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-pres-sq",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "measure": "hazard-ratio",
+      "group": "Gotistobart",
+      "referenceGroup": "Docetaxel",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.13
+      },
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2",
+        "text": "Endpoint | Gotistobart (n = 45) | Docetaxel (n = 42)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, squamous NSCLC",
+        "text": "Despite similar median PFS of 2.4 months (95% CI 2.1 to 4.5 months) with gotistobart and 2.6 months (95% CI 2.1 to 3.9 months) with docetaxel, a trend with improved PFS was observed in the gotistobart arm over docetaxel (HR 0.69, 95% CI 0.42 to 1.13) (Fig. 2b)."
+      }
+    },
+    {
+      "id": "p16-tg-pres-pfs-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-pres-sq",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "median": 2.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.1,
+            "upper": 4.5
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "median": 2.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.1,
+            "upper": 3.9
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2",
+        "text": "Endpoint | Gotistobart (n = 45) | Docetaxel (n = 42)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, squamous NSCLC",
+        "text": "Despite similar median PFS of 2.4 months (95% CI 2.1 to 4.5 months) with gotistobart and 2.6 months (95% CI 2.1 to 3.9 months) with docetaxel, a trend with improved PFS was observed in the gotistobart arm over docetaxel (HR 0.69, 95% CI 0.42 to 1.13) (Fig. 2b)."
+      }
+    },
+    {
+      "id": "p16-tg-pres-pfs-year",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-pres-sq",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 25.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.2,
+            "upper": 39.2
+          }
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 0
+        }
+      ],
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2",
+        "text": "Endpoint | Gotistobart (n = 45) | Docetaxel (n = 42)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 2",
+        "text": "12-month PFS rate, % (95% CI) | 25.2 (13.2 to 39.2) | 0 (NE to NE)"
+      }
+    },
+    {
+      "id": "p16-tg-pres-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-pres-sq",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "assessment": "Confirmed response by investigator",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 20,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.6,
+            "upper": 34.6
+          },
+          "numerator": 9,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 4.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.6,
+            "upper": 16.2
+          },
+          "numerator": 2,
+          "denominator": 42
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Endpoint | Gotistobart (n = 45) | Docetaxel (n = 42)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 2",
+        "text": "Confirmed ORR, no. (%; 95% CI) | 9 (20.0; 9.6 to 34.6) | 2 (4.8; 0.6 to 16.2)"
+      }
+    },
+    {
+      "id": "p16-tg-pres-os-non-sq",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-pres-non-sq",
+      "population": "Metastatic non-squamous NSCLC at the selected dose in the nonpivotal stage",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Gotistobart"
+        },
+        {
+          "group": "Docetaxel"
+        }
+      ],
+      "direction": "Median numerically longer with docetaxel",
+      "numbersIn": "Supplementary Table 3",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Three hundred patients were screened and 217 patients were enrolled in stage 1 of the study, of which 91 patients had sqNSCLC and 126 had non-sqNSCLC (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, squamous NSCLC",
+        "text": "For patients with non‑sqNSCLC, the median OS, 12-month survival rates and median PFS were numerically better in the docetaxel arm than in the gotistobart arm (6 mg kg−1 Q3W with two loading doses of 10 mg kg−1) (Supplementary Table 3)."
+      }
+    },
+    {
+      "id": "p16-tg-pres-pfs-non-sq",
+      "kind": "stated-comparison",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-pres-non-sq",
+      "population": "Metastatic non-squamous NSCLC at the selected dose in the nonpivotal stage",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Gotistobart"
+        },
+        {
+          "group": "Docetaxel"
+        }
+      ],
+      "direction": "Median numerically longer with docetaxel",
+      "numbersIn": "Supplementary Table 3",
+      "context": {
+        "location": "Results, patient disposition",
+        "text": "Three hundred patients were screened and 217 patients were enrolled in stage 1 of the study, of which 91 patients had sqNSCLC and 126 had non-sqNSCLC (Fig. 1)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, squamous NSCLC",
+        "text": "For patients with non‑sqNSCLC, the median OS, 12-month survival rates and median PFS were numerically better in the docetaxel arm than in the gotistobart arm (6 mg kg−1 Q3W with two loading doses of 10 mg kg−1) (Supplementary Table 3)."
+      }
+    },
+    {
+      "id": "p16-tg-pres-trae",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 84.4,
+          "numerator": 38,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 90.2,
+          "numerator": 37,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 3",
+        "text": "Any | 38 (84.4) | 19 (42.2) | 37 (90.2) | 20 (48.8)"
+      }
+    },
+    {
+      "id": "p16-tg-pres-trae-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 42.2,
+          "numerator": 19,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 48.8,
+          "numerator": 20,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3, treatment-related events and grades",
+        "text": "AEs, no. (%) Gotistobart (n = 45) Docetaxel (n = 41) Any grade Grade ≥3 Any grade Grade ≥3"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 3",
+        "text": "Any | 38 (84.4) | 19 (42.2) | 37 (90.2) | 20 (48.8)"
+      },
+      "adverseEventGrade": {
+        "minimum": 3
+      }
+    },
+    {
+      "id": "p16-tg-pres-serious",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 42.2,
+          "numerator": 19,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 29.3,
+          "numerator": 12,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 3",
+        "text": "Any serious AE | 19 (42.2) | – | 12 (29.3) | –"
+      }
+    },
+    {
+      "id": "p16-tg-pres-diarrhoea",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related diarrhoea",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 28.9,
+          "numerator": 13,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 9.8,
+          "numerator": 4,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 3",
+        "text": "Diarrhea | 13 (28.9) | 2 (4.4) | 4 (9.8) | 0"
+      }
+    },
+    {
+      "id": "p16-tg-pres-anaemia",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related anaemia",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 15.6,
+          "numerator": 7,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 36.6,
+          "numerator": 15,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 3",
+        "text": "Anemia | 7 (15.6) | 0 | 15 (36.6) | 1 (2.4)"
+      }
+    },
+    {
+      "id": "p16-tg-pres-neutrophils",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related decrease in neutrophil count",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 11.1,
+          "numerator": 5,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 24.4,
+          "numerator": 10,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 3",
+        "text": "Decreased neutrophil count | 5 (11.1) | 0 | 10 (24.4) | 10 (24.4)"
+      }
+    },
+    {
+      "id": "p16-tg-pres-colitis",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related colitis",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 11.1,
+          "numerator": 5,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Table 3",
+        "text": "Colitis | 5 (11.1) | 4 (8.9) | 0 | 0"
+      }
+    },
+    {
+      "id": "p16-tg-pres-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3 or higher adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 66.7,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 63.4,
+          "denominator": 41
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, safety",
+        "text": "In patients with sqNSCLC, at least one any-grade adverse event (AE) was experienced by all patients treated with gotistobart and 40/41 patients (97.6%) treated with docetaxel, and the rate of grade ≥3 AEs was similar (66.7% with gotistobart and 63.4% with docetaxel)."
+      }
+    },
+    {
+      "id": "p16-tg-pres-stop",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation because of adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 22.2,
+          "numerator": 10,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 4.9,
+          "numerator": 2,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, safety",
+        "text": "Ten patients treated with gotistobart (22.2%) and two patients treated with docetaxel (4.9%) discontinued treatment owing to AEs (Supplementary Table 4); these AEs were judged to be treatment related in six patients in the gotistobart arm and in both patients in the docetaxel arm."
+      }
+    },
+    {
+      "id": "p16-tg-pres-immune",
+      "kind": "reported-percentage",
+      "endpoint": "Immune-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-pres-safety",
+      "population": "Metastatic squamous NSCLC after checkpoint inhibition and platinum chemotherapy, nonpivotal stage at the selected dose",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Gotistobart",
+          "percent": 60,
+          "numerator": 27,
+          "denominator": 45
+        },
+        {
+          "group": "Docetaxel",
+          "percent": 9.8,
+          "numerator": 4,
+          "denominator": 41
+        }
+      ],
+      "context": {
+        "location": "Table 3",
+        "text": "AEs, no. (%) | Gotistobart (n = 45) | Docetaxel (n = 41)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13278949/",
+        "location": "Results, safety",
+        "text": "Overall, 60.0% of patients (n = 27) in the gotistobart arm experienced at least one irAE of any grade compared to 9.8% of patients (n = 4) in the docetaxel arm (Supplementary Table 5)."
+      }
+    }
+  ],
+  "42507968": [
+    {
+      "id": "p16-tg-sky-pfs",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "measure": "hazard-ratio",
+      "group": "Tiragolumab plus atezolizumab",
+      "referenceGroup": "Placebo plus atezolizumab",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.63,
+        "upper": 0.97
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.001,
+        "sidedness": "two-sided"
+      },
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 9.9
+      },
+      "nEvents": 337,
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "Efficacy analyses were performed in the PAS and SAS, with patients grouped according to the treatment assigned at randomization. To control the overall type 1 error rate at 0.05, INV-PFS and OS in the PAS were tested with a two-sided α value of .001 and .049, respectively. Further statistical methods, including power calculations, planned analyses, the hierarchical testing procedure, and statistical tests used, are presented in the Data Supplement."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "The final analysis of INV-PFS in the PAS took place after 337 events had been observed: 158 in the tiragolumab plus atezolizumab group and 179 in the placebo plus atezolizumab group. At data cutoff (Mar 12, 2022), the median duration of follow-up was 9.9 months (IQR, 6.2-13.8), with a median INV-PFS of 7.0 months (95% CI, 5.6 to 9.8) in the tiragolumab plus atezolizumab group and 5.6 months (95% CI, 4.4 to 7.0) in the placebo plus atezolizumab group (hazard ratio [HR], 0.78 [95% CI, 0.63 to 0.97]; P = .02; Fig 2)."
+      }
+    },
+    {
+      "id": "p16-tg-sky-os",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "measure": "hazard-ratio",
+      "group": "Tiragolumab plus atezolizumab",
+      "referenceGroup": "Placebo plus atezolizumab",
+      "estimate": 0.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.08
+      },
+      "hypothesisTest": {
+        "pValue": 0.22,
+        "relation": "equal",
+        "prespecifiedAlpha": 0.049,
+        "sidedness": "two-sided"
+      },
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 17.9
+      },
+      "nEvents": 345,
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "Efficacy analyses were performed in the PAS and SAS, with patients grouped according to the treatment assigned at randomization. To control the overall type 1 error rate at 0.05, INV-PFS and OS in the PAS were tested with a two-sided α value of .001 and .049, respectively. Further statistical methods, including power calculations, planned analyses, the hierarchical testing procedure, and statistical tests used, are presented in the Data Supplement."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "The final OS analysis was conducted after 345 events had been observed, with 170 deaths in the tiragolumab plus atezolizumab group and 175 deaths in the placebo plus atezolizumab group. At data cutoff (September 24, 2024; median duration of follow-up 17.9 months [IQR, 6.7-39.1]), median OS was 23.1 months (95% CI, 17.7 to 28.8) in the tiragolumab plus atezolizumab group and 16.9 months (95% CI, 14.6 to 21.3) in the placebo plus atezolizumab group (HR, 0.87 [95% CI, 0.71 to 1.08]; P = .22; Fig 3); the primary end point of OS also failed to cross the statistical boundary for significance."
+      }
+    },
+    {
+      "id": "p16-tg-sky-pfs-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "median": 7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 9.8
+          }
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.4,
+            "upper": 7
+          }
+        }
+      ],
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "context": {
+        "location": "Methods, primary analysis set",
+        "text": "The primary end points were investigator-assessed PFS (INV-PFS) and OS based on the primary analysis set (PAS), defined as all randomly assigned patients with high tumor PD-L1 expression (TPS ≥50%) determined by the IHC 22C3 pharmDx assay."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "At data cutoff (Mar 12, 2022), the median duration of follow-up was 9.9 months (IQR, 6.2-13.8), with a median INV-PFS of 7.0 months (95% CI, 5.6 to 9.8) in the tiragolumab plus atezolizumab group and 5.6 months (95% CI, 4.4 to 7.0) in the placebo plus atezolizumab group (hazard ratio [HR], 0.78 [95% CI, 0.63 to 0.97]; P = .02; Fig 2)."
+      }
+    },
+    {
+      "id": "p16-tg-sky-os-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "median": 23.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.7,
+            "upper": 28.8
+          }
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "median": 16.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.6,
+            "upper": 21.3
+          }
+        }
+      ],
+      "analysis": "co-primary",
+      "maturity": {
+        "final": true
+      },
+      "context": {
+        "location": "Methods, primary analysis set",
+        "text": "The primary end points were investigator-assessed PFS (INV-PFS) and OS based on the primary analysis set (PAS), defined as all randomly assigned patients with high tumor PD-L1 expression (TPS ≥50%) determined by the IHC 22C3 pharmDx assay."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "At data cutoff (September 24, 2024; median duration of follow-up 17.9 months [IQR, 6.7-39.1]), median OS was 23.1 months (95% CI, 17.7 to 28.8) in the tiragolumab plus atezolizumab group and 16.9 months (95% CI, 14.6 to 21.3) in the placebo plus atezolizumab group (HR, 0.87 [95% CI, 0.71 to 1.08]; P = .22; Fig 3); the primary end point of OS also failed to cross the statistical boundary for significance."
+      }
+    },
+    {
+      "id": "p16-tg-sky-pfs-update",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "measure": "hazard-ratio",
+      "group": "Tiragolumab plus atezolizumab",
+      "referenceGroup": "Placebo plus atezolizumab",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.69,
+        "upper": 1.01
+      },
+      "endpointDefinition": "Investigator-assessed progression or death at the final overall survival analysis",
+      "context": {
+        "location": "Methods, primary analysis set",
+        "text": "The primary end points were investigator-assessed PFS (INV-PFS) and OS based on the primary analysis set (PAS), defined as all randomly assigned patients with high tumor PD-L1 expression (TPS ≥50%) determined by the IHC 22C3 pharmDx assay."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "At final OS analysis, 217 patients in the tiragolumab plus atezolizumab group and 225 patients in the placebo plus atezolizumab group had experienced an INV-PFS event, and median INV-PFS was the same as at the final INV-PFS analysis (7.0 months [95% CI, 5.6 to 9.7] v 5.6 months [95% CI, 4.3 to 7.0], respectively; HR, 0.83 [95% CI, 0.69 to 1.01])."
+      }
+    },
+    {
+      "id": "p16-tg-sky-pfs-update-med",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "median": 7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 9.7
+          }
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "median": 5.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.3,
+            "upper": 7
+          }
+        }
+      ],
+      "endpointDefinition": "Investigator-assessed progression or death at the final overall survival analysis",
+      "context": {
+        "location": "Methods, primary analysis set",
+        "text": "The primary end points were investigator-assessed PFS (INV-PFS) and OS based on the primary analysis set (PAS), defined as all randomly assigned patients with high tumor PD-L1 expression (TPS ≥50%) determined by the IHC 22C3 pharmDx assay."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "At final OS analysis, 217 patients in the tiragolumab plus atezolizumab group and 225 patients in the placebo plus atezolizumab group had experienced an INV-PFS event, and median INV-PFS was the same as at the final INV-PFS analysis (7.0 months [95% CI, 5.6 to 9.7] v 5.6 months [95% CI, 4.3 to 7.0], respectively; HR, 0.83 [95% CI, 0.69 to 1.01])."
+      }
+    },
+    {
+      "id": "p16-tg-sky-orr",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response rate",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "assessment": "Investigator-assessed response at final analysis",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 45.8
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 35.1
+        }
+      ],
+      "context": {
+        "location": "Methods, primary analysis set",
+        "text": "The primary end points were investigator-assessed PFS (INV-PFS) and OS based on the primary analysis set (PAS), defined as all randomly assigned patients with high tumor PD-L1 expression (TPS ≥50%) determined by the IHC 22C3 pharmDx assay."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "At the time of the final OS analysis (data cutoff: September 24, 2024), investigator-assessed ORR was 45.8% (CR 1.5%; PR 44.3%) in the tiragolumab plus atezolizumab group and 35.1% (CR 1.2%; PR 34.0%) in the placebo plus atezolizumab group (Data Supplement, Table S2)."
+      }
+    },
+    {
+      "id": "p16-tg-sky-os-sub",
+      "kind": "stated-comparison",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab"
+        },
+        {
+          "group": "Placebo plus atezolizumab"
+        }
+      ],
+      "direction": "No significant treatment effect in favour of adding tiragolumab",
+      "numbersIn": "Data Supplement, Fig S6",
+      "context": {
+        "location": "Methods, primary analysis set",
+        "text": "The primary end points were investigator-assessed PFS (INV-PFS) and OS based on the primary analysis set (PAS), defined as all randomly assigned patients with high tumor PD-L1 expression (TPS ≥50%) determined by the IHC 22C3 pharmDx assay."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "An improvement in INV-PFS was observed across key subgroups for patients treated with tiragolumab plus atezolizumab, compared with placebo plus atezolizumab (Data Supplement, Fig S5). Subgroup analyses of OS did not show any significant treatment effect in favor of tiragolumab plus atezolizumab over placebo plus atezolizumab (Data Supplement, Fig S6)."
+      }
+    },
+    {
+      "id": "p16-tg-sky-pfs-sub",
+      "kind": "stated-comparison",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "cohort": "p16-tg-sky-pas",
+      "population": "Untreated advanced NSCLC with PD-L1 TPS ≥50% on the 22C3 pharmDx assay, primary analysis set",
+      "groupBasis": "assigned-treatment",
+      "timeOrigin": "randomization",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab"
+        },
+        {
+          "group": "Placebo plus atezolizumab"
+        }
+      ],
+      "direction": "Investigator-assessed progression estimates favoured adding tiragolumab across key subgroups",
+      "numbersIn": "Data Supplement, Fig S5",
+      "context": {
+        "location": "Methods, primary analysis set",
+        "text": "The primary end points were investigator-assessed PFS (INV-PFS) and OS based on the primary analysis set (PAS), defined as all randomly assigned patients with high tumor PD-L1 expression (TPS ≥50%) determined by the IHC 22C3 pharmDx assay."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Results, primary analysis set",
+        "text": "An improvement in INV-PFS was observed across key subgroups for patients treated with tiragolumab plus atezolizumab, compared with placebo plus atezolizumab (Data Supplement, Fig S5). Subgroup analyses of OS did not show any significant treatment effect in favor of tiragolumab plus atezolizumab over placebo plus atezolizumab (Data Supplement, Fig S6)."
+      }
+    },
+    {
+      "id": "p16-tg-sky-any",
+      "kind": "reported-percentage",
+      "endpoint": "Any adverse event",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 95.9,
+          "numerator": 256,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 91.3,
+          "numerator": 240,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "All grade AEs, any cause, No. (%) | 256 (95.9) | 240 (91.3)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3–4 adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 41.2,
+          "numerator": 110,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 33.8,
+          "numerator": 89,
+          "denominator": 263
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Grade 3-4 | 110 (41.2) | 89 (33.8)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-fatal",
+      "kind": "reported-percentage",
+      "endpoint": "Fatal adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 10.9,
+          "numerator": 29,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 9.9,
+          "numerator": 26,
+          "denominator": 263
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Grade 5 | 29 (10.9) | 26 (9.9)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-trae",
+      "kind": "reported-percentage",
+      "endpoint": "Treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 75.7,
+          "numerator": 202,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 60.1,
+          "numerator": 158,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "AEs related to any treatment, No. (%) | 202 (75.7) | 158 (60.1)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-trae-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3–4 treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 19.9,
+          "numerator": 53,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 9.5,
+          "numerator": 25,
+          "denominator": 263
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Grade 3-4 | 53 (19.9) | 25 (9.5)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-trae-fatal",
+      "kind": "reported-percentage",
+      "endpoint": "Fatal treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 1.5,
+          "numerator": 4,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 263
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Grade 5 | 4 (1.5) | 2 (0.8)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-serious",
+      "kind": "reported-percentage",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 43.1,
+          "numerator": 115,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 41.1,
+          "numerator": 108,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Serious AEs, any cause, No. (%) | 115 (43.1) | 108 (41.1)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-serious-related",
+      "kind": "reported-percentage",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 13.9,
+          "numerator": 37,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 7.6,
+          "numerator": 20,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Related to any treatment | 37 (13.9) | 20 (7.6)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-stop",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to treatment withdrawal",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 16.1,
+          "numerator": 43,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 6.5,
+          "numerator": 17,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "AEs leading to any treatment withdrawal, No. (%) | 43 (16.1) | 17 (6.5)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-interrupt",
+      "kind": "reported-percentage",
+      "endpoint": "Adverse events leading to dose interruption",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 49.4,
+          "numerator": 132,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 41.1,
+          "numerator": 108,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "AEs leading to any dose interruption, No. (%) | 132 (49.4) | 108 (41.1)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-immune",
+      "kind": "reported-percentage",
+      "endpoint": "Immune-mediated adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 70,
+          "numerator": 187,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 50.6,
+          "numerator": 133,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Immune-mediated AEs, No. (%) | 187 (70.0) | 133 (50.6)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-immune-severe",
+      "kind": "reported-percentage",
+      "endpoint": "Grade 3–4 immune-mediated adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 16.1,
+          "numerator": 43,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 9.9,
+          "numerator": 26,
+          "denominator": 263
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Grade 3-4 | 43 (16.1) | 26 (9.9)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-immune-fatal",
+      "kind": "reported-percentage",
+      "endpoint": "Fatal immune-mediated adverse events",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 0.7,
+          "numerator": 2,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 0.8,
+          "numerator": 2,
+          "denominator": 263
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Grade 5 | 2 (0.7) | 2 (0.8)"
+      }
+    },
+    {
+      "id": "p16-tg-sky-steroids",
+      "kind": "reported-percentage",
+      "endpoint": "Immune-mediated adverse events requiring systemic corticosteroids",
+      "endpointType": "safety",
+      "cohort": "p16-tg-sky-safety",
+      "population": "All treated patients with advanced NSCLC eligible by PD-L1 22C3 TPS or SP263 tumour cell testing",
+      "groupBasis": "assigned-treatment",
+      "assessment": "During safety follow-up",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Tiragolumab plus atezolizumab",
+          "percent": 24.3,
+          "numerator": 65,
+          "denominator": 267
+        },
+        {
+          "group": "Placebo plus atezolizumab",
+          "percent": 12.5,
+          "numerator": 33,
+          "denominator": 263
+        }
+      ],
+      "context": {
+        "location": "Table 2",
+        "text": "Event | Tiragolumab + Atezolizumab (n = 267) | Placebo + Atezolizumab (n = 263)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13528838/",
+        "location": "Table 2",
+        "text": "Required systemic corticosteroids | 65 (24.3) | 33 (12.5)"
+      }
+    }
+  ]
+}

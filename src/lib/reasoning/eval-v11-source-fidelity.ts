@@ -41,11 +41,11 @@ function requireFixture(ok: unknown, id: string): asserts ok {
 
 // New indexes and caches for each fault. Share read-only records and clone
 // every record we edit, including its nested evidence and source fields.
-function fork(g: ArgumentGraph) {
+function fork(g: ArgumentGraph, shareResults = false) {
   return new ArgumentGraph({
     claims: [...g.claims.values()], bindings: [...g.bindings.values()], cohorts: [...g.cohorts.values()],
     defeaters: [...g.defeaters], consumers: g.consumers, inputs: g.inputs,
-  }, new Map(g.results), { cancerParents: g.cancerParents });
+  }, shareResults ? g.results : new Map(g.results), { cancerParents: g.cancerParents });
 }
 
 const olympia = "olympia-os-hr-itt-2026";
@@ -150,7 +150,7 @@ function proseDrift(g: ArgumentGraph) {
 }
 
 function droppedDefeater(g: ArgumentGraph, baseline: Contradiction[]) {
-  const edited = fork(g);
+  const edited = fork(g, true);
   const index = edited.defeaters.findIndex(d => d.id === defeater && d.status === "open"
     && "claim" in d.target && d.target.claim === singleArm);
   requireFixture(index >= 0 && decisionModels.some(m => m.options.some(o => o.argumentsFor.some(a => a.claim === singleArm))), defeater);

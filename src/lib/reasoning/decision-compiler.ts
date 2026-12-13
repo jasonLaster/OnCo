@@ -7,7 +7,7 @@ import { openEligibilityOf, optionSituations, type DecisionModel, type DecisionO
 import { excludesSubtype } from "./subtype-exclusions";
 import { assayResolvedPatient } from "./patient-safety";
 import { projectClaim } from "./projection";
-import { compareOptions } from "./reasoner";
+import { optionPairs } from "./reasoner";
 import { TIER_LABEL, domainLabel, tierRank } from "./reasoning-labels";
 import { DIMENSIONS, DIMENSION_NAMES, cancerRelation, dimensionRelation, type Dimension, type Situation } from "./situation";
 
@@ -465,7 +465,7 @@ export function incomparablePairs(graph: ArgumentGraph, model: DecisionModel): [
   const byId = new Map(model.options.map(o => [o.id, o]));
   const declares = model.options.some(o => o.conflictsWith.length);
   const alternatives = (a: string, b: string) => !declares || byId.get(a)!.conflictsWith.includes(b) || byId.get(b)!.conflictsWith.includes(a);
-  return compareOptions(graph, model, model.situation).pairs.filter(p => p.relation === "incomparable" && alternatives(p.a, p.b)).map(p => [p.a, p.b]);
+  return optionPairs(graph, model, model.situation).filter(p => p.relation === "incomparable" && alternatives(p.a, p.b)).map(p => [p.a, p.b]);
 }
 
 export const priorDrugsFor = (questions: readonly CompiledQuestion[], a: Answers): string[] =>
@@ -1016,15 +1016,9 @@ export function compileDecisionModelToTool(graph: ArgumentGraph, model: Decision
     witnesses[entry.id] = w;
   }
   const space = config.questions.reduce((n, q) => n * q.options.length, 1);
-  let gapWitness: Answers | undefined;
-  if (space <= EXHAUSTIVE_LIMIT) {
-    for (let i = 0; i < space && !gapWitness; i++) {
-      const a: Answers = {};
-      let k = i;
-      for (let q = config.questions.length - 1; q >= 0; q--) { const n = config.questions[q].options.length; a[config.questions[q].id] = config.questions[q].options[k % n].value; k = Math.floor(k / n); }
-      if (!evaluate(a).covered) gapWitness = a;
-    }
-  } else gapWitness = search.gap();
+  // The pruned program search is sound over the exact program relations and checks any witness with `evaluate`,
+  // avoiding exhaustive enumeration of thousands of already-covered answer combinations at compile time.
+  const gapWitness: Answers | undefined = search.gap();
   // G4b: an aid whose companions state the guideline's silence covers every answer, or it does not compile.
   if (hasGapCompanion && gapWitness) throw new Error(`${model.id}: ${JSON.stringify(gapWitness)} shows no option card and no companion that states the gap`);
   const reachesGap = gapWitness !== undefined;

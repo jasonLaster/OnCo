@@ -559,26 +559,8 @@ export function dominates(
  * contraindicates (a checkpoint inhibitor for a person ineligible for one) is ineligible here too. `context` passes
  * measured atoms and treatment history to it.
  */
-export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation, context: EvaluationContext = {}): { model: string; options: OptionComparison[]; ranking: string[]; pairs: OptionPair[] } {
-  const graded = (args: { claim: string; summary: string; openDoubts: number; independentCohorts: number }[]): GradedArgument[] =>
-    args.map(a => ({ claim: a.claim, summary: a.summary, tier: g.claims.has(a.claim) ? gradeClaim(g, a.claim).tier : "untested", independentCohorts: a.independentCohorts, openDoubts: a.openDoubts }));
-  const options: OptionComparison[] = evaluateDecision(g, model, patient, context).map(o => {
-    const forArgs = graded(o.argumentsFor);
-    const against = graded(o.argumentsAgainst);
-    const strongestFor = strongest(forArgs);
-    const strongestAgainst = strongest(against);
-    const strongestComparative = strongest(forArgs.filter(a => g.claims.get(a.claim)?.kind === "effect"));
-    const verdict: OptionComparison["verdict"] = o.eligibility === "ineligible" ? "ineligible"
-      : o.eligibility === "undetermined" ? "undetermined"
-        : against.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor) ? "contested"
-          : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 ? "supported" : "uncertain";
-    return {
-      id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
-      for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
-      independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
-      openDefeaters: o.openDefeaters, uncertainties: o.uncertainties, verdict, dominatedBy: [],
-    };
-  });
+/** Pairwise head-to-head vs incomparable relations between a model's options for one patient. */
+export function optionPairs(g: ArgumentGraph, model: DecisionModel, patient: Situation): OptionPair[] {
   const pairs: OptionPair[] = [];
   for (let i = 0; i < model.options.length; i++) {
     for (let j = i + 1; j < model.options.length; j++) {
@@ -606,6 +588,30 @@ export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: 
       });
     }
   }
+  return pairs;
+}
+
+export function compareOptions(g: ArgumentGraph, model: DecisionModel, patient: Situation, context: EvaluationContext = {}): { model: string; options: OptionComparison[]; ranking: string[]; pairs: OptionPair[] } {
+  const graded = (args: { claim: string; summary: string; openDoubts: number; independentCohorts: number }[]): GradedArgument[] =>
+    args.map(a => ({ claim: a.claim, summary: a.summary, tier: g.claims.has(a.claim) ? gradeClaim(g, a.claim).tier : "untested", independentCohorts: a.independentCohorts, openDoubts: a.openDoubts }));
+  const options: OptionComparison[] = evaluateDecision(g, model, patient, context).map(o => {
+    const forArgs = graded(o.argumentsFor);
+    const against = graded(o.argumentsAgainst);
+    const strongestFor = strongest(forArgs);
+    const strongestAgainst = strongest(against);
+    const strongestComparative = strongest(forArgs.filter(a => g.claims.get(a.claim)?.kind === "effect"));
+    const verdict: OptionComparison["verdict"] = o.eligibility === "ineligible" ? "ineligible"
+      : o.eligibility === "undetermined" ? "undetermined"
+        : against.length && tierIndex(strongestAgainst) <= tierIndex(strongestFor) ? "contested"
+          : tierIndex(strongestFor) <= 1 && tierIndex(strongestComparative) <= 1 && o.openDefeaters.length === 0 ? "supported" : "uncertain";
+    return {
+      id: o.id, label: o.label, applies: o.applies, eligibility: o.eligibility, missingDimensions: o.missingDimensions, eligibilityGaps: o.eligibilityGaps,
+      for: forArgs, against, strongestFor, strongestAgainst, strongestComparative,
+      independentCohorts: Math.max(0, ...forArgs.map(a => a.independentCohorts)),
+      openDefeaters: o.openDefeaters, uncertainties: o.uncertainties, verdict, dominatedBy: [],
+    };
+  });
+  const pairs = optionPairs(g, model, patient);
   const pairOf = (x: string, y: string) => pairs.find(p => p.relation === "head-to-head" && ((p.a === x && p.b === y) || (p.a === y && p.b === x)));
   const eligible = options.filter(o => o.applies);
   for (const b of eligible) {

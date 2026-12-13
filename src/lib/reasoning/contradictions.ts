@@ -49,14 +49,16 @@ const overlaps = (g: ArgumentGraph, a: Situation, b: Situation) => {
 // side its point lies on, nor does an opposition imply statistical significance.
 function points(g: ArgumentGraph, c: Claim): Point[] {
   const out: Point[] = [];
+  const claimInt = JSON.stringify(arm(c.intervention));
+  const claimComp = JSON.stringify(arm(c.comparator));
   for (const line of c.evidence) {
     const id = line.result;
     if (!id || line.direction !== "supports" || g.supersededForEstimand(id)) continue;
     const r = g.results.get(id)?.result;
     const b = g.bindings.get(id);
     if (!r || (b && (b.endpoint !== c.outcome?.endpoint ||
-      JSON.stringify(arm(b.intervention)) !== JSON.stringify(arm(c.intervention)) ||
-      JSON.stringify(arm(b.comparator)) !== JSON.stringify(arm(c.comparator))))) continue;
+      JSON.stringify(arm(b.intervention)) !== claimInt ||
+      JSON.stringify(arm(b.comparator)) !== claimComp))) continue;
     const add = (measure: string, estimate: number, neutral: number, interval: unknown) => {
       if (estimate !== neutral) out.push({ claim: c.id, result: id, measure, estimate, sign: Math.sign(estimate - neutral), spansNull: spans(interval, neutral) });
     };
@@ -135,21 +137,47 @@ function counterargument(g: ArgumentGraph, claim: Claim, options: DecisionOption
  * that says so for the same trial and treatment. A trial's design also applies at longer follow-up, even when
  * enrolment grew. A caveat on a comparison across several trials cannot speak for each trial individually.
  */
-function siblingNoControl(g: ArgumentGraph, claim: Claim, result: string, noControlDefeaters: readonly Defeater[], claimArmKey: string): boolean {
+type NoControlIndex = {
+  byResult: Defeater[];
+  byArm: Map<string, { claim: Claim; support: readonly string[] }[]>;
+};
+
+function indexNoControlDefeaters(g: ArgumentGraph): NoControlIndex {
+  const byResult: Defeater[] = [];
+  const byArm = new Map<string, { claim: Claim; support: readonly string[] }[]>();
+  const seenClaims = new Set<string>();
+  for (const d of g.defeaters) {
+    if (!noControl(d)) continue;
+    if ("result" in d.target) {
+      byResult.push(d);
+      continue;
+    }
+    if (seenClaims.has(d.target.claim)) continue;
+    seenClaims.add(d.target.claim);
+    const other = g.claims.get(d.target.claim);
+    if (!other) continue;
+    const lines = other.evidence.filter(l => l.direction === "supports");
+    if (!lines.length || !lines.every(l => l.result && l.inference === "single-arm")) continue;
+    const key = JSON.stringify(arm(other.intervention));
+    const list = byArm.get(key) ?? [];
+    list.push({ claim: other, support: lines.map(l => l.result!) });
+    byArm.set(key, list);
+  }
+  return { byResult, byArm };
+}
+
+function siblingNoControl(g: ArgumentGraph, claim: Claim, result: string, index: NoControlIndex, claimArmKey: string): boolean {
   const trial = (rid: string) => {
     const r = g.results.get(rid)?.result;
     return r && "cohort" in r && r.cohort ? g.cohorts.get(r.cohort)?.trial : undefined;
   };
   const own = trial(result);
   const covers = (rid: string) => g.sameProvenance(result, rid) || (own && own === trial(rid));
-  return noControlDefeaters.some(d => {
-    if ("result" in d.target) return g.sameProvenance(result, d.target.result);
-    if (d.target.claim === claim.id) return false;
-    const other = g.claims.get(d.target.claim);
-    if (!other || JSON.stringify(arm(other.intervention)) !== claimArmKey) return false;
-    const lines = other.evidence.filter(l => l.direction === "supports");
-    return lines.length > 0 && lines.every(l => l.result && l.inference === "single-arm" && covers(l.result));
-  });
+  if (index.byResult.some(d => "result" in d.target && g.sameProvenance(result, d.target.result))) return true;
+  for (const entry of index.byArm.get(claimArmKey) ?? []) {
+    if (entry.claim.id !== claim.id && entry.support.every(covers)) return true;
+  }
+  return false;
 }
 
 /**
@@ -157,7 +185,7 @@ function siblingNoControl(g: ArgumentGraph, claim: Claim, result: string, noCont
  * for an option: cited against one, or as an uncertainty, its grade does not lift the option.
  */
 function auditClaims(g: ArgumentGraph, models: readonly DecisionModel[], out: Contradiction[]) {
-  const noControlDefeaters = g.defeaters.filter(noControl);
+  const noControlIndex = indexNoControlDefeaters(g);
   const argued = new Map<string, DecisionOption[]>();
   for (const model of models) for (const option of model.options) for (const { claim } of option.argumentsFor) {
     const options = argued.get(claim) ?? [];
@@ -170,7 +198,7 @@ function auditClaims(g: ArgumentGraph, models: readonly DecisionModel[], out: Co
     const options = argued.get(c.id);
     if (options && !c.premises.length && support.length && support.every(l => l.result && l.inference === "single-arm")
       && !g.defeatersOn(c.id).some(d => !("result" in d.target) && noControl(d))
-      && !support.every(l => siblingNoControl(g, c, l.result!, noControlDefeaters, JSON.stringify(arm(c.intervention))))
+      && !support.every(l => siblingNoControl(g, c, l.result!, noControlIndex, JSON.stringify(arm(c.intervention))))
       && !counterargument(g, c, options)) {
       const { tier } = g.gradeClaim(c.id);
       out.push({ category: "single-arm-overgrading", claim: c.id, tier, results: support.map(l => l.result!) });
@@ -315,10 +343,16 @@ function auditOptions(g: ArgumentGraph, models: readonly DecisionModel[], record
   }
 }
 
-export function auditContradictions(g: ArgumentGraph, models: readonly DecisionModel[], records: readonly RegulatoryRecord[], corpus: OutcomeCorpus) {
+type ProseCacheEntry = { resultsSize: number; cohortsSize: number; findings: Contradiction[] };
+const proseAuditCache = new WeakMap<object, WeakMap<OutcomeCorpus, ProseCacheEntry>>();
+
+function auditProseFindings(g: ArgumentGraph, corpus: OutcomeCorpus): Contradiction[] {
+  const byCorpus = proseAuditCache.get(g.results);
+  const cached = byCorpus?.get(corpus);
+  if (cached && cached.resultsSize === g.results.size && cached.cohortsSize === g.cohorts.size) {
+    return cached.findings;
+  }
   const findings: Contradiction[] = [];
-  auditClaims(g, models, findings);
-  auditOptions(g, models, records, findings);
   for (const row of auditTrialProseAlignment(g, corpus)) {
     const { trial, field, status, staleFigures } = row;
     const conflicts = conflictingHeadFigures(g, row);
@@ -328,6 +362,17 @@ export function auditContradictions(g: ArgumentGraph, models: readonly DecisionM
     findings.push({ category: "prose-vs-graph", trial, field, staleFigures, detail, conflicts,
       status: status === "mixed" || status === "stale" ? status : "head-mismatch" });
   }
+  const map = byCorpus ?? new WeakMap<OutcomeCorpus, ProseCacheEntry>();
+  map.set(corpus, { resultsSize: g.results.size, cohortsSize: g.cohorts.size, findings });
+  if (!byCorpus) proseAuditCache.set(g.results, map);
+  return findings;
+}
+
+export function auditContradictions(g: ArgumentGraph, models: readonly DecisionModel[], records: readonly RegulatoryRecord[], corpus: OutcomeCorpus) {
+  const findings: Contradiction[] = [];
+  auditClaims(g, models, findings);
+  auditOptions(g, models, records, findings);
+  findings.push(...auditProseFindings(g, corpus));
   const counts = Object.fromEntries(CATEGORIES.map(category => [category, findings.filter(f => f.category === category).length])) as Record<typeof CATEGORIES[number], number>;
   // Claim pairs by class: only `opposed` is two results that disagree on something either showed.
   const pairs = Object.fromEntries(CLAIM_PAIR_CLASSES.map(k => [k, findings.filter(f => f.category === "claim-vs-claim" && f.classification === k).length])) as Record<ClaimPairClass, number>;

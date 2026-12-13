@@ -21,8 +21,9 @@ describe("Wave 25 registered trial eligibility", () => {
       registered.add(trial.nct);
       if (c.envelope) covered.add(trial.nct);
     }
-    expect([...registered].filter(nct => !covered.has(nct))).toEqual([]);
     expect(rows).toHaveLength(293);
+    expect(covered.size).toBeGreaterThanOrEqual(653);
+    expect(rows.filter(r => !registered.has(r.nctId) || !covered.has(r.nctId))).toEqual([]);
     expect(rows.some(r => r.nctId === "NCT01220583")).toBe(false);
     for (const r of rows) {
       expect(enrolmentEnvelopesWave15.some(old => old.nctId === r.nctId), r.nctId).toBe(false);

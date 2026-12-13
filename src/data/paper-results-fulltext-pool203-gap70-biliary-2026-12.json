@@ -1,0 +1,1445 @@
+{
+  "34741815": [
+    {
+      "id": "34741815-any-risk",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Grade 3 to 5 toxicity",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "numerator": 177,
+          "denominator": 349,
+          "percent": 50.7
+        },
+        {
+          "group": "Usual care",
+          "numerator": 263,
+          "denominator": 369,
+          "percent": 71.3
+        }
+      ],
+      "assessment": "Within three months of starting treatment or until the regimen stopped",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "In both arms, coordinators prospectively captured and assessed the frequency and severity of all grade 3–5 toxicities using NCI CTCAE V4 for the primary outcome over three months or until the regimen was discontinued."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "A lower proportion of patients in the intervention arm experienced grade 3–5 toxicity (177/349; 50·7%) than patients in usual care (263/369; 71·3%)."
+      }
+    },
+    {
+      "id": "34741815-any-rr",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Grade 3 to 5 toxicity within three months",
+      "endpointType": "safety",
+      "kind": "relative-effect",
+      "analysis": "primary",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "risk-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.64,
+        "upper": 0.86
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "For the primary outcome, we applied generalized linear mixed model (GLMM) methodology to account for the cluster randomized study design."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "The GA intervention reduced the risk of toxicity (adjusted risk ratio [aRR] 0·74; 95% CI: 0·64–0·86; p<0·001; clustering effect [CE] p=0·16) (Figure 2)."
+      },
+      "comparisonContext": {
+        "comparatorKind": "concurrent-randomized",
+        "adjustment": {
+          "status": "adjusted",
+          "method": "Generalised linear mixed model with a random effect for practice"
+        },
+        "attributionLimit": "Practices were assigned to receive the recommendations or usual care. Clinicians chose treatment and dosing."
+      }
+    },
+    {
+      "id": "34741815-non-haem-risk",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Grade 3 to 5 non-haematological toxicity",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "numerator": 111,
+          "denominator": 349,
+          "percent": 31.8
+        },
+        {
+          "group": "Usual care",
+          "numerator": 191,
+          "denominator": 369,
+          "percent": 51.8
+        }
+      ],
+      "assessment": "Within three months of starting treatment or until the regimen stopped",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "In both arms, coordinators prospectively captured and assessed the frequency and severity of all grade 3–5 toxicities using NCI CTCAE V4 for the primary outcome over three months or until the regimen was discontinued."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "The proportion of patients with any grade 3–5 non-hematologic toxicity was lower in the intervention arm (111/349; 31·8%) than in usual care (191/369; 51·8%), with a lower risk of non-hematologic toxicity for patients in intervention (aRR 0·72; 95% CI: 0·52–0·99; p=0·045; CE p<0·01) (Figure 2)."
+      }
+    },
+    {
+      "id": "34741815-non-haem-rr",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Grade 3 to 5 non-haematological toxicity within three months",
+      "endpointType": "safety",
+      "kind": "relative-effect",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "risk-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 0.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.045,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "In both arms, coordinators prospectively captured and assessed the frequency and severity of all grade 3–5 toxicities using NCI CTCAE V4 for the primary outcome over three months or until the regimen was discontinued."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "The proportion of patients with any grade 3–5 non-hematologic toxicity was lower in the intervention arm (111/349; 31·8%) than in usual care (191/369; 51·8%), with a lower risk of non-hematologic toxicity for patients in intervention (aRR 0·72; 95% CI: 0·52–0·99; p=0·045; CE p<0·01) (Figure 2)."
+      }
+    },
+    {
+      "id": "34741815-haem-risk",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Grade 3 to 5 haematological toxicity",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "numerator": 128,
+          "denominator": 349,
+          "percent": 36.7
+        },
+        {
+          "group": "Usual care",
+          "numerator": 162,
+          "denominator": 369,
+          "percent": 43.9
+        }
+      ],
+      "assessment": "Within three months of starting treatment or until the regimen stopped",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "In both arms, coordinators prospectively captured and assessed the frequency and severity of all grade 3–5 toxicities using NCI CTCAE V4 for the primary outcome over three months or until the regimen was discontinued."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "While a lower proportion of patients experienced grade 3–5 hematologic toxicity (128/349; 36·7%) in the intervention arm than in usual care (162/369; 43·9%), there was no statistically significant reduction in hematologic toxicity risk (aRR: 0·85; 95% CI: 0·70–1·04; p=0·11; CE p=0·36) (Figure 2)."
+      }
+    },
+    {
+      "id": "34741815-haem-rr",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Grade 3 to 5 haematological toxicity within three months",
+      "endpointType": "safety",
+      "kind": "relative-effect",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "risk-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.04
+      },
+      "hypothesisTest": {
+        "pValue": 0.11,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "In both arms, coordinators prospectively captured and assessed the frequency and severity of all grade 3–5 toxicities using NCI CTCAE V4 for the primary outcome over three months or until the regimen was discontinued."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "While a lower proportion of patients experienced grade 3–5 hematologic toxicity (128/349; 36·7%) in the intervention arm than in usual care (162/369; 43·9%), there was no statistically significant reduction in hematologic toxicity risk (aRR: 0·85; 95% CI: 0·70–1·04; p=0·11; CE p=0·36) (Figure 2)."
+      }
+    },
+    {
+      "id": "34741815-all-toxicities",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "single-group",
+      "endpoint": "Any grade 3 to 5 toxicity",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "primary",
+      "assessment": "Within three months of starting treatment",
+      "timeOrigin": "start-of-treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Both practice groups combined",
+          "numerator": 440,
+          "percent": 61.3,
+          "denominator": 718
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "In 718 evaluable patients, the prevalence of patients experiencing any grade 3–5 toxicity was 61·3% (440/718) within three months of starting a new treatment regimen; of these, 0·7% (n=5) experienced a grade 5 toxicity (i.e., death)."
+      }
+    },
+    {
+      "id": "34741815-fatal",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 5 toxicity",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Within three months of starting treatment",
+      "timeOrigin": "start-of-treatment",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Both practice groups combined",
+          "numerator": 5,
+          "percent": 0.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "In 718 evaluable patients, the prevalence of patients experiencing any grade 3–5 toxicity was 61·3% (440/718) within three months of starting a new treatment regimen; of these, 0·7% (n=5) experienced a grade 5 toxicity (i.e., death)."
+      }
+    },
+    {
+      "id": "34741815-prior-chemo",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Grade 3 to 5 toxicity within three months",
+      "endpointType": "safety",
+      "kind": "effect-modification-claim",
+      "contrast": "Geriatric assessment summary and recommendations versus usual care",
+      "modifier": "Prior chemotherapy",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Prior chemotherapy",
+        "No prior chemotherapy"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Supplemental Figure 1",
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "In both arms, coordinators prospectively captured and assessed the frequency and severity of all grade 3–5 toxicities using NCI CTCAE V4 for the primary outcome over three months or until the regimen was discontinued."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Grade 3–5 Toxicity",
+        "text": "The proportion of patients who experienced a grade 3–5 toxicity was lower in the GA intervention arm compared to usual care when stratifying by history of prior chemotherapy and cancer type (Supplemental Figure 1)."
+      }
+    },
+    {
+      "id": "34741815-initial-rate",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Reduced treatment intensity at cycle one",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "numerator": 170,
+          "denominator": 349,
+          "percent": 48.7
+        },
+        {
+          "group": "Usual care",
+          "numerator": 129,
+          "denominator": 369,
+          "percent": 35
+        }
+      ],
+      "assessment": "Cycle one",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Treatment Decisions and Clinical Care",
+        "text": "A higher proportion of patients in intervention received treatment at a reduced dose intensity than standard at cycle one (170/349; 48·7%) compared to usual care (129/369; 35·0%)."
+      }
+    },
+    {
+      "id": "34741815-initial-rr",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Reduced treatment intensity at cycle one",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "analysis": "secondary",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "risk-ratio",
+      "adjustment": "adjusted",
+      "estimate": 1.38,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.06,
+        "upper": 1.78
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Results › Treatment Decisions and Clinical Care",
+        "text": "A higher proportion of patients in intervention received treatment at a reduced dose intensity than standard at cycle one (170/349; 48·7%) compared to usual care (129/369; 35·0%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Treatment Decisions and Clinical Care",
+        "text": "The intervention was associated with a higher likelihood of receiving reduced intensity treatment (aRR 1·38; 95% CI: 1·06–1·78; p=0·02; CE p=0·03)."
+      }
+    },
+    {
+      "id": "34741815-dose-rate",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Dose reduction due to toxicity over three months",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "numerator": 149,
+          "denominator": 349,
+          "percent": 42.7
+        },
+        {
+          "group": "Usual care",
+          "numerator": 213,
+          "denominator": 369,
+          "percent": 57.7
+        }
+      ],
+      "assessment": "First three months of treatment",
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Treatment Decisions and Clinical Care",
+        "text": "There were more dose reductions due to toxicity over three months in the usual care (57·7%; 213/369) than in the intervention arm (42·7%; 149/349), but the difference was not statistically significant (aRR 0·85; 95% CI: 0·68–1·08; p=0·18; CE p=0·02)."
+      }
+    },
+    {
+      "id": "34741815-dose-rr",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Dose reduction due to toxicity over three months",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "analysis": "secondary",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "risk-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.08
+      },
+      "hypothesisTest": {
+        "pValue": 0.18,
+        "relation": "equal"
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Treatment Decisions and Clinical Care",
+        "text": "There were more dose reductions due to toxicity over three months in the usual care (57·7%; 213/369) than in the intervention arm (42·7%; 149/349), but the difference was not statistically significant (aRR 0·85; 95% CI: 0·68–1·08; p=0·18; CE p=0·02)."
+      }
+    },
+    {
+      "id": "34741815-falls-rate",
+      "cohort": "p203-gap70-falls",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, participants with fall data",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "New fall over three months",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "numerator": 35,
+          "denominator": 298,
+          "percent": 11.7
+        },
+        {
+          "group": "Usual care",
+          "numerator": 68,
+          "denominator": 329,
+          "percent": 20.7
+        }
+      ],
+      "assessment": "Three-month assessment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Geriatric Assessment-Guided Management Recommendations and Outcomes",
+        "text": "A lower proportion of patients experienced a new fall over three months in the intervention arm (35/298, 11·7%) compared to usual care (68/329, 20·7%) (Table 4)."
+      }
+    },
+    {
+      "id": "34741815-falls-rr",
+      "cohort": "p203-gap70-falls",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, participants with fall data",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "New fall over three months",
+      "endpointType": "safety",
+      "kind": "relative-effect",
+      "analysis": "exploratory",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "risk-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.84
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "less-than"
+      },
+      "context": {
+        "location": "Results › Geriatric Assessment-Guided Management Recommendations and Outcomes",
+        "text": "A lower proportion of patients experienced a new fall over three months in the intervention arm (35/298, 11·7%) compared to usual care (68/329, 20·7%) (Table 4)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Geriatric Assessment-Guided Management Recommendations and Outcomes",
+        "text": "Adjusting for a history of baseline falls, patients in the intervention arm had a lower risk of experiencing a new fall (aRR 0·58; 95% CI: 0·40–0·84; p<0·01)."
+      },
+      "comparisonContext": {
+        "adjustment": {
+          "status": "adjusted",
+          "covariates": [
+            "History of falls at baseline"
+          ]
+        },
+        "attributionLimit": "The model with a random effect for practice did not converge."
+      }
+    },
+    {
+      "id": "34741815-rdi",
+      "cohort": "p203-gap70-rdi",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, participants assessed for relative dose intensity",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Relative dose intensity over three months",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "secondary",
+      "measure": "Delivered dose relative to standard dose",
+      "timepoint": "First three months of treatment",
+      "timeOrigin": "start-of-treatment",
+      "nAnalysed": 641,
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "summary": {
+            "statistic": "observed",
+            "value": 0.63
+          }
+        },
+        {
+          "group": "Usual care",
+          "summary": {
+            "statistic": "observed",
+            "value": 0.68
+          }
+        }
+      ],
+      "difference": {
+        "value": -0.05,
+        "comparison": "Geriatric assessment summary and recommendations minus usual care",
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -0.09,
+          "upper": -0.01
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Treatment Decisions and Clinical Care",
+        "text": "Patients in the intervention arm had a lower RDI over three months than those in usual care (0·63 vs 0·68 in n=641 patients; adjusted between-arm difference −0·05; 95% CI: [−0·09 - −0·01], p=0·02)."
+      }
+    },
+    {
+      "id": "34741815-alive-six-months",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Alive at six months",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "analysis": "secondary",
+      "assessment": "Six months after registration",
+      "groups": [
+        {
+          "group": "Geriatric assessment summary and recommendations",
+          "numerator": 250,
+          "denominator": 349,
+          "percent": 71.6
+        },
+        {
+          "group": "Usual care",
+          "numerator": 275,
+          "denominator": 369,
+          "percent": 74.5
+        }
+      ],
+      "timeOrigin": "registration",
+      "hypothesisTest": {
+        "pValue": 0.38,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Coordinators captured survival up to one year after registration."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Overall Survival",
+        "text": "The proportion of patients alive at six months was similar for the intervention arm compared to usual care (250/349, 71·6% vs 275/369, 74·5%; p=0·38)."
+      },
+      "followUp": {
+        "statistic": "maximum",
+        "value": 1,
+        "unit": "years"
+      },
+      "maturity": {
+        "note": "Survival was a secondary outcome followed for up to one year. The study was not designed to test non-inferiority."
+      }
+    },
+    {
+      "id": "34741815-os-six-months",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Overall survival through six months",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "analysis": "secondary",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.5
+      },
+      "hypothesisTest": {
+        "pValue": 0.39,
+        "relation": "equal"
+      },
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Coordinators captured survival up to one year after registration."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Overall Survival",
+        "text": "There were no survival differences between arms at six months (adjusted hazard ratio [aHR] 1·13; 95% CI: 0·85–1·50; p=0·39; CE p=0·04) or one year (aHR 1·05; 95% CI 0·85–1·29; p=0·68; CE p=0·05) (Figure 4)."
+      },
+      "followUp": {
+        "statistic": "maximum",
+        "value": 1,
+        "unit": "years"
+      },
+      "maturity": {
+        "note": "Survival was a secondary outcome followed for up to one year. The study was not designed to test non-inferiority."
+      }
+    },
+    {
+      "id": "34741815-os-one-year",
+      "cohort": "p203-gap70-all",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Overall survival through one year",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "analysis": "secondary",
+      "group": "Geriatric assessment summary and recommendations",
+      "referenceGroup": "Usual care",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "estimate": 1.05,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.85,
+        "upper": 1.29
+      },
+      "hypothesisTest": {
+        "pValue": 0.68,
+        "relation": "equal"
+      },
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "Coordinators captured survival up to one year after registration."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Results › Overall Survival",
+        "text": "There were no survival differences between arms at six months (adjusted hazard ratio [aHR] 1·13; 95% CI: 0·85–1·50; p=0·39; CE p=0·04) or one year (aHR 1·05; 95% CI 0·85–1·29; p=0·68; CE p=0·05) (Figure 4)."
+      },
+      "followUp": {
+        "statistic": "maximum",
+        "value": 1,
+        "unit": "years"
+      },
+      "maturity": {
+        "note": "Survival was a secondary outcome followed for up to one year. The study was not designed to test non-inferiority."
+      }
+    },
+    {
+      "id": "34741815-iadl",
+      "cohort": "p203-gap70-iadl",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, daily activities assessment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Instrumental activities of daily living",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "measure": "Instrumental activities of daily living",
+      "measureUnit": "points",
+      "timepoint": "Over three months",
+      "difference": {
+        "value": -0.13,
+        "comparison": "Geriatric assessment summary and recommendations minus usual care",
+        "confidenceInterval": {
+          "lower": -0.58,
+          "upper": 0.31
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.5,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Table 4",
+        "text": "Instrumental Activities of Daily Living scores over 3 months * | 0-14 | -0.13 (-0.58-0.31) | 0.50 | 0.28",
+        "tableHeader": "Outcomes | Range | Overall between-arm difference (GA-usual care) or risk ratio | P value | P value for site clustering effect"
+      }
+    },
+    {
+      "id": "34741815-physical",
+      "cohort": "p203-gap70-physical",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, physical performance assessment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Short Physical Performance Battery",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "measure": "Short Physical Performance Battery",
+      "measureUnit": "points",
+      "timepoint": "Over three months",
+      "difference": {
+        "value": -0.33,
+        "comparison": "Geriatric assessment summary and recommendations minus usual care",
+        "confidenceInterval": {
+          "lower": -0.8,
+          "upper": 0.14
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Table 4",
+        "text": "Short Physical Performance Battery scores over 3 months * | 0-12 | -0.33 (-0.80-0.14) | 0.15 | 0.36",
+        "tableHeader": "Outcomes | Range | Overall between-arm difference (GA-usual care) or risk ratio | P value | P value for site clustering effect"
+      }
+    },
+    {
+      "id": "34741815-health",
+      "cohort": "p203-gap70-health",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, physical health assessment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "OARS physical health subscale",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "measure": "OARS physical health subscale",
+      "measureUnit": "points",
+      "timepoint": "Over three months",
+      "difference": {
+        "value": -0.24,
+        "comparison": "Geriatric assessment summary and recommendations minus usual care",
+        "confidenceInterval": {
+          "lower": -1.15,
+          "upper": 0.65
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.55,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Table 4",
+        "text": "OARS physical health subscale scores over 3 months * | 0-20 | -0.24 (-1.15-0.65) | 0.55 | 0.28",
+        "tableHeader": "Outcomes | Range | Overall between-arm difference (GA-usual care) or risk ratio | P value | P value for site clustering effect"
+      }
+    },
+    {
+      "id": "34741815-mood",
+      "cohort": "p203-gap70-mood",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, depression assessment",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Geriatric Depression Scale",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "measure": "Geriatric Depression Scale",
+      "measureUnit": "points",
+      "timepoint": "Over three months",
+      "difference": {
+        "value": -0.04,
+        "comparison": "Geriatric assessment summary and recommendations minus usual care",
+        "confidenceInterval": {
+          "lower": -0.52,
+          "upper": 0.43
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.84,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Table 4",
+        "text": "Geriatric Depression Scale scores over 3 months * | 0-15 | -0.04 (-0.52-0.43) | 0.84 | 0.20",
+        "tableHeader": "Outcomes | Range | Overall between-arm difference (GA-usual care) or risk ratio | P value | P value for site clustering effect"
+      }
+    },
+    {
+      "id": "34741815-meds-rx",
+      "cohort": "p203-gap70-meds",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, medication review",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Prescription medications discontinued",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "measure": "Prescription medications discontinued",
+      "measureUnit": "medications",
+      "timepoint": "Before starting the new regimen",
+      "difference": {
+        "value": 0.1,
+        "comparison": "Geriatric assessment summary and recommendations minus usual care",
+        "confidenceInterval": {
+          "lower": 0,
+          "upper": 0.2
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Table 4",
+        "text": "Number of prescription medications discontinued prior to starting cancer treatment regimen | 0-11 | 0.10 (0-0.20) | 0.03 | N/A",
+        "tableHeader": "Outcomes | Range | Overall between-arm difference (GA-usual care) or risk ratio | P value | P value for site clustering effect"
+      }
+    },
+    {
+      "id": "34741815-meds-all",
+      "cohort": "p203-gap70-meds",
+      "population": "GAP70+, adults aged 70 or older with incurable solid tumours or lymphoma and a geriatric impairment starting high-risk treatment, medication review",
+      "groupBasis": "assigned-strategy",
+      "endpoint": "Prescription and non-prescription medications discontinued",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "analysis": "exploratory",
+      "measure": "Prescription and non-prescription medications discontinued",
+      "measureUnit": "medications",
+      "timepoint": "Before starting the new regimen",
+      "difference": {
+        "value": 0.14,
+        "comparison": "Geriatric assessment summary and recommendations minus usual care",
+        "confidenceInterval": {
+          "lower": 0.03,
+          "upper": 0.25,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results › Geriatric Assessment-Guided Management Recommendations and Outcomes",
+        "text": "Further, a greater number of medications was discontinued in the intervention arm compared to usual care before starting the new treatment regimen (mean difference=0·14 meds; 95% CI: 0·03–0·25; p=0·02)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8647163/",
+        "location": "Table 4",
+        "text": "Number of overall medications (prescription and non-prescription) discontinued prior to starting cancer treatment regimen | 0-13 | 0.14 (0.03-0.25) | 0.02 | N/A",
+        "tableHeader": "Outcomes | Range | Overall between-arm difference (GA-usual care) or risk ratio | P value | P value for site clustering effect"
+      }
+    }
+  ],
+  "27981460": [
+    {
+      "id": "27981460-ihc",
+      "cohort": "p203-btc-ihc",
+      "population": "Retrospective biliary tract cancer series, all studies reporting HER2 staining",
+      "groupBasis": "single-group",
+      "endpoint": "Mean HER2 expression rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "All staining thresholds",
+          "percent": 26.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.9,
+            "upper": 34.1
+          }
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "Overall expression by IHC | All | 38 | 26.5 % (18.9-34.1 %) | ",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-region",
+      "cohort": "p203-btc-region",
+      "population": "Retrospective biliary tract cancer series, studies grouped by region",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 expression rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "Asian studies",
+          "percent": 28.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.5,
+            "upper": 42.3
+          }
+        },
+        {
+          "group": "Western studies",
+          "percent": 19.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.1,
+            "upper": 29.2
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By ethnicity | Asian | 17 | 28.4 % (14.5-42.3 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.4936,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "Western | 16 | 19.7 % (10.1-29.2 %) | 0.4936",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-threshold",
+      "cohort": "p203-btc-threshold",
+      "population": "Retrospective biliary tract cancer series, studies grouped by staining threshold",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 expression rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "Any staining or unspecified threshold",
+          "percent": 41.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.9,
+            "upper": 60.5
+          }
+        },
+        {
+          "group": "Moderate or strong staining",
+          "percent": 20.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.2,
+            "upper": 27.5
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By IHC assessment (quality) | Low quality (LQ) | 11 | 41.7 % (22.9-60.5 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0336,
+        "relation": "equal"
+      },
+      "sourceConflict": {
+        "location": "Results › HER2 expression (IHC)",
+        "text": "With respect to the quality of HER2 expression assessment, LQ studies (11 studies; 27 % of all studies reporting HER2-IHC data) had a significantly higher mean HER2 expression rate compared to HQ studies (27 studies; 68 % of all studies reporting HER2-IHC data): 41.7 % (95 % CI 22.9–60.5 %) vs. 20.3 % (95 % CI 13.3–27.4 %), respectively, p value 0.0336; Table 4.",
+        "note": "Table 4 gives a 95% interval of 13.2% to 27.5% for the high-quality studies. The Results text gives 13.3% to 27.4% for the same mean. This row uses the table."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "High quality (HQ) | 27 | 20.3 % (13.2-27.5 %) | 0.0336",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-ihc-extrahepatic",
+      "cohort": "p203-btc-ihc-extrahepatic",
+      "population": "Retrospective biliary tract cancer series, moderate or strong staining threshold, extrahepatic biliary tract cancers and intrahepatic cholangiocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 overexpression rate with moderate or strong staining",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "percent": 4.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 14.5
+          }
+        },
+        {
+          "group": "Extrahepatic biliary tract cancers",
+          "percent": 19.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.8,
+            "upper": 27.1
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By site of primary (HQ studies only) | IHCC | 8 | 4.8 % (0-14.5 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0049,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "EH-BTC | 28 | 19.9 % (12.8-27.1 %) | 0.0049",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-ihc-duct",
+      "cohort": "p203-btc-ihc-duct",
+      "population": "Retrospective biliary tract cancer series, moderate or strong staining threshold, extrahepatic cholangiocarcinoma and intrahepatic cholangiocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 overexpression rate with moderate or strong staining",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "percent": 4.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 14.5
+          }
+        },
+        {
+          "group": "Extrahepatic cholangiocarcinoma",
+          "percent": 17.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.4,
+            "upper": 31.4
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By site of primary (HQ studies only) | IHCC | 8 | 4.8 % (0-14.5 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0134,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "EHCC | 11 | 17.4 % (3.4-31.4 %) | 0.0134",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-ihc-gallbladder",
+      "cohort": "p203-btc-ihc-gallbladder",
+      "population": "Retrospective biliary tract cancer series, moderate or strong staining threshold, gallbladder cancer and intrahepatic cholangiocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 overexpression rate with moderate or strong staining",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "percent": 4.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 14.5
+          }
+        },
+        {
+          "group": "Gallbladder cancer",
+          "percent": 19.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.2,
+            "upper": 26.8
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By site of primary (HQ studies only) | IHCC | 8 | 4.8 % (0-14.5 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0123,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "GBC | 12 | 19.1 % (11.2-26.8 %) | 0.0123",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-ihc-ampulla",
+      "cohort": "p203-btc-ihc-ampulla",
+      "population": "Retrospective biliary tract cancer series, moderate or strong staining threshold, ampulla of vater cancer and intrahepatic cholangiocarcinoma",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 overexpression rate with moderate or strong staining",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "percent": 4.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 14.5
+          }
+        },
+        {
+          "group": "Ampulla of Vater cancer",
+          "percent": 27.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 60.7
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By site of primary (HQ studies only) | IHCC | 8 | 4.8 % (0-14.5 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0642,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "AC | 5 | 27.9 % (0-60.7 %) | 0.0642",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-ish",
+      "cohort": "p203-btc-ish",
+      "population": "Retrospective biliary tract cancer series, all studies reporting HER2 amplification",
+      "groupBasis": "single-group",
+      "endpoint": "Mean HER2 gene amplification rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by in situ hybridisation",
+      "groups": [
+        {
+          "group": "All testing strategies",
+          "percent": 30.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.7,
+            "upper": 48.5
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "Overall amplification by ISH | All | 16 | 30.1 % (11.7-48.5 %) | ",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-ish-site",
+      "cohort": "p203-btc-ish-site",
+      "population": "Retrospective biliary tract cancer series, studies reporting amplification by tumour site across testing strategies",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 gene amplification rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by in situ hybridisation",
+      "groups": [
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "percent": 17.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 60.1
+          }
+        },
+        {
+          "group": "Extrahepatic biliary tract cancers",
+          "percent": 22.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.9,
+            "upper": 37.2
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By site of primary | IHCC | 6 | 17.6 % (0-60.1 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0468,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "EH-BTC | 14 | 22.5 % (7.9 %-37.2 %) | 0.0468",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-ish-selection",
+      "cohort": "p203-btc-ish-selection",
+      "population": "Retrospective biliary tract cancer series, studies grouped by selection for gene testing",
+      "groupBasis": "measured-characteristic",
+      "endpoint": "Mean HER2 gene amplification rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by in situ hybridisation",
+      "groups": [
+        {
+          "group": "Tested regardless of HER2 staining",
+          "percent": 17.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1,
+            "upper": 35.4
+          }
+        },
+        {
+          "group": "Tested only after HER2 overexpression",
+          "percent": 57.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.2,
+            "upper": 99
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 4, reference category",
+        "text": "By patient selection | Unselected | 12 | 17.9 % (0.1-35.4 %) | Ref"
+      },
+      "hypothesisTest": {
+        "pValue": 0.0072,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 4",
+        "text": "Selected | 5 | 57.6 % (16.2-99 %) | 0.0072",
+        "tableHeader": "HER2 status |  | No. of studies | Expression rate mean (95 % CI, %) | p value"
+      }
+    },
+    {
+      "id": "27981460-her3-ihc",
+      "cohort": "p203-btc-her3-ihc",
+      "population": "Retrospective biliary tract cancer series, four studies reporting HER3 staining",
+      "groupBasis": "single-group",
+      "endpoint": "Mean HER3 overexpression rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Mean of study rates by immunohistochemistry",
+      "groups": [
+        {
+          "group": "Moderate or strong staining",
+          "percent": 27.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.7,
+            "upper": 46.1
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Results › HER3 expression and amplification",
+        "text": "The pooled mean overall HER3 overexpression rate was 27.9 % (95 % CI 9.7–46.1 %) [51, 76, 81, 83]; only one study reported HER3 amplification rate (26.5 %) [83] (Table 2)."
+      }
+    },
+    {
+      "id": "27981460-her3-ish",
+      "cohort": "p203-btc-her3-ish",
+      "population": "Retrospective biliary tract cancer series, one study reporting HER3 amplification",
+      "groupBasis": "single-group",
+      "endpoint": "HER3 gene amplification rate",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "In situ hybridisation in one study",
+      "groups": [
+        {
+          "group": "Single reporting study",
+          "percent": 26.5
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Results › HER3 expression and amplification",
+        "text": "The pooled mean overall HER3 overexpression rate was 27.9 % (95 % CI 9.7–46.1 %) [51, 76, 81, 83]; only one study reported HER3 amplification rate (26.5 %) [83] (Table 2)."
+      }
+    },
+    {
+      "id": "27981460-nakazawa-all",
+      "cohort": "p203-btc-nakazawa-all",
+      "population": "Nakazawa series in the review, patients with biliary tract cancer tested by FISH",
+      "groupBasis": "single-group",
+      "endpoint": "HER2 gene amplification in the Nakazawa series",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Fluorescence in situ hybridisation",
+      "groups": [
+        {
+          "group": "All tested patients",
+          "numerator": 15,
+          "denominator": 71,
+          "percent": 21.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 2, Nakazawa K 2005",
+        "text": "71 | BTC | - |  | 15/71 | 21.1 | - |  | - |"
+      },
+      "sourceConflict": {
+        "location": "Results, HER2 amplification (ISH)",
+        "text": "Nakazawa et al. reported data from 221 patients, 71 of whom had FISH testing performed: meaningful differences in HER2 amplification rate were shown between “unselected” [15/71 (21 %)] and “selected” [15/19 (79 %)] populations [59] (Table 2).",
+        "note": "The Results text rounds the Table 2 rate of 21.1% to 21%. Both report the same count."
+      }
+    },
+    {
+      "id": "27981460-nakazawa-selected",
+      "cohort": "p203-btc-nakazawa-selected",
+      "population": "Nakazawa series in the review, patients with biliary tract cancer tested by FISH with HER2 overexpression by immunohistochemistry",
+      "groupBasis": "single-group",
+      "endpoint": "HER2 gene amplification in the Nakazawa series",
+      "endpointType": "biomarker",
+      "kind": "reported-percentage",
+      "assessment": "Fluorescence in situ hybridisation",
+      "groups": [
+        {
+          "group": "Selected for HER2 overexpression",
+          "numerator": 15,
+          "denominator": 19,
+          "percent": 79
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385197/",
+        "location": "Table 2, Nakazawa K 2005",
+        "text": "19 | BTC | - |  | 15/19 | 79 | - |  | - |"
+      },
+      "subgroup": {
+        "definition": "HER2 overexpression by immunohistochemistry",
+        "basis": "measured-characteristic",
+        "containedIn": "Nakazawa series in the review, patients with biliary tract cancer tested by FISH"
+      },
+      "context": {
+        "location": "Results, HER2 amplification (ISH)",
+        "text": "Nakazawa et al. reported data from 221 patients, 71 of whom had FISH testing performed: meaningful differences in HER2 amplification rate were shown between “unselected” [15/71 (21 %)] and “selected” [15/19 (79 %)] populations [59] (Table 2)."
+      }
+    }
+  ]
+}

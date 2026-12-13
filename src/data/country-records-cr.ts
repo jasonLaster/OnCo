@@ -8,6 +8,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * medicine registration (PDF text), the CCSS Lista Oficial de Medicamentos page (Internet Archive copy of 18 September
  * 2024, because www.ccss.sa.cr did not answer), and the ClinicalTrials.gov record of NCT03180034. DOIs and PubMed ids were
  * resolved through Europe PMC and the figures in `findings` are taken from the indexed abstracts.
+ * The December update to the Costa Rica Vaccine Trial also uses the archived manuscript and its tables.
  *
  * Inbound links: the Ministry links the CCSS and ACIB-FUNIN, and each links the Ministry back; the papers are linked
  * through keyPapers. Coordinates are approximate city points, not building positions.
@@ -15,7 +16,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
 const asOf = "2026-11-11";
 type I = Omit<InstitutionInput, "kind" | "asOf">;
 const i = (x: I): InstitutionInput => ({ kind: "institution", asOf, ...x });
-type P = Omit<PaperInput, "kind" | "asOf">;
+type P = Omit<PaperInput, "kind" | "asOf"> & { asOf?: string };
 const p = (x: P): PaperInput => ({ kind: "paper", asOf, ...x });
 const doi = (id: string, label: string) => ({ label, url: `https://doi.org/${id}` });
 const pubmed = (pmid: string) => ({ label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` });
@@ -86,13 +87,22 @@ const papers: PaperInput[] = [
 
   p({ id: "paper-porras-costa-rica-vaccine-trial-11-years-lancet-oncol-2020", name: "Efficacy of the bivalent HPV vaccine against HPV 16/18-associated precancer: long-term follow-up results from the Costa Rica Vaccine Trial",
     journal: "Lancet Oncology", year: 2020, doi: "10.1016/S1470-2045(20)30524-6", pmid: "33271093", authors: "Porras C, Tsang SH, Herrero R, Guillén D, et al.", paperType: "rct", participants: 7466,
+    asOf: "2026-12-13", studyRole: "updated-analysis",
+    registrations: [
+      { registry: "ClinicalTrials.gov", id: "NCT00128661", url: "https://clinicaltrials.gov/study/NCT00128661", relation: "parent-trial", statedIn: "methods" },
+      { registry: "ClinicalTrials.gov", id: "NCT00867464", url: "https://clinicaltrials.gov/study/NCT00867464", relation: "primary-study", statedIn: "multiple" },
+    ],
     tldr: "At the year 11 visit, none of 1,913 women given the bivalent HPV vaccine in Costa Rica had new HPV 16/18 precancer of the cervix, against 34 of 2,233 unvaccinated women.",
-    summary: "The Costa Rica Vaccine Trial, publicly funded and begun before the HPV vaccines were licensed, randomised women aged 18 to 25 between June 2004 and December 2005 to three doses of the bivalent HPV 16/18 vaccine or a hepatitis A control vaccine, followed them for 4 years, and then followed the vaccinated group for 7 more years against a new unvaccinated control group. The primary outcome was HPV 16/18-associated CIN2 or worse.",
-    findings: ["7,466 women were enrolled: 3,727 received the HPV vaccine and 3,739 the control vaccine.", "At year 11, efficacy against incident HPV 16/18-associated CIN2+ was 100% (95% CI 89.2 to 100): 34 of 2,233 unvaccinated women and none of 1,913 vaccinated women had CIN2+.", "Cumulative efficacy against HPV 16/18-associated CIN2+ over 11 years was 97.4% (95% CI 88.0 to 99.6).", "No serious adverse events were judged related to the vaccine."],
-    whatItMeans: "Protection from the bivalent HPV vaccine against the precancers that lead to cervical cancer lasted more than a decade.",
-    caveats: ["The control group was replaced after year 4, and the follow-up phase was open-label."],
+    summary: "The Costa Rica Vaccine Trial, publicly funded and begun before the HPV vaccines were licensed, randomised women aged 18 to 25 between June 2004 and December 2005 to three doses of the bivalent HPV 16/18 vaccine or a hepatitis A control vaccine, followed them for 4 years, and then followed the vaccinated group for 7 more years against a new unvaccinated control group. Researchers looked for cervical precancer linked to HPV types 16 or 18. They counted lesions of grade 2 or worse and separately counted the more severe lesions of grade 3 or worse.",
+    findings: ["7,466 women were enrolled: 3,727 received the HPV vaccine and 3,739 the control vaccine.", "At year 11, efficacy against incident HPV 16/18-associated CIN2+ was 100% (95% CI 89.2 to 100): 34 of 2,233 unvaccinated women and none of 1,913 vaccinated women had CIN2+.", "Cumulative efficacy against HPV 16/18-associated CIN2+ over 11 years was 97.4% (95% CI 88.0 to 99.6).", "For grade 3 or worse at year 11, there were no cases among 1,913 vaccinated women and 18 among 2,237 unvaccinated women. Cumulative efficacy was 94.9% (95% CI 73.7 to 99.4).", "No serious adverse events were judged related to the vaccine."],
+    whatItMeans: "Women vaccinated against HPV had fewer cervical precancers linked to the two vaccine types more than a decade later. The study measured precancer and cannot tell us exactly how many invasive cancers were prevented.",
+    caveats: [
+      "After year 4, a new group of unvaccinated women replaced the original controls. The later comparison was observational and everyone knew who had received the vaccine.",
+      "The main analysis excluded vaccinated women who tested positive for either HPV type at the start or at six months. Protection was also seen when the researchers included them. The appendix with the detailed analysis was unavailable for review.",
+      "The published abstract and archived manuscript give different death counts during follow-up. The reason is unclear. The published abstract says investigators attributed none of the deaths to vaccination.",
+    ],
     cancers: ["cervical"], drugs: ["hpv-bivalent-vaccine"], institutions: ["acib-funin-costa-rica", "nci"],
-    links: [doi("10.1016/S1470-2045(20)30524-6", "DOI"), pubmed("33271093")] }),
+    links: [doi("10.1016/S1470-2045(20)30524-6", "DOI"), pubmed("33271093"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8724969/" }] }),
 
   p({ id: "paper-cortes-primavera-single-dose-hpv-lancet-infect-dis-2025", name: "HPV 16 and 18 antibody concentrations after a single dose of bivalent HPV vaccine in girls aged 9 to 14 years compared with three doses of quadrivalent vaccine in women aged 18 to 25 years in Costa Rica (PRIMAVERA)",
     journal: "Lancet Infectious Diseases", year: 2025, doi: "10.1016/S1473-3099(25)00284-1", pmid: "40683285", authors: "Cortés B, Ocampo R, Porras C, Liu D, et al.", paperType: "translational", participants: 1240,

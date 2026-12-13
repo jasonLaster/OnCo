@@ -18,7 +18,7 @@ const ct = (nct: string) => ({ label: `ClinicalTrials.gov ${nct}`, url: `https:/
  * and each abstract was read as raw text from PubMed. Every figure below is the abstract's; where an abstract gives
  * no denominator, confidence interval or p value the record says so and does not supply one. Only abstracts were
  * read, not full texts. Registry facts (sponsor, status, registered names) are from the ClinicalTrials.gov API read
- * the same day.
+ * the same day. The December 13 update to the preoperative vitamin D record also uses the full text.
  *
  * The Science paper on mitochondrial profiling in liver cancer carries no `doi`: PubMed and Europe PMC give
  * 10.1126/science.aeb7608 for PubMed id 43097621, and on 6 December 2026 neither Crossref nor doi.org resolved it,
@@ -938,24 +938,24 @@ export const papersLandmark202612: PaperInput[] = [
   p2({ id: "paper-dias-costa-vitamin-d-colon-cancer-cancer-discov-2026",
     name: "Impact of Vitamin D on the Colon Cancer Immune Microenvironment: Results of a Randomized Clinical Trial of Preoperative Vitamin D Supplementation in Patients with Stage I-III Colon Cancer",
     aka: ["Preoperative vitamin D trial in colon cancer"],
-    tldr: "In a small trial of 42 people with stage I to III colon cancer, high-dose vitamin D taken before surgery was compared with placebo. In tumour samples from 24 of them, vitamin D raised the number of memory killer T cells, lowered regulatory T cells and brought T cells closer to cancer cells. The abstract reports immune changes only, not whether cancer came back.",
-    summary: "Vitamin D shows antitumour activity against colorectal cancer in preclinical studies, but its effects in the human tumour microenvironment are unclear. In this randomised, placebo-controlled trial, 42 patients with stage I to III colon cancer received vitamin D3 (50,000 IU a day for 7 days, then 10,000 IU a day) or placebo before surgery. Spatial immune profiling and assessment of vitamin D receptor and CYP27B1 expression were performed on paired tumour samples from 24 patients.\n\nVitamin D significantly increased plasma 25-hydroxyvitamin D (p<0.001), increased CD3+CD8+ memory T cells (p=0.03), reduced CD3+CD4+FoxP3+ regulatory T cells (p=0.02) and spatially reorganised the tumour microenvironment, bringing T cells and tumour cells closer together. After treatment, vitamin D receptor expression was heterogeneous and decreased overall (p=0.02), and spatial transcriptomic profiling of the resected tumours reflected predominantly repressive receptor activity. The authors conclude the findings support an immunomodulatory role for vitamin D that warrants further mechanistic study.",
+    asOf: "2026-12-13", studyRole: "secondary-analysis",
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT02172651", url: "https://clinicaltrials.gov/study/NCT02172651", relation: "primary-study", statedIn: "methods" }],
+    tldr: "In a small colon cancer trial, people who took vitamin D before surgery showed a greater increase in memory killer T cells in their tumours than people who took placebo. The study cannot tell us whether vitamin D helps people live longer or keeps cancer from coming back.",
+    summary: "Researchers randomly assigned 42 people with stage I to III colon cancer to high-dose vitamin D or placebo before surgery. Of these, 33 took at least one dose and 24 completed treatment and provided tumour tissue at surgery. Fewer samples were usable for individual tests. Among those 24 people, the median time on treatment was 8 days with vitamin D and 13 days with placebo.\n\nThe researchers compared changes in tumour tissue from biopsy to surgery. Memory killer T cells increased more with vitamin D than with placebo. Regulatory T cells fell in the vitamin D group, but the difference in changes between groups was less clear. This report covers secondary questions about immune changes and safety. The primary analysis of where the vitamin D receptor binds in tumours was still in progress.",
     journal: "Cancer Discovery", year: 2026, doi: "10.1158/2159-8290.cd-25-1574", pmid: "42417469",
     authors: "Dias Costa A, Kim S, Hong SC, et al.", paperType: "rct", changedPractice: false, participants: 42,
     findings: [
-      "Plasma 25-hydroxyvitamin D rose significantly with vitamin D (p<0.001).",
-      "CD3+CD8+ memory T cells increased (p=0.03) and CD3+CD4+FoxP3+ regulatory T cells fell (p=0.02) in tumours.",
-      "T cells and tumour cells were closer together after vitamin D.",
-      "Vitamin D receptor expression decreased overall after treatment (p=0.02), with predominantly repressive receptor activity on spatial transcriptomics.",
+      "After treatment, the median blood level of 25-hydroxyvitamin D was 59.6 ng/mL with vitamin D and 17.8 ng/mL with placebo.",
+      "The change in memory killer T cell density differed between groups (interaction p=0.009). For regulatory T cells, the change within the vitamin D arm had p=0.02 and the comparison of changes between arms had p=0.09.",
+      "Researchers found more killer T cells next to tumour cells after vitamin D. The amount of vitamin D receptor fell overall, with different patterns in different cell types.",
+      "Five of 33 people who took a study dose reported an adverse event. One person had mild nausea possibly related to vitamin D. Neither group reported high blood calcium or urinary stones.",
     ],
-    whatItMeans: "Laboratory studies suggest vitamin D acts against colorectal cancer, but its effect inside human tumours was unclear. This small trial looked inside tumours removed at surgery and found that a short course of high-dose vitamin D shifted the immune cells in ways the authors read as favourable. It did not test whether vitamin D changes whether the cancer comes back or how long people live, and the authors call for further study of how it works.",
+    whatItMeans: "Changes seen under a microscope can help researchers study how vitamin D affects immune cells. This trial cannot tell whether those changes improve cancer outcomes.",
     caveats: [
-      "Forty-two patients, with tumour profiling in only 24.",
-      "The outcomes are immune measurements in tumour tissue; the abstract reports no recurrence or survival outcomes.",
-      "The abstract does not say how long patients took vitamin D before surgery or give a registry number.",
-      "High doses were used (50,000 IU a day for 7 days, then 10,000 IU a day), and the abstract reports no safety findings for them.",
+      "Of the 24 people who completed treatment and provided tissue, 11 took vitamin D and 13 took placebo. Only 8 and 10 respectively had surgical samples in the T cell density table.",
+      "The small sample and short treatment period limit what we can learn about safety. The supplementary safety table was unavailable for review.",
     ],
-    links: [doi("Cancer Discovery 2026", "10.1158/2159-8290.cd-25-1574"), pubmed("42417469")],
+    links: [doi("Cancer Discovery 2026", "10.1158/2159-8290.cd-25-1574"), pubmed("42417469"), ct("NCT02172651"), { label: "Full text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13403174/" }],
     cancers: ["colon-cancer", "colorectal"], technologies: ["spatial-transcriptomics"], journals: ["cancer-discovery"],
     tags: ["landmark-watch", "colorectal", "supplements", "immunology"] }),
 ];

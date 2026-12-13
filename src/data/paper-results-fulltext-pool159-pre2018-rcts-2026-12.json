@@ -1,0 +1,1411 @@
+{
+  "21991949": [
+    {
+      "cohort": "p159-bc",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-acth-dfs",
+      "endpoint": "Disease-free survival",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third protocol-specified analysis"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "AC-T plus trastuzumab",
+      "referenceGroup": "AC-T",
+      "estimate": 0.64,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "For patients receiving AC-T plus trastuzumab, the 5-year rate of disease-free survival was 84% (hazard ratio for the comparison with AC-T, 0.64; P<0.001), and the rate of overall survival was 92% (hazard ratio, 0.63; P<0.001)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "The study's primary end point was disease-free survival, which was defined as the time from randomization to breast-cancer recurrence, a second primary cancer (excluding contralateral ductal carcinoma in situ), or death from any cause, whichever came first. Secondary end points included overall survival, global safety, and cardiac safety."
+      }
+    },
+    {
+      "cohort": "p159-bc",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-acth-os",
+      "endpoint": "Overall survival",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "eventsObserved": 348
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "AC-T plus trastuzumab",
+      "referenceGroup": "AC-T",
+      "estimate": 0.63,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "For patients receiving AC-T plus trastuzumab, the 5-year rate of disease-free survival was 84% (hazard ratio for the comparison with AC-T, 0.64; P<0.001), and the rate of overall survival was 92% (hazard ratio, 0.63; P<0.001)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "At this point, 348 patients had died during a median follow-up of 65 months."
+      }
+    },
+    {
+      "cohort": "p159-bc-negative",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-acth-negative",
+      "endpoint": "Disease-free survival",
+      "subgroup": {
+        "definition": "Node-negative disease",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "AC-T plus trastuzumab",
+      "referenceGroup": "AC-T",
+      "estimate": 0.47,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Analyses of absolute between-group differences, stratified according to nodal status and tumor size, were also performed. These analyses showed that among node-negative patients, the estimated rates of disease-free survival at 5 years were significantly improved by trastuzumab, with a rate of 93% in the group receiving AC-T plus trastuzumab and 90% in the group receiving TCH, as compared with 85% in the group receiving AC-T (hazard ratio for AC-T plus trastuzumab, 0.47; P = 0.003; hazard ratio for TCH, 0.64; P = 0.06) (Table 1A in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "We used log-rank tests to compare disease-free survival and overall survival in the three study groups and plotted Kaplan–Meier product-limit estimators."
+      }
+    },
+    {
+      "cohort": "p159-bc-positive",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-acth-positive",
+      "endpoint": "Disease-free survival",
+      "subgroup": {
+        "definition": "Node-positive disease",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "AC-T plus trastuzumab",
+      "referenceGroup": "AC-T",
+      "estimate": 0.68,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Among node-positive patients, trastuzumab also significantly improved 5-year rates of disease-free survival, which were 80% in the group receiving AC-T plus trastuzumab and 78% in the group receiving TCH, as compared with 71% in the group receiving AC-T (hazard ratio for AC-T plus trastuzumab, 0.68; P<0.001; hazard ratio for TCH, 0.78; P = 0.01) (Table 1A in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "We used log-rank tests to compare disease-free survival and overall survival in the three study groups and plotted Kaplan–Meier product-limit estimators."
+      }
+    },
+    {
+      "cohort": "p159-bc",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-acth-strata",
+      "endpoint": "Disease-free survival",
+      "kind": "effect-modification-claim",
+      "contrast": "AC-T plus trastuzumab versus AC-T",
+      "modifier": "Nodal status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Node negative",
+        "Node positive"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Forest-plot analyses also showed improved efficacy for both trastuzumab-containing regimens, as compared with standard therapy, with respect to rates of disease-free and overall survival in subgroups defined according to nodal status (negative vs. positive), hormone-receptor results (negative vs. positive), and tumor size (≤2 cm vs. >2 cm) (Fig. 3A through 3D in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Among node-positive patients, trastuzumab also significantly improved 5-year rates of disease-free survival, which were 80% in the group receiving AC-T plus trastuzumab and 78% in the group receiving TCH, as compared with 71% in the group receiving AC-T (hazard ratio for AC-T plus trastuzumab, 0.68; P<0.001; hazard ratio for TCH, 0.78; P = 0.01) (Table 1A in the Supplementary Appendix)."
+      }
+    },
+    {
+      "cohort": "p159-bc",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-tch-dfs",
+      "endpoint": "Disease-free survival",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "maturity": {
+        "final": false,
+        "note": "Third protocol-specified analysis"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TCH",
+      "referenceGroup": "AC-T",
+      "estimate": 0.75,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "For patients receiving TCH, the 5-year rate of disease-free survival was 81% (hazard ratio, 0.75; P = 0.04), and the rate of overall survival was 91% (hazard ratio, 0.77; P = 0.04)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "The study's primary end point was disease-free survival, which was defined as the time from randomization to breast-cancer recurrence, a second primary cancer (excluding contralateral ductal carcinoma in situ), or death from any cause, whichever came first. Secondary end points included overall survival, global safety, and cardiac safety."
+      }
+    },
+    {
+      "cohort": "p159-bc",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-tch-os",
+      "endpoint": "Overall survival",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 65,
+        "unit": "months"
+      },
+      "maturity": {
+        "final": false,
+        "eventsObserved": 348
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TCH",
+      "referenceGroup": "AC-T",
+      "estimate": 0.77,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "For patients receiving TCH, the 5-year rate of disease-free survival was 81% (hazard ratio, 0.75; P = 0.04), and the rate of overall survival was 91% (hazard ratio, 0.77; P = 0.04)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "At this point, 348 patients had died during a median follow-up of 65 months."
+      }
+    },
+    {
+      "cohort": "p159-bc-negative",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-tch-negative",
+      "endpoint": "Disease-free survival",
+      "subgroup": {
+        "definition": "Node-negative disease",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TCH",
+      "referenceGroup": "AC-T",
+      "estimate": 0.64,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Analyses of absolute between-group differences, stratified according to nodal status and tumor size, were also performed. These analyses showed that among node-negative patients, the estimated rates of disease-free survival at 5 years were significantly improved by trastuzumab, with a rate of 93% in the group receiving AC-T plus trastuzumab and 90% in the group receiving TCH, as compared with 85% in the group receiving AC-T (hazard ratio for AC-T plus trastuzumab, 0.47; P = 0.003; hazard ratio for TCH, 0.64; P = 0.06) (Table 1A in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "We used log-rank tests to compare disease-free survival and overall survival in the three study groups and plotted Kaplan–Meier product-limit estimators."
+      }
+    },
+    {
+      "cohort": "p159-bc-positive",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-tch-positive",
+      "endpoint": "Disease-free survival",
+      "subgroup": {
+        "definition": "Node-positive disease",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TCH",
+      "referenceGroup": "AC-T",
+      "estimate": 0.78,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Among node-positive patients, trastuzumab also significantly improved 5-year rates of disease-free survival, which were 80% in the group receiving AC-T plus trastuzumab and 78% in the group receiving TCH, as compared with 71% in the group receiving AC-T (hazard ratio for AC-T plus trastuzumab, 0.68; P<0.001; hazard ratio for TCH, 0.78; P = 0.01) (Table 1A in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "We used log-rank tests to compare disease-free survival and overall survival in the three study groups and plotted Kaplan–Meier product-limit estimators."
+      }
+    },
+    {
+      "cohort": "p159-bc",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-bc-tch-strata",
+      "endpoint": "Disease-free survival",
+      "kind": "effect-modification-claim",
+      "contrast": "TCH versus AC-T",
+      "modifier": "Nodal status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Node negative",
+        "Node positive"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Forest-plot analyses also showed improved efficacy for both trastuzumab-containing regimens, as compared with standard therapy, with respect to rates of disease-free and overall survival in subgroups defined according to nodal status (negative vs. positive), hormone-receptor results (negative vs. positive), and tumor size (≤2 cm vs. >2 cm) (Fig. 3A through 3D in the Supplementary Appendix)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Among node-positive patients, trastuzumab also significantly improved 5-year rates of disease-free survival, which were 80% in the group receiving AC-T plus trastuzumab and 78% in the group receiving TCH, as compared with 71% in the group receiving AC-T (hazard ratio for AC-T plus trastuzumab, 0.68; P<0.001; hazard ratio for TCH, 0.78; P = 0.01) (Table 1A in the Supplementary Appendix)."
+      }
+    },
+    {
+      "cohort": "p159-bc",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p159-bc-heart",
+      "endpoint": "NYHA grade 3 or 4 congestive heart failure",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "kind": "reported-percentage",
+      "assessment": "At the third analysis",
+      "groups": [
+        {
+          "group": "AC-T plus trastuzumab",
+          "percent": 2
+        },
+        {
+          "group": "TCH",
+          "percent": 0.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "Cardiac Safety",
+        "text": "At the time of this analysis, the incidence of congestive heart failure in the two trastuzumab-containing regimens was higher in the group receiving AC-T plus trastuzumab (2.0%) than in the AC-T group (0.7%) or the TCH group (0.4%); the incidence with AC-T plus trastuzumab as compared with TCH was increased by a factor of 5. The difference in rates of congestive heart failure between the two trastuzumab-containing regimens significantly favored TCH over AC-T plus trastuzumab (P<0.001)."
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "Grade 3 or 4 congestive heart failure | 7 | 21 | 4"
+      }
+    },
+    {
+      "cohort": "p159-bc-safety",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p159-bc-neutropenia",
+      "endpoint": "Grade 3 or 4 neutropenia",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Adjuvant treatment safety analysis",
+      "groups": [
+        {
+          "group": "AC-T plus trastuzumab",
+          "percent": 71.5
+        },
+        {
+          "group": "TCH",
+          "percent": 65.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "Table 3",
+        "text": "Neutropenia | 665 (63.3) | 764 (71.5) | 696 (65.9) | 0.01",
+        "tableHeader": "Event | AC-T (N = 1050) | AC-T plus Trastuzumab (N = 1068) | TCH (N = 1056) | P Value†"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Grade 3 or 4 hematologic events"
+      }
+    },
+    {
+      "cohort": "p159-bc-safety",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p159-bc-febrile-neutropenia",
+      "endpoint": "Grade 3 or 4 febrile neutropenia",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "hypothesisTest": {
+        "pValue": 0.35,
+        "relation": "equal"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Adjuvant treatment safety analysis",
+      "groups": [
+        {
+          "group": "AC-T plus trastuzumab",
+          "percent": 10.9
+        },
+        {
+          "group": "TCH",
+          "percent": 9.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "Table 3",
+        "text": "Febrile neutropenia | 98 (9.3) | 116 (10.9) | 101 (9.6) | 0.35",
+        "tableHeader": "Event | AC-T (N = 1050) | AC-T plus Trastuzumab (N = 1068) | TCH (N = 1056) | P Value†"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Grade 3 or 4 hematologic events"
+      }
+    },
+    {
+      "cohort": "p159-bc-safety",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p159-bc-anaemia",
+      "endpoint": "Grade 3 or 4 anaemia",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Adjuvant treatment safety analysis",
+      "groups": [
+        {
+          "group": "AC-T plus trastuzumab",
+          "percent": 3.1
+        },
+        {
+          "group": "TCH",
+          "percent": 5.8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "Table 3",
+        "text": "Anemia | 25 (2.4) | 33 (3.1) | 61 (5.8) | <0.001",
+        "tableHeader": "Event | AC-T (N = 1050) | AC-T plus Trastuzumab (N = 1068) | TCH (N = 1056) | P Value†"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Grade 3 or 4 hematologic events"
+      }
+    },
+    {
+      "cohort": "p159-bc-safety",
+      "population": "BCIRG-006, women with HER2-positive high-risk node-negative or node-positive early breast cancer",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p159-bc-thrombocytopenia",
+      "endpoint": "Grade 3 or 4 thrombocytopenia",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Adjuvant treatment safety analysis",
+      "groups": [
+        {
+          "group": "AC-T plus trastuzumab",
+          "percent": 2.1
+        },
+        {
+          "group": "TCH",
+          "percent": 6.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3268553/",
+        "location": "Table 3",
+        "text": "Thrombocytopenia | 17 (1.6) | 22 (2.1) | 64 (6.1) | <0.001",
+        "tableHeader": "Event | AC-T (N = 1050) | AC-T plus Trastuzumab (N = 1068) | TCH (N = 1056) | P Value†"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "Grade 3 or 4 hematologic events"
+      }
+    }
+  ],
+  "27458945": [
+    {
+      "cohort": "p159-srs-evaluable",
+      "population": "Alliance N0574, adults with one to three brain metastases smaller than 3 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-srs-cognition",
+      "endpoint": "Cognitive deterioration",
+      "analysis": "primary",
+      "analysisSet": "evaluable",
+      "assessment": "Three months after radiosurgery",
+      "missingData": "Only patients with baseline and three-month tests entered the primary analysis.",
+      "difference": {
+        "percentagePoints": -28.2,
+        "confidenceInterval": {
+          "lower": -41.9,
+          "upper": -14.4,
+          "levelPercent": 90
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Fisher exact",
+        "sidedness": "two-sided"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery alone",
+          "numerator": 40,
+          "denominator": 63
+        },
+        {
+          "group": "Radiosurgery plus whole-brain radiotherapy",
+          "numerator": 44,
+          "denominator": 48
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313044/",
+        "location": "Primary Analysis and Secondary Cognitive Outcomes",
+        "text": "Cognitive deterioration, the primary end point in evaluable patients at 3 months, was less frequent after SRS alone than after SRS plus WBRT (40/63 [63.5%] vs 44/48 [91.7%], respectively; difference, −28.2%; 90% CI, −41.9% to −14.4%; P < .001)."
+      },
+      "context": {
+        "location": "End Points",
+        "text": "The primary end point was cognitive deterioration (progression), defined as a decline of greater than 1 SD from baseline on at least 1 of the 7 cognitive tests (all tests are standardized based on published norms and transformed so that higher values represent improved cognition) at the 3-month post-SRS evaluation."
+      }
+    },
+    {
+      "cohort": "p159-srs",
+      "population": "Alliance N0574, adults with one to three brain metastases smaller than 3 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-srs-failure",
+      "endpoint": "Time to intracranial failure",
+      "analysis": "secondary",
+      "confidenceInterval": {
+        "lower": 2.2,
+        "upper": 5.9,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Stereotactic radiosurgery alone",
+      "referenceGroup": "Radiosurgery plus whole-brain radiotherapy",
+      "estimate": 3.6,
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313044/",
+        "location": "Intracranial Tumor Control",
+        "text": "Time to intracranial failure was significantly shorter for SRS alone compared with SRS plus WBRT (hazard ratio, 3.6; 95% CI, 2.2–5.9; P < .001)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Time to intracranial failure (local and distant failure) was analyzed using Cox proportional hazards and competing risks models. In the competing risk models, death counted as a competing risk."
+      }
+    },
+    {
+      "cohort": "p159-srs",
+      "population": "Alliance N0574, adults with one to three brain metastases smaller than 3 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-srs-os",
+      "endpoint": "Overall survival",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.75,
+        "upper": 1.38,
+        "levelPercent": 95
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 7.2,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.92,
+        "relation": "equal",
+        "test": "Stratified log-rank",
+        "sidedness": "two-sided"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Stereotactic radiosurgery alone",
+      "referenceGroup": "Radiosurgery plus whole-brain radiotherapy",
+      "estimate": 1.02,
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313044/",
+        "location": "Survival Outcomes",
+        "text": "A survival comparison was performed on an intention-to-treat basis using the entire study population. Despite a higher intracranial tumor control rate associated with WBRT, no improvement in survival occurred; whereas the median overall survival for SRS plus WBRT was 7.4 months, it was 10.4 months for SRS alone (hazard ratio, 1.02; 95% CI, 0.75–1.38; P = .92) (Figure 3)."
+      },
+      "context": {
+        "location": "Study Patients",
+        "text": "Median follow-up for all patients was 7.2 months (range, 0.0–62.5 months), and for the 111 evaluable patients it was 11.6 months (range, 2.7–62.5 months)."
+      }
+    },
+    {
+      "cohort": "p159-srs",
+      "population": "Alliance N0574, adults with one to three brain metastases smaller than 3 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-srs-os-strata",
+      "endpoint": "Overall survival",
+      "kind": "effect-modification-claim",
+      "contrast": "Stereotactic radiosurgery alone versus Radiosurgery plus whole-brain radiotherapy",
+      "modifier": "Number of brain metastases",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "One",
+        "Two",
+        "Three"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313044/",
+        "location": "Survival Outcomes",
+        "text": "Analysis by the 3 stratification factors of age, extracranial disease status, and number of brain metastases revealed no survival benefit in any subset, nor did post hoc analysis by time era (2002–2006 vs 2007–2013)."
+      },
+      "context": {
+        "location": "Randomization and Masking",
+        "text": "Randomization was performed using a dynamic minimization strategy with stratification according to age (<60 vs ≥60 years), duration of extracranial disease control (≤3 vs >3 months), number of brain metastases (1 vs 2 vs 3), and treatment center."
+      }
+    },
+    {
+      "cohort": "p159-srs-survivors",
+      "population": "Alliance N0574, adults with one to three brain metastases smaller than 3 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "id": "p159-srs-survivors",
+      "endpoint": "Cognitive deterioration in long-term survivors",
+      "assessment": "Twelve months",
+      "subgroup": {
+        "definition": "Long-term survivors with cognitive testing at twelve months",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "difference": {
+        "percentagePoints": -34.4,
+        "confidenceInterval": {
+          "lower": -74.4,
+          "upper": 5.5,
+          "levelPercent": 95
+        }
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery alone",
+          "numerator": 6,
+          "denominator": 10
+        },
+        {
+          "group": "Radiosurgery plus whole-brain radiotherapy",
+          "numerator": 17,
+          "denominator": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313044/",
+        "location": "Long-term Survivors",
+        "text": "The incidence of cognitive deterioration (ie, at least a 1-SD decrease in 1 test score) was less after SRS alone at 3 months (5/11 [45.5%] vs 16/17 [94.1%]; difference, −48.7%; 95% CI, −87.6% to −9.9%; P = .007) and at 12 months (6/10 [60%] vs 17/18 [94.4%]; difference, −34.4%; 95% CI, −74.4% to 5.5%; P = .04) (eTable 11 in Supplement 2)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "A long-term survivor was defined as one who had a cognitive evaluation 12 months or longer after randomization."
+      }
+    },
+    {
+      "cohort": "p159-srs",
+      "population": "Alliance N0574, adults with one to three brain metastases smaller than 3 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p159-srs-severe",
+      "endpoint": "Grade 3 or higher adverse events",
+      "kind": "stated-comparison",
+      "direction": "No intergroup differences reported",
+      "groups": [
+        {
+          "group": "Stereotactic radiosurgery alone"
+        },
+        {
+          "group": "Radiosurgery plus whole-brain radiotherapy"
+        }
+      ],
+      "numbersIn": "Supplement 2, eTables 14 and 15",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313044/",
+        "location": "Safety and Toxicity",
+        "text": "In addition, there were no intergroup differences in the proportions of patients who experienced a grade 3 or higher adverse event (eTables 14 and 15 in Supplement 2)."
+      },
+      "context": {
+        "location": "Assessments",
+        "text": "All treatment-related toxic effects and adverse events were recorded according to NCI Common Terminology Criteria for Adverse Events, version 3.0."
+      }
+    },
+    {
+      "cohort": "p159-srs",
+      "population": "Alliance N0574, adults with one to three brain metastases smaller than 3 cm",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "id": "p159-srs-necrosis",
+      "endpoint": "Central nervous system necrosis",
+      "hypothesisTest": {
+        "pValue": 0.72,
+        "relation": "equal"
+      },
+      "difference": {
+        "percentagePoints": -1.6,
+        "confidenceInterval": {
+          "lower": -7.6,
+          "upper": 4.4,
+          "levelPercent": 95
+        }
+      },
+      "kind": "reported-percentage",
+      "assessment": "Trial follow-up",
+      "groups": [
+        {
+          "group": "Radiosurgery plus whole-brain radiotherapy",
+          "percent": 2.9
+        },
+        {
+          "group": "Stereotactic radiosurgery alone",
+          "percent": 4.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5313044/",
+        "location": "Safety and Toxicity",
+        "text": "There were no significant intergroup differences in the development of central nervous system necrosis (2.9% with SRS plus WBRT vs 4.5% with SRS alone; difference, −1.6%;95% CI, −7.6% to 4.4%;P = .72) (eTable 13 in Supplement 2)."
+      },
+      "context": {
+        "location": "Assessments",
+        "text": "All treatment-related toxic effects and adverse events were recorded according to NCI Common Terminology Criteria for Adverse Events, version 3.0."
+      }
+    }
+  ],
+  "21714641": [
+    {
+      "cohort": "p159-nlst",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-nlst-mortality",
+      "endpoint": "Lung cancer mortality",
+      "kind": "relative-change",
+      "analysis": "primary",
+      "measure": "Relative reduction in lung cancer death rate",
+      "scale": "percent-change",
+      "direction": "decrease",
+      "value": 20,
+      "group": "Low-dose CT",
+      "comparator": "Chest radiography",
+      "confidenceInterval": {
+        "lower": 6.8,
+        "upper": 26.7,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Lung-Cancer–Specific Mortality",
+        "text": "After the accrual of 144,103 person-years in the low-dose CT group and 143,368 person-years in the radiography group, 356 and 443 deaths from lung cancer in the two groups, respectively, had occurred, corresponding to rates of death from lung cancer of 247 and 309 deaths per 100,000 person-years, respectively, and a relative reduction in the rate of death from lung cancer with low-dose CT screening of 20.0% (95% CI, 6.8 to 26.7; P = 0.004)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "The primary analysis was a comparison of lung-cancer mortality between the two screening groups, according to the intention-to-screen principle. We estimated that the study would have 90% power to detect a 21% decrease in mortality from lung cancer in the low-dose CT group, as compared with the radiography group. Secondary analyses compared the rate of death from any cause and the incidence of lung cancer in the two groups."
+      }
+    },
+    {
+      "cohort": "p159-nlst",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-nlst-rates",
+      "endpoint": "Lung cancer mortality per 100,000 person-years",
+      "kind": "incidence-rate",
+      "analysis": "primary",
+      "perPersonYears": 100000,
+      "groups": [
+        {
+          "group": "Low-dose CT",
+          "rate": 247,
+          "events": 356,
+          "personYears": 144103
+        },
+        {
+          "group": "Chest radiography",
+          "rate": 309,
+          "events": 443,
+          "personYears": 143368
+        }
+      ],
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Lung-Cancer–Specific Mortality",
+        "text": "After the accrual of 144,103 person-years in the low-dose CT group and 143,368 person-years in the radiography group, 356 and 443 deaths from lung cancer in the two groups, respectively, had occurred, corresponding to rates of death from lung cancer of 247 and 309 deaths per 100,000 person-years, respectively, and a relative reduction in the rate of death from lung cancer with low-dose CT screening of 20.0% (95% CI, 6.8 to 26.7; P = 0.004)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Event rates were defined as the ratio of the number of events to the person-years at risk for the event. For the incidence of lung cancer, person-years were measured from the time of randomization to the date of diagnosis of lung cancer, death, or censoring of data (whichever came first); for the rates of death, person-years were measured from the time of randomization to the date of death or censoring of data (whichever came first)."
+      }
+    },
+    {
+      "cohort": "p159-nlst",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-nlst-all",
+      "endpoint": "All-cause mortality",
+      "analysis": "secondary",
+      "kind": "relative-change",
+      "measure": "Relative reduction in death rate from any cause",
+      "scale": "percent-change",
+      "direction": "decrease",
+      "value": 6.7,
+      "group": "Low-dose CT",
+      "comparator": "Chest radiography",
+      "confidenceInterval": {
+        "lower": 1.2,
+        "upper": 13.6,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 6.5,
+        "unit": "years"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Overall Mortality",
+        "text": "There were 1877 deaths in the low-dose CT group, as compared with 2000 deaths in the radiography group, representing a significant reduction with low-dose CT screening of 6.7% (95% CI, 1.2 to 13.6) in the rate of death from any cause (P = 0.02)."
+      },
+      "context": {
+        "location": "Characteristics of the Participants",
+        "text": "The median duration of follow-up was 6.5 years, with a maximum duration of 7.4 years in each group."
+      }
+    },
+    {
+      "cohort": "p159-nlst",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-nlst-deaths",
+      "endpoint": "All-cause mortality during follow-up",
+      "kind": "observed-proportion",
+      "assessment": "Deaths through the all-cause mortality cutoff",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Low-dose CT",
+          "numerator": 1877,
+          "denominator": 26722
+        },
+        {
+          "group": "Chest radiography",
+          "numerator": 2000,
+          "denominator": 26732
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Overall Mortality",
+        "text": "There were 1877 deaths in the low-dose CT group, as compared with 2000 deaths in the radiography group, representing a significant reduction with low-dose CT screening of 6.7% (95% CI, 1.2 to 13.6) in the rate of death from any cause (P = 0.02)."
+      },
+      "context": {
+        "location": "Participants",
+        "text": "A total of 53,454 persons were enrolled; 26,722 were randomly assigned to screening with low-dose CT and 26,732 to screening with chest radiography."
+      }
+    },
+    {
+      "cohort": "p159-nlst",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-nlst-incidence",
+      "endpoint": "Incidence of lung cancer",
+      "kind": "relative-effect",
+      "analysis": "secondary",
+      "measure": "rate-ratio",
+      "group": "Low-dose CT",
+      "referenceGroup": "Chest radiography",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "lower": 1.03,
+        "upper": 1.23,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Incidence, Characteristics, and Treatment of Lung Cancers",
+        "text": "A total of 1060 lung cancers (645 per 100,000 person-years) were diagnosed in the low-dose CT group, as compared with 941 (572 per 100,000 person-years) in the radiography group (rate ratio, 1.13; 95% confidence interval [CI], 1.03 to 1.23)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "The primary analysis was a comparison of lung-cancer mortality between the two screening groups, according to the intention-to-screen principle. We estimated that the study would have 90% power to detect a 21% decrease in mortality from lung cancer in the low-dose CT group, as compared with the radiography group. Secondary analyses compared the rate of death from any cause and the incidence of lung cancer in the two groups."
+      }
+    },
+    {
+      "cohort": "p159-nlst-screened",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-nlst-screened",
+      "endpoint": "Deaths from lung cancer among participants screened at least once",
+      "assessment": "Through the primary mortality cutoff",
+      "subgroup": {
+        "definition": "Attended at least one screen",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Low-dose CT",
+          "numerator": 346,
+          "denominator": 26455
+        },
+        {
+          "group": "Chest radiography",
+          "numerator": 425,
+          "denominator": 26232
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Lung-Cancer–Specific Mortality",
+        "text": "When only participants who underwent at least one screening test were included, there were 346 deaths from lung cancer among 26,455 participants in the low-dose CT group and 425 deaths among 26,232 participants in the radiography group."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "The number needed to screen to prevent one death from lung cancer was estimated as the reciprocal of the reduction in the absolute risk of death from lung cancer in one group as compared with the other, among participants who had at least one screening test."
+      }
+    },
+    {
+      "cohort": "p159-nlst-screened",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-nlst-nns",
+      "endpoint": "Lung cancer death prevented",
+      "kind": "number-needed",
+      "action": "screen",
+      "estimate": 320,
+      "group": "Low-dose CT",
+      "referenceGroup": "Chest radiography",
+      "subgroup": {
+        "definition": "Attended at least one screen",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Lung-Cancer–Specific Mortality",
+        "text": "When only participants who underwent at least one screening test were included, there were 346 deaths from lung cancer among 26,455 participants in the low-dose CT group and 425 deaths among 26,232 participants in the radiography group. The number needed to screen with low-dose CT to prevent one death from lung cancer was 320."
+      },
+      "context": {
+        "location": "Characteristics of the Participants",
+        "text": "The median duration of follow-up was 6.5 years, with a maximum duration of 7.4 years in each group."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 6.5,
+        "unit": "years"
+      }
+    },
+    {
+      "cohort": "p159-nlst-benign",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "safety",
+      "id": "p159-nlst-benign",
+      "endpoint": "Major complications after invasive procedures",
+      "subgroup": {
+        "definition": "Positive screens with no lung cancer diagnosis",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "After invasive evaluation of a positive screening test",
+      "groups": [
+        {
+          "group": "Low-dose CT",
+          "percent": 0.06
+        },
+        {
+          "group": "Chest radiography",
+          "percent": 0.02
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Adverse Events",
+        "text": "A total of 0.06% of the positive screening tests in the low-dose CT group that did not result in a diagnosis of lung cancer and 11.2% of those that did result in a diagnosis of lung cancer were associated with a major complication after an invasive procedure; the corresponding percentages in the radiography group were 0.02% and 8.2%."
+      },
+      "context": {
+        "location": "Medical-Record Abstraction",
+        "text": "Medical records documenting diagnostic evaluation procedures and any associated complications were obtained for participants who had positive screening tests and for participants in whom lung cancer was diagnosed."
+      }
+    },
+    {
+      "cohort": "p159-nlst-cancer",
+      "population": "NLST participants aged 55 to 74 with at least 30 pack-years of smoking exposure",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "safety",
+      "id": "p159-nlst-cancer",
+      "endpoint": "Major complications after invasive procedures",
+      "subgroup": {
+        "definition": "Positive screens with a lung cancer diagnosis",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "kind": "reported-percentage",
+      "assessment": "After invasive evaluation of a positive screening test",
+      "groups": [
+        {
+          "group": "Low-dose CT",
+          "percent": 11.2
+        },
+        {
+          "group": "Chest radiography",
+          "percent": 8.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356534/",
+        "location": "Adverse Events",
+        "text": "A total of 0.06% of the positive screening tests in the low-dose CT group that did not result in a diagnosis of lung cancer and 11.2% of those that did result in a diagnosis of lung cancer were associated with a major complication after an invasive procedure; the corresponding percentages in the radiography group were 0.02% and 8.2%."
+      },
+      "context": {
+        "location": "Medical-Record Abstraction",
+        "text": "Medical records documenting diagnostic evaluation procedures and any associated complications were obtained for participants who had positive screening tests and for participants in whom lung cancer was diagnosed."
+      }
+    }
+  ],
+  "19297565": [
+    {
+      "cohort": "p159-plco",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-plco-mortality-7",
+      "endpoint": "Prostate cancer mortality through year 7",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 11.5,
+        "unit": "years"
+      },
+      "maturity": {
+        "note": "Vital status known for 98% at seven years and 67% at ten years."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "Organised PSA testing and digital rectal examination",
+      "referenceGroup": "Usual care",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "lower": 0.75,
+        "upper": 1.7,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "MORTALITY",
+        "text": "At 7 years, there were 50 deaths attributed to prostate cancer in the screening group and 44 in the control group (rate ratio, 1.13; 95% CI, 0.75 to 1.70) (Fig. 1B and Table 3)."
+      },
+      "context": {
+        "location": "SUBJECTS",
+        "text": "At 7 years, vital status was known for 98% of the men in the two groups (see the Supplementary Appendix, available with the full text of this article at NEJM.org). At 10 years, vital status was known for 67% of the subjects, although 23% had not been enrolled for 10 years. The median duration of follow-up was 11.5 years (range, 7.2 to 14.8) in the two groups."
+      }
+    },
+    {
+      "cohort": "p159-plco",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-plco-incidence-7",
+      "endpoint": "Prostate cancer incidence through year 7",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "Organised PSA testing and digital rectal examination",
+      "referenceGroup": "Usual care",
+      "estimate": 1.22,
+      "confidenceInterval": {
+        "lower": 1.16,
+        "upper": 1.29,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "SUBJECTS",
+        "text": "At 7 years, 2 years after the cessation of screening, prostate cancer had been diagnosed in more subjects in the screening group (2820) than in the control group (2322) (rate ratio, 1.22; 95% confidence interval [CI], 1.16 to 1.29)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Cause-specific mortality for each of the PLCO cancers was the primary end point. In addition, data on PLCO cancer incidence, staging, and survival were collected and monitored as secondary end points."
+      }
+    },
+    {
+      "cohort": "p159-plco",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-plco-mortality-10",
+      "endpoint": "Prostate cancer mortality through year 10",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 11.5,
+        "unit": "years"
+      },
+      "maturity": {
+        "note": "Vital status known for 98% at seven years and 67% at ten years."
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "Organised PSA testing and digital rectal examination",
+      "referenceGroup": "Usual care",
+      "estimate": 1.11,
+      "confidenceInterval": {
+        "lower": 0.83,
+        "upper": 1.5,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "MORTALITY",
+        "text": "Through year 10, with follow-up complete for 67% of the subjects, the numbers of prostate-cancer deaths were 92 in the screening group and 82 in the control group (rate ratio, 1.11; 95% CI, 0.83 to 1.50)."
+      },
+      "context": {
+        "location": "SUBJECTS",
+        "text": "At 7 years, vital status was known for 98% of the men in the two groups (see the Supplementary Appendix, available with the full text of this article at NEJM.org). At 10 years, vital status was known for 67% of the subjects, although 23% had not been enrolled for 10 years. The median duration of follow-up was 11.5 years (range, 7.2 to 14.8) in the two groups."
+      }
+    },
+    {
+      "cohort": "p159-plco",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-plco-incidence-10",
+      "endpoint": "Prostate cancer incidence through year 10",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "Organised PSA testing and digital rectal examination",
+      "referenceGroup": "Usual care",
+      "estimate": 1.17,
+      "confidenceInterval": {
+        "lower": 1.11,
+        "upper": 1.22,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "SUBJECTS",
+        "text": "At 10 years, with follow-up complete for 67% of subjects, the excess in the screening group persisted, with 3452 subjects versus 2974 subjects (rate ratio, 1.17; 95 % CI, 1.11 to 1.22)."
+      },
+      "context": {
+        "location": "PRIMARY AND SECONDARY END POINTS",
+        "text": "Cause-specific mortality for each of the PLCO cancers was the primary end point. In addition, data on PLCO cancer incidence, staging, and survival were collected and monitored as secondary end points."
+      }
+    },
+    {
+      "cohort": "p159-plco-low",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-plco-low",
+      "endpoint": "Prostate cancer mortality through year seven",
+      "subgroup": {
+        "definition": "At most one prior PSA test",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "Organised PSA testing and digital rectal examination",
+      "referenceGroup": "Usual care",
+      "estimate": 1.16,
+      "confidenceInterval": {
+        "lower": 0.76,
+        "upper": 1.76,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "MORTALITY",
+        "text": "Thus, at 7 years, among the 34,755 men in the screening group and 34,590 in the control group who reported having undergone no more than one PSA test at baseline, there were 48 prostate-cancer deaths in the screening group and 41 deaths in the control group (rate ratio, 1.16; 95% CI, 0.76 to 1.76); at 10 years, there were 83 deaths in the screening group and 75 in the control group (rate ratio, 1.09; 95% CI, 0.80 to 1.50)."
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "The primary analysis was an intention-to-screen comparison of prostate-cancer mortality between the two study groups. Event rates were defined as the ratio of the number of events (cancer diagnoses or deaths) in a given time period to the person-years at risk for the event. Person-years were measured from randomization to the date of diagnosis, death, or data censoring (whichever came first) for incidence rates and to the date of death or censoring (whichever came first) for death rates."
+      }
+    },
+    {
+      "cohort": "p159-plco-repeat",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-plco-repeat",
+      "endpoint": "Prostate cancer mortality through year seven",
+      "subgroup": {
+        "definition": "Two or more prior PSA tests",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "kind": "relative-effect",
+      "measure": "rate-ratio",
+      "group": "Organised PSA testing and digital rectal examination",
+      "referenceGroup": "Usual care",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "lower": 0.12,
+        "upper": 4.17,
+        "levelPercent": 95
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "MORTALITY",
+        "text": "Similarly, among 3588 men in the screening group and 3760 men in the control group who reported having had two or more PSA tests in the previous 3 years at baseline, there were two deaths in the screening group and three deaths in the control group at 7 years (rate ratio, 0.70; 95% CI, 0.12 to 4.17) and nine deaths in the screening group and seven in the control group at 10 years (rate ratio, 1.34; 95% CI, 0.50 to 3.59)."
+      },
+      "context": {
+        "location": "STATISTICAL ANALYSIS",
+        "text": "The primary analysis was an intention-to-screen comparison of prostate-cancer mortality between the two study groups. Event rates were defined as the ratio of the number of events (cancer diagnoses or deaths) in a given time period to the person-years at risk for the event. Person-years were measured from randomization to the date of diagnosis, death, or data censoring (whichever came first) for incidence rates and to the date of death or censoring (whichever came first) for death rates."
+      }
+    },
+    {
+      "cohort": "p159-plco",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "assigned-strategy",
+      "endpointType": "clinical",
+      "id": "p159-plco-strata",
+      "endpoint": "Prostate cancer mortality",
+      "kind": "effect-modification-claim",
+      "contrast": "Organised PSA testing and digital rectal examination versus usual care",
+      "modifier": "Prior PSA screening",
+      "strata": [
+        "At most one prior test",
+        "Repeated tests"
+      ],
+      "modifierBasis": "measured-characteristic",
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "MORTALITY",
+        "text": "Analyses within strata according to the screening status at baseline showed no indication of any reduction in prostate-cancer mortality in the screening group, as compared with the control group, in any of the subgroups."
+      },
+      "context": {
+        "location": "SCREENING METHODS",
+        "text": "Two groups were identified from responses on the baseline questionnaire: those who had undergone repeated prostate screening in the 3 years before trial entry and those who had not."
+      }
+    },
+    {
+      "cohort": "p159-plco-workup",
+      "population": "Men in the prostate component of PLCO, aged 55 to 74 at enrolment",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "id": "p159-plco-complications",
+      "endpoint": "Medical complications of diagnostic evaluation",
+      "kind": "continuous-summary",
+      "measure": "Medical complications",
+      "measureUnit": "Per 10,000 diagnostic evaluations after positive screening",
+      "groups": [
+        {
+          "group": "Diagnostic work-up after a positive screen",
+          "summary": {
+            "statistic": "observed",
+            "value": 68
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2944770/",
+        "location": "SCREENING-RELATED RISKS",
+        "text": "Medical complications from the diagnostic process occurred in 68 of 10,000 diagnostic evaluations after positive results on screening. These complications were primarily infection, bleeding, clot formation, and urinary difficulties."
+      },
+      "context": {
+        "location": "SCREENING METHODS",
+        "text": "Men with positive results for the PSA test or suspicious findings on the digital rectal examination were advised to seek diagnostic evaluation. In accordance with standard U.S. practice, diagnostic evaluation was decided by the patients and their primary physicians. Staff members at the PLCO study centers obtained medical records related to diagnostic follow-up of positive screening results, and medical-record abstractors recorded information on relevant diagnostic procedures."
+      }
+    }
+  ]
+}

@@ -169,6 +169,10 @@ function report(slice: SliceAddition, situation: Situation, intervention: Interv
       result: "npc-gem2011-pfs-hr", direction: "supports", inference: "randomized-comparison",
       overlapNote: "The original primary endpoint test and its later reassessment use the same randomised cohort.",
     });
+    if (id === "p78-gem-early-os") evidence.push({
+      result: "npc-gem2011-os-hr", direction: "supports", inference: "randomized-comparison",
+      overlapNote: "The final survival analysis replaces the immature estimate from the original progression cutoff in the same randomised cohort.",
+    });
     slice.claims.push({
       id, statement, situation, intervention, comparator, outcome: { endpoint },
       kind: endpoint === "adverse-event" ? "safety" : mode === "association" ? "prognosis" : single || mode === "rate" ? "rate" : "effect",
@@ -373,7 +377,7 @@ xpt("p78-xpt-pn-tis", "local-recurrence", "Of 11 high-grade recurrences after po
 fishGroups("p78-xpt-fish", "local-recurrence", "In people with negative cystoscopy, recurrence was more frequent with a positive UroVysion result.", xptRisk, "association", { subgroup: xptRisk, confounded: xptRisk });
 
 // GEM20110714 first-line chemotherapy for recurrent or metastatic nasopharyngeal carcinoma (PMID 34379443).
-gem("p78-gem-early-os", "overall-survival", "At the original progression analysis the immature hazard ratio for death was 0.62 for gemcitabine versus fluorouracil, each with cisplatin.", gemEarly, "effect", { immature: gemEarly, superseded: gemEarly });
+gem("p78-gem-early-os", "overall-survival", "At the original progression analysis the immature hazard ratio for death was 0.62, superseded by 0.72 at final overall survival analysis for gemcitabine versus fluorouracil, each with cisplatin.", gemEarly, "effect", { immature: gemEarly, superseded: gemEarly });
 gem("p78-gem-pfs", "progression-free-survival", "The primary progression analysis gave a hazard ratio of 0.55 for gemcitabine versus fluorouracil, each with cisplatin. At the survival update it was 0.54 (95% CI 0.43 to 0.67).", gemPfs, "effect");
 gem("p78-gem-pfs-1y", "progression-free-survival", "Estimated progression-free survival at 1 year was 21.2% with gemcitabine and 6% with fluorouracil, each with cisplatin.", gemPfs, "rate");
 gem("p78-gem-pfs-3y", "progression-free-survival", "Estimated progression-free survival at 3 years was 8.5% with gemcitabine and 1.1% with fluorouracil, each with cisplatin.", gemPfs, "rate");

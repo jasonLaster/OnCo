@@ -127,7 +127,9 @@ function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
   const out: string[] = [];
   for (const r of raw) {
     out.push(r.replace(/\s*\([^)]*\)\s*/g, " ").trim());
-    for (const m of r.matchAll(/\(([^)]+)\)/g)) out.push(m[1]);
+    for (const m of r.matchAll(/\(([^)]+)\)/g)) {
+      if (!/^phase\s*(?:[0-4]|i{1,3}|iv)(?:\s*[/\-–]\s*(?:[0-4]|i{1,3}|iv))?[a-b]?$/i.test(m[1].trim())) out.push(m[1]);
+    }
     // A record that goes by several names ("KEYNOTE-024 & KEYNOTE-189", "PAOLA-1 / ENGOT-ov25") is also each of them.
     if (/ \/ | - | & /.test(r)) out.push(...r.split(/ \/ | - | & /).map((x) => x.replace(/\s*\([^)]*\)\s*/g, " ").trim()));
   }

@@ -1,0 +1,2311 @@
+{
+  "39908431": [
+    {
+      "id": "p217-all-inv-orr",
+      "cohort": "p217-enrgy-all-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 158,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 158,
+          "numerator": 47,
+          "percent": 30,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23,
+            "upper": 37
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "All NRG1+ tumor types | 47 / 158 | 30 (23-37) | 11.1 (1.7+ to 29.5+) | 50 / 160 | 31 (24-39) | 11.5 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-all-bicr-orr",
+      "cohort": "p217-enrgy-all-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 160,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 160,
+          "numerator": 50,
+          "percent": 31,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24,
+            "upper": 39
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "All NRG1+ tumor types | 47 / 158 | 30 (23-37) | 11.1 (1.7+ to 29.5+) | 50 / 160 | 31 (24-39) | 11.5 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-nsclc-inv-orr",
+      "cohort": "p217-enrgy-nsclc-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive non-small-cell lung cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 93,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 93,
+          "numerator": 27,
+          "percent": 29,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20,
+            "upper": 39
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "subgroup": {
+        "prespecified": true,
+        "basis": "measured-characteristic",
+        "definition": "non-small-cell lung cancer"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Non-small-cell lung cancer | 27 / 93 | 29 (20-39) | 12.7 (1.8+ to 29.5+) | 29 / 94 | 31 (22-41) | 13.4 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-nsclc-bicr-orr",
+      "cohort": "p217-enrgy-nsclc-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive non-small-cell lung cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 94,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 94,
+          "numerator": 29,
+          "percent": 31,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22,
+            "upper": 41
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "subgroup": {
+        "prespecified": true,
+        "basis": "measured-characteristic",
+        "definition": "non-small-cell lung cancer"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Non-small-cell lung cancer | 27 / 93 | 29 (20-39) | 12.7 (1.8+ to 29.5+) | 29 / 94 | 31 (22-41) | 13.4 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-pancreas-inv-orr",
+      "cohort": "p217-enrgy-pancreas-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive pancreatic adenocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 36,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 36,
+          "numerator": 15,
+          "percent": 42,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25,
+            "upper": 59
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "subgroup": {
+        "prespecified": true,
+        "basis": "measured-characteristic",
+        "definition": "pancreatic adenocarcinoma"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Pancreatic adenocarcinoma | 15 / 36 | 42 (25-59) | 7.4 (2.1+ to 20.7) | 16 / 36 | 44 (28-62) | 9.1 (1.9+ to 16.6)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-pancreas-bicr-orr",
+      "cohort": "p217-enrgy-pancreas-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive pancreatic adenocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 36,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 36,
+          "numerator": 16,
+          "percent": 44,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28,
+            "upper": 62
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "subgroup": {
+        "prespecified": true,
+        "basis": "measured-characteristic",
+        "definition": "pancreatic adenocarcinoma"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Pancreatic adenocarcinoma | 15 / 36 | 42 (25-59) | 7.4 (2.1+ to 20.7) | 16 / 36 | 44 (28-62) | 9.1 (1.9+ to 16.6)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-biliary-inv-orr",
+      "cohort": "p217-enrgy-biliary-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive cholangiocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 10,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 10,
+          "numerator": 2,
+          "percent": 20,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2,
+            "upper": 56
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Cholangiocarcinoma | 2 / 10 | 20 (2-56) | 9.2 (7.4-11.1) | 2 / 10 | 20 (2-56) | 8.3 (3.7-12.9)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-biliary-bicr-orr",
+      "cohort": "p217-enrgy-biliary-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive cholangiocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 10,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 10,
+          "numerator": 2,
+          "percent": 20,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2,
+            "upper": 56
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, response column headings",
+        "text": "n / N | % (95% CI) | n / N | % (95% CI)"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Cholangiocarcinoma | 2 / 10 | 20 (2-56) | 9.2 (7.4-11.1) | 2 / 10 | 20 (2-56) | 8.3 (3.7-12.9)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-breast-inv-orr",
+      "cohort": "p217-enrgy-breast-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive breast cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 7,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 7,
+          "numerator": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Breast cancer | 1 / 7 | 1 PR | 1.7+ | 0 / 8 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-breast-bicr-orr",
+      "cohort": "p217-enrgy-breast-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive breast cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 8,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 8,
+          "numerator": 0
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Breast cancer | 1 / 7 | 1 PR | 1.7+ | 0 / 8 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-colorectal-inv-orr",
+      "cohort": "p217-enrgy-colorectal-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive colorectal cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 6,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 6,
+          "numerator": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Colorectal cancer | 0 / 6 | 0 | NA | 1 / 6 | 1 PR | 11.7",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-colorectal-bicr-orr",
+      "cohort": "p217-enrgy-colorectal-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive colorectal cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 6,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 6,
+          "numerator": 1
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Colorectal cancer | 0 / 6 | 0 | NA | 1 / 6 | 1 PR | 11.7",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-unknown-inv-orr",
+      "cohort": "p217-enrgy-unknown-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive cancer of unknown primary, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 2,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 2,
+          "numerator": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Cancer of unknown primary | 0 / 2 | 0 | NA | 0 / 2 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-unknown-bicr-orr",
+      "cohort": "p217-enrgy-unknown-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive cancer of unknown primary, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 2,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 2,
+          "numerator": 0
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Cancer of unknown primary | 0 / 2 | 0 | NA | 0 / 2 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-endometrium-inv-orr",
+      "cohort": "p217-enrgy-endometrium-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive endometrial cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Endometrial cancer | 0 / 1 | 0 | NA | 0 / 1 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-endometrium-bicr-orr",
+      "cohort": "p217-enrgy-endometrium-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive endometrial cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 0
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Endometrial cancer | 0 / 1 | 0 | NA | 0 / 1 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-gastric-inv-orr",
+      "cohort": "p217-enrgy-gastric-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive gastric cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Gastric cancer | 1 / 1 | 1 PR | 1.9+ | 1 / 1 | 1 PR | 1.9+",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-gastric-bicr-orr",
+      "cohort": "p217-enrgy-gastric-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive gastric cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 1
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Gastric cancer | 1 / 1 | 1 PR | 1.9+ | 1 / 1 | 1 PR | 1.9+",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-ovary-inv-orr",
+      "cohort": "p217-enrgy-ovary-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive ovarian cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Ovarian cancer | 1 / 1 | 1 PR | 12.8 | 1 / 1 | 1 PR | 12.8+",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-ovary-bicr-orr",
+      "cohort": "p217-enrgy-ovary-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive ovarian cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 1
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Ovarian cancer | 1 / 1 | 1 PR | 12.8 | 1 / 1 | 1 PR | 12.8+",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-renal-inv-orr",
+      "cohort": "p217-enrgy-renal-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive renal cell carcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Renal cell carcinoma | 0 / 1 | 0 | NA | 0 / 1 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-renal-bicr-orr",
+      "cohort": "p217-enrgy-renal-bicr",
+      "population": "eNRGy, advanced NRG1 fusion-positive renal cell carcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator or central review",
+      "endpoint": "Confirmed objective response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 1,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 1,
+          "numerator": 0
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Renal cell carcinoma | 0 / 1 | 0 | NA | 0 / 1 | 0 | NA",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-all-inv-dor",
+      "cohort": "p217-enrgy-all-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Duration of response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 47,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 11.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.4,
+            "upper": 12.9
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Among patients with a confirmed response, the median duration of response (investigator-assessed) was 11.1 months (95% CI, 7.4 to 12.9) (Table 2, Figs. 1B, S2), and 19% (9/47) of responses were ongoing at the data cutoff date, with a median follow-up of 7.1 months."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "All NRG1+ tumor types | 47 / 158 | 30 (23-37) | 11.1 (1.7+ to 29.5+) | 50 / 160 | 31 (24-39) | 11.5 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-all-bicr-dor",
+      "cohort": "p217-enrgy-all-bicr-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by blinded independent central review",
+      "endpoint": "Duration of response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 50,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 11.5
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "All NRG1+ tumor types | 47 / 158 | 30 (23-37) | 11.1 (1.7+ to 29.5+) | 50 / 160 | 31 (24-39) | 11.5 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-nsclc-inv-dor",
+      "cohort": "p217-enrgy-nsclc-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive non-small-cell lung cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Duration of response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 27,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 12.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.4,
+            "upper": 20.4
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Among 93 patients with NSCLC and measurable disease, investigator-assessed responses were observed in 27 patients (29%; 95% CI, 20 to 39) (Tables 2, S5 Fig. S4A), with a median duration of response of 12.7 months (95% CI, 7.4 to 20.4) (Fig. S5)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Non-small-cell lung cancer | 27 / 93 | 29 (20-39) | 12.7 (1.8+ to 29.5+) | 29 / 94 | 31 (22-41) | 13.4 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-nsclc-bicr-dor",
+      "cohort": "p217-enrgy-nsclc-bicr-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive non-small-cell lung cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by blinded independent central review",
+      "endpoint": "Duration of response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 29,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 13.4
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Non-small-cell lung cancer | 27 / 93 | 29 (20-39) | 12.7 (1.8+ to 29.5+) | 29 / 94 | 31 (22-41) | 13.4 (1.9+ to 29.5+)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-pancreas-inv-dor",
+      "cohort": "p217-enrgy-pancreas-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive pancreatic adenocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Duration of response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 15,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.0,
+            "upper": 11.2
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Fifteen of 36 patients with pancreatic cancer responded (42%; 95% CI, 25 to 59) (Tables 2, S5, Fig. S4B), with a median duration of response of 7.4 months (95% CI, 4.0 to 11.2) (Fig. S6)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Pancreatic adenocarcinoma | 15 / 36 | 42 (25-59) | 7.4 (2.1+ to 20.7) | 16 / 36 | 44 (28-62) | 9.1 (1.9+ to 16.6)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-pancreas-bicr-dor",
+      "cohort": "p217-enrgy-pancreas-bicr-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive pancreatic adenocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by blinded independent central review",
+      "endpoint": "Duration of response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 16,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 9.1
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Pancreatic adenocarcinoma | 15 / 36 | 42 (25-59) | 7.4 (2.1+ to 20.7) | 16 / 36 | 44 (28-62) | 9.1 (1.9+ to 16.6)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-biliary-inv-dor",
+      "cohort": "p217-enrgy-biliary-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive cholangiocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Duration of response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 2,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 9.2
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Cholangiocarcinoma | 2 / 10 | 20 (2-56) | 9.2 (7.4-11.1) | 2 / 10 | 20 (2-56) | 8.3 (3.7-12.9)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-biliary-bicr-dor",
+      "cohort": "p217-enrgy-biliary-bicr-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive cholangiocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by blinded independent central review",
+      "endpoint": "Duration of response by blinded independent central review",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "nAnalysed": 2,
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 8.3
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 2, investigator assessment and blinded independent central review",
+        "text": "Cholangiocarcinoma | 2 / 10 | 20 (2-56) | 9.2 (7.4-11.1) | 2 / 10 | 20 (2-56) | 8.3 (3.7-12.9)",
+        "tableHeader": " | Investigator Assessment | BICR"
+      }
+    },
+    {
+      "id": "p217-all-pfs",
+      "cohort": "p217-enrgy-all",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff",
+      "endpoint": "Progression-free survival by investigator assessment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "Among the 161 patients included in the primary efficacy set, 10 tumor types were reported (Table 1), primarily NSCLC (94 patients) and pancreatic adenocarcinoma (36 patients)."
+      },
+      "nAnalysed": 161,
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 6.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": 9.1
+          }
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "Median progression-free survival was 6.8 months both in the primary efficacy set (95% CI, 5.5 to 9.1) and in patients with NSCLC (95% CI, 5.3 to 7.5), and 9.2 months (95% CI, 5.5 to 11.2) in patients with pancreatic cancer (Table S7, Fig. S8)."
+      }
+    },
+    {
+      "id": "p217-nsclc-pfs",
+      "cohort": "p217-enrgy-nsclc",
+      "population": "eNRGy, advanced NRG1 fusion-positive non-small-cell lung cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff",
+      "endpoint": "Progression-free survival by investigator assessment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "Among the 161 patients included in the primary efficacy set, 10 tumor types were reported (Table 1), primarily NSCLC (94 patients) and pancreatic adenocarcinoma (36 patients)."
+      },
+      "nAnalysed": 94,
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 6.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 7.5
+          }
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "Median progression-free survival was 6.8 months both in the primary efficacy set (95% CI, 5.5 to 9.1) and in patients with NSCLC (95% CI, 5.3 to 7.5), and 9.2 months (95% CI, 5.5 to 11.2) in patients with pancreatic cancer (Table S7, Fig. S8)."
+      }
+    },
+    {
+      "id": "p217-pancreas-pfs",
+      "cohort": "p217-enrgy-pancreas",
+      "population": "eNRGy, advanced NRG1 fusion-positive pancreatic adenocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff",
+      "endpoint": "Progression-free survival by investigator assessment",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results, Patient Population",
+        "text": "Among the 161 patients included in the primary efficacy set, 10 tumor types were reported (Table 1), primarily NSCLC (94 patients) and pancreatic adenocarcinoma (36 patients)."
+      },
+      "nAnalysed": 36,
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 9.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.5,
+            "upper": 11.2
+          }
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "Median progression-free survival was 6.8 months both in the primary efficacy set (95% CI, 5.5 to 9.1) and in patients with NSCLC (95% CI, 5.3 to 7.5), and 9.2 months (95% CI, 5.5 to 11.2) in patients with pancreatic cancer (Table S7, Fig. S8)."
+      }
+    },
+    {
+      "id": "p217-nsclc-prior-orr",
+      "cohort": "p217-enrgy-nsclc-prior-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive non-small-cell lung cancer, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, previously treated with systemic therapy, measurable at baseline by the investigator",
+      "endpoint": "Confirmed objective response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "RECIST 1.1, confirmed at least four weeks later",
+      "nAnalysed": 81,
+      "subgroup": {
+        "prespecified": true,
+        "basis": "measured-characteristic",
+        "definition": "Previously treated non-small-cell lung cancer"
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 81,
+          "percent": 28,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 19,
+            "upper": 39
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "For the 81 patients with previously-treated NSCLC and measurable disease, the response rate was 28% (95% CI, 19 to 39) (Table S6)."
+      }
+    },
+    {
+      "id": "p217-ongoing",
+      "cohort": "p217-enrgy-all-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Ongoing response at data cutoff",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "At the data cutoff",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 47,
+          "numerator": 9,
+          "percent": 19
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "Among patients with a confirmed response, the median duration of response (investigator-assessed) was 11.1 months (95% CI, 7.4 to 12.9) (Table 2, Figs. 1B, S2), and 19% (9/47) of responses were ongoing at the data cutoff date, with a median follow-up of 7.1 months."
+      }
+    },
+    {
+      "id": "p217-shrinkage",
+      "cohort": "p217-enrgy-all-inv",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, measurable at baseline by the investigator",
+      "endpoint": "Any tumour reduction",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "Change in target lesions from baseline",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 158,
+          "numerator": 114,
+          "percent": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "Tumor reduction was observed in 114 of 158 patients (72%) (Fig. 1A)."
+      }
+    },
+    {
+      "id": "p217-ca199",
+      "cohort": "p217-enrgy-pancreas-ca199",
+      "population": "eNRGy, advanced NRG1 fusion-positive pancreatic adenocarcinoma, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, baseline CA 19-9 data available",
+      "endpoint": "CA 19-9 decline of at least 50%",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "Change from baseline",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 31,
+          "numerator": 24,
+          "percent": 77
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "Twenty-four of 31 patients (77%) with pancreatic cancer who had available cancer antigen 19–9 data at baseline, had a decline of at least 50% from baseline (Fig. S7)."
+      }
+    },
+    {
+      "id": "p217-early-access",
+      "cohort": "p217-early-access",
+      "population": "Early Access Program, NRG1 fusion-positive cancer",
+      "endpoint": "Response by investigator assessment",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "Early Access Program, assessed separately from the trial",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 12,
+          "numerator": 5,
+          "percent": 42
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "In the Early Access Program, 5 of 12 patients (42%) had investigator-assessed responses (see Supplementary Appendix)."
+      }
+    },
+    {
+      "id": "p217-dor-6",
+      "cohort": "p217-enrgy-all-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Probability of continued response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "percent": 77
+        }
+      ],
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Among patients with a confirmed response, the median duration of response (investigator-assessed) was 11.1 months (95% CI, 7.4 to 12.9) (Table 2, Figs. 1B, S2), and 19% (9/47) of responses were ongoing at the data cutoff date, with a median follow-up of 7.1 months."
+      },
+      "nAnalysed": 47,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "The Kaplan–Meier probability estimates of duration of response at 6 and 12 months were 77% and 42%, respectively."
+      }
+    },
+    {
+      "id": "p217-dor-12",
+      "cohort": "p217-enrgy-all-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Probability of continued response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "landmark-rate",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "percent": 42
+        }
+      ],
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Among patients with a confirmed response, the median duration of response (investigator-assessed) was 11.1 months (95% CI, 7.4 to 12.9) (Table 2, Figs. 1B, S2), and 19% (9/47) of responses were ongoing at the data cutoff date, with a median follow-up of 7.1 months."
+      },
+      "nAnalysed": 47,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "The Kaplan–Meier probability estimates of duration of response at 6 and 12 months were 77% and 42%, respectively."
+      }
+    },
+    {
+      "id": "p217-safety-ae-any",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Adverse events, regardless of cause",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 194,
+          "percent": 95
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, regardless of cause, any grade",
+        "text": "Any adverse event | 194 (95) | 72 (35) | 135 (66) | 14 (7)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-ae-g34",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Adverse events, regardless of cause, grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 72,
+          "percent": 35
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, regardless of cause, grade 3 or 4",
+        "text": "Any adverse event | 194 (95) | 72 (35) | 135 (66) | 14 (7)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-ae-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Adverse events, attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 135,
+          "percent": 66
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, any grade",
+        "text": "Any adverse event | 194 (95) | 72 (35) | 135 (66) | 14 (7)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-ae-related-g34",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Adverse events, attributed to treatment, grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 14,
+          "percent": 7
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, grade 3 or 4",
+        "text": "Any adverse event | 194 (95) | 72 (35) | 135 (66) | 14 (7)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-serious-any",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Serious adverse events, regardless of cause",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 49,
+          "percent": 24
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, regardless of cause, any grade",
+        "text": "Serious | 49 (24) | 33 (16) | 4 (2) | 2 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-serious-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Serious adverse events, attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 4,
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, any grade",
+        "text": "Serious | 49 (24) | 33 (16) | 4 (2) | 2 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-stop-any",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Discontinuation due to adverse events, regardless of cause",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 15,
+          "percent": 7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, regardless of cause, any grade",
+        "text": "Led to treatment discontinuation | 15 (7) | 8 (4) | 1 (<1) | 0",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-stop-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Discontinuation due to treatment-related toxicity (grade 2 pneumonitis)",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Safety",
+        "text": "One patient discontinued treatment due to a drug-related toxicity (grade 2 pneumonitis)."
+      }
+    },
+    {
+      "id": "p217-safety-delay-any",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Treatment delay due to adverse events, regardless of cause",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 64,
+          "percent": 31
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, regardless of cause, any grade",
+        "text": "Led to treatment delay | 64 (31) | 36 (18) | 12 (6) | 3 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-delay-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Treatment delay due to adverse events, attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 12,
+          "percent": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, any grade",
+        "text": "Led to treatment delay | 64 (31) | 36 (18) | 12 (6) | 3 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-fatal-any",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Fatal adverse events, regardless of cause",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 9,
+          "percent": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, regardless of cause, any grade",
+        "text": "Deaths | 9 (4) | 0 | 0 | 0",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-fatal-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Deaths attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 0
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, any grade",
+        "text": "Deaths | 9 (4) | 0 | 0 | 0",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-diarrhoea-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Diarrhoea, attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 37,
+          "percent": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, any grade",
+        "text": "Diarrhea | 60 (29) | 4 (2) | 37 (18) | 3 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-diarrhoea-related-g34",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Diarrhoea, attributed to treatment, grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 3,
+          "percent": 1
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, grade 3 or 4",
+        "text": "Diarrhea | 60 (29) | 4 (2) | 37 (18) | 3 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-anaemia-g34",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Anaemia, regardless of cause, grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 10,
+          "percent": 5
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, regardless of cause, grade 3 or 4",
+        "text": "Anemia | 34 (17) | 10 (5) | 9 (4) | 3 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-anaemia-related-g34",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Anaemia, attributed to treatment, grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 3,
+          "percent": 1
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, grade 3 or 4",
+        "text": "Anemia | 34 (17) | 10 (5) | 9 (4) | 3 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-nausea-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Nausea, attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 23,
+          "percent": 11
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, any grade",
+        "text": "Nausea | 40 (20) | 4 (2) | 23 (11) | 2 (1)",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-safety-fatigue-related",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Fatigue, attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "nAnalysed": 204,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "numerator": 24,
+          "percent": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Table 3, attributed to treatment, any grade",
+        "text": "Fatigue | 42 (21) | 5 (2) | 24 (12) | 0",
+        "tableHeader": " | Regardless of Attribution | Treatment-related"
+      }
+    },
+    {
+      "id": "p217-time-to-response",
+      "cohort": "p217-enrgy-all-inv-responders",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, primary efficacy set with predicted functional fusions and first dose at least 24 weeks before cutoff, confirmed responders by investigator assessment",
+      "endpoint": "Time to response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "median": 1.8
+        }
+      ],
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Among patients with a confirmed response, the median duration of response (investigator-assessed) was 11.1 months (95% CI, 7.4 to 12.9) (Table 2, Figs. 1B, S2), and 19% (9/47) of responses were ongoing at the data cutoff date, with a median follow-up of 7.1 months."
+      },
+      "nAnalysed": 47,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "The median time to response was 1.8 months, consistent with the first protocol-planned tumor assessment (Fig. 1B)."
+      }
+    },
+    {
+      "id": "p217-partners",
+      "cohort": "p217-enrgy-partners",
+      "population": "Distinct NRG1 fusion partners among eNRGy patients with measurable disease",
+      "endpoint": "Fusion partners with at least one confirmed response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "assessment": "Counted by distinct partner gene across tumour types",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "NRG1 fusion partners",
+          "denominator": 37,
+          "numerator": 14,
+          "percent": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Efficacy",
+        "text": "Prespecified subgroup analyses showed consistent efficacy across NRG1 fusion partners, with confirmed responses in 14 of 37 NRG1 fusion partners (38%) in patients with measurable disease assessed for response (Table S8, Fig. S9)"
+      }
+    },
+    {
+      "id": "p217-infusion",
+      "cohort": "p217-enrgy-treated",
+      "population": "eNRGy, advanced NRG1 fusion-positive solid tumours, all treated patients",
+      "endpoint": "Infusion-related reactions attributed to treatment",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "assessment": "First dose through 30 days after the last dose",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "context": {
+        "location": "Results, Safety",
+        "text": "Among 204 patients treated with zenocutuzumab 750 mg every 2 weeks, 194 (95%) experienced at least one adverse event, predominantly grade 1 or 2."
+      },
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Zenocutuzumab",
+          "denominator": 204,
+          "percent": 14
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11878197/",
+        "location": "Results, Safety",
+        "text": "Infusion-related reactions (composite term), which were treatment-related adverse events, occurred in 14% of patients and were all grade 1 or 2 (Table S9)"
+      }
+    }
+  ],
+  "30988082": [
+    {
+      "id": "p217-fusion-all",
+      "cohort": "p217-caris-all",
+      "population": "Caris, successfully tested tumour specimens from unique patients, all solid tumours",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 21858,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 21858,
+          "numerator": 41,
+          "percent": 0.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "The incidence of NRG1 fusions in the entire tested population was 0.2% (41/21,858)."
+      }
+    },
+    {
+      "id": "p217-fusion-gallbladder",
+      "cohort": "p217-caris-gallbladder",
+      "population": "Caris, successfully tested tumour specimens from unique patients, gallbladder cancer",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 580,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 580,
+          "numerator": 3,
+          "percent": 0.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-pancreas",
+      "cohort": "p217-caris-pancreas",
+      "population": "Caris, successfully tested tumour specimens from unique patients, pancreatic adenocarcinoma",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 623,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 623,
+          "numerator": 3,
+          "percent": 0.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-renal",
+      "cohort": "p217-caris-renal",
+      "population": "Caris, successfully tested tumour specimens from unique patients, renal cell carcinoma",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 211,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 211,
+          "numerator": 1,
+          "percent": 0.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-ovary",
+      "cohort": "p217-caris-ovary",
+      "population": "Caris, successfully tested tumour specimens from unique patients, ovarian cancer",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 686,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 686,
+          "numerator": 3,
+          "percent": 0.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-nsclc",
+      "cohort": "p217-caris-nsclc",
+      "population": "Caris, successfully tested tumour specimens from unique patients, non-small-cell lung cancer",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 9592,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 9592,
+          "numerator": 25,
+          "percent": 0.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-breast",
+      "cohort": "p217-caris-breast",
+      "population": "Caris, successfully tested tumour specimens from unique patients, breast cancer",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 1106,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 1106,
+          "numerator": 2,
+          "percent": 0.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-sarcoma",
+      "cohort": "p217-caris-sarcoma",
+      "population": "Caris, successfully tested tumour specimens from unique patients, sarcoma",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 627,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 627,
+          "numerator": 1,
+          "percent": 0.2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-bladder",
+      "cohort": "p217-caris-bladder",
+      "population": "Caris, successfully tested tumour specimens from unique patients, bladder cancer",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 945,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 945,
+          "numerator": 1,
+          "percent": 0.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-fusion-colorectal",
+      "cohort": "p217-caris-colorectal",
+      "population": "Caris, successfully tested tumour specimens from unique patients, colorectal cancer",
+      "endpoint": "NRG1 fusion detected in tested specimens",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "nAnalysed": 1690,
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Specimens submitted for profiling",
+          "denominator": 1690,
+          "numerator": 1,
+          "percent": 0.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      }
+    },
+    {
+      "id": "p217-in-frame",
+      "cohort": "p217-caris-positive",
+      "population": "Caris, solid tumour specimens with an NRG1 fusion on targeted RNA sequencing",
+      "endpoint": "In-frame NRG1 fusion",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Detected NRG1 fusions",
+          "denominator": 41,
+          "numerator": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Fusion partners",
+        "text": "Of the 41 NRG1 fusions identified, 34 were in-frame, 3 were out of frame variants of unknown significance, and 4 were translated variants."
+      }
+    },
+    {
+      "id": "p217-out-of-frame",
+      "cohort": "p217-caris-positive",
+      "population": "Caris, solid tumour specimens with an NRG1 fusion on targeted RNA sequencing",
+      "endpoint": "Out-of-frame NRG1 variant of uncertain significance",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Detected NRG1 fusions",
+          "denominator": 41,
+          "numerator": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Fusion partners",
+        "text": "Of the 41 NRG1 fusions identified, 34 were in-frame, 3 were out of frame variants of unknown significance, and 4 were translated variants."
+      }
+    },
+    {
+      "id": "p217-translated",
+      "cohort": "p217-caris-positive",
+      "population": "Caris, solid tumour specimens with an NRG1 fusion on targeted RNA sequencing",
+      "endpoint": "Translated NRG1 variant",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "context": {
+        "location": "Methods, Gene Fusion Detection",
+        "text": "Anchored multiplex PCR was performed for targeted RNA sequencing using the ArcherDx fusion assay (Archer FusionPlex Solid Tumor panel)."
+      },
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Detected NRG1 fusions",
+          "denominator": 41,
+          "numerator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Fusion partners",
+        "text": "Of the 41 NRG1 fusions identified, 34 were in-frame, 3 were out of frame variants of unknown significance, and 4 were translated variants."
+      }
+    },
+    {
+      "id": "p217-cd74",
+      "cohort": "p217-caris-nsclc-positive",
+      "population": "Caris, solid tumour specimens with an NRG1 fusion on targeted RNA sequencing, non-small-cell lung cancer",
+      "endpoint": "CD74 as the NRG1 fusion partner",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "assessment": "Targeted RNA sequencing by anchored multiplex PCR with the Archer FusionPlex Solid Tumor panel",
+      "context": {
+        "location": "Results, Incidence",
+        "text": "Incidence varied by tumor type (Figure 1): 0.5% gallbladder cancer (3/580), 0.5% pancreatic cancer (3/623), 0.5% renal cell carcinoma (1/211), 0.4% ovarian cancer (3/686), 0.3% non-small cell lung cancer (25/9592), 0.2% breast cancer (2/1106), 0.2% sarcoma (1/627), 0.1% bladder cancer (1/945) and 0.1% colorectal cancer (1/1690)."
+      },
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Detected NRG1 fusions in non-small-cell lung cancer",
+          "denominator": 25,
+          "numerator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Fusion partners",
+        "text": "In NSCLC, CD74 was the most common fusion partner (n=12)"
+      }
+    },
+    {
+      "id": "p217-survival",
+      "cohort": "p217-caris-annotated",
+      "population": "Caris, patients with NRG1 fusion-positive tumours and full annotation across tumour types",
+      "endpoint": "Survival in the small annotated subset",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "nAnalysed": 7,
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "Patients with full annotation",
+          "median": 638
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7470623/",
+        "location": "Results, Survival",
+        "text": "Limited survival analysis is shown in Figure S3 for patients with full annotation (n=7). Median survival for the entire cohort was 638 days and varied by tumor type, though analysis is limited by the small sample size."
+      }
+    }
+  ]
+}

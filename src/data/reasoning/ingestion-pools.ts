@@ -44,3 +44,4 @@ import { pool213 } from "./ingestion-backfill-pool213-detection-2026-12"; ingest
 import { pool214 } from "./ingestion-backfill-pool214-pancreas-prostate-2026-12"; ingestionPools.push(pool214);
 import { pool215 } from "./ingestion-backfill-pool215-trial-research-2026-12"; ingestionPools.push(pool215);
 import { pool216 } from "./ingestion-backfill-pool216-dipg-2026-12"; ingestionPools.push(pool216);
+import { pool217 } from "./ingestion-backfill-pool217-nrg1-2026-12"; ingestionPools.push(pool217);

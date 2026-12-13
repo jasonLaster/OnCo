@@ -16,9 +16,16 @@ const steroids = { immunosuppression: "high-dose-corticosteroids" };
 const catheter = { daysSinceTraumaticCatheterization: 2 };
 const infarction = { daysSinceMyocardialInfarction: 7 };
 const lowPotassium = { potassiumMmolL: 2.7 };
-const allRisks = { ...cmt, ...obstruction, ...surgery, ...bleeding, ...effusion, ...uti, ...steroids, ...catheter, ...infarction, ...lowPotassium };
+const lowMagnesium = { magnesiumMmolL: 0.4 };
+const highGlucose = { glucoseMgDl: 251 };
+const melena = { recentMelena: "present" };
+const hypertension = { hypertension: "uncontrolled" };
+const allRisks = {
+  ...cmt, ...obstruction, ...surgery, ...bleeding, ...effusion, ...uti, ...steroids, ...catheter, ...infarction,
+  ...lowPotassium, ...lowMagnesium, ...highGlucose, ...melena, ...hypertension,
+};
 const allDrugs = ["vincristine", "ifosfamide", "bevacizumab", "methotrexate",
-  "bcg-intravesical", "cyclophosphamide", "doxorubicin", "nilotinib", "ribociclib"];
+  "bcg-intravesical", "cyclophosphamide", "doxorubicin", "nilotinib", "ribociclib", "enfortumab-vedotin", "cabozantinib", "lenvatinib"];
 const bev = (atoms: AtomicValues) => labelSpecificSafetyAlerts("mcrc-doublet-bev", ["bevacizumab"], atoms);
 
 // Use the actual expanded options on both sides, including optional trial backbones.
@@ -56,8 +63,16 @@ describe("label-specific safety on expanded regimens", () => {
       severity: "contraindicated", reason: /myocardial infarction.*4 to 6 weeks/i, source: "d928625e-c1ef-4f25-8d25-764c8c6aab67" },
     { id: "cml-nilotinib", atoms: lowPotassium, control: { potassiumMmolL: 4.2 }, drug: "nilotinib",
       severity: "contraindicated", reason: /low blood potassium/i, source: "6093952a-5248-45cb-ad17-33716a411146" },
+    { id: "cml-nilotinib", atoms: lowMagnesium, control: { magnesiumMmolL: 0.85 }, drug: "nilotinib",
+      severity: "contraindicated", reason: /low blood magnesium/i, source: "6093952a-5248-45cb-ad17-33716a411146" },
     { id: "opt-hrpos-ribociclib", atoms: lowPotassium, control: { potassiumMmolL: 4.2 }, drug: "ribociclib",
       severity: "hold", reason: /hold.*low blood potassium/i, source: "aaeaef94-f3f5-4367-8ea2-b181d7be2da8" },
+    { id: "uro-ev-pembrolizumab", atoms: highGlucose, control: { glucoseMgDl: 250 }, drug: "enfortumab-vedotin",
+      severity: "hold", reason: /hold.*blood glucose.*250 mg\/dL or below/i, source: "b5631d3e-4604-4363-8f20-11dfc5a4a8ed" },
+    { id: "opt-rcc-1l-nivolumab-cabozantinib", atoms: melena, control: { recentMelena: "absent" }, drug: "cabozantinib",
+      severity: "hold", reason: /hold.*recent melena/i, source: "3850cce2-6137-42e5-a792-d318c4a4b3b5" },
+    { id: "opt-rcc-1l-lenvatinib-pembrolizumab", atoms: hypertension, control: { hypertension: "controlled" }, drug: "lenvatinib",
+      severity: "hold", reason: /defer starting.*blood pressure.*controlled/i, source: "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e" },
   ])("$id responds to $atoms and stays silent on its control", ({ id, atoms, control, drug, severity, reason, source }) => {
     expect(evaluate(id, control)).toEqual([]);
     expect(evaluate(id, {})).toEqual([]);
@@ -126,6 +141,22 @@ describe("intravesical BCG, doxorubicin and QT risk boundaries", () => {
     }
     for (const potassiumMmolL of [3.5, "3.50", -1, "", "unknown", NaN]) expect(evaluate(id, { potassiumMmolL })).toEqual([]);
   });
+  it("checks magnesium below 0.7 mmol/L independently of potassium on nilotinib", () => {
+    for (const magnesiumMmolL of [0.699, " 0.69 "]) {
+      expect(evaluate("cml-nilotinib", { magnesiumMmolL })).toMatchObject([{
+        basis: expect.stringMatching(/NHS Specialist Pharmacy Service.*below 0\.7 mmol\/L/),
+      }]);
+    }
+    for (const magnesiumMmolL of [0.7, "0.70", -1, "", "unknown", NaN]) expect(evaluate("cml-nilotinib", { magnesiumMmolL })).toEqual([]);
+    expect(evaluate("cml-nilotinib", { ...lowPotassium, ...lowMagnesium }).map(a => a.dimension)).toEqual(["potassiumMmolL", "magnesiumMmolL"]);
+  });
+});
+
+describe("enfortumab vedotin glucose boundary", () => {
+  it("holds only above 250 mg/dL, including fractional readings", () => {
+    for (const glucoseMgDl of [250.01, " 251 "]) expect(evaluate("uro-ev-pembrolizumab", { glucoseMgDl })).toHaveLength(1);
+    for (const glucoseMgDl of [249, "250.0", "", "unknown", Infinity]) expect(evaluate("uro-ev-pembrolizumab", { glucoseMgDl })).toEqual([]);
+  });
 });
 
 describe("Avastin boundaries", () => {
@@ -187,7 +218,7 @@ describe("label rule contract", () => {
     const json = JSON.stringify(LABEL_SPECIFIC_SAFETY_RULES);
     const rules: LabelSpecificSafetyRule[] = JSON.parse(json);
     expect(rules).toEqual(LABEL_SPECIFIC_SAFETY_RULES);
-    expect(rules).toHaveLength(12);
+    expect(rules).toHaveLength(16);
     expect(new Set(rules.map(r => r.gate)).size).toBe(rules.length);
     const slice = rules.filter(r => r.drugs.some(d => d === "bevacizumab"));
     expect(labelSpecificSafetyAlerts("mcrc-doublet-bev", allDrugs, allRisks, {}, slice)).toEqual(bev(allRisks));

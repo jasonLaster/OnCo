@@ -1,5 +1,6 @@
 import type { SafetyAlert } from "./patient-safety";
 import { topicalDrugs } from "./safety-fitness";
+import { compare } from "./safety-rules-compiled";
 import type { AtomicValues } from "./situation";
 
 // DailyMed prescribing information checked against the SPLs on 2026-12-12.
@@ -17,6 +18,9 @@ const recentInfarctionWeeks = 6;
 // The labels specify the action. Merck Manual Professional, Hypokalemia, defines the serum threshold.
 const lowPotassium = { atom: "potassiumMmolL", comparator: "<", cutoff: 3.5, unit: "mmol/L" } as const;
 const potassiumBasis = `The threshold of ${lowPotassium.cutoff} ${lowPotassium.unit} comes from Merck Manual Professional, Hypokalemia (https://www.merckmanuals.com/professional/nephrology/electrolyte-disorders/hypokalemia).`;
+const tasigna = "Tasigna, sections 4 and 5.2 (DailyMed setid 6093952a-5248-45cb-ad17-33716a411146).";
+const lowMagnesium = { atom: "magnesiumMmolL", comparator: "<", cutoff: 0.7, unit: "mmol/L" } as const;
+const highGlucose = { atom: "glucoseMgDl", comparator: ">", cutoff: 250, unit: "mg/dL" } as const;
 
 /** One alert per gate. Any matching condition suffices. Keep the thresholds,
  * drug ids and cited actions together for the board, browser and pack compiler. */
@@ -89,13 +93,37 @@ export const LABEL_SPECIFIC_SAFETY_RULES = [
     gate: "nilotinib-hypokalaemia", drugs: ["nilotinib"], severity: "contraindicated",
     anyOf: [lowPotassium],
     detail: "Nilotinib is contraindicated with low blood potassium (hypokalaemia). Correct the low potassium before starting treatment.",
-    basis: `Tasigna, sections 4 and 5.2 (DailyMed setid 6093952a-5248-45cb-ad17-33716a411146). ${potassiumBasis}`,
+    basis: `${tasigna} ${potassiumBasis}`,
+  },
+  {
+    gate: "nilotinib-hypomagnesaemia", drugs: ["nilotinib"], severity: "contraindicated",
+    anyOf: [lowMagnesium],
+    detail: "Nilotinib is contraindicated with low blood magnesium (hypomagnesaemia). Correct the low magnesium before starting treatment.",
+    basis: `${tasigna} NHS Specialist Pharmacy Service defines hypomagnesaemia in adults as serum magnesium below ${lowMagnesium.cutoff} ${lowMagnesium.unit} (https://sps.nhs.uk/articles/treating-acute-hypomagnesaemia-in-adults/).`,
   },
   {
     gate: "ribociclib-hypokalaemia", drugs: ["ribociclib"], severity: "hold",
     anyOf: [lowPotassium],
     detail: "Hold off on starting ribociclib until the team corrects the low blood potassium (hypokalaemia).",
     basis: `Kisqali, section 5.3 (DailyMed setid aaeaef94-f3f5-4367-8ea2-b181d7be2da8). ${potassiumBasis}`,
+  },
+  {
+    gate: "enfortumab-vedotin-hyperglycaemia", drugs: ["enfortumab-vedotin"], severity: "hold",
+    anyOf: [highGlucose],
+    detail: `Hold enfortumab vedotin until blood glucose falls to ${highGlucose.cutoff} ${highGlucose.unit} or below.`,
+    basis: "Padcev, sections 2.2 and 5.2 (DailyMed setid b5631d3e-4604-4363-8f20-11dfc5a4a8ed).",
+  },
+  {
+    gate: "cabozantinib-melena", drugs: ["cabozantinib"], severity: "hold",
+    anyOf: [{ atom: "recentMelena", values: ["present"] }],
+    detail: "Hold cabozantinib for recent melena (black, tarry stools).",
+    basis: "Cabozantinib can cause severe bleeding. Cabometyx, section 5.1 (DailyMed setid 3850cce2-6137-42e5-a792-d318c4a4b3b5).",
+  },
+  {
+    gate: "lenvatinib-uncontrolled-hypertension", drugs: ["lenvatinib"], severity: "hold",
+    anyOf: [{ atom: "hypertension", values: ["uncontrolled"] }],
+    detail: "Defer starting lenvatinib until high blood pressure (hypertension) is controlled.",
+    basis: "Lenvima, section 5.1 (DailyMed setid f4bedd21-efde-44c6-9d9c-b48b78d7ed1e).",
   },
 ] as const;
 
@@ -122,7 +150,7 @@ function matchingValues(condition: Condition, atoms: AtomicValues, situation: Fa
   // Zero days is a real observation. Never turn a blank field into day zero.
   const n = typeof value === "string" && value.trim() ? Number(value) : value;
   if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return;
-  if (condition.comparator === "<" ? n < condition.cutoff : n >= condition.cutoff) return [String(n)];
+  if (compare(n, condition.comparator, condition.cutoff)) return [String(n)];
 }
 
 type Drugs = readonly string[] | readonly (readonly string[])[];

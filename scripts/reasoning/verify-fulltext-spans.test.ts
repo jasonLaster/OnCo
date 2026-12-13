@@ -1,0 +1,163 @@
+import { existsSync, mkdtempSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { crc32, deflateRawSync } from "node:zlib";
+import { describe, expect, it } from "vitest";
+import { MissingToolError, describeNonZip, docxText, markerRange, readZip, requireTool, safeEntryPath,
+  type PdfText, type TextMode } from "./supplements";
+import { verifyPaper } from "./verify-fulltext-spans";
+
+/** A ZIP built in memory, stored or deflated, so no fixture file or zip tool is needed. */
+function zip(files: Record<string, string | Buffer>, deflate = false) {
+  const parts: Buffer[] = [], central: Buffer[] = [];
+  let offset = 0;
+  for (const [name, content] of Object.entries(files)) {
+    const data = Buffer.from(content), body = deflate ? deflateRawSync(data) : data, path = Buffer.from(name);
+    const local = Buffer.alloc(30), entry = Buffer.alloc(46);
+    local.writeUInt32LE(0x04034b50, 0); local.writeUInt16LE(0x800, 6); local.writeUInt16LE(deflate ? 8 : 0, 8);
+    local.writeUInt32LE(crc32(data), 14); local.writeUInt32LE(body.length, 18); local.writeUInt32LE(data.length, 22);
+    local.writeUInt16LE(path.length, 26);
+    entry.writeUInt32LE(0x02014b50, 0); entry.writeUInt16LE(0x800, 8); entry.writeUInt16LE(deflate ? 8 : 0, 10);
+    entry.writeUInt32LE(crc32(data), 16); entry.writeUInt32LE(body.length, 20); entry.writeUInt32LE(data.length, 24);
+    entry.writeUInt16LE(path.length, 28); entry.writeUInt32LE(offset, 42);
+    parts.push(local, path, body);
+    central.push(entry, path);
+    offset += 30 + path.length + body.length;
+  }
+  const directory = Buffer.concat(central), end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(central.length / 2, 8); end.writeUInt16LE(central.length / 2, 10);
+  end.writeUInt32LE(directory.length, 12); end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...parts, directory, end]);
+}
+
+const article = `<article><front><article-meta><article-id pub-id-type="pmid">123</article-id>
+  <article-id pub-id-type="pmc">456</article-id></article-meta></front>
+  <body><p>Results &amp; harms: 12 vs 21.</p><fig><caption>Survival</caption></fig>
+  <supplementary-material xmlns:xlink="http://www.w3.org/1999/xlink"><label>Data Supplement</label>
+  <media xlink:href="appendix.pdf"/></supplementary-material></body></article>`;
+const source = { section: "full-text", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC456/" };
+const filler = "Supplementary appendix to the trial report, with methods, tables and figures not printed in the article. ";
+// What pdftotext prints for the fake PDF: page 2 holds Table S4, page 3 is image-only (a caption and nothing else).
+const pdfPages: Record<TextMode, string[]> = {
+  layout: [filler, `${filler}\nTable S4. Safety summary\n Any AE,a No. (%)    299 (>99)   159 (53)\n Rash   43 (14)   4 (1)`,
+    "Figure S2. Overall survival 0.54 (0.33-0.88)"],
+  default: [filler, `${filler}\nTable S4. Safety summary\nAny AE,a No. (%)\n299 (>99)\n159 (53)\nRash\n43 (14)\n4 (1)\nDefault-mode only line 7`,
+    "Figure S2. Overall survival 0.54 (0.33-0.88)"],
+};
+const pdfText: PdfText = (path, mode) => (path.endsWith("appendix.pdf") ? pdfPages[mode] : []);
+
+function served(supplement: Buffer | string, urls: string[] = []) {
+  return async (url: string) => {
+    urls.push(url);
+    if (!url.includes("/supplementaryFiles")) return new Response(article);
+    return typeof supplement === "string" ? new Response(supplement, { headers: { "content-type": "application/xml" } })
+      : new Response(new Uint8Array(supplement), { headers: { "content-type": "application/zip" } });
+  };
+}
+const spans = (rows: [string, string][]) => rows.map(([location, text], i) => ({ id: "r" + i, source: { ...source, location, text } }));
+const NOT_OA = `<?xml version="1.0"?><ns4:errorBean xmlns:ns4="http://webservice.cdb.ebi.ac.uk/"><errCode>0</errCode>` +
+  "<errMsg>Article with id PMC456 is not open access one</errMsg></ns4:errorBean>";
+
+describe("supplement spans", () => {
+  it("verifies an appendix span against the supplement's text layer, naming the file and PDF page", async () => {
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-supp-test-"));
+    const urls: string[] = [];
+    const rows: [string, string, string][] = [
+      ["Data Supplement, Table S4, page 9", "Any AE,a No. (%) 299 (>99) 159 (53)", "matched-supplement"],
+      ["Data Supplement, Table S4", "Rash | 43 (14) | 4 (1)", "matched-supplement"],
+      ["Supplementary Table S4", "Default-mode only line 7", "matched-supplement"],
+      ["Data Supplement, Table S4", "Any AE,a No. (%) 299 (>99) 159 (54)", "in-supplementary-appendix"],
+      ["Data Supplement, Table S4", "Any AE,a No. (%) 299 (>99) 159 (5", "in-supplementary-appendix"],
+      ["Data Supplement, Table S4", "Rash | 4 (1) | 43 (14)", "in-supplementary-appendix"],
+      // The words sit on an image-only page, whose text layer verifies nothing.
+      ["Supplementary Figure S2", "Overall survival 0.54 (0.33-0.88)", "in-supplementary-appendix"],
+      ["Figure 1", "Survival 0.54", "in-figure"],
+      ["Results", "Results & harms: 12 vs 21", "matched-body"],
+    ];
+    const checks = await verifyPaper("123", spans(rows.map(([l, t]) => [l, t])),
+      served(zip({ "appendix.pdf": "%PDF-1.4 not parsed here", "fig1.jpg": "x" }, true), urls), { cacheDir, pdfText });
+    expect(checks.map(c => c.status)).toEqual(rows.map(([, , status]) => status));
+    expect(checks[0].supplement).toEqual({ file: "appendix.pdf", page: 2, mode: "layout" });
+    expect(checks[2].supplement).toEqual({ file: "appendix.pdf", page: 2, mode: "default" });
+    expect(checks[3]).toMatchObject({ supplement: undefined, reason: "supplement: not in any text layer of 2 file(s)",
+      supplements: [{ label: "Data Supplement", href: "appendix.pdf" }] });
+    // One article request and one supplement request, however many spans need them.
+    expect(urls.filter(u => u.includes("/supplementaryFiles"))).toEqual(["https://www.ebi.ac.uk/europepmc/webservices/rest/PMC456/supplementaryFiles"]);
+    expect(urls).toHaveLength(2);
+
+    // The second run reads the cache and never asks Europe PMC for the ZIP again.
+    const again = await verifyPaper("123", spans([rows[0].slice(0, 2) as [string, string]]), async url => {
+      if (url.includes("/supplementaryFiles")) throw new Error("fetched twice");
+      return new Response(article);
+    }, { cacheDir, pdfText });
+    expect(again[0].status).toBe("matched-supplement");
+    expect(readdirSync(join(cacheDir, "PMC456", "files")).sort()).toEqual(["appendix.pdf", "fig1.jpg"]);
+  });
+
+  it("reads a DOCX supplement from its own XML, a merged cell once", async () => {
+    const document = `<w:document><w:body><w:p><w:r><w:t>Table S2. Overall survival</w:t></w:r></w:p>
+      <w:tbl><w:tr><w:tc><w:p><w:r><w:t>Hazard ratio</w:t></w:r></w:p></w:tc>
+      <w:tc><w:tcPr><w:gridSpan w:val="2"/></w:tcPr><w:p><w:r><w:t xml:space="preserve">0.91 (0.56 </w:t></w:r>
+      <w:r><w:t>– 1.48) p=0.69</w:t></w:r></w:p></w:tc></w:tr></w:tbl>
+      <w:p><w:r><w:t>Nelarabine &amp; control; ${filler}</w:t></w:r></w:p></w:body></w:document>`;
+    const docx = zip({ "[Content_Types].xml": "<Types/>", "word/document.xml": document }, true);
+    expect(docxText(docx)).toBe("Table S2. Overall survival\nHazard ratio\t0.91 (0.56 – 1.48) p=0.69\n" +
+      `Nelarabine & control; ${filler.trim()}\n`);
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-supp-test-"));
+    const checks = await verifyPaper("123", spans([["Appendix, Table S2", "Hazard ratio | 0.91 (0.56 - 1.48) p=0.69"],
+      ["Appendix, Table S2", "Hazard ratio 0.91 (0.56 - 1.48) p=0.69 0.91"]]),
+    served(zip({ "suppl/appendix.docx": docx })), { cacheDir, pdfText });
+    expect(checks.map(c => c.status)).toEqual(["matched-supplement", "in-supplementary-appendix"]);
+    expect(checks[0].supplement).toEqual({ file: "suppl/appendix.docx", page: 1, mode: "layout" });
+  });
+
+  it("says plainly when Europe PMC sends its not-open-access error bean, and caches nothing", async () => {
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-supp-test-"));
+    const checks = await verifyPaper("123", spans([["Appendix 1", "Rash | 43 (14) | 4 (1)"]]), served(NOT_OA), { cacheDir, pdfText });
+    expect(checks[0].status).toBe("in-supplementary-appendix");
+    expect(checks[0].reason).toMatch(/^supplement: not open access: .*"Article with id PMC456 is not open access one"/);
+    expect(existsSync(join(cacheDir, "PMC456"))).toBe(false);
+    expect(describeNonZip(Buffer.from("<ns4:errorBean><errCode>0</errCode></ns4:errorBean>"), 200)).toMatch(/error bean with no message/);
+    expect(describeNonZip(Buffer.from("<html>Error 500</html>"), 500)).toMatch(/HTTP 500 .* not a ZIP/);
+  });
+
+  it("leaves appendix spans as leads when the supplement step is off or the fetch fails", async () => {
+    const urls: string[] = [];
+    const off = await verifyPaper("123", spans([["Appendix 1", "Rash | 43 (14) | 4 (1)"]]), served(zip({}), urls), false);
+    expect(off[0]).toMatchObject({ status: "in-supplementary-appendix", reason: undefined });
+    expect(urls).toHaveLength(1);
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-supp-test-"));
+    const down = await verifyPaper("123", spans([["Appendix 1", "Rash | 43 (14) | 4 (1)"]]), async url =>
+      (url.includes("/supplementaryFiles") ? new Response("", { status: 503 }) : new Response(article)), { cacheDir, pdfText });
+    expect(down[0]).toMatchObject({ status: "in-supplementary-appendix", reason: expect.stringMatching(/HTTP 503/) });
+  });
+
+  it("stops with the missing tool's name rather than calling a supplement unreadable", async () => {
+    expect(() => requireTool("onco-no-such-tool", ["-v"], "install it")).toThrow(MissingToolError);
+    expect(() => requireTool("onco-no-such-tool", ["-v"], "install it")).toThrow("onco-no-such-tool is not installed (install it)");
+    const cacheDir = mkdtempSync(join(tmpdir(), "onco-supp-test-"));
+    const missing: PdfText = () => { throw new MissingToolError("pdftotext is not installed (poppler)"); };
+    await expect(verifyPaper("123", spans([["Appendix 1", "Rash"]]), served(zip({ "appendix.pdf": "%PDF" })),
+      { cacheDir, pdfText: missing })).rejects.toThrow("pdftotext is not installed");
+  });
+
+  it("unpacks only paths inside its own directory and checks every entry", () => {
+    const root = mkdtempSync(join(tmpdir(), "onco-supp-test-"));
+    expect(safeEntryPath(root, "suppl/a.pdf")).toBe(join(root, "suppl", "a.pdf"));
+    for (const bad of ["../a.pdf", "x/../../a.pdf", "/etc/passwd", "C:/a.pdf", "..\\a.pdf", "__MACOSX/._a.pdf", ""]) {
+      expect(safeEntryPath(root, bad), bad).toBeUndefined();
+    }
+    const archive = zip({ "a.txt": "hello", "b/c.txt": "deflated ".repeat(20) }, true);
+    expect(readZip(archive).map(e => [e.name, e.data.toString()])).toEqual([["a.txt", "hello"], ["b/c.txt", "deflated ".repeat(20)]]);
+    const corrupt = Buffer.from(archive);
+    corrupt[30 + "a.txt".length + 1] ^= 0xff;
+    expect(() => readZip(corrupt)).toThrow();
+    expect(() => readZip(Buffer.from("not a zip at all, just some text"))).toThrow("not a ZIP");
+  });
+
+  it("converts PDF pages counted from 1 to marker's 0-based range", () => {
+    expect(markerRange("9")).toBe("8");
+    expect(markerRange("9-11,3")).toBe("8-10,2");
+    for (const bad of ["0", "5-3", "a", "1-"]) expect(() => markerRange(bad), bad).toThrow("Bad page range");
+  });
+});

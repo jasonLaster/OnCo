@@ -83,16 +83,28 @@ A row printed by `--table` is already in the span verifier's cell form, so a run
 `verify-fulltext-spans.ts --pmid <pmid>` at the end. The digest needs `jsdom`; where a worktree's `node_modules`
 lacks it, run it on Modal.
 
-**Supplementary tables.** An abstract often reports only the subgroups that differed; the strata with no effect
-are in the appendix. For an open-access paper Europe PMC serves the whole supplement as one ZIP:
+**Supplements.** An abstract often reports only the subgroups that differed; the strata with no effect are in the
+appendix. For an open-access paper the digest reads Europe PMC's supplement ZIP, fetched once (about a minute) and
+unpacked under `~/.cache/onco-jats/supp/<PMCID>/`. Nothing in it is ever run.
 
 ```
-curl -sL -o supp.zip "https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/supplementaryFiles"
+npx tsx $D --pmid <pmid> --supplement                       # files, types, PDF pages; Table S4 / eFigure 2 lines per page
+npx tsx $D --pmid <pmid> --supplement --grep "Any AE|Rash"  # matching lines, with file and PDF page
+npx tsx $D --pmid <pmid> --supplement --page <file>:<n>     # one page, pdftotext -layout, padding squeezed (--wide keeps it)
+npx tsx $D --pmid <pmid> --supplement --check "<span>"      # which file and page hold it, judged as the verifier will
+npx tsx $D --pmid <pmid> --supplement --ocr <file>:<pages>  # marker OCR of an image-only page or figure: leads only
 ```
 
-Unzip it into its own empty scratch directory outside the repository and read the table there. A DOCX or PDF table
-may need text extraction; an image-only table cannot be read, and is a gap to name rather than a figure to type.
-Quote the row verbatim in `source.text`, with `section` naming the supplementary table.
+Supplement text is the file's own text layer: poppler's `pdftotext` (`-layout` and default mode) for a PDF, the
+document XML for a DOCX, never OCR. A span found there is `matched-supplement` in `verify-fulltext-spans.ts` and is a
+verified quote; one that is not stays `in-supplementary-appendix`, a lead. Pages are PDF page indexes, which can differ
+from the printed number (CheckMate 743's Table S4 is printed page 9 and PDF page 10), so write the PDF page in the
+location: `"Data Supplement, Table S4 (PDF page 10)"`. An image-only page or a raster figure has no text layer.
+`--ocr` reads it with marker and prints the result under a header that calls it leads: compare every value with the
+page image before using it, and never pass OCR output to `--check`, because nothing can verify it. When Europe PMC
+answers "not open access" the digest says so; the supplement is then a gap to name, not a figure to type. Supplement
+checks need poppler (`brew install poppler`). The Modal image has none, so run them locally, or pass
+`--no-supplement` to the verifier on Modal, which leaves appendix spans as leads.
 
 **DOI-only updates.** A later cut presented at ASCO or ESMO, or published online first and not yet in PubMed, has a
 DOI and no PubMed id. Results are keyed by PubMed id (`src/data/paper-results.ts` refuses any other key), so such a

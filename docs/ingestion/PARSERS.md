@@ -1,7 +1,6 @@
 # Parsers for supplements, figures and publisher PDFs
 
-Research note, 12 December 2026. Nothing here is wired into the pipeline yet; the last section names the smallest
-change that would be.
+Research note, 12 December 2026. The recommendation is now wired in: see "Smallest next step", which is done.
 
 The question: which parsers outside the Claude and Codex CLI plans would make ingestion cheaper or more complete
 where open-access JATS falls short. The four gaps are supplementary appendices (PDF or DOCX, usually inside Europe
@@ -290,6 +289,22 @@ Rules that follow:
   with the owner's key: see "The Mistral run" above.
 
 ## Smallest next step
+
+**Done, 12 December 2026.** `fulltext-digest.ts --supplement` (with `--grep`, `--page <file>:<n>`, `--check` and
+`--ocr <file>:<pages>`) and the `matched-supplement` status in `verify-fulltext-spans.ts` are built on
+`scripts/reasoning/supplements.ts`. Differences from the plan below: the cache is `~/.cache/onco-jats/supp/<PMCID>/`;
+the ZIP is read by a small reader in that module (stored and deflated entries, CRC checked, unsafe paths refused), so
+`fflate` did not become a dependency; text is `pdftotext` in `-layout` and default mode, not `-raw`; every PDF page of
+every supplement file is searched, so a span citing the printed page still matches its PDF page, which the check
+reports; pages with fewer than 100 non-space characters verify nothing; `--table` was not built, since `--page` and
+`--grep` print layout rows. With the owner's ruling that licences are no barrier, `--ocr` runs marker
+(`marker-pdf==2.2.1`) and prints its output as leads; nothing stores an `extracted-ocr` status yet.
+Measured on the three benchmark papers: all 15 supplement spans moved from `in-supplementary-appendix` to
+`matched-supplement` (14 found only in layout mode, one in both), and none of the 15 matched with its last digit
+changed. `pdftotext` is not on the Modal image, so the scripts stop with a message naming it, and the verifier takes
+`--no-supplement` there.
+
+The original plan:
 
 A read-only `--supplement` mode for `scripts/reasoning/fulltext-digest.ts`, built on `pdftotext`, with no Python
 and no model:

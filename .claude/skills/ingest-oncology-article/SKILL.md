@@ -40,11 +40,21 @@ thing it can ship.
    npx tsx $D --pmid <pmid> --section "Adverse"           # one section's prose
    npx tsx $D --pmid <pmid> --table 2                     # one table, cells joined by " | "
    npx tsx $D --pmid <pmid> --check "<span>" --check "<cell | cell>"   # would the span verifier match it?
+   # Supplements: Europe PMC's open-access ZIP, fetched once, cached under ~/.cache/onco-jats/supp/<PMCID>/
+   npx tsx $D --pmid <pmid> --supplement                        # files, types, PDF pages; Table S4 / eFigure 2 lines per page
+   npx tsx $D --pmid <pmid> --supplement --grep "Any AE|Rash"   # matching lines, with file and PDF page
+   npx tsx $D --pmid <pmid> --supplement --page <file>:<n>      # one page, pdftotext -layout, padding squeezed
+   npx tsx $D --pmid <pmid> --supplement --check "<span>"       # which file and PDF page hold it, as the verifier judges
+   npx tsx $D --pmid <pmid> --supplement --ocr <file>:<pages>   # marker OCR of image-only pages and figures: LEADS
    ```
 
    A table row printed by `--table` is already in the verifier's cell form: a run of its cells joined by `|` is a
    valid `source.text` for a table span. Run `--check` on every span before writing the JSON, then
-   `verify-fulltext-spans.ts --pmid <pmid>` as the gate.
+   `verify-fulltext-spans.ts --pmid <pmid>` as the gate. A supplement span found in a supplement's text layer
+   (pdftotext, or a DOCX's XML) is `matched-supplement`, a verified quote; write its PDF page index in the location,
+   which can differ from the printed page. OCR output from `--ocr` can never be verified: compare each value with the
+   page image, and never pass it to `--check`. Supplement mode needs poppler, which the Modal image lacks: run it
+   locally, and on Modal pass `--no-supplement` to the verifier.
 3. **Check what exists.** `--available` above names every corpus file that already keys the PMID. A paper another
    pool already took this round is not yours: CheckMate 9ER and TOWER each went into three pools in one wave. `--available` sees only merged files, not
    pools still running, so in a parallel round take only the PMIDs your brief assigns.

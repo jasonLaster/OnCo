@@ -9,6 +9,18 @@
  *   ... --pmid 40998092 --table 2                                                 one table, cells joined by " | "
  *   ... --pmid 40998092 --check "0.70 (95% CI, 0.56 to 0.87)" --check "..."       would verify-fulltext-spans match this span?
  *
+ * Supplements (Europe PMC's open-access supplementaryFiles ZIP, fetched once, cached under ~/.cache/onco-jats/supp):
+ *   ... --pmid 41734361 --supplement                                   files, types and pages; caption lines per PDF page
+ *   ... --pmid 41734361 --supplement --grep "Any AE|discontinuation"  matching lines, with file and PDF page
+ *   ... --pmid 41734361 --supplement --page jco-44-742-s001.pdf:10     one page, pdftotext -layout, padding squeezed
+ *                                                                      (add --wide to keep column padding)
+ *   ... --pmid 41734361 --supplement --check "Any AE,a No. (%) 299 (>99) 159 (53) 277 (98) 120 (42)"
+ *                                                                      would verify-fulltext-spans call it matched-supplement?
+ *   ... --pmid 39282897 --supplement --ocr NIHMS2020982-supplement-supplement.pdf:9
+ *                                                                      marker OCR of image-only pages: LEADS, never checked
+ * Supplement text is the file's own text layer (pdftotext, both -layout and default modes) or a DOCX's XML, never OCR.
+ * Pages are PDF page indexes from 1, not printed page numbers.
+ *
  * The XML is cached under ~/.cache/onco-jats, so repeat calls cost nothing and do not hit Europe PMC again.
  * Table rows print in the verifier's own cell normalisation: a " | "-joined run of cells copied from here is
  * what `verify-fulltext-spans.ts` checks a table span against. Read-only: it writes nothing in the repository.
@@ -19,7 +31,9 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
-import { matchesFullTextSpan, normalizeFullTextXml, readTable, tableText } from "./verify-fulltext-spans";
+import { findInSupplement, matchesFullTextSpan, normalize, normalizeFullTextXml, readTable, tableText } from "./verify-fulltext-spans";
+import { headings, IMAGE_ONLY_CHARS, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
+  supplementFiles, textChars, type SupplementFile } from "./supplements";
 
 const CACHE = join(homedir(), ".cache", "onco-jats");
 const UA = { "User-Agent": "OnCo-fulltext-digest/1.0" };
@@ -123,6 +137,80 @@ function digest(xml: string) {
   return { title, journal, year, ids, figures, supplements, tables, sections };
 }
 
+async function supplementMode(pmid: string, pmcid: string | undefined, values: {
+  grep?: string; page?: string; check?: string[]; ocr?: string; wide?: boolean; max: number;
+}) {
+  const id = pmcid ?? (await pmcids([pmid])).get(pmid);
+  if (!id) throw new Error(`PMID ${pmid} has no PMC copy: no open-access supplement`);
+  let supp;
+  try {
+    supp = await supplementFiles(id);
+  } catch (e) {
+    if (e instanceof MissingToolError) throw e;
+    throw new Error(`${pmid} ${id}: no supplement read. ${e instanceof Error ? e.message : e}`);
+  }
+  if (supp.files.some(f => f.type === "pdf")) requireTool("pdftotext", ["-v"], POPPLER);
+  const find = (spec: string) => {
+    const at = spec.lastIndexOf(":");
+    const [name, page] = at > 0 ? [spec.slice(0, at), spec.slice(at + 1)] : [spec, ""];
+    const hits = supp.files.filter(f => f.name === name || f.name.split("/").pop() === name);
+    if (hits.length !== 1) throw new Error(`${hits.length ? "Ambiguous" : "No"} file "${name}"; files: ${supp.files.map(f => f.name).join(", ")}`);
+    return { file: hits[0], page };
+  };
+  const pages = (f: SupplementFile) => pagesOf(f, "layout");
+
+  if (values.ocr) {
+    const { file, page } = find(values.ocr);
+    if (!page) throw new Error("Expected --ocr <file>:<pages>, e.g. supplement.pdf:9 or supplement.pdf:9-11");
+    const ocr = ocrPages(supp, file, page);
+    console.log(OCR_HEADER(file.name, page));
+    console.log(`(marker output: ${ocr.path}${ocr.seconds > 1 ? `, ${ocr.seconds.toFixed(1)} s` : ", cached"})\n`);
+    // Marker pads tables with empty cells; a run of them becomes one, which roughly halves the tokens.
+    console.log(squeeze(ocr.markdown.replace(/-{4,}/g, "---").replace(/\|(?:[ \t:-]*\|){2,}/g, "| |")));
+    return;
+  }
+  if (values.check?.length) {
+    for (const span of values.check) {
+      const hit = findInSupplement(span, supp);
+      console.log(hit ? `match\t${hit.file} p${hit.page} (${hit.mode})\t${clip(span, 100)}` : `NO MATCH\t${clip(span, 120)}`);
+    }
+    return;
+  }
+  if (values.page) {
+    const { file, page } = find(values.page);
+    const n = Number(page);
+    const all = pages(file);
+    if (!Number.isInteger(n) || n < 1 || n > all.length) throw new Error(`${file.name} has ${all.length} page(s); asked for "${page}"`);
+    console.log(`${file.name} PDF page ${n} of ${all.length}${textChars(all[n - 1]) < IMAGE_ONLY_CHARS ? " (image-only: no text layer to quote; --ocr gives leads)" : ""}\n`);
+    console.log(values.wide ? all[n - 1].replace(/[ \t]+$/gm, "") : squeeze(all[n - 1]));
+    return;
+  }
+  if (values.grep) {
+    const re = new RegExp(values.grep, "i");
+    let n = 0;
+    for (const file of supp.files) for (const [i, page] of pages(file).entries()) for (const line of page.split("\n")) {
+      if (re.test(normalize(line)) && n++ < values.max) console.log(`[${file.name} p${i + 1}] ${clip(line.replace(/ {3,}/g, "  ").trim(), 300)}`);
+    }
+    if (n > values.max) console.log(`… ${n - values.max} more; narrow the pattern or raise --max`);
+    if (!n) console.log("no match in any supplement text layer");
+    return;
+  }
+
+  console.log(`${pmid} ${id} supplement${supp.cached ? " (cached)" : ""}: ${supp.files.length} file(s) in ${supp.dir}/files`);
+  console.log("Pages are PDF page indexes. Only a text layer verifies a quote; image-only pages are leads (--ocr).");
+  const other = supp.files.filter(f => f.type === "other");
+  if (other.length) console.log(`\nnot read (no text layer here): ${other.map(f => f.name).join(", ")}`);
+  for (const file of supp.files.filter(f => f.type !== "other")) {
+    const all = pages(file);
+    const blank = all.map((p, i) => (textChars(p) < IMAGE_ONLY_CHARS ? i + 1 : 0)).filter(Boolean);
+    console.log(`\n${file.name}  ${file.type}, ${file.type === "pdf" ? `${all.length} page(s)` : "one text, no pages (use :1)"}${blank.length ? `; image-only pages: ${blank.join(", ")}` : ""}`);
+    for (const [i, page] of all.entries()) {
+      const caps = headings(page);
+      if (caps.length) console.log(`  p${i + 1}: ${caps.slice(0, 6).join(" · ")}${caps.length > 6 ? ` · (+${caps.length - 6})` : ""}`);
+    }
+  }
+}
+
 function sentences(text: string) {
   // Split after a full stop and before a capital. Never split at a semicolon, which joins "HR, 0.71; 95% CI ...; P=0.01".
   return text.split(/(?<=\.)\s+(?=[A-Z(])/u);
@@ -133,6 +221,7 @@ async function main() {
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
     grep: { type: "string" }, section: { type: "string" }, table: { type: "string" },
     check: { type: "string", multiple: true }, max: { type: "string" },
+    supplement: { type: "boolean" }, page: { type: "string" }, ocr: { type: "string" }, wide: { type: "boolean" },
   } });
   const max = Number(values.max ?? 40);
 
@@ -144,6 +233,8 @@ async function main() {
     return;
   }
   if (!values.pmid || !/^[1-9]\d*$/.test(values.pmid)) throw new Error("Expected --pmid <id> or --available <ids>");
+  if (values.supplement) return supplementMode(values.pmid, values.pmcid, { ...values, max });
+  if (values.page || values.ocr) throw new Error("--page and --ocr read a supplement: add --supplement");
   const { pmcid, xml, cached } = await xmlFor(values.pmid, values.pmcid);
   const d = digest(xml);
   if (d.ids.pmid && d.ids.pmid !== values.pmid) throw new Error(`${pmcid} is PMID ${d.ids.pmid}, not ${values.pmid}`);

@@ -1,9 +1,13 @@
 /**
- * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json]
+ * npx tsx scripts/reasoning/verify-fulltext-spans.ts [--pmid 34380663,35864254] [--limit 25] [--json] [--no-supplement]
  * Repeat --pmid to add IDs. Apply the limit after filtering in corpus order.
  * Read-only audit. One check per non-abstract result, even for shared spans.
  * A table match checks cell order, not the interpretation of merged headings.
- * Figure and appendix locations are leads, never verified quotes.
+ * Figure locations are leads, never verified quotes. An appendix or supplement location is a lead too, unless its
+ * text is found in the text layer of the paper's open-access supplement (pdftotext for PDFs, the document XML for
+ * DOCX; never OCR): then it is `matched-supplement`, counted as matched, with the file and PDF page that hold it.
+ * Supplement checks need poppler's pdftotext; without it the run stops and names the missing tool. --no-supplement
+ * skips the supplement step (the Modal image has no pdftotext), leaving every appendix span a lead.
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -11,13 +15,15 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
+import { IMAGE_ONLY_CHARS, MissingToolError, pagesOf, supplementFiles, textChars,
+  type PdfText, type SupplementOptions, type Supplements, type TextMode } from "./supplements";
 
 type Span = { id: string; source: { section: string; text: string; url?: string; location?: string } };
 type DocumentId = { pmid: string; pmcid: string };
-type Status = "matched-body" | "matched-table" | "matched-footnote" | "mismatch"
+type Status = "matched-body" | "matched-table" | "matched-footnote" | "matched-supplement" | "mismatch"
   | "in-supplementary-appendix" | "in-figure" | "xml-unavailable";
 type RequestXml = (url: string, init: RequestInit) => Promise<Response>;
-const normalize = (s: string) => s.replace(/\s+/gu, " ").trim()
+export const normalize = (s: string) => s.replace(/\s+/gu, " ").trim()
   .replace(/[‐‑‒–—−]/gu, "-").replace(/(\d)[·⋅](?=\d)/g, "$1.");
 // JATS may wrap an interval after its comma (e.g. 0.56,<break/>1.93).
 // Keep the comma and every digit. Never collapse spaces inside digit groups.
@@ -140,6 +146,24 @@ function classify(source: Span["source"], article: ReturnType<typeof parseArticl
   return figure.test(location) ? "in-figure" : "mismatch";
 }
 
+export type SupplementMatch = { file: string; page: number; mode: TextMode };
+
+/** Where a span sits in a supplement's text layer, under the verifier's own normalisation and boundary rules.
+ * Cells written "a | b" match as consecutive cells on one line or wrapped row. Image-only pages verify nothing. */
+export function findInSupplement(text: string, supp: Supplements, pdfText?: PdfText): SupplementMatch | undefined {
+  const span = text.includes("|") ? text.split("|").map(normalize).join(" ") : text;
+  for (const mode of ["layout", "default"] as const) {
+    for (const file of supp.files) {
+      const pages = pagesOf(file, mode, pdfText);
+      for (let i = 0; i < pages.length; i++) {
+        if (textChars(pages[i]) < IMAGE_ONLY_CHARS) continue;
+        if (matchesFullTextSpan(span, normalize(pages[i]))) return { file: file.name, page: i + 1, mode };
+      }
+    }
+  }
+  return undefined;
+}
+
 function loadPapers() {
   const dir = resolve("src/data");
   const papers = new Map<string, Span[]>();
@@ -173,18 +197,41 @@ async function fetchArticle(id: DocumentId, request: RequestXml) {
   return { error: errors.join(", ") };
 }
 
-export async function verifyPaper(pmid: string, spans: Span[], request: RequestXml = fetch) {
+type SupplementLookup = { supp: Supplements; error?: undefined } | { supp?: undefined; error: string };
+
+async function lookupSupplement(pmcid: string, options: SupplementOptions): Promise<SupplementLookup> {
+  try {
+    return { supp: await supplementFiles(pmcid, options) };
+  } catch (error) {
+    if (error instanceof MissingToolError) throw error;
+    return { error: "supplement: " + (error instanceof Error ? error.message : "fetch error").slice(0, 160) };
+  }
+}
+
+/** `supplements: false` skips the supplement step; otherwise the ZIP is fetched with `request` and cached. */
+export async function verifyPaper(pmid: string, spans: Span[], request: RequestXml = fetch,
+  supplements: (SupplementOptions & { pdfText?: PdfText }) | false = {}) {
   const documents = new Map<string, Awaited<ReturnType<typeof fetchArticle>>>();
+  const lookups = new Map<string, SupplementLookup>();
   const checks = [];
   for (const { id, source } of spans) {
     if (source.section === "abstract") continue;
     const pmcid = /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
     if (pmcid && !documents.has(pmcid)) documents.set(pmcid, await fetchArticle({ pmid, pmcid }, request));
     const doc = pmcid ? documents.get(pmcid) : undefined;
-    const status: Status = doc?.article ? classify(source, doc.article) : "xml-unavailable";
+    let status: Status = doc?.article ? classify(source, doc.article) : "xml-unavailable";
+    let supplement: SupplementMatch | undefined;
+    let reason = pmcid ? doc?.error : "no PMCID in source URL";
+    if (status === "in-supplementary-appendix" && pmcid && supplements) {
+      if (!lookups.has(pmcid)) lookups.set(pmcid, await lookupSupplement(pmcid, { request, ...supplements }));
+      const lookup = lookups.get(pmcid)!;
+      supplement = lookup.supp && findInSupplement(source.text, lookup.supp, supplements.pdfText);
+      if (supplement) status = "matched-supplement";
+      else reason = lookup.error ?? "supplement: not in any text layer of " + lookup.supp!.files.length + " file(s)";
+    }
     checks.push({ pmid, pmcid, result: id, location: source.location, status, provider: doc?.provider,
       supplements: status === "in-supplementary-appendix" ? doc?.article?.supplements : undefined,
-      reason: pmcid ? doc?.error : "no PMCID in source URL" });
+      supplement, reason });
   }
   return checks;
 }
@@ -192,6 +239,7 @@ export async function verifyPaper(pmid: string, spans: Span[], request: RequestX
 export function selectPapers(all: [string, Span[]][], args: string[]) {
   const { values } = parseArgs({ args, options: {
     pmid: { type: "string", multiple: true }, limit: { type: "string" }, json: { type: "boolean" },
+    "no-supplement": { type: "boolean" },
   } });
   if (values.limit !== undefined && (!/^\d+$/.test(values.limit) || !Number.isSafeInteger(Number(values.limit)))) {
     throw new Error("Expected --limit <non-negative paper count>");
@@ -200,12 +248,13 @@ export function selectPapers(all: [string, Span[]][], args: string[]) {
   if (ids?.some(id => !/^[1-9]\d*$/.test(id))) throw new Error("Expected --pmid <id1,id2,...>");
   const requested = ids && new Set(ids);
   const selected = requested ? all.filter(([id]) => requested.has(id)) : all;
-  return { papers: selected.slice(0, values.limit === undefined ? selected.length : Number(values.limit)), json: values.json };
+  return { papers: selected.slice(0, values.limit === undefined ? selected.length : Number(values.limit)), json: values.json,
+    noSupplement: values["no-supplement"] };
 }
 
 async function main() {
   const all = loadPapers();
-  const { papers, json } = selectPapers(all, process.argv.slice(2));
+  const { papers, json, noSupplement } = selectPapers(all, process.argv.slice(2));
   // Allow slow responses to overlap, spacing request starts across both providers.
   let ready = Promise.resolve();
   const request: RequestXml = async (url, init) => {
@@ -216,16 +265,17 @@ async function main() {
   };
   const checks = [];
   for (let i = 0; i < papers.length; i += 3) {
-    const batch = await Promise.all(papers.slice(i, i + 3).map(([pmid, spans]) => verifyPaper(pmid, spans, request)));
+    const batch = await Promise.all(papers.slice(i, i + 3).map(([pmid, spans]) => verifyPaper(pmid, spans, request, noSupplement ? false : {})));
     for (const results of batch) {
       checks.push(...results);
       if (!json) for (const c of results) {
         if (!c.status.startsWith("matched-")) console.log([c.status, c.pmid, c.pmcid, c.result, c.location, c.reason, c.supplements?.map(s => s.href).join(", ")].join("\t"));
+        else if (c.supplement) console.log([c.status, c.pmid, c.pmcid, c.result, c.location, `${c.supplement.file} p${c.supplement.page} (${c.supplement.mode})`].join("\t"));
       }
     }
   }
   const totals = { papers: papers.length, availablePapers: all.length, spans: checks.length, matched: 0,
-    "matched-body": 0, "matched-table": 0, "matched-footnote": 0, "in-figure": 0,
+    "matched-body": 0, "matched-table": 0, "matched-footnote": 0, "matched-supplement": 0, "in-figure": 0,
     "in-supplementary-appendix": 0, mismatch: 0, "xml-unavailable": 0 };
   for (const c of checks) {
     totals[c.status]++;
@@ -236,5 +286,8 @@ async function main() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  void main().catch(error => { console.error(error); process.exitCode = 1; });
+  void main().catch(error => {
+    console.error(error instanceof MissingToolError ? `${error.message}. Install it, or pass --no-supplement to leave appendix spans as leads.` : error);
+    process.exitCode = 1;
+  });
 }

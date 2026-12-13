@@ -369,6 +369,15 @@ describe("probe 10: the regulatory chain", () => {
     for (const r of REGULATORY_RECORDS) expect(RegulatoryRecordSchema.safeParse(r).success, r.id).toBe(true);
   });
 
+  it("keeps current source URLs distinct except for separate decisions in the FDA withdrawal table", () => {
+    // Earlier versions of guidance can share the current chapter URL. The FDA lists multiple withdrawals on one page.
+    const withdrawalTable = "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals";
+    const urls = REGULATORY_RECORDS
+      .filter(r => r.status !== "superseded" && !(r.status === "withdrawn" && r.url === withdrawalTable))
+      .map(r => r.url);
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
   it("names only real claims and real tool#card ids", () => {
     const cards = new Set(DECISION_TOOLS.flatMap(t => t.cards.map(c => `${t.id}#${c.id}`)));
     for (const r of REGULATORY_RECORDS) {
@@ -426,9 +435,9 @@ describe("probe 10: the regulatory chain", () => {
       "fda-ayvakit-label-2026-10-20", "fda-inlexzo-label-2026-10-26", "fda-kymriah-label-2026-10-26", "fda-tabrecta-label-2026-10-26", "fda-talazoparib-enzalutamide-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
       "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "fda-pimicotinib-2026-11-10", "fda-orserdu-label-2026-11-11", "nice-htg786-2026-11-12",
       "fda-durvalumab-enfortumab-bladder-2026-11-13", "fda-herceptin-label-2026-11-13", "fda-imfinzi-label-2026-11-13", "fda-rozlytrek-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
-      "fda-breyanzi-label-2026-11-17", "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "nice-ta1208-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
-      "fda-bezuclastinib-sunitinib-2026-11-24", "fda-cabometyx-label-2026-11-30", "fda-columvi-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
-      "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
+      "ema-rasonque-epar", "fda-akynzeo-label-2026-11-16", "fda-breyanzi-label-2026-11-17", "fda-gazyva-label-2026-11-18", "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "nice-ta1208-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
+      "fda-bezuclastinib-sunitinib-2026-11-24", "fda-oncaspar-label-2026-11-27", "fda-cabometyx-label-2026-11-30", "fda-columvi-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
+      "fda-asparlas-label-2026-12-02", "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
       "fda-talquetamab-myeloma-2026-12-10",
       "fda-teclistamab-monotherapy-2026-12-10",
     ];
@@ -451,6 +460,55 @@ describe("probe 10: the regulatory chain", () => {
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
+  });
+
+  it("keeps the US and EU T-cell ALL indications and the asparaginase allergy criteria distinct", () => {
+    for (const region of ["us", "eu"]) {
+      const treatment = registry.claimsById.get(`all-reg-${region}-nelarabine`)!;
+      expect(treatment.situation).toMatchObject({ allSetting: ["relapsed-refractory"], allLineage: ["t-cell"] });
+      expect(treatment.evidence[0]!.quote!.text).toMatch(/at least (2|two) chemotherapy regimens/);
+    }
+    const allergy = registry.claimsById.get("all-reg-us-pegaspargase-allergy")!;
+    expect(allergy.evidence[0]!.quote!.text).toContain("native forms of L-asparaginase");
+    expect(registry.claimsById.get("all-reg-us-rylaze")!.evidence[0]!.quote!.text).toContain("E. coli -derived asparaginase");
+    expect(byId.get("fda-oncaspar-label-2026-11-27")!.affectedClaims).toEqual([
+      "all-reg-us-pegaspargase-first", "all-reg-us-pegaspargase-allergy",
+    ]);
+  });
+
+  it("distinguishes a melanoma indication from evidence in uveal melanoma", () => {
+    const claim = registry.claimsById.get("um-reg-us-relativity-exclusion")!;
+    expect(claim.situation.cancer).toBe("uveal-melanoma");
+    expect(claim.evidence.map(e => e.quote!.text)).toEqual([
+      expect.stringContaining("unresectable or metastatic melanoma"),
+      expect.stringContaining("RELATIVITY-047"),
+      expect.stringMatching(/trial excluded .*uveal melanoma/),
+    ]);
+  });
+
+  it("retains the different evidence limits on skin and parotid procedures", () => {
+    const record = byId.get("nice-htg99-2006-02-22")!;
+    expect(derivedImpact(registry, record).claims).toEqual(["bcc-reg-nice-photodynamic-therapy", "cscc-reg-nice-photodynamic-therapy"]);
+    expect(registry.claimsById.get("bcc-reg-nice-photodynamic-therapy")!.evidence[0]!.quote!.text).toContain("normal arrangements");
+    expect(registry.claimsById.get("cscc-reg-nice-photodynamic-therapy")!.evidence[0]!.quote!.text).toContain("risk of metastasis");
+    expect(registry.claimsById.get("sg-reg-nice-parotid-photodynamic")!.evidence[0]!.quote!.text).toContain("special arrangements");
+  });
+
+  it("separates the European aflibercept indication, negative NICE advice and a terminated appraisal", () => {
+    expect(byId.get("ema-zaltrap-epar")).toMatchObject({ status: "active-label", effectiveDate: "2013-02-01" });
+    expect(byId.get("nice-ta307-2014-03-25")!.status).toBe("not-recommended");
+    const record = byId.get("nice-ta608-2019-10-30")!;
+    expect(record.status).toBe("terminated");
+    expect(statementsOfRecord(registry, record)[0]!.text).toContain("Janssen did not provide an evidence submission");
+  });
+
+  it("keeps the elotuzumab partners tied to their own prior therapy requirements", () => {
+    const earlier = registry.claimsById.get("mm-reg-us-elotuzumab-lenalidomide")!;
+    const later = registry.claimsById.get("mm-reg-us-elotuzumab-pomalidomide")!;
+    expect(earlier.situation.priorMyelomaLines).toEqual(["one", "two", "three"]);
+    expect(later.situation.priorMyelomaLines).toEqual(["two", "three", "four", "five-or-more"]);
+    expect(later.evidence[0]!.quote!.text).toContain("including lenalidomide and a proteasome inhibitor");
+    expect(later.evidence[0]!.quote!.url).toBe(earlier.evidence[0]!.quote!.url);
   });
 
   it("keeps cisplatin supportive care separate from a tumour indication", () => {
@@ -1033,6 +1091,14 @@ describe("probe 10: the regulatory chain", () => {
       "fda-acalabrutinib-br-2025-01-16:published:certain", "fda-brentuximab-dlbcl-2025-02-11:published:certain",
       "nice-ta1098-2025-09-24:published:certain", "nice-ta1103-2025-10-21:published:certain",
       "fda-cemiplimab-adjuvant-2025-10-08:published:certain",
+      "fda-arranon-label-2025-03-31:published:certain", "fda-campath-label-2025-11-05:published:certain",
+      "fda-copiktra-label-2025-12-18:published:certain", "fda-cosela-label-2025-08-31:published:certain",
+      "fda-daurismo-label-2025-12-12:published:certain", "fda-defitelio-label-2025-07-01:published:certain",
+      "fda-jevtana-label-2025-10-07:published:certain", "fda-leukeran-label-2025-01-08:published:certain",
+      "fda-mozobil-label-2025-09-22:published:certain", "fda-onivyde-label-2025-03-03:published:certain",
+      "fda-rylaze-label-2025-07-01:published:certain", "fda-thyquidity-label-2025-07-03:published:certain",
+      "fda-velcade-label-2025-08-28:published:certain", "nice-ta1037-2025-02-05:published:certain",
+      "nice-ta1081-2025-07-10:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

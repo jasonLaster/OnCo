@@ -420,19 +420,21 @@ describe("probe 10: the regulatory chain", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
       "fda-vinorelbine-label-2026-09-28", "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
-      "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
+      "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "nice-ta1199-2026-10-14",
+      "fda-keytruda-label-2026-10-16", "fda-keytruda-qlex-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
       "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
-      "fda-lumakras-label-2026-11-03", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-label-2026-11-13", "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
+      "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12", "fda-imfinzi-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
+      "fda-lonsurf-label-2026-11-18", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
       "fda-cabometyx-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
-      "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
+      "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
     expect(replay.transitions[2]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });
     expect(replay.transitions[1]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-09-30", to: "active-label" });
     expect(replay.affectedClaims).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedClaims))].sort());
     expect(replay.affectedToolCards).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedToolCards))].sort());
-    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[2] ? "withdrawn" : ["nice-htg786-2026-11-12", "nice-ta1213-2026-12-03"].includes(recordId) ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
+    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[2] ? "withdrawn" : ["nice-ta1199-2026-10-14", "nice-htg786-2026-11-12", "nice-ta1213-2026-12-03"].includes(recordId) ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
@@ -514,6 +516,33 @@ describe("probe 10: the regulatory chain", () => {
     expect(derivedImpact(registry, byId.get("nice-ta265-2012-10-24")!).claims).toEqual(["bone-reg-nice-denosumab-metastases"]);
   });
 
+  it("keeps the post-chemotherapy Merkel recommendation when TA691 replaces only TA517 section 1.2", () => {
+    const records = REGULATORY_RECORDS.filter(r => r.identifier === "TA517" || r.identifier === "TA691");
+    expect(replayRegulatoryAsOf(records, "2021-04-20", "2021-04-21").transitions).toMatchObject([
+      { kind: "supersession", supersedes: "nice-ta517-2018-04-11", affectedClaims: ["mcc-reg-nice-avelumab-after-chemo"] },
+      { kind: "published", identifier: "TA691", affectedClaims: ["mcc-reg-nice-avelumab-untreated"] },
+    ]);
+  });
+
+  it("distinguishes the two skin cancers on the Qlex label and the two basal cell carcinoma criteria", () => {
+    expect(derivedImpact(registry, byId.get("fda-keytruda-qlex-label-2026-10-16")!).claims).toEqual([
+      "cscc-reg-us-pembrolizumab-qlex", "mcc-reg-us-pembrolizumab-qlex",
+    ]);
+    const quote = (id: string) => registry.claimsById.get(id)!.evidence[0]!.quote!.text;
+    expect(quote("mcc-reg-us-pembrolizumab-qlex")).toContain("12 years and older");
+    expect(quote("cscc-reg-us-pembrolizumab-qlex")).toContain("adult patients");
+    expect(quote("bcc-reg-us-cemiplimab")).toContain("a hedgehog pathway inhibitor is not appropriate");
+    expect(quote("bcc-reg-eu-cemiplimab")).toContain("progressed on or are intolerant");
+  });
+
+  it("replays the EU pexidartinib refusal on the decision date, separately from the US label", () => {
+    const records = [byId.get("ema-turalio-refused-2020-10-28")!, byId.get("fda-turalio-label-2026-12-04")!];
+    expect(replayRegulatoryAsOf(records, "2020-06-25", TODAY).transitions).toMatchObject([
+      { date: "2020-10-28", to: "not-recommended", affectedClaims: ["sts-reg-eu-pexidartinib-refusal"] },
+      { date: "2026-12-04", to: "active-label", affectedClaims: ["sts-reg-us-pexidartinib"] },
+    ]);
+  });
+
   it("replays the PCNSL approval and label separately without attributing either to an ibrutinib card", () => {
     const day = replayRegulatoryAsOf(REGULATORY_RECORDS, "2026-12-02", "2026-12-03");
     const tirabrutinib = day.transitions.filter(t => t.recordId === "fda-tirabrutinib-2026-12-03" || t.recordId === "fda-velexbru-label-2026-12-03");
@@ -539,6 +568,8 @@ describe("probe 10: the regulatory chain", () => {
       "fda-pomalyst-label-2025-02-26:published:certain", "fda-vinblastine-label-2025-04-15:published:certain",
       "fda-panretin-label-2025-11-25:published:certain",
       "nice-ta1034-2025-01-22:published:certain", "fda-dexrazoxane-label-2025-08-01:published:certain", "fda-pedmark-label-2025-10-27:published:certain",
+      "ema-welireg-epar:published:certain", "fda-efudex-label-2025-04-23:published:certain", "ema-ogsiveo-epar:published:certain",
+      "ema-romvimza-epar:published:certain", "fda-imiquimod-cream-label-2025-09-30:published:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

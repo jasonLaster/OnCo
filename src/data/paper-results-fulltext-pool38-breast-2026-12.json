@@ -1,0 +1,2918 @@
+{
+ "37773077": [
+  {
+   "id": "p38-match-pfs",
+   "cohort": "p38-match-all",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "registration",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "median": 4.3,
+     "interquartileRange": {
+      "lower": 1.9,
+      "upper": 10
+     }
+    }
+   ],
+   "endpointDefinition": "From cohort entry to confirmed progression or death",
+   "nEvents": 59,
+   "nAnalysed": 75,
+   "followUp": {
+    "statistic": "median",
+    "value": 18.3,
+    "unit": "months"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "At a median follow-up of 18.3 months (IQR, 13.9–23.4), 59/75 (79%) patients had a PFS event with median PFS 4.3 months (IQR, 1.9–10.0 months; Supplementary Fig. S2) and 45 (60%) patients had died."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Secondary endpoints included duration of response (defined as time from the first documentation of CR or PR until date of disease progression or last date of follow-up), clinical benefit rate (defined as CR, PR, or SD for more than 6 months during trial treatment), progression-free survival (PFS; defined as time from cohort entry to first date of either confirmed progression of disease according to RECIST criteria or death from any cause), safety and tolerability of therapies."
+   }
+  },
+  {
+   "id": "p38-match-deaths",
+   "cohort": "p38-match-all",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy",
+   "groupBasis": "single-group",
+   "endpoint": "Death from any cause",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "At the analysis cutoff",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 45,
+     "denominator": 75
+    }
+   ],
+   "followUp": {
+    "statistic": "median",
+    "value": 18.3,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "At a median follow-up of 18.3 months (IQR, 13.9–23.4), 59/75 (79%) patients had a PFS event with median PFS 4.3 months (IQR, 1.9–10.0 months; Supplementary Fig. S2) and 45 (60%) patients had died."
+   }
+  },
+  {
+   "id": "p38-match-orr",
+   "cohort": "p38-match-response",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable for response",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 12,
+     "denominator": 70
+    }
+   ],
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Of the 75 patients entering Cohort E, 70 were evaluable for response; 3 patients never started treatment, 1 had no RECIST measurable disease at baseline and 1 patient did not have any post baseline RECIST scan data (Supplementary Fig. S1). The ORR (excluding unconfirmed responses) was 12/70; 17.1% (UMVUE = 18.1%; 95% CI, 10.4%–25.5%). All confirmed responses were in the first 69 evaluable patients."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "A Simon two-stage design was used with a target initial response rate of 25% and unacceptable response rate of 10%, two-sided α = 0.02 and 90% power. Stage 1 required recruitment of 37 evaluable patients and at least 5 responses to be observed to continue recruitment to a total of 69 evaluable patients where at least 13 responses were required to infer sufficient activity of the olaparib–ceralasertib combination."
+   }
+  },
+  {
+   "id": "p38-match-adjusted",
+   "cohort": "p38-match-response",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable for response",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response adjusted for the two-stage design",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "reported-percentage",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "percent": 18.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 10.4,
+      "upper": 25.5
+     }
+    }
+   ],
+   "analysis": "primary",
+   "endpointDefinition": "Uniformly minimum-variance unbiased estimate of confirmed response",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "The ORR (excluding unconfirmed responses) was 12/70; 17.1% (UMVUE = 18.1%; 95% CI, 10.4%–25.5%). All confirmed responses were in the first 69 evaluable patients."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For the primary endpoint, in addition to the response rate reported as a percentage (responses/number of evaluable patients), the uniformly minimum-variance unbiased estimator (UMVUE) and adjusted 95% CI are also reported to account for the two-stage design (12, 13)."
+   }
+  },
+  {
+   "id": "p38-match-diagnosis",
+   "cohort": "p38-match-response",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable for response",
+   "groupBasis": "measured-characteristic",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Other subtype at diagnosis",
+     "numerator": 1,
+     "denominator": 16,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.2,
+      "upper": 30.2
+     }
+    },
+    {
+     "group": "Triple-negative at diagnosis",
+     "numerator": 10,
+     "denominator": 52,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 9.6,
+      "upper": 32.5
+     }
+    }
+   ],
+   "analysis": "post-hoc",
+   "hypothesisTest": {
+    "pValue": 0.44,
+    "relation": "equal",
+    "test": "Fisher exact"
+   },
+   "subgroup": {
+    "definition": "Breast cancer subtype at diagnosis",
+    "prespecified": false,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "In a post hoc analysis 16 of the 70 patients were confirmed as non-TNBC at diagnosis: the response rate in this group was 1/16; 6.3% (95% CI, 0.2–30.2) compared with 10/52; 19.2% (10/52; 95% CI, 9.6–32.5) for TNBC at diagnosis (Fisher exact P value = 0.44)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Of the 75 patients entering Cohort E, 70 were evaluable for response; 3 patients never started treatment, 1 had no RECIST measurable disease at baseline and 1 patient did not have any post baseline RECIST scan data (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p38-match-brca",
+   "cohort": "p38-match-brca",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable patients with a germline or somatic BRCA1/2 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 3,
+     "denominator": 13,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5,
+      "upper": 53.8
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "a germline or somatic BRCA1/2 mutation",
+    "prespecified": true,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "In predefined subgroup analyses, confirmed response rate in patients with a BRCA1/2 germline mutation was 3/10: 30% (exact 95% CI, 6.7%–65.2%), in patients with BRCA1/2 germline or somatic mutations was 3/13: 23.1% (exact 95% CI, 5.0%–53.8%), and in patients with no BRCA1/2 mutations (germline or somatic) was 9/55: 16.4% (exact 95% CI, 7.8%–28.8%; Fig. 3)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Subgroup analyses were planned to analyze activity according to BRCA status (germline and somatic) and homologous recombination repair (HRR) genes (from ctDNA)."
+   }
+  },
+  {
+   "id": "p38-match-germline",
+   "cohort": "p38-match-germline",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable patients with a germline BRCA1/2 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 3,
+     "denominator": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 6.7,
+      "upper": 65.2
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "a germline BRCA1/2 mutation",
+    "prespecified": true,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "In predefined subgroup analyses, confirmed response rate in patients with a BRCA1/2 germline mutation was 3/10: 30% (exact 95% CI, 6.7%–65.2%), in patients with BRCA1/2 germline or somatic mutations was 3/13: 23.1% (exact 95% CI, 5.0%–53.8%), and in patients with no BRCA1/2 mutations (germline or somatic) was 9/55: 16.4% (exact 95% CI, 7.8%–28.8%; Fig. 3)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Subgroup analyses were planned to analyze activity according to BRCA status (germline and somatic) and homologous recombination repair (HRR) genes (from ctDNA)."
+   }
+  },
+  {
+   "id": "p38-match-wild",
+   "cohort": "p38-match-wild",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable patients with no germline or somatic BRCA1/2 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 9,
+     "denominator": 55,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.8,
+      "upper": 28.8
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "no germline or somatic BRCA1/2 mutation",
+    "prespecified": true,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "In predefined subgroup analyses, confirmed response rate in patients with a BRCA1/2 germline mutation was 3/10: 30% (exact 95% CI, 6.7%–65.2%), in patients with BRCA1/2 germline or somatic mutations was 3/13: 23.1% (exact 95% CI, 5.0%–53.8%), and in patients with no BRCA1/2 mutations (germline or somatic) was 9/55: 16.4% (exact 95% CI, 7.8%–28.8%; Fig. 3)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Subgroup analyses were planned to analyze activity according to BRCA status (germline and somatic) and homologous recombination repair (HRR) genes (from ctDNA)."
+   }
+  },
+  {
+   "id": "p38-match-hrr",
+   "cohort": "p38-match-hrr",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable patients with a pathogenic alteration in another repair gene and no BRCA mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 2,
+     "denominator": 6
+    }
+   ],
+   "subgroup": {
+    "definition": "a pathogenic alteration in another repair gene and no BRCA mutation",
+    "prespecified": true,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "In the 54 of these patients with evaluable disease and no germline or somatic BRCA mutations, 6 patients were found to have pathogenic mutations in HRR genes. The confirmed response rate in these patients HRR mutant cancer was 33% (2/6). A patient with a germline PALB2 mutation had a CR, and a patient with somatic NBN R466fs mutation (also known as NBS1) a PR. In patients who were BRCA and HRR wild-type the response rate was 14.6% (7/48)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Subgroup analyses were planned to analyze activity according to BRCA status (germline and somatic) and homologous recombination repair (HRR) genes (from ctDNA)."
+   }
+  },
+  {
+   "id": "p38-match-neither",
+   "cohort": "p38-match-neither",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, evaluable patients with neither a BRCA mutation nor another homologous recombination repair mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "During treatment by RECIST 1.1",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 7,
+     "denominator": 48
+    }
+   ],
+   "subgroup": {
+    "definition": "neither a BRCA mutation nor another homologous recombination repair mutation",
+    "prespecified": true,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "In the 54 of these patients with evaluable disease and no germline or somatic BRCA mutations, 6 patients were found to have pathogenic mutations in HRR genes. The confirmed response rate in these patients HRR mutant cancer was 33% (2/6). A patient with a germline PALB2 mutation had a CR, and a patient with somatic NBN R466fs mutation (also known as NBS1) a PR. In patients who were BRCA and HRR wild-type the response rate was 14.6% (7/48)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Subgroup analyses were planned to analyze activity according to BRCA status (germline and somatic) and homologous recombination repair (HRR) genes (from ctDNA)."
+   }
+  },
+  {
+   "id": "p38-match-any",
+   "cohort": "p38-match-safety",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, patients who started treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Treatment-emergent adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 69,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5). Sixty-nine patients reported ≥ 1 treatment-emergent AEs at any grade. Thirty-two patients reported ≥ 1 treatment-emergent grade 3 or above AEs. The most common clinically significant treatment-emergent grade 3 AEs were hypertension (14%) and anemia (13%; Fig. 4)."
+   }
+  },
+  {
+   "id": "p38-match-severe",
+   "cohort": "p38-match-safety",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, patients who started treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 32,
+     "denominator": 72
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5). Sixty-nine patients reported ≥ 1 treatment-emergent AEs at any grade. Thirty-two patients reported ≥ 1 treatment-emergent grade 3 or above AEs. The most common clinically significant treatment-emergent grade 3 AEs were hypertension (14%) and anemia (13%; Fig. 4)."
+   }
+  },
+  {
+   "id": "p38-match-hypertension",
+   "cohort": "p38-match-safety",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, patients who started treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 hypertension",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "percent": 14
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5). Sixty-nine patients reported ≥ 1 treatment-emergent AEs at any grade. Thirty-two patients reported ≥ 1 treatment-emergent grade 3 or above AEs. The most common clinically significant treatment-emergent grade 3 AEs were hypertension (14%) and anemia (13%; Fig. 4)."
+   }
+  },
+  {
+   "id": "p38-match-anaemia",
+   "cohort": "p38-match-safety",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, patients who started treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 anaemia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "percent": 13
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5). Sixty-nine patients reported ≥ 1 treatment-emergent AEs at any grade. Thirty-two patients reported ≥ 1 treatment-emergent grade 3 or above AEs. The most common clinically significant treatment-emergent grade 3 AEs were hypertension (14%) and anemia (13%; Fig. 4)."
+   }
+  },
+  {
+   "id": "p38-match-olaparib",
+   "cohort": "p38-match-safety",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, patients who started treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction of olaparib",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 19,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Nineteen patients had a dose reduction in olaparib, and 14 patients had a dose reduction in ceralasertib. Six patients permanently discontinued treatment due to adverse effects; owing to diarrhoea, anemia requiring transfusion, chest pain, COVID-19, and fatigue (2 patients)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5)."
+   }
+  },
+  {
+   "id": "p38-match-ceralasertib",
+   "cohort": "p38-match-safety",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, patients who started treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction of ceralasertib",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 14,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Nineteen patients had a dose reduction in olaparib, and 14 patients had a dose reduction in ceralasertib. Six patients permanently discontinued treatment due to adverse effects; owing to diarrhoea, anemia requiring transfusion, chest pain, COVID-19, and fatigue (2 patients)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5)."
+   }
+  },
+  {
+   "id": "p38-match-stop",
+   "cohort": "p38-match-safety",
+   "population": "plasmaMATCH cohort E, advanced triple-negative breast cancer on the most recent biopsy, patients who started treatment",
+   "groupBasis": "single-group",
+   "endpoint": "Permanent discontinuation for adverse effects",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Olaparib plus ceralasertib",
+     "numerator": 6,
+     "denominator": 72
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10690092/",
+    "location": "Results",
+    "text": "Nineteen patients had a dose reduction in olaparib, and 14 patients had a dose reduction in ceralasertib. Six patients permanently discontinued treatment due to adverse effects; owing to diarrhoea, anemia requiring transfusion, chest pain, COVID-19, and fatigue (2 patients)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "Seventy-two patients were evaluable for the safety analysis (Fig. 4; Supplementary Table S5)."
+   }
+  }
+ ],
+ "38824244": [
+  {
+   "id": "p38-kat-mono-orr",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Investigator assessment by RECIST v.1.1",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "numerator": 4,
+     "denominator": 35,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.2,
+      "upper": 26.7
+     }
+    }
+   ],
+   "reader": "local",
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 15.9,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "In the monotherapy group, with a median (range) duration of follow-up of 15.9 (13.8–not evaluable (NE)) months, 4 confirmed partial tumor responses (PRs) were observed out of 35 patients. The ORR was 11.4% (95% CI: 3.2–26.7%), the median (range) duration of response (DOR) was 12.0 (7.4–NE) months and the clinical benefit rate (CBR) was 31.4% (95% CI: 16.9–49.3%). The median PFS (mPFS) was 3.3 (95% CI: 2.0–5.8) months (Table 3, Fig. 2a and Extended Data Figs. 3b and 5a)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "There was no formal hypothesis testing in the present study."
+   }
+  },
+  {
+   "id": "p38-kat-mono-pfs",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "median": 3.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2,
+      "upper": 5.8
+     }
+    }
+   ],
+   "reader": "local",
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 15.9,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "In the monotherapy group, with a median (range) duration of follow-up of 15.9 (13.8–not evaluable (NE)) months, 4 confirmed partial tumor responses (PRs) were observed out of 35 patients. The ORR was 11.4% (95% CI: 3.2–26.7%), the median (range) duration of response (DOR) was 12.0 (7.4–NE) months and the clinical benefit rate (CBR) was 31.4% (95% CI: 16.9–49.3%). The median PFS (mPFS) was 3.3 (95% CI: 2.0–5.8) months (Table 3, Fig. 2a and Extended Data Figs. 3b and 5a)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The 95% CI for ORR, DCR and CBR was based on the Clopper–Pearson method. The Kaplan–Meier method was used to analyze all time to event endpoints, and the 95% CI for mPFS and mDOR was based on the Brookmeyer and Crowley method. Safety data were summarized descriptively. No formal interim analysis was conducted."
+   }
+  },
+  {
+   "id": "p38-kat-mono-severe",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "numerator": 19,
+     "denominator": 35
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 19 (54.3%) patients. TRAEs ≥G3 in one or more patients included neutropenia (G3, 12 (34.3%); G4, 2 (5.7%)), leukopenia (G3, 4 (11.4%)) and anemia (G3, 3 (8.6%)) and increase in ALT (G3, 2 (5.7%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the monotherapy group (n = 35), 34 (97.1%) patients reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-mono-neutro",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-related neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "numerator": 12,
+     "denominator": 35
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 19 (54.3%) patients. TRAEs ≥G3 in one or more patients included neutropenia (G3, 12 (34.3%); G4, 2 (5.7%)), leukopenia (G3, 4 (11.4%)) and anemia (G3, 3 (8.6%)) and increase in ALT (G3, 2 (5.7%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the monotherapy group (n = 35), 34 (97.1%) patients reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-mono-neutro-four",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 treatment-related neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "numerator": 2,
+     "denominator": 35
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 19 (54.3%) patients. TRAEs ≥G3 in one or more patients included neutropenia (G3, 12 (34.3%); G4, 2 (5.7%)), leukopenia (G3, 4 (11.4%)) and anemia (G3, 3 (8.6%)) and increase in ALT (G3, 2 (5.7%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the monotherapy group (n = 35), 34 (97.1%) patients reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-mono-leukopenia",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-related leukopenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "numerator": 4,
+     "denominator": 35
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 19 (54.3%) patients. TRAEs ≥G3 in one or more patients included neutropenia (G3, 12 (34.3%); G4, 2 (5.7%)), leukopenia (G3, 4 (11.4%)) and anemia (G3, 3 (8.6%)) and increase in ALT (G3, 2 (5.7%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the monotherapy group (n = 35), 34 (97.1%) patients reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-mono-anaemia",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-related anaemia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "numerator": 3,
+     "denominator": 35
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 19 (54.3%) patients. TRAEs ≥G3 in one or more patients included neutropenia (G3, 12 (34.3%); G4, 2 (5.7%)), leukopenia (G3, 4 (11.4%)) and anemia (G3, 3 (8.6%)) and increase in ALT (G3, 2 (5.7%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the monotherapy group (n = 35), 34 (97.1%) patients reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-mono-reduce",
+   "cohort": "p38-kat-mono",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 alone",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction for treatment-related adverse events",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 alone",
+     "percent": 45.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs led to dose interruptions and reductions in 57.1% and 45.7% of patients, respectively."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the monotherapy group (n = 35), 34 (97.1%) patients reported at least one all-causality TEAE of any grade."
+   }
+  },
+  {
+   "id": "p38-kat-combo-orr",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Investigator assessment by RECIST v.1.1",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 13,
+     "denominator": 43,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.2,
+      "upper": 46.1
+     }
+    }
+   ],
+   "reader": "local",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "In the combination group, with a median (range) duration of follow-up of 9.2 (7.2–11.0) months, 13 confirmed PRs were observed out of 43. The ORR (95% CI) was 30.2% (17.2–46.1%) and the median (range) DOR 9.2 (7.2–NE) months. The CBR was 51.2% (95% CI: 35.5–66.7%) and the mPFS 10.7 months (n = 43; 95% CI: 5.3–NE months) (Table 3, Figs. 2b and 3a, and Extended Data Figs. 3c and 5b)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "There was no formal hypothesis testing in the present study."
+   }
+  },
+  {
+   "id": "p38-kat-combo-pfs",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "median": 10.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.3,
+      "upper": "not-estimable"
+     }
+    }
+   ],
+   "reader": "local",
+   "followUp": {
+    "statistic": "median",
+    "value": 9.2,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "In the combination group, with a median (range) duration of follow-up of 9.2 (7.2–11.0) months, 13 confirmed PRs were observed out of 43. The ORR (95% CI) was 30.2% (17.2–46.1%) and the median (range) DOR 9.2 (7.2–NE) months. The CBR was 51.2% (95% CI: 35.5–66.7%) and the mPFS 10.7 months (n = 43; 95% CI: 5.3–NE months) (Table 3, Figs. 2b and 3a, and Extended Data Figs. 3c and 5b)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The 95% CI for ORR, DCR and CBR was based on the Clopper–Pearson method. The Kaplan–Meier method was used to analyze all time to event endpoints, and the 95% CI for mPFS and mDOR was based on the Brookmeyer and Crowley method. Safety data were summarized descriptively. No formal interim analysis was conducted."
+   }
+  },
+  {
+   "id": "p38-kat-combo-severe",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 25,
+     "denominator": 43
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 25 (58.1%) patients. TRAEs ≥G3 in more than one patient included neutropenia (G3: 18 (41.9%); G4: 1 (2.3%)), leukopenia (G3: 5 (11.6%)) and anemia (G3: 4 (9.3%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the combination group (n = 43), all patients (100%) reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-combo-neutro",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-related neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 18,
+     "denominator": 43
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 25 (58.1%) patients. TRAEs ≥G3 in more than one patient included neutropenia (G3: 18 (41.9%); G4: 1 (2.3%)), leukopenia (G3: 5 (11.6%)) and anemia (G3: 4 (9.3%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the combination group (n = 43), all patients (100%) reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-combo-neutro-four",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 4 treatment-related neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 1,
+     "denominator": 43
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 25 (58.1%) patients. TRAEs ≥G3 in more than one patient included neutropenia (G3: 18 (41.9%); G4: 1 (2.3%)), leukopenia (G3: 5 (11.6%)) and anemia (G3: 4 (9.3%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the combination group (n = 43), all patients (100%) reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-combo-leukopenia",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-related leukopenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 5,
+     "denominator": 43
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 25 (58.1%) patients. TRAEs ≥G3 in more than one patient included neutropenia (G3: 18 (41.9%); G4: 1 (2.3%)), leukopenia (G3: 5 (11.6%)) and anemia (G3: 4 (9.3%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the combination group (n = 43), all patients (100%) reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-combo-anaemia",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Grade 3 treatment-related anaemia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 4,
+     "denominator": 43
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs ≥G3 were reported in 25 (58.1%) patients. TRAEs ≥G3 in more than one patient included neutropenia (G3: 18 (41.9%); G4: 1 (2.3%)), leukopenia (G3: 5 (11.6%)) and anemia (G3: 4 (9.3%)) (Table 2). No G5 TRAEs were reported."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the combination group (n = 43), all patients (100%) reported at least one all-causality TEAE of any grade."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p38-kat-combo-reduce",
+   "cohort": "p38-kat-combo",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, PF-07248144 plus fulvestrant",
+   "groupBasis": "single-group",
+   "endpoint": "Dose reduction for treatment-related adverse events",
+   "endpointType": "clinical",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "percent": 53.5
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "location": "Results",
+    "text": "TRAEs led to dose interruptions and reductions in 44.2% and 53.5%, respectively."
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the combination group (n = 43), all patients (100%) reported at least one all-causality TEAE of any grade."
+   }
+  },
+  {
+   "id": "p38-kat-second",
+   "cohort": "p38-kat-second",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, combination group with second-line therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Investigator assessment by RECIST v.1.1",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.5,
+      "upper": 43.7
+     },
+     "denominator": 23
+    }
+   ],
+   "reader": "local",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "second-line therapy",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "text": "Objective response (CR + PR), n (%) | 4 (11.4) | 13 (30.2) | 5 (21.7) | 8 (40.0) | 3 (60.0) | 10 (26.3) | 8 (33.3) | 5 (27.8) | 5 (26.3) | 8 (34.8)",
+    "location": "Table 3, objective response",
+    "tableHeader": " | N = 35 | TotalN = 43 | 2LN = 23 | 3L+N = 20 | Fulv treatedN = 5 | Fulv naiveN = 38 | ESR1 MTN = 24 | ESR1 WTN = 18 | PIK3CA/AKT1/ PTEN MTN = 19 | PIK3CA/AKT1/ PTEN WTN = 23"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Twenty-three patients received PF-07248144 and fulvestrant as second-line systemic therapy in the advanced/metastatic setting post-CDK4/6 inhibitors. The ORR was 21.7% (95% CI: 7.5–43.7%) and the CBR 43.5% (95% CI: 23.2–65.5%). With a median duration of follow-up of 9.4 (7.2–11.0) months, the mPFS was not reached. Twenty patients received PF-07248144 and fulvestrant as the third line and above (3L+) systemic therapy after CDK4/6 inhibitors; the ORR was 40.0% (95% CI: 19.1–63.9%) and the CBR 60.0% (95% CI: 36.1–80.9%). With a median duration of follow-up of 9.2 (9.2–13.7) months, the mPFS was 10.7 months (95% CI: 5.5–NE months) (Table 3 and Fig. 3b)."
+   }
+  },
+  {
+   "id": "p38-kat-later",
+   "cohort": "p38-kat-later",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, combination group with third-line or later therapy",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Investigator assessment by RECIST v.1.1",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 19.1,
+      "upper": 63.9
+     },
+     "denominator": 20
+    }
+   ],
+   "reader": "local",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "third-line or later therapy",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "text": "Objective response (CR + PR), n (%) | 4 (11.4) | 13 (30.2) | 5 (21.7) | 8 (40.0) | 3 (60.0) | 10 (26.3) | 8 (33.3) | 5 (27.8) | 5 (26.3) | 8 (34.8)",
+    "location": "Table 3, objective response",
+    "tableHeader": " | N = 35 | TotalN = 43 | 2LN = 23 | 3L+N = 20 | Fulv treatedN = 5 | Fulv naiveN = 38 | ESR1 MTN = 24 | ESR1 WTN = 18 | PIK3CA/AKT1/ PTEN MTN = 19 | PIK3CA/AKT1/ PTEN WTN = 23"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Twenty-three patients received PF-07248144 and fulvestrant as second-line systemic therapy in the advanced/metastatic setting post-CDK4/6 inhibitors. The ORR was 21.7% (95% CI: 7.5–43.7%) and the CBR 43.5% (95% CI: 23.2–65.5%). With a median duration of follow-up of 9.4 (7.2–11.0) months, the mPFS was not reached. Twenty patients received PF-07248144 and fulvestrant as the third line and above (3L+) systemic therapy after CDK4/6 inhibitors; the ORR was 40.0% (95% CI: 19.1–63.9%) and the CBR 60.0% (95% CI: 36.1–80.9%). With a median duration of follow-up of 9.2 (9.2–13.7) months, the mPFS was 10.7 months (95% CI: 5.5–NE months) (Table 3 and Fig. 3b)."
+   }
+  },
+  {
+   "id": "p38-kat-mut",
+   "cohort": "p38-kat-mut",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, combination group with an ESR1 mutation",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Investigator assessment by RECIST v.1.1",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.5,
+      "upper": 52.2
+     },
+     "denominator": 24
+    }
+   ],
+   "reader": "local",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "an ESR1 mutation",
+    "prespecified": false,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "text": "Objective response (CR + PR), n (%) | 4 (11.4) | 13 (30.2) | 5 (21.7) | 8 (40.0) | 3 (60.0) | 10 (26.3) | 8 (33.3) | 5 (27.8) | 5 (26.3) | 8 (34.8)",
+    "location": "Table 3, objective response",
+    "tableHeader": " | N = 35 | TotalN = 43 | 2LN = 23 | 3L+N = 20 | Fulv treatedN = 5 | Fulv naiveN = 38 | ESR1 MTN = 24 | ESR1 WTN = 18 | PIK3CA/AKT1/ PTEN MTN = 19 | PIK3CA/AKT1/ PTEN WTN = 23"
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the ESR1 mutant subgroup (n = 24), the ORR was 33.3% (95% CI: 14.5–52.2), the median (range) DOR was 9.2 (5.8–NE) months, the CBR 50.0% (95% CI: 29.1–70.9%) and mPFS 10.7 (95% CI: 5.5–NE) months. In the ESR1 wild-type (WT) subgroup (n = 18), ORR was 27.8% (95% CI: 7.1–48.5%), CBR 55.5% (95% CI: 30.8–78.5%) and the mPFS was not reached (Table 3 and Fig. 3c)."
+   }
+  },
+  {
+   "id": "p38-kat-wt",
+   "cohort": "p38-kat-wt",
+   "population": "Phase 1 study in ER-positive, HER2-negative metastatic breast cancer after a CDK4/6 inhibitor, combination group with wild-type ESR1",
+   "groupBasis": "single-group",
+   "endpoint": "Objective response",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "observed-proportion",
+   "assessment": "Investigator assessment by RECIST v.1.1",
+   "groups": [
+    {
+     "group": "PF-07248144 plus fulvestrant",
+     "numerator": 5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.1,
+      "upper": 48.5
+     },
+     "denominator": 18
+    }
+   ],
+   "reader": "local",
+   "analysis": "post-hoc",
+   "subgroup": {
+    "definition": "wild-type ESR1",
+    "prespecified": false,
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11333285/",
+    "text": "Objective response (CR + PR), n (%) | 4 (11.4) | 13 (30.2) | 5 (21.7) | 8 (40.0) | 3 (60.0) | 10 (26.3) | 8 (33.3) | 5 (27.8) | 5 (26.3) | 8 (34.8)",
+    "location": "Table 3, objective response",
+    "tableHeader": " | N = 35 | TotalN = 43 | 2LN = 23 | 3L+N = 20 | Fulv treatedN = 5 | Fulv naiveN = 38 | ESR1 MTN = 24 | ESR1 WTN = 18 | PIK3CA/AKT1/ PTEN MTN = 19 | PIK3CA/AKT1/ PTEN WTN = 23"
+   },
+   "context": {
+    "location": "Results",
+    "text": "In the ESR1 mutant subgroup (n = 24), the ORR was 33.3% (95% CI: 14.5–52.2), the median (range) DOR was 9.2 (5.8–NE) months, the CBR 50.0% (95% CI: 29.1–70.9%) and mPFS 10.7 (95% CI: 5.5–NE) months. In the ESR1 wild-type (WT) subgroup (n = 18), ORR was 27.8% (95% CI: 7.1–48.5%), CBR 55.5% (95% CI: 30.8–78.5%) and the mPFS was not reached (Table 3 and Fig. 3c)."
+   }
+  }
+ ],
+ "40467898": [
+  {
+   "id": "p38-ip-pcr",
+   "cohort": "impassion-follow-up-efs-cohort",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Pathological complete response",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "reported-percentage",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "percent": 58
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 41
+    }
+   ],
+   "analysis": "co-primary",
+   "difference": {
+    "percentagePoints": 17,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 6,
+     "upper": 27
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.0044,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "location": "Introduction, primary analysis",
+    "text": "In the intention-to-treat (ITT) population, pCR rates were 58% with atezolizumab plus chemotherapy versus 41% with placebo plus chemotherapy, representing a 17% improvement (95% confidence interval (CI), 6–27%; 1-sided P = 0.0044, crossing the significance boundary)7."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The co-primary endpoints, previously reported, were pCR rate in the ITT and PD-L1-positive populations7."
+   }
+  },
+  {
+   "id": "p38-ip-efs",
+   "cohort": "impassion-follow-up-efs-cohort",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "landmark-rate",
+   "timeOrigin": "randomization",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "percent": 85
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 80
+    }
+   ],
+   "analysis": "secondary",
+   "maturity": {
+    "final": true,
+    "note": "Final descriptive analysis of secondary endpoints"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "location": "Results",
+    "text": "EFS was more favorable with the atezolizumab-containing regimen (hazard ratio (HR), 0.76; 95% CI, 0.47–1.21) (Fig. 2a). The 2-year EFS rates were 85% versus 80% in the atezolizumab versus placebo groups, respectively. This direction of effect was seen irrespective of stage, PD-L1 status or regional lymph node (LN) status (Fig. 2b)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "At the final analysis (data cutoff, 28 September 2022), the median follow-up from randomization was 40.3 months in the atezolizumab group and 39.4 months in the placebo group."
+   }
+  },
+  {
+   "id": "p38-ip-consistency",
+   "cohort": "impassion-follow-up-efs-cohort",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Event-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "effect-modification-claim",
+   "contrast": "Atezolizumab versus placebo with neoadjuvant chemotherapy",
+   "modifier": "PD-L1 status",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "PD-L1 positive",
+    "PD-L1 negative"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "location": "Results",
+    "text": "EFS was more favorable with the atezolizumab-containing regimen (hazard ratio (HR), 0.76; 95% CI, 0.47–1.21) (Fig. 2a). The 2-year EFS rates were 85% versus 80% in the atezolizumab versus placebo groups, respectively. This direction of effect was seen irrespective of stage, PD-L1 status or regional lymph node (LN) status (Fig. 2b)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Stratification factors were disease stage (II versus III) and centrally assessed PD-L1 status (negative (immune cells (IC) < 1%) versus positive (IC ≥ 1%)) using the VENTANA SP142 immunohistochemistry assay."
+   }
+  },
+  {
+   "id": "p38-ip-progress",
+   "cohort": "impassion-follow-up-efs-cohort",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Primary tumour progression before surgery",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "First event in the event-free survival analysis",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 0,
+     "denominator": 165
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 4,
+     "denominator": 168
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Primary tumor progression | 0 | 4 (2.4)",
+    "location": "Table 2, Extended Data, first events",
+    "tableHeader": "Disease progression (during neoadjuvant phase, before surgery) | 5 (3.0\n) | 7 (4.2\n)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Of the 455 patients screened for eligibility, 333 were randomized between 24 July 2017 and 24 September 2019; 165 were assigned to the atezolizumab group and 168 to the placebo group, representing the ITT population."
+   }
+  },
+  {
+   "id": "p38-ip-local",
+   "cohort": "impassion-follow-up-efs-cohort",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Local recurrence after surgery",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "First event in the event-free survival analysis",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 7,
+     "denominator": 165
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 2,
+     "denominator": 168
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Local recurrence | 7 (4.2) | 2 (1.2)",
+    "location": "Table 2, Extended Data, first events",
+    "tableHeader": "Disease progression (during neoadjuvant phase, before surgery) | 5 (3.0\n) | 7 (4.2\n)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Of the 455 patients screened for eligibility, 333 were randomized between 24 July 2017 and 24 September 2019; 165 were assigned to the atezolizumab group and 168 to the placebo group, representing the ITT population."
+   }
+  },
+  {
+   "id": "p38-ip-regional",
+   "cohort": "impassion-follow-up-efs-cohort",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Regional recurrence after surgery",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "First event in the event-free survival analysis",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 3,
+     "denominator": 165
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 4,
+     "denominator": 168
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Regional recurrence | 3 (1.8) | 4 (2.4)",
+    "location": "Table 2, Extended Data, first events",
+    "tableHeader": "Disease progression (during neoadjuvant phase, before surgery) | 5 (3.0\n) | 7 (4.2\n)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Of the 455 patients screened for eligibility, 333 were randomized between 24 July 2017 and 24 September 2019; 165 were assigned to the atezolizumab group and 168 to the placebo group, representing the ITT population."
+   }
+  },
+  {
+   "id": "p38-ip-distant",
+   "cohort": "impassion-follow-up-efs-cohort",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Distant recurrence after surgery",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "observed-proportion",
+   "assessment": "First event in the event-free survival analysis",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 13,
+     "denominator": 165
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 19,
+     "denominator": 168
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Distant recurrence | 13 (7.9) | 19 (11.3)",
+    "location": "Table 2, Extended Data, first events",
+    "tableHeader": "Disease progression (during neoadjuvant phase, before surgery) | 5 (3.0\n) | 7 (4.2\n)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Of the 455 patients screened for eligibility, 333 were randomized between 24 July 2017 and 24 September 2019; 165 were assigned to the atezolizumab group and 168 to the placebo group, representing the ITT population."
+   }
+  },
+  {
+   "id": "p38-ip-pcr-positive",
+   "cohort": "p38-ip-positive",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, PD-L1 positive",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Pathological complete response",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "reported-percentage",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "percent": 69
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 49
+    }
+   ],
+   "subgroup": {
+    "definition": "PD-L1 positive (immune cells at least 1%)",
+    "prespecified": true,
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "co-primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "location": "Introduction, primary analysis",
+    "text": "The improved pCR rate was seen consistently in the subgroup of patients with PD-L1-positive TNBC (69% with atezolizumab versus 49% with placebo) and the subgroup with PD-L1-negative TNBC (48% versus 34%, respectively)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Stratification factors were disease stage (II versus III) and centrally assessed PD-L1 status (negative (immune cells (IC) < 1%) versus positive (IC ≥ 1%)) using the VENTANA SP142 immunohistochemistry assay."
+   }
+  },
+  {
+   "id": "p38-ip-os-positive",
+   "cohort": "p38-ip-positive",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, PD-L1 positive",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Atezolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.71,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.26,
+    "upper": 1.91
+   },
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "PD-L1 positive (immune cells at least 1%)",
+    "prespecified": true,
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "maturity": {
+    "final": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "location": "Results",
+    "text": "Likewise, both DFS and OS favored atezolizumab, both overall (DFS HR, 0.76; 95% CI, 0.44–1.30; OS HR, 0.56; 95% CI, 0.30–1.04; Fig. 2c,d) and in the PD-L1-positive population (DFS HR, 0.57; 95% CI, 0.23–1.43; OS HR, 0.71; 95% CI, 0.26–1.91)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The co-primary endpoints, previously reported, were pCR rate in the ITT and PD-L1-positive populations7. Secondary endpoints, for which the IMpassion031 trial was not powered, included EFS (time from randomization until disease recurrence, progression or death from any cause), DFS (time from surgery until disease recurrence or death from any cause in patients undergoing surgery) and OS (time from randomization until death from any cause) in the ITT and PD-L1-positive populations, and mean score/mean change from baseline score for patient-reported physical and role functioning and HRQoL. Additional PRO parameters were among the exploratory efficacy endpoints."
+   }
+  },
+  {
+   "id": "p38-ip-dfs-positive",
+   "cohort": "p38-ip-surgery",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, PD-L1 positive and underwent surgery",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Disease-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "evaluable",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "surgery",
+   "group": "Atezolizumab plus chemotherapy",
+   "referenceGroup": "Placebo plus chemotherapy",
+   "estimate": 0.57,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.23,
+    "upper": 1.43
+   },
+   "analysis": "secondary",
+   "subgroup": {
+    "definition": "PD-L1 positive (immune cells at least 1%)",
+    "prespecified": true,
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "location": "Results",
+    "text": "Likewise, both DFS and OS favored atezolizumab, both overall (DFS HR, 0.76; 95% CI, 0.44–1.30; OS HR, 0.56; 95% CI, 0.30–1.04; Fig. 2c,d) and in the PD-L1-positive population (DFS HR, 0.57; 95% CI, 0.23–1.43; OS HR, 0.71; 95% CI, 0.26–1.91)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "The co-primary endpoints, previously reported, were pCR rate in the ITT and PD-L1-positive populations7. Secondary endpoints, for which the IMpassion031 trial was not powered, included EFS (time from randomization until disease recurrence, progression or death from any cause), DFS (time from surgery until disease recurrence or death from any cause in patients undergoing surgery) and OS (time from randomization until death from any cause) in the ITT and PD-L1-positive populations, and mean score/mean change from baseline score for patient-reported physical and role functioning and HRQoL. Additional PRO parameters were among the exploratory efficacy endpoints."
+   }
+  },
+  {
+   "id": "p38-ip-pcr-negative",
+   "cohort": "p38-ip-negative",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, PD-L1 negative",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Pathological complete response",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "reported-percentage",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "percent": 48
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "percent": 34
+    }
+   ],
+   "subgroup": {
+    "definition": "PD-L1 negative (immune cells below 1%)",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "location": "Introduction, primary analysis",
+    "text": "The improved pCR rate was seen consistently in the subgroup of patients with PD-L1-positive TNBC (69% with atezolizumab versus 49% with placebo) and the subgroup with PD-L1-negative TNBC (48% versus 34%, respectively)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Stratification factors were disease stage (II versus III) and centrally assessed PD-L1 status (negative (immune cells (IC) < 1%) versus positive (IC ≥ 1%)) using the VENTANA SP142 immunohistochemistry assay."
+   }
+  },
+  {
+   "id": "p38-ip-severe-pre",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 103,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 101,
+     "denominator": 167
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Grade 3/4 AE | 103 (63) | 101 (60) | 114 (70) | 104 (62)",
+    "location": "Table 3, Extended Data, neoadjuvant phase",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-severe",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or 4 adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Overall study period",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 114,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 104,
+     "denominator": 167
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Grade 3/4 AE | 103 (63) | 101 (60) | 114 (70) | 104 (62)",
+    "location": "Table 3, Extended Data, overall safety",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-related-pre",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 93,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 89,
+     "denominator": 167
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Treatment-related grade 3/4 AE | 93 (57) | 89 (53) | 97 (59) | 90 (54)",
+    "location": "Table 3, Extended Data, neoadjuvant phase",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-related",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Overall study period",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 97,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 90,
+     "denominator": 167
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Treatment-related grade 3/4 AE | 93 (57) | 89 (53) | 97 (59) | 90 (54)",
+    "location": "Table 3, Extended Data, overall safety",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-fatal",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 5 adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Overall study period",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 1,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 2,
+     "denominator": 167
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Grade 5 AE | 1 (1)a | 1 (1)b | 1 (1)a | 2 (1)c",
+    "location": "Table 3, Extended Data, overall safety",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-stop",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Adverse events leading to treatment discontinuation",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Overall study period",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 41,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 33,
+     "denominator": 167
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "AE leading to treatment discontinuation | 38 (23) | 33 (20) | 41 (25) | 33 (20)",
+    "location": "Table 3, Extended Data, overall safety",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-special-pre",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or 4 adverse events of special interest",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 25,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 20,
+     "denominator": 167
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Grade 3/4 AESI | 25 (15) | 20 (12) | 28 (17) | 21 (13)",
+    "location": "Table 3, Extended Data, neoadjuvant phase",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-special",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or 4 adverse events of special interest",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Overall study period",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 28,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 21,
+     "denominator": 167
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "Grade 3/4 AESI | 25 (15) | 20 (12) | 28 (17) | 21 (13)",
+    "location": "Table 3, Extended Data, overall safety",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  },
+  {
+   "id": "p38-ip-steroids",
+   "cohort": "p38-ip-safety",
+   "population": "IMpassion031, untreated stage II or III triple-negative breast cancer, patients who started neoadjuvant therapy",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Adverse events of special interest requiring steroids",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Overall study period",
+   "groups": [
+    {
+     "group": "Atezolizumab plus chemotherapy",
+     "numerator": 27,
+     "denominator": 164
+    },
+    {
+     "group": "Placebo plus chemotherapy",
+     "numerator": 17,
+     "denominator": 167
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12283416/",
+    "text": "AESI requiring steroids | 21 (13) | 16 (10) | 27 (16) | 17 (10)",
+    "location": "Table 3, Extended Data, overall safety",
+    "tableHeader": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   },
+   "context": {
+    "location": "Table 3, Extended Data, treatment groups",
+    "text": "Atezolizumab + CT (n = 164) | Placebo + CT (n = 167) | Atezolizumab + CT (n = 164) | Placebo + CT (n = 167)"
+   }
+  }
+ ],
+ "41062831": [
+  {
+   "id": "p38-db-pfs",
+   "cohort": "mhrpos-db04",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 8.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.3,
+      "upper": 9.8
+     }
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "median": 4.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3,
+      "upper": 4.5
+     }
+    }
+   ],
+   "reader": "local",
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "The median PFS by investigator assessment was 8.8 months (95% CI 8.3–9.8) for T-DXd versus 4.2 months (95% CI 3.0–4.5) for TPC (hazard ratio 0.36; 95% CI 0.29–0.45) in the overall cohort (Extended Data Fig. 2)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-pfs-hr",
+   "cohort": "mhrpos-db04",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Chemotherapy of physician’s choice",
+   "estimate": 0.36,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.45
+   },
+   "reader": "local",
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "The median PFS by investigator assessment was 8.8 months (95% CI 8.3–9.8) for T-DXd versus 4.2 months (95% CI 3.0–4.5) for TPC (hazard ratio 0.36; 95% CI 0.29–0.45) in the overall cohort (Extended Data Fig. 2)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-ihc",
+   "cohort": "mhrpos-db04",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "effect-modification-claim",
+   "contrast": "Trastuzumab deruxtecan versus physician’s choice of chemotherapy",
+   "modifier": "HER2 staining",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "IHC 1+",
+    "IHC 2+/ISH negative"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "timeOrigin": "randomization",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "T-DXd demonstrated OS benefit compared with TPC across all demographic subgroups in the overall and HR+ cohorts (Extended Data Fig. 1a,b). In the overall cohort, the efficacy of T-DXd was consistent by IHC status."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "Patients were randomly assigned in a 2:1 ratio to receive T-DXd or TPC, which included capecitabine, eribulin, gemcitabine, paclitaxel or nab-paclitaxel8. Randomization stratification factors were HER2 IHC/ISH status (IHC 1+ versus IHC 2+/ISH−), number of previous lines of chemotherapy for metastatic disease (1 versus 2), and HR status (positive versus negative)."
+   }
+  },
+  {
+   "id": "p38-db-next",
+   "cohort": "mhrpos-db04",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival through the next line of therapy",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 15.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.6,
+      "upper": 16.5
+     }
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "median": 9.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.3,
+      "upper": 10.8
+     }
+    }
+   ],
+   "reader": "local",
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Median PFS from time of randomization to progression on next line of therapy or death (PFS2) by investigator assessment for the overall and HR+ cohorts are shown in Table 2. In the overall cohort, PFS2 was 15.4 months (95% CI 13.6–16.5) in the T-DXd arm and 9.7 months (95% CI 8.3–10.8) in the TPC arm."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-positive-os",
+   "cohort": "mhrpos-db04-hr",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, hormone receptor-positive",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 23.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21.7,
+      "upper": 25.2
+     }
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "median": 17.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.1,
+      "upper": 20.2
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Hormone receptor-positive",
+    "prespecified": true,
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "For the HR+ cohort, the median OS was 23.9 months (95% CI 21.7–25.2) in the T-DXd arm and 17.6 months (95% CI 15.1–20.2) in the TPC arm (hazard ratio 0.69; 95% CI 0.55–0.87) (Fig. 2a)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-positive-pfs",
+   "cohort": "mhrpos-db04-hr",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, hormone receptor-positive",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 9.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8.4,
+      "upper": 10
+     }
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "median": 4.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 3.4,
+      "upper": 4.9
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Hormone receptor-positive",
+    "prespecified": true,
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "For the HR+ cohort, the median PFS by investigator was 9.6 months (95% CI 8.4–10.0) for T-DXd versus 4.2 months (95% CI 3.4–4.9) for TPC (hazard ratio 0.37; 95% CI 0.30–0.46) (Extended Data Fig. 3a)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-positive-pfs-hr",
+   "cohort": "mhrpos-db04-hr",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, hormone receptor-positive",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Chemotherapy of physician’s choice",
+   "estimate": 0.37,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.3,
+    "upper": 0.46
+   },
+   "subgroup": {
+    "definition": "Hormone receptor-positive",
+    "prespecified": true,
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "For the HR+ cohort, the median PFS by investigator was 9.6 months (95% CI 8.4–10.0) for T-DXd versus 4.2 months (95% CI 3.4–4.9) for TPC (hazard ratio 0.37; 95% CI 0.30–0.46) (Extended Data Fig. 3a)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-negative-os",
+   "cohort": "mtnbc-db04-hr-negative",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, hormone receptor-negative",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 17.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13.6,
+      "upper": 23
+     }
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "median": 8.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.6,
+      "upper": 20.4
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Hormone receptor-negative",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "In the HR− cohort, median OS was 17.1 months (95% CI 13.6–23.0) in the T-DXd arm and 8.3 months (95% CI 5.6–20.4) in the TPC arm (hazard ratio 0.58; 95% CI 0.31–1.08) (Fig. 2b)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-negative-pfs",
+   "cohort": "mtnbc-db04-hr-negative",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, hormone receptor-negative",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "median-time-to-event",
+   "unit": "months",
+   "timeOrigin": "randomization",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "median": 6.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 4.2,
+      "upper": 8.5
+     }
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "median": 2.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.4,
+      "upper": 4.2
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "Hormone receptor-negative",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "followUp": {
+    "statistic": "median",
+    "value": 32,
+    "unit": "months"
+   },
+   "analysis": "exploratory",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Median PFS by investigator in the HR− cohort was 6.3 months (95% CI, 4.2–8.5) for T-DXd versus 2.9 months (95% CI, 1.4–4.2) for TPC (hazard ratio 0.29; 95% CI 0.15–0.57) (Extended Data Fig. 3b)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "This updated OS analysis was performed after an extended median follow-up of 32.0 months (95% CI 31.0–32.8)."
+   }
+  },
+  {
+   "id": "p38-db-er-low-os",
+   "cohort": "p38-db-er-low-group",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, ER staining of 1% to 10%",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Chemotherapy of physician’s choice",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.2,
+    "upper": 0.79
+   },
+   "subgroup": {
+    "definition": "ER staining of 1% to 10%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Median OS was 24.0 months (95% CI 21.7–25.7) for T-DXd versus 18.9 months (95% CI 16.0–22.3) for TPC in the ER >10% subgroup (hazard ratio 0.72; 95% CI 0.56–0.93) and 22.3 months (95% CI 16.6–27.1) for T-DXd versus 10.2 months (95% CI 7.8–14.5) for TPC in the ER-low-positive subgroup (hazard ratio 0.40; 95% CI 0.20–0.79)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For the exploratory analysis of the ER expression subgroups, tumors were categorized as ER >10% or ER-low-positive (1%–10%) IHC staining as per ASCO/CAP guidelines2."
+   }
+  },
+  {
+   "id": "p38-db-er-low-pfs",
+   "cohort": "p38-db-er-low-group",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, ER staining of 1% to 10%",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Chemotherapy of physician’s choice",
+   "estimate": 0.27,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.14,
+    "upper": 0.52
+   },
+   "subgroup": {
+    "definition": "ER staining of 1% to 10%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "exploratory",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Median PFS was 9.6 months (95% CI 8.4–10.9) for T-DXd versus 4.3 months (95% CI 4.0–5.3) for TPC in the ER >10% subgroup (hazard ratio 0.37; 95% CI 0.29–0.47) and 8.3 months (95% CI 5.6–10.2) for T-DXd versus 2.3 months (95% CI 1.3–4.1) for TPC in the ER-low-positive subgroup (hazard ratio 0.27; 95% CI 0.14–0.52)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For the exploratory analysis of the ER expression subgroups, tumors were categorized as ER >10% or ER-low-positive (1%–10%) IHC staining as per ASCO/CAP guidelines2."
+   }
+  },
+  {
+   "id": "p38-db-er-high-os",
+   "cohort": "p38-db-er-high-group",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, ER staining above 10%",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Chemotherapy of physician’s choice",
+   "estimate": 0.72,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 0.93
+   },
+   "subgroup": {
+    "definition": "ER staining above 10%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Median OS was 24.0 months (95% CI 21.7–25.7) for T-DXd versus 18.9 months (95% CI 16.0–22.3) for TPC in the ER >10% subgroup (hazard ratio 0.72; 95% CI 0.56–0.93) and 22.3 months (95% CI 16.6–27.1) for T-DXd versus 10.2 months (95% CI 7.8–14.5) for TPC in the ER-low-positive subgroup (hazard ratio 0.40; 95% CI 0.20–0.79)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For the exploratory analysis of the ER expression subgroups, tumors were categorized as ER >10% or ER-low-positive (1%–10%) IHC staining as per ASCO/CAP guidelines2."
+   }
+  },
+  {
+   "id": "p38-db-er-high-pfs",
+   "cohort": "p38-db-er-high-group",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, ER staining above 10%",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Progression-free survival",
+   "endpointType": "clinical",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "timeOrigin": "randomization",
+   "group": "Trastuzumab deruxtecan",
+   "referenceGroup": "Chemotherapy of physician’s choice",
+   "estimate": 0.37,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.29,
+    "upper": 0.47
+   },
+   "subgroup": {
+    "definition": "ER staining above 10%",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization"
+   },
+   "analysis": "exploratory",
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Median PFS was 9.6 months (95% CI 8.4–10.9) for T-DXd versus 4.3 months (95% CI 4.0–5.3) for TPC in the ER >10% subgroup (hazard ratio 0.37; 95% CI 0.29–0.47) and 8.3 months (95% CI 5.6–10.2) for T-DXd versus 2.3 months (95% CI 1.3–4.1) for TPC in the ER-low-positive subgroup (hazard ratio 0.27; 95% CI 0.14–0.52)."
+   },
+   "context": {
+    "location": "Methods",
+    "text": "For the exploratory analysis of the ER expression subgroups, tumors were categorized as ER >10% or ER-low-positive (1%–10%) IHC staining as per ASCO/CAP guidelines2."
+   }
+  },
+  {
+   "id": "p38-db-severe",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 202,
+     "denominator": 371
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "numerator": 116,
+     "denominator": 172
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "text": "Grade ≥3 TEAEs | 202 (54.4) | 116 (67.4)",
+    "location": "Table 3, overall safety",
+    "tableHeader": "T-DXdn = 371 | TPCn = 172"
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-serious",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Serious adverse events",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 108,
+     "denominator": 371
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "numerator": 44,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "text": "Serious TEAEs | 108 (29.1) | 44 (25.6)",
+    "location": "Table 3, overall safety",
+    "tableHeader": "T-DXdn = 371 | TPCn = 172"
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-stop",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Adverse events leading to discontinuation",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 62,
+     "denominator": 371
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "numerator": 14,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "text": "TEAEs associated with dose discontinuation | 62 (16.7) | 14 (8.1)",
+    "location": "Table 3, overall safety",
+    "tableHeader": "T-DXdn = 371 | TPCn = 172"
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-pause",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Adverse events leading to treatment interruption",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 155,
+     "denominator": 371
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "numerator": 73,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "text": "TEAEs associated with dose interruption | 155 (41.8) | 73 (42.4)",
+    "location": "Table 3, overall safety",
+    "tableHeader": "T-DXdn = 371 | TPCn = 172"
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-reduce",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Adverse events leading to dose reduction",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 89,
+     "denominator": 371
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "numerator": 65,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "text": "TEAEs associated with dose reduction | 89 (24.0) | 65 (37.8)",
+    "location": "Table 3, overall safety",
+    "tableHeader": "T-DXdn = 371 | TPCn = 172"
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-fatal",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Adverse events associated with death",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 15,
+     "denominator": 371
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "numerator": 5,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "text": "TEAEs associated with death | 15 (4.0) | 5 (2.9)",
+    "location": "Table 3, overall safety",
+    "tableHeader": "T-DXdn = 371 | TPCn = 172"
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-neutro",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher drug-related neutropenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 14.6
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "percent": 42.4
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "The most common grade ≥3 drug-related TEAEs in the T-DXd arm were neutropenia (14.6%), anemia (10.8%), fatigue (9.7%) and leukopenia (7.0%), compared with neutropenia (42.4%), leukopenia (19.2%) and increased transaminases (13.4%) in the TPC arm."
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-leuko",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 3 or higher drug-related leukopenia",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "reported-percentage",
+   "assessment": "During treatment and safety follow-up",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "percent": 7
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "percent": 19.2
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "The most common grade ≥3 drug-related TEAEs in the T-DXd arm were neutropenia (14.6%), anemia (10.8%), fatigue (9.7%) and leukopenia (7.0%), compared with neutropenia (42.4%), leukopenia (19.2%) and increased transaminases (13.4%) in the TPC arm."
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-ild",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Adjudicated drug-related interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Through the updated safety cutoff",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 45,
+     "denominator": 371
+    },
+    {
+     "group": "Chemotherapy of physician’s choice",
+     "numerator": 1,
+     "denominator": 172
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Adjudicated drug-related ILD and/or pneumonitis was observed in 45 patients (12.1%) in the T-DXd arm; median time to onset of ILD was 129 days (range 26–710). Most events were lower grade, with 13 patients (3.5%) having a grade 1 event, 24 patients (6.5%) having a grade 2 event, 4 patients (1.1%) having a grade 3 event, 0 patients with a grade 4 event and 4 patients (1.1%) having a grade 5 event. One of the adjudicated drug-related grade 5 events in the updated analysis was a grade 3 event at the time of the primary analysis. In the TPC arm, adjudicated drug-related ILD and/or pneumonitis was reported in one patient (0.6%; grade 1) who received eribulin; time to onset of ILD was 60 days."
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  },
+  {
+   "id": "p38-db-ild-fatal",
+   "cohort": "p38-db-safety",
+   "population": "DESTINY-Breast04, previously treated HER2-low advanced breast cancer, patients receiving at least one dose",
+   "groupBasis": "assigned-treatment",
+   "endpoint": "Grade 5 adjudicated drug-related interstitial lung disease or pneumonitis",
+   "endpointType": "safety",
+   "analysisSet": "safety",
+   "kind": "observed-proportion",
+   "assessment": "Through the updated safety cutoff",
+   "groups": [
+    {
+     "group": "Trastuzumab deruxtecan",
+     "numerator": 4,
+     "denominator": 371
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 5,
+    "maximum": 5
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12705423/",
+    "location": "Results",
+    "text": "Adjudicated drug-related ILD and/or pneumonitis was observed in 45 patients (12.1%) in the T-DXd arm; median time to onset of ILD was 129 days (range 26–710). Most events were lower grade, with 13 patients (3.5%) having a grade 1 event, 24 patients (6.5%) having a grade 2 event, 4 patients (1.1%) having a grade 3 event, 0 patients with a grade 4 event and 4 patients (1.1%) having a grade 5 event. One of the adjudicated drug-related grade 5 events in the updated analysis was a grade 3 event at the time of the primary analysis."
+   },
+   "context": {
+    "location": "Table 3, safety analysis set",
+    "text": "T-DXdn = 371 | TPCn = 172"
+   }
+  }
+ ]
+}

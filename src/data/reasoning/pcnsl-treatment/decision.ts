@@ -85,13 +85,16 @@ export const decisions: DecisionModelInput[] = [{
         reason("precis-pfs", "Both arms met their individual disease control targets."),
         reason("precis-cognition", "Fewer people had a decline in thinking skills after transplant."),
       ],
-      argumentsAgainst: [precisSurvival],
+      argumentsAgainst: [precisSurvival, reason("precis-deaths", "Five of 44 people given the transplant died of its side effects.")],
     },
     {
       id: "pcnsl-precis-wbrt", label: "Whole-brain radiotherapy at the dose used in PRECIS",
       appliesTo: s.responding(s.precis), intervention: arms.precis.comparator, conflictsWith: ["pcnsl-precis-asct"],
       argumentsFor: [reason("precis-pfs", "Radiation met the trial’s disease control target.")],
-      argumentsAgainst: [precisSurvival, reason("precis-cognition", "Long-term decline in thinking skills was more frequent after radiation.")],
+      argumentsAgainst: [
+        precisSurvival, reason("precis-cognition", "Long-term decline in thinking skills was more frequent after radiation."),
+        reason("precis-deaths", "Four of 53 people given radiotherapy died of treatment side effects."),
+      ],
     },
     {
       id: "pcnsl-alliance-asct", label: "Carmustine and thiotepa with transplant in the Alliance study",

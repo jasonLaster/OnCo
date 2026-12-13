@@ -1,7 +1,7 @@
 import type { ClaimInput } from "@/lib/reasoning/argument";
 import type { InterventionItem } from "@/lib/reasoning/intervention";
 import type { Situation } from "@/lib/reasoning/situation";
-import { art, bindings, pld } from "./bindings";
+import { art, arms, bindings, pld } from "./bindings";
 import { ksId } from "./cohorts";
 import * as s from "./situations";
 
@@ -21,6 +21,7 @@ const single = (id: string, statement: string) => claim("rate", "single-arm", id
 const safety = (id: string, statement: string) => claim("safety", "rate-description", id, statement);
 
 const pubmed = (pmid: string) => `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`;
+const daunoxomeNotice = "https://www.federalregister.gov/documents/2021/11/01/2021-23729/allergan-sales-llc-et-al-withdrawal-of-approval-of-18-new-drug-applications";
 const dailymed = (setid: string) => `https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=${setid}`;
 
 const guidelineText = {
@@ -144,8 +145,11 @@ export const claims: ClaimInput[] = [
     ["should not be given to patients with AIDS-related Kaposi’s sarcoma if the baseline neutrophil count is less than 1000 cells/mm 3"],
     "The paclitaxel label says not to give it in AIDS-related Kaposi sarcoma if the neutrophil count is below 1000 before treatment."),
   fromLabel("practice", "us-pomalidomide-indication", s.ks, ["pomalidomide"], "2b25ef01-5c9e-11e1-b86c-0800200c9a66", "POMALYST",
-    ["Adult patients with AIDS-related Kaposi sarcoma (KS) after failure of highly active antiretroviral therapy (HAART)."],
-    "The US label includes pomalidomide for AIDS-related Kaposi sarcoma after antiretroviral therapy has failed, and for adults without HIV on an accelerated basis."),
+    [
+      "Adult patients with AIDS-related Kaposi sarcoma (KS) after failure of highly active antiretroviral therapy (HAART).",
+      "Kaposi sarcoma (KS) in adult patients who are HIV-negative. This indication is approved under accelerated approval based on overall response rate",
+    ],
+    "The US label includes pomalidomide for adults with AIDS-related Kaposi sarcoma after antiretroviral therapy has failed. For adults without HIV the approval is accelerated, based on how often tumours shrank."),
   fromLabel("safety", "pomalidomide-pregnancy", s.ks, ["pomalidomide"], "2b25ef01-5c9e-11e1-b86c-0800200c9a66", "POMALYST",
     ["POMALYST is contraindicated in pregnancy."],
     "Pomalidomide must not be taken in pregnancy."),
@@ -164,6 +168,26 @@ export const claims: ClaimInput[] = [
   fromLabel("safety", "nivolumab-transplant", s.ks, ["nivolumab"], "f570b9c4-6846-4de2-abfa-4d0a4ae4e394", "OPDIVO",
     ["solid organ transplant rejection, other transplant (including corneal graft) rejection"],
     "The nivolumab label lists rejection of a transplanted organ or graft among its adverse reactions."),
+
+  {
+    id: ksId("gill-neutropenia"), kind: "safety", situation: s.hivT1, intervention: arms.gill.intervention, comparator: arms.gill.comparator,
+    outcome: { endpoint: "adverse-event" },
+    statement: "More people had very low infection-fighting white cell counts (grade 4 neutropenia) on liposomal daunorubicin than on the three-drug mix.",
+    evidence: [{ direction: "supports", inference: "rate-description", quote: {
+      label: "Gill and colleagues, liposomal daunorubicin against ABV", url: pubmed("8708728"), checkedOn,
+      text: "DaunoXome patients experienced more grade 4 neutropenia (P = .021).",
+    } }],
+  },
+  {
+    id: ksId("daunoxome-us-withdrawn"), kind: "practice", situation: s.hiv, intervention: arms.gill.intervention,
+    statement: "FDA withdrew its approval of DaunoXome, the liposomal daunorubicin used in the trial, from 1 December 2021. The company had said it was no longer marketed and asked for this. The notice covers the United States.",
+    evidence: [
+      "DaunoXome (daunorubicin citrate liposome injection), EQ 2 mg base/mL",
+      "The applicants notified the Agency in writing that the drug products were no longer marketed and requested that the approval of the applications be withdrawn.",
+      "Approval is withdrawn as of December 1, 2021.",
+    ].map(text => ({ direction: "supports" as const, inference: "regulatory" as const,
+      quote: { label: "FDA, Federal Register notice 2021-23729, withdrawal of approval", url: daunoxomeNotice, checkedOn, text } })),
+  },
 
   noTransplantRct,
   noImmunotherapyRct,

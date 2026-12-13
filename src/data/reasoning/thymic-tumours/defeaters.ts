@@ -7,6 +7,11 @@ function open(claim: string, issue: string, statement: string, basis: Defeater["
   return { id: claim + "-" + issue, kind, status: "open", target: { claim }, statement, basis };
 }
 
+/** A side effect quoted in words has no result row of its own; its study's response row carries the design. */
+const sameStudyRow: Partial<Record<string, string>> = {
+  [tet("cap-toxicity")]: tet("cap-response"), [tet("octreotide-toxicity")]: tet("octreotide-cr"),
+};
+
 export const defeaters: Defeater[] = [
   // Two distinct limitations. Without a control, selection and the natural course of disease can bias
   // attribution to the drug. Even a reliably measured response does not establish longer survival.
@@ -14,7 +19,7 @@ export const defeaters: Defeater[] = [
     open(c.id, "no-control", c.kind === "safety"
       ? "There was no control group. The study cannot measure how much the drug changed this risk."
       : "There was no control group. Who entered the study and how the disease would have behaved anyway can affect the result.",
-    { result: c.id }, "undermining")),
+    { result: sameStudyRow[c.id] ?? c.id }, "undermining")),
   ...claims.filter(c => c.kind === "rate").map(c =>
     open(c.id, "surrogate", c.outcome?.endpoint === "progression-free-survival"
       ? "Time without progression does not establish an overall survival benefit."

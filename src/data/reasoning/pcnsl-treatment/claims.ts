@@ -57,6 +57,7 @@ export const claims: ClaimInput[] = [
   claim("precis-pfs", "Two-year progression-free survival was 87% in the transplant arm and 63% in the radiation arm. The trial assessed each arm separately.", true),
   claim("precis-os", "Among those receiving consolidation, eight-year survival was 69% with transplant and 65% with radiation. The difference was not significant.", true),
   claim("precis-cognition", "Thinking skills declined in 64% after whole-brain radiotherapy and 13% after transplant."),
+  claim("precis-deaths", "Treatment side effects caused the death of 5 of 44 people treated with the transplant plan and 4 of 53 treated with whole-brain radiotherapy."),
   claim("alliance-pfs", "From assignment before induction, two-year progression-free survival was 73% with planned transplant and 51% with planned etoposide and cytarabine."),
   claim("alliance-landmark", "Among people who completed consolidation, two-year progression-free survival from its start was 86% with transplant and 71% without it. The difference was not significant.", true),
   claim("rtog-pfs", "Two-year progression-free survival was 78.7% with low-dose radiation and 54% without it."),

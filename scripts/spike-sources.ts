@@ -31,6 +31,7 @@ import gtnTreatmentPapers from "../src/data/spikes/gtn-treatment-papers";
 import salivaryGlandPapers from "../src/data/spikes/salivary-gland-papers";
 import nmibcPapers from "../src/data/spikes/nmibc-papers";
 import cupPapers from "../src/data/spikes/cup-papers";
+import neuroblastomaPapers from "../src/data/spikes/neuroblastoma-papers";
 import penileCancerPapers from "../src/data/spikes/penile-cancer-papers";
 import vulvarCancerPapers from "../src/data/spikes/vulvar-cancer-papers";
 import type { Spike } from "../src/data/spikes";
@@ -216,6 +217,7 @@ export const SPIKE_FILES: Record<string, Spike> = {
   "salivary-gland-papers": salivaryGlandPapers,
   "nmibc-papers": nmibcPapers,
   "cup-papers": cupPapers,
+  "neuroblastoma-papers": neuroblastomaPapers,
   "penile-cancer-papers": penileCancerPapers,
   "vulvar-cancer-papers": vulvarCancerPapers,
   "hcc-papers": hccPapers,

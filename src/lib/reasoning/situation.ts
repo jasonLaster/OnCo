@@ -735,6 +735,10 @@ export const DIMENSIONS = {
   cupCourse: ["first", "controlled", "progression", "progression-no-alternative", "prior-no-alternative", "no-alternative", "unfit", "other"],
   cupChemotherapy: ["yes", "no"],
   cupMarker: ["msi", "tmb-high", "tmb-study", "ntrk", "ret", "braf", "her2", "protocol", "other"],
+  // Use the paediatric team's risk assessment. A relapse supersedes the original treatment phase.
+  nblSetting: ["infant", "local", "intermediate", "high", "relapse", "other"],
+  nblPhase: ["induction", "consolidation", "immunotherapy", "after-antibody", "other"],
+  nblPostAntibodyResponse: ["partial-or-better", "less"],
 
   // Salivary carcinoma. Local pathology, metastatic histology and tempo come from the team.
   // Keep AR and HER2 independent so that a dual-positive tumour can surface both discussions.
@@ -1209,6 +1213,9 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   cupCourse: { cancers: ["cancer-of-unknown-primary"] },
   cupChemotherapy: { cancers: ["cancer-of-unknown-primary"] },
   cupMarker: { cancers: ["cancer-of-unknown-primary"] },
+  nblSetting: { cancers: ["neuroblastoma"] },
+  nblPhase: { cancers: ["neuroblastoma"] },
+  nblPostAntibodyResponse: { cancers: ["neuroblastoma"] },
   salivarySetting: { cancers: ["salivary-gland"] },
   salivaryAr: { cancers: ["salivary-gland"] },
   salivaryHer2: { cancers: ["salivary-gland"] },

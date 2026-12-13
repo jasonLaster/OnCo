@@ -36,6 +36,7 @@ import gtnTreatmentPapers from "./gtn-treatment-papers";
 import salivaryGlandPapers from "./salivary-gland-papers";
 import nmibcPapers from "./nmibc-papers";
 import cupPapers from "./cup-papers";
+import neuroblastomaPapers from "./neuroblastoma-papers";
 import penileCancerPapers from "./penile-cancer-papers";
 import vulvarCancerPapers from "./vulvar-cancer-papers";
 import type { CancerInput, EntityInput } from "@/lib/schema";
@@ -196,6 +197,7 @@ const spikes: Spike[] = [nsclc, prostate, pancreatic, pancreaticCore, pancreatic
   salivaryGlandPapers,
   nmibcPapers,
   cupPapers,
+  neuroblastomaPapers,
 ];
 
 /**

@@ -1,0 +1,345 @@
+{
+  "22964741": [
+    {
+      "id": "nbl-observation",
+      "cohort": "nbl-observed",
+      "population": "Young infants with a small isolated adrenal mass whose families chose observation",
+      "endpoint": "Surgery after initial observation",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Surgery during or after protocol observation",
+      "groups": [
+        {
+          "group": "Initial observation",
+          "numerator": 16,
+          "denominator": 83
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5665168/",
+        "location": "Abstract, Results",
+        "text": "87 eligible patients were enrolled, 83 elected observation and 4 chose immediate surgery. 16 observation patients ultimately had surgery"
+      }
+    }
+  ],
+  "22529259": [
+    {
+      "id": "nbl-surgery",
+      "cohort": "nbl-p9641",
+      "population": "All eligible children with low-risk neuroblastoma in P9641, including those needing chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 5,
+        "unit": "years"
+      },
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Surgery with selective chemotherapy",
+          "percent": 97
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22529259/",
+        "text": "For all 915 eligible patients, 5-year event-free survival (EFS) and OS were 89% ± 1% and 97% ± 1%, respectively."
+      }
+    }
+  ],
+  "31386611": [
+    {
+      "id": "nbl-intermediate",
+      "cohort": "nbl-anbl0531",
+      "population": "Evaluable children with intermediate-risk neuroblastoma without MYCN amplification",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "analysis": "primary",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "diagnosis",
+      "groups": [
+        {
+          "group": "Response- and biology-based therapy",
+          "percent": 94.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 92.7,
+            "upper": 97.2
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31386611/",
+        "text": "The 3-year event-free survival and OS rates were 83.2% (95% CI, 79.4% to 87.0%) and 94.9% (95% CI, 92.7% to 97.2%), respectively."
+      }
+    }
+  ],
+  "31454045": [
+    {
+      "id": "nbl-tandem",
+      "cohort": "nbl-randomised",
+      "population": "Children and young people with high-risk disease randomised before consolidation",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "context": {
+        "location": "Results",
+        "text": "For the 355 randomized patients, the 3-year EFS from the time of randomization was 54.9% (95% CI, 49.7%-60.1%)."
+      },
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "log-rank"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Tandem transplant",
+          "percent": 61.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54.3,
+            "upper": 68.9
+          }
+        },
+        {
+          "group": "Single transplant",
+          "percent": 48.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 41,
+            "upper": 55.7
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/31454045/",
+        "text": "Three-year EFS from the time of randomization was 61.6% (95% CI, 54.3%-68.9%) in the tandem transplant group and 48.4% (95% CI, 41.0%-55.7%) in the single transplant group (1-sided log-rank P=.006)."
+      }
+    },
+    {
+      "id": "nbl-tandem-os",
+      "cohort": "nbl-randomised",
+      "population": "Children and young people with high-risk disease randomised before consolidation",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "post-hoc",
+      "hypothesisTest": {
+        "pValue": 0.25,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "log-rank"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Tandem transplant",
+          "percent": 74.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 67.5,
+            "upper": 80.7
+          }
+        },
+        {
+          "group": "Single transplant",
+          "percent": 69.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62.3,
+            "upper": 75.9
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6714031/",
+        "location": "Results",
+        "text": "For the 355 randomized patients, 3-year OS from the time of randomization was 71.6% (95% CI, 66.8%-76.3%). Three-year OS was not significantly different for patients in the tandem transplant group (74.1% [95% CI, 67.5%-80.7%]) compared with the single transplant group (69.1% [95% CI, 62.3% to 75.9%]) (P = .25; Figure 2B)."
+      }
+    }
+  ],
+  "20879881": [
+    {
+      "id": "nbl-antibody",
+      "cohort": "nbl-anbl0032",
+      "population": "High-risk responders after induction, autologous transplant and radiation",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Anti-GD2 antibody with GM-CSF, interleukin-2 and isotretinoin",
+          "percent": 66
+        },
+        {
+          "group": "Isotretinoin alone",
+          "percent": 46
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086629/",
+        "location": "Results",
+        "text": "The 2-year estimate for event-free survival was 66±5% in the immunotherapy group and 46±5% in the standard-therapy group (P = 0.01) (Fig. 2A)."
+      }
+    },
+    {
+      "id": "nbl-pain",
+      "cohort": "nbl-antibody-safety",
+      "population": "Immunotherapy recipients evaluable for toxicity, including nonrandomly assigned patients",
+      "endpoint": "Grade 3 or 4 pain",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During immunotherapy",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Anti-GD2 antibody with GM-CSF, interleukin-2 and isotretinoin",
+          "percent": 52
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3086629/",
+        "location": "Results, Toxic effects",
+        "text": "Pain of grade 3 or 4 was observed in 52% of patients (during 25% of 598 cycles of immunotherapy)."
+      }
+    }
+  ],
+  "38917371": [
+    {
+      "id": "nbl-dfmo",
+      "cohort": "nbl-matched",
+      "population": "Matched patients with high-risk neuroblastoma in remission after immunotherapy",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "kind": "relative-effect",
+      "timeOrigin": "post-treatment",
+      "analysis": "primary",
+      "measure": "hazard-ratio",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.85
+      },
+      "group": "Eflornithine",
+      "referenceGroup": "External controls from ANBL0032",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/38917371/",
+        "text": "In the protocol-specified primary analysis, the event-free survival hazard ratio (HR) was 0.48 (95% CI, 0.27 to 0.85) and overall survival HR was 0.32 (95% CI, 0.15 to 0.70)."
+      },
+      "comparisonContext": {
+        "comparatorKind": "external",
+        "adjustment": {
+          "status": "matched",
+          "method": "Propensity score matching"
+        }
+      }
+    }
+  ],
+  "32343642": [
+    {
+      "id": "nbl-relapse",
+      "cohort": "nbl-expanded",
+      "population": "First relapse or first refractory disease, randomised and expansion cohorts combined",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "International Neuroblastoma Response Criteria",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "groups": [
+        {
+          "group": "Irinotecan, temozolomide, dinutuximab and GM-CSF",
+          "numerator": 22,
+          "denominator": 53,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 28.2,
+            "upper": 54.8
+          }
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32343642/",
+        "text": "Objective responses were seen in 22 (41.5%) of 53 patients overall (95% CI, 28.2% to 54.8%); stable disease was also observed in 22 of 53."
+      }
+    },
+    {
+      "id": "nbl-relapse-pain",
+      "cohort": "nbl-relapse-safety",
+      "population": "Treated participants in the combined dinutuximab groups",
+      "endpoint": "Grade 3 or higher pain",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During chemoimmunotherapy",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Irinotecan, temozolomide, dinutuximab and GM-CSF",
+          "numerator": 15,
+          "denominator": 51
+        }
+      ],
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/32343642/",
+        "text": "Common grade ≥ 3 toxicities were fever/infection (18 [35.3%] of 51), neutropenia (17 [33.3%] of 51), pain (15 [29.4%] of 51), and diarrhea (10 [19.6%] of 51)."
+      }
+    }
+  ]
+}

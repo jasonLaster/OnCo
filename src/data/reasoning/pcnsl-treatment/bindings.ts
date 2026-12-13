@@ -50,7 +50,7 @@ export const bindings = [
   ...bind("german", "overall-survival", "g-os", "g-final-os"),
   ...bind("precis", "progression-free-survival", "precis-pfs"),
   ...bind("precis", "overall-survival", "precis-os"),
-  ...bind("precis", "adverse-event", "precis-cognition"),
+  ...bind("precis", "adverse-event", "precis-cognition", "precis-deaths"),
   ...bind("alliance", "progression-free-survival", "alliance-pfs", "alliance-landmark"),
   ...bind("rtog", "progression-free-survival", "rtog-pfs"),
   ...bind("rtog", "overall-survival", "rtog-os"),

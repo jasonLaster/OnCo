@@ -69,7 +69,10 @@ export const decisions: DecisionModelInput[] = [{
         reason("gill-orr", "Responses similar to a three-drug mix."),
         reason("gill-os", "Survival not significantly different from the three-drug mix."),
       ],
-      argumentsAgainst: [],
+      argumentsAgainst: [
+        reason("gill-neutropenia", "More very low white cell counts than with the three-drug mix."),
+        reason("daunoxome-us-withdrawn", "The product tested, DaunoXome, has had no US approval since December 2021."),
+      ],
     },
     {
       id: ksId("art-bleomycin-vincristine"), label: "HIV treatment with bleomycin and vincristine",
@@ -92,11 +95,10 @@ export const decisions: DecisionModelInput[] = [{
       id: ksId("pomalidomide"), label: "Pomalidomide, an oral immune-acting drug",
       appliesTo: s.pomalidomideFor, intervention: ["pomalidomide"], uncertainties: [noImmunotherapyRct.id],
       argumentsFor: [
-        reason("pom-orr", "Most people responded in a single-group trial."),
-        reason("pom-orr-hiv", "Responses in people with HIV."),
-        reason("pom-orr-hivneg", "Responses in people without HIV."),
+        // One argument for one sentence: the HIV and non-HIV counts come from the same lines of the abstract.
+        reason("pom-orr", "Most people responded, with and without HIV, in a small trial with no comparison group."),
         reason("pom-pfs", "A median of months without progression."),
-        reason("us-pomalidomide-indication", "On the United States label for this cancer."),
+        reason("us-pomalidomide-indication", "On the US label, with accelerated approval for people without HIV."),
       ],
       argumentsAgainst: [
         reason("pom-neutropenia", "Low white cell counts are common."),

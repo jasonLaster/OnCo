@@ -400,6 +400,36 @@
           "percent": 64
         }
       ]
+    },
+    {
+      "id": "pcnsl-precis-deaths",
+      "cohort": "pcnsl-precis-treated",
+      "endpoint": "Treatment-related deaths",
+      "population": "PRECIS, participants who received consolidation",
+      "source": {
+        "section": "abstract",
+        "text": "Five and four patients died of ASCT and WBRT-related toxicities, respectively."
+      },
+      "context": {
+        "location": "Abstract, patients treated",
+        "text": "Fifty-three and 44 patients received induction chemotherapy followed by WBRT or ASCT, respectively."
+      },
+      "groupBasis": "received-treatment",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "During long-term follow-up",
+      "groups": [
+        {
+          "group": "Autologous transplant",
+          "numerator": 5,
+          "denominator": 44
+        },
+        {
+          "group": "Whole-brain radiotherapy",
+          "numerator": 4,
+          "denominator": 53
+        }
+      ]
     }
   ],
   "38598710": [

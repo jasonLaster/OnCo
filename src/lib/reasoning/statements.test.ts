@@ -403,7 +403,7 @@ describe("probe 10: the regulatory chain", () => {
   it("replays 2026-09-24 against 2026-12-12: label revisions and the post-platinum withdrawal", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
-      "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
+      "fda-vinorelbine-label-2026-09-28", "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
       "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-matulane-label-2026-10-09", "fda-busulfex-label-2026-10-14", "fda-keytruda-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
       "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
@@ -412,11 +412,11 @@ describe("probe 10: the regulatory chain", () => {
       "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
     ];
     expect(replay.transitions.map(t => t.recordId)).toEqual(revised);
-    expect(replay.transitions[1]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });
-    expect(replay.transitions[0]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-09-30", to: "active-label" });
+    expect(replay.transitions[2]).toMatchObject({ kind: "withdrawn", certainty: "certain", precision: "day", date: "2026-09-30", to: "withdrawn" });
+    expect(replay.transitions[1]).toMatchObject({ kind: "published", certainty: "certain", precision: "day", date: "2026-09-30", to: "active-label" });
     expect(replay.affectedClaims).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedClaims))].sort());
     expect(replay.affectedToolCards).toEqual([...new Set(revised.flatMap(id => byId.get(id)!.affectedToolCards))].sort());
-    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[1] ? "withdrawn" : recordId === "nice-htg786-2026-11-12" ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
+    expect(replay.statusChanges).toEqual(revised.map(recordId => ({ recordId, asOf: "not-recorded", current: recordId === revised[2] ? "withdrawn" : recordId === "nice-htg786-2026-11-12" ? "optimized" : "active-label" })).sort((a, b) => a.recordId.localeCompare(b.recordId)));
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
@@ -429,7 +429,7 @@ describe("probe 10: the regulatory chain", () => {
     expect(us.status).toBe("active-label");
     expect(derivedImpact(registry, paxene)).toMatchObject({ claims: ["ks-reg-eu-paxene-withdrawn"], cards: [] });
     expect(derivedImpact(registry, us)).toMatchObject({
-      claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel", "tet-reg-us-paclitaxel"],
+      claims: ["ks-paclitaxel-neutrophil", "ks-reg-us-paclitaxel", "tet-reg-us-paclitaxel", "vul-reg-us-paclitaxel"],
       cards: ["kaposi-sarcoma-decision#ks-art-paclitaxel"],
     });
   });
@@ -449,6 +449,26 @@ describe("probe 10: the regulatory chain", () => {
     for (const region of ["us", "eu"]) {
       const warning = registry.claimsById.get(`tet-reg-${region}-pembrolizumab-immune`)!;
       expect(warning.evidence.some(e => /myocarditis.*myasthenia gravis/i.test(e.quote?.text ?? ""))).toBe(true);
+    }
+  });
+
+  it("keeps vulvar label scope off the decision cards: tumour-agnostic approvals apart from off-label drugs", () => {
+    const vulvar = (id: string) => derivedImpact(registry, byId.get(id)!).claims.filter(c => c.startsWith("vul-"));
+    const sources = [
+      ["fda-cisplatin-label-2026-06-24", ["us-cisplatin"]],
+      ["fda-fluorouracil-label-2026-06-09", ["us-fluorouracil"]],
+      ["fda-gemcitabine-label-2024-10-14", ["us-gemcitabine"]],
+      ["fda-vinorelbine-label-2026-09-28", ["us-vinorelbine"]],
+      ["fda-paclitaxel-label-2026-09-09", ["us-paclitaxel"]],
+      ["fda-carboplatin-label-2024-08-21", ["us-carboplatin"]],
+      ["fda-opdivo-label-2026-08-12", ["us-nivolumab"]],
+      ["fda-keytruda-label-2026-10-16", ["us-pembrolizumab-msi-h", "us-pembrolizumab-tmb-h", "us-pembrolizumab-tmb-h-data"]],
+      ["ema-keytruda-epar", ["eu-pembrolizumab-msi-h"]],
+      ["nice-ta914-2023-09-20", ["nice-pembrolizumab-msi-h"]],
+    ] as const;
+    for (const [id, claims] of sources) {
+      expect(vulvar(id), id).toEqual(claims.map(c => "vul-reg-" + c));
+      expect(derivedImpact(registry, byId.get(id)!).cards.some(c => c.startsWith("vulvar-cancer-decision#")), id).toBe(false);
     }
   });
 

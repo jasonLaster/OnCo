@@ -20,23 +20,24 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: tet("cap"), label: "CAP for advanced thymoma (cisplatin, doxorubicin and cyclophosphamide)",
       appliesTo: s.firstT, intervention: arms.cap,
-      argumentsFor: [reason("cap-response", "Half responded in a small study that included one person with carcinoma.")],
+      argumentsFor: [reason("cap-response", "Half responded in a small study with no comparison group, which included one person with carcinoma.")],
+      argumentsAgainst: [reason("cap-toxicity", "Lowers blood counts. The study called this mild, and one person had a fever with low white cells.")],
     },
     {
       id: tet("adoc"), label: "ADOC for invasive thymoma (cisplatin, doxorubicin, vincristine and cyclophosphamide)",
       appliesTo: s.firstT, intervention: arms.adoc,
-      argumentsFor: [reason("adoc-response", "An older series reported frequent responses. It cannot tell us whether vincristine added benefit.")],
+      argumentsFor: [reason("adoc-response", "An older series with no comparison group reported frequent responses. It cannot tell us whether vincristine added benefit.")],
     },
     {
       id: tet("doublet-t"), label: "Carboplatin and paclitaxel for thymoma",
       appliesTo: s.firstT, intervention: arms.doublet,
-      argumentsFor: [reason("lemma-t-response", "Some tumours shrank. The researchers excluded B3 thymoma from this group.")],
+      argumentsFor: [reason("lemma-t-response", "Some tumours shrank in a study with no comparison group. The researchers excluded B3 thymoma from this group.")],
       argumentsAgainst: [neutropenia],
     },
     {
       id: tet("doublet-c"), label: "Carboplatin and paclitaxel for thymic carcinoma",
       appliesTo: s.firstC, intervention: arms.doublet,
-      argumentsFor: [reason("lemma-c-response", "Some tumours shrank. The study counted B3 thymoma with carcinoma, limiting how precisely this describes carcinoma alone.")],
+      argumentsFor: [reason("lemma-c-response", "Some tumours shrank in a study with no comparison group. It counted B3 thymoma with carcinoma, so this does not describe carcinoma alone.")],
       argumentsAgainst: [neutropenia],
     },
     {
@@ -48,13 +49,13 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: tet("sunitinib-c"), label: "Sunitinib for thymic carcinoma after platinum",
       appliesTo: s.laterC, intervention: arms.sunitinib,
-      argumentsFor: [reason("thomas-c-response", "About a quarter of those assessed had a partial response.")],
+      argumentsFor: [reason("thomas-c-response", "About a quarter of those assessed had a partial response. There was no comparison group.")],
       argumentsAgainst: [heart],
     },
     {
       id: tet("sunitinib-t"), label: "Limited activity of sunitinib in thymoma",
       appliesTo: s.laterT, intervention: arms.sunitinib,
-      argumentsAgainst: [reason("thomas-t-response", "Only one person responded. The researchers closed this group early."), heart],
+      argumentsAgainst: [reason("thomas-t-response", "Only one person responded in a study with no comparison group. The researchers closed this group early."), heart],
     },
     {
       id: tet("everolimus-t"), label: "Everolimus for thymoma after cisplatin",
@@ -71,14 +72,15 @@ export const decisions: DecisionModelInput[] = [{
     {
       id: tet("octreotide"), label: "Octreotide with possible addition of prednisone for scan-positive thymoma",
       appliesTo: s.scanPositive, intervention: arms.octreotide,
-      argumentsFor: [reason("octreotide-cr", "Only people with pure thymoma responded. The study cannot separate the contribution of prednisone.")],
+      argumentsFor: [reason("octreotide-cr", "Only people with pure thymoma responded. There was no comparison group, so the part played by prednisone is unclear.")],
+      argumentsAgainst: [reason("octreotide-toxicity", "Adding prednisone came with more side effects.")],
     },
     {
       id: tet("pembrolizumab"), label: "Pembrolizumab for thymic carcinoma after platinum",
       appliesTo: { ...s.laterC, thymicCheckpointHistory: ["neither"] }, intervention: arms.pembrolizumab,
       argumentsFor: [
-        reason("giaccone-response", "Some carcinomas shrank in a trial that excluded people with autoimmune disease."),
-        reason("cho-c-response", "A separate study also found partial responses."),
+        reason("giaccone-response", "Some carcinomas shrank in a trial with no comparison group that excluded people with autoimmune disease."),
+        reason("cho-c-response", "A separate study, also with no comparison group, found partial responses."),
       ],
       argumentsAgainst: [
         reason("giaccone-immune", "Severe autoimmune reactions occurred even with these exclusions."),

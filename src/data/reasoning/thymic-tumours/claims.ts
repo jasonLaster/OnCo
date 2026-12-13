@@ -23,6 +23,16 @@ function claim(id: string, statement: string): ClaimInput {
   };
 }
 
+/** A side effect the trial report states in words. The situation and regimen are those of the same study's response row. */
+function report(id: string, arm: "cap" | "octreotide", statement: string, pmid: string, label: string, text: string): ClaimInput {
+  const binding = bindings.find(b => b.result === tet(arm === "cap" ? "cap-response" : "octreotide-cr"))!;
+  return {
+    id: tet(id), kind: "safety", situation: binding.population, intervention: arms[arm], statement, outcome: { endpoint: "adverse-event" },
+    evidence: [{ direction: "supports", inference: "rate-description",
+      quote: { label, checkedOn, url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`, text } }],
+  };
+}
+
 export const claims: ClaimInput[] = [
   claim("cap-response", "With CAP, 50% responded in a group made up mostly of people with thymoma."),
   claim("adoc-response", "In an older series of invasive thymoma, 91.8% had a clinical response to ADOC."),
@@ -44,6 +54,10 @@ export const claims: ClaimInput[] = [
   claim("zucali-c-pfs", "After cisplatin, median time without progression on everolimus was 5.6 months in thymic carcinoma."),
   claim("zucali-pneumonitis", "Three people died of pneumonitis, an inflammation of the lungs, during the everolimus study."),
   claim("octreotide-cr", "Among people with a positive octreotide scan, 5.3% had a complete response. All responses were in pure thymoma."),
+  report("cap-toxicity", "cap", "In the CAP study the side effects were mainly on blood counts. The authors called them mild, and one person had a fever with low white cells.",
+    "8201378", "Loehrer and colleagues, CAP intergroup trial", "Toxicity, which was primarily hematologic, was mild, with only one patient developing a fever associated with neutropenia."),
+  report("octreotide-toxicity", "octreotide", "In the octreotide study, adding prednisone raised the response rate but came with more side effects.",
+    "14722038", "Loehrer and colleagues, octreotide with or without prednisone", "Prednisone improves the overall response rate but is associated with increased toxicity."),
   claim("port-os", "After complete removal of thymoma, estimated survival at 10 years was 86% with radiotherapy and 79% with surgery alone. The registry cannot tell us why."),
   {
     id: tet("immune-overlap"), kind: "safety", situation: laterT, intervention: arms.pembrolizumab,

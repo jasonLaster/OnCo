@@ -25,6 +25,7 @@ import { pool194 } from "./ingestion-backfill-pool194-rcc-2026-12"; ingestionPoo
 import { pool195 } from "./ingestion-backfill-pool195-nsclc-2026-12"; ingestionPools.push(pool195);
 import { pool196 } from "./ingestion-backfill-pool196-cll-prostate-2026-12"; ingestionPools.push(pool196);
 import { pool197 } from "./ingestion-backfill-pool197-mcrc-2026-12"; ingestionPools.push(pool197);
+import { pool198 } from "./ingestion-backfill-pool198-lung-2026-12"; ingestionPools.push(pool198);
 import { pool199 } from "./ingestion-backfill-pool199-prostate-2026-12"; ingestionPools.push(pool199);
 import { pool200 } from "./ingestion-backfill-pool200-breast-2026-12"; ingestionPools.push(pool200);
 import { pool201 } from "./ingestion-backfill-pool201-lung-2026-12"; ingestionPools.push(pool201);

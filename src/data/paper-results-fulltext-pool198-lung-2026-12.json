@@ -1,0 +1,1273 @@
+{
+  "29773717": [
+    {
+      "id": "p198-su-orr",
+      "cohort": "p198-su",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response by co-mutation",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Confirmed or unconfirmed complete or partial response by RECIST",
+      "groups": [
+        {
+          "group": "STK11 alteration, including triple mutants",
+          "percent": 7.4
+        },
+        {
+          "group": "TP53 alteration with intact STK11",
+          "percent": 35.7
+        },
+        {
+          "group": "Intact STK11 and TP53",
+          "percent": 28.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Fisher’s exact test across all three groups"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "The objective response rates to PD-1 inhibition in KL, KP and K-only groups were significantly different (P<0.001, Fisher’s exact test) (Figure 1A and Figure 1C). KL tumors were mostly resistant to PD-1 axis blockade (ORR 7.4% overall), with consistently low response rates seen in each of the three independent datasets (MDACC: 9.1%, MSKCC: 9.1%, DFCI/MGH: 4.8%). In contrast, KP LUAC were more sensitive to PD-1 inhibitors (ORR 35.7% overall). K-only tumors with no identifiable mutations in either STK11/LKB1 or TP53 had an intermediate response rate (28.6%)."
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Objective response rate (ORR) was defined as the percentage of patients achieving a confirmed or unconfirmed complete or partial response."
+      }
+    },
+    {
+      "id": "p198-su-kp",
+      "cohort": "p198-su",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 alteration, including triple mutants",
+      "referenceGroup": "TP53 alteration with intact STK11",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 2.69
+      },
+      "hypothesisTest": {
+        "pValue": 0.0072,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "Progression-free survival differed between the three groups in the SU2C cohort (P=0.0018), with significantly shorter PFS for patients with KL compared to either KP (HR 1.77, 95% CI 1.16-2.69; P=0.0072) or K-only tumors (HR 1.98, 95% CI 1.33-2.94; P<0.001) in pair-wise comparisons"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-su-ko",
+      "cohort": "p198-su",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 alteration, including triple mutants",
+      "referenceGroup": "Intact STK11 and TP53",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.33,
+        "upper": 2.94
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "Progression-free survival differed between the three groups in the SU2C cohort (P=0.0018), with significantly shorter PFS for patients with KL compared to either KP (HR 1.77, 95% CI 1.16-2.69; P=0.0072) or K-only tumors (HR 1.98, 95% CI 1.33-2.94; P<0.001) in pair-wise comparisons"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-su-pfs",
+      "cohort": "p198-su",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 alteration, including triple mutants",
+      "referenceGroup": "Intact STK11",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.87,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.32,
+        "upper": 2.66
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "PFS was significantly shorter in KL tumors compared to KRAS-mutant LUAC with wild-type STK11/LKB1 (HR 1.87, 95% CI 1.32 to 2.66; P<0.001)"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-su-os",
+      "cohort": "p198-su",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 alteration, including triple mutants",
+      "referenceGroup": "Intact STK11",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.29,
+        "upper": 3.06
+      },
+      "hypothesisTest": {
+        "pValue": 0.0015,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "In the two group comparison, overall survival was significantly shorter in STK11/LKB1-mutant compared to wild-type tumors (HR 1.99, 95% CI 1.29 to 3.06; P=0.0015)"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-su-median",
+      "cohort": "p198-su",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival by co-mutation",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "STK11 alteration, including triple mutants",
+          "median": 6.4
+        },
+        {
+          "group": "TP53 alteration with intact STK11",
+          "median": 16
+        },
+        {
+          "group": "Intact STK11 and TP53",
+          "median": 16.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0045,
+        "relation": "equal",
+        "test": "Comparison across all three groups"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "Overall survival also varied significantly between the three groups in the SU2C cohort (P=0.0045) (Figure 2B, left panel). Median overall survival was 6.4 months in KL compared with 16.0 months in KP and 16.1 months in K-only LUACs."
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-ihc-pfs",
+      "cohort": "p198-ihc",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade, archival tissue subset",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 mutation or absent LKB1 staining",
+      "referenceGroup": "Wild-type STK11 with detectable LKB1 staining",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 1.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 2.82
+      },
+      "hypothesisTest": {
+        "pValue": 0.0094,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "Archival tissue available for LKB1 staining",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "Patients bearing STK11/LKB1-deficient tumors (STK11/LKB1MUTor STK11/LKB1WT and LKB1 H-score zero) exhibited significantly shorter PFS (HR 1.80, 95%CI 1.15-2.82; P=0.0094) (Figure 3B, left panel) and OS (HR 2.03, 95% CI 1.13-3.65; P=0.016) (Figure 3B, right panel) compared to those harboring STK11/LKB1-proficient tumors (STK11/LKB1WT and LKB1 H-score>0)."
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-ihc-os",
+      "cohort": "p198-ihc",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade, archival tissue subset",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 mutation or absent LKB1 staining",
+      "referenceGroup": "Wild-type STK11 with detectable LKB1 staining",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 2.03,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.13,
+        "upper": 3.65
+      },
+      "hypothesisTest": {
+        "pValue": 0.016,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "Archival tissue available for LKB1 staining",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1",
+        "text": "Patients bearing STK11/LKB1-deficient tumors (STK11/LKB1MUTor STK11/LKB1WT and LKB1 H-score zero) exhibited significantly shorter PFS (HR 1.80, 95%CI 1.15-2.82; P=0.0094) (Figure 3B, left panel) and OS (HR 2.03, 95% CI 1.13-3.65; P=0.016) (Figure 3B, right panel) compared to those harboring STK11/LKB1-proficient tumors (STK11/LKB1WT and LKB1 H-score>0)."
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-md-orr",
+      "cohort": "p198-md",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response by STK11 status",
+      "endpointType": "clinical",
+      "population": "MD Anderson, PD-L1-positive non-squamous non-small-cell lung cancer treated with PD-1 or PD-L1 blockade, regardless of KRAS status",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Confirmed or unconfirmed complete or partial response by RECIST",
+      "groups": [
+        {
+          "group": "STK11 alteration",
+          "percent": 0
+        },
+        {
+          "group": "Intact STK11",
+          "percent": 34.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.026,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, PD-L1 positive NSCLC",
+        "text": "Within this PD-L1-positive group, STK11/LKB1-mutated tumors exhibited significantly lower ORR to PD-1/PD-L1 blockade compared to NSCLC with intact STK11/LKB1 (ORR 0% vs 34.5%, P=0.026, Fisher’s exact test)"
+      }
+    },
+    {
+      "id": "p198-md-pfs",
+      "cohort": "p198-md",
+      "kind": "relative-effect",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "MD Anderson, PD-L1-positive non-squamous non-small-cell lung cancer treated with PD-1 or PD-L1 blockade, regardless of KRAS status",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 alteration",
+      "referenceGroup": "Intact STK11",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 4.76,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 2,
+        "upper": 11.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.00012,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, PD-L1 positive NSCLC",
+        "text": "Importantly, STK11/LKB1 mutations were associated with dramatically shorter PFS (HR 4.76, 95%CI 2.0-11.1, P=0.00012, log rank test) and OS (HR 14.3, 95% CI 3.4-50.0, P<0.0001, log-rank test)"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-md-pfs-interaction",
+      "cohort": "p198-md",
+      "kind": "interaction-test",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "MD Anderson, PD-L1-positive non-squamous non-small-cell lung cancer treated with PD-1 or PD-L1 blockade, regardless of KRAS status",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "contrast": "STK11 altered versus intact during checkpoint blockade",
+      "modifier": "Tumour PD-L1 expression",
+      "strata": [
+        "Positive below 50%",
+        "50% or more"
+      ],
+      "subgroup": {
+        "definition": "PD-L1 expression among PD-L1-positive tumours",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.48,
+        "relation": "equal",
+        "test": "Interaction test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, PD-L1 positive NSCLC",
+        "text": "The effect of STK11/LKB1 genomic alterations on PFS and OS with PD-1/PD-L1 blockade did not differ significantly across PD-L1 high (PD-L1≥50%) and low (PD-L1<50%) expressing groups (interaction test; P=0.48 for PFS and P=0.59 for OS)"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-md-os",
+      "cohort": "p198-md",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MD Anderson, PD-L1-positive non-squamous non-small-cell lung cancer treated with PD-1 or PD-L1 blockade, regardless of KRAS status",
+      "groupBasis": "measured-characteristic",
+      "group": "STK11 alteration",
+      "referenceGroup": "Intact STK11",
+      "timeOrigin": "start-of-treatment",
+      "measure": "hazard-ratio",
+      "estimate": 14.3,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 3.4,
+        "upper": 50
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, PD-L1 positive NSCLC",
+        "text": "Importantly, STK11/LKB1 mutations were associated with dramatically shorter PFS (HR 4.76, 95%CI 2.0-11.1, P=0.00012, log rank test) and OS (HR 14.3, 95% CI 3.4-50.0, P<0.0001, log-rank test)"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-md-os-interaction",
+      "cohort": "p198-md",
+      "kind": "interaction-test",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "MD Anderson, PD-L1-positive non-squamous non-small-cell lung cancer treated with PD-1 or PD-L1 blockade, regardless of KRAS status",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "start-of-treatment",
+      "contrast": "STK11 altered versus intact during checkpoint blockade",
+      "modifier": "Tumour PD-L1 expression",
+      "strata": [
+        "Positive below 50%",
+        "50% or more"
+      ],
+      "subgroup": {
+        "definition": "PD-L1 expression among PD-L1-positive tumours",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.59,
+        "relation": "equal",
+        "test": "Interaction test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, PD-L1 positive NSCLC",
+        "text": "The effect of STK11/LKB1 genomic alterations on PFS and OS with PD-1/PD-L1 blockade did not differ significantly across PD-L1 high (PD-L1≥50%) and low (PD-L1<50%) expressing groups (interaction test; P=0.48 for PFS and P=0.59 for OS)"
+      },
+      "context": {
+        "location": "Methods, Study assessments",
+        "text": "Progression-free survival (PFS) was defined as the time from C1D1 to the date of disease progression or death from any cause. Overall survival (OS) was defined as the time from C1D1 to the date of death from any cause."
+      }
+    },
+    {
+      "id": "p198-cm-nivo",
+      "cohort": "p198-cm-nivo",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response by co-mutation",
+      "endpointType": "clinical",
+      "population": "CheckMate 057, sequenced KRAS-mutant non-small-cell lung cancer assigned to nivolumab",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Objective response within the nivolumab arm",
+      "groups": [
+        {
+          "group": "STK11 mutation",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 6
+        },
+        {
+          "group": "TP53 alteration with intact STK11",
+          "percent": 57.1,
+          "numerator": 4,
+          "denominator": 7
+        }
+      ],
+      "subgroup": {
+        "definition": "KRAS-mutant tumours with exome sequencing",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1, Nivolumab",
+        "text": "In agreement with data from the SU2C cohort, ORR differed significantly between the KL, KP and K-only subgroups in the nivolumab arm of CM-057 (P=0.047), with KL tumors being refractory (ORR: 0%, 0/6) and KP more sensitive (ORR: 57.1%, 4/7) to nivolumab (Figure 1B)."
+      },
+      "context": {
+        "location": "Results, CheckMate 057",
+        "text": "44 patients with KRAS-mutant NSCLC (96% LUAC) with available WES data that were randomly assigned to treatment with nivolumab (N=24) or docetaxel (N=20) in the CheckMate-057 randomized phase 3 clinical trial (NCT01673867)."
+      }
+    },
+    {
+      "id": "p198-cm-doc",
+      "cohort": "p198-cm-doc",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response by co-mutation",
+      "endpointType": "clinical",
+      "population": "CheckMate 057, sequenced KRAS-mutant non-small-cell lung cancer assigned to docetaxel",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Objective response within the docetaxel arm",
+      "groups": [
+        {
+          "group": "STK11 mutation",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 3
+        },
+        {
+          "group": "TP53 alteration with intact STK11",
+          "percent": 0,
+          "numerator": 0,
+          "denominator": 6
+        },
+        {
+          "group": "Intact STK11 and TP53",
+          "percent": 18.2,
+          "numerator": 2,
+          "denominator": 11
+        }
+      ],
+      "subgroup": {
+        "definition": "KRAS-mutant tumours with exome sequencing",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.65,
+        "relation": "equal",
+        "test": "Across the three mutation groups"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, co-mutations in STK11/LKB1, Docetaxel",
+        "text": "Although ORR did not differ significantly between the three subgroups in the docetaxel arm (P=0.65), it is relevant to note that the ORR in the KL subgroup was 0% (0/3) [ORR was 0% (0/6) and 18.2% (2/11) in KP and K only subgroups, respectively]."
+      },
+      "context": {
+        "location": "Results, CheckMate 057",
+        "text": "44 patients with KRAS-mutant NSCLC (96% LUAC) with available WES data that were randomly assigned to treatment with nivolumab (N=24) or docetaxel (N=20) in the CheckMate-057 randomized phase 3 clinical trial (NCT01673867)."
+      }
+    },
+    {
+      "id": "p198-negative-kp",
+      "cohort": "p198-negative",
+      "kind": "reported-percentage",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "population": "SU2C, stage IV KRAS-mutant lung adenocarcinoma treated with PD-1 pathway blockade with or without CTLA-4 blockade, PD-L1-negative tumours with TP53 alteration and intact STK11",
+      "groupBasis": "single-group",
+      "assessment": "Confirmed or unconfirmed complete or partial response by RECIST",
+      "analysis": "exploratory",
+      "groups": [
+        {
+          "group": "TP53 alteration with intact STK11",
+          "percent": 30
+        }
+      ],
+      "subgroup": {
+        "definition": "PD-L1-negative KP tumours",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030433/",
+        "location": "Results, exploratory analysis of PD-L1-negative tumours",
+        "text": "Among PD-L1-negative KRAS-mutant LUAC in the SU2C cohort (n=46), DCR differed significantly between the subgroups (P=0.034) and was highest (70%) in KP tumors (Figure S13). The difference in ORR also favored the KP subgroup (30%), but did not reach statistical significance (P=0.11, Figure S13)."
+      }
+    }
+  ],
+  "20979469": [
+    {
+      "id": "p198-alk-orr",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Overall response by RECIST",
+      "endpointType": "clinical",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 57,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 46,
+            "upper": 68
+          }
+        }
+      ],
+      "assessment": "Confirmed tumour response at data cutoff",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Results, response to ALK inhibition",
+        "text": "We evaluated 82 patients with FISH-positive ALK rearrangements, including 2 who were treated during dose escalation, for response and safety. Of these patients, 46 from study centers in the United States, Australia, and Korea met RECIST criteria for a confirmed partial response, and 1 met the criteria for a complete response, for an overall response rate of 57% (95% confidence interval [CI], 46 to 68)."
+      }
+    },
+    {
+      "id": "p198-alk-cr",
+      "cohort": "p198-alk",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response by RECIST",
+      "endpointType": "clinical",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "assessment": "At data cutoff",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Results, response to ALK inhibition",
+        "text": "We evaluated 82 patients with FISH-positive ALK rearrangements, including 2 who were treated during dose escalation, for response and safety. Of these patients, 46 from study centers in the United States, Australia, and Korea met RECIST criteria for a confirmed partial response, and 1 met the criteria for a complete response, for an overall response rate of 57% (95% confidence interval [CI], 46 to 68)."
+      }
+    },
+    {
+      "id": "p198-alk-pfs",
+      "cohort": "p198-alk",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 72,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 61,
+            "upper": 83
+          }
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "followUp": {
+        "statistic": "median",
+        "value": 6.4,
+        "unit": "months"
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Results, duration of treatment",
+        "text": "with a median follow-up for progression-free survival of 6.4 months (95% CI, 5.5 to 7.2), the probability of progression-free survival at 6 months was estimated at 72% (95% CI, 61 to 83)"
+      },
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "We calculated progression-free survival from the date of the first administration of crizotinib until the date of objective disease progression or death from any cause. We used the Kaplan–Meier method to estimate progression-free survival."
+      }
+    },
+    {
+      "id": "p198-alk-stop",
+      "cohort": "p198-alk",
+      "kind": "observed-proportion",
+      "endpoint": "Stopping crizotinib for recurrent grade 3 ALT elevation",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment after dose reduction",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Results, safety and adverse events",
+        "text": "One patient with grade 3 ALT discontinued crizotinib because of recurrence of grade 3 ALT, despite dose reduction."
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-nausea",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Nausea (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 54,
+          "numerator": 44,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Nausea | 43 (52) | 1 (1) | 0 | 0 | 44 (54)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-diarrhea",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Diarrhea (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 48,
+          "numerator": 39,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Diarrhea | 38 (46) | 1 (1) | 0 | 0 | 39 (48)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-vomiting",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Vomiting (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 44,
+          "numerator": 36,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Vomiting | 35 (43) | 1 (1) | 0 | 0 | 36 (44)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-visual-disturbance",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Visual disturbance (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 41,
+          "numerator": 34,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Visual disturbance | 34 (41) | 0 | 0 | 0 | 34 (41)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-constipation",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Constipation (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 24,
+          "numerator": 20,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Constipation | 18 (22) | 2 (2) | 0 | 0 | 20 (24)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-peripheral-edema",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Peripheral edema (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 16,
+          "numerator": 13,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Peripheral edema | 13 (16) | 0 | 0 | 0 | 13 (16)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-dizziness",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Dizziness (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 15,
+          "numerator": 12,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Dizziness | 12 (15) | 0 | 0 | 0 | 12 (15)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-decreased-appetite",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Decreased appetite (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 13,
+          "numerator": 11,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Decreased appetite | 11 (13) | 0 | 0 | 0 | 11 (13)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-fatigue",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Fatigue (any grade)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 10,
+          "numerator": 8,
+          "denominator": 82
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, total",
+        "text": "Fatigue | 8 (10) | 0 | 0 | 0 | 8 (10)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Results, safety and adverse events",
+        "text": "Safety data from 82 patients who were treated primarily with 250 mg twice daily in the expansion cohort are shown in Table 2."
+      }
+    },
+    {
+      "id": "p198-alk-alt-elevation-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "ALT elevation (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 5,
+          "numerator": 4,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "ALT elevation |  |  | 4 (5) | 1 (1)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-alt-elevation-g4",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "ALT elevation (grade 4)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 1,
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 4",
+        "text": "ALT elevation |  |  | 4 (5) | 1 (1)",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-ast-elevation-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "AST elevation (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 6,
+          "numerator": 5,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "AST elevation |  |  | 5 (6) | 0",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-lymphopenia-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Lymphopenia (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 2,
+          "numerator": 2,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "Lymphopenia |  |  | 2 (2) | 0",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-hypophosphatemia-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Hypophosphatemia (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 1,
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "Hypophosphatemia |  |  | 1 (1) | 0",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-neutropenia-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Neutropenia (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 1,
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "Neutropenia |  |  | 1 (1) | 0",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-hypoxia-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Hypoxia (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 1,
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "Hypoxia |  |  | 1 (1) | 0",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-pneumonitis-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Pneumonitis (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 1,
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "Pneumonitis |  |  | 1 (1) | 0",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    },
+    {
+      "id": "p198-alk-pulmonary-embolism-g3",
+      "cohort": "p198-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Pulmonary embolism (grade 3)",
+      "endpointType": "safety",
+      "population": "Advanced ALK-rearranged non-small-cell lung cancer treated with crizotinib in the phase one study, including dose escalation",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During crizotinib treatment",
+      "groups": [
+        {
+          "group": "Crizotinib",
+          "percent": 1,
+          "numerator": 1,
+          "denominator": 82
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3014291/",
+        "location": "Table 2, grade 3",
+        "text": "Pulmonary embolism |  |  | 1 (1) | 0",
+        "tableHeader": "Adverse Event | Grade 1 | Grade 2 | Grade 3 | Grade 4 | Total"
+      },
+      "context": {
+        "location": "Table 2, grade 3 or 4 adverse events footnote",
+        "text": "These grade 3 or 4 adverse events were evaluated in 82 patients; laboratory data were not always available for all 82 patients."
+      }
+    }
+  ]
+}

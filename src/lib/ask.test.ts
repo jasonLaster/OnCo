@@ -705,6 +705,10 @@ describe("Ask OnCo end to end", () => {
     // 0.3903), and breaking fused ties towards one list (450 questions change, rubric 0.6870). The osimertinib loss
     // has no fix that is not a rule for one question, so it stands. The floor is unchanged and 0.0004 below.
     { date: "2026-11-30", recall: 0.4297, note: "DIPG deep dive (0.4272 alone) plus a technology named by its abbreviation in capitals placed with the named technologies; extractive rubric 0.6970" },
+    // 12 December 2026: the 247 ring 2 rare-disease pages alone measured 0.425 (heme-45 lost revumenib on an exact
+    // fused tie after the word weights moved). A drug's class indexed with its tags (search-index.ts) restores it and
+    // more. The floor is unchanged.
+    { date: "2026-12-12", recall: 0.433, note: "ring 2 rare-disease pages plus a drug's class searchable; extractive rubric 0.693" },
   ];
   /** Floors set since the ratchet began, in order. Each entry must be at least the one before it. */
   const EXTRACTIVE_FLOORS: ReadonlyArray<{ date: string; recall: number; rubric: number; change: string }> = [

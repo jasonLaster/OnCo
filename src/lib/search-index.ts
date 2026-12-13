@@ -78,7 +78,11 @@ export function searchDocs(): SearchDoc[] {
     // ("Keytruda / Keytruda Qlex (SC)"), so it is split the way an alias list is. Owner, 4 October 2026.
     aka: [...e.aka, ...brandNames(e)].join("\n"),
     tldr: e.tldr,
-    tags: e.tags.join(" "),
+    // A drug's class goes in with its tags, so "menin inhibitor" reaches the menin inhibitors and not only records
+    // with "menin" in their names: revumenib, the first, ranked 27th by words for "What is the first menin inhibitor?". Measured
+    // 12 December 2026 with the 247 ring 2 rare-disease pages: extractive recall 0.425 to 0.433, rubric 0.697 to 0.693,
+    // pipeline rubric 0.805. Owner's choice in chat.
+    tags: [...e.tags, ...(e.kind === "drug" && e.modality ? [e.modality] : [])].join(" "),
     route: routeFor(e),
     status: e.status,
     cancers: e.cancers.length ? e.cancers.join(" ") : undefined,

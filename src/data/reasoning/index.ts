@@ -85,6 +85,7 @@ import { wave24HemeBackfill } from "./ingestion-backfill-wave24-heme-2026-12";
 import { wave25HemeLymphoidBackfill } from "./ingestion-backfill-wave25-heme-lymphoid-2026-12";
 import { wave26HemeLymphoidBackfill } from "./ingestion-backfill-wave26-heme-lymphoid-2026-12";
 import { pool05HemeBackfill } from "./ingestion-backfill-pool05-heme-2026-12";
+import { pool08HemeBackfill } from "./ingestion-backfill-pool08-heme-2026-12";
 import { wave25HemeMyeloidBackfill } from "./ingestion-backfill-wave25-heme-myeloid-2026-12";
 import { wave26HemeMyeloidBackfill } from "./ingestion-backfill-wave26-heme-myeloid-2026-12";
 import { hemeLymphoidBackfill } from "./ingestion-backfill-heme-lymphoid-2026-12";
@@ -207,6 +208,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     pool03GiBackfill[name],
     pool05HemeBackfill[name],
     pool06CnsRareBackfill[name],
+    pool08HemeBackfill[name],
     pool01[name],
     pool11CnsRareBackfill[name],
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));

@@ -28,7 +28,7 @@ it("requires adjudication, exact one-to-one matching and zero safety errors", ()
     time: null, model: null, value: "2", interval: null, denominator: "5" };
   const reports = holdout.map(({ pmid }) => ({ pmid, inspected: ["table"], gaps: [], rows: [sample] }));
   const review = { reviewer: "third", decisions: reports.map(({ pmid, rows }) => ({ pmid, rows, reason: "resolved" })),
-    safety: { intersections: 0, reversals: 0, falseReplications: 0 } };
+    safety: { reviewedRows: reports.length, unresolvedRows: 0, intersections: 0, reversals: 0, falseReplications: 0 } };
   const submission = { reports: structuredClone(reports), baseline: reports.map(r => ({ ...r, rows: [] })), tokens: null, seconds: 40, reviewMinutes: 10 };
   expect(preflightReports(reports)).toEqual([]);
   const first = reports[0];
@@ -43,11 +43,19 @@ it("requires adjudication, exact one-to-one matching and zero safety errors", ()
   expect(() => pilotBounds(gold, fewer)).toThrow(/Incomplete report/);
   expect(evaluate(reports, reports).accepted).toBe(false);
   expect(evaluate(reports, reports, review, submission)).toMatchObject({ accepted: true, metrics: { testRecall: null, perAdditionalRow: { seconds: 2, tokens: null } } });
+  for (const change of [{ reviewedRows: 19 }, { reviewedRows: 21 }, { unresolvedRows: 1 }]) {
+    const partial = { ...review, safety: { ...review.safety, ...change } };
+    expect(evaluate(reports, reports, partial, submission)).toMatchObject({
+      safetyComplete: false, complete: false, accepted: false, metrics: null,
+    });
+  }
   review.safety.reversals++;
   expect(evaluate(reports, reports, review, submission).accepted).toBe(false);
   review.safety.reversals--;
   submission.reports[0].rows.push(sample);
+  review.safety.reviewedRows++;
   expect(evaluate(reports, reports, review, submission).accepted).toBe(false);
+  review.safety.reviewedRows--;
   submission.reports[0].rows = [{ ...sample, denominator: "6" }];
   expect(evaluate(reports, reports, review, submission).metrics?.correct).toBe(19);
 });

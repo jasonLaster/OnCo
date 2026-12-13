@@ -20,8 +20,12 @@ const reports = z.array(z.strictObject({ pmid: text, inspected: z.array(text), g
 const reference = z.strictObject({
   reviewer: text, decisions: z.array(z.strictObject({ pmid: text, reason: text, rows: z.array(row) })),
 });
+const count = z.number().int().nonnegative();
 const adjudication = reference.extend({
-  safety: z.strictObject({ intersections: z.number().int().nonnegative(), reversals: z.number().int().nonnegative(), falseReplications: z.number().int().nonnegative() }),
+  safety: z.strictObject({
+    reviewedRows: count, unresolvedRows: count,
+    intersections: count, reversals: count, falseReplications: count,
+  }),
 });
 const cost = z.number().nonnegative();
 const submission = z.strictObject({ reports, tokens: cost.int().nullable(), seconds: cost.nullable(), reviewMinutes: cost.nullable(), baseline: reports });
@@ -158,10 +162,15 @@ export function evaluate(first: unknown, second: unknown, review?: unknown, extr
   const recall = eligible ? correct / eligible : null;
   const precision = proposed ? correct / proposed : null;
   const added = correct - original;
-  const complete = !unresolved.length && !!judged && !!submitted;
-  return { complete, unresolved, papers, accepted: complete && recall !== null && precision !== null &&
+  // A source conflict can leave the direction unknown even when the transcription
+  // is accurate. Keep that distinct from a confirmed reversal and fail closed.
+  const safetyComplete = !!judged && !!submitted && judged.safety.reviewedRows === proposed &&
+    judged.safety.unresolvedRows === 0;
+  const complete = !unresolved.length && !!judged && !!submitted && safetyComplete;
+  return { complete, unresolved, safetyComplete, papers, accepted: complete && recall !== null && precision !== null &&
     recall >= protocol.minimumRecall && precision >= protocol.minimumPrecision &&
-    Object.values(judged.safety).every(n => n <= protocol.maximumSafetyErrors),
+    [judged.safety.intersections, judged.safety.reversals, judged.safety.falseReplications]
+      .every(n => n <= protocol.maximumSafetyErrors),
     metrics: complete ? { eligible, proposed, correct, recall, precision, testRecall: tests ? testsFound / tests : null,
       safety: judged.safety, added, perAdditionalRow: added > 0 ? {
         tokens: submitted.tokens == null ? null : submitted.tokens / added, seconds: submitted.seconds == null ? null : submitted.seconds / added, reviewMinutes: submitted.reviewMinutes == null ? null : submitted.reviewMinutes / added,

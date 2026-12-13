@@ -33,6 +33,8 @@ measurement timing and missingness with the analysis that reports them. Read sib
 and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
 Separate coefficients, effect sizes and interaction tests when the source prints them separately.
 Keep intervals with their estimates. Do not bury estimates in descriptions of the statistical model.
+Compare signed differences with arm order and rates. Check model coding against reported subgroup estimates.
+If direction is unclear, preserve the printed sign, flag the conflict and withhold the directional claim.
 Keep clinical stage distinct from postoperative staging. Never infer a joint subgroup by combining marginal
 rows or use an interaction p-value as the test for one row. See [cohort review](COHORT-DEPTH.md).
 

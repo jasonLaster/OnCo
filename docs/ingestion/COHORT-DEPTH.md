@@ -97,4 +97,12 @@ npx tsx scripts/reasoning/cohort-evaluation.ts --preflight reports.json
 npx tsx scripts/reasoning/cohort-evaluation.ts --bounds reference.json submission.json
 ```
 
-The ceiling sums the smaller of the submitted and adjudicated counts for each report and row kind. It assumes every possible match succeeds. The frozen pilot has 2,018 eligible rows and 1,790 submitted rows, so at most 88.7% can match. Meeting the 90% gate requires at least 1,817 correct rows. The first pass fails regardless of the pending safety and precision findings. Keep this submission sealed. Use these reports for error analysis and reserve fresh study families to validate any revised pipeline.
+The ceiling sums the smaller of the submitted and adjudicated counts for each report and row kind. It assumes every possible match succeeds. The frozen pilot has 2,018 eligible rows and 1,790 submitted rows, so at most 88.7% can match. Meeting the 90% gate requires at least 1,817 correct rows. The first pass fails regardless of the final precision finding. Keep this submission sealed. Use these reports for error analysis and reserve fresh study families to validate any revised pipeline.
+
+## Direction and safety review
+
+Check arm order against the column headings and reported rates. Check the reference category and model coding before interpreting a signed interaction. When these conflict, retain the printed value, interval and exact location. Record the contradiction and withhold the directional claim. A conflict in the source does not establish that the extractor reversed the arms.
+
+Record `reviewedRows` and `unresolvedRows` in the adjudication's `safety` object alongside `intersections`, `reversals` and `falseReplications`. Count every submission row, including repeated rows and ambiguous directions. Keep an itemized list keyed by submission hash, PMID and row index. The scorer withholds aggregate metrics and acceptance until the reviewed count matches the submission and no rows remain unresolved. A completed review with confirmed safety errors still fails acceptance.
+
+In the first pilot, all 1,790 submitted rows were reviewed. Six directions remain open across [MAGIC Table 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC5446958/) and [NUCAI Tables 2 and 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC4483179/). Keep these examples for regression testing.

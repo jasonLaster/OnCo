@@ -105,6 +105,7 @@ import { wave26CnsRareBackfill } from "./ingestion-backfill-wave26-cns-rare-2026
 import { pool06CnsRareBackfill } from "./ingestion-backfill-pool06-cns-rare-2026-12";
 import { wave26BreastBackfill } from "./ingestion-backfill-wave26-breast-2026-12";
 import { wave26ThoracicGynaeBackfill } from "./ingestion-backfill-wave26-thoracic-gynae-2026-12";
+import { pool02ThoracicGynaeBackfill } from "./ingestion-backfill-pool02-thoracic-gynae-2026-12";
 import { wave26UnboundBackfill } from "./ingestion-backfill-wave26-unbound-2026-12";
 import { pool01BreastBackfill } from "./ingestion-backfill-pool01-breast-2026-12";
 import { myeloidCnsSarcomaBackfill } from "./ingestion-backfill-myeloid-cns-sarcoma-2026-12";
@@ -198,6 +199,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     wave25BreastBackfill[name], wave25GiBackfill[name], wave25HemeLymphoidBackfill[name], wave25HemeMyeloidBackfill[name], wave25CnsRareBackfill[name],
     wave26BreastBackfill[name], wave26ThoracicGynaeBackfill[name], wave26GiBackfill[name], wave26HemeLymphoidBackfill[name], wave26HemeMyeloidBackfill[name], wave26CnsRareBackfill[name], wave26UnboundBackfill[name],
     pool01BreastBackfill[name],
+    pool02ThoracicGynaeBackfill[name],
     pool03GiBackfill[name],
     pool05HemeBackfill[name],
     pool06CnsRareBackfill[name],

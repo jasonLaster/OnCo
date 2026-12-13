@@ -360,6 +360,7 @@ import { supplementPool145 } from "./reasoning/ingestion-backfill-pool145-thorac
 import { supplementPool151 } from "./reasoning/ingestion-backfill-pool151-cns-rare-2026-12"; supplementPool151(byPmid);
 import { supplementPool144 } from "./reasoning/ingestion-backfill-pool144-gu-mel-hnscc-2026-12"; supplementPool144(byPmid);
 import { supplementPool148 } from "./reasoning/ingestion-backfill-pool148-gi-2026-12"; supplementPool148(byPmid);
+import { supplementPool180 } from "./reasoning/ingestion-backfill-pool180-floor-2026-12"; supplementPool180(byPmid);
 // Pool 147 supplies earlier estimates of these same contrasts. Keep the later
 // reports as the current readings and preserve the existing SOFT follow-up chain.
 for (const [pmid, later, earlier] of [

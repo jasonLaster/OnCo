@@ -275,5 +275,6 @@ for (const [pmid, results] of Object.entries(wave9hBackfill)) {
 }
 
 bindLegacyResults(byPmid);
+import { appendPool77Results } from "./reasoning/ingestion-backfill-pool77-thoracic-gynae-2026-12"; appendPool77Results(byPmid);
 
 export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);

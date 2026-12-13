@@ -1,6 +1,7 @@
 import wave25ThoracicGynaeResults from "./paper-results-fulltext-wave25-thoracic-gynae-2026-12.json";
 import wave25GuMelResults from "./paper-results-fulltext-wave25-gu-mel-2026-12.json";
 import wave26GuMelResults from "./paper-results-fulltext-wave26-gu-mel-2026-12.json";
+import pool04GuMelResults from "./paper-results-fulltext-pool04-gu-mel-2026-12.json";
 import wave24TbgResults from "./paper-results-fulltext-wave24-tbg-2026-12.json";
 import fulltextBreastGynae from "./paper-results-fulltext-breast-gynae-2026-12.json";
 import metastaticTnbc from "./paper-results-metastatic-tnbc-2026-12.json";
@@ -115,6 +116,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   fulltextBreastGynae, fullTextGi, thoracicFullText, guMelHnsccResults, fullTextMyeloidCnsSarcoma, hemeLymphoidFullText,
   wave25ThoracicGynaeResults, wave25GuMelResults,
   wave26GuMelResults,
+  pool04GuMelResults,
   wave24TbgResults, wave24GiResults, wave24GmhResults, wave24HemeFullText, wave24Csr,
   wave25BreastResults, wave25GiResults, wave25HemeLymphoidFullText, wave25HemeMyeloid, wave25CnsRare, vulvarCancer,
   wave26BreastResults, wave26ThoracicGynaeResults, wave26GiResults, wave26HemeLymphoidFullText, wave26HemeMyeloid, wave26CnsRare,

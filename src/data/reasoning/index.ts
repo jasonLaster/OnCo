@@ -1,6 +1,7 @@
 import { wave25ThoracicGynaeBackfill } from "./ingestion-backfill-wave25-thoracic-gynae-2026-12";
 import { wave25GuMelBackfill } from "./ingestion-backfill-wave25-gu-mel-2026-12";
 import { wave26GuMelBackfill } from "./ingestion-backfill-wave26-gu-mel-2026-12";
+import { pool04GuMelBackfill } from "./ingestion-backfill-pool04-gu-mel-2026-12";
 import { REGULATORY_CLAIMS } from "./regulatory";
 import { incidentalGallbladder } from "./incidental-gallbladder";
 import { rccTreatment } from "./rcc-treatment";
@@ -188,6 +189,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     breastGynaeBackfill[name], giBackfill[name], ingestionBackfillThoracic[name], guMelHnsccBackfill[name], myeloidCnsSarcomaBackfill[name], hemeLymphoidBackfill[name],
     wave25ThoracicGynaeBackfill[name], wave25GuMelBackfill[name],
     wave26GuMelBackfill[name],
+    pool04GuMelBackfill[name],
     wave24TbgBackfill[name], wave24GiBackfill[name], wave24GmhBackfill[name], wave24HemeBackfill[name], wave24CsrBackfill[name],
     wave25BreastBackfill[name], wave25GiBackfill[name], wave25HemeLymphoidBackfill[name], wave25HemeMyeloidBackfill[name], wave25CnsRareBackfill[name],
     wave26BreastBackfill[name], wave26ThoracicGynaeBackfill[name], wave26GiBackfill[name], wave26HemeLymphoidBackfill[name], wave26HemeMyeloidBackfill[name], wave26CnsRareBackfill[name], wave26UnboundBackfill[name],

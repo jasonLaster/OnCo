@@ -55,10 +55,11 @@ type Notes = EvidenceLine["applicability"];
 function report(slice: SliceAddition, binding: ResultBindingInput, reading: Reading, statement: string,
   limit: string, applicability: Notes = {}, earlier: [string, Notes][] = [], uncontrolled = false) {
   const { result, population, endpoint, intervention, comparator, regimen, assay } = binding;
-  const [kind, inference] = readings[reading];
+  const [kind, baseInference] = readings[reading];
   const safety = endpoint === "adverse-event" || endpoint === "treatment-discontinuation";
   const id = "report-" + result;
   const single = reading === "single" || uncontrolled;
+  const inference = single ? "single-arm" : baseInference;
   // SOLO1 and PRIMA enrol alternative eligibility branches. Keep the common
   // dimensions here and describe the eligibility restrictions in the claim.
   let situation: Situation;
@@ -293,7 +294,7 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
     "Completion measures data availability and cannot establish that patients felt equally well.");
   add("keynote522-questionnaires-qol-subgroups", "quality-of-life", "subgroup",
     "KEYNOTE-522 investigators described similar patient-reported quality-of-life results in the PD-L1-positive subgroup and the full analysis set.",
-    "These populations overlap and the description provides no formal test of interaction.");
+    "These populations overlap and the description provides no formal test of interaction.", {}, { assay: "PD-L1 IHC 22C3 pharmDx" });
 }
 
 // PMID 35123694
@@ -353,7 +354,7 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
   ]);
   add("platinum-hrd-pcr", "pathologic-complete-response", "association",
     "In pooled platinum studies, homologous recombination deficiency was associated with higher odds of pathological complete response.",
-    "The pooled association does not compare platinum with a non-platinum regimen.");
+    "The pooled association does not compare platinum with a non-platinum regimen.", {}, {}, true);
 }
 
 // PMID 33599688
@@ -688,7 +689,7 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
   ]);
   add("brca-outcome-os", "overall-survival", "association",
     "Germline BRCA carriers had better observed overall survival than noncarriers in this neoadjuvant chemotherapy cohort.",
-    "The interval was very wide and the groups were defined by inherited status.");
+    "The interval was very wide and the groups were defined by inherited status.", {}, {}, true);
 }
 
 // PMID 39478493
@@ -698,7 +699,7 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
   ]);
   add("cps-eg-risk-dfs", "disease-free-survival", "association",
     "In a single-centre cohort, a higher CPS-EG score was associated with shorter disease-free survival after neoadjuvant chemotherapy.",
-    prognosis);
+    prognosis, {}, {}, true);
 }
 
 // PMID 40009381
@@ -852,10 +853,10 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
   ]);
   add("checkmate227-japan-os", "overall-survival", "subgroup",
     "In the Japanese subgroup with PD-L1-positive tumours, median overall survival was numerically longer with nivolumab plus ipilimumab than with chemotherapy.",
-    "This exploratory estimate does not apply to all Japanese participants regardless of biomarker status.", { ...uncertain, ...subgroup, ...exploratory });
+    "This exploratory estimate does not apply to all Japanese participants regardless of biomarker status.", { ...uncertain, ...subgroup, ...exploratory }, { assay: "PD-L1 IHC 28-8 pharmDx" });
   add("checkmate227-japan-stop", "treatment-discontinuation", "rate",
     "In the Japanese safety analysis, more patients stopped all drugs because of treatment-related events with nivolumab plus ipilimumab than with chemotherapy.",
-    "The safety analysis pooled biomarker groups that were analysed separately for efficacy.");
+    "The safety analysis pooled biomarker groups that were analysed separately for efficacy.", {}, { assay: "PD-L1 IHC 28-8 pharmDx" });
 }
 
 // PMID 37939124
@@ -880,12 +881,13 @@ const stage: Situation = { cancer: "nsclc", clinicalStage: ["III"] };
     { id: "paola-higher-risk-cohort", description: "Newly diagnosed stage III or IV high-grade ovarian cancer in response after platinum plus bevacizumab (PAOLA-1), higher-risk, HRD-positive", containedIn: "paola-hrd", trial: "paola-1" },
     { id: "paola-higher-risk-ae-cohort", description: "Newly diagnosed stage III or IV high-grade ovarian cancer in response after platinum plus bevacizumab (PAOLA-1), higher-risk, safety analysis set", containedIn: "paola-itt", trial: "paola-1" },
   ]);
+  const paolaHigherRiskHrd: Situation = { ...ovarianResponse, firstLineBevacizumab: ["given"], hrdStatus: ["hrd-positive"], ovarianSurgery: ["upfront-residual", "interval", "inoperable"] };
   add("paola-higher-risk-pfs", "progression-free-survival", "subgroup",
     "In the higher-risk HRD-positive PAOLA-1 subgroup, adding olaparib to bevacizumab prolonged time without progression.",
-    "This post hoc comparison does not establish that clinical risk modifies the treatment effect.", { ...subgroup, ...exploratory });
+    "This post hoc comparison does not establish that clinical risk modifies the treatment effect.", { ...subgroup, ...exploratory }, { population: paolaHigherRiskHrd });
   add("paola-higher-risk-os", "overall-survival", "subgroup",
     "In higher-risk HRD-positive patients, the overall survival hazard ratio favoured adding olaparib to bevacizumab.",
-    "Few deaths made the median unstable in the olaparib group, and the subgroup analysis was post hoc.", { ...subgroup, ...exploratory });
+    "Few deaths made the median unstable in the olaparib group, and the subgroup analysis was post hoc.", { ...subgroup, ...exploratory }, { population: paolaHigherRiskHrd });
   add("paola-higher-risk-ae", "adverse-event", "rate",
     "In the higher-risk safety group, myelodysplasia, acute myeloid leukaemia or aplastic anaemia was reported in both arms.",
     "The combined event count is small and includes patients across biomarker groups.", subgroup);

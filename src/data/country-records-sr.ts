@@ -5,7 +5,7 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * institutions were written from the Ministry of Health's National Cancer Control Plan Suriname 2019-2028 (PDF text,
  * ICCP portal copy), the Netherlands Enterprise Agency's page on export rules for Suriname, the State Health
  * Insurance Fund's home page and the Ministry's own pages on gov.sr (all read in Dutch), all read raw on 16 November 2026. DOIs were resolved through Europe
- * PMC and the figures in `findings` are taken from the indexed abstracts.
+ * PMC and the original findings came from indexed abstracts. The screening study was checked against PMC13075976.
  *
  * Inbound links: the Ministry and the Fund list each other and the existing record for the Academic Hospital
  * Paramaribo; the Ministry lists the five papers through keyPapers and each paper lists the Ministry or the hospital.
@@ -102,11 +102,35 @@ const papers: PaperInput[] = [
 
   p({ id: WOITTIEZ, name: "Cervical Cancer Screening in Women Living With HIV in Suriname",
     journal: "Cureus", year: 2026, doi: "10.7759/cureus.105234", pmid: "41982595", authors: "Woittiez L, Soekdew A, Dams E, et al.", paperType: "observational", participants: 195,
-    tldr: "Among 195 women living with HIV who attended one clinic in Paramaribo over six weeks in 2023, 69% had ever had cervical screening and 39.5% had been screened in the previous three years.",
-    summary: "A single-centre study at the HIV outpatient clinic of the Academic Hospital Paramaribo. The date of each woman's last cervical screening was recorded for all women attending during six weeks in 2023, and the women were asked to complete a questionnaire on factors linked to screening.",
-    findings: ["195 women attended; 134 (68.7%) had ever had cervical screening and 77 (39.5%) had been screened in the past three years.", "134 women completed the questionnaire; 99 of them (73.9%) were not aware that women living with HIV have a higher risk of cervical cancer."],
-    whatItMeans: "Most of these women were not being screened as often as WHO advises, and most were not aware of their higher risk.",
-    caveats: ["One clinic and six weeks, so the women are those already in HIV care.", "The abstract does not say how the date of each woman's last screening was established."],
+    tldr: "At one HIV clinic in Paramaribo, 77 of 195 women (39.5%) said they had cervical screening less than three years before their visit. Another 57 reported earlier screening and 61 had never been screened.",
+    summary: "From 5 September to 13 October 2023, researchers asked women aged 25 to 65 who had lived with HIV for at least six months when they last had cervical screening. Women who declined the longer questionnaire still reported their screening history. The researchers chose a three-year interval for international comparisons. They did not measure adherence to the annual schedule described in the national guidelines.",
+    sampleFlow: [
+      { stage: "Women attending the clinic who reported screening history", n: 195, unit: "patients" },
+      { stage: "Women who took part in the questionnaire", n: 134, unit: "patients" },
+      { stage: "Respondents who had never had cervical screening", n: 49, unit: "patients" },
+      { stage: "Never screened and knew about screening", n: 34, unit: "patients" },
+    ],
+    cohorts: [
+      { name: "Women attending the Academic Hospital Paramaribo HIV clinic", role: "study-cohort", n: 195, period: "5 September to 13 October 2023", subgroups: [
+        { label: "Urban", n: 169 }, { label: "Rural coast", n: 16 }, { label: "Rural interior", n: 9 }, { label: "Residence unknown", n: 1 },
+      ] },
+      { name: "Questionnaire respondents", from: "Women attending the Academic Hospital Paramaribo HIV clinic", role: "study-cohort", n: 134, subgroups: [
+        { label: "Screened less than three years ago", n: 45 }, { label: "Screened at least three years ago", n: 40 }, { label: "Never screened", n: 49 },
+      ] },
+      { name: "Never screened", from: "Questionnaire respondents", role: "study-cohort", n: 49, subgroups: [
+        { label: "Had never heard of screening", n: 15 }, { label: "Knew about screening", n: 34 },
+      ] },
+    ],
+    findings: [
+      "Of all 195 women, 134 (68.7%) reported screening at least once. Among the 134 questionnaire respondents, 85 (63.4%) reported screening at least once and 45 (33.6%) within the past three years.",
+      "Of the 134 respondents, 20 knew that women living with HIV have a higher risk of cervical cancer, 99 did not and 15 answers were unknown. Eleven said a doctor had mentioned screening, 51 said no and 72 answers were unknown.",
+      "Of the 49 respondents who had never been screened, 15 had never heard of screening. Among the other 34, 16 did not know what the test was for, 7 doubted its usefulness and 7 feared the test or the result. No one cited cost or transport as the main reason.",
+    ],
+    whatItMeans: "Most women at this clinic had been screened at some point, but fewer than half reported screening in the previous three years. Some women who knew about screening still had questions about its purpose.",
+    caveats: [
+      "Women reported their own screening dates. The study did not collect screening results. Women who attended less regularly may have been missed during the six weeks, so screening could be less common outside this group.",
+      "The questionnaire was voluntary. The reasons women gave for missing screening can overlap, and the researchers recorded many answers as unknown.",
+    ],
     cancers: ["cervical"], institutions: ["azp-suriname"], related: [STIJNBERG],
     links: [doi("10.7759/cureus.105234", "DOI"), pubmed("41982595")] }),
 ];

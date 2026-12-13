@@ -10,8 +10,8 @@ import type { EntityInput, InstitutionInput, PaperInput } from "@/lib/schema";
  * minister's visit (June 2026), The Reporter (27 March 2026), Newsday (4 September 2023), WHO's Country Planning Cycle
  * Database, WHO's list of regulators at maturity level 3 and 4 (August 2026) and the African Union's list of
  * ratifications of the African Medicines Agency treaty (19 September 2023). DOIs were resolved through Europe PMC, or
- * through Crossref for the South African Journal of Oncology paper, and the figures in `findings` are from the indexed
- * abstracts.
+ * through Crossref for the South African Journal of Oncology paper, and the original findings were from the indexed
+ * abstracts. The HPV vaccination survey was checked against PMC13034293 and its supplementary Table S1.
  *
  * Inbound links: the papers link one another and the regulator through `related`. The existing records
  * `lesotho-ministry-of-health` and `senkatana-oncology-clinic` should gain links to these (see the wave report).
@@ -86,15 +86,31 @@ const papers: PaperInput[] = [
 
   p({ id: P_HPV, name: "HPV vaccination coverage and dropout between doses in Lesotho, 2024 national survey",
     journal: "BMJ Public Health", year: 2026, doi: "10.1136/bmjph-2025-003889", pmid: "41919196", authors: "Zbelo M, Chakauya JM, Maepe SA, et al.", paperType: "observational", participants: 279,
-    tldr: "A national survey in Lesotho in 2024 found that 85% of eligible girls had received a first dose of the HPV vaccine, which protects against cervical cancer, and 52.9% a second dose. Girls out of school were less likely to complete.",
-    summary: "Published as \"Beyond campaigns: a national mixed-methods study on advancing routine HPV vaccination in Lesotho\". A nationally representative survey in 2024 visited 5,111 households and identified 279 eligible girls aged 9 to 17, with 15 key informant interviews in Butha-Buthe and Quthing. The authors are from WHO's office in Lesotho, the Ministry of Health and partners. Lesotho had delivered the vaccine through school-based campaigns.",
-    findings: [
-      "First-dose coverage was 85% and second-dose coverage 52.9%, a dropout of 32%.",
-      "Girls in school had higher completion than girls out of school; caregiver education and trust in health workers predicted uptake.",
-      "43% of vaccinated girls could show a vaccination card.",
+    tldr: "In Lesotho’s 2024 survey, an estimated 85% of girls aged 9 to 17 had received a first dose of the HPV vaccine and 52.9% a second. Second-dose coverage was 65% among girls in school and 40.8% among girls out of school.",
+    summary: "In “Beyond campaigns: a national mixed-methods study on advancing routine HPV vaccination in Lesotho”, researchers visited 5,111 households from February to April 2024. They checked vaccination records at home when available and otherwise asked caregivers to recall the doses. They weighted coverage estimates to reflect the national population. In Butha-Buthe and Quthing they also interviewed girls, caregivers and people who helped deliver the programme.",
+    sampleFlow: [
+      { stage: "Households visited", n: 5111 },
+      { stage: "Households that completed the interview", n: 4884 },
+      { stage: "Eligible girls included in the survey", n: 279 },
     ],
-    whatItMeans: "Acceptance of the vaccine is high, and the gap is in reaching girls who are not in school and in record keeping. The authors suggest moving to routine delivery in primary care and the single-dose schedule WHO recommends.",
-    caveats: ["279 eligible girls; 43% of vaccinated girls could show a card, and the abstract does not say how vaccination was confirmed for the rest.", "These survey figures differ from WHO's administrative coverage figures for the same years."],
+    cohorts: [
+      { name: "Girls aged 9 to 17 in the national survey", role: "study-cohort", n: 279, period: "February to April 2024", composition: "84.7% attended school and 15.3% were out of school. 61.1% lived in rural areas. Caregivers of 44.8% had at least a secondary education." },
+      { name: "Interviews in Butha-Buthe and Quthing", role: "study-cohort", n: 15, subgroups: [
+        { label: "Girls attending school", n: 3 }, { label: "Girls out of school", n: 2 },
+        { label: "Caregivers", n: 5 }, { label: "Service providers", n: 5 },
+      ] },
+    ],
+    findings: [
+      "First-dose coverage was 86.5% among girls in school and 71.8% among those out of school. For the second dose, the 95% confidence intervals were 60.4% to 69.6% in school and 32.1% to 47.9% out of school.",
+      "Second-dose coverage ranged from 45% in Quthing to 68% in Butha-Buthe. It was lower in rural areas than in towns.",
+      "Girls whose caregivers had at least a secondary education had higher odds of receiving a second dose (adjusted odds ratio 1.9, 95% confidence interval 1.5 to 2.4). Trust in health workers and awareness of the vaccine were linked to receiving a first dose.",
+      "The abstract reports that 43% of vaccinated girls could show a vaccination card. Families described missing information about when to return for another dose.",
+    ],
+    whatItMeans: "The survey found a gap in vaccination by school attendance. Delivering vaccines in schools can leave girls who are out of school harder to reach. The survey cannot establish why an individual girl missed a dose.",
+    caveats: [
+      "The authors report about 32% dropout. They do not give the counts behind that estimate, so it is unclear what share of girls who started the series missed the second dose.",
+      "Caregivers may have misremembered doses. The survey included fewer eligible girls than planned. The text gives percentages by school attendance and district without group sizes. These estimates include earlier campaigns and differ from administrative coverage figures.",
+    ],
     institutions: ["lesotho-ministry-of-health", "who"], cancers: ["cervical"], related: [P_DHS],
     links: [doi("10.1136/bmjph-2025-003889", "BMJ Public Health 2026"), pubmed("41919196")] }),
 

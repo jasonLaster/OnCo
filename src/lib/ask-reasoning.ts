@@ -700,6 +700,7 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
   const settingCue = first || later || metastatic || adjuvant || early || neoadjuvant || pcr || residual;
   const intentCue = clinicalCue || endpointHints.size > 0 || SAFETY_CUE.test(text) || POPULATION_CUE.test(text) || settingCue;
   const safetyAsked = SAFETY_CUE.test(text);
+  const efficacyAsked = !safetyAsked && !endpointHints.size && /\b(?:effective|effectiveness|efficacy)\b/.test(text);
   const omission = OMISSION_CUE.test(text);
   // A question about a neoadjuvant regimen is about the claims that hold before surgery, not the ones that span or follow it.
   const neoOriented = (neoadjuvant || backbone) && !adjuvant && !residual;
@@ -764,6 +765,12 @@ export function matchReasoningForQuestion(question: string, namedIds: readonly s
     if (c.kind === "absence") score += allDrugs ? (combining ? 3.5 : 2.5) : combining ? 2 : topicOk ? (wantAbsence || omission ? 1.5 : 0) : -0.5;
     else if (c.kind === "safety") score += allDrugs ? (combining ? 1 : 2) : 0;
     else if (c.kind === "effect") score += wantAbsence ? 0 : 0.5;
+    // For a named trial, explicit efficacy takes precedence over the generic combination safety bonus.
+    // Prefer the trial's updated estimates when the question leaves the endpoint open.
+    if (trialHit && efficacyAsked && c.kind === "effect") {
+      score += 2;
+      if (c.heads.some(id => T.includes(p.superByHead.get(id)?.trialId ?? ""))) score += 0.5;
+    }
     if (neoOriented && c.phase?.includes("neoadjuvant")) score += c.phase.includes("post-neoadjuvant") ? -0.25 : 0.75;
     // Quality-of-life and other patient-reported claims answer a question that asks for them.
     if (!asksQuality && /\bquality of life\b|\bpatient[- ]reported\b/i.test(c.statement)) score -= 1.5;

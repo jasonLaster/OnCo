@@ -22,7 +22,7 @@ export const defeaters: Defeater[] = [
     id: "lung-card-tablet-instead-of-chemotherapy",
     target: { claim: "nsclc-no-rct-osimertinib-instead-of-chemotherapy" },
     kind: "undermining",
-    statement: "The perioperative-treatment card of the decision tool for early-stage lung cancer says NICE recommends 'a tablet instead' of chemotherapy where the tumour carries an EGFR or ALK change. That holds for ALK (ALINA compared alectinib with chemotherapy) but not for EGFR: ADAURA gave osimertinib after chemotherapy in 410 of 682 patients and compared it with placebo, and NG122 1.6.13 recommends osimertinib without saying it replaces chemotherapy. The card should say 'after or instead of chemotherapy, depending on the change'.",
+    statement: "The perioperative-treatment card of the decision tool for early-stage lung cancer says NICE recommends 'a tablet instead' of chemotherapy where the tumour carries an EGFR or ALK change. That holds for ALK (ALINA compared alectinib with chemotherapy) but not for EGFR: ADAURA gave osimertinib after chemotherapy in 410 of 682 patients and compared it with placebo, and NG122 recommends adjuvant osimertinib without saying it replaces chemotherapy. The card should say 'after or instead of chemotherapy, depending on the change'.",
     basis: { result: "adaura-adjuvant-chemo-use-by-stage" },
     status: "open",
   },

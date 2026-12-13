@@ -145,22 +145,18 @@ function Claim({ c }: { c: ClaimView }) {
   );
 }
 
-function ClaimList({ title, claims, cap = 6, maxRest = Infinity, level = 4 }: { title: string; claims: ClaimView[]; cap?: number; maxRest?: number; level?: 3 | 4 }) {
+function ClaimList({ title, claims, cap = 6, compact = false, level = 4 }: { title: string; claims: ClaimView[]; cap?: number; compact?: boolean; level?: 3 | 4 }) {
   if (!claims.length) return null;
-  const shown = claims.slice(0, cap), restAll = claims.slice(cap);
-  const rest = restAll.slice(0, maxRest), hidden = restAll.length - rest.length;
+  const shown = claims.slice(0, cap), rest = compact ? [] : claims.slice(cap);
   const H = `h${level}` as "h3" | "h4";
-  const cancers = new Set(restAll.map((c) => c.cancer));
-  const more = cancers.size === 1 ? `/reasoning/?tab=claims&cancer=${encodeURIComponent([...cancers][0])}` : "/reasoning/?tab=claims";
   return (
     <div>
       <H className="kicker mb-2">{title} <span className="rs-n">({claims.length})</span></H>
       <ul className="space-y-2">{shown.map((c) => <Claim key={c.id} c={c} />)}</ul>
-      {restAll.length > 0 && (
+      {rest.length > 0 && (
         <details className="mt-2">
-          <summary className="rs-more">{restAll.length} more {restAll.length === 1 ? "claim" : "claims"}</summary>
-          {rest.length > 0 && <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</li>)}</ul>}
-          {hidden > 0 && <p className="mt-1.5 text-xs text-muted">{hidden} further {hidden === 1 ? "claim" : "claims"} in the <Link className="underline" href={more}>reasoning workbench</Link>.</p>}
+          <summary className="rs-more">{rest.length} more {rest.length === 1 ? "claim" : "claims"}</summary>
+          <ul className="mt-2 space-y-1.5">{rest.map((c) => <li key={c.id} className={SMALL}><TierPill tier={c.tier} /> <span className="kicker">{claimKindLabel(c.kind)}</span> {c.statement}</li>)}</ul>
         </details>
       )}
     </div>
@@ -270,7 +266,8 @@ function CancerGroup({ c, compact = false }: { c: DrugCancerView; compact?: bool
   const total = c.efficacy.length + c.overallSurvival.length + c.safety.length + c.absence.length;
   const effCap = compact ? 1 : 4;
   const safeCap = compact ? 1 : 3;
-  const maxRest = compact ? 0 : Infinity;
+  // Compact lists show one lead per category. All overflow goes to the same cancer filter.
+  const more = compact && [c.efficacy, c.overallSurvival, c.safety, c.absence].some(group => group.length > 1);
   return (
     <div className="card p-4">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -278,10 +275,11 @@ function CancerGroup({ c, compact = false }: { c: DrugCancerView; compact?: bool
         <span className="text-xs text-muted tabular-nums">{total} {total === 1 ? "claim" : "claims"}</span>
       </div>
       <div className="space-y-4">
-        <ClaimList title="Efficacy" claims={c.efficacy} cap={effCap} maxRest={maxRest} />
-        <ClaimList title="Overall survival" claims={c.overallSurvival} cap={effCap} maxRest={maxRest} />
-        <ClaimList title="Safety" claims={c.safety} cap={safeCap} maxRest={maxRest} />
-        <ClaimList title="Not yet tested" claims={c.absence} cap={safeCap} maxRest={maxRest} />
+        <ClaimList title="Efficacy" claims={c.efficacy} cap={effCap} compact={compact} />
+        <ClaimList title="Overall survival" claims={c.overallSurvival} cap={effCap} compact={compact} />
+        <ClaimList title="Safety" claims={c.safety} cap={safeCap} compact={compact} />
+        <ClaimList title="Not yet tested" claims={c.absence} cap={safeCap} compact={compact} />
+        {more && <Link className="text-xs underline" href={`/reasoning/?tab=claims&cancer=${encodeURIComponent(c.cancer)}`}>See all claims for this cancer</Link>}
         {c.ongoingTrials.length > 0 && <div className="flex flex-wrap items-center gap-1.5"><span className="kicker me-1">Ongoing registered trials</span>{c.ongoingTrials.map(nctLink)}</div>}
       </div>
     </div>

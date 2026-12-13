@@ -37,7 +37,7 @@ export const defeaters: Defeater[] = [
 
   limit("catnon-interim-erratum", "catnon-adjuvant-os", quote("CATNON correction, PubMed ErratumFor reference", "29131794",
     "Lancet. 2017 Oct 7;390(10103):1645-1653. doi: 10.1016/S0140-6736(17)31442-3."),
-  "The journal corrected the first CATNON interim report in 2017. The PubMed notice does not specify what changed. The 2021 analysis is a separate report."),
+  "The journal corrected the first CATNON interim report in 2017. The PubMed notice does not specify what changed. The later analysis is a separate report."),
   limit("catnon-adjuvant-mixed-idh", "catnon-adjuvant-os", quote("CATNON and IDH status", "34000245",
     "Clinical benefit was dependent on IDH1 and IDH2 mutational status."),
   "The overall figures include IDH wild-type tumours. The exploratory analysis found that the benefit varied with IDH status."),

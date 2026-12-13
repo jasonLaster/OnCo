@@ -181,6 +181,53 @@ function cloneResult(g: ArgumentGraph, d: ArgumentData, results: Map<string, Cit
   if (b) d.bindings = [...d.bindings, { ...b, result: newId }];
 }
 
+/**
+ * Each grade mutation needs a fresh graph, but rebuilding every unrelated trial for
+ * every claim is quadratic. Keep the claims being graded and all their premises.
+ * Include uncited results by root cohort and paper (interaction tests and subsequent
+ * therapy), plus later cuts. Check the complete unmodified ledgers against the full
+ * graph before running the same mutations, including the cross-design donor from g.
+ */
+function gradeFixtures(g: ArgumentGraph) {
+  const bySource = new Map<string, string[]>();
+  const order = new Map([...g.results.keys()].map((id, i) => [id, i]));
+  const sources = (id: string) => {
+    const { pmid, result } = g.results.get(id)!;
+    const roots = "cohort" in result && result.cohort ? g.rootCohorts(result.cohort) : [];
+    return [`pmid:${pmid}`, ...roots];
+  };
+  for (const id of g.results.keys()) for (const key of sources(id)) {
+    const list = bySource.get(key);
+    if (list) list.push(id); else bySource.set(key, [id]);
+  }
+  return (ids: string[]) => {
+    const claims = [...new Set(ids.flatMap(id => [id, ...g.premisesOf(id)]))].map(id => g.claims.get(id)!);
+    const cited = claims.flatMap(c => c.evidence.flatMap(l => l.result ? [l.result] : []));
+    const results = new Set(cited.flatMap(id => sources(id).flatMap(key => bySource.get(key)!)));
+    for (const id of results) {
+      const next = g.supersededBy(id);
+      if (next) results.add(next);
+    }
+    // Keep the original order when several interaction tests inform a ledger entry.
+    const ordered = [...results].sort((a, b) => order.get(a)! - order.get(b)!);
+    const cohorts = new Set(ordered.flatMap(id => {
+      const r = g.results.get(id)!.result;
+      return "cohort" in r && r.cohort ? g.cohortChain(r.cohort) : [];
+    }));
+    const fixture = new A.ArgumentGraph({
+      claims, consumers: [], defeaters: [...new Set(claims.flatMap(c => g.defeatersOn(c.id)))],
+      cohorts: [...cohorts].flatMap(id => g.cohorts.get(id) ?? []),
+      bindings: ordered.flatMap(id => g.bindings.get(id) ?? []),
+    }, new Map(ordered.map(id => [id, g.results.get(id)!])), { cancerParents: g.cancerParents });
+    for (const id of ids) {
+      if (JSON.stringify(fixture.gradeClaim(id)) !== JSON.stringify(g.gradeClaim(id))) {
+        throw new Error(`Grade fixture changed the ledger for ${id}`);
+      }
+    }
+    return fixture;
+  };
+}
+
 const supportingResultLines = (c: Claim) => c.evidence.filter(l => l.result && l.direction === "supports");
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -648,6 +695,7 @@ export function runReasoningEval(): EvalReport {
   // AXIS 5: REASONING
   // =====================================================================================================================
 
+  const gradeFixture = gradeFixtures(g);
   probe("reasoning", "grade-monotone", "GRADE tiers move the right way under defeaters, resolutions, duplicates, independent lines and wider intervals", L => {
     const graded = claims.filter(c => tierOf(g, c.id) !== "untested");
     const dependents = (id: string) => claims.filter(c => c.premises.includes(id)).map(c => c.id);
@@ -658,19 +706,20 @@ export function runReasoningEval(): EvalReport {
     graded.forEach((c, i) => {
       const before = tierIdx(tierOf(g, c.id));
       const deps = dependents(c.id).map(id => [id, tierIdx(tierOf(g, id))] as const);
+      const fixture = gradeFixture([c.id, ...deps.map(([id]) => id)]);
       // (a) An open defeater never raises the tier, of the claim or of a claim resting on it.
-      const Ga = mutate(g, d => { d.defeaters = [...d.defeaters, { id: `eval-defeater-${i}`, target: { claim: c.id }, kind: kinds[i % 3], statement: "eval", basis: { claim: c.id }, status: "open" }]; });
+      const Ga = mutate(fixture, d => { d.defeaters = [...d.defeaters, { id: `eval-defeater-${i}`, target: { claim: c.id }, kind: kinds[i % 3], statement: "eval", basis: { claim: c.id }, status: "open" }]; });
       n++; if (tierIdx(tierOf(Ga, c.id)) < before) bad.defeater++;
       for (const [id, t] of deps) if (tierIdx(tierOf(Ga, id)) < t) bad.defeater++;
       // (b) Resolving a stated defeater never lowers it.
       for (const df of g.defeatersOn(c.id).filter(x => x.status !== "resolved")) {
-        const Gb = mutate(g, d => { d.defeaters = d.defeaters.map(x => (x.id === df.id ? { ...x, status: "resolved" as const, resolution: { statement: "eval", basis: x.basis } } : x)); });
+        const Gb = mutate(fixture, d => { d.defeaters = d.defeaters.map(x => (x.id === df.id ? { ...x, status: "resolved" as const, resolution: { statement: "eval", basis: x.basis } } : x)); });
         n++; if (tierIdx(tierOf(Gb, c.id)) > before) bad.resolve++;
       }
       // (b') Acknowledging an open doubt in a note never lowers it.
       const open = g.doubts(c).filter(x => x.status === "open" && x.on.result);
       if (open.length) {
-        const Gn = mutate(g, d => replaceClaim(d, { ...c, evidence: c.evidence.map(l => {
+        const Gn = mutate(fixture, d => replaceClaim(d, { ...c, evidence: c.evidence.map(l => {
           const keys = open.filter(x => x.on.result === l.result).map(x => { const s = x.key.split("/").slice(2).join("/"); return s.startsWith("gap-") ? s.slice(4) : s; });
           return keys.length ? { ...l, applicability: { ...l.applicability, ...Object.fromEntries(keys.map(k => [k, "eval note"])) } } : l;
         }) }));
@@ -680,15 +729,15 @@ export function runReasoningEval(): EvalReport {
       if (!sup.length) return;
       const line = sup[i % sup.length];
       // (c) The same line twice, or a copy of its result in the same cohort, changes nothing.
-      const Gc = mutate(g, d => replaceClaim(d, { ...c, evidence: [...c.evidence, line] }));
+      const Gc = mutate(fixture, d => replaceClaim(d, { ...c, evidence: [...c.evidence, line] }));
       n++; if (tierIdx(tierOf(Gc, c.id)) !== before) bad.duplicate++;
-      const Gs = mutate(g, (d, results) => {
+      const Gs = mutate(fixture, (d, results) => {
         cloneResult(g, d, results, line.result!, `eval-same-${i}`, { supersedes: undefined });
         replaceClaim(d, { ...c, evidence: [...c.evidence, { ...line, result: `eval-same-${i}`, overlapNote: "eval duplicate" }] });
       });
       n++; if (tierIdx(tierOf(Gs, c.id)) !== before) bad.sameCohort++;
       // (d) An independent concordant line never lowers it: a copy in a new cohort, and a randomized line of another design.
-      const Gi = mutate(g, (d, results) => {
+      const Gi = mutate(fixture, (d, results) => {
         d.cohorts = [...d.cohorts, { id: `eval-indep-${i}`, description: "eval" }];
         cloneResult(g, d, results, line.result!, `eval-indep-${i}`, { cohort: `eval-indep-${i}`, supersedes: undefined, pmid: `eval-${i}` });
         replaceClaim(d, { ...c, evidence: [...c.evidence, { ...line, result: `eval-indep-${i}` }] });
@@ -696,7 +745,7 @@ export function runReasoningEval(): EvalReport {
       n++; if (tierIdx(tierOf(Gi, c.id)) > before) bad.independent++;
       if (randomizedLines.length) {
         const donor = randomizedLines[(i * 7) % randomizedLines.length];
-        const Gx = mutate(g, (d, results) => {
+        const Gx = mutate(fixture, (d, results) => {
           d.cohorts = [...d.cohorts, { id: `eval-xdesign-${i}`, description: "eval" }];
           cloneResult(g, d, results, donor.l.result!, `eval-xdesign-${i}`, { cohort: `eval-xdesign-${i}`, supersedes: undefined, pmid: `eval-x-${i}` });
           replaceClaim(d, { ...c, evidence: [...c.evidence, { ...donor.l, direction: "supports" as const, result: `eval-xdesign-${i}`, applicability: {} }] });
@@ -707,7 +756,7 @@ export function runReasoningEval(): EvalReport {
       if (c.kind === "effect") {
         const rel = sup.find(l => clinicalOf(g, l.result!)?.kind === "relative-effect" && ciOf(g, l.result!) && !crossesOne(ciOf(g, l.result!)));
         if (rel) {
-          const Gw = mutate(g, (_d, results) => {
+          const Gw = mutate(fixture, (_d, results) => {
             const src = results.get(rel.result!)!;
             const ci = ciOf(g, rel.result!)!;
             results.set(rel.result!, { ...src, result: { ...(src.result as object), confidenceInterval: { ...ci, lower: Math.min(ci.lower, 0.5), upper: Math.max(ci.upper, 1.6) } } as unknown as PaperResult });
@@ -756,8 +805,9 @@ export function runReasoningEval(): EvalReport {
     for (const c of claims) {
       if (c.evidence.length < 2) continue;
       const shuffled = [...c.evidence].sort(() => r.next() - 0.5);
-      const Gr = mutate(g, d => replaceClaim(d, { ...c, evidence: [...c.evidence].reverse() }));
-      const Gs = mutate(g, d => replaceClaim(d, { ...c, evidence: shuffled }));
+      const fixture = gradeFixture([c.id]);
+      const Gr = mutate(fixture, d => replaceClaim(d, { ...c, evidence: [...c.evidence].reverse() }));
+      const Gs = mutate(fixture, d => replaceClaim(d, { ...c, evidence: shuffled }));
       if (tierOf(Gr, c.id) !== tierOf(g, c.id) || tierOf(Gs, c.id) !== tierOf(g, c.id)) orderBad++;
     }
     L.check(orderBad === 0, `${orderBad} claims change tier when their lines are reordered`);

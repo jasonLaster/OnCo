@@ -85,3 +85,16 @@ npx tsx scripts/reasoning/cohort-evaluation.ts reader-a.json reader-b.json adjud
 ```
 
 Each reader file contains one object per PMID with inspected regions, gaps and rows. Resolve disagreements from the sources. Use consistent terms and source coordinates across files. The scorer uses exact field equality, so different spellings need review. Preserve conflicting values instead of averaging them. The adjudication file names the reviewer, the resolved rows and reason per PMID, and audited counts of invented intersections, reversed arms and false replications. The submission holds reports, baseline reports and measured costs. Use null for unmeasured costs. The scorer consumes each submitted row at most once. Missing reports or adjudications withhold aggregate metrics. No eligible tests gives null test recall. The scoring command exits nonzero until the holdout passes.
+
+## Checking extraction completeness before scoring
+
+Keep one candidate per independently printed statistic. A coefficient, its effect size and the associated interaction test can share an analysis and a source row. Give each its own measure, value and location. Keep an interval with the estimate it describes. Never convert an unlabelled interaction statistic into a p-value, infer the fitted sample size from enrollment, or expand a common p-value bound into individual exact values.
+
+For a blinded extraction, run the first command on the candidate report array alone. A nonzero exit with flags identifies numbers embedded in model descriptions. Inspect each cell against the source. The diagnostic neither authors results nor changes the submission. The second command is for the coordinator after sealing both files.
+
+```sh
+npx tsx scripts/reasoning/cohort-evaluation.ts --preflight reports.json
+npx tsx scripts/reasoning/cohort-evaluation.ts --bounds reference.json submission.json
+```
+
+The ceiling sums the smaller of the submitted and adjudicated counts for each report and row kind. It assumes every possible match succeeds. The frozen pilot has 2,018 eligible rows and 1,790 submitted rows, so at most 88.7% can match. Meeting the 90% gate requires at least 1,817 correct rows. The first pass fails regardless of the pending safety and precision findings. Keep this submission sealed. Use these reports for error analysis and reserve fresh study families to validate any revised pipeline.

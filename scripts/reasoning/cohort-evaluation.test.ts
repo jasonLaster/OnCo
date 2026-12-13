@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { inventory, compareFigure } from "./region-inventory";
-import { evaluate } from "./cohort-evaluation";
+import { embeddedMeasures, evaluate, pilotBounds, preflightReports } from "./cohort-evaluation";
 import holdout from "../../docs/ingestion/cohort-holdout.json";
 
 it("locates multi-level headers, notes, assets and cited PMIDs in the exact document", () => {
@@ -30,6 +30,17 @@ it("requires adjudication, exact one-to-one matching and zero safety errors", ()
   const review = { reviewer: "third", decisions: reports.map(({ pmid, rows }) => ({ pmid, rows, reason: "resolved" })),
     safety: { intersections: 0, reversals: 0, falseReplications: 0 } };
   const submission = { reports: structuredClone(reports), baseline: reports.map(r => ({ ...r, rows: [] })), tokens: null, seconds: 40, reviewMinutes: 10 };
+  expect(preflightReports(reports)).toEqual([]);
+  const first = reports[0];
+  const flagged = preflightReports([{ ...first, rows: [{ ...sample, model: "Cox, β 1.2" }] }]);
+  expect(flagged).toEqual([{ pmid: first.pmid, flags: [{ index: 0, location: "row", embedded: ["coefficient"] }] }]);
+  const gold = { reviewer: review.reviewer, decisions: review.decisions };
+  const fewer = structuredClone(submission);
+  for (const r of fewer.reports.slice(0,3)) r.rows = [];
+  fewer.reports[3].rows.push(sample, sample, sample);
+  expect(pilotBounds(gold, fewer)).toMatchObject({ proposed: 20, maximumMatches: 17, recallCeiling: 0.85, minimumShortfall: 1 });
+  fewer.reports.pop();
+  expect(() => pilotBounds(gold, fewer)).toThrow(/Incomplete report/);
   expect(evaluate(reports, reports).accepted).toBe(false);
   expect(evaluate(reports, reports, review, submission)).toMatchObject({ accepted: true, metrics: { testRecall: null, perAdditionalRow: { seconds: 2, tokens: null } } });
   review.safety.reversals++;
@@ -39,4 +50,13 @@ it("requires adjudication, exact one-to-one matching and zero safety errors", ()
   expect(evaluate(reports, reports, review, submission).accepted).toBe(false);
   submission.reports[0].rows = [{ ...sample, denominator: "6" }];
   expect(evaluate(reports, reports, review, submission).metrics?.correct).toBe(19);
+});
+
+
+it("flags statistics stored in model prose without turning them into verified rows", () => {
+  expect(embeddedMeasures("linear, interaction P 0.28, ES 0.005")).toEqual(["effect-size","interaction-test"]);
+  expect(embeddedMeasures("Cox, β −1.703, SE 0.252")).toEqual(["coefficient"]);
+  expect(embeddedMeasures("baseline, Cohen f² 0.01")).toEqual(["effect-size"]);
+  expect(embeddedMeasures("beta regression, estimated at 2 years")).toEqual([]);
+  expect(embeddedMeasures(null)).toEqual([]);
 });

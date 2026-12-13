@@ -31,6 +31,8 @@ For cohort work, save `--pmid <id> --pmcid <id> --inventory` to a temporary file
 `--region t1.r3` or tables with `--region t1`. Use `--supplement --inventory` for the page index. Keep arm counts,
 measurement timing and missingness with the analysis that reports them. Read sibling levels, null tests, notes
 and sensitivity analyses before making claims. Record inaccessible regions and conflicts in the handoff.
+Separate coefficients, effect sizes and interaction tests when the source prints them separately.
+Keep intervals with their estimates. Do not bury estimates in descriptions of the statistical model.
 Keep clinical stage distinct from postoperative staging. Never infer a joint subgroup by combining marginal
 rows or use an interaction p-value as the test for one row. See [cohort review](COHORT-DEPTH.md).
 

@@ -1,4 +1,6 @@
 /** Compare independent inventories, then score a sealed submission against adjudicated rows.
+ * npx tsx scripts/reasoning/cohort-evaluation.ts --preflight reports.json
+ * npx tsx scripts/reasoning/cohort-evaluation.ts --bounds reference.json submission.json
  * npx tsx scripts/reasoning/cohort-evaluation.ts reader-a.json reader-b.json [adjudication.json submission.json]
  */
 import { readFileSync, realpathSync } from "node:fs";
@@ -15,8 +17,10 @@ const row = z.strictObject({
   value: text, interval: text.nullable(), denominator: text.nullable(),
 });
 const reports = z.array(z.strictObject({ pmid: text, inspected: z.array(text), gaps: z.array(text), rows: z.array(row) }));
-const adjudication = z.strictObject({
+const reference = z.strictObject({
   reviewer: text, decisions: z.array(z.strictObject({ pmid: text, reason: text, rows: z.array(row) })),
+});
+const adjudication = reference.extend({
   safety: z.strictObject({ intersections: z.number().int().nonnegative(), reversals: z.number().int().nonnegative(), falseReplications: z.number().int().nonnegative() }),
 });
 const cost = z.number().nonnegative();
@@ -58,7 +62,7 @@ function reviewPairs(delta: ReturnType<typeof differences>) {
   });
 }
 
-export function evaluate(first: unknown, second: unknown, review?: unknown, extraction?: unknown) {
+function frozenGroups() {
   const ids = new Set(holdout.map(r => r.pmid));
   if (ids.size !== protocol.holdoutSize || new Set(holdout.map(r => r.study)).size !== ids.size ||
       protocol.development.some(id => ids.has(id))) throw Error("Invalid frozen selection");
@@ -67,6 +71,66 @@ export function evaluate(first: unknown, second: unknown, review?: unknown, extr
     if (byId.size !== rs.length || rs.some(r => !ids.has(r.pmid))) throw Error("Duplicate or out-of-sample report");
     return byId;
   }
+  return group;
+}
+
+// These warnings locate candidates for source review. A coefficient and its
+// interaction p-value can share context but cannot both occupy the value field.
+export function embeddedMeasures(model: string | null) {
+  if (!model) return [];
+  const measures: string[] = [];
+  const terms: [string,RegExp][] = [
+    ["coefficient", /(?:^|[^\p{L}])(?:β|beta|coefficient)\s*[:=]?\s*[+−-]?(?:\d|\.\d)/iu],
+    ["effect-size", /\b(?:ES|effect size|Cohen(?:'s|’s)? f(?:²|2))\s*[:=]?\s*[+−-]?(?:\d|\.\d)/iu],
+    ["interaction-test", /\binteraction\s+p(?:[ -]?value)?\s*(?:[=:<>≤≥]\s*)?(?:\d|\.\d)/iu],
+  ];
+  for (const [name, pattern] of terms) if (pattern.test(model)) measures.push(name);
+  return measures;
+}
+
+function embeddedRows(rows: Row[]) {
+  return rows.flatMap((r, index) => {
+    const embedded = embeddedMeasures(r.model);
+    return embedded.length ? [{ index, location: r.location, embedded }] : [];
+  });
+}
+
+/** Blinded workers can check their own candidate rows without a reference file. */
+export function preflightReports(input: unknown) {
+  return reports.parse(input).flatMap(({ pmid, rows }) => {
+    const flags = embeddedRows(rows);
+    return flags.length ? [{ pmid, flags }] : [];
+  });
+}
+
+/** An upper bound can disprove feasibility before safety review. It can never establish acceptance. */
+export function pilotBounds(gold: unknown, extraction: unknown) {
+  const group = frozenGroups();
+  const decisions = group(reference.parse(gold).decisions);
+  const submitted = group(submission.parse(extraction).reports);
+  const papers = holdout.map(({ pmid }) => {
+    const expected = decisions.get(pmid)?.rows, actual = submitted.get(pmid)?.rows;
+    if (!expected || !actual) throw Error("Incomplete report " + pmid);
+    if (new Set(expected.map(key)).size !== expected.length) throw Error("Repeated adjudicated row " + pmid);
+    const counts = (kind: Row["kind"]) => {
+      const eligible = expected.filter(r => r.kind === kind).length;
+      const proposed = actual.filter(r => r.kind === kind).length;
+      return { eligible, proposed, maximumMatches: Math.min(eligible, proposed) };
+    };
+    const estimates = counts("estimate"), tests = counts("test");
+    return { pmid, estimates, tests, flags: embeddedRows(actual) };
+  });
+  const totals = papers.flatMap(p => [p.estimates,p.tests]);
+  const eligible = totals.reduce((n,p) => n + p.eligible, 0);
+  const proposed = totals.reduce((n,p) => n + p.proposed, 0);
+  const maximumMatches = totals.reduce((n,p) => n + p.maximumMatches, 0);
+  const required = Math.ceil(eligible * protocol.minimumRecall);
+  return { eligible, proposed, maximumMatches, required, minimumShortfall: Math.max(0, required - maximumMatches),
+    recallCeiling: eligible ? maximumMatches / eligible : null, papers };
+}
+
+export function evaluate(first: unknown, second: unknown, review?: unknown, extraction?: unknown) {
+  const group = frozenGroups();
   const a = group(reports.parse(first)), b = group(reports.parse(second));
   const judged = review ? adjudication.parse(review) : undefined;
   const decisions = group(judged?.decisions ?? []);
@@ -105,11 +169,20 @@ export function evaluate(first: unknown, second: unknown, review?: unknown, extr
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const files = process.argv.slice(2);
-  if (![2, 4].includes(files.length) || new Set(files.map(file => realpathSync(file))).size !== files.length)
-    throw Error("Provide two separate reviewer files and optionally the adjudication and submission");
-  const [a,b,review,submission] = files.map(file => JSON.parse(readFileSync(file, "utf8")));
-  const report = evaluate(a, b, review, submission);
-  console.log(JSON.stringify(report, null, 2));
-  if (submission && !report.accepted) process.exitCode = 1;
+  if (process.argv[2] === "--preflight") {
+    if (process.argv.length !== 4) throw Error("--preflight requires a single array of reports");
+    const flags = preflightReports(JSON.parse(readFileSync(process.argv[3], "utf8")));
+    console.log(JSON.stringify(flags, null, 2));
+    process.exitCode = flags.length ? 1 : 0;
+  } else {
+    const bounds = process.argv[2] === "--bounds";
+    const files = process.argv.slice(bounds ? 3 : 2);
+    if (![2, 4].includes(files.length) || new Set(files.map(file => realpathSync(file))).size !== files.length)
+      throw Error("Provide two separate reviewer files and optionally the adjudication and submission");
+    const [a,b,review,submission] = files.map(file => JSON.parse(readFileSync(file, "utf8")));
+    if (bounds && files.length !== 2) throw Error("--bounds requires reference.json and submission.json");
+    const report = bounds ? pilotBounds(a, b) : evaluate(a, b, review, submission);
+    console.log(JSON.stringify(report, null, 2));
+    if (submission && "accepted" in report && !report.accepted) process.exitCode = 1;
+  }
 }

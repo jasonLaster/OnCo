@@ -99,6 +99,7 @@ import { wave25GiBackfill } from "./ingestion-backfill-wave25-gi-2026-12";
 import { wave26GiBackfill } from "./ingestion-backfill-wave26-gi-2026-12";
 import { pool03GiBackfill } from "./ingestion-backfill-pool03-gi-2026-12";
 import { pool10GiBackfill } from "./ingestion-backfill-pool10-gi-2026-12";
+import { pool18GiBackfill } from "./ingestion-backfill-pool18-gi-2026-12";
 import { giBackfill } from "./ingestion-backfill-gi-2026-12";
 import { wave9hBackfill } from "./ingestion-backfill-wave9-gi-gu-2026-12";
 import { wave10hBreastBackfill } from "./ingestion-backfill-wave10-breast-2026-12";
@@ -214,6 +215,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     pool03GiBackfill[name],
     pool09BreastBackfill[name],
     pool10GiBackfill[name],
+    pool18GiBackfill[name],
     pool05HemeBackfill[name],
     pool06CnsRareBackfill[name],
     pool08HemeBackfill[name],

@@ -113,6 +113,7 @@ import pool02ThoracicGynaeResults from "./paper-results-fulltext-pool02-thoracic
 import pool12ThoracicGynaeResults from "./paper-results-fulltext-pool12-thoracic-gynae-2026-12.json";
 import pool03GiResults from "./paper-results-fulltext-pool03-gi-2026-12.json";
 import pool10GiResults from "./paper-results-fulltext-pool10-gi-2026-12.json";
+import pool18GiResults from "./paper-results-fulltext-pool18-gi-2026-12.json";
 import kaposiSarcoma from "./paper-results-kaposi-sarcoma-2026-12.json";
 import thymicTumours from "./paper-results-thymic-tumours-2026-12.json";
 import penileCancer from "./paper-results-penile-cancer-2026-12.json";
@@ -138,6 +139,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   pool03GiResults,
   pool09BreastResults,
   pool10GiResults,
+  pool18GiResults,
   pool05HemeResults,
   pool06CnsRare,
   pool08HemeResults,

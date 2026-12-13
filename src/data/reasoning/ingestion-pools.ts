@@ -38,3 +38,4 @@ import { pool208 } from "./ingestion-backfill-pool208-breast-2026-12"; ingestion
 import { pool209 } from "./ingestion-backfill-pool209-germline-2026-12"; ingestionPools.push(pool209);
 import { pool210 } from "./ingestion-backfill-pool210-lung-2026-12"; ingestionPools.push(pool210);
 import { pool212 } from "./ingestion-backfill-pool212-oncology-approvals-2026-12"; ingestionPools.push(pool212);
+import { pool213 } from "./ingestion-backfill-pool213-detection-2026-12"; ingestionPools.push(pool213);

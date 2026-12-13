@@ -94,6 +94,7 @@ import { wave24GiBackfill } from "./ingestion-backfill-wave24-gi-2026-12";
 import { wave25GiBackfill } from "./ingestion-backfill-wave25-gi-2026-12";
 import { wave26GiBackfill } from "./ingestion-backfill-wave26-gi-2026-12";
 import { pool03GiBackfill } from "./ingestion-backfill-pool03-gi-2026-12";
+import { pool10GiBackfill } from "./ingestion-backfill-pool10-gi-2026-12";
 import { giBackfill } from "./ingestion-backfill-gi-2026-12";
 import { wave9hBackfill } from "./ingestion-backfill-wave9-gi-gu-2026-12";
 import { wave10hBreastBackfill } from "./ingestion-backfill-wave10-breast-2026-12";
@@ -198,6 +199,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     wave26BreastBackfill[name], wave26ThoracicGynaeBackfill[name], wave26GiBackfill[name], wave26HemeLymphoidBackfill[name], wave26HemeMyeloidBackfill[name], wave26CnsRareBackfill[name], wave26UnboundBackfill[name],
     pool01BreastBackfill[name],
     pool03GiBackfill[name],
+    pool10GiBackfill[name],
     pool05HemeBackfill[name],
   ].filter((a): a is NonNullable<typeof a> => Boolean(a));
   const claims = [...slice.claims, ...adds.flatMap(a => a.claims)];

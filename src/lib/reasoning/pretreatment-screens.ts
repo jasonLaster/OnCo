@@ -31,7 +31,7 @@ import { cancerRelation, type AtomicValues, type Dimension, type Situation } fro
 
 /** A test the label asks for before the first dose that no Situation dimension records, so no statement clears it. */
 export type UnstatedTest = "thiamineLevel";
-type Precaution = "pemetrexedSupplementation" | "tumourLysisRisk" | "crsMonitoring";
+type Precaution = "pemetrexedSupplementation" | "tumourLysisRisk" | "crsMonitoring" | "bispecificStepUp" | "carTMonitoring" | "liveVaccines";
 export type ScreenDimension = Dimension | UnstatedTest | Precaution;
 
 export type ScreenRule = {
@@ -47,7 +47,7 @@ export type ScreenRule = {
   includeBackbones?: boolean;
 } & (
   | { dimension: Dimension | UnstatedTest }
-  | { dimension: Precaution; precaution: (patient: Situation, parents?: ReadonlyMap<string, string>) => string }
+  | { dimension: Precaution; precaution: (patient: Situation, parents: ReadonlyMap<string, string> | undefined, drugs: readonly string[]) => string }
 );
 
 export type RequiredScreen = {
@@ -73,9 +73,20 @@ export const QT_SCREENED: readonly string[] = [...new Set([
 
 export const HBV_SCREENED: readonly string[] = [...ANTI_CD20, ...CAR_T, ...CD20_BISPECIFICS, ...BTK_INHIBITORS, ...ANTI_CD38];
 
+// Board summaries group by dimension. Keep CAR T-cell preparation, bispecific step-up
+// dosing and tebentafusp monitoring separate so one product's instructions cannot replace another's.
+const carTLabels = [
+  "9b70606e-b99c-4272-a0f1-b5523cce0c59", // Yescarta
+  "594bb413-af3b-4b97-afb3-bfe2b174f2ed", // Breyanzi
+  "a16108c2-7ca7-45af-965e-54bda4713022", // Tecartus
+  "aad3ba54-dfd3-4cb3-9e2b-c5ef89559189", // Kymriah
+  "7d040b91-3fb8-41db-ba7f-60a36f06e2c2", // Carvykti
+  "b90c1fe7-f5cc-464e-958a-af36e9c26d7c", // Abecma
+].map(dailymed);
+
 export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
   {
-    dimension: "dpydStatus", test: "DPYD genotype", drugs: FLUOROPYRIMIDINES, systemicOnly: true,
+    dimension: "dpydStatus", test: "DPYD genotype", drugs: FLUOROPYRIMIDINES, systemicOnly: true, includeBackbones: true,
     basis: "The US labels of capecitabine and fluorouracil carry a boxed warning of serious adverse reactions or death with complete DPD deficiency, and say: \"Test patients for genetic variants of DPYD prior to initiating\" treatment \"unless immediate treatment is necessary\" (Xeloda; fluorouracil injection; DailyMed, read 2026-12-12).",
     sources: [dailymed("e702d84d-7162-4751-bf37-d724cc7e45a5"), dailymed("1daf714b-704c-4bcc-b6e0-6f0eb2bfe66b")],
   },
@@ -131,6 +142,29 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
     sources: [dailymed("24a49f57-d2fc-4ffe-9eb1-fe0460c6b067")],
   },
   {
+    dimension: "bispecificStepUp", test: "bispecific antibody step-up dosing and CRS and ICANS monitoring", drugs: CD20_BISPECIFICS,
+    precaution: (_patient, _parents, drugs) => [
+      "Confirm the step-up dosing schedule and where the team will monitor and treat cytokine release syndrome (CRS) and neurological toxicity, including ICANS.",
+      drugs.includes("epcoritamab") && "For epcoritamab, assess whether monitoring at the first full dose should be in hospital or as an outpatient.",
+      drugs.includes("glofitamab") && "For glofitamab, confirm obinutuzumab pretreatment and hospital monitoring during and for 24 hours after the first step-up infusion.",
+    ].filter(Boolean).join(" "),
+    basis: "The Epkinly, Columvi and Lunsumio labels specify step-up dosing to reduce the risk of CRS and monitoring for neurological toxicity, including ICANS. The schedule and observation requirements depend on the product and indication.",
+    sources: [dailymed("d7836711-b677-412d-bf2d-0f7c8444103a"), dailymed("3516e753-f064-4d30-9bd5-e3f2e143f75d"), dailymed("2ef0cf38-101c-4681-98fe-c05dc9ead443")],
+  },
+  {
+    dimension: "carTMonitoring", test: "CAR T-cell monitoring and readiness to treat CRS and ICANS", drugs: CAR_T,
+    precaution: () => "Before infusion, confirm that the team can monitor and promptly treat cytokine release syndrome (CRS) and neurological toxicity, including ICANS.",
+    basis: "The US CAR T-cell labels warn of serious cytokine release syndrome and neurological toxicity. Confirm the observation plan for the chosen product.",
+    sources: carTLabels,
+  },
+  {
+    dimension: "liveVaccines", test: "live vaccine timing before lymphodepleting chemotherapy", drugs: CAR_T,
+    precaution: (_patient, _parents, drugs) => "Review vaccination dates. Avoid live virus vaccines for at least 6 weeks before lymphodepleting chemotherapy starts, during CAR T-cell treatment and until immune recovery."
+      + (drugs.includes("tisagenlecleucel") ? " For tisagenlecleucel, this precaution applies to all live vaccines." : ""),
+    basis: "The US labels advise against live virus vaccines from at least 6 weeks before lymphodepletion through immune recovery. Kymriah specifies live vaccines.",
+    sources: carTLabels,
+  },
+  {
     dimension: "thiamineLevel", test: "thiamine (vitamin B1) level", drugs: ["fedratinib"],
     basis: "The fedratinib label carries a boxed warning of encephalopathy, including Wernicke's, and says: \"Assess thiamine levels in all patients prior to starting INREBIC. Do not start INREBIC in patients with thiamine deficiency; replete thiamine prior to treatment initiation.\" (Inrebic; DailyMed, read 2026-12-12). No patient fact the board reads records a thiamine level, so this screen is always asked.",
     sources: [dailymed("f0f55a2a-4e0c-4cba-8571-03e1424486d7")],
@@ -161,15 +195,17 @@ export function requiredScreensFor(o: DecisionOption, patient: Situation, cancer
   const drugs = optionDrugs(o);
   if (!drugs.length && !o.coAdministered?.length) return [];
   const topical = topicalDrugs(o);
+  const regimens = o.coAdministered?.length ? safetyRegimens(o) : undefined;
+  const possible = regimens ? [...new Set(regimens.flat())] : drugs;
   const out: RequiredScreen[] = [];
   let reads: Set<Dimension> | undefined;
   for (const rule of PRETREATMENT_SCREENS) {
-    const eligible = rule.includeBackbones && o.coAdministered?.length ? [...new Set(safetyRegimens(o).flat())] : drugs;
+    const eligible = rule.includeBackbones ? possible : drugs;
     const found = eligible.filter(d => rule.drugs.includes(d) && !(rule.systemicOnly && topical.includes(d)));
     if (!found.length) continue;
     const screen = { option: o.id, dimension: rule.dimension, test: rule.test, drugs: found, basis: rule.basis, sources: rule.sources };
     if ("precaution" in rule) {
-      out.push({ ...screen, detail: rule.precaution(patient, cancerParents) });
+      out.push({ ...screen, detail: rule.precaution(patient, cancerParents, found) });
       continue;
     }
     const dimension = rule.dimension;
@@ -183,7 +219,9 @@ export function requiredScreensFor(o: DecisionOption, patient: Situation, cancer
     if (!unstated && reads.has(dimension)) continue;
     const exposure = found.every(d => drugs.includes(d))
       ? `${o.label} gives ${found.join(", ")}; `
-      : `If the chosen regimen includes ${found.join(" or ")}, `;
+      : dimension === "dpydStatus" && regimens?.every(r => r.some(d => found.includes(d)))
+        ? `Every permitted chemotherapy regimen includes ${found.join(" or ")}. `
+        : `If the chosen regimen includes ${found.join(" or ")}, `;
     out.push({
       ...screen,
       detail: stated?.length

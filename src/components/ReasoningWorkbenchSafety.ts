@@ -518,18 +518,31 @@ function numLite(atoms: SafetyAtomsLite | undefined, key: string): number | unde
 
 /** Project adverse measurements onto the existing drug gates only. A reassuring atom cannot erase a stated risk.
  * Active ILD needs a review even for drugs that would only warn on a history of ILD. */
-export function measuredSafetyFacts(atoms: SafetyAtomsLite) {
+export function measuredSafetyFacts(atoms: SafetyAtomsLite, patient: Readonly<Record<string, unknown>> = {}) {
   const facts: Pick<Situation, "baselineNeuropathy" | "cardiacFunction" | "priorIld" | "anticoagulation" | "bleedingRisk"> = {};
   const text = (v: number | string | undefined) => typeof v === "string" ? v.trim().toLowerCase() : undefined;
   const lvef = numLite(atoms, "lvefPercent");
   const ild = text(atoms.interstitialLungDisease);
-  if ((numLite(atoms, "neuropathyGrade") ?? 0) >= 2) facts.baselineNeuropathy = ["grade-2-or-higher"];
+  const neuropathy = neuropathyBand(patient, atoms);
+  if (neuropathy) facts.baselineNeuropathy = neuropathy;
   if (lvef !== undefined && lvef < 50) facts.cardiacFunction = ["lvef-reduced"];
   if (ild === "history" || ild === "active") facts.priorIld = ["history-of-ild"];
   if (text(atoms.anticoagulation) === "therapeutic") facts.anticoagulation = ["therapeutic"];
   if (text(atoms.bleedingRisk) === "high") facts.bleedingRisk = ["high"];
   return { facts, activeIld: ild === "active", lvef };
 }
+
+// The board accepts the external grade band as well as the Situation vocabulary.
+export function neuropathyBand(patient: Readonly<Record<string, unknown>>, atoms?: SafetyAtomsLite): Situation["baselineNeuropathy"] {
+  const high = ["grade-2-or-higher", "grade-2-or-worse"];
+  if ((numLite(atoms, "neuropathyGrade") ?? 0) >= 2 ||
+      allInLite(patient.baselineNeuropathy, high) || allInLite(patient.neuropathy, high)) return ["grade-2-or-higher"];
+}
+
+// Salvage TIP in germ-cell cancer has a separate treatment context.
+export const isPenileTip = (cancer: string, drugs: readonly string[]) =>
+  cancer === "penile" && ["paclitaxel", "ifosfamide", "cisplatin"].every(d => drugs.includes(d)) && !drugs.includes("carboplatin");
+export const TIP_NEUROPATHY_BASIS = "TIP requires cisplatin. Grade 2 or worse peripheral neuropathy meets the Galsky consensus criterion for cisplatin ineligibility. Review the regimen before treatment.";
 
 export const ACTIVE_ILD_BASIS = "These drugs can cause interstitial pneumonitis. With active interstitial lung disease, treatment needs a pulmonary review before starting.";
 
@@ -735,14 +748,18 @@ export function safetyRegimensLite(o: Pick<SafetyOptionLite, "intervention" | "c
   return o.coAdministered.map((alt) => [...new Set([...own, ...alt.flatMap((d) => [d, ...(REGIMEN_COMPONENTS_LITE[d] ?? [])])])]);
 }
 
-/**
- * patient-safety.ts `backboneMatch`: a gate the option's own drugs leave silent, read against each declared backbone.
- * Always a warning; the drugs are those any backbone trips, in backbone order.
- */
-function backboneMatchLite(o: SafetyOptionLite, match: GateLite["match"]): { drugs: string[]; severity: SafetySeverityLite } | undefined {
+/** A drug contraindication blocks the choice only when even the least restrictive alternative blocks it.
+ * Unverified trial fitness remains a review of the chosen combination. */
+export function backboneSeverity(hits: readonly ({ severity: SafetySeverityLite } | undefined)[], fitness: boolean): SafetySeverityLite {
+  if (fitness || !hits.length || hits.some(h => !h || h.severity === "warning")) return "warning";
+  return hits.some(h => h?.severity === "hold") ? "hold" : "contraindicated";
+}
+
+function backboneMatchLite(o: SafetyOptionLite, match: GateLite["match"], fitness: boolean) {
   if (!o.coAdministered?.length) return undefined;
-  const found = [...new Set(safetyRegimensLite(o).flatMap((r) => match(r)?.drugs ?? []))];
-  return found.length ? { drugs: found, severity: "warning" } : undefined;
+  const hits = safetyRegimensLite(o).map(r => match(r));
+  const found = [...new Set(hits.flatMap(h => h?.drugs ?? []))];
+  return found.length ? { drugs: found, severity: backboneSeverity(hits, fitness) } : undefined;
 }
 
 const allInLite = (values: unknown, set: readonly string[]): values is string[] =>
@@ -822,8 +839,8 @@ export function safetyAlertsLite(
   atoms?: SafetyAtomsLite,
 ): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
-  const measured = atoms && measuredSafetyFacts(atoms);
-  const safetyPatient: Patient = measured ? { ...patient, ...measured.facts } : patient;
+  const measured = measuredSafetyFacts(atoms ?? {}, patient);
+  const safetyPatient: Patient = { ...patient, ...measured.facts };
   const out: SafetyAlertLite[] = [];
   // Keep the profile toggles separate from gates that screen externally supplied facts.
   const setting = { cancer: patient.cancer ?? situation.cancer, parents };
@@ -871,14 +888,15 @@ export function safetyAlertsLite(
         return read.length ? gate.match(read, stated, o.intervention, reading?.n, topicalDrugs(o)) : undefined;
       };
       const own = match(drugs);
-      const m = own ?? backboneMatchLite(o, match);
+      const m = own ?? backboneMatchLite(o, match, gate.kind === "unverified-fitness");
       if (!m) continue;
       if (gate.kind === "unverified-fitness") fitness.add(gate.dimension);
       if (SCREEN_GATE_SET.has(gate)) screened.add(gate.id);
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
       const activeIld = gate.dimension === "priorIld" && measured?.activeIld;
-      const basis = activeIld ? ACTIVE_ILD_BASIS : gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis;
-      const severity = deferred ? "warning" : activeIld && own ? "hold" : m.severity;
+      const tip = gate.id === "neuropathy" && isPenileTip(situation.cancer, drugs);
+      const basis = tip ? TIP_NEUROPATHY_BASIS : activeIld ? ACTIVE_ILD_BASIS : gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis;
+      const severity = deferred ? "warning" : tip || (activeIld && own) ? "hold" : m.severity;
       out.push({ option: o.id, gate: gate.id, severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis });
     }
     if (organScreenLite.hasInputs(patient, atoms))

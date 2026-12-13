@@ -1,4 +1,4 @@
-import type { SafetyAtomsLite } from "./ReasoningWorkbenchSafety";
+import type { SafetyAtomsLite, SafetySeverityLite } from "./ReasoningWorkbenchSafety";
 
 export type RenalRule = { kind: "severe" } | ({ kind: "crcl" | "egfr" } & ({ below: number } | { through: number }));
 export type LiverRule =
@@ -143,7 +143,7 @@ export const LABEL_RENAL_RULES: Readonly<Record<string, RenalRule>> = { methotre
 export type OrganGate = `${string}-renal` | `${string}-hepatic` | `${string}-anc` | `${string}-platelets`;
 type Facts = Readonly<Record<string, unknown>>;
 type OrganAlert = {
-  option: string; drugs: string[]; gate: OrganGate; kind: "contraindication"; severity: "hold" | "warning";
+  option: string; drugs: string[]; gate: OrganGate; kind: "contraindication"; severity: SafetySeverityLite;
   dimension: "hepaticFunction" | "bilirubin" | "egfr" | "anc" | "platelets";
   values: string[]; deferredToModel: false; detail: string; basis: string;
 };
@@ -164,40 +164,88 @@ function kidneyBasis(rule: RenalRule) {
   return `With ${limit}, the team should check the drug’s kidney dosing guidance in DailyMed. A dose for one range may not apply at lower values.`;
 }
 
+const ADCETRIS = "US Adcetris label, DailyMed setid 3904f8dd-1aef-3490-e48f-bd55f32ed67f";
+const DOXORUBICIN = "US doxorubicin label, DailyMed setid 5f71f79a-4f14-472d-b982-e28c3ce8f972";
+const DOCETAXEL = "US docetaxel label, DailyMed setid 2992d633-08fa-44f3-b14d-41700f24686b";
+
 // Keep the established gates for drugs with substitution or withholding rules.
 // Register the other CrCl rows in both band screens so they also drive the profile toggle.
 function renalBandGates(renal: OrganRules["renal"]) {
   return Object.entries(renal).flatMap(([id, rule]) => {
     if (rule.kind === "egfr" || ["cisplatin", "capecitabine", "bleomycin", "pemetrexed"].includes(id)) return [];
+    const avoid = id === "brentuximab-vedotin";
     return [{
       id: `${id}-renal` as const, kind: "contraindication" as const, dimension: "renalFunction" as const,
       when: affected(rule, 59) ? ["crcl-30-to-59", "crcl-under-30"] : ["crcl-under-30"],
-      match: (drugs: readonly string[]) => drugs.includes(id) ? { drugs: [id], severity: "warning" as const } : undefined,
-      basis: kidneyBasis(rule),
+      match: (drugs: readonly string[]) => drugs.includes(id) ? { drugs: [id], severity: avoid ? "hold" as const : "warning" as const } : undefined,
+      basis: avoid ? `Avoid brentuximab vedotin when creatinine clearance is below 30 mL/min (${ADCETRIS}, section 8.6).` : kidneyBasis(rule),
     }];
   });
 }
 
-function liverFinding(rule: LiverRule, bands: unknown, atoms: SafetyAtomsLite) {
-  if (Array.isArray(bands) && bands.includes("adequate")) return;
-  if (rule.kind === "grades") {
-    const labels: Record<string, string> = { "mildly-impaired": "A", "moderately-impaired": "B", "severely-impaired": "C" };
-    const grades = Array.isArray(bands) && bands.length ? bands.map(b => labels[b]) : [atoms.childPugh];
-    if (!grades.every(g => typeof g === "string" && /^[ABC]$/.test(g) && rule.grades.includes(g))) return;
-    const avoid = rule.avoidSevere && grades.every(g => g === "C");
-    const basis = avoid ? "The drug label advises against use with severe liver impairment. The team should review treatment first."
-      : "The team should check the drug’s DailyMed label for this degree of liver impairment and review the dose and monitoring plan.";
-    return { dimension: "hepaticFunction" as const, values: Array.isArray(bands) && bands.length ? bands : grades.map(String), hold: avoid, basis };
+// Bilirubin conversion factor (https://pmc.ncbi.nlm.nih.gov/articles/PMC11135587/).
+// An absolute concentration and a multiple of normal are comparable only with the reporting lab's ULN.
+// When more than one reading is supplied, a lower one cannot clear a higher one.
+function bilirubin(atoms: SafetyAtomsLite) {
+  const umol = (mg: number) => mg * 17.1;
+  const uln = measured(atoms.bilirubinUlnUmolL) || umol(measured(atoms.bilirubinUlnMgDl) ?? 0);
+  const absolute = Math.max(measured(atoms.bilirubinUmolL) ?? 0, umol(measured(atoms.bilirubinMgDl) ?? 0));
+  const multiple = measured(atoms.bilirubinTimesUln) ?? 0;
+  return {
+    umol: Math.max(absolute, multiple * uln),
+    timesUln: Math.max(multiple, uln ? absolute / uln : 0),
+  };
+}
+
+function liverFinding(id: string, rule: LiverRule, patient: Facts, atoms: SafetyAtomsLite) {
+  const bands = patient.hepaticFunction;
+  const labels: Record<string, string> = { "mildly-impaired": "A", "moderately-impaired": "B", "severely-impaired": "C" };
+  const child = String(atoms.childPugh ?? "").trim().toUpperCase();
+  const classes: Record<string, string> = { a: "A", b: "B", b7: "B", "b8-9": "B", c: "C" };
+  const grades = /^[ABC]$/.test(child) ? [child]
+    : Array.isArray(patient.childPugh) && patient.childPugh.length ? patient.childPugh.map(g => classes[String(g).toLowerCase()])
+    : Array.isArray(bands) ? bands.map(b => labels[b]) : [];
+  function finding(dimension: "hepaticFunction" | "bilirubin", values: string[], severity: SafetySeverityLite, reason: string) {
+    const discrepancy = Array.isArray(bands) && bands.includes("adequate")
+      ? " This result conflicts with the recorded assessment of adequate liver function. Check both before treatment." : "";
+    return { dimension, values, severity, basis: reason + discrepancy };
   }
-  const n = measured(rule.kind === "above-uln" ? atoms.bilirubinTimesUln : rule.kind === "doubled" ? atoms.bilirubinTimesBaseline : atoms.bilirubinUmolL);
-  if (n === undefined) return;
-  const hit = rule.kind === "above-uln" ? n > 1 : rule.kind === "doubled" ? n >= 2
-    : rule.ranges.some(([low, high]) => n >= low && n <= high);
-  if (!hit) return;
-  const basis = rule.kind === "above-uln" ? "Bilirubin is above the upper limit of normal. The label advises against giving this drug."
-    : rule.kind === "doubled" ? "Bilirubin has at least doubled from baseline. The team should review the label’s instructions for interrupting treatment."
-    : `Bilirubin is ${n} µmol/L. The team should review the dose for this range before treatment.`;
-  return { dimension: "bilirubin" as const, values: [String(n)], hold: rule.kind !== "umol", basis };
+  if (rule.kind === "grades") {
+    if (!grades.length || !grades.every(g => g && rule.grades.includes(g))) return;
+    if (id === "brentuximab-vedotin")
+      return finding("hepaticFunction", grades, "hold", `Avoid brentuximab vedotin in moderate or severe liver impairment (Child-Pugh B or C, ${ADCETRIS}, section 8.7).`);
+    const avoid = rule.avoidSevere && grades.every(g => g === "C");
+    return finding("hepaticFunction", grades, avoid ? "hold" : "warning", avoid
+      ? "The drug label advises against use with severe liver impairment. The team should review treatment first."
+      : "The team should check the drug’s DailyMed label for this degree of liver impairment and review the dose and monitoring plan.");
+  }
+  if (rule.kind === "doubled") {
+    const n = measured(atoms.bilirubinTimesBaseline);
+    if (n !== undefined && n >= 2) return finding("bilirubin", [String(n)], "hold",
+      "Bilirubin has at least doubled from baseline. The team should review the label’s instructions for interrupting treatment.");
+    return;
+  }
+  const { umol, timesUln } = bilirubin(atoms);
+  if (rule.kind === "above-uln") {
+    if (timesUln > 1) return finding("bilirubin", [String(timesUln)], "hold", id === "docetaxel"
+      ? `Bilirubin is above the upper limit of normal. Avoid docetaxel (${DOCETAXEL}, section 5.2).`
+      : "Bilirubin is above the upper limit of normal. The label advises against giving this drug.");
+    const transaminase = Math.max(measured(atoms.astTimesUln) ?? 0, measured(atoms.altTimesUln) ?? 0);
+    const alp = Math.max(measured(atoms.alkalinePhosphataseTimesUln) ?? 0, measured(atoms.alpTimesUln) ?? 0);
+    if (id === "docetaxel" && transaminase > 1.5 && alp > 2.5)
+      return finding("hepaticFunction", [String(transaminase), String(alp)], "hold",
+        `AST or ALT is above 1.5 times the upper limit of normal and alkaline phosphatase is above 2.5 times that test’s upper limit. Avoid docetaxel (${DOCETAXEL}, section 5.2).`);
+    return;
+  }
+  if (id === "doxorubicin") {
+    const severe = grades.length > 0 && grades.every(g => g === "C");
+    if (severe || umol > 85.5)
+      return finding(severe ? "hepaticFunction" : "bilirubin", severe ? grades : [String(umol)], "contraindicated",
+        `Doxorubicin is contraindicated with Child-Pugh class C or bilirubin above 5 mg/dL (85.5 µmol/L) (${DOXORUBICIN}, section 4).`);
+  }
+  // Doxorubicin's dose review continues from the first compiled band up to the contraindication.
+  if (id === "doxorubicin" ? umol >= rule.ranges[0][0] : rule.ranges.some(([low, high]) => umol >= low && umol <= high))
+    return finding("bilirubin", [String(umol)], "warning", `Bilirubin is ${Number(umol.toFixed(2))} µmol/L. The team should review the dose for this range before treatment.`);
 }
 
 /**
@@ -216,8 +264,9 @@ export function makeOrganScreen(rules: OrganRules) {
   return {
     bandGates: renalBandGates(rules.renal),
     hasInputs(patient: Facts, atoms?: SafetyAtomsLite) {
-      return patient.anc || patient.platelets || patient.hepaticFunction || atoms?.childPugh ||
+      return patient.anc || patient.platelets || patient.hepaticFunction || patient.childPugh || atoms?.childPugh ||
         atoms?.anc !== undefined || atoms?.platelets !== undefined || atoms?.egfr !== undefined ||
+        atoms?.bilirubinMgDl !== undefined || atoms?.astTimesUln !== undefined || atoms?.altTimesUln !== undefined ||
         atoms?.bilirubinTimesUln !== undefined || atoms?.bilirubinTimesBaseline !== undefined || atoms?.bilirubinUmolL !== undefined;
     },
     // The measured value resolves a straddling band, including a value exactly
@@ -233,25 +282,25 @@ export function makeOrganScreen(rules: OrganRules) {
       const out: OrganAlert[] = [];
       const blood = patient.anc || patient.platelets || atoms.anc !== undefined || atoms.platelets !== undefined;
       for (const id of new Set(regimens.flat())) {
-        function add(gate: OrganGate, dimension: OrganAlert["dimension"], values: string[], hold: boolean, basis: string) {
+        function add(gate: OrganGate, dimension: OrganAlert["dimension"], values: string[], level: SafetySeverityLite, basis: string) {
           if (existing.some(a => a.option === option && a.gate === gate)) return;
-          const severity = hold && regimens.every(r => r.includes(id)) ? "hold" : "warning";
+          const severity = regimens.every(r => r.includes(id)) ? level : "warning";
           out.push({ option, gate, kind: "contraindication", drugs: [id], dimension, values, severity,
             deferredToModel: false, detail: `${id} needs review. ${basis}`, basis });
         }
         const renal = rules.renal[id], egfr = measured(atoms.egfr);
         if (renal?.kind === "egfr" && egfr !== undefined && affected(renal, egfr))
-          add(`${id}-renal`, "egfr", [String(egfr)], false, kidneyBasis(renal));
+          add(`${id}-renal`, "egfr", [String(egfr)], "warning", kidneyBasis(renal));
         const liver = rules.liver[id];
-        const hit = liver && liverFinding(liver, patient.hepaticFunction, atoms);
-        if (hit) add(`${id}-hepatic`, hit.dimension, hit.values, hit.hold, hit.basis);
+        const hit = liver && liverFinding(id, liver, patient, atoms);
+        if (hit) add(`${id}-hepatic`, hit.dimension, hit.values, hit.severity, hit.basis);
         if (!blood) continue;
         const labelled = LABEL_ANC_FLOORS.filter(f => f.drug === id);
         if (labelled.length) {
           const n = measured(atoms.anc), bands = patient.anc;
           const floor = labelled.find(f => (f.when?.(patient) ?? true) && crossed(f.floor, n, bands, f.inclusive));
           if (floor) {
-            add(`${id}-anc`, "anc", n === undefined ? bands as string[] : [String(n)], floor.hold,
+            add(`${id}-anc`, "anc", n === undefined ? bands as string[] : [String(n)], floor.hold ? "hold" : "warning",
               `The absolute neutrophil count is ${floor.inclusive ? "at or below" : "below"} ${floor.floor.toLocaleString("en-US")} per microlitre. ${floor.basis}`);
           }
         }
@@ -267,7 +316,7 @@ export function makeOrganScreen(rules: OrganRules) {
           if (n === undefined ? !below : n >= rule.floor) continue;
           const name = dimension === "anc" ? "absolute neutrophil count" : "platelet count";
           const action = rule.hold ? "review whether to delay treatment" : "check the starting dose for first-line maintenance";
-          add(`${id}-${dimension}`, dimension, n === undefined ? bands as string[] : [String(n)], rule.hold,
+          add(`${id}-${dimension}`, dimension, n === undefined ? bands as string[] : [String(n)], rule.hold ? "hold" : "warning",
             `The ${name} is below ${rule.floor.toLocaleString("en-US")} per microlitre. The dosing instructions call for the team to ${action}.`);
         }
       }

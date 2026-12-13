@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { agents } from "@/data/interactions";
 import { argumentGraph, decisionModels } from "@/data/reasoning";
 import { optionSituations } from "./decision";
-import { FLUOROPYRIMIDINES, optionDrugs, optionReads, safetyRegimens, topicalDrugs } from "./patient-safety";
+import { CAR_T, CD20_BISPECIFICS, FLUOROPYRIMIDINES, optionDrugs, optionReads, safetyRegimens, topicalDrugs } from "./patient-safety";
 import { PRETREATMENT_SCREENS, QT_SCREENED, requiredScreensFor } from "./pretreatment-screens";
 import type { Situation } from "./situation";
 import { compareOptionsForBoard } from "./tumor-board";
@@ -82,7 +82,7 @@ describe("pre-treatment screens", () => {
     const own: Record<string, RegExp> = {
       dpydStatus: /dpyd|\bdpd\b/i, hbvStatus: /hbv|hepatitis b/i, cardiacFunction: /cardiacFunction|lvef|ejection fraction/i, baselineQtc: /ecg|qtc/i,
       thiamineLevel: /thiamine/i, pemetrexedSupplementation: /folic acid|B12/i, tumourLysisRisk: /tumour lysis|\bTLS\b/i,
-      crsMonitoring: /cytokine release|\bCRS\b/i, renalFunction: /creatinine|renal|kidney/i,
+      crsMonitoring: /Kimmtrak/i, bispecificStepUp: /step-up/i, carTMonitoring: /CAR T-cell monitoring/i, liveVaccines: /live (virus )?vaccines?/i, renalFunction: /creatinine|renal|kidney/i,
     };
     for (const rule of PRETREATMENT_SCREENS) {
       expect(own[rule.dimension].test(rule.test + rule.basis), rule.dimension).toBe(true);
@@ -105,11 +105,11 @@ describe("pre-treatment screens", () => {
       const regimens = safetyRegimens(o).flat();
       if (!regimens.length) expect(screens, o.id).toEqual([]);
       for (const s of screens) {
-        expect(s.dimension === "renalFunction" ? regimens : optionDrugs(o), o.id).toEqual(expect.arrayContaining(s.drugs));
+        expect(s.dimension === "renalFunction" || s.dimension === "dpydStatus" ? regimens : optionDrugs(o), o.id).toEqual(expect.arrayContaining(s.drugs));
         expect([...optionReads(o, g.cancerParents)], o.id).not.toContain(s.dimension);
       }
       // The DPYD test comes from the systemic labels; a cream the option applies to the skin has its own, which asks none.
-      const systemicFp = optionDrugs(o).some(d => FLUOROPYRIMIDINES.includes(d) && !topicalDrugs(o).includes(d));
+      const systemicFp = regimens.some(d => FLUOROPYRIMIDINES.includes(d) && !topicalDrugs(o).includes(d));
       expect(screens.map(s => s.dimension).includes("dpydStatus"), o.id).toBe(systemicFp);
     }
     expect(asked).toBeGreaterThan(40);
@@ -140,6 +140,41 @@ describe("pre-treatment screens", () => {
     expect(holders).toBeGreaterThanOrEqual(23);
     expect(backboneOnly).toBeGreaterThanOrEqual(11);
   }, SLOW_MS);
+
+  it("asks once for DPYD before either colorectal doublet and distinguishes optional exposure", () => {
+    const id = "mcrc-doublet-bev";
+    const { row, b } = board(id);
+    expect(row.requiredScreens.filter(s => s.dimension === "dpydStatus")).toMatchObject([
+      { drugs: ["fluorouracil"], detail: expect.stringMatching(/every permitted/i) },
+    ]);
+    expect(b.requiredScreens.find(s => s.dimension === "dpydStatus")?.options).toContain(id);
+    expect(dims(board(id, { dpydStatus: ["normal-metaboliser"] }).row)).not.toContain("dpydStatus");
+    const { option, patient } = find(id);
+    const optional = { ...option, coAdministered: [["capecitabine"], ["gemcitabine"]] };
+    expect(requiredScreensFor(optional, patient).find(s => s.dimension === "dpydStatus")?.detail).toMatch(/if the chosen regimen includes capecitabine/i);
+  });
+
+  it("keeps step-up dosing, CAR T-cell readiness and vaccine timing distinct after HBV screening", () => {
+    const { option, patient } = find("dlbcl-epcoritamab-third-line");
+    for (const drug of [...CD20_BISPECIFICS, ...CAR_T]) {
+      const screens = requiredScreensFor({ ...option, intervention: [drug] }, { ...patient, hbvStatus: ["not-infected"] });
+      const cart = CAR_T.includes(drug);
+      const readiness = screens.find(s => s.dimension === (cart ? "carTMonitoring" : "bispecificStepUp"))!;
+      expect(readiness.drugs).toEqual([drug]);
+      expect(readiness.detail).toMatch(/CRS.*ICANS/);
+      expect(/step-up/.test(readiness.detail)).toBe(!cart);
+      expect(readiness.detail.includes("obinutuzumab")).toBe(drug === "glofitamab");
+      expect(readiness.detail.includes("outpatient")).toBe(drug === "epcoritamab");
+      const vaccine = screens.find(s => s.dimension === "liveVaccines");
+      if (cart) expect(vaccine?.detail).toMatch(/live virus vaccines.*6 weeks before lymphodepleting chemotherapy.*during.*until immune recovery/);
+      else expect(vaccine).toBeUndefined();
+      expect(screens.some(s => s.dimension === "hbvStatus")).toBe(false);
+    }
+    for (const id of ["dlbcl-epcoritamab-third-line", "dlbcl-glofitamab-third-line"])
+      expect(dims(board(id).row)).toContain("bispecificStepUp");
+    expect(dims(board("dlbcl-axi-cel-second-line").row)).toEqual(expect.arrayContaining(["liveVaccines", "carTMonitoring"]));
+    expect(dims(board("dlbcl-r-chop").row)).not.toContain("carTMonitoring");
+  });
 
   it("asks no DPYD test before fluorouracil cream, whose label asks none, and still asks it before an infusion", () => {
     expect(dims(board("bcc-fluorouracil").row)).not.toContain("dpydStatus");

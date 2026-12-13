@@ -1,0 +1,1606 @@
+{
+  "24011536": [
+    {
+      "id": "p57-cns-os-nine",
+      "cohort": "p57-cns-all",
+      "endpoint": "Overall survival from study entry",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 56,
+          "confidenceInterval": {
+            "lower": 40,
+            "upper": 69,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysis": "primary",
+      "hypothesisTest": {
+        "test": "One-tailed test against the prespecified survival benchmark",
+        "relation": "equal",
+        "pValue": 0.23
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Overall survival (95% confidence interval (CI)) was 56% (40%, 69%) at 9 months. The comparison against the null hypothesis rate of 50% gave a 1-tailed"
+      },
+      "context": {
+        "location": "Results, one-tailed p value against the null hypothesis",
+        "text": "value of 0.23."
+      }
+    },
+    {
+      "id": "p57-cns-os-one",
+      "cohort": "p57-cns-all",
+      "endpoint": "Overall survival from study entry",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "proportion": 0.35,
+          "confidenceInterval": {
+            "lower": 0.21,
+            "upper": 0.49,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "OS at 1 year was 0.35 (0.21, 0.49), and 0.17 (0.07, 0.30) at 2 years."
+      },
+      "context": {
+        "location": "Patients and methods, Statistical methods",
+        "text": "Overall survival has been calculated as time from study entry to death from any cause, with patients censored at date last seen if lost to follow up."
+      }
+    },
+    {
+      "id": "p57-cns-os-two",
+      "cohort": "p57-cns-all",
+      "endpoint": "Overall survival from study entry",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "proportion": 0.17,
+          "confidenceInterval": {
+            "lower": 0.07,
+            "upper": 0.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "OS at 1 year was 0.35 (0.21, 0.49), and 0.17 (0.07, 0.30) at 2 years."
+      },
+      "context": {
+        "location": "Patients and methods, Statistical methods",
+        "text": "Overall survival has been calculated as time from study entry to death from any cause, with patients censored at date last seen if lost to follow up."
+      }
+    },
+    {
+      "id": "p57-cns-os",
+      "cohort": "p57-cns-all",
+      "endpoint": "Overall survival from study entry",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "registration",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "median": 9.5
+        }
+      ],
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "Median survival was 9.5 months (range 7.5–11.4 months).",
+        "note": "The abstract calls these bounds a range. The Results section leaves them unlabelled, so only the median is coded."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Median survival was 9.5 months (7.5, 11.4)"
+      },
+      "context": {
+        "location": "Patients and methods, Statistical methods",
+        "text": "Overall survival has been calculated as time from study entry to death from any cause, with patients censored at date last seen if lost to follow up."
+      }
+    },
+    {
+      "id": "p57-cns-failure",
+      "cohort": "p57-cns-all",
+      "endpoint": "Time to treatment failure, including death or early discontinuation",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "registration",
+      "unit": "days",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "median": 168
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Median time to treatment failure (stopping temozolomide usually due to progression) was 168 d, with 88% of patients either dying or withdrawing from treatment by 1 year."
+      },
+      "context": {
+        "location": "Patients and methods, Statistical methods",
+        "text": "Time to treatment failure has been calculated as time from study entry to stopping temozolomide for any reason (except reaching the end of the maintenance course without progression) or death."
+      }
+    },
+    {
+      "id": "p57-cns-failure-year",
+      "cohort": "p57-cns-all",
+      "endpoint": "Death or withdrawal from temozolomide by one year",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "By one year from study entry",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 88
+        }
+      ],
+      "timeOrigin": "registration",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Median time to treatment failure (stopping temozolomide usually due to progression) was 168 d, with 88% of patients either dying or withdrawing from treatment by 1 year."
+      },
+      "context": {
+        "location": "Patients and methods, Statistical methods",
+        "text": "Time to treatment failure has been calculated as time from study entry to stopping temozolomide for any reason (except reaching the end of the maintenance course without progression) or death."
+      }
+    },
+    {
+      "id": "p57-cns-scan",
+      "cohort": "p57-cns-all",
+      "endpoint": "RECIST response after radiotherapy",
+      "endpointType": "surrogate",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "categories": [
+        "Partial response",
+        "Stable disease",
+        "Progressive disease",
+        "Unavailable"
+      ],
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "denominator": 43,
+          "counts": [
+            {
+              "category": "Partial response",
+              "n": 11
+            },
+            {
+              "category": "Stable disease",
+              "n": 26
+            },
+            {
+              "category": "Progressive disease",
+              "n": 4
+            },
+            {
+              "category": "Unavailable",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Based on the post radiotherapy assessment (RECIST), 11 children had partial response (PR), 26 stable disease (SD), four progressive disease (PD), and two not available."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-growth",
+      "cohort": "p57-cns-growth",
+      "endpoint": "RECIST progression among children with increased tumour size",
+      "endpointType": "surrogate",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After radiotherapy",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "numerator": 4,
+          "denominator": 7
+        }
+      ],
+      "subgroup": {
+        "basis": "observed-outcome",
+        "definition": "Increased tumour size on the post-radiotherapy scan"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Seven children had an increased tumour size on their post radiotherapy scan (four PD and three SD on RECIST criteria). Of these, four had progressive disease by RECIST criteria and three stable disease."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-induction",
+      "cohort": "p57-cns-all",
+      "endpoint": "Full induction course",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "numerator": 38,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-induction-reduce",
+      "cohort": "p57-cns-all",
+      "endpoint": "Induction dose reduction",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "numerator": 3,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-complete",
+      "cohort": "p57-cns-all",
+      "endpoint": "Completion of all planned maintenance courses",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Maintenance",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "numerator": 5,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-no-maintenance",
+      "cohort": "p57-cns-all",
+      "endpoint": "Did not start maintenance temozolomide",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "numerator": 7,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-withdraw",
+      "cohort": "p57-cns-all",
+      "endpoint": "Withdrawal for haematological toxicity",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Study treatment",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "numerator": 3,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Three patients were withdrawn from study treatment due to haematological toxicity and 10 had a dose reduction on at least one course."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-reduce",
+      "cohort": "p57-cns-all",
+      "endpoint": "Dose reduction on at least one course",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Study treatment",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "numerator": 10,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Three patients were withdrawn from study treatment due to haematological toxicity and 10 had a dose reduction on at least one course."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-courses",
+      "cohort": "p57-cns-all",
+      "endpoint": "Maintenance temozolomide courses received",
+      "endpointType": "clinical",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Courses received",
+      "measureUnit": "courses",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "summary": {
+            "statistic": "median",
+            "value": 3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between February 2008 and July 2010, 43 patients from 16 centres with clinically and radiologically diagnosed DIPG were registered and treated according to the protocol described above (CCLG CNS 2007/4)."
+      }
+    },
+    {
+      "id": "p57-cns-induction-lymph",
+      "cohort": "p57-cns-induction",
+      "endpoint": "Grade 3 or 4 lymphopenia during induction temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 45
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with induction temozolomide were: lymphopaenia (45% of patients with at least one episode), neutropaenia (12%), thrombocytopaenia (10%), infection (10%), leucopaenia (8%) and nausea (8%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      }
+    },
+    {
+      "id": "p57-cns-induction-neut",
+      "cohort": "p57-cns-induction",
+      "endpoint": "Grade 3 or 4 neutropenia during induction temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 12
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with induction temozolomide were: lymphopaenia (45% of patients with at least one episode), neutropaenia (12%), thrombocytopaenia (10%), infection (10%), leucopaenia (8%) and nausea (8%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      }
+    },
+    {
+      "id": "p57-cns-induction-platelets",
+      "cohort": "p57-cns-induction",
+      "endpoint": "Grade 3 or 4 thrombocytopenia during induction temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 10
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with induction temozolomide were: lymphopaenia (45% of patients with at least one episode), neutropaenia (12%), thrombocytopaenia (10%), infection (10%), leucopaenia (8%) and nausea (8%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      }
+    },
+    {
+      "id": "p57-cns-induction-infection",
+      "cohort": "p57-cns-induction",
+      "endpoint": "Grade 3 or 4 infection during induction temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 10
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with induction temozolomide were: lymphopaenia (45% of patients with at least one episode), neutropaenia (12%), thrombocytopaenia (10%), infection (10%), leucopaenia (8%) and nausea (8%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      }
+    },
+    {
+      "id": "p57-cns-induction-wbc",
+      "cohort": "p57-cns-induction",
+      "endpoint": "Grade 3 or 4 leukopenia during induction temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 8
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with induction temozolomide were: lymphopaenia (45% of patients with at least one episode), neutropaenia (12%), thrombocytopaenia (10%), infection (10%), leucopaenia (8%) and nausea (8%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      }
+    },
+    {
+      "id": "p57-cns-induction-nausea",
+      "cohort": "p57-cns-induction",
+      "endpoint": "Grade 3 or 4 nausea during induction temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During induction",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 8
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with induction temozolomide were: lymphopaenia (45% of patients with at least one episode), neutropaenia (12%), thrombocytopaenia (10%), infection (10%), leucopaenia (8%) and nausea (8%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Thirty-eight patients received the full course of induction temozolomide, and a further three had dose reductions (two due to thrombocytopenia and one due to abdominal obstruction). In two cases it is unknown whether the full induction course was received."
+      }
+    },
+    {
+      "id": "p57-cns-maintenance-lymph",
+      "cohort": "p57-cns-maintenance",
+      "endpoint": "Grade 3 or 4 lymphopenia during maintenance temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During maintenance",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 68
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with maintenance temozolomide were: lymphopaenia (68% of patients with at least one episode), infection (24%), leukocytopaenia (21%) neutropaenia (15%), thrombocytopaenia (12%) and fatigue (12%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      }
+    },
+    {
+      "id": "p57-cns-maintenance-infection",
+      "cohort": "p57-cns-maintenance",
+      "endpoint": "Grade 3 or 4 infection during maintenance temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During maintenance",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 24
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with maintenance temozolomide were: lymphopaenia (68% of patients with at least one episode), infection (24%), leukocytopaenia (21%) neutropaenia (15%), thrombocytopaenia (12%) and fatigue (12%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      }
+    },
+    {
+      "id": "p57-cns-maintenance-wbc",
+      "cohort": "p57-cns-maintenance",
+      "endpoint": "Grade 3 or 4 leukopenia during maintenance temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During maintenance",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 21
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with maintenance temozolomide were: lymphopaenia (68% of patients with at least one episode), infection (24%), leukocytopaenia (21%) neutropaenia (15%), thrombocytopaenia (12%) and fatigue (12%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      }
+    },
+    {
+      "id": "p57-cns-maintenance-neut",
+      "cohort": "p57-cns-maintenance",
+      "endpoint": "Grade 3 or 4 neutropenia during maintenance temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During maintenance",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 15
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with maintenance temozolomide were: lymphopaenia (68% of patients with at least one episode), infection (24%), leukocytopaenia (21%) neutropaenia (15%), thrombocytopaenia (12%) and fatigue (12%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      }
+    },
+    {
+      "id": "p57-cns-maintenance-platelets",
+      "cohort": "p57-cns-maintenance",
+      "endpoint": "Grade 3 or 4 thrombocytopenia during maintenance temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During maintenance",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 12
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with maintenance temozolomide were: lymphopaenia (68% of patients with at least one episode), infection (24%), leukocytopaenia (21%) neutropaenia (15%), thrombocytopaenia (12%) and fatigue (12%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      }
+    },
+    {
+      "id": "p57-cns-maintenance-fatigue",
+      "cohort": "p57-cns-maintenance",
+      "endpoint": "Grade 3 or 4 fatigue during maintenance temozolomide",
+      "endpointType": "safety",
+      "population": "CNS 2007 04, newly diagnosed diffuse intrinsic pontine glioma (DIPG)",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During maintenance",
+      "groups": [
+        {
+          "group": "Temozolomide with focal radiotherapy followed by planned maintenance temozolomide",
+          "percent": 12
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3853623/",
+        "location": "Results, Patient characteristics",
+        "text": "The most common grade 3/4 toxicities associated with maintenance temozolomide were: lymphopaenia (68% of patients with at least one episode), infection (24%), leukocytopaenia (21%) neutropaenia (15%), thrombocytopaenia (12%) and fatigue (12%)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Patients received a median of three courses of maintenance temozolomide, five received all 12 courses and seven did not start maintenance (six due to progression and one due to patient choice)."
+      }
+    }
+  ],
+  "35733515": [
+    {
+      "id": "p57-advl-os",
+      "cohort": "p57-advl-all",
+      "endpoint": "Overall survival from enrolment",
+      "endpointType": "clinical",
+      "population": "ADVL1217, newly diagnosed DIPG",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "registration",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Adavosertib with cranial radiotherapy",
+          "median": 11.8,
+          "confidenceInterval": {
+            "lower": 9,
+            "upper": 13.9,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "sourceConflict": {
+        "location": "Abstract, Results",
+        "text": "OS was 11.1 months (95% CI: 9.4, 12.5) and did not differ from historical control.",
+        "note": "The abstract gives the value and interval assigned to historical controls in the Results section. This entry follows the explicit arm labels in the body."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9209747/",
+        "location": "Results, Clinical Activity of Adavosertib",
+        "text": "Further, there was no significant difference in median OS in this study (11.8 months (95% Confidence interval (CI): 9, 13.9)) compared to historical control of 11.1 months (95% CI: 9.4, 12.5"
+      },
+      "context": {
+        "location": "Materials and Methods, Statistical Analysis and Design",
+        "text": "Overall survival (OS) was estimated using the Kaplan Meier method including 95% confidence intervals (CI). OS was calculated as the time (in months) from enrollment until date of death. Patients who did not die were censored at last evaluation date."
+      }
+    },
+    {
+      "id": "p57-advl-response",
+      "cohort": "p57-advl-scan",
+      "endpoint": "Best overall response on central imaging review",
+      "endpointType": "surrogate",
+      "population": "ADVL1217, newly diagnosed DIPG",
+      "groupBasis": "single-group",
+      "kind": "categorical-distribution",
+      "categories": [
+        "Stable disease",
+        "Progressive disease"
+      ],
+      "ordered": true,
+      "groups": [
+        {
+          "group": "Adavosertib with cranial radiotherapy",
+          "denominator": 41,
+          "counts": [
+            {
+              "category": "Stable disease",
+              "n": 33,
+              "percent": 80.5
+            },
+            {
+              "category": "Progressive disease",
+              "n": 8,
+              "percent": 19.5
+            }
+          ]
+        }
+      ],
+      "analysisSet": "evaluable",
+      "analysis": "secondary",
+      "followUp": {
+        "statistic": "median",
+        "value": 354,
+        "unit": "days"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9209747/",
+        "location": "Results, Clinical Activity of Adavosertib",
+        "text": "Forty-one patients were evaluable for objective response with a median follow-up time of 354 days (time to death or last evaluation). Among those, 33 (80.5%) had SD as best overall response, the remaining 8 (19.5%) had PD."
+      },
+      "context": {
+        "location": "Materials and Methods, Efficacy Analyses",
+        "text": "Two objective determinations of disease status, by MRI, obtained on two consecutive determinations, separated by at least a 4-week time period, were required to determine the patient’s overall best response. Imaging was reviewed centrally for 41 response-evaluable patients."
+      }
+    },
+    {
+      "id": "p57-advl-exposure",
+      "cohort": "p57-advl-all",
+      "endpoint": "Insufficient exposure for toxicity evaluation",
+      "endpointType": "clinical",
+      "population": "ADVL1217, newly diagnosed DIPG",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During adavosertib and radiotherapy",
+      "groups": [
+        {
+          "group": "Adavosertib with cranial radiotherapy",
+          "numerator": 7,
+          "denominator": 46
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9209747/",
+        "location": "Results, Patient Population",
+        "text": "Forty-six patients, median age of 6 years (range 3 to 21 years), were enrolled from September 2013 to August 2018 across 17 sites. All 46 were eligible; 39 were fully evaluable for toxicity. Seven patients were inevaluable for toxicity because they did not receive at least 85% of the planned dose."
+      },
+      "context": {
+        "location": "Materials and Methods, Procedures",
+        "text": "Further, any AEs that interrupted planned radiation for 5 consecutive fractions or 10 fractions total or resulted in a treatment delay of adavosertib of more than 7 days were also considered a DLT."
+      }
+    },
+    {
+      "id": "p57-advl-alt",
+      "cohort": "p57-advl-level-4",
+      "endpoint": "Dose-limiting alanine aminotransferase elevation at dose level 4",
+      "endpointType": "safety",
+      "population": "ADVL1217, newly diagnosed DIPG",
+      "groupBasis": "single-group",
+      "kind": "dose-escalation",
+      "design": "Rolling six",
+      "doseLevels": [
+        {
+          "level": "Dose level 4",
+          "nTreated": 6,
+          "nWithDlt": 1,
+          "dlts": [
+            "Grade 3 ALT elevation for more than seven days"
+          ]
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9209747/",
+        "location": "Discussion",
+        "text": "DLTs occurred at dose level 4 in one patient who experienced a grade 3 ALT elevation that did not recover to baseline within 7 days and one patient experienced grade 4 neutropenia at dose level 7."
+      },
+      "context": {
+        "location": "Results, Toxicity",
+        "text": "One of six patients treated at dose level 4"
+      }
+    },
+    {
+      "id": "p57-advl-neut",
+      "cohort": "p57-advl-level-7",
+      "endpoint": "Dose-limiting neutropenia at dose level 7",
+      "endpointType": "safety",
+      "population": "ADVL1217, newly diagnosed DIPG",
+      "groupBasis": "single-group",
+      "kind": "dose-escalation",
+      "design": "Rolling six",
+      "doseLevels": [
+        {
+          "level": "Dose level 7",
+          "nEvaluable": 6,
+          "nWithDlt": 1,
+          "dlts": [
+            "Grade 4 neutropenia"
+          ]
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9209747/",
+        "location": "Discussion",
+        "text": "DLTs occurred at dose level 4 in one patient who experienced a grade 3 ALT elevation that did not recover to baseline within 7 days and one patient experienced grade 4 neutropenia at dose level 7."
+      },
+      "context": {
+        "location": "Results, Toxicity",
+        "text": "In the six patients fully evaluable for toxicity at the highest dose level 7"
+      }
+    }
+  ],
+  "36382108": [
+    {
+      "id": "p57-onc-pre-pfs",
+      "cohort": "p57-onc-pre",
+      "endpoint": "Progression-free survival when starting ONC201 before recurrence",
+      "endpointType": "surrogate",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy, before recurrence",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "median": 20.4,
+          "range": {
+            "lower": 7.8,
+            "upper": 129
+          }
+        }
+      ],
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "No recurrence at ONC201 initiation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Clinical Outcomes",
+        "text": "For patients who initiated ONC201 following radiation and prior to recurrence, median PFS was 20.4 weeks (range, 7.8-129"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "Progression-free survival (PFS) was defined as time from first dose of ONC201 to radiologic or clinical progression or death."
+      }
+    },
+    {
+      "id": "p57-onc-pre-os",
+      "cohort": "p57-onc-pre",
+      "endpoint": "Overall survival from diagnosis for patients starting before recurrence",
+      "endpointType": "clinical",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy, before recurrence",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "median": 53.8,
+          "range": {
+            "lower": 25.6,
+            "upper": 145.5
+          }
+        }
+      ],
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "No recurrence at ONC201 initiation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Clinical Outcomes",
+        "text": "Median OS was 53.8 weeks (range, 25.6-145.5"
+      },
+      "context": {
+        "location": "Results, Clinical Outcomes",
+        "text": "from diagnosis and overall survival at 24 months was 22.7%. Median time from diagnosis to ONC201 initiation was 22.9 weeks (range 11.2-48.7)."
+      }
+    },
+    {
+      "id": "p57-onc-pre-delay",
+      "cohort": "p57-onc-pre",
+      "endpoint": "Interval from diagnosis to ONC201 before recurrence",
+      "endpointType": "clinical",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy, before recurrence",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "median": 22.9,
+          "range": {
+            "lower": 11.2,
+            "upper": 48.7
+          }
+        }
+      ],
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "No recurrence at ONC201 initiation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Clinical Outcomes",
+        "text": "Median time from diagnosis to ONC201 initiation was 22.9 weeks (range 11.2-48.7)."
+      },
+      "context": {
+        "location": "Results, Clinical Outcomes",
+        "text": "For patients who initiated ONC201 following radiation and prior to recurrence, median PFS was 20.4 weeks (range, 7.8-129"
+      }
+    },
+    {
+      "id": "p57-onc-relapse-pfs",
+      "cohort": "p57-onc-relapse",
+      "endpoint": "Progression-free survival in recurrent disease",
+      "endpointType": "surrogate",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy, recurrent at initiation",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "median": 12.6,
+          "range": {
+            "lower": 4.8,
+            "upper": 21.3
+          }
+        }
+      ],
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "Recurrent disease at ONC201 initiation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Clinical Outcomes",
+        "text": "a median PFS of 12.6 weeks (range, 4.8-21.3) and overall survival of 19.6 weeks (range 4.8-39.5) relative to initiation of ONC201"
+      },
+      "context": {
+        "location": "Results, Clinical Outcomes",
+        "text": "The six patients with prior radiation and recurrent disease at ONC201 initiation"
+      }
+    },
+    {
+      "id": "p57-onc-relapse-os",
+      "cohort": "p57-onc-relapse",
+      "endpoint": "Overall survival in recurrent disease",
+      "endpointType": "clinical",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy, recurrent at initiation",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "median": 19.6,
+          "range": {
+            "lower": 4.8,
+            "upper": 39.5
+          }
+        }
+      ],
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "Recurrent disease at ONC201 initiation"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Clinical Outcomes",
+        "text": "a median PFS of 12.6 weeks (range, 4.8-21.3) and overall survival of 19.6 weeks (range 4.8-39.5) relative to initiation of ONC201"
+      },
+      "context": {
+        "location": "Results, Clinical Outcomes",
+        "text": "The six patients with prior radiation and recurrent disease at ONC201 initiation"
+      }
+    },
+    {
+      "id": "p57-onc-doses",
+      "cohort": "p57-onc-all",
+      "endpoint": "Weekly doses of ONC201 received",
+      "endpointType": "clinical",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Doses per patient",
+      "measureUnit": "doses",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "summary": {
+            "statistic": "median",
+            "value": 18,
+            "spread": {
+              "type": "range",
+              "lower": 3,
+              "upper": 41
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Patient characteristics",
+        "text": "All patients received at least three doses of ONC201 and thus completed the DLT window, except one on account of rapid disease progression. As of October 15, 2020, patients received a median of 18 once-weekly doses of therapy (range 3-41)."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "No DLTs or treatment discontinuation due to ONC201-related toxicity occurred in any patient."
+      }
+    },
+    {
+      "id": "p57-onc-window",
+      "cohort": "p57-onc-all",
+      "endpoint": "Failure to complete the dose-limiting toxicity window",
+      "endpointType": "clinical",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "First cycle",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "numerator": 1,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Patient characteristics",
+        "text": "All patients received at least three doses of ONC201 and thus completed the DLT window, except one on account of rapid disease progression."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Twenty-two patients were enrolled with a median age of 8 (range 2-18) years old. Sixteen patients (72.7%) had disease that was not recurrent at enrollment while the remaining 6 patients (27.3%) had recurrent disease. Eleven had DIPG with H3 K27M-mutation, 2 had DIPG with unknown H3K27M-mutation status, and 9 had H3 K27M-mutant DMGs located outside of the pons."
+      }
+    },
+    {
+      "id": "p57-onc-nausea",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 1 or 2 nausea",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 22.7
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent Grades 1 and 2 TEAEs were nausea (22.7%), vomiting (18.2%), headache (13.6%), and increase in alanine aminotransferase (13.6%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-vomit",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 1 or 2 vomiting",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 18.2
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent Grades 1 and 2 TEAEs were nausea (22.7%), vomiting (18.2%), headache (13.6%), and increase in alanine aminotransferase (13.6%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-headache",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 1 or 2 headache",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 13.6
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent Grades 1 and 2 TEAEs were nausea (22.7%), vomiting (18.2%), headache (13.6%), and increase in alanine aminotransferase (13.6%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-alt",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 1 or 2 increased alanine aminotransferase",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 13.6
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 2
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent Grades 1 and 2 TEAEs were nausea (22.7%), vomiting (18.2%), headache (13.6%), and increase in alanine aminotransferase (13.6%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-neut",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 3 or 4 neutropenia",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 13.6
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent grade 3/4 TEAEs were neutropenia (13.6%), increased aspartate aminotransferase (4.5%), and decreased lymphocyte count and decreased white blood cell count (4.5%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-ast",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 3 or 4 increased aspartate aminotransferase",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 4.5
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent grade 3/4 TEAEs were neutropenia (13.6%), increased aspartate aminotransferase (4.5%), and decreased lymphocyte count and decreased white blood cell count (4.5%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-lymph",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 3 or 4 decreased lymphocyte count",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 4.5
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent grade 3/4 TEAEs were neutropenia (13.6%), increased aspartate aminotransferase (4.5%), and decreased lymphocyte count and decreased white blood cell count (4.5%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-wbc",
+      "cohort": "p57-onc-all",
+      "endpoint": "Treatment-emergent grade 3 or 4 decreased white blood cell count",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "From treatment initiation through 30 days after cessation",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "percent": 4.5
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "The most frequent grade 3/4 TEAEs were neutropenia (13.6%), increased aspartate aminotransferase (4.5%), and decreased lymphocyte count and decreased white blood cell count (4.5%"
+      },
+      "context": {
+        "location": "Materials and Methods, Study Evaluations",
+        "text": "All adverse events were assessed using NCI Common Terminology Criteria for Adverse Events (CTCAE) version 5 and were recorded from the time the date of initiation of study therapy through 30 days following cessation of treatment."
+      }
+    },
+    {
+      "id": "p57-onc-related",
+      "cohort": "p57-onc-all",
+      "endpoint": "Grade 3 neutropenia possibly or probably related to ONC201",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During ONC201 therapy",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "numerator": 3,
+          "denominator": 22
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "Three patients had Grade 3 neutropenia that was attributed as possibly or probably related to ONC201. Two patients, a 3-year-old male (dose level 2) and a 5-year-old male (dose level 1), had dose withheld for 1-2 weeks until the possibly related neutropenia was resolved. Another patient, an 8-year-old male (dose level 2), had a dose reduction by one dose level on account of probably related neutropenia."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Twenty-two patients were enrolled with a median age of 8 (range 2-18) years old. Sixteen patients (72.7%) had disease that was not recurrent at enrollment while the remaining 6 patients (27.3%) had recurrent disease. Eleven had DIPG with H3 K27M-mutation, 2 had DIPG with unknown H3K27M-mutation status, and 9 had H3 K27M-mutant DMGs located outside of the pons."
+      }
+    },
+    {
+      "id": "p57-onc-held",
+      "cohort": "p57-onc-all",
+      "endpoint": "Dose withheld for neutropenia",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During ONC201 therapy",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "numerator": 2,
+          "denominator": 22
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "Three patients had Grade 3 neutropenia that was attributed as possibly or probably related to ONC201. Two patients, a 3-year-old male (dose level 2) and a 5-year-old male (dose level 1), had dose withheld for 1-2 weeks until the possibly related neutropenia was resolved. Another patient, an 8-year-old male (dose level 2), had a dose reduction by one dose level on account of probably related neutropenia."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Twenty-two patients were enrolled with a median age of 8 (range 2-18) years old. Sixteen patients (72.7%) had disease that was not recurrent at enrollment while the remaining 6 patients (27.3%) had recurrent disease. Eleven had DIPG with H3 K27M-mutation, 2 had DIPG with unknown H3K27M-mutation status, and 9 had H3 K27M-mutant DMGs located outside of the pons."
+      }
+    },
+    {
+      "id": "p57-onc-reduced",
+      "cohort": "p57-onc-all",
+      "endpoint": "Dose reduced for neutropenia",
+      "endpointType": "safety",
+      "population": "ONC014, children with diffuse midline glioma or DIPG after radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During ONC201 therapy",
+      "groups": [
+        {
+          "group": "Weekly ONC201 after radiotherapy",
+          "numerator": 1,
+          "denominator": 22
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9639395/",
+        "location": "Results, Safety",
+        "text": "Three patients had Grade 3 neutropenia that was attributed as possibly or probably related to ONC201. Two patients, a 3-year-old male (dose level 2) and a 5-year-old male (dose level 1), had dose withheld for 1-2 weeks until the possibly related neutropenia was resolved. Another patient, an 8-year-old male (dose level 2), had a dose reduction by one dose level on account of probably related neutropenia."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Twenty-two patients were enrolled with a median age of 8 (range 2-18) years old. Sixteen patients (72.7%) had disease that was not recurrent at enrollment while the remaining 6 patients (27.3%) had recurrent disease. Eleven had DIPG with H3 K27M-mutation, 2 had DIPG with unknown H3K27M-mutation status, and 9 had H3 K27M-mutant DMGs located outside of the pons."
+      }
+    }
+  ]
+}

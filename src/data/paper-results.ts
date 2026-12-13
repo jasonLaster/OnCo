@@ -321,5 +321,6 @@ import { appendPool89Results } from "./reasoning/ingestion-backfill-pool89-thora
 import pool104GuMelResults from "./paper-results-fulltext-pool104-gu-mel-2026-12.json"; import { registerPool104 } from "./reasoning/ingestion-backfill-pool104-gu-mel-2026-12"; registerPool104(byPmid, pool104GuMelResults);
 import { supplementPool124 } from "./reasoning/ingestion-backfill-pool124-gu-mel-hnscc-2026-12"; supplementPool124(byPmid);
 import { supplementPool125 } from "./reasoning/ingestion-backfill-pool125-thoracic-gynae-2026-12"; supplementPool125(byPmid);
+import { supplementPool130 } from "./reasoning/ingestion-backfill-pool130-floor-2026-12"; supplementPool130(byPmid);
 
 export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);

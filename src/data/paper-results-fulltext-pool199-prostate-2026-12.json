@@ -1,0 +1,975 @@
+{
+  "29248236": [
+    {
+      "id": "p199-bat-psa",
+      "cohort": "p199-bat",
+      "kind": "observed-proportion",
+      "endpoint": "PSA fall of at least half from the start of this treatment",
+      "endpointType": "surrogate",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 9,
+          "denominator": 30,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15,
+            "upper": 49
+          }
+        }
+      ],
+      "assessment": "Any time during bipolar androgen therapy",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "Nine (30%; 95% CI 15–49) of 30 patients achieved a PSA50 to BAT (p<0·0001; figure 1A)."
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The co-primary endpoints for the study were investigator-assessed 50% declines in PSA concentration from baseline (PSA50) for BAT treatment and for enzalutamide treatment."
+      },
+      "maturity": {
+        "final": true
+      }
+    },
+    {
+      "id": "p199-enz-psa",
+      "cohort": "p199-itt",
+      "kind": "observed-proportion",
+      "endpoint": "PSA fall of at least half from the start of this treatment",
+      "endpointType": "surrogate",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, intention-to-treat analysis of men who completed bipolar androgen therapy including those who did not restart enzalutamide",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Enzalutamide rechallenge after bipolar androgen therapy",
+          "numerator": 15,
+          "denominator": 29,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 33,
+            "upper": 71
+          }
+        }
+      ],
+      "assessment": "Any time during enzalutamide rechallenge",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "For enzalutamide rechallenge, 15 (52%; 95% CI 33–71) patients achieved a PSA50 (p<0·0001; figure 2A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The intention-to-treat population for evaluation of enzalutamide was thus the 29 patients that completed BAT, excluding the one long-term responder to BAT, because this patient could potentially be rechallenged with enzalutamide in the future."
+      },
+      "maturity": {
+        "final": true
+      }
+    },
+    {
+      "id": "p199-bat-scan",
+      "cohort": "p199-bat-scan",
+      "kind": "observed-proportion",
+      "endpoint": "Partial or complete response on imaging",
+      "endpointType": "clinical",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, evaluable for tumour response on imaging during bipolar androgen therapy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 6,
+          "denominator": 12,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21,
+            "upper": 79
+          }
+        }
+      ],
+      "assessment": "Investigator assessment by RECIST during bipolar androgen therapy",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "Among 12 (40%) patients with RECIST-evaluable lesions, six (50%; 95% CI 21–79) had a partial or complete response (figure 1B)."
+      }
+    },
+    {
+      "id": "p199-enz-scan",
+      "cohort": "p199-enz-scan",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response on imaging",
+      "endpointType": "clinical",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, evaluable for tumour response on imaging during enzalutamide rechallenge",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Enzalutamide rechallenge after bipolar androgen therapy",
+          "numerator": 0,
+          "denominator": 8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 37
+          }
+        }
+      ],
+      "assessment": "Investigator assessment by RECIST during enzalutamide rechallenge",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "None (95% CI 0–37) of these patients had a radiographic response to enzalutamide (figure 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "therefore, eight patients were evaluable for radiographic response (by RECIST) to enzalutamide."
+      }
+    },
+    {
+      "id": "p199-bat-psa-pfs",
+      "cohort": "p199-bat",
+      "kind": "median-time-to-event",
+      "endpoint": "PSA progression-free survival",
+      "endpointType": "surrogate",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "median": 3.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": 5.5
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 4.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "28 (93%) of 30 patients had PSA progression events on BAT, leading to a median PSA progression-free survival of 3·3 months (95% CI 2·7–5·5; figure 1C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up for patients on BAT was 4·9 months (IQR 2·8–7·6)."
+      },
+      "maturity": {
+        "eventsObserved": 28
+      }
+    },
+    {
+      "id": "p199-bat-pfs",
+      "cohort": "p199-bat",
+      "kind": "median-time-to-event",
+      "endpoint": "Clinical or radiographic progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "median": 8.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.7,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 4.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "17 (57%) of 30 patients had a clinical or radiographic progression event on BAT, and the median clinical or radiographic progression-free survival was 8·6 months (95% CI 4·7–not reached; figure 1D)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up for patients on BAT was 4·9 months (IQR 2·8–7·6)."
+      },
+      "maturity": {
+        "eventsObserved": 17
+      }
+    },
+    {
+      "id": "p199-enz-psa-pfs",
+      "cohort": "p199-enz",
+      "kind": "median-time-to-event",
+      "endpoint": "PSA progression-free survival",
+      "endpointType": "surrogate",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, men who restarted enzalutamide",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Enzalutamide rechallenge after bipolar androgen therapy",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.6,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 2.7,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "11 (52%) of 21 patients rechallenged with enzalutamide had PSA progression events, and the median PSA progression-free survival was 5·5 months (95% CI 4·6–not reached; figure 2C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up after enzalutamide rechallenge was 2·7 months (IQR 2·4–5·5)."
+      },
+      "maturity": {
+        "eventsObserved": 11
+      }
+    },
+    {
+      "id": "p199-enz-pfs",
+      "cohort": "p199-enz",
+      "kind": "median-time-to-event",
+      "endpoint": "Clinical or radiographic progression-free survival",
+      "endpointType": "clinical",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, men who restarted enzalutamide",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Enzalutamide rechallenge after bipolar androgen therapy",
+          "median": 4.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 2.7,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "13 (62%) of 21 patients rechallenged with enzalutamide had clinical or radiographic progression events and the median clinical or radiographic progression-free survival was 4·7 months (95% CI 2·7–not reached; figure 2D)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up after enzalutamide rechallenge was 2·7 months (IQR 2·4–5·5)."
+      },
+      "maturity": {
+        "eventsObserved": 13
+      }
+    },
+    {
+      "id": "p199-docetaxel",
+      "cohort": "p199-bat",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to starting docetaxel from initiation of bipolar androgen therapy",
+      "endpointType": "clinical",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "median": 20.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.3,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "14 (47%) of 30 patients were known to have proceeded to cytotoxic chemotherapy, and the median time to initiation of docetaxel chemotherapy for patients was 20·4 months (95% CI 11·3–not reached)."
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "time to initiation of cytotoxic chemotherapy (from study initiation [treatment with BAT] to either last known follow-up [resulting in censored for purposes of calculation] or receipt of chemotherapy)."
+      }
+    },
+    {
+      "id": "p199-bp",
+      "cohort": "p199-bat",
+      "kind": "reported-percentage",
+      "endpoint": "Hypertension",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "During bipolar androgen therapy",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 3,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Table 2, Hypertension",
+        "text": "Hypertension | 4 (13%) | 3 (10%) | 0 | 0"
+      },
+      "context": {
+        "location": "Table 2, grade headings",
+        "text": " | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p199-urine",
+      "cohort": "p199-bat",
+      "kind": "reported-percentage",
+      "endpoint": "Urinary obstruction",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "assessment": "During bipolar androgen therapy",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 1,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Table 2, Urinary obstruction",
+        "text": "Urinary obstruction | 0 | 0 | 1 (3%) | 0"
+      },
+      "context": {
+        "location": "Table 2, grade headings",
+        "text": " | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p199-gallstone",
+      "cohort": "p199-bat",
+      "kind": "reported-percentage",
+      "endpoint": "Gallstone",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "During bipolar androgen therapy",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 1,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Table 2, Gallstone",
+        "text": "Gallstone | 0 | 1 (3%) | 0 | 0"
+      },
+      "context": {
+        "location": "Table 2, grade headings",
+        "text": " | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p199-sepsis",
+      "cohort": "p199-bat",
+      "kind": "reported-percentage",
+      "endpoint": "Sepsis",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "assessment": "During bipolar androgen therapy",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 1,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Table 2, Sepsis",
+        "text": "Sepsis | 0 | 0 | 0 | 1 (3%)"
+      },
+      "context": {
+        "location": "Table 2, grade headings",
+        "text": " | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p199-mi",
+      "cohort": "p199-bat",
+      "kind": "reported-percentage",
+      "endpoint": "Non-ST segment elevation myocardial infarction",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "During bipolar androgen therapy",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 1,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Table 2, Non-ST segment elevation myocardial infarction",
+        "text": "Non-ST segment elevation myocardial infarction | 0 | 1 (3%) | 0 | 0"
+      },
+      "context": {
+        "location": "Table 2, grade headings",
+        "text": " | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p199-pe",
+      "cohort": "p199-bat",
+      "kind": "reported-percentage",
+      "endpoint": "Pulmonary embolism",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "During bipolar androgen therapy",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 1,
+          "percent": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Table 2, Pulmonary embolism",
+        "text": "Pulmonary embolism | 0 | 1 (3%) | 0 | 0"
+      },
+      "context": {
+        "location": "Table 2, grade headings",
+        "text": " | Grade 1-2 | Grade 3 | Grade 4 | Grade 5"
+      }
+    },
+    {
+      "id": "p199-stop",
+      "cohort": "p199-bat",
+      "kind": "observed-proportion",
+      "endpoint": "Stopping bipolar androgen therapy because of adverse events",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 2,
+          "denominator": 30
+        }
+      ],
+      "assessment": "During bipolar androgen therapy",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "Two patients discontinued BAT because of adverse events, including one non-treatment-related patient death (severe sepsis with multiorgan dysfunction syndrome) and one myocardial infarction."
+      },
+      "context": {
+        "location": "Results",
+        "text": "We accrued 30 eligible patients from Aug 28, 2014, to May 18, 2016 (table 1)."
+      }
+    },
+    {
+      "id": "p199-serious",
+      "cohort": "p199-enz",
+      "kind": "observed-proportion",
+      "endpoint": "Patients with a serious adverse event",
+      "endpointType": "safety",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, men who restarted enzalutamide",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Enzalutamide rechallenge after bipolar androgen therapy",
+          "numerator": 3,
+          "denominator": 21
+        }
+      ],
+      "assessment": "During enzalutamide rechallenge",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "Five serious adverse events occurred on enzalutamide treatment in three patients (abdominal pain, pancreatitis, paresthesias, gastrointestinal bleed, and non-ST segment elevation myocardial infarction), and none of the serious adverse events were assessed as probably, likely, or definitely related to study treatment (appendix p 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "21 (70%) patients who completed BAT proceeded to enzalutamide treatment."
+      }
+    },
+    {
+      "id": "p199-ctc-neg",
+      "cohort": "p199-ctc-neg",
+      "kind": "observed-proportion",
+      "endpoint": "PSA fall of at least half from the start of this treatment",
+      "endpointType": "surrogate",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, No circulating tumour cells detected at baseline",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 5,
+          "denominator": 16
+        }
+      ],
+      "assessment": "During bipolar androgen therapy",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "No circulating tumour cells detected at baseline",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "Responses to BAT were achieved in five (31%) of 16 patients who were baseline CTC-negative, three (27%) of 11 patients who were baseline CTC-positive and AR-V7-negative, and one (33%) of three patients who were baseline CTC-positive and AR-V7-positive (table 3)."
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The co-primary endpoints for the study were investigator-assessed 50% declines in PSA concentration from baseline (PSA50) for BAT treatment and for enzalutamide treatment."
+      }
+    },
+    {
+      "id": "p199-v7-neg",
+      "cohort": "p199-v7-neg",
+      "kind": "observed-proportion",
+      "endpoint": "PSA fall of at least half from the start of this treatment",
+      "endpointType": "surrogate",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, Circulating tumour cells detected without AR-V7 at baseline",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 3,
+          "denominator": 11
+        }
+      ],
+      "assessment": "During bipolar androgen therapy",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Circulating tumour cells detected without AR-V7 at baseline",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "Responses to BAT were achieved in five (31%) of 16 patients who were baseline CTC-negative, three (27%) of 11 patients who were baseline CTC-positive and AR-V7-negative, and one (33%) of three patients who were baseline CTC-positive and AR-V7-positive (table 3)."
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The co-primary endpoints for the study were investigator-assessed 50% declines in PSA concentration from baseline (PSA50) for BAT treatment and for enzalutamide treatment."
+      }
+    },
+    {
+      "id": "p199-v7-pos",
+      "cohort": "p199-v7-pos",
+      "kind": "observed-proportion",
+      "endpoint": "PSA fall of at least half from the start of this treatment",
+      "endpointType": "surrogate",
+      "population": "RESTORE, metastatic castration-resistant prostate cancer progressing on enzalutamide, with few or no symptoms, Circulating tumour cells with AR-V7 detected at baseline",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Bipolar androgen therapy",
+          "numerator": 1,
+          "denominator": 3
+        }
+      ],
+      "assessment": "During bipolar androgen therapy",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Circulating tumour cells with AR-V7 detected at baseline",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5875180/",
+        "location": "Results",
+        "text": "Responses to BAT were achieved in five (31%) of 16 patients who were baseline CTC-negative, three (27%) of 11 patients who were baseline CTC-positive and AR-V7-negative, and one (33%) of three patients who were baseline CTC-positive and AR-V7-positive (table 3)."
+      },
+      "context": {
+        "location": "Methods, Outcomes",
+        "text": "The co-primary endpoints for the study were investigator-assessed 50% declines in PSA concentration from baseline (PSA50) for BAT treatment and for enzalutamide treatment."
+      }
+    }
+  ],
+  "22736790": [
+    {
+      "id": "p199-lethal-m1",
+      "cohort": "p199-surgery",
+      "kind": "relative-effect",
+      "endpoint": "Distant metastases or death from prostate cancer, adjusted for age at diagnosis and cohort",
+      "endpointType": "clinical",
+      "population": "Physicians’ Health Study and Health Professionals Follow-up Study, men with prostate cancer treated by radical prostatectomy",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "group": "ERG protein overexpression",
+      "referenceGroup": "No ERG protein overexpression",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.43
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Table 2, Distant metastases or death from prostate cancer, model 1",
+        "text": "ERG Positive | 0.93 | (0.61,1.43) | 0.85 | (0.55,1.31)",
+        "tableHeader": "Characteristic | HR | 95% CI | HR | 95% CI"
+      },
+      "context": {
+        "location": "Table 2, outcome",
+        "text": "Lethal Prostate Cancer (No. Events: 85) c"
+      },
+      "maturity": {
+        "eventsObserved": 85
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p199-lethal-m2",
+      "cohort": "p199-surgery",
+      "kind": "relative-effect",
+      "endpoint": "Distant metastases or death from prostate cancer, adjusted for age at diagnosis, cohort, tumour stage and Gleason score",
+      "endpointType": "clinical",
+      "population": "Physicians’ Health Study and Health Professionals Follow-up Study, men with prostate cancer treated by radical prostatectomy",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "group": "ERG protein overexpression",
+      "referenceGroup": "No ERG protein overexpression",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 1.31
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Table 2, Distant metastases or death from prostate cancer, model 2",
+        "text": "ERG Positive | 0.93 | (0.61,1.43) | 0.85 | (0.55,1.31)",
+        "tableHeader": "Characteristic | HR | 95% CI | HR | 95% CI"
+      },
+      "context": {
+        "location": "Table 2, outcome",
+        "text": "Lethal Prostate Cancer (No. Events: 85) c"
+      },
+      "maturity": {
+        "eventsObserved": 85
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p199-bcr-m1",
+      "cohort": "p199-surgery",
+      "kind": "relative-effect",
+      "endpoint": "Biochemical recurrence, adjusted for age at diagnosis and cohort",
+      "endpointType": "clinical",
+      "population": "Physicians’ Health Study and Health Professionals Follow-up Study, men with prostate cancer treated by radical prostatectomy",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "group": "ERG protein overexpression",
+      "referenceGroup": "No ERG protein overexpression",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.78,
+        "upper": 1.26
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Table 2, Biochemical recurrence, model 1",
+        "text": "ERG Positive | 0.99 | (0.78,1.26) | 0.89 | (0.70,1.13)",
+        "tableHeader": "Characteristic | HR | 95% CI | HR | 95% CI"
+      },
+      "context": {
+        "location": "Table 2, outcome",
+        "text": "Biochemical Recurrence (No. Events: 266)"
+      },
+      "maturity": {
+        "eventsObserved": 266
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p199-bcr-m2",
+      "cohort": "p199-surgery",
+      "kind": "relative-effect",
+      "endpoint": "Biochemical recurrence, adjusted for age at diagnosis, cohort, tumour stage and Gleason score",
+      "endpointType": "clinical",
+      "population": "Physicians’ Health Study and Health Professionals Follow-up Study, men with prostate cancer treated by radical prostatectomy",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "group": "ERG protein overexpression",
+      "referenceGroup": "No ERG protein overexpression",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.89,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.13
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Table 2, Biochemical recurrence, model 2",
+        "text": "ERG Positive | 0.99 | (0.78,1.26) | 0.89 | (0.70,1.13)",
+        "tableHeader": "Characteristic | HR | 95% CI | HR | 95% CI"
+      },
+      "context": {
+        "location": "Table 2, outcome",
+        "text": "Biochemical Recurrence (No. Events: 266)"
+      },
+      "maturity": {
+        "eventsObserved": 266
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p199-mortality-m2",
+      "cohort": "p199-surgery",
+      "kind": "relative-effect",
+      "endpoint": "Death from any cause, adjusted for age at diagnosis, cohort, tumour stage and Gleason score",
+      "endpointType": "clinical",
+      "population": "Physicians’ Health Study and Health Professionals Follow-up Study, men with prostate cancer treated by radical prostatectomy",
+      "groupBasis": "measured-characteristic",
+      "timeOrigin": "diagnosis",
+      "group": "ERG protein overexpression",
+      "referenceGroup": "No ERG protein overexpression",
+      "measure": "hazard-ratio",
+      "adjustment": "adjusted",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.67,
+        "upper": 1.05
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Table 2, Death from any cause, model 2",
+        "text": "ERG Positive | 0.84 | (0.67,1.05) | 0.84 | (0.67,1.05)",
+        "tableHeader": "Characteristic | HR | 95% CI | HR | 95% CI"
+      },
+      "context": {
+        "location": "Table 2, outcome",
+        "text": "All Cause Mortality (No. Events: 311) d"
+      },
+      "maturity": {
+        "eventsObserved": 311
+      }
+    },
+    {
+      "id": "p199-pooled-bcr",
+      "cohort": "p199-pooled-bcr",
+      "kind": "relative-effect",
+      "endpoint": "Biochemical recurrence by TMPRSS2:ERG fusion status",
+      "endpointType": "clinical",
+      "population": "Meta-analysis of prostate cancer cohorts across tissue types and assays, including the authors’ cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "Fusion positive",
+      "referenceGroup": "Fusion negative",
+      "measure": "risk-ratio",
+      "adjustment": "unadjusted",
+      "estimate": 1.02,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.89,
+        "upper": 1.16
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Results, Meta-analysis",
+        "text": "Figures 1C and D present the associations between fusion status and biochemical recurrence (RR: 1.02; 95% CI: 0.89-1.16) and lethal prostate cancer (RR: 1.12; 95% CI: 0.83-1.51)."
+      },
+      "context": {
+        "location": "Results, Meta-analysis",
+        "text": "For all of these endpoints, the I-squared test indicated significant between-study heterogeneity."
+      }
+    },
+    {
+      "id": "p199-pooled-lethal",
+      "cohort": "p199-pooled-lethal",
+      "kind": "relative-effect",
+      "endpoint": "Distant metastases or death from prostate cancer by TMPRSS2:ERG fusion status",
+      "endpointType": "clinical",
+      "population": "Meta-analysis of prostate cancer cohorts across tissue types and assays, including the authors’ cohort",
+      "groupBasis": "measured-characteristic",
+      "group": "Fusion positive",
+      "referenceGroup": "Fusion negative",
+      "measure": "risk-ratio",
+      "adjustment": "unadjusted",
+      "estimate": 1.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.83,
+        "upper": 1.51
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Results, Meta-analysis",
+        "text": "Figures 1C and D present the associations between fusion status and biochemical recurrence (RR: 1.02; 95% CI: 0.89-1.16) and lethal prostate cancer (RR: 1.12; 95% CI: 0.83-1.51)."
+      },
+      "context": {
+        "location": "Results, Meta-analysis",
+        "text": "For all of these endpoints, the I-squared test indicated significant between-study heterogeneity."
+      }
+    },
+    {
+      "id": "p199-pooled-turp",
+      "cohort": "p199-pooled-turp",
+      "kind": "relative-effect",
+      "endpoint": "Distant metastases or death from prostate cancer by TMPRSS2:ERG fusion status",
+      "endpointType": "clinical",
+      "population": "Meta-analysis of men diagnosed with prostate cancer by transurethral resection of the prostate",
+      "groupBasis": "measured-characteristic",
+      "group": "Fusion positive",
+      "referenceGroup": "Fusion negative",
+      "measure": "risk-ratio",
+      "adjustment": "unadjusted",
+      "estimate": 1.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 3.51
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3671609/",
+        "location": "Results, Meta-analysis",
+        "text": "Though not statistically significant, men with fusion positive tumors who were diagnosed by TURP were 1.37 (95% CI: 0.53-3.51) times as likely to experience distant metastases or die from prostate cancer as those negative for the fusion (Figure 1D)."
+      },
+      "context": {
+        "location": "Results, Meta-analysis",
+        "text": "The meta-analysis included 227 men diagnosed with TURP who were followed for distant metastases and prostate cancer death (84 events)."
+      },
+      "subgroup": {
+        "definition": "Prostate cancer diagnosed by transurethral resection of the prostate",
+        "basis": "measured-characteristic"
+      },
+      "maturity": {
+        "eventsObserved": 84
+      }
+    }
+  ]
+}

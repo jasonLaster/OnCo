@@ -1,14 +1,16 @@
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { verifyProofBundleLite } from "@/components/ProofVerifierLite";
 import { argumentData, argumentGraph } from "@/data/reasoning";
+import { REGULATORY_RECORDS } from "@/data/reasoning/regulatory";
 import { DECISION_TOOLS } from "@/lib/decision-tools";
 import { ArgumentGraph } from "./argument";
-import { diffReleaseImpacts, impactOfClaimChange, impactOfRegulatoryChange, impactOfResultChange } from "./impact";
+import { diffReleaseImpacts, impactOfClaimChange, impactOfRegulatoryChange, impactOfResultChange, traceRegulatoryWithdrawal } from "./impact";
 import { traceLineage, walkLineage } from "./lineage";
-import { sha256Hex } from "./proof";
+import { manifestBody, replayRendering } from "./proof-v2-format";
+import { canonicalJson, sha256Hex } from "./proof";
 import {
-  buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, verifyProofBundleV2,
-  type ProofBundleV2, type ReleaseManifestV2, type SourceSnapshots,
+  buildProofBundleV2ForToolCard, buildReleaseManifestV2, contentRootV2, proofContextV2, signReleaseManifestV2, verifyProofBundleV2,
+  type ProofBundleV2, type ReleaseManifestV2, type SourceSnapshots, type TrustedPublicKey,
 } from "./proof-v2";
 
 const g = argumentGraph();
@@ -16,13 +18,19 @@ const toolId = "nsclc-stage3-decision";
 const cardId = "siii-pacific";
 const tool = DECISION_TOOLS.find(t => t.id === toolId)!;
 const receipt = buildProofBundleV2ForToolCard(g, toolId, cardId);
-const manifest = buildReleaseManifestV2(g, [receipt]);
+let keys: CryptoKeyPair, publicKey: JsonWebKey, manifest: ReleaseManifestV2;
+const sign = (m: ReleaseManifestV2) => signReleaseManifestV2(m, keys.privateKey, "release-test");
+beforeAll(async () => {
+  keys = await crypto.subtle.generateKey("Ed25519", true, ["sign", "verify"]);
+  publicKey = await crypto.subtle.exportKey("jwk", keys.publicKey);
+  manifest = await sign(buildReleaseManifestV2(g, [receipt]));
+});
 const copy = <T>(x: T): T => JSON.parse(JSON.stringify(x));
 
 /** Every assertion on a verdict exercises both the server and the public JSON verifier. */
-async function check(b: ProofBundleV2, m?: ReleaseManifestV2, sources?: SourceSnapshots) {
-  const server = verifyProofBundleV2(b, m, sources);
-  expect(await verifyProofBundleLite(copy(b), m && copy(m), sources)).toEqual(server);
+async function check(b: ProofBundleV2, m?: ReleaseManifestV2, sources?: SourceSnapshots, key: TrustedPublicKey | null = m ? publicKey : null) {
+  const server = await verifyProofBundleV2(b, m, sources, key ?? undefined);
+  expect(await verifyProofBundleLite(copy(b), m && copy(m), sources, key ?? undefined)).toEqual(server);
   return server;
 }
 
@@ -34,12 +42,22 @@ function editClaim(id: string) {
 describe("ProofBundle v2 ordered public replay", () => {
   it("replays every served tool card and agrees with Web Crypto across the whole release", async () => {
     const bundles = DECISION_TOOLS.flatMap(t => t.cards.map(c => buildProofBundleV2ForToolCard(g, t.id, c.id)));
-    const release = buildReleaseManifestV2(g, bundles);
+    const release = await sign(buildReleaseManifestV2(g, bundles));
     for (const b of bundles) {
       const result = await check(b, release);
       expect(result, b.output.id).toMatchObject({ bundleIntegrity: "valid", renderingReproduced: "reproduced" });
     }
-    console.info("v2 receipts reproduced", bundles.length);
+    const locators = bundles.flatMap(b => b.sourceLocators);
+    const slots = bundles.flatMap(b => b.rendering.slotBindings);
+    const undated = locators.filter(l => !l.checkedOn);
+    console.info("v2 receipts reproduced", bundles.length, "locators", locators.length,
+      "undated", undated.length, "unique undated", new Set(undated.map(l => l.id)).size,
+      "bound slots", slots.filter(s => s.resultId).length);
+    const label = "fda-keytruda-label-2026-10-16";
+    const forward = bundles.filter(b => Object.hasOwn(b.dependencies, `regulatory:${label}`)).map(b => b.output.id);
+    expect(traceRegulatoryWithdrawal(label, g, DECISION_TOOLS).cardIds).toEqual(expect.arrayContaining(forward));
+    for (const b of bundles) for (const s of b.rendering.slotBindings)
+      if (s.resultId) expect(b.results.some(r => r.id === s.resultId)).toBe(true);
   }, Number(process.env.SLOW_TEST_MS ?? 300_000));
 
   it("checks integrity and reproduces the witness without pretending to have any external passages", async () => {
@@ -53,6 +71,71 @@ describe("ProofBundle v2 ordered public replay", () => {
     expect(receipt.sourceLocators.some(l => l.url.includes("nice.org.uk") && l.checkedOn)).toBe(true);
   });
 
+  it("accepts DER SPKI and JWK only from the auditor and distinguishes unverified releases", async () => {
+    const spki = await crypto.subtle.exportKey("spki", keys.publicKey);
+    expect((await check(receipt, manifest, {}, spki)).bundleIntegrity).toBe("valid");
+    expect(await check(receipt, manifest, {}, null)).toMatchObject({ bundleIntegrity: "unverified-manifest", sourceCurrent: "unknown" });
+    expect(await check(receipt)).toMatchObject({ bundleIntegrity: "unverified-manifest", sourceCurrent: "unknown" });
+    const wrong = await crypto.subtle.generateKey("Ed25519", false, ["sign", "verify"]);
+    const impostor = await signReleaseManifestV2(manifest, wrong.privateKey, manifest.signature!.keyId);
+    for (const m of [impostor, { ...manifest, signature: undefined },
+      { ...manifest, signature: { ...manifest.signature!, keyId: "substituted" } },
+      { ...manifest, signature: { ...manifest.signature!, value: "bad signature" } }])
+      expect(await check(receipt, m)).toMatchObject({ bundleIntegrity: "invalid", sourceCurrent: "unknown" });
+    expect((await check(receipt, undefined, {}, publicKey)).bundleIntegrity).toBe("invalid");
+  });
+
+  it("rejects a changed quote digit, meaning and omitted doubt even after rebuilding every public digest", async () => {
+    const b = buildProofBundleV2ForToolCard(g, toolId, "siii-alk");
+    const original = await sign(buildReleaseManifestV2(g, [b]));
+    const quote = b.replay.card.quotes.find(q => /\d/.test(q.text))!;
+    quote.text = quote.text.replace(/\d/, d => d === "9" ? "8" : "9");
+    b.replay.card.meaning = "Substituted meaning";
+    const doubt = b.replay.caveats.find(c => c.status === "open")!;
+    b.replay.caveats = b.replay.caveats.filter(c => c.id !== doubt.id);
+    b.output.textSha256 = sha256Hex(canonicalJson(b.replay.card));
+    const replay = replayRendering(b)!;
+    b.rendering = { ...replay.ordered, visibleTextHash: sha256Hex(replay.text) };
+    b.contentRoot = contentRootV2(b);
+    const forged = buildReleaseManifestV2(g, [b]);
+    expect(await check(b, forged, {}, null)).toMatchObject({ bundleIntegrity: "unverified-manifest", renderingReproduced: "reproduced" });
+    for (const signature of [undefined, original.signature])
+      expect(await check(b, { ...forged, signature })).toMatchObject({ bundleIntegrity: "invalid", renderingReproduced: "reproduced", sourceCurrent: "unknown" });
+  });
+
+  it("binds compiler, projection, safety and source versions even after a fresh self-digest", async () => {
+    for (const field of ["compilerVersion", "projectionVersion", "safetyRulePackSha256", "sourceInventorySha256"] as const) {
+      const m = copy(manifest);
+      expect(m[field]).toBeTruthy();
+      m[field] = "a".repeat(64);
+      m.manifestRoot = sha256Hex(canonicalJson(manifestBody(m)));
+      expect((await check(receipt, m)).bundleIntegrity).toBe("invalid");
+    }
+  });
+
+  it("binds a quote's actual result cells and keeps record check dates distinct from span matches", async () => {
+    const b = copy(receipt);
+    const slot = b.rendering.slotBindings.find(s => s.value === "19.8%")!;
+    expect(slot).toMatchObject({ resultId: "siii-pacific-symptomatic", resultField: "groups.0.percent",
+      group: "Durvalumab", unit: "%", timePoint: "During study treatment and safety follow-up" });
+    expect(b.sourceLocators.find(l => l.id === "result:siii-pacific-symptomatic:source"))
+      .toMatchObject({ checkedOn: "2026-12-11", checkScope: "paper" });
+    expect(b.rendering.slotBindings.filter(s => s.field.endsWith(".source")).every(s => !s.resultId)).toBe(true);
+    slot.group = "Placebo";
+    expect(await check(b, manifest)).toMatchObject({ bundleIntegrity: "invalid", renderingReproduced: "mismatch" });
+  });
+
+  it("never borrows a paper or trial date for an unchecked edited span", () => {
+    const id = "siii-pacific-symptomatic";
+    const results = new Map(g.results);
+    const edited = copy(results.get(id)!);
+    edited.result.source.text += " [edited]";
+    results.set(id, edited);
+    const changed = new ArgumentGraph(argumentData, results, { cancerParents: g.cancerParents });
+    const b = buildProofBundleV2ForToolCard(changed, toolId, cardId);
+    expect(b.sourceLocators.find(l => l.id === `result:${id}:source`)?.checkedOn).toBeNull();
+  });
+
   it("detects a swapped denominator, even after someone recomputes the Merkle root", async () => {
     const b = copy(receipt);
     const slots = b.rendering.slotBindings;
@@ -60,7 +143,7 @@ describe("ProofBundle v2 ordered public replay", () => {
     [a.value, z.value] = [z.value, a.value];
     expect(await check(b)).toMatchObject({ bundleIntegrity: "invalid", renderingReproduced: "mismatch" });
     b.contentRoot = contentRootV2(b);
-    expect(await check(b)).toMatchObject({ bundleIntegrity: "valid", renderingReproduced: "mismatch" });
+    expect(await check(b)).toMatchObject({ bundleIntegrity: "unverified-manifest", renderingReproduced: "mismatch" });
     expect((await check(b, manifest)).bundleIntegrity).toBe("invalid");
   });
 
@@ -104,7 +187,7 @@ describe("ProofBundle v2 ordered public replay", () => {
     expect(await check(b)).toMatchObject({ bundleIntegrity: "invalid", renderingReproduced: "reproduced" });
     b.contentRoot = contentRootV2(b);
     expect(b.contentRoot).not.toBe(receipt.contentRoot);
-    const newer = buildReleaseManifestV2(g, [b]);
+    const newer = await sign(buildReleaseManifestV2(g, [b]));
     expect((await check(receipt, newer)).bundleIntegrity).toBe("invalid");
     expect((await check(b, newer)).bundleIntegrity).toBe("valid");
   });
@@ -115,7 +198,7 @@ describe("ProofBundle v2 ordered public replay", () => {
     const next = buildProofBundleV2ForToolCard(edited, toolId, cardId);
     expect(next.graphSha256).not.toBe(receipt.graphSha256);
     expect(next.contentRoot).toBe(receipt.contentRoot);
-    const newer = buildReleaseManifestV2(edited, [next]);
+    const newer = await sign(buildReleaseManifestV2(edited, [next]));
     expect(newer.manifestRoot).not.toBe(manifest.manifestRoot);
     expect((await check(receipt, newer)).bundleIntegrity).toBe("invalid");
     expect((await check(next, newer)).bundleIntegrity).toBe("valid");
@@ -147,7 +230,7 @@ describe("ProofBundle v2 ordered public replay", () => {
     if (old.result.kind !== "relative-effect") throw new Error("Expected a relative effect");
     results.set("test-cut", { ...old, result: { ...old.result, id: "test-cut", supersedes: "siii-low-os" } });
     const newer = new ArgumentGraph(argumentData, results, { cancerParents: g.cancerParents });
-    const release = buildReleaseManifestV2(newer, []);
+    const release = await sign(buildReleaseManifestV2(newer, []));
     expect(await check(receipt, release)).toMatchObject({ bundleIntegrity: "invalid", sourceCurrent: "superseded" });
   });
 
@@ -207,6 +290,27 @@ describe("reverse dependencies and release deltas", () => {
     expect(dependency.claimIds).toEqual(expect.arrayContaining(["first", "second", original.id]));
     expect(dependency.cardIds).toContain(receipt.output.id);
     expect(impactOfClaimChange(edited, [tool], "basis").cardIds).toContain(receipt.output.id);
+  });
+
+  it("simulates KEYTRUDA withdrawal through all declared and transitively affected cards and routes", () => {
+    const id = "fda-keytruda-label-2026-10-16";
+    const record = REGULATORY_RECORDS.find(r => r.id === id)!;
+    const impact = traceRegulatoryWithdrawal(id, g, DECISION_TOOLS);
+    expect(impact.claimIds).toEqual(expect.arrayContaining(record.affectedClaims));
+    expect(impact.cardIds).toEqual(expect.arrayContaining(record.affectedToolCards));
+    expect(impact.optionIds).toContain("gyn-endometrial-decision/gyn-gy018-p");
+    expect(impact.cardIds).toContain("gyn-endometrial-decision#gyn-gy018-p");
+    expect(impact.claimIds).toContain("kn522-fatal-sepsis-with-mi");
+    expect(impact.cardIds.length).toBeGreaterThan(record.affectedToolCards.length);
+    expect(Object.keys(impact.contentRoots)).toEqual(impact.cardIds);
+    expect(impact.routes).toEqual(expect.arrayContaining(["/drugs/pembrolizumab/", "/cancers/hodgkin-lymphoma/",
+      ...impact.cardIds.map(card => `/tools/${card.split("#")[0]}/`)]));
+    expect(impact.routes).toEqual([...new Set(impact.routes)].sort());
+    expect(impact.regulatoryIds).not.toContain("ema-keytruda-epar");
+    expect(record.status).toBe("active-label");
+    expect(() => traceRegulatoryWithdrawal("missing", g, DECISION_TOOLS)).toThrow(/Unknown regulatory/);
+    console.info("KEYTRUDA simulated withdrawal", impact.claimIds.length, "claims", impact.optionIds.length,
+      "options", impact.cardIds.length, "cards", impact.routes.length, "routes");
   });
 
   it("keeps TA798 limited to its recorded access claim and follows the NG122 revision to PACIFIC", () => {

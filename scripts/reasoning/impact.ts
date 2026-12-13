@@ -1,13 +1,15 @@
 /** Trace one public change through the argument graph and print each affected card's current v2 root. */
 import { argumentGraph } from "../../src/data/reasoning";
 import { DECISION_TOOLS } from "../../src/lib/decision-tools";
-import { impactOfClaimChange, impactOfRegulatoryChange, impactOfResultChange } from "../../src/lib/reasoning/impact";
+import { impactOfClaimChange, impactOfRegulatoryChange, impactOfResultChange, traceRegulatoryWithdrawal } from "../../src/lib/reasoning/impact";
 
-const usage = "Usage: npx tsx scripts/reasoning/impact.ts (--pmid <pmid> | --result <resultId> | --regulatory <recordId> | --claim <claimId>) [--json]";
+const usage = "Usage: npx tsx scripts/reasoning/impact.ts (--pmid <pmid> | --result <resultId> | --regulatory <recordId> [--withdrawn] | --claim <claimId>) [--json]";
 
 function impact(args: string[]) {
   const [flag, id, ...extra] = args.filter(arg => arg !== "--json");
-  if (!id || id.startsWith("-") || extra.length || args.length > 3) throw new Error(usage);
+  const withdrawal = flag === "--regulatory" && extra.length === 1 && extra[0] === "--withdrawn";
+  if (!id || id.startsWith("-") || (extra.length && !withdrawal) || args.filter(a => a === "--json").length > 1)
+    throw new Error(usage);
   const g = argumentGraph();
   switch (flag) {
     case "--pmid":
@@ -16,7 +18,8 @@ function impact(args: string[]) {
     case "--result":
       if (!g.results.has(id)) throw new Error(`Unknown result: ${id}`);
       return impactOfResultChange(g, DECISION_TOOLS, id);
-    case "--regulatory": return impactOfRegulatoryChange(g, DECISION_TOOLS, id);
+    case "--regulatory": return withdrawal ? traceRegulatoryWithdrawal(id, g, DECISION_TOOLS)
+      : impactOfRegulatoryChange(g, DECISION_TOOLS, id);
     case "--claim": return impactOfClaimChange(g, DECISION_TOOLS, id);
     default: throw new Error(usage);
   }

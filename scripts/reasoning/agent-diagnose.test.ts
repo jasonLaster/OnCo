@@ -39,6 +39,8 @@ describe("agent diagnosis", () => {
   it("names what a command did and which files it read", () => {
     expect(categorize("npx tsx scripts/reasoning/fulltext-digest.ts --pmid 1")).toBe("digest (paper text)");
     expect(categorize("uv run --script onco_modal.py run")).toBe("modal run");
+    expect(categorize("cat scripts/reasoning/fulltext-digest.ts")).toBe("read file");
+    expect(categorize("cat ~/.claude/skills/onco-modal-runner/scripts/onco_modal.py | head")).toBe("read file");
     expect(categorize("sed -n '1,20p' src/a.ts")).toBe("read file");
     expect(categorize("git diff --stat")).toBe("git");
     expect(filesRead("cat src/a.ts; head -40 src/b.json | rg x")).toEqual(["src/a.ts", "src/b.json"]);

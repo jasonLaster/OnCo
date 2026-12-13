@@ -80,8 +80,9 @@ export function parseTranscript(lines: string[]): Parsed {
 /** What a call did, by the first recognisable verb in its command. */
 export function categorize(command: string): string {
   const c = command.replace(/\\n/g, "\n");
-  if (/onco_modal\.py|onco-modal/.test(c)) return "modal run";
-  if (/fulltext-digest\.ts/.test(c)) return "digest (paper text)";
+  // Run, not read: `cat` of the digest's source or the Modal skill is a file read.
+  if (/onco_modal\.py\s+(run|cache|trace)/.test(c)) return "modal run";
+  if (/tsx\s+\S*fulltext-digest\.ts/.test(c)) return "digest (paper text)";
   if (/^Read:|"file_path"/.test(c) && !/^(Edit|Write):/.test(c)) return "read file";
   if (/^(Edit|Write):|apply_patch|\*\*\* (Begin|Update|Add) /.test(c)) return "edit file";
   if (/curl |fetch\(|urllib|requests\.|efetch|europepmc|ncbi\.nlm/.test(c)) return "network fetch";

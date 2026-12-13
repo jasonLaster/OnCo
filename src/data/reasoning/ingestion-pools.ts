@@ -68,4 +68,5 @@ import { pool237 } from "./ingestion-backfill-pool237-registry-access-2026-12"; 
 import { pool238 } from "./ingestion-backfill-pool238-lesotho-2026-12"; ingestionPools.push(pool238);
 import { pool239 } from "./ingestion-backfill-pool239-namibia-2026-12"; ingestionPools.push(pool239);
 import { pool240 } from "./ingestion-backfill-pool240-screening-registry-2026-12"; ingestionPools.push(pool240);
+import { pool241 } from "./ingestion-backfill-pool241-tnbc-2026-12"; ingestionPools.push(pool241);
 import { pool242 } from "./ingestion-backfill-pool242-lung-2026-12"; ingestionPools.push(pool242);

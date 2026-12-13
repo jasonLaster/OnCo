@@ -133,7 +133,11 @@ cite("p147-aph-positive", { ...aph, population: { ...aph.population, axillaryNod
   "This is the original node-positive analysis. The later APHINITY report updates the same comparison.",
   {
     result: "aphinity-idfs-hr-node-positive-2024", direction: "supports", inference: "randomized-subgroup",
-    applicability: { subgroup: nodes },
+    applicability: {
+      subgroup: nodes,
+      axillaryNodes: "The 2024 binding models node-positive disease via its cohort without subdividing axillary node count.",
+      regimen: "The 2024 binding omits the full adjuvant backbone text but reports the same APHINITY pertuzumab-plus-trastuzumab-chemotherapy comparison.",
+    },
     overlapNote: "The eight-year APHINITY update follows the same node-positive participants.",
   });
 cite("p147-aph-negative", { ...aph, population: { ...aph.population, axillaryNodes: ["none"] } }, idfs,

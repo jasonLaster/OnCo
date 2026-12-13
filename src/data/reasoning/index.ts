@@ -307,6 +307,7 @@ import { appendPool62 } from "./ingestion-backfill-pool62-cns-rare-2026-12"; nam
 import { appendPool63 } from "./ingestion-backfill-pool63-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool63(name, slice));
 import { appendPool61 } from "./ingestion-backfill-pool61-unread-2026-12"; namedSlices.forEach(([name, slice]) => appendPool61(name, slice));
 import { appendPool60 } from "./ingestion-backfill-pool60-unread-2026-12"; namedSlices.forEach(([name, slice]) => appendPool60(name, slice));
+import { appendPool71 } from "./ingestion-backfill-pool71-thoracic-gynae-2026-12"; namedSlices.forEach(([name, slice]) => appendPool71(name, slice));
 
 const slices = namedSlices.map(([, slice]) => slice);
 

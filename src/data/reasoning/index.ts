@@ -116,6 +116,7 @@ import { wave26UnboundBackfill } from "./ingestion-backfill-wave26-unbound-2026-
 import { pool01BreastBackfill } from "./ingestion-backfill-pool01-breast-2026-12";
 import { pool01 } from "./unbound-wiring-pool01-2026-12";
 import { pool09BreastBackfill } from "./ingestion-backfill-pool09-breast-2026-12";
+import { pool17BreastBackfill } from "./ingestion-backfill-pool17-breast-2026-12";
 import { myeloidCnsSarcomaBackfill } from "./ingestion-backfill-myeloid-cns-sarcoma-2026-12";
 import { ingestionBackfillWave9HemeGynae } from "./ingestion-backfill-wave9-heme-gynae-2026-12";
 
@@ -212,6 +213,7 @@ function extend<S extends { claims: Readonly<SliceAddition["claims"]>; defeaters
     pool02ThoracicGynaeBackfill[name],
     pool03GiBackfill[name],
     pool09BreastBackfill[name],
+    pool17BreastBackfill[name],
     pool05HemeBackfill[name],
     pool06CnsRareBackfill[name],
     pool08HemeBackfill[name],

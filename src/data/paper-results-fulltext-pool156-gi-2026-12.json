@@ -1,0 +1,1493 @@
+{
+  "40448572": [
+    {
+      "id": "p156-pan-os",
+      "endpoint": "Overall survival",
+      "cohort": "panc-panova",
+      "population": "PANOVA-3, previously untreated unresectable locally advanced pancreatic adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TTFields plus gemcitabine and nab-paclitaxel",
+      "referenceGroup": "Gemcitabine and nab-paclitaxel alone",
+      "timeOrigin": "randomization",
+      "estimate": 0.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 0.99
+      },
+      "hypothesisTest": {
+        "pValue": 0.039,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank"
+      },
+      "analysis": "primary",
+      "maturity": {
+        "note": "Primary analysis at study end"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Primary Efficacy Endpoint",
+        "text": "OS was statistically improved with TTFields with gemcitabine/nab-paclitaxel, with a median of 16.2 months (95% confidence interval [CI]: 15.0, 18.0) versus 14.2 months (95% CI: 12.8, 15.4) with gemcitabine/nab-paclitaxel (HR 0.82 [95% CI: 0.68, 0.99], log rank p=0.039) (Figure 2)."
+      },
+      "context": {
+        "location": "Patients and Treatment",
+        "text": "By study end, 201 and 230 deaths had occurred in the TTFields with gemcitabine/nab-paclitaxel and gemcitabine/nab-paclitaxel arms, respectively."
+      }
+    },
+    {
+      "id": "p156-pan-os-year",
+      "endpoint": "Overall survival",
+      "cohort": "panc-panova",
+      "population": "PANOVA-3, previously untreated unresectable locally advanced pancreatic adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "percent": 68.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 62,
+            "upper": 73.5
+          }
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "percent": 60.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 54.2,
+            "upper": 65.7
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.029,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "t-test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Primary Efficacy Endpoint",
+        "text": "The one-year survival rate was significantly improved with concomitant TTFields versus gemcitabine/nab-paclitaxel (68.1% [95% CI: 62.0, 73.5] versus 60.2% [95% CI: 54.2, 65.7], p=0.029)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Kaplan-Meier survival curves were compared using a two-sided log-rank test stratified by region with α=0.04794 for OS and α=0.05 for other survival endpoints. After the primary endpoint was met, establishing the directionality of the treatment effect, one-year survival rates were estimated using the Kaplan–Meier method and compared using a one-sided t-test."
+      }
+    },
+    {
+      "id": "p156-pan-os-cycle",
+      "endpoint": "Overall survival",
+      "cohort": "p156-pan-cycle",
+      "population": "PANOVA-3 participants who completed at least one treatment cycle",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "modified-intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "median": 18.3
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "median": 15.1
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Completed at least one cycle of treatment",
+        "basis": "received-treatment",
+        "formedAt": "after-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Primary Efficacy Endpoint",
+        "text": "Median OS was also significantly prolonged in the mITT population (18.3 vs 15.1 months; HR 0.73) (Figure S2A)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Efficacy endpoints were analyzed in the intent-to-treat (ITT) population (all randomized patients). OS, PFS, and ORR were also analyzed in a modified ITT (mITT) population (patients who completed ≥1 treatment cycle). Safety data were analyzed in patients who received any amount of study treatment."
+      }
+    },
+    {
+      "id": "p156-pan-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "panc-panova",
+      "population": "PANOVA-3, previously untreated unresectable locally advanced pancreatic adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TTFields plus gemcitabine and nab-paclitaxel",
+      "referenceGroup": "Gemcitabine and nab-paclitaxel alone",
+      "timeOrigin": "randomization",
+      "estimate": 0.85,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.68,
+        "upper": 1.05
+      },
+      "hypothesisTest": {
+        "pValue": 0.137,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank",
+        "prespecifiedAlpha": 0.05
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Secondary Efficacy Endpoints",
+        "text": "No significant difference in PFS was noted (median 10.6 months [95% CI: 9.2, 12.2] versus 9.3 months [95% CI: 7.6, 11.1]; HR 0.85 [95% CI: 0.68, 1.05], log rank p=0.137) (Figure 3A)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Kaplan-Meier survival curves were compared using a two-sided log-rank test stratified by region with α=0.04794 for OS and α=0.05 for other survival endpoints. After the primary endpoint was met, establishing the directionality of the treatment effect, one-year survival rates were estimated using the Kaplan–Meier method and compared using a one-sided t-test."
+      }
+    },
+    {
+      "id": "p156-pan-pfs-median",
+      "endpoint": "Progression-free survival",
+      "cohort": "panc-panova",
+      "population": "PANOVA-3, previously untreated unresectable locally advanced pancreatic adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "median": 10.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.2,
+            "upper": 12.2
+          }
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "median": 9.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.6,
+            "upper": 11.1
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Secondary Efficacy Endpoints",
+        "text": "No significant difference in PFS was noted (median 10.6 months [95% CI: 9.2, 12.2] versus 9.3 months [95% CI: 7.6, 11.1]; HR 0.85 [95% CI: 0.68, 1.05], log rank p=0.137) (Figure 3A)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Efficacy endpoints were analyzed in the intent-to-treat (ITT) population (all randomized patients). OS, PFS, and ORR were also analyzed in a modified ITT (mITT) population (patients who completed ≥1 treatment cycle). Safety data were analyzed in patients who received any amount of study treatment."
+      }
+    },
+    {
+      "id": "p156-pan-pfs-year",
+      "endpoint": "Progression-free survival",
+      "cohort": "panc-panova",
+      "population": "PANOVA-3, previously untreated unresectable locally advanced pancreatic adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "percent": 43.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 36.9,
+            "upper": 50.6
+          }
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "percent": 34.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 27.1,
+            "upper": 41.2
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.026,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Secondary Efficacy Endpoints",
+        "text": "However, the one-year PFS rate was higher with TTFields than with gemcitabine/nab-paclitaxel alone (43.9% [95% CI: 36.9, 50.6] versus 34.1% [95% CI: 27.1, 41.2]; p=0.026)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Efficacy endpoints were analyzed in the intent-to-treat (ITT) population (all randomized patients). OS, PFS, and ORR were also analyzed in a modified ITT (mITT) population (patients who completed ≥1 treatment cycle). Safety data were analyzed in patients who received any amount of study treatment."
+      }
+    },
+    {
+      "id": "p156-pan-distant",
+      "endpoint": "Distant progression-free survival",
+      "cohort": "panc-panova",
+      "population": "PANOVA-3, previously untreated unresectable locally advanced pancreatic adenocarcinoma",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TTFields plus gemcitabine and nab-paclitaxel",
+      "referenceGroup": "Gemcitabine and nab-paclitaxel alone",
+      "timeOrigin": "randomization",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.96
+      },
+      "hypothesisTest": {
+        "pValue": 0.022,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank"
+      },
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Post-Hoc Efficacy Endpoint",
+        "text": "Distant PFS was significantly improved with TTFields with gemcitabine/nab-paclitaxel compared with gemcitabine/nab-paclitaxel (median 13.9 months [95% CI: 12.2, 16.8] versus 11.5 months [95% CI: 10.4, 12.9], HR 0.74 [95% CI: 0.57, 0.96], log rank p=0.022) (Figure 3D)."
+      },
+      "context": {
+        "location": "Objectives",
+        "text": "Distant PFS (time from date of randomization until distant disease progression or death) was analyzed post-hoc."
+      }
+    },
+    {
+      "id": "p156-pan-orr",
+      "endpoint": "Overall response rate",
+      "cohort": "p156-pan-response",
+      "population": "PANOVA-3 participants evaluable for response",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "evaluable",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "percent": 36.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 42.4
+          }
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "percent": 30,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24.3,
+            "upper": 36.2
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "assessment": "From randomisation to death",
+      "hypothesisTest": {
+        "pValue": 0.094,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Fisher’s exact test",
+        "prespecifiedAlpha": 0.05
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Secondary Efficacy Endpoints",
+        "text": "In the TTFields with gemcitabine/nab-paclitaxel and gemcitabine/nab-paclitaxel arms, 244 and 243 patients were evaluable for response, respectively. ORR with TTFields with gemcitabine/nab-paclitaxel was 36.1% (95% CI: 30.0, 42.4) versus 30.0% (95% CI: 24.3, 36.2) with gemcitabine/nab-paclitaxel (p=0.094) (Table 2)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "ORR and resectability rate were assessed using a one-sided Fisher’s exact test with α=0.05."
+      }
+    },
+    {
+      "id": "p156-pan-severe",
+      "endpoint": "Grade ≥3 adverse events of any cause",
+      "cohort": "p156-pan-treated",
+      "population": "PANOVA-3 patients who received any study treatment",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "percent": 88.7
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "percent": 84.3
+        }
+      ],
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "sourceConflict": {
+        "location": "Table 3.",
+        "text": "Any AE, n (%) | 268 (97.8) | 243 (88.7) | 270 (89.9) | 230 (84.2)",
+        "note": "Table 3 gives a slightly different control percentage. The result uses the percentages in the safety narrative."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Safety",
+        "text": "AEs of any cause were experienced by 97.8% and 98.9% of patients in the TTFields with gemcitabine/nab-paclitaxel and gemcitabine/nab-paclitaxel arms, respectively (Table 3). Grade ≥3 AEs were experienced by 88.7% and 84.3% of patients, respectively; the most frequent AEs were neutropenia (47.8% and 47.7%) and anemia (21.9% and 22.3%) (Table 3)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Efficacy endpoints were analyzed in the intent-to-treat (ITT) population (all randomized patients). OS, PFS, and ORR were also analyzed in a modified ITT (mITT) population (patients who completed ≥1 treatment cycle). Safety data were analyzed in patients who received any amount of study treatment."
+      }
+    },
+    {
+      "id": "p156-pan-serious",
+      "endpoint": "Serious adverse events",
+      "cohort": "p156-pan-treated",
+      "population": "PANOVA-3 patients who received any study treatment",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "percent": 53.6
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "percent": 48
+        }
+      ],
+      "assessment": "During treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Safety",
+        "text": "Serious AEs (SAEs) occurred in 147 patients (53.6%) receiving TTFields with gemcitabine/nab-paclitaxel and 131 patients (48.0%) receiving gemcitabine/nab-paclitaxel (Table 3)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Efficacy endpoints were analyzed in the intent-to-treat (ITT) population (all randomized patients). OS, PFS, and ORR were also analyzed in a modified ITT (mITT) population (patients who completed ≥1 treatment cycle). Safety data were analyzed in patients who received any amount of study treatment."
+      }
+    },
+    {
+      "id": "p156-pan-stop",
+      "endpoint": "Chemotherapy discontinuation due to chemotherapy-related adverse events",
+      "cohort": "p156-pan-treated",
+      "population": "PANOVA-3 patients who received any study treatment",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "TTFields plus gemcitabine and nab-paclitaxel",
+          "percent": 17.2
+        },
+        {
+          "group": "Gemcitabine and nab-paclitaxel alone",
+          "percent": 15.8
+        }
+      ],
+      "assessment": "During treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472160/",
+        "location": "Safety",
+        "text": "47 (17.2%) and 43 (15.8%) patients discontinued chemotherapy due to chemotherapy-related AEs in the TTFields with gemcitabine/nab-paclitaxel arm and the gemcitabine/nab-paclitaxel arm, respectively. No patient died due to AEs related to TTFields. Overall, four patients (0.7%) died due to chemotherapy-related AEs (Table 3)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Efficacy endpoints were analyzed in the intent-to-treat (ITT) population (all randomized patients). OS, PFS, and ORR were also analyzed in a modified ITT (mITT) population (patients who completed ≥1 treatment cycle). Safety data were analyzed in patients who received any amount of study treatment."
+      }
+    }
+  ],
+  "32416072": [
+    {
+      "id": "p156-idh-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "btc-claridhy-pfs",
+      "population": "ClarIDHy, previously treated advanced IDH1-mutant cholangiocarcinoma at the primary progression cutoff",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib",
+      "referenceGroup": "Placebo",
+      "timeOrigin": "randomization",
+      "estimate": 0.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.54
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Stratified log-rank"
+      },
+      "analysis": "primary",
+      "reader": "central",
+      "followUp": {
+        "statistic": "median",
+        "value": 6.9,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Results",
+        "text": "The median follow-up for progression-free survival by IRC assessment was 6·9 months (IQR 2·8–10·9). 76 (61%) of 124 patients in the ivosidenib group and 50 (82%) of 61 patients in the placebo group had progression-free survival events by IRC assessment. Progression-free survival by IRC assessment was longer for patients in the ivosidenib group (median 2·7 months [95% CI 1·6–4·2]) than for those in the placebo group (1·4 months [1·4–1·6]; HR 0·37; 95% CI 0·25–0·54; one-sided p<0·0001; figure 2A)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint was progression-free survival as assessed by the central IRC based on RECIST version 1.1 assessment. Progression-free survival was defined as the time from the date of randomisation to the date of first docu mentation of disease progression or death owing to any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p156-idh-pfs-median",
+      "endpoint": "Progression-free survival",
+      "cohort": "btc-claridhy-pfs",
+      "population": "ClarIDHy, previously treated advanced IDH1-mutant cholangiocarcinoma at the primary progression cutoff",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Ivosidenib",
+          "median": 2.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.6,
+            "upper": 4.2
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 1.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.4,
+            "upper": 1.6
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Results",
+        "text": "The median follow-up for progression-free survival by IRC assessment was 6·9 months (IQR 2·8–10·9). 76 (61%) of 124 patients in the ivosidenib group and 50 (82%) of 61 patients in the placebo group had progression-free survival events by IRC assessment. Progression-free survival by IRC assessment was longer for patients in the ivosidenib group (median 2·7 months [95% CI 1·6–4·2]) than for those in the placebo group (1·4 months [1·4–1·6]; HR 0·37; 95% CI 0·25–0·54; one-sided p<0·0001; figure 2A)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint was progression-free survival as assessed by the central IRC based on RECIST version 1.1 assessment. Progression-free survival was defined as the time from the date of randomisation to the date of first docu mentation of disease progression or death owing to any cause, whichever occurred first."
+      }
+    },
+    {
+      "id": "p156-idh-pfs-local",
+      "endpoint": "Progression-free survival",
+      "cohort": "btc-claridhy-pfs",
+      "population": "ClarIDHy, previously treated advanced IDH1-mutant cholangiocarcinoma at the primary progression cutoff",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Ivosidenib",
+      "referenceGroup": "Placebo",
+      "timeOrigin": "randomization",
+      "estimate": 0.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.68
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "reader": "local",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Results",
+        "text": "Progression-free survival by investigator review was similar to that observed by IRC assessment (median 2·7 months [95% CI 1·6–3·6] for ivosidenib vs 1·4 months [1·4–2·5] for placebo; HR 0·47; 95% CI 0·33–0·68; p<0·0001), with an overall concordance of 77% for progression-free survival status between investigator and IRC assessment (appendix p 10)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "Secondary endpoints were overall survival; objective response rate by RECIST version 1.1; duration of response and time to response (assessed by the investigator and IRC); progression-free survival (by investigator review); pharmacokinetics and pharma codynamics; QOL assessed by EORTC QLQ-C30 and EORTC QLQ-BIL21 change from baseline and PGI-C anchor questions; and EQ-5D-5L for health economic modelling. EQ-5D-5L findings based on final data will be reported elsewhere."
+      }
+    },
+    {
+      "id": "p156-idh-prior",
+      "endpoint": "Progression-free survival",
+      "cohort": "btc-claridhy-pfs",
+      "population": "ClarIDHy, previously treated advanced IDH1-mutant cholangiocarcinoma at the primary progression cutoff",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "contrast": "Ivosidenib versus Placebo",
+      "modifier": "Number of previous treatment lines",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "One prior line",
+        "Two prior lines"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 2B",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Discussion",
+        "text": "The benefit is independent of number of previous therapies and is consistent across most subgroups."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Subgroup analyses by previous line of therapy, sex, extent of disease at screening, cholangiocarcinoma type, ECOG performance status score, and geographical region were performed on progression-free survival per IRC and overall survival, and included Kaplan-Meier summaries, unstratified log-rank test, p values, and HRs from Cox regression models. The proportional hazard assumption was met on the basis of graphic check."
+      }
+    },
+    {
+      "id": "p156-idh-deaths",
+      "endpoint": "All-cause mortality at the progression analysis cutoff",
+      "cohort": "btc-claridhy-pfs",
+      "population": "ClarIDHy, previously treated advanced IDH1-mutant cholangiocarcinoma at the primary progression cutoff",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Ivosidenib",
+          "numerator": 49,
+          "denominator": 124
+        },
+        {
+          "group": "Placebo",
+          "numerator": 29,
+          "denominator": 61
+        }
+      ],
+      "assessment": "At the primary progression analysis",
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "eventsObserved": 78
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Results",
+        "text": "Median overall survival (intention-to-treat population) was 10·8 months (95% CI 7·7–17·6) for the ivosidenib group versus 9·7 months (4·8–12·1) for the placebo group (HR 0·69 [95% CI 0·44–1·10]; p=0·060) based on 78 deaths (29 in the placebo group and 49 in the ivosidenib group) and crossover of 35 patients from the placebo group (figure 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between Feb 20, 2017, and Jan 31, 2019, 230 patients were assessed for eligibility and as of Jan 31, 2019 (the analysis cutoff date based on investigator-assessed progression-free survival), 185 (80%) patients were randomly assigned to ivosidenib (n=124) or placebo (n=61; figure 1)."
+      }
+    },
+    {
+      "id": "p156-idh-orr",
+      "endpoint": "Objective response",
+      "cohort": "btc-claridhy-pfs",
+      "population": "ClarIDHy, previously treated advanced IDH1-mutant cholangiocarcinoma at the primary progression cutoff",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Ivosidenib",
+          "numerator": 3,
+          "denominator": 124
+        },
+        {
+          "group": "Placebo",
+          "numerator": 0,
+          "denominator": 61
+        }
+      ],
+      "assessment": "At the progression analysis",
+      "analysis": "secondary",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Results",
+        "text": "The objective response rate per IRC assessment for ivosidenib was three (2%) of 124 patients, comprising three partial responses (appendix pp 7, 13). 63 (51%) of 124 patients in the ivosidenib group had stable disease (appendix p 18). No patients in the placebo group had an objective response and 17 (28%) of 61 patients in the placebo group had stable disease (appendix p 18). Best overall response per investigator assessment before and after crossover are in the appendix (pp 14, 19). Characteristics of patients receiving ivosidenib achieving a confirmed partial response per IRC before unmasking are described in the appendix (p 20)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "Secondary endpoints were overall survival; objective response rate by RECIST version 1.1; duration of response and time to response (assessed by the investigator and IRC); progression-free survival (by investigator review); pharmacokinetics and pharma codynamics; QOL assessed by EORTC QLQ-C30 and EORTC QLQ-BIL21 change from baseline and PGI-C anchor questions; and EQ-5D-5L for health economic modelling. EQ-5D-5L findings based on final data will be reported elsewhere."
+      }
+    },
+    {
+      "id": "p156-idh-ascites",
+      "endpoint": "Grade 3 or worse ascites",
+      "cohort": "btc-claridhy-treated",
+      "population": "ClarIDHy patients treated before crossover at the primary progression cutoff",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Ivosidenib",
+          "numerator": 9,
+          "denominator": 121
+        },
+        {
+          "group": "Placebo",
+          "numerator": 4,
+          "denominator": 59
+        }
+      ],
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Results",
+        "text": "The most common grade 3 or worse adverse event in both treat ment groups was ascites (four [7%] of 59 patients who received placebo and nine [7%] of 121 patients who received ivosidenib; table 2)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "The intention-to-treat population, comprising all randomly assigned patients within the designated treatment group, was used for primary efficacy analyses and other analyses unless otherwise specified. The safety analysis population included all patients who received at least one dose of study treatment, with the actual treatment received before crossover as the treatment group unless otherwise specified. The crossover population included a subset of placebo patients who crossed over and received open-label ivosidenib upon radiographic disease progression (appendix p 5)."
+      }
+    },
+    {
+      "id": "p156-idh-stop",
+      "endpoint": "Discontinuation due to treatment-emergent adverse events",
+      "cohort": "btc-claridhy-treated",
+      "population": "ClarIDHy patients treated before crossover at the primary progression cutoff",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Ivosidenib",
+          "percent": 6
+        },
+        {
+          "group": "Placebo",
+          "percent": 8
+        }
+      ],
+      "assessment": "During treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7523268/",
+        "location": "Results",
+        "text": "Treatment-emergent adverse events leading to treatment discontinuation occurred in seven (6%) of 121 patients receiving ivosidenib versus five (8%) receiving placebo."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "The intention-to-treat population, comprising all randomly assigned patients within the designated treatment group, was used for primary efficacy analyses and other analyses unless otherwise specified. The safety analysis population included all patients who received at least one dose of study treatment, with the actual treatment received before crossover as the treatment group unless otherwise specified. The crossover population included a subset of placebo patients who crossed over and received open-label ivosidenib upon radiographic disease progression (appendix p 5)."
+      }
+    }
+  ],
+  "26703889": [
+    {
+      "id": "p156-rad-pfs",
+      "endpoint": "Progression-free survival",
+      "cohort": "net-radiant4",
+      "population": "RADIANT-4, progressive nonfunctional neuroendocrine tumours of gastrointestinal, lung or unknown primary origin",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "timeOrigin": "randomization",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.67
+      },
+      "hypothesisTest": {
+        "pValue": 1e-05,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Stratified log-rank"
+      },
+      "analysis": "primary",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Results",
+        "text": "Median PFS assessed by central review was 11.0 months (95% CI, 9.2–13.3) in the everolimus arm and 3.9 months (95% CI, 3.6–7.4) in the placebo arm. Everolimus was associated with a 52% reduction in the estimated risk of disease progression or death (HR, 0.48; 95% CI, 0.35–0.67; p<0.00001) (table 2 and figure 2A)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "PFS and OS were estimated using the Kaplan–Meier method; comparison between the treatment arms was performed using a one-sided log-rank test, stratified according to the tumour origin, WHO performance status, and prior SSA treatment. The HR was estimated by a stratified Cox proportional hazards model. The protocol, including the statistical analysis plan, is available in the webappendix). This study is registered at ClinicalTrials.gov, number NCT01524783."
+      }
+    },
+    {
+      "id": "p156-rad-pfs-year",
+      "endpoint": "Progression-free survival",
+      "cohort": "net-radiant4",
+      "population": "RADIANT-4, progressive nonfunctional neuroendocrine tumours of gastrointestinal, lung or unknown primary origin",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 44
+        },
+        {
+          "group": "Placebo",
+          "percent": 28
+        }
+      ],
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Results",
+        "text": "The estimated progression free survival rate at 12 months (per central review) was 44% in the everolimus arm and 28% in the placebo arm, indicating durable benefit with everolimus."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint was central radiology-assessed PFS, defined as the time from randomisation to death or progression as per modified RECIST v1.0.14 Central radiology review, blinded to treatment assignment and local assessment, was conducted in real time (webappendix pp 3). PFS per investigator assessment was a supportive analysis. Overall survival (OS) was the key secondary endpoint. Other secondary endpoints included objective response rate, disease control rate (webappendix pp 4), health-related quality of life, WHO performance status, pharmacokinetics, changes in chromogranin A and neuron-specific enolase levels, and safety."
+      }
+    },
+    {
+      "id": "p156-rad-pfs-local",
+      "endpoint": "Progression-free survival",
+      "cohort": "net-radiant4",
+      "population": "RADIANT-4, progressive nonfunctional neuroendocrine tumours of gastrointestinal, lung or unknown primary origin",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "timeOrigin": "randomization",
+      "estimate": 0.39,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.28,
+        "upper": 0.54
+      },
+      "hypothesisTest": {
+        "pValue": 1e-05,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Stratified log-rank"
+      },
+      "reader": "local",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Results",
+        "text": "Findings by investigator assessment were consistent with central review. Median PFS was 14.0 months (95% CI, 11.2–17.7) with everolimus and 5.5 months (95% CI, 3.7–7.4) with placebo (HR, 0.39; 95% CI, 0.28–0.54; p<0.00001) (figure 2B)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint was central radiology-assessed PFS, defined as the time from randomisation to death or progression as per modified RECIST v1.0.14 Central radiology review, blinded to treatment assignment and local assessment, was conducted in real time (webappendix pp 3). PFS per investigator assessment was a supportive analysis. Overall survival (OS) was the key secondary endpoint. Other secondary endpoints included objective response rate, disease control rate (webappendix pp 4), health-related quality of life, WHO performance status, pharmacokinetics, changes in chromogranin A and neuron-specific enolase levels, and safety."
+      }
+    },
+    {
+      "id": "p156-rad-pfs-local-median",
+      "endpoint": "Progression-free survival",
+      "cohort": "net-radiant4",
+      "population": "RADIANT-4, progressive nonfunctional neuroendocrine tumours of gastrointestinal, lung or unknown primary origin",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "median": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.2,
+            "upper": 17.7
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 5.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 7.4
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Results",
+        "text": "Findings by investigator assessment were consistent with central review. Median PFS was 14.0 months (95% CI, 11.2–17.7) with everolimus and 5.5 months (95% CI, 3.7–7.4) with placebo (HR, 0.39; 95% CI, 0.28–0.54; p<0.00001) (figure 2B)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint was central radiology-assessed PFS, defined as the time from randomisation to death or progression as per modified RECIST v1.0.14 Central radiology review, blinded to treatment assignment and local assessment, was conducted in real time (webappendix pp 3). PFS per investigator assessment was a supportive analysis. Overall survival (OS) was the key secondary endpoint. Other secondary endpoints included objective response rate, disease control rate (webappendix pp 4), health-related quality of life, WHO performance status, pharmacokinetics, changes in chromogranin A and neuron-specific enolase levels, and safety."
+      }
+    },
+    {
+      "id": "p156-rad-origin",
+      "endpoint": "Progression-free survival",
+      "cohort": "net-radiant4",
+      "population": "RADIANT-4, progressive nonfunctional neuroendocrine tumours of gastrointestinal, lung or unknown primary origin",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "contrast": "Everolimus versus Placebo",
+      "modifier": "Primary tumour origin",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Lung",
+        "Gastrointestinal tract",
+        "Unknown primary"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "post-hoc",
+      "numbersIn": "Figure 2E",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Results",
+        "text": "A retrospective analysis showed consistent beneficial effect across the subgroups based on primary tumour origin (lung, GI, or NET of unknown primary; figure 2E)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint was central radiology-assessed PFS, defined as the time from randomisation to death or progression as per modified RECIST v1.0.14 Central radiology review, blinded to treatment assignment and local assessment, was conducted in real time (webappendix pp 3). PFS per investigator assessment was a supportive analysis. Overall survival (OS) was the key secondary endpoint. Other secondary endpoints included objective response rate, disease control rate (webappendix pp 4), health-related quality of life, WHO performance status, pharmacokinetics, changes in chromogranin A and neuron-specific enolase levels, and safety."
+      }
+    },
+    {
+      "id": "p156-rad-os",
+      "endpoint": "Overall survival",
+      "cohort": "net-radiant4",
+      "population": "RADIANT-4, progressive nonfunctional neuroendocrine tumours of gastrointestinal, lung or unknown primary origin",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Everolimus",
+      "referenceGroup": "Placebo",
+      "timeOrigin": "randomization",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 1.05
+      },
+      "hypothesisTest": {
+        "pValue": 0.037,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Stratified log-rank",
+        "prespecifiedAlpha": 0.0002
+      },
+      "analysis": "interim",
+      "maturity": {
+        "final": false,
+        "eventsObserved": 70
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Results",
+        "text": "A planned interim OS analysis was performed with a total of 70 deaths. The survival results from the first interim OS analysis favoured everolimus with 36% reduction in the estimated risk relative to placebo, although statistical significance was not attained (HR, 0.64; 95% CI, 0.40–1.05; p=0.037; Lan-DeMets O’brian Fleming boundary for significance at first interim analysis, 0.0002) (figure 2E)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "PFS and OS were estimated using the Kaplan–Meier method; comparison between the treatment arms was performed using a one-sided log-rank test, stratified according to the tumour origin, WHO performance status, and prior SSA treatment. The HR was estimated by a stratified Cox proportional hazards model. The protocol, including the statistical analysis plan, is available in the webappendix). This study is registered at ClinicalTrials.gov, number NCT01524783."
+      }
+    },
+    {
+      "id": "p156-rad-orr",
+      "endpoint": "Objective response",
+      "cohort": "net-radiant4",
+      "population": "RADIANT-4, progressive nonfunctional neuroendocrine tumours of gastrointestinal, lung or unknown primary origin",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 2
+        },
+        {
+          "group": "Placebo",
+          "percent": 1
+        }
+      ],
+      "assessment": "At the primary progression analysis",
+      "reader": "central",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Results",
+        "text": "Confirmed objective responses (by central radiology review; all partial responses) were observed in four patients receiving everolimus (2%) and one patient receiving placebo (1%)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint was central radiology-assessed PFS, defined as the time from randomisation to death or progression as per modified RECIST v1.0.14 Central radiology review, blinded to treatment assignment and local assessment, was conducted in real time (webappendix pp 3). PFS per investigator assessment was a supportive analysis. Overall survival (OS) was the key secondary endpoint. Other secondary endpoints included objective response rate, disease control rate (webappendix pp 4), health-related quality of life, WHO performance status, pharmacokinetics, changes in chromogranin A and neuron-specific enolase levels, and safety."
+      }
+    },
+    {
+      "id": "p156-rad-stop",
+      "endpoint": "Discontinuation for grade 3 or 4 drug-related adverse events",
+      "cohort": "net-radiant4-safety",
+      "population": "RADIANT-4 safety population with at least one dose and a postbaseline safety evaluation",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 12
+        },
+        {
+          "group": "Placebo",
+          "percent": 3
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Safety",
+        "text": "Treatment discontinuation attributed to grade 3 or 4 AEs related to the study drug were reported in 24 patients (12%) receiving everolimus and three patients (3%) receiving placebo."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The safety set included all patients who received at least one dose of the study drug with at least one postbaseline safety evaluation. AEs were assessed as per National Cancer Institute Common Terminology Criteria for Adverse Events (CTCAE) v4.03 (http://evs.nci.nih.gov/ftp1/CTCAE/CTCAE_4.03_2010-06-14_QuickReference_5x7.pdf)."
+      }
+    },
+    {
+      "id": "p156-rad-infection",
+      "endpoint": "Grade 3 drug-related infections",
+      "cohort": "net-radiant4-safety",
+      "population": "RADIANT-4 safety population with at least one dose and a postbaseline safety evaluation",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 5
+        },
+        {
+          "group": "Placebo",
+          "percent": 0
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "During treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Table 3",
+        "text": "Infections† | 59 (29) | 12 (6) | 33 (16) | 10 (5) | 4 (2) | 4 (4) | 1 (1) | 3 (3) | 0 | 0",
+        "tableHeader": "Adverse event | Everolimus N=202 | Placebo N=98"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "All grades | Grade 1 | Grade 2 | Grade 3 | Grade 4 | All grades | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "p156-rad-diarrhoea",
+      "endpoint": "Grade 3 drug-related diarrhoea",
+      "cohort": "net-radiant4-safety",
+      "population": "RADIANT-4 safety population with at least one dose and a postbaseline safety evaluation",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Everolimus",
+          "percent": 6
+        },
+        {
+          "group": "Placebo",
+          "percent": 2
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "During treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6063317/",
+        "location": "Table 3",
+        "text": "Diarrhoea | 63 (31) | 30 (15) | 18 (9) | 13 (6) | 2 (1) | 16 (16) | 10 (10) | 4 (4) | 2 (2) | 0",
+        "tableHeader": "Adverse event | Everolimus N=202 | Placebo N=98"
+      },
+      "context": {
+        "location": "Table 3",
+        "text": "All grades | Grade 1 | Grade 2 | Grade 3 | Grade 4 | All grades | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    }
+  ],
+  "40215429": [
+    {
+      "id": "p156-cb-pfs-original",
+      "endpoint": "Progression-free survival",
+      "cohort": "mcrc-code",
+      "population": "CodeBreaK 300, higher-dose combination and control arms in chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sotorasib 960 mg plus panitumumab",
+      "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+      "timeOrigin": "randomization",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.3,
+        "upper": 0.78
+      },
+      "hypothesisTest": {
+        "pValue": 0.005,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "INTRODUCTION",
+        "text": "The primary analysis showed significantly prolonged progression-free survival (PFS) with sotorasib 960 mg-panitumumab versus investigator's choice of trifluridine/tipiracil or regorafenib (median PFS, 5.6 v 2.0 months; hazard ratio [HR], 0.48; 95% CI, 0.30-0.78; P = .005)."
+      },
+      "context": {
+        "location": "Trial Design and Patients",
+        "text": "Details of the CodeBreaK 300 trial have been published previously.1 Adult patients with KRAS G12C-mutated chemorefractory mCRC who were KRASG12C inhibitor naïve were randomly assigned 1:1:1 to receive sotorasib 960 mg-panitumumab, sotorasib 240 mg-panitumumab, or investigator's choice (trifluridine/tipiracil or regorafenib). The protocol was approved by the institutional review boards or independent ethics committees at each site. All patients provided written informed consent as per the Declaration of Helsinki principles."
+      }
+    },
+    {
+      "id": "p156-cb-pfs-initial",
+      "endpoint": "Progression-free survival",
+      "cohort": "mcrc-code",
+      "population": "CodeBreaK 300, higher-dose combination and control arms in chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "median": 5.6
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "median": 2
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "INTRODUCTION",
+        "text": "The primary analysis showed significantly prolonged progression-free survival (PFS) with sotorasib 960 mg-panitumumab versus investigator's choice of trifluridine/tipiracil or regorafenib (median PFS, 5.6 v 2.0 months; hazard ratio [HR], 0.48; 95% CI, 0.30-0.78; P = .005)."
+      },
+      "context": {
+        "location": "Trial Design and Patients",
+        "text": "Details of the CodeBreaK 300 trial have been published previously.1 Adult patients with KRAS G12C-mutated chemorefractory mCRC who were KRASG12C inhibitor naïve were randomly assigned 1:1:1 to receive sotorasib 960 mg-panitumumab, sotorasib 240 mg-panitumumab, or investigator's choice (trifluridine/tipiracil or regorafenib). The protocol was approved by the institutional review boards or independent ethics committees at each site. All patients provided written informed consent as per the Declaration of Helsinki principles."
+      }
+    },
+    {
+      "id": "p156-cb-pfs-update",
+      "endpoint": "Progression-free survival",
+      "cohort": "mcrc-code",
+      "population": "CodeBreaK 300, higher-dose combination and control arms in chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "median": 5.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 7.5
+          }
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "median": 2.04,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": 3.9
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "supersedes": "p156-cb-pfs-initial",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "TABLE 2.",
+        "text": "Median, months (95% CI)c | 5.7 (4.2 to 7.5) | 4.01 (3.7 to 5.9) | 2.04 (1.9 to 3.9)"
+      },
+      "context": {
+        "location": "TABLE 2.",
+        "text": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+      }
+    },
+    {
+      "id": "p156-cb-os",
+      "endpoint": "Overall survival",
+      "cohort": "mcrc-code",
+      "population": "CodeBreaK 300, higher-dose combination and control arms in chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sotorasib 960 mg plus panitumumab",
+      "referenceGroup": "Trifluridine-tipiracil or regorafenib",
+      "timeOrigin": "randomization",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 1.18
+      },
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank",
+        "prespecifiedAlpha": 0.01875
+      },
+      "analysis": "secondary",
+      "maturity": {
+        "final": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "Final OS Analysis",
+        "text": "At data cutoff, 82 deaths occurred (Table 2). The estimated HR for OS was 0.70 (95% CI, 0.41 to 1.18; two-sided P = .20 v statistically significance threshold 0.01875) with sotorasib 960 mg-panitumumab and 0.83 (95% CI, 0.49 to 1.39; descriptive two-sided P = .50) with sotorasib 240 mg-panitumumab (Fig 2 and Table 2)."
+      },
+      "context": {
+        "location": "End Points and Assessments",
+        "text": "OS (time from random assignment to death from any cause) and objective response rate (ORR) by blinded independent central review (BICR) per RECIST v1.1 were the key secondary end points. Other secondary end points included time to response, duration of response (DOR), and disease control (complete response, partial response, and stable disease) per BICR and safety. Criteria for tumor response assessment and adverse event (AE) severity grading have been described previously.1 Testing strategy (Appendix Fig A1) and statistical analysis methodology are reported in Appendix 1."
+      }
+    },
+    {
+      "id": "p156-cb-subgroups",
+      "endpoint": "Overall survival",
+      "cohort": "mcrc-code",
+      "population": "CodeBreaK 300, higher-dose combination and control arms in chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "contrast": "Sotorasib 960 mg plus panitumumab versus Trifluridine-tipiracil or regorafenib",
+      "modifier": "Prespecified baseline subgroups",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Prespecified subgroups",
+        "Overall intention-to-treat population"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 2C",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "Final OS Analysis",
+        "text": "The OS trend with sotorasib 960 mg-panitumumab in prespecified key subgroups was consistent with that in the ITT population; however, the small sample size of some subgroups caused wide CIs (Fig 2)."
+      },
+      "context": {
+        "location": "Trial Design and Patients",
+        "text": "Details of the CodeBreaK 300 trial have been published previously.1 Adult patients with KRAS G12C-mutated chemorefractory mCRC who were KRASG12C inhibitor naïve were randomly assigned 1:1:1 to receive sotorasib 960 mg-panitumumab, sotorasib 240 mg-panitumumab, or investigator's choice (trifluridine/tipiracil or regorafenib). The protocol was approved by the institutional review boards or independent ethics committees at each site. All patients provided written informed consent as per the Declaration of Helsinki principles."
+      }
+    },
+    {
+      "id": "p156-cb-response",
+      "endpoint": "Objective response",
+      "cohort": "mcrc-code",
+      "population": "CodeBreaK 300, higher-dose combination and control arms in chemotherapy-refractory KRAS G12C metastatic colorectal cancer",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "kind": "reported-percentage",
+      "assessment": "At final survival analysis",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "percent": 30.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 18.3,
+            "upper": 44.3
+          }
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "percent": 1.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0,
+            "upper": 9.9
+          }
+        }
+      ],
+      "difference": {
+        "percentagePoints": 28.9,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 15.5,
+          "upper": 42.3
+        }
+      },
+      "analysis": "secondary",
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "TABLE 2.",
+        "text": "ORR, % (95% CI)e | 30.2 (18.3 to 44.3) | 7.5 (2.1 to 18.2) | 1.9 (0.0 to 9.9)",
+        "tableHeader": "Variable | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 54)"
+      },
+      "context": {
+        "location": "TABLE 2.",
+        "text": "Difference of ORR (95% CI)f | 28.9 (15.5 to 42.3) | 5.3 (-2.8 to 13.3) |"
+      }
+    },
+    {
+      "id": "p156-cb-rash",
+      "endpoint": "Grade ≥3 treatment-related rash",
+      "cohort": "mcrc-code-treated",
+      "population": "CodeBreaK 300 higher-dose combination and control safety populations",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "percent": 5.7
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "percent": 0
+        }
+      ],
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "TABLE A2.",
+        "text": "Rash | 15 (28.3) | 3 (5.7) | 13 (24.5) | 3 (5.7) | 1 (2.0) | 0",
+        "tableHeader": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+      },
+      "context": {
+        "location": "TABLE A2.",
+        "text": "Evente | Any | Grade ≥3 | Any | Grade ≥3 | Any | Grade ≥3"
+      }
+    },
+    {
+      "id": "p156-cb-acne",
+      "endpoint": "Grade ≥3 treatment-related acneiform dermatitis",
+      "cohort": "mcrc-code-treated",
+      "population": "CodeBreaK 300 higher-dose combination and control safety populations",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "percent": 17
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "percent": 0
+        }
+      ],
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "TABLE A2.",
+        "text": "Dermatitis acneiform | 14 (26.4) | 9 (17.0) | 23 (43.4) | 3 (5.7) | 1 (2.0) | 0",
+        "tableHeader": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+      },
+      "context": {
+        "location": "TABLE A2.",
+        "text": "Evente | Any | Grade ≥3 | Any | Grade ≥3 | Any | Grade ≥3"
+      }
+    },
+    {
+      "id": "p156-cb-magnesium",
+      "endpoint": "Grade ≥3 treatment-related hypomagnesaemia",
+      "cohort": "mcrc-code-treated",
+      "population": "CodeBreaK 300 higher-dose combination and control safety populations",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "percent": 7.5
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "percent": 0
+        }
+      ],
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "TABLE A2.",
+        "text": "Hypomagnesemia | 16 (30.2) | 4 (7.5) | 16 (30.2) | 6 (11.3) | 1 (2.0) | 0",
+        "tableHeader": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+      },
+      "context": {
+        "location": "TABLE A2.",
+        "text": "Evente | Any | Grade ≥3 | Any | Grade ≥3 | Any | Grade ≥3"
+      }
+    },
+    {
+      "id": "p156-cb-neutropenia",
+      "endpoint": "Grade ≥3 treatment-related neutropenia",
+      "cohort": "mcrc-code-treated",
+      "population": "CodeBreaK 300 higher-dose combination and control safety populations",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Sotorasib 960 mg plus panitumumab",
+          "percent": 0
+        },
+        {
+          "group": "Trifluridine-tipiracil or regorafenib",
+          "percent": 23.5
+        }
+      ],
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12199804/",
+        "location": "TABLE A2.",
+        "text": "Neutropenia | 0 | 0 | 0 | 0 | 16 (31.4) | 12 (23.5)",
+        "tableHeader": "TRAEb | Sotorasib 960 mg-Panitumumab (n = 53) | Sotorasib 240 mg-Panitumumab (n = 53) | Investigator's Choice (n = 51)"
+      },
+      "context": {
+        "location": "TABLE A2.",
+        "text": "Evente | Any | Grade ≥3 | Any | Grade ≥3 | Any | Grade ≥3"
+      }
+    }
+  ]
+}

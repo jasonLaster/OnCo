@@ -1,0 +1,2063 @@
+{
+  "32019858": [
+    {
+      "id": "p230-tmb-high",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "High tumour mutation burden by OncoPanel",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "On archived tumour tissue collected before immunotherapy in all but one case",
+      "groups": [
+        {
+          "group": "Checkpoint therapy alone or in combination",
+          "numerator": 12,
+          "denominator": 62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, TMB, PTEN Alterations, and PD-L1 Status",
+        "text": "The median TMB was 6 mutations/Mb, and 12 (18%) patients were classified as having high TMB."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      },
+      "sourceConflict": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)",
+        "note": "The authors report 18% alongside a count of 12. Table 1 gives 12 of 62, which does not agree with that percentage. The counts are retained."
+      }
+    },
+    {
+      "id": "p230-pten-altered",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "PTEN nonsynonymous mutation or deletion of one or both copies",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "On archived tumour tissue collected before immunotherapy in all but one case",
+      "groups": [
+        {
+          "group": "Checkpoint therapy alone or in combination",
+          "numerator": 18,
+          "denominator": 62,
+          "percent": 29
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, TMB, PTEN Alterations, and PD-L1 Status",
+        "text": "A total of 18 (29%) patients had PTEN alterations, including 10 patients with 1 copy deletions, 6 patients with nonsynonymous alterations, 1 patient with a 2 copy deletion, and 1 patient with a 1 copy deletion and a nonsynonymous alteration."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-pd-positive",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Positive PD-L1 staining by combined positive score",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "At screening for pembrolizumab treatment",
+      "groups": [
+        {
+          "group": "Pembrolizumab regimens",
+          "numerator": 14,
+          "denominator": 37,
+          "percent": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, TMB, PTEN Alterations, and PD-L1 Status",
+        "text": "PD-L1 expression was assessed on 37 tumors and was positive in 14 (38%) cases (Table 1)."
+      },
+      "context": {
+        "location": "Methods, Genomic and PD-L1 Assessment",
+        "text": "PD-L1 expression was centrally evaluated (Q2 Solutions, Valencia, CA) during screening on patients treated with pembrolizumab (n = 37) using the PD-L1 IHC22C3 pharmDx kit (Agilent, Carpinteria, CA). Expression was measured by the combined positive score (CPS), defined as the ratio of PD-L1-positive cells (tumor cells, lymphocytes, and macrophages) to the total number of tumor cells. PD-L1 positivity was defined as CPS > 1."
+      }
+    },
+    {
+      "id": "p230-pd-by-tmb",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Positive PD-L1 staining by tumour mutation burden",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "At screening for pembrolizumab treatment",
+      "groups": [
+        {
+          "group": "High tumour mutation burden (at least ten mutations per megabase)",
+          "numerator": 3,
+          "denominator": 10,
+          "percent": 30
+        },
+        {
+          "group": "Lower tumour mutation burden",
+          "numerator": 11,
+          "denominator": 27,
+          "percent": 41
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.7,
+        "relation": "equal",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, TMB, PTEN Alterations, and PD-L1 Status",
+        "text": "Among tumors with high TMB and known PD-L1 status (n=10), 3 (30%) were PD-L1 positive, while among those without high TMB (n=27), 11 (41%) tumors were PD-L1 positive (p=0.7 by Fisher’s exact)."
+      },
+      "context": {
+        "location": "Results, TMB, PTEN Alterations, and PD-L1 Status",
+        "text": "PD-L1 expression was assessed on 37 tumors and was positive in 14 (38%) cases (Table 1)."
+      }
+    },
+    {
+      "id": "p230-orr",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Prospective RECIST assessment during each trial",
+      "groups": [
+        {
+          "group": "Checkpoint therapy alone or in combination",
+          "denominator": 62,
+          "percent": 35
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 1.",
+        "text": "ORR (%) | 35 | 30 | 58 | 48 | 6"
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-stop",
+      "cohort": "p230-free",
+      "population": "Women with metastatic triple-negative breast cancer who remained free of progression at follow-up after starting checkpoint therapy",
+      "endpoint": "Treatment stopped because of toxicity among patients still free of progression",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At follow-up among those without progression",
+      "groups": [
+        {
+          "group": "Checkpoint therapy alone or in combination",
+          "numerator": 2,
+          "denominator": 8
+        }
+      ],
+      "subgroup": {
+        "definition": "Still free of progression at follow-up",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, Patient Characteristics",
+        "text": "Eight patients remained free of disease progression: 3 patients continued on immune checkpoint inhibitor therapy, 3 stopped treatment per protocol after 2 years of therapy, and 2 stopped due to toxicity."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "The median follow-up was 13.5 months, and there were 54 progression events and 44 deaths."
+      }
+    },
+    {
+      "id": "p230-pfs",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Checkpoint therapy alone or in combination",
+          "median": 4.2
+        }
+      ],
+      "maturity": {
+        "eventsObserved": 54
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 13.5,
+        "unit": "months"
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, Patient Characteristics",
+        "text": "Overall, the median PFS and OS for the entire cohort were 4.2 and 16.0 months, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "The median follow-up was 13.5 months, and there were 54 progression events and 44 deaths."
+      }
+    },
+    {
+      "id": "p230-os",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Checkpoint therapy alone or in combination",
+          "median": 16
+        }
+      ],
+      "maturity": {
+        "eventsObserved": 44
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 13.5,
+        "unit": "months"
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, Patient Characteristics",
+        "text": "Overall, the median PFS and OS for the entire cohort were 4.2 and 16.0 months, respectively."
+      },
+      "context": {
+        "location": "Results, Patient Characteristics",
+        "text": "The median follow-up was 13.5 months, and there were 54 progression events and 44 deaths."
+      }
+    },
+    {
+      "id": "p230-tmb-orr",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Objective response by tumour mutation burden",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Prospective RECIST assessment during each trial",
+      "groups": [
+        {
+          "group": "High tumour mutation burden (at least ten mutations per megabase)",
+          "denominator": 12,
+          "percent": 58
+        },
+        {
+          "group": "Lower tumour mutation burden",
+          "denominator": 50,
+          "percent": 30
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.09,
+        "relation": "equal",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "The ORR was numerically higher for patients with high TMB (58%) versus those with low TMB (30%; p=0.09 by Fisher’s exact) and significantly lower for patients with PTEN alterations (6%) versus those without PTEN alterations (48%; p=0.001 by Fisher’s exact)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-pten-orr",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Objective response by PTEN status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Prospective RECIST assessment during each trial",
+      "groups": [
+        {
+          "group": "PTEN mutation or deletion",
+          "denominator": 18,
+          "percent": 6
+        },
+        {
+          "group": "No qualifying PTEN alteration",
+          "denominator": 44,
+          "percent": 48
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "The ORR was numerically higher for patients with high TMB (58%) versus those with low TMB (30%; p=0.09 by Fisher’s exact) and significantly lower for patients with PTEN alterations (6%) versus those without PTEN alterations (48%; p=0.001 by Fisher’s exact)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-pd-orr",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Objective response by PD-L1 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "reported-percentage",
+      "assessment": "Prospective RECIST assessment during each trial",
+      "groups": [
+        {
+          "group": "PD-L1 positive",
+          "denominator": 14,
+          "percent": 57
+        },
+        {
+          "group": "PD-L1 negative",
+          "denominator": 23,
+          "percent": 35
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.3,
+        "relation": "equal",
+        "test": "Fisher's exact test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, TMB, PTEN Alterations, and PD-L1 Status",
+        "text": "PD-L1 expression was assessed on 37 tumors and was positive in 14 (38%) cases (Table 1). The cohort of patients with known PD-L1 status was generally representative of the overall cohort (eTable 1 in the Supplement), except for a slightly higher portion of patients receiving immunotherapy as first-line treatment for metastatic disease (54% vs. 40% in the overall cohort). The ORR was numerically higher in PD-L1-positive tumors (57%) versus PD-L1-negative tumors (35%; p=0.3 by Fisher’s exact)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Negative | 23 (62) | 16 (59) | 7 (70) | 15 (58) | 8 (73)"
+      }
+    },
+    {
+      "id": "p230-tmb-pfs",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "High tumour mutation burden (at least ten mutations per megabase)",
+          "median": 12.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.3,
+            "upper": "not-reached"
+          },
+          "n": 12
+        },
+        {
+          "group": "Lower tumour mutation burden",
+          "median": 3.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.3,
+            "upper": 5.8
+          },
+          "n": 50
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Log-rank test"
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "Patients with high TMB experienced longer median PFS (12.5 months, 95% CI 6.3-not reached) versus patients without high TMB (3.7 months, 95% CI 2.3–5.8, log-rank p=0.03; Figure 1A), while patients with PTEN alterations experienced shorter median PFS (2.3 months, 95% CI 2.0–4.2) versus patients without PTEN alterations (6.1 months, 95% CI 3.9–9.1, log-rank p=0.01; Figure 1B)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-tmb-os",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "High tumour mutation burden (at least ten mutations per megabase)",
+          "median": 29.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20.5,
+            "upper": "not-reached"
+          },
+          "n": 12
+        },
+        {
+          "group": "Lower tumour mutation burden",
+          "median": 14.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.6,
+            "upper": 24.5
+          },
+          "n": 50
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal",
+        "test": "Log-rank test"
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "Similarly, patients with high TMB also experienced longer survival (median OS 29.2 months, 95% CI 20.5-not reached) versus patients without high TMB (median OS 14.2 months, 95% CI 11.6–24.5, log-rank p=0.06; Figure 1C), while patients with PTEN alterations experienced shorter survival (median OS 9.7 months, 95% CI 5.0–34.6) versus patients without PTEN alterations (median OS 20.5 months, 95% CI 13.8–33.2, log-rank p=0.01; Figure 1D)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-pten-pfs",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "PTEN mutation or deletion",
+          "median": 2.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2,
+            "upper": 4.2
+          },
+          "n": 18
+        },
+        {
+          "group": "No qualifying PTEN alteration",
+          "median": 6.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.9,
+            "upper": 9.1
+          },
+          "n": 44
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Log-rank test"
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "Patients with high TMB experienced longer median PFS (12.5 months, 95% CI 6.3-not reached) versus patients without high TMB (3.7 months, 95% CI 2.3–5.8, log-rank p=0.03; Figure 1A), while patients with PTEN alterations experienced shorter median PFS (2.3 months, 95% CI 2.0–4.2) versus patients without PTEN alterations (6.1 months, 95% CI 3.9–9.1, log-rank p=0.01; Figure 1B)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-pten-os",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "PTEN mutation or deletion",
+          "median": 9.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5,
+            "upper": 34.6
+          },
+          "n": 18
+        },
+        {
+          "group": "No qualifying PTEN alteration",
+          "median": 20.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.8,
+            "upper": 33.2
+          },
+          "n": 44
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Log-rank test"
+      },
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "Similarly, patients with high TMB also experienced longer survival (median OS 29.2 months, 95% CI 20.5-not reached) versus patients without high TMB (median OS 14.2 months, 95% CI 11.6–24.5, log-rank p=0.06; Figure 1C), while patients with PTEN alterations experienced shorter survival (median OS 9.7 months, 95% CI 5.0–34.6) versus patients without PTEN alterations (median OS 20.5 months, 95% CI 13.8–33.2, log-rank p=0.01; Figure 1D)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-tmb-odds-crude",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Objective response during trial follow-up, unadjusted",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 3.27,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.9,
+        "upper": 12.67
+      },
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "unadjusted",
+      "nAnalysed": 62,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "Univariate analyses showed that patients with high TMB had a 3.3 times higher odds of response than patients without high TMB (odds ratio [OR] 3.27, 95% CI 0.90–12.67, p=0.07), and patients with PTEN alterations had a 94% lower odds of response than patients without PTEN alterations (OR 0.06, 95% CI 0.003–0.36, p=0.01)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-tmb-odds-clinical",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Objective response during trial follow-up, adjusted for clinical factors",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 4.32,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.05,
+        "upper": 19.89
+      },
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "In multivariate analyses, patients with high TMB had a 4 times higher odds of response than patients without high TMB (OR 4.32, 95% CI 1.05–19.89, p=0.05), and patients with PTEN alterations had a 94% lower odds of response than patients without PTEN alterations (OR 0.06, 95% CI 0.003–0.34, p=0.01), independent of clinical factors."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-tmb-odds-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Objective response during trial follow-up, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 3.17,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 19.57
+      },
+      "hypothesisTest": {
+        "pValue": 0.18,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "PD-L1 status"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "In the 37 patients with known PD-L1 status, high TMB was associated with a numerically higher odds of response (OR 3.17, 95% CI 0.61–19.57, p = 0.18), and PTEN alterations were still associated with a significantly lower odds of response (OR 0.07, 95% CI 0.003–0.51, p = 0.02) after adjustment for clinical factors and PD-L1."
+      },
+      "context": {
+        "location": "Methods, Genomic and PD-L1 Assessment",
+        "text": "PD-L1 expression was centrally evaluated (Q2 Solutions, Valencia, CA) during screening on patients treated with pembrolizumab (n = 37) using the PD-L1 IHC22C3 pharmDx kit (Agilent, Carpinteria, CA)."
+      }
+    },
+    {
+      "id": "p230-pten-odds-crude",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Objective response during trial follow-up, unadjusted",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 0.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.003,
+        "upper": 0.36
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "model": {
+        "type": "logistic"
+      },
+      "adjustment": "unadjusted",
+      "nAnalysed": 62,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "Univariate analyses showed that patients with high TMB had a 3.3 times higher odds of response than patients without high TMB (odds ratio [OR] 3.27, 95% CI 0.90–12.67, p=0.07), and patients with PTEN alterations had a 94% lower odds of response than patients without PTEN alterations (OR 0.06, 95% CI 0.003–0.36, p=0.01)."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-pten-odds-clinical",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Objective response during trial follow-up, adjusted for clinical factors",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 0.06,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.003,
+        "upper": 0.34
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "In multivariate analyses, patients with high TMB had a 4 times higher odds of response than patients without high TMB (OR 4.32, 95% CI 1.05–19.89, p=0.05), and patients with PTEN alterations had a 94% lower odds of response than patients without PTEN alterations (OR 0.06, 95% CI 0.003–0.34, p=0.01), independent of clinical factors."
+      },
+      "context": {
+        "location": "Table 1.",
+        "text": "Characteristic | Total (n = 62) | Not High TMB (n = 50) | High TMB (n = 12) | PTEN WT (n = 44) | PTEN Altered (n = 18)"
+      }
+    },
+    {
+      "id": "p230-pten-odds-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Objective response during trial follow-up, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "odds-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 0.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.003,
+        "upper": 0.51
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "model": {
+        "type": "logistic",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "PD-L1 status"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Results, High TMB and PTEN Alterations Associate with ORR, PFS, and/or OS in ICI Cohort",
+        "text": "In the 37 patients with known PD-L1 status, high TMB was associated with a numerically higher odds of response (OR 3.17, 95% CI 0.61–19.57, p = 0.18), and PTEN alterations were still associated with a significantly lower odds of response (OR 0.07, 95% CI 0.003–0.51, p = 0.02) after adjustment for clinical factors and PD-L1."
+      },
+      "context": {
+        "location": "Methods, Genomic and PD-L1 Assessment",
+        "text": "PD-L1 expression was centrally evaluated (Q2 Solutions, Valencia, CA) during screening on patients treated with pembrolizumab (n = 37) using the PD-L1 IHC22C3 pharmDx kit (Agilent, Carpinteria, CA)."
+      }
+    },
+    {
+      "id": "p230-tmb-pfs-crude",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival, unadjusted",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.95
+      },
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.46 | 0.22-0.95 | 0.04 | 0.48 | 0.22-1.05 | 0.07"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "Univariate Models (n = 62)"
+      }
+    },
+    {
+      "id": "p230-tmb-os-crude",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival, unadjusted",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 1.05
+      },
+      "hypothesisTest": {
+        "pValue": 0.07,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.46 | 0.22-0.95 | 0.04 | 0.48 | 0.22-1.05 | 0.07"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "Univariate Models (n = 62)"
+      }
+    },
+    {
+      "id": "p230-pten-pfs-crude",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival, unadjusted",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 2.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.15,
+        "upper": 3.63
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 2.04 | 1.15-3.63 | 0.01 | 2.19 | 1.16-4.13 | 0.02"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "Univariate Models (n = 62)"
+      }
+    },
+    {
+      "id": "p230-pten-os-crude",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival, unadjusted",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 2.19,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 4.13
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox"
+      },
+      "adjustment": "unadjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 2.04 | 1.15-3.63 | 0.01 | 2.19 | 1.16-4.13 | 0.02"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "Univariate Models (n = 62)"
+      }
+    },
+    {
+      "id": "p230-tmb-pfs-clinical",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival, adjusted for clinical factors",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 0.93
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.42 | 0.19-0.93 | 0.03 | 0.54 | 0.23-1.26 | 0.15"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-tmb-os-clinical",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival, adjusted for clinical factors",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.54,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.23,
+        "upper": 1.26
+      },
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.42 | 0.19-0.93 | 0.03 | 0.54 | 0.23-1.26 | 0.15"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-pten-pfs-clinical",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival, adjusted for clinical factors",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 2.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.44,
+        "upper": 5.1
+      },
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 2.71 | 1.44-5.10 | 0.002 | 3.26 | 1.59-6.68 | 0.001"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "PTEN Alteration Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-pten-os-clinical",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival, adjusted for clinical factors",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 3.26,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.59,
+        "upper": 6.68
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 2.71 | 1.44-5.10 | 0.002 | 3.26 | 1.59-6.68 | 0.001"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "PTEN Alteration Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-tmb-pfs-joint",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival, joint genomic and clinical model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.17,
+        "upper": 0.8
+      },
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "PTEN alteration"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.37 | 0.17-0.80 | 0.01 | 0.48 | 0.20-1.14 | 0.10"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB and PTEN Alteration Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-tmb-os-joint",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival, joint genomic and clinical model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.2,
+        "upper": 1.14
+      },
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "PTEN alteration"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.37 | 0.17-0.80 | 0.01 | 0.48 | 0.20-1.14 | 0.10"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB and PTEN Alteration Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-pten-pfs-joint",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Progression-free survival, joint genomic and clinical model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 3.07,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.62,
+        "upper": 5.81
+      },
+      "hypothesisTest": {
+        "pValue": 0.0006,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "Tumour mutation burden"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 3.07 | 1.62-5.81 | 0.0006 | 3.44 | 1.67-7.07 | 0.0008"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB and PTEN Alteration Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-pten-os-joint",
+      "cohort": "p230-ici",
+      "population": "Women with metastatic triple-negative breast cancer who received checkpoint inhibitors alone or in combinations at Dana-Farber",
+      "endpoint": "Overall survival, joint genomic and clinical model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 3.44,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.67,
+        "upper": 7.07
+      },
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "Tumour mutation burden"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 62,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 3.07 | 1.62-5.81 | 0.0006 | 3.44 | 1.67-7.07 | 0.0008"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB and PTEN Alteration Multivariate Model (n = 62)"
+      }
+    },
+    {
+      "id": "p230-tmb-pfs-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Progression-free survival, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.15,
+        "upper": 0.91
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "PTEN alteration",
+          "PD-L1 status"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.37 | 0.15-0.91 | 0.03 | 0.42 | 0.16-1.11 | 0.08"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB, PTEN Alteration, and PD-L1 Multivariate Model (n = 37)"
+      }
+    },
+    {
+      "id": "p230-tmb-os-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Overall survival, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "High tumour mutation burden (at least ten mutations per megabase)",
+      "referenceGroup": "Lower tumour mutation burden",
+      "estimate": 0.42,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 1.11
+      },
+      "hypothesisTest": {
+        "pValue": 0.08,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "PTEN alteration",
+          "PD-L1 status"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "High TMB | 0.37 | 0.15-0.91 | 0.03 | 0.42 | 0.16-1.11 | 0.08"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB, PTEN Alteration, and PD-L1 Multivariate Model (n = 37)"
+      }
+    },
+    {
+      "id": "p230-pten-pfs-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Progression-free survival, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 2.82,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.16,
+        "upper": 6.85
+      },
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "Tumour mutation burden",
+          "PD-L1 status"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 2.82 | 1.16-6.85 | 0.02 | 2.93 | 1.14-7.53 | 0.03"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB, PTEN Alteration, and PD-L1 Multivariate Model (n = 37)"
+      }
+    },
+    {
+      "id": "p230-pten-os-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Overall survival, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PTEN mutation or deletion",
+      "referenceGroup": "No qualifying PTEN alteration",
+      "estimate": 2.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.14,
+        "upper": 7.53
+      },
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "Tumour mutation burden",
+          "PD-L1 status"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PTEN alteration | 2.82 | 1.16-6.85 | 0.02 | 2.93 | 1.14-7.53 | 0.03"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB, PTEN Alteration, and PD-L1 Multivariate Model (n = 37)"
+      }
+    },
+    {
+      "id": "p230-pd-pfs-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Progression-free survival, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PD-L1 positive",
+      "referenceGroup": "PD-L1 negative",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 1.93
+      },
+      "hypothesisTest": {
+        "pValue": 0.59,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "Tumour mutation burden",
+          "PTEN alteration"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PD-L1 | 0.78 | 0.31-1.93 | 0.59 | 1.28 | 0.48-3.43 | 0.63"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB, PTEN Alteration, and PD-L1 Multivariate Model (n = 37)"
+      }
+    },
+    {
+      "id": "p230-pd-os-full",
+      "cohort": "p230-screen",
+      "population": "Women with metastatic triple-negative breast cancer treated with pembrolizumab alone or in combination who had PD-L1 testing at screening",
+      "endpoint": "Overall survival, model including PD-L1",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "PD-L1 positive",
+      "referenceGroup": "PD-L1 negative",
+      "estimate": 1.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 3.43
+      },
+      "hypothesisTest": {
+        "pValue": 0.63,
+        "relation": "equal",
+        "test": "Cox regression"
+      },
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Performance status",
+          "Prior systemic therapy for metastatic disease",
+          "Monotherapy or combination",
+          "Visceral metastasis",
+          "Tumour mutation burden",
+          "PTEN alteration"
+        ]
+      },
+      "adjustment": "adjusted",
+      "nAnalysed": 37,
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269810/",
+        "location": "Table 2.",
+        "text": "PD-L1 | 0.78 | 0.31-1.93 | 0.59 | 1.28 | 0.48-3.43 | 0.63"
+      },
+      "context": {
+        "location": "Table 2.",
+        "text": "High TMB, PTEN Alteration, and PD-L1 Multivariate Model (n = 37)"
+      }
+    }
+  ],
+  "30377340": [
+    {
+      "id": "p230-msi",
+      "cohort": "p230-cca",
+      "population": "Patients who underwent surgery for cholangiocarcinoma in Heidelberg without prior chemotherapy or radiotherapy",
+      "endpoint": "High microsatellite instability by mononucleotide marker testing",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Resected cholangiocarcinoma",
+          "numerator": 4,
+          "denominator": 308,
+          "percent": 1.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Frequency of high-level microsatellite instability in cholangiocarcinoma",
+        "text": "Four (1.3%) out of 308 analysed cholangiocarcinomas showed high-level microsatellite instability."
+      },
+      "context": {
+        "location": "Materials and methods, Clinicopathological characteristics of biliary tract cancer patients",
+        "text": "Tissue samples from 308 patients (median age 63 years) who underwent bile duct and/or liver surgery at the University Hospital Heidelberg between 1995 and 2010 were included in this study."
+      }
+    },
+    {
+      "id": "p230-icca",
+      "cohort": "p230-icca",
+      "population": "Intrahepatic cholangiocarcinomas resected in the Heidelberg series",
+      "endpoint": "High microsatellite instability by mononucleotide marker testing",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Intrahepatic cholangiocarcinoma",
+          "numerator": 2,
+          "denominator": 159,
+          "percent": 1.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "Analysis of cholangiocarcinoma subtypes showed that two microsatellite-unstable cases were intrahepatic (2/159, 1.3%) and two cases were perihilar extrahepatic cholangiocarcinomas (2/106, 1.9%), whereas all distal extrahepatic cholangiocarcinomas (n = 43) were microsatellite-stable (Table 1)."
+      },
+      "context": {
+        "location": "Materials and methods, Clinicopathological characteristics of biliary tract cancer patients",
+        "text": "Resected specimens consisted of 159 intrahepatic cholangiocarcinomas and 149 extrahepatic cholangiocarcinomas (106 perihilar and 43 distal)."
+      }
+    },
+    {
+      "id": "p230-pcca",
+      "cohort": "p230-pcca",
+      "population": "Perihilar cholangiocarcinomas resected in the Heidelberg series",
+      "endpoint": "High microsatellite instability by mononucleotide marker testing",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Perihilar cholangiocarcinoma",
+          "numerator": 2,
+          "denominator": 106,
+          "percent": 1.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "Analysis of cholangiocarcinoma subtypes showed that two microsatellite-unstable cases were intrahepatic (2/159, 1.3%) and two cases were perihilar extrahepatic cholangiocarcinomas (2/106, 1.9%), whereas all distal extrahepatic cholangiocarcinomas (n = 43) were microsatellite-stable (Table 1)."
+      },
+      "context": {
+        "location": "Materials and methods, Clinicopathological characteristics of biliary tract cancer patients",
+        "text": "Resected specimens consisted of 159 intrahepatic cholangiocarcinomas and 149 extrahepatic cholangiocarcinomas (106 perihilar and 43 distal)."
+      }
+    },
+    {
+      "id": "p230-dcca",
+      "cohort": "p230-dcca",
+      "population": "Distal cholangiocarcinomas resected in the Heidelberg series",
+      "endpoint": "High microsatellite instability by mononucleotide marker testing",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Distal cholangiocarcinoma",
+          "numerator": 0,
+          "denominator": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Table 1",
+        "text": "dCCA | 43 (14.0) | 43 (14.0) | 0 (0.0) | 0.65c"
+      },
+      "context": {
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "Analysis of cholangiocarcinoma subtypes showed that two microsatellite-unstable cases were intrahepatic (2/159, 1.3%) and two cases were perihilar extrahepatic cholangiocarcinomas (2/106, 1.9%), whereas all distal extrahepatic cholangiocarcinomas (n = 43) were microsatellite-stable (Table 1)."
+      }
+    },
+    {
+      "id": "p230-msi-atypical",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "Atypical histological pattern",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 3,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "Three of four detected microsatellite-unstable patients (two intrahepatic, one perihilar cholangiocarcinomas) showed an atypical histomorphology, i.e., showing not the typical acinar/tubular/glandular/not otherwise specified pancreatobiliary phenotype, but displaying infrequent histologic patterns in cholangiocarcinoma."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number (%) | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-nodes",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "Positive lymph nodes at surgery",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "All 4 microsatellite-unstable cholangiocarcinomas showed positive lymph nodes (pN1) and a high UICC stage (UICC stage III; Table 1)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number (%) | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-stage",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "Stage III at pathological staging",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "All 4 microsatellite-unstable cholangiocarcinomas showed positive lymph nodes (pN1) and a high UICC stage (UICC stage III; Table 1)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number (%) | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-mhc",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "Moderate or high tumour cell MHC class I expression",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 3,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Immune phenotype of microsatellite-unstable cholangiocarcinomas",
+        "text": "In addition, three of the four detected microsatellite-unstable cases showed high or moderate Major histocompatibility Complex class I antigen expression level on the tumour cells."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number (%) | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-pd-absent",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "No tumour cell PD-L1 expression",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Immune phenotype of microsatellite-unstable cholangiocarcinomas",
+        "text": "PD-L1 expression of the four microsatellite-unstable cases was heterogeneous: Two microsatellite-unstable cases (both intrahepatic cholangiocarcinomas) showed no PD-L1 expression, the other two microsatellite-unstable cases (both perihilar cholangiocarcinomas) showed minimal to moderate membranous and cytoplasmic PD-L1 expression (5% and 30% of all tumour cells, respectively; see supplementary figure)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number (%) | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-cd4",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "Intraepithelial CD4-positive cells present",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 2,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Table 2",
+        "text": "Intraepithelial > 0 | 105 (34.1) | 103 (33.4) | 2 (0.6)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "TIL cut-off valueb | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-cd8",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "Intraepithelial CD8-positive cells present",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Table 2",
+        "text": "Intraepithelial > 0 | 141 (45.8) | 137 (44.5) | 4 (1.3)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "TIL cut-off valueb | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-foxp3",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "More than five FOXP3-positive cells",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 3,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Table 2",
+        "text": "Total > 5 | 64 (20.8) | 61 (19.8) | 3 (1.0)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "TIL cut-off valueb | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-msi-cd20",
+      "cohort": "p230-msi",
+      "population": "Resected cholangiocarcinomas with high microsatellite instability in the Heidelberg series",
+      "endpoint": "CD20-positive cells present",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Testing of tumour tissue removed at surgery before chemotherapy or radiotherapy",
+      "groups": [
+        {
+          "group": "Tumours with high microsatellite instability",
+          "numerator": 4,
+          "denominator": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Table 2",
+        "text": "Total > 0 | 133 (43.2) | 129 (41.9) | 4 (1.3)"
+      },
+      "context": {
+        "location": "Table 2",
+        "text": "TIL cut-off valueb | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-cca-os",
+      "cohort": "p230-cca",
+      "population": "Patients who underwent surgery for cholangiocarcinoma in Heidelberg without prior chemotherapy or radiotherapy",
+      "endpoint": "Overall survival by microsatellite instability",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Tumours with high microsatellite instability",
+        "Microsatellite-stable tumours"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.097,
+        "relation": "equal",
+        "test": "Log-rank test"
+      },
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "Nevertheless, all cholangiocarcinoma patients with microsatellite-unstable tumours showed a longer overall survival probability when compared to patients with microsatellite-stable tumours. However, this did not reach statistical significance, probably due to the low number of detected microsatellite-unstable cholangiocarcinomas (Fig. 2; p = 0.097)."
+      },
+      "context": {
+        "location": "Table 1",
+        "text": "Number (%) | 308 (100.0) | 304 (98.7) | 4 (1.3)"
+      }
+    },
+    {
+      "id": "p230-cca-histology",
+      "cohort": "p230-cca",
+      "population": "Patients who underwent surgery for cholangiocarcinoma in Heidelberg without prior chemotherapy or radiotherapy",
+      "endpoint": "Predominant histological pattern and high microsatellite instability",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Typical",
+        "Papillary",
+        "Mucinous",
+        "Intestinal",
+        "Other"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.004,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Table 1",
+        "text": "Other | 19 (6.2) | 18 (5.8) | 1 (0.3) | 0.004 c"
+      },
+      "context": {
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "Three of four detected microsatellite-unstable patients (two intrahepatic, one perihilar cholangiocarcinomas) showed an atypical histomorphology, i.e., showing not the typical acinar/tubular/glandular/not otherwise specified pancreatobiliary phenotype, but displaying infrequent histologic patterns in cholangiocarcinoma."
+      }
+    },
+    {
+      "id": "p230-cca-site",
+      "cohort": "p230-cca",
+      "population": "Patients who underwent surgery for cholangiocarcinoma in Heidelberg without prior chemotherapy or radiotherapy",
+      "endpoint": "Anatomical subtype and high microsatellite instability",
+      "endpointType": "biomarker",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Intrahepatic",
+        "Perihilar",
+        "Distal"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.65,
+        "relation": "equal",
+        "test": "Chi-square test"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6325153/",
+        "location": "Table 1",
+        "text": "dCCA | 43 (14.0) | 43 (14.0) | 0 (0.0) | 0.65c"
+      },
+      "context": {
+        "location": "Results, Correlation of high-level microsatellite instability with clinicopathological data and patient survival",
+        "text": "Analysis of cholangiocarcinoma subtypes showed that two microsatellite-unstable cases were intrahepatic (2/159, 1.3%) and two cases were perihilar extrahepatic cholangiocarcinomas (2/106, 1.9%), whereas all distal extrahepatic cholangiocarcinomas (n = 43) were microsatellite-stable (Table 1)."
+      }
+    }
+  ]
+}

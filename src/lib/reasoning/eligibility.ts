@@ -319,6 +319,11 @@ function branchEligibilityLite(
       if (!allowed) continue;
       const known = normPatient[d];
       if (!known) {
+        // Mirror decision.ts: low-risk conventional GTN already implies stages I–III.
+        // A supplied stage still goes through the usual contradiction check below.
+        if (d === "clinicalStage" && rule.cancer === "gestational-trophoblastic"
+          && implied.gtnSetting?.every(v => v === "low" || v === "upper-low" || v === "adverse")
+          && allowed.length === 3 && !allowed.includes("IV")) continue;
         open.push(d);
         continue;
       }

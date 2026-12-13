@@ -97,10 +97,28 @@ describe("ProofBundle v2 ordered public replay", () => {
     const replay = replayRendering(b)!;
     b.rendering = { ...replay.ordered, visibleTextHash: sha256Hex(replay.text) };
     b.contentRoot = contentRootV2(b);
-    const forged = buildReleaseManifestV2(g, [b]);
+    expect(() => buildReleaseManifestV2(g, [b])).toThrow(/graph reconstruction/);
+    // A forger can still assemble a self-consistent public manifest without the release builder.
+    const forged = { ...original, signature: undefined, contentRoots: { [b.output.id]: b.contentRoot } };
+    forged.manifestRoot = sha256Hex(canonicalJson(manifestBody(forged)));
     expect(await check(b, forged, {}, null)).toMatchObject({ bundleIntegrity: "unverified-manifest", renderingReproduced: "reproduced" });
     for (const signature of [undefined, original.signature])
       expect(await check(b, { ...forged, signature })).toMatchObject({ bundleIntegrity: "invalid", renderingReproduced: "reproduced", sourceCurrent: "unknown" });
+  });
+
+  it("rejects a rehashed claim with an open defeater removed before signing, and signs a fresh reconstruction", async () => {
+    const build = () => buildProofBundleV2ForToolCard(g, toolId, "siii-alk");
+    const altered = build();
+    const claim = altered.claims.find(c => c.openDefeaters.length)!;
+    expect(claim.openDefeaters.pop()).toBeTruthy();
+    altered.contentRoot = contentRootV2(altered);
+    expect(() => buildReleaseManifestV2(g, [receipt, altered])).toThrow(/graph reconstruction/);
+
+    const honest = build();
+    expect(honest.contentRoot).not.toBe(altered.contentRoot);
+    const release = await sign(buildReleaseManifestV2(g, [honest]));
+    expect(await check(honest, release)).toMatchObject({ bundleIntegrity: "valid", renderingReproduced: "reproduced" });
+    expect((await check(altered, release)).bundleIntegrity).toBe("invalid");
   });
 
   it("binds compiler, projection, safety and source versions even after a fresh self-digest", async () => {
@@ -187,9 +205,8 @@ describe("ProofBundle v2 ordered public replay", () => {
     expect(await check(b)).toMatchObject({ bundleIntegrity: "invalid", renderingReproduced: "reproduced" });
     b.contentRoot = contentRootV2(b);
     expect(b.contentRoot).not.toBe(receipt.contentRoot);
-    const newer = await sign(buildReleaseManifestV2(g, [b]));
-    expect((await check(receipt, newer)).bundleIntegrity).toBe("invalid");
-    expect((await check(b, newer)).bundleIntegrity).toBe("valid");
+    expect(() => buildReleaseManifestV2(g, [b])).toThrow(/graph reconstruction/);
+    expect((await check(b, manifest)).bundleIntegrity).toBe("invalid");
   });
 
   it("rejects a stale receipt under a newer graph while preserving its root across an unrelated cancer edit", async () => {
@@ -220,7 +237,7 @@ describe("ProofBundle v2 ordered public replay", () => {
       const id = receipt.sourceLocators.find(l => l.id.startsWith(kind))!.id;
       expect((await check(receipt, manifest, { ...snapshots, [id]: { restricted: true } })).sourceMatched).toBe("source-unavailable");
       expect(await check(receipt, manifest, { ...snapshots, [id]: snapshots[id] + " " }))
-        .toMatchObject({ bundleIntegrity: "valid", sourceMatched: "mismatch" });
+        .toMatchObject({ bundleIntegrity: "valid", sourceMatched: "mismatch", sourceCurrent: "current-with-passage-mismatch" });
     }
   });
 

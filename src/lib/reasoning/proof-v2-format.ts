@@ -107,8 +107,8 @@ export type VerificationV2 = {
   bundleIntegrity: "valid" | "invalid" | "unverified-manifest";
   renderingReproduced: "reproduced" | "mismatch" | "not-checked";
   sourceMatched: "matched" | "mismatch" | "source-unavailable";
-  /** Relative to the supplied release, never a live fetch. */
-  sourceCurrent: "current" | "superseded" | "unknown";
+  /** Relative to the signed release. A conflicting passage rules out unqualified currency. */
+  sourceCurrent: "current" | "current-with-passage-mismatch" | "superseded" | "unknown";
 };
 
 export const invalidProof = (): VerificationV2 => ({
@@ -189,6 +189,8 @@ export function verdicts(
     bundleIntegrity: !intact ? "invalid" : signature === "verified" ? "valid" : "unverified-manifest",
     renderingReproduced: reproduced ? "reproduced" : "mismatch",
     sourceMatched: mismatch ? "mismatch" : complete ? "matched" : "source-unavailable",
-    sourceCurrent: superseded ? "superseded" : signature === "verified" && listed && intact && b.sourceLocators.length ? "current" : "unknown",
+    sourceCurrent: superseded ? "superseded"
+      : signature !== "verified" || !listed || !intact || !b.sourceLocators.length ? "unknown"
+      : mismatch ? "current-with-passage-mismatch" : "current",
   };
 }

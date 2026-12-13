@@ -1,0 +1,2381 @@
+{
+ "25618900": [
+  {
+   "id": "p20-fl-ago-os-3y",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 3,
+    "unit": "years"
+   },
+   "groups": [
+    {
+     "group": "Adjuvant groin radiotherapy with or without other fields",
+     "percent": 57.7
+    },
+    {
+     "group": "No adjuvant treatment",
+     "percent": 51.4
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, unadjusted survival by adjuvant treatment",
+    "text": "Three-year PFS rate in N+ patients receiving adjuvant therapy was statistically significantly better compared with N+ patients without adjuvant treatment (39.6% vs 25.9%, HR = 0.67, 95% CI = 0.51 to 0.88, P = .004), whereas the difference in three-year OS rate was statistically not significant (57.7% vs 51.4%, HR = 0.79, 95% CI = 0.56 to 1.11, P = .17) (Figure 3).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-os-crude",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Overall survival (unadjusted)",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.56,
+    "upper": 1.11
+   },
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.17,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, unadjusted comparison",
+    "text": "Three-year PFS rate in N+ patients receiving adjuvant therapy was statistically significantly better compared with N+ patients without adjuvant treatment (39.6% vs 25.9%, HR = 0.67, 95% CI = 0.51 to 0.88, P = .004), whereas the difference in three-year OS rate was statistically not significant (57.7% vs 51.4%, HR = 0.79, 95% CI = 0.56 to 1.11, P = .17) (Figure 3).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-crude",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (unadjusted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 0.88
+   },
+   "adjustment": "unadjusted",
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, unadjusted comparison",
+    "text": "Three-year PFS rate in N+ patients receiving adjuvant therapy was statistically significantly better compared with N+ patients without adjuvant treatment (39.6% vs 25.9%, HR = 0.67, 95% CI = 0.51 to 0.88, P = .004), whereas the difference in three-year OS rate was statistically not significant (57.7% vs 51.4%, HR = 0.79, 95% CI = 0.56 to 1.11, P = .17) (Figure 3).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-adjusted",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.43,
+    "upper": 0.78
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, adjusted comparison",
+    "text": "In multivariable analysis of the node-positive patients with adjuvant radiotherapy directed to the groins+/-pelvis+/-vulva (n = 183) and those without adjuvant radiotherapy (n = 165) adjusted for age, ECOG, UICC stage, grade, invasion depth, and number of positive nodes, the effect of adjuvant therapy on PFS and OS remained consistent (PFS: HR = 0.58 [95% CI = 0.43 to 0.78, P < .001]/HRIPTW = 0.58 [95% CI = 0.42 to 0.79, P = .001], OS: HR = 0.63 [95% CI = 0.43 to 0.91, P = .01]/HRIPTW = 0.67 [95% CI = 0.44 to 1.00, P = .05]) (Table 4; Supplementary Table 8, available online).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-weighted",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted and propensity-weighted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.58,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.42,
+    "upper": 0.79
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, adjusted and propensity-weighted comparison",
+    "text": "In multivariable analysis of the node-positive patients with adjuvant radiotherapy directed to the groins+/-pelvis+/-vulva (n = 183) and those without adjuvant radiotherapy (n = 165) adjusted for age, ECOG, UICC stage, grade, invasion depth, and number of positive nodes, the effect of adjuvant therapy on PFS and OS remained consistent (PFS: HR = 0.58 [95% CI = 0.43 to 0.78, P < .001]/HRIPTW = 0.58 [95% CI = 0.42 to 0.79, P = .001], OS: HR = 0.63 [95% CI = 0.43 to 0.91, P = .01]/HRIPTW = 0.67 [95% CI = 0.44 to 1.00, P = .05]) (Table 4; Supplementary Table 8, available online).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-os-weighted",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Overall survival (adjusted and propensity-weighted)",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.67,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.44,
+    "upper": 1
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, adjusted and propensity-weighted comparison",
+    "text": "In multivariable analysis of the node-positive patients with adjuvant radiotherapy directed to the groins+/-pelvis+/-vulva (n = 183) and those without adjuvant radiotherapy (n = 165) adjusted for age, ECOG, UICC stage, grade, invasion depth, and number of positive nodes, the effect of adjuvant therapy on PFS and OS remained consistent (PFS: HR = 0.58 [95% CI = 0.43 to 0.78, P < .001]/HRIPTW = 0.58 [95% CI = 0.42 to 0.79, P = .001], OS: HR = 0.63 [95% CI = 0.43 to 0.91, P = .01]/HRIPTW = 0.67 [95% CI = 0.44 to 1.00, P = .05]) (Table 4; Supplementary Table 8, available online).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-one",
+   "cohort": "p20-fl-ago-nodes-one",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.88,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.5,
+    "upper": 1.56
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.67,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "one positive node",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-one-weighted",
+   "cohort": "p20-fl-ago-nodes-one",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted and propensity-weighted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.93,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.51,
+    "upper": 1.67
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.79,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "one positive node",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-two",
+   "cohort": "p20-fl-ago-nodes-two",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.31,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.14,
+    "upper": 0.71
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "two positive nodes",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-two-weighted",
+   "cohort": "p20-fl-ago-nodes-two",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted and propensity-weighted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.11,
+    "upper": 0.56
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "two positive nodes",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-three",
+   "cohort": "p20-fl-ago-nodes-three",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.4,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.16,
+    "upper": 0.98
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.05,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "three positive nodes",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-three-weighted",
+   "cohort": "p20-fl-ago-nodes-three",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted and propensity-weighted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.13,
+    "upper": 0.79
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.009,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "three positive nodes",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-over-three",
+   "cohort": "p20-fl-ago-nodes-over-three",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.52,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.24,
+    "upper": 1.1
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.09,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "more than three positive nodes",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-nodes-over-three-weighted",
+   "cohort": "p20-fl-ago-nodes-over-three",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival (adjusted and propensity-weighted)",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Adjuvant groin radiotherapy with or without other fields",
+   "referenceGroup": "No adjuvant treatment",
+   "estimate": 0.44,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.17,
+    "upper": 1.17
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "more than three positive nodes",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, multivariable nodal subgroups",
+    "text": "HR = 0.88, P = .67 [95% CI = 0.50 to 1.56]/HRIPTW = 0.93, P = .79 [95% CI = 0.51 to 1.67] in patients with one, HR = 0.31, P = .005 [95% CI = 0.14 to 0.71]/HRIPTW = 0.24, P < .001 [95% CI = 0.11 to 0.56] in patients with two, HR = 0.40, P = .05 [95% CI = 0.16 to 0.98]/HRIPTW = 0.32, P = .009 [95% CI = 0.13 to 0.79] in patients with three, and 0.52, P = .09 [95% CI = 0.24 to 1.10]/HRIPTW = 0.44, P = .10 [95% CI = 0.17 to 1.17] in patients with more than three positive nodes)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-interaction-nodes",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "interaction-test",
+   "contrast": "Adjuvant groin radiotherapy with or without other fields versus No adjuvant treatment",
+   "modifier": "Number of positive lymph nodes",
+   "hypothesisTest": {
+    "pValue": 0.16,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tests for interaction",
+    "text": "Testing for interactions between the effect of adjuvant therapy and number of affected lymph nodes or age did not yield statistically significant results (interaction with number of nodes [PFS: P = .16; OS: P = .29], interaction with age [PFS: P = .94; OS: P = .23]).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-os-interaction-nodes",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "interaction-test",
+   "contrast": "Adjuvant groin radiotherapy with or without other fields versus No adjuvant treatment",
+   "modifier": "Number of positive lymph nodes",
+   "hypothesisTest": {
+    "pValue": 0.29,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tests for interaction",
+    "text": "Testing for interactions between the effect of adjuvant therapy and number of affected lymph nodes or age did not yield statistically significant results (interaction with number of nodes [PFS: P = .16; OS: P = .29], interaction with age [PFS: P = .94; OS: P = .23]).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-pfs-interaction-age",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Progression-free survival",
+   "endpointType": "surrogate",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "interaction-test",
+   "contrast": "Adjuvant groin radiotherapy with or without other fields versus No adjuvant treatment",
+   "modifier": "Age",
+   "hypothesisTest": {
+    "pValue": 0.94,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tests for interaction",
+    "text": "Testing for interactions between the effect of adjuvant therapy and number of affected lymph nodes or age did not yield statistically significant results (interaction with number of nodes [PFS: P = .16; OS: P = .29], interaction with age [PFS: P = .94; OS: P = .23]).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-os-interaction-age",
+   "cohort": "p20-fl-ago-rt",
+   "population": "AGO-CaRE-1, node-positive vulvar squamous cell carcinoma after groin surgery, adjuvant groin irradiation with or without other fields versus no adjuvant therapy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "diagnosis",
+   "kind": "interaction-test",
+   "contrast": "Adjuvant groin radiotherapy with or without other fields versus No adjuvant treatment",
+   "modifier": "Age",
+   "hypothesisTest": {
+    "pValue": 0.23,
+    "sidedness": "two-sided"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, tests for interaction",
+    "text": "Testing for interactions between the effect of adjuvant therapy and number of affected lymph nodes or age did not yield statistically significant results (interaction with number of nodes [PFS: P = .16; OS: P = .29], interaction with age [PFS: P = .94; OS: P = .23]).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "For the analysis of adjuvant radiotherapy and disease recurrence, only patients younger than age 90 years with radiotherapy directed at the groins+/-pelvis+/-vulva (n = 183) or without adjuvant radiotherapy (n = 165) were included."
+   }
+  },
+  {
+   "id": "p20-fl-ago-recurrence-vulva",
+   "cohort": "vul-ago",
+   "population": "AGO-CaRE-1, all node-positive patients after surgical groin staging",
+   "endpoint": "Recurrence involving vulva",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "diagnosis",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Node-positive patients",
+     "numerator": 134,
+     "denominator": 447
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, vulva, positive nodes",
+    "text": "Vulva (+/- other localizations) | 266 | 132 | 134",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "Localization of disease recurrence | Total (n = 1249) 360 recurrences | N- (n = 802) 169 recurrences | N+ (n =447) 191 recurrences"
+   }
+  },
+  {
+   "id": "p20-fl-ago-recurrence-groin",
+   "cohort": "vul-ago",
+   "population": "AGO-CaRE-1, all node-positive patients after surgical groin staging",
+   "endpoint": "Recurrence involving groin",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "diagnosis",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Node-positive patients",
+     "numerator": 64,
+     "denominator": 447
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, groin, positive nodes",
+    "text": "Groins (+/- other localizations) | 103 | 39 | 64",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "Localization of disease recurrence | Total (n = 1249) 360 recurrences | N- (n = 802) 169 recurrences | N+ (n =447) 191 recurrences"
+   }
+  },
+  {
+   "id": "p20-fl-ago-recurrence-distant",
+   "cohort": "vul-ago",
+   "population": "AGO-CaRE-1, all node-positive patients after surgical groin staging",
+   "endpoint": "Recurrence involving distant sites",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "diagnosis",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Node-positive patients",
+     "numerator": 52,
+     "denominator": 447
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, distant sites, positive nodes",
+    "text": "Distant (+/- other localizations) | 68 | 16 | 52",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4356703/"
+   },
+   "context": {
+    "text": "Localization of disease recurrence | Total (n = 1249) 360 recurrences | N- (n = 802) 169 recurrences | N+ (n =447) 191 recurrences"
+   }
+  }
+ ],
+ "29052503": [
+  {
+   "id": "p20-fl-review-death-10y-counts",
+   "cohort": "bsurv-del-turco",
+   "population": "Randomised trials of more versus less intensive follow-up after treatment for breast cancer",
+   "endpoint": "All-cause mortality at ten years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "kind": "observed-proportion",
+   "assessment": "ten years",
+   "groups": [
+    {
+     "group": "Intensive follow-up",
+     "numerator": 222,
+     "denominator": 622
+    },
+    {
+     "group": "Less intensive follow-up",
+     "numerator": 212,
+     "denominator": 621
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, All-cause mortality at ten years",
+    "text": "222/622 (35.7%) | 212/621 (34.1%)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/"
+   },
+   "context": {
+    "text": "10-year overall mortality in women with breast cancer"
+   }
+  },
+  {
+   "id": "p20-fl-review-death-5y-rr",
+   "cohort": "p20-fl-review-five",
+   "population": "Randomised trials of more versus less intensive follow-up after treatment for breast cancer",
+   "endpoint": "All-cause mortality at five years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "group": "Intensive follow-up",
+   "referenceGroup": "Less intensive follow-up",
+   "estimate": 1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.86,
+    "upper": 1.16
+   },
+   "nAnalysed": 3035,
+   "source": {
+    "section": "full-text",
+    "location": "Results, All-cause mortality at five years",
+    "text": "5-year overall mortality: three trials [35, 36, 40], on 3035 patients, that compared intensive vs. standard follow-up found a RR 1.00 (95%CI: 0.86 to 1.16; I2 = 0%).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/"
+   }
+  },
+  {
+   "id": "p20-fl-review-death-5y-counts",
+   "cohort": "p20-fl-review-five",
+   "population": "Randomised trials of more versus less intensive follow-up after treatment for breast cancer",
+   "endpoint": "All-cause mortality at five years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "kind": "observed-proportion",
+   "assessment": "five years",
+   "groups": [
+    {
+     "group": "Intensive follow-up",
+     "numerator": 277,
+     "denominator": 1520
+    },
+    {
+     "group": "Less intensive follow-up",
+     "numerator": 277,
+     "denominator": 1515
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, All-cause mortality at five years",
+    "text": "277/1520 (18.2%) | 277/1515 (18.3%)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/"
+   },
+   "context": {
+    "text": "5-year overall mortality in women with breast cancer"
+   }
+  },
+  {
+   "id": "p20-fl-review-recurrence-5y-rr",
+   "cohort": "p20-fl-review-five",
+   "population": "Randomised trials of more versus less intensive follow-up after treatment for breast cancer",
+   "endpoint": "Breast cancer recurrence at five years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "group": "Intensive follow-up",
+   "referenceGroup": "Less intensive follow-up",
+   "estimate": 1.08,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.89,
+    "upper": 1.3
+   },
+   "nAnalysed": 3035,
+   "source": {
+    "section": "full-text",
+    "location": "Results, Breast cancer recurrence at five years",
+    "text": "5-year breast cancer recurrences (any loco-regional and distant): three trials [35, 36, 40], on 3035 patients, that compared intensive and standard follow-up, resulted in a RR = 1.08 (95%CI: 0.89 to 1.30; I2 = 60%).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/"
+   }
+  },
+  {
+   "id": "p20-fl-review-recurrence-5y-counts",
+   "cohort": "p20-fl-review-five",
+   "population": "Randomised trials of more versus less intensive follow-up after treatment for breast cancer",
+   "endpoint": "Breast cancer recurrence at five years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "kind": "observed-proportion",
+   "assessment": "five years",
+   "groups": [
+    {
+     "group": "Intensive follow-up",
+     "numerator": 460,
+     "denominator": 1520
+    },
+    {
+     "group": "Less intensive follow-up",
+     "numerator": 414,
+     "denominator": 1515
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, Breast cancer recurrence at five years",
+    "text": "460/1520 (30.3%) | 414/1515 (27.3%)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/"
+   },
+   "context": {
+    "text": "5-year recurrence of breast cancer"
+   }
+  },
+  {
+   "id": "p20-fl-review-recurrence-any-rr",
+   "cohort": "p20-fl-review-any",
+   "population": "Randomised trials of more versus less intensive follow-up after treatment for breast cancer",
+   "endpoint": "Breast cancer recurrence at any reported follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "kind": "relative-effect",
+   "measure": "risk-ratio",
+   "group": "Intensive follow-up",
+   "referenceGroup": "Less intensive follow-up",
+   "estimate": 1.1,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.95,
+    "upper": 1.27
+   },
+   "nAnalysed": 3217,
+   "source": {
+    "section": "full-text",
+    "location": "Results, Breast cancer recurrence at any reported follow-up",
+    "text": "Breast cancer recurrences at any time: five trials [35, 36, 39, 40, 42], on 3217 women, found a RR = 1.10 (95%CI: 0.95 to 1.27; I2 = 23%, when comparing intensive vs. standard follow-up.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/"
+   }
+  },
+  {
+   "id": "p20-fl-review-recurrence-any-counts",
+   "cohort": "p20-fl-review-any",
+   "population": "Randomised trials of more versus less intensive follow-up after treatment for breast cancer",
+   "endpoint": "Breast cancer recurrence at any reported follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "kind": "observed-proportion",
+   "assessment": "any reported follow-up",
+   "groups": [
+    {
+     "group": "Intensive follow-up",
+     "numerator": 475,
+     "denominator": 1609
+    },
+    {
+     "group": "Less intensive follow-up",
+     "numerator": 427,
+     "denominator": 1608
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, Breast cancer recurrence at any reported follow-up",
+    "text": "475/1609 (29.5%) | 427/1608 (26.6%)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5649085/"
+   },
+   "context": {
+    "text": "Any time recurrence of breast cancer (follow up: range 1 to 5 years)"
+   }
+  }
+ ],
+ "33950173": [
+  {
+   "id": "p20-fl-sweden-mxrt-os",
+   "cohort": "mst-sweden",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.24,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.13,
+    "upper": 1.37
+   },
+   "adjustment": "adjusted",
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, model 4, Overall survival, Mx+RT",
+    "text": "Mx+RT | 86.0 (85.2-86.9) | 72.1 (70.7-73.7) | 2.36 (2.21-2.53) | 1.24 (1.13-1.37) | 1.25 (1.13-1.38) | 1.24 (1.13-1.37)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "Variable | Survival % (95% CI) | HR (95% CI)"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-mx-bcss",
+   "cohort": "mst-sweden",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.45,
+    "upper": 1.9
+   },
+   "adjustment": "adjusted",
+   "sourceConflict": {
+    "location": "Table 3, overall, breast cancer-specific survival",
+    "text": "Mx-RT | 12 413 (2912) | 1.79 (1.66-1.92) | <.001 | 12 413 (771) | 1.66 (1.45-1.91) | <.001",
+    "note": "The overall row in the prognostic group table differs from the final model in the stepwise analysis. This estimate uses the latter."
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, model 4, Breast cancer-specific survival, Mx-RT",
+    "text": "Mx-RT | 95.0 (94.6-95.4) | 91.0 (90.3-91.7) | 1.89 (1.69-2.10) | 1.71 (1.50-1.96) | 1.67 (1.46-1.91) | 1.66 (1.45-1.90)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "Variable | Survival % (95% CI) | HR (95% CI)"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-mxrt-bcss",
+   "cohort": "mst-sweden",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.26,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.08,
+    "upper": 1.46
+   },
+   "adjustment": "adjusted",
+   "sourceConflict": {
+    "location": "Table 3, overall, breast cancer-specific survival",
+    "text": "Mx+RT | 7206 (1389) | 1.24 (1.13-1.37) | <.001 | 7206 (815) | 1.28 (1.10-1.49) | .001",
+    "note": "The overall row in the prognostic group table differs from the final model in the stepwise analysis. This estimate uses the latter."
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 2, model 4, Breast cancer-specific survival, Mx+RT",
+    "text": "Mx+RT | 90.5 (89.7-91.2) | 84.6 (83.5-85.8) | 4.30 (3.88-4.76) | 1.25 (1.08-1.45) | 1.25 (1.08-1.46) | 1.26 (1.08-1.46)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "Variable | Survival % (95% CI) | HR (95% CI)"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n0-mx-os",
+   "cohort": "p20-fl-sweden-t1n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.56,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.4,
+    "upper": 1.74
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N0, Overall survival, Mx-RT",
+    "text": "Mx-RT | 6021 (947) | 1.56 (1.40-1.74) | <.001 | 6021 (166) | 1.68 (1.31-2.15) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n0-mx-bcss",
+   "cohort": "p20-fl-sweden-t1n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.68,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.31,
+    "upper": 2.15
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N0, Breast cancer-specific survival, Mx-RT",
+    "text": "Mx-RT | 6021 (947) | 1.56 (1.40-1.74) | <.001 | 6021 (166) | 1.68 (1.31-2.15) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n0-mxrt-os",
+   "cohort": "p20-fl-sweden-t1n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.37,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.03,
+    "upper": 1.84
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N0, Overall survival, Mx+RT",
+    "text": "Mx+RT | 805 (76) | 1.37 (1.03-1.84) | .03 | 805 (30) | 1.79 (1.08-2.99) | .03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n0-mxrt-bcss",
+   "cohort": "p20-fl-sweden-t1n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.08,
+    "upper": 2.99
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.03,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N0, Breast cancer-specific survival, Mx+RT",
+    "text": "Mx+RT | 805 (76) | 1.37 (1.03-1.84) | .03 | 805 (30) | 1.79 (1.08-2.99) | .03",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n1-mx-os",
+   "cohort": "p20-fl-sweden-t1n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 2.02,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.61,
+    "upper": 2.53
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N1, Overall survival, Mx-RT",
+    "text": "Mx-RT | 1036 (261) | 2.02 (1.61-2.53) | <.001 | 1036 (49) | 0.99 (0.60-1.64) | .97",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n1-mx-bcss",
+   "cohort": "p20-fl-sweden-t1n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.6,
+    "upper": 1.64
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.97,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N1, Breast cancer-specific survival, Mx-RT",
+    "text": "Mx-RT | 1036 (261) | 2.02 (1.61-2.53) | <.001 | 1036 (49) | 0.99 (0.60-1.64) | .97",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n1-mxrt-os",
+   "cohort": "p20-fl-sweden-t1n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.43,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.13,
+    "upper": 1.81
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N1, Overall survival, Mx+RT",
+    "text": "Mx+RT | 1420 (190) | 1.43 (1.13-1.81) | .003 | 1420 (86) | 1.51 (1.02-2.25) | .04",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n1-mxrt-bcss",
+   "cohort": "p20-fl-sweden-t1n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.51,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.02,
+    "upper": 2.25
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N1, Breast cancer-specific survival, Mx+RT",
+    "text": "Mx+RT | 1420 (190) | 1.43 (1.13-1.81) | .003 | 1420 (86) | 1.51 (1.02-2.25) | .04",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n2-mx-os",
+   "cohort": "p20-fl-sweden-t1n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 3.79,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.1,
+    "upper": 6.83
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N2, Overall survival, Mx-RT",
+    "text": "Mx-RT | 57 (36) | 3.79 (2.10-6.83) | <.001 | 57 (19) | 5.05 (2.32-10.95) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n2-mx-bcss",
+   "cohort": "p20-fl-sweden-t1n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 5.05,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 2.32,
+    "upper": 10.95
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N2, Breast cancer-specific survival, Mx-RT",
+    "text": "Mx-RT | 57 (36) | 3.79 (2.10-6.83) | <.001 | 57 (19) | 5.05 (2.32-10.95) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n2-mxrt-os",
+   "cohort": "p20-fl-sweden-t1n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.31,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.88,
+    "upper": 1.96
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.18,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N2, Overall survival, Mx+RT",
+    "text": "Mx+RT | 418 (96) | 1.31 (0.88-1.96) | .18 | 418 (56) | 1.29 (0.77-2.15) | .34",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t1n2-mxrt-bcss",
+   "cohort": "p20-fl-sweden-t1n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.77,
+    "upper": 2.15
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.34,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T1N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T1N2, Breast cancer-specific survival, Mx+RT",
+    "text": "Mx+RT | 418 (96) | 1.31 (0.88-1.96) | .18 | 418 (56) | 1.29 (0.77-2.15) | .34",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n0-mx-os",
+   "cohort": "p20-fl-sweden-t2n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.7,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.46,
+    "upper": 1.98
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N0, Overall survival, Mx-RT",
+    "text": "Mx-RT | 3850 (1021) | 1.70 (1.46-1.98) | <.001 | 3850 (299) | 1.66 (1.29-2.13) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n0-mx-bcss",
+   "cohort": "p20-fl-sweden-t2n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.66,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.29,
+    "upper": 2.13
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N0, Breast cancer-specific survival, Mx-RT",
+    "text": "Mx-RT | 3850 (1021) | 1.70 (1.46-1.98) | <.001 | 3850 (299) | 1.66 (1.29-2.13) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n0-mxrt-os",
+   "cohort": "p20-fl-sweden-t2n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.17,
+    "upper": 2
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.002,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N0, Overall survival, Mx+RT",
+    "text": "Mx+RT | 896 (140) | 1.53 (1.17-2.00) | .002 | 896 (85) | 1.64 (1.07-2.51) | .02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n0-mxrt-bcss",
+   "cohort": "p20-fl-sweden-t2n0",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.64,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.07,
+    "upper": 2.51
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N0",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N0, Breast cancer-specific survival, Mx+RT",
+    "text": "Mx+RT | 896 (140) | 1.53 (1.17-2.00) | .002 | 896 (85) | 1.64 (1.07-2.51) | .02",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n1-mx-os",
+   "cohort": "p20-fl-sweden-t2n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 2.08,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.7,
+    "upper": 2.55
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N1, Overall survival, Mx-RT",
+    "text": "Mx-RT | 1232 (494) | 2.08 (1.70-2.55) | <.001 | 1232 (175) | 1.53 (1.13-2.08) | .006",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n1-mx-bcss",
+   "cohort": "p20-fl-sweden-t2n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.53,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.13,
+    "upper": 2.08
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.006,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N1, Breast cancer-specific survival, Mx-RT",
+    "text": "Mx-RT | 1232 (494) | 2.08 (1.70-2.55) | <.001 | 1232 (175) | 1.53 (1.13-2.08) | .006",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n1-mxrt-os",
+   "cohort": "p20-fl-sweden-t2n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.32,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.08,
+    "upper": 1.6
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.007,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N1, Overall survival, Mx+RT",
+    "text": "Mx+RT | 2569 (519) | 1.32 (1.08-1.60) | .007 | 2569 (328) | 1.21 (0.93-1.59) | .16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n1-mxrt-bcss",
+   "cohort": "p20-fl-sweden-t2n1",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.21,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.93,
+    "upper": 1.59
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.16,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N1",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N1, Breast cancer-specific survival, Mx+RT",
+    "text": "Mx+RT | 2569 (519) | 1.32 (1.08-1.60) | .007 | 2569 (328) | 1.21 (0.93-1.59) | .16",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n2-mx-os",
+   "cohort": "p20-fl-sweden-t2n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 2.77,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.92,
+    "upper": 3.98
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N2, Overall survival, Mx-RT",
+    "text": "Mx-RT | 217 (153) | 2.77 (1.92-3.98) | <.001 | 217 (63) | 2.37 (1.47-3.82) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n2-mx-bcss",
+   "cohort": "p20-fl-sweden-t2n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy without radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 2.37,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 1.47,
+    "upper": 3.82
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.001,
+    "relation": "less-than",
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N2, Breast cancer-specific survival, Mx-RT",
+    "text": "Mx-RT | 217 (153) | 2.77 (1.92-3.98) | <.001 | 217 (63) | 2.37 (1.47-3.82) | <.001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n2-mxrt-os",
+   "cohort": "p20-fl-sweden-t2n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.29,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.95,
+    "upper": 1.74
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.1,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N2, Overall survival, Mx+RT",
+    "text": "Mx+RT | 1098 (368) | 1.29 (0.95-1.74) | .10 | 1098 (230) | 1.26 (0.87-1.82) | .23",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  },
+  {
+   "id": "p20-fl-sweden-t2n2-mxrt-bcss",
+   "cohort": "p20-fl-sweden-t2n2",
+   "population": "Swedish national cohort of women with invasive T1–2 N0–2 breast cancer",
+   "endpoint": "Breast cancer-specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Mastectomy with radiotherapy",
+   "referenceGroup": "Breast conservation with radiotherapy",
+   "estimate": 1.26,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.87,
+    "upper": 1.82
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.23,
+    "sidedness": "two-sided"
+   },
+   "subgroup": {
+    "definition": "T2N2",
+    "basis": "measured-characteristic"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Table 3, T2N2, Breast cancer-specific survival, Mx+RT",
+    "text": "Mx+RT | 1098 (368) | 1.29 (0.95-1.74) | .10 | 1098 (230) | 1.26 (0.87-1.82) | .23",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8100916/"
+   },
+   "context": {
+    "text": "No. (deaths) | HR (95% CI)a | P value | No. (deaths) | HR (95% CI)a | P value"
+   }
+  }
+ ],
+ "34432481": [
+  {
+   "id": "p20-fl-groin-diarrhoea-g1",
+   "cohort": "p20-fl-groin-diarrhoea",
+   "population": "GROINSS-V II, patients assessed for diarrhoea after groin radiotherapy",
+   "endpoint": "Grade 1 diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "post-treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 1,
+    "maximum": 1
+   },
+   "kind": "observed-proportion",
+   "assessment": "4-6 weeks after treatment",
+   "groups": [
+    {
+     "group": "Groin radiotherapy",
+     "numerator": 21,
+     "denominator": 171
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, toxicity after radiotherapy",
+    "text": "At 4-6 weeks after treatment, grade 1, 2, or 3 diarrhea was reported in 21 out of 171 (12.3%), 4 out of 171 (2.3%), and 1 out of 171 (0.6%), respectively.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "The combination of a SN biopsy with subsequent radiotherapy to the groins was associated with mostly low-grade toxicity (Data Supplement)."
+   }
+  },
+  {
+   "id": "p20-fl-groin-diarrhoea-g2",
+   "cohort": "p20-fl-groin-diarrhoea",
+   "population": "GROINSS-V II, patients assessed for diarrhoea after groin radiotherapy",
+   "endpoint": "Grade 2 diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "post-treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 2,
+    "maximum": 2
+   },
+   "kind": "observed-proportion",
+   "assessment": "4-6 weeks after treatment",
+   "groups": [
+    {
+     "group": "Groin radiotherapy",
+     "numerator": 4,
+     "denominator": 171
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, toxicity after radiotherapy",
+    "text": "At 4-6 weeks after treatment, grade 1, 2, or 3 diarrhea was reported in 21 out of 171 (12.3%), 4 out of 171 (2.3%), and 1 out of 171 (0.6%), respectively.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "The combination of a SN biopsy with subsequent radiotherapy to the groins was associated with mostly low-grade toxicity (Data Supplement)."
+   }
+  },
+  {
+   "id": "p20-fl-groin-diarrhoea-g3",
+   "cohort": "p20-fl-groin-diarrhoea",
+   "population": "GROINSS-V II, patients assessed for diarrhoea after groin radiotherapy",
+   "endpoint": "Grade 3 diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "timeOrigin": "post-treatment",
+   "analysisSet": "safety",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "kind": "observed-proportion",
+   "assessment": "4-6 weeks after treatment",
+   "groups": [
+    {
+     "group": "Groin radiotherapy",
+     "numerator": 1,
+     "denominator": 171
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, toxicity after radiotherapy",
+    "text": "At 4-6 weeks after treatment, grade 1, 2, or 3 diarrhea was reported in 21 out of 171 (12.3%), 4 out of 171 (2.3%), and 1 out of 171 (0.6%), respectively.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "The combination of a SN biopsy with subsequent radiotherapy to the groins was associated with mostly low-grade toxicity (Data Supplement)."
+   }
+  },
+  {
+   "id": "p20-fl-groin-negative-recurrence",
+   "cohort": "p20-fl-groin-negative",
+   "population": "GROINSS-V II, patients with a negative sentinel node",
+   "endpoint": "Isolated groin recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "a negative sentinel node",
+     "percent": 2.7,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.7,
+      "upper": 3.6
+     }
+    }
+   ],
+   "competingRisks": "Local recurrence and death",
+   "source": {
+    "section": "full-text",
+    "location": "Results, groin recurrence by sentinel node status",
+    "text": "Isolated groin recurrences were diagnosed in 31 out of 1213 SN-negative patients (2.7% at 2 years, 95% CI, 1.7 to 3.6).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "For analysis of recurrences, first site of recurrence was used. For analysis of disease-specific death and recurrence, competing-risk methods were used. For disease-specific death, intercurrent death was used as a competing risk. For groin recurrence, local recurrence and death were used as competing risks. Differences in recurrence and survival rates between groups were tested with log-rank and Cox regression analysis."
+   }
+  },
+  {
+   "id": "p20-fl-groin-micro-recurrence",
+   "cohort": "p20-fl-groin-micro",
+   "population": "GROINSS-V II, patients with sentinel node micrometastases",
+   "endpoint": "Isolated groin recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "sentinel node micrometastases",
+     "percent": 3.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0.8,
+      "upper": 6.8
+     }
+    }
+   ],
+   "competingRisks": "Local recurrence and death",
+   "source": {
+    "section": "full-text",
+    "location": "Results, groin recurrence by sentinel node status",
+    "text": "Two years after primary surgery, overall six isolated groin recurrences had occurred in 160 patients with a SN micrometastasis (3.8% at 2 years, 95% CI, 0.8 to 6.8).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "For analysis of recurrences, first site of recurrence was used. For analysis of disease-specific death and recurrence, competing-risk methods were used. For disease-specific death, intercurrent death was used as a competing risk. For groin recurrence, local recurrence and death were used as competing risks. Differences in recurrence and survival rates between groups were tested with log-rank and Cox regression analysis."
+   }
+  },
+  {
+   "id": "p20-fl-groin-macro-recurrence",
+   "cohort": "vul-groinss-v2-macro",
+   "population": "GROINSS-V II, patients with sentinel node macrometastases",
+   "endpoint": "Isolated groin recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "sentinel node macrometastases",
+     "percent": 12.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.1,
+      "upper": 17.4
+     }
+    }
+   ],
+   "competingRisks": "Local recurrence and death",
+   "source": {
+    "section": "full-text",
+    "location": "Results, groin recurrence by sentinel node status",
+    "text": "In 162 patients with SN macrometastases, 19 groin recurrences were diagnosed (12.2% at 2 years; 95% CI, 7.1 to 17.4).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "For analysis of recurrences, first site of recurrence was used. For analysis of disease-specific death and recurrence, competing-risk methods were used. For disease-specific death, intercurrent death was used as a competing risk. For groin recurrence, local recurrence and death were used as competing risks. Differences in recurrence and survival rates between groups were tested with log-rank and Cox regression analysis."
+   }
+  },
+  {
+   "id": "p20-fl-groin-os",
+   "cohort": "vul-groinss-v2",
+   "population": "GROINSS-V II, early vulvar cancer after sentinel node biopsy",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "estimand": "event-free",
+   "groups": [
+    {
+     "group": "Negative sentinel node",
+     "percent": 95.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 94,
+      "upper": 96.5
+     }
+    },
+    {
+     "group": "Micrometastases",
+     "percent": 88.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 83.2,
+      "upper": 93.4
+     }
+    },
+    {
+     "group": "Macrometastases",
+     "percent": 69.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 62,
+      "upper": 76.6
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival by sentinel node status",
+    "text": "The estimated risk of disease-specific death at 2 years was 2.1% (95% CI, 1.3 to 2.9) for SN-negative patients, 6.5% (95% CI, 2.6 to 10.4) for patients with SN micrometastases, and 25.5% (95% CI, 18.6 to 32.5) for those with SN macrometastases (P < .0001; Fig 5A). OS for SN-negative patients was 95.2% (95% CI, 94.0 to 96.5) at 2 years after primary treatment, versus 88.3% (95% CI, 83.2 to 93.4) and 69.3% (95% CI, 62.0 to 76.6) for those with SN micrometastases and macrometastases, respectively (P < .0001; Fig 5B).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "To evaluate the differences in categorical variables, we used Pearson's chi square. To evaluate difference in continuous variables, we used independent-sample t-testing. Follow-up time was calculated from date of primary surgery until the date of last follow-up. Patients who were alive were censored at the date of last follow-up. Time to disease-specific death was calculated from date of surgery until date of death by vulvar cancer. Overall survival (OS) was calculated from date of surgery until date of death by any cause. When patients were lost to follow-up, they were censored at the date of last visit. Per protocol patients were followed up for 24 months after end of treatment."
+   }
+  },
+  {
+   "id": "p20-fl-groin-death",
+   "cohort": "vul-groinss-v2",
+   "population": "GROINSS-V II, early vulvar cancer after sentinel node biopsy",
+   "endpoint": "Vulvar cancer mortality",
+   "endpointType": "clinical",
+   "groupBasis": "measured-characteristic",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Negative sentinel node",
+     "percent": 2.1,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 1.3,
+      "upper": 2.9
+     }
+    },
+    {
+     "group": "Micrometastases",
+     "percent": 6.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 2.6,
+      "upper": 10.4
+     }
+    },
+    {
+     "group": "Macrometastases",
+     "percent": 25.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 18.6,
+      "upper": 32.5
+     }
+    }
+   ],
+   "competingRisks": "Intercurrent death",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival by sentinel node status",
+    "text": "The estimated risk of disease-specific death at 2 years was 2.1% (95% CI, 1.3 to 2.9) for SN-negative patients, 6.5% (95% CI, 2.6 to 10.4) for patients with SN micrometastases, and 25.5% (95% CI, 18.6 to 32.5) for those with SN macrometastases (P < .0001; Fig 5A). OS for SN-negative patients was 95.2% (95% CI, 94.0 to 96.5) at 2 years after primary treatment, versus 88.3% (95% CI, 83.2 to 93.4) and 69.3% (95% CI, 62.0 to 76.6) for those with SN micrometastases and macrometastases, respectively (P < .0001; Fig 5B).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "To evaluate the differences in categorical variables, we used Pearson's chi square. To evaluate difference in continuous variables, we used independent-sample t-testing. Follow-up time was calculated from date of primary surgery until the date of last follow-up. Patients who were alive were censored at the date of last follow-up. Time to disease-specific death was calculated from date of surgery until date of death by vulvar cancer. Overall survival (OS) was calculated from date of surgery until date of death by any cause. When patients were lost to follow-up, they were censored at the date of last visit. Per protocol patients were followed up for 24 months after end of treatment."
+   }
+  },
+  {
+   "id": "p20-fl-groin-macro-death",
+   "cohort": "vul-groinss-v2-macro",
+   "population": "GROINSS-V II, sentinel node macrometastases",
+   "endpoint": "Disease-specific mortality",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "Groin dissection with or without radiotherapy",
+     "percent": 24.2,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 15.7,
+      "upper": 32.6
+     }
+    },
+    {
+     "group": "Groin radiotherapy",
+     "percent": 24.4,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 12.4,
+      "upper": 36.4
+     }
+    }
+   ],
+   "competingRisks": "Intercurrent death",
+   "hypothesisTest": {
+    "pValue": 0.88
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, disease-specific death with macrometastases",
+    "text": "Of all patients who experienced a groin recurrence (n = 56), 31 died of vulvar cancer during the follow-up period of this study (OS at 2 years of 39.0% [SE 7.2]). Despite the significant difference in groin recurrence rate, the estimated risk of disease-specific death at 2 years for the patients with SN macrometastasis was similar for those who underwent IFL (± radiotherapy) compared with those who underwent radiotherapy only (24.2 [95% CI, 15.7 to 32.6] 4) v 24.4% [95% CI, 12.4 to 36.4], respectively, P = .88; Fig 5C).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "For analysis of recurrences, first site of recurrence was used. For analysis of disease-specific death and recurrence, competing-risk methods were used. For disease-specific death, intercurrent death was used as a competing risk. For groin recurrence, local recurrence and death were used as competing risks. Differences in recurrence and survival rates between groups were tested with log-rank and Cox regression analysis."
+   }
+  },
+  {
+   "id": "p20-fl-groin-macro-deaths",
+   "cohort": "vul-groinss-v2-macro",
+   "population": "GROINSS-V II, sentinel node macrometastases",
+   "endpoint": "Deaths from vulvar cancer",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Groin dissection with or without radiotherapy",
+     "numerator": 24,
+     "denominator": 105
+    },
+    {
+     "group": "Groin radiotherapy",
+     "numerator": 13,
+     "denominator": 51
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, deaths after treatment of macrometastases",
+    "text": "In the group of patients who underwent radiotherapy only, 13 out of 51 (25.5%) died of vulvar cancer, and nine following groin recurrence. Only one had a distant recurrence (pleural disease) and three recurred after first having a local recurrence. In the group that underwent IFL, 24 out of 105 (22.9%) patients died of vulvar cancer.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "Among 322 patients with a metastatic SN, 162 (50.3%) had macrometastases. Fifty-one patients with a SN macrometastasis received only radiotherapy to the groins (31.5%%; 39 bilateral, eight unilateral, and four unknown), in seven patients (13.7%) combined with chemotherapy (cisplatin). A unilateral or bilateral IFL was performed in 105 patients (64.8%), of whom 59 (56.2%) also received adjuvant radiotherapy. In six patients, no further treatment was given after removal of the SN for a variety of reasons (Fig 1)."
+   }
+  },
+  {
+   "id": "p20-fl-groin-macro-adjuvant",
+   "cohort": "p20-fl-groin-ifl",
+   "population": "GROINSS-V II, sentinel node macrometastases",
+   "endpoint": "Groin recurrence after dissection",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "comparison-test",
+   "groups": [
+    "Dissection with radiotherapy",
+    "Dissection alone"
+   ],
+   "hypothesisTest": {
+    "pValue": 0.43
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, radiotherapy after groin dissection",
+    "text": "For the patients who underwent IFL, the groin recurrence rate for those with adjuvant radiotherapy was not different from those who did not undergo adjuvant radiotherapy (P = .43).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "Among 322 patients with a metastatic SN, 162 (50.3%) had macrometastases. Fifty-one patients with a SN macrometastasis received only radiotherapy to the groins (31.5%%; 39 bilateral, eight unilateral, and four unknown), in seven patients (13.7%) combined with chemotherapy (cisplatin). A unilateral or bilateral IFL was performed in 105 patients (64.8%), of whom 59 (56.2%) also received adjuvant radiotherapy. In six patients, no further treatment was given after removal of the SN for a variety of reasons (Fig 1)."
+   }
+  },
+  {
+   "id": "p20-fl-groin-micro-ipsilateral",
+   "cohort": "p20-fl-groin-micro",
+   "population": "GROINSS-V II, sentinel node micrometastases, observation versus protocol radiotherapy",
+   "endpoint": "Isolated ipsilateral groin recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "received-treatment",
+   "timeOrigin": "surgery",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 2,
+    "unit": "years"
+   },
+   "estimand": "cumulative-incidence",
+   "groups": [
+    {
+     "group": "No further treatment",
+     "percent": 11.8,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 27.2
+     }
+    },
+    {
+     "group": "Groin radiotherapy",
+     "percent": 1.6,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 0,
+      "upper": 3.9
+     }
+    }
+   ],
+   "competingRisks": "Local recurrence and death",
+   "hypothesisTest": {
+    "pValue": 0.006
+   },
+   "source": {
+    "section": "full-text",
+    "location": "Results, treatment of micrometastases",
+    "text": "For those 18 patients who did not receive any additional treatment, the ipsilateral isolated groin recurrence rate was higher than for those who were treated per protocol with inguinofemoral radiotherapy (at 2 years, 11.8% [95% CI, 0 to 27.2] ipsilateral groin recurrence after no adjuvant treatment v 1.6% [95% CI, 0 to 3.9] after radiotherapy, P = .006; Fig 2).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "Among 322 patients with a metastatic SN, 160 (49.7%) had micrometastases. Of these 160 patients, 126 (78.8%) received inguinofemoral radiotherapy as prescribed by protocol (81 bilateral, 38 unilateral, 7 unknown). In 14 out of 126 patients (11.1%), radiotherapy was combined with chemotherapy (nine cisplatin and five cisplatin and fluorouracil). Sixteen of 160 patients (10.0%) underwent an IFL instead of inguinofemoral radiotherapy and 18 (11.3%) underwent no further treatment for a variety of reasons (patient refused any further treatment, severe comorbidity, and/or [very] elderly; Fig 1)."
+   }
+  },
+  {
+   "id": "p20-fl-groin-relapse-deaths",
+   "cohort": "p20-fl-groin-relapse",
+   "population": "GROINSS-V II patients who experienced groin recurrence",
+   "endpoint": "Vulvar cancer deaths among patients with groin recurrence",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "timeOrigin": "surgery",
+   "kind": "observed-proportion",
+   "assessment": "During follow-up",
+   "groups": [
+    {
+     "group": "Patients with groin recurrence",
+     "numerator": 31,
+     "denominator": 56
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "location": "Results, survival among patients with groin recurrence",
+    "text": "Of all patients who experienced a groin recurrence (n = 56), 31 died of vulvar cancer during the follow-up period of this study (OS at 2 years of 39.0% [SE 7.2]).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8577685/"
+   },
+   "context": {
+    "text": "To evaluate the differences in categorical variables, we used Pearson's chi square. To evaluate difference in continuous variables, we used independent-sample t-testing. Follow-up time was calculated from date of primary surgery until the date of last follow-up. Patients who were alive were censored at the date of last follow-up. Time to disease-specific death was calculated from date of surgery until date of death by vulvar cancer. Overall survival (OS) was calculated from date of surgery until date of death by any cause. When patients were lost to follow-up, they were censored at the date of last visit. Per protocol patients were followed up for 24 months after end of treatment."
+   }
+  }
+ ]
+}

@@ -34,6 +34,7 @@ import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { resultLocator } from "./result-locator";
 import { diagnose, formatDiagnosis, parseTranscript } from "./agent-diagnose";
 
 export const LEDGER = resolve("docs/ingestion/ledger.jsonl");
@@ -264,11 +265,12 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
     runs++;
     worktree ??= m.worktree;
     const summary = join(root, run, "summary.json");
-    const job = m.jobs?.find((j: { cmd: string }) => j.cmd.includes("verify-fulltext-spans.ts"));
+    // Jobs backed by a script file can omit cmd in the Modal trace.
+    const job = m.jobs?.find((j: { cmd?: string }) => j.cmd?.includes("verify-fulltext-spans.ts"));
     if (job && existsSync(summary)) {
       const result = JSON.parse(readFileSync(summary, "utf8"));
       // Only count batches that actually ran verification. A stand-alone lookup is not a gate.
-      if (m.jobs.some((j: { cmd: string }) => /\b(?:typecheck|validate)\b/.test(j.cmd))) firstBatchPassed ??= result.ok;
+      if (m.jobs.some((j: { cmd?: string }) => /\b(?:typecheck|validate)\b/.test(j.cmd ?? ""))) firstBatchPassed ??= result.ok;
       const log = join(root, run, "jobs", job.name + ".log");
       if (job.cmd.includes("--json") && existsSync(log)) spans = log;
     }
@@ -281,7 +283,7 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
   return { runs, seconds, worktree, firstBatchPassed, spans };
 }
 
-type ResultRow = { id: string; source?: { section?: string; location?: string; text?: string } };
+type ResultRow = { id?: string; source?: { section?: string; location?: string; text?: string } };
 type SpanCheck = { pmid: string; pmcid: string; result: string; status: string; sha256?: string; location?: string; quoteHash?: string };
 type ChangedSpan = { pmid: string; id: string; location?: string; quoteHash: string };
 
@@ -300,18 +302,19 @@ export function verificationYield(changes: ChangedSpan[], assignment: Assign, ch
 }
 
 /** New and changed result ids per PMID between two versions of one paper-results file. */
-export function resultDelta(before: Record<string, ResultRow[]>, after: Record<string, ResultRow[]>, changes?: ChangedSpan[]) {
+export function resultDelta(before: Record<string, ResultRow[]>, after: Record<string, ResultRow[]>, changes?: ChangedSpan[], file = "batch") {
   let added = 0, changed = 0;
   const pmids = new Set<string>();
   for (const [pmid, rows] of Object.entries(after)) {
-    const old = new Map((before[pmid] ?? []).map(r => [r.id, JSON.stringify(r)]));
-    for (const r of rows) {
-      if (old.get(r.id) === JSON.stringify(r)) continue;
-      if (old.has(r.id)) changed++;
+    const old = new Map((before[pmid] ?? []).map((r, i) => [resultLocator(r.id, file, pmid, i), JSON.stringify(r)]));
+    for (const [i, r] of rows.entries()) {
+      const id = resultLocator(r.id, file, pmid, i);
+      if (old.get(id) === JSON.stringify(r)) continue;
+      if (old.has(id)) changed++;
       else added++;
       pmids.add(pmid);
-      if (r.id && r.source?.text && r.source.section && r.source.section !== "abstract")
-        changes?.push({ pmid, id: r.id, location: r.source.location, quoteHash: createHash("sha256").update(r.source.text).digest("hex") });
+      if (r.source?.text && r.source.section === "full-text")
+        changes?.push({ pmid, id, location: r.source.location, quoteHash: createHash("sha256").update(r.source.text).digest("hex") });
     }
   }
   return { added, changed, pmids: [...pmids] };
@@ -333,7 +336,7 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   let added = 0, changed = 0;
   const pmids = new Set<string>();
   for (const f of files.filter(f => /^src\/data\/.*paper-results.*\.json$/.test(f))) {
-    const d = resultDelta(gitJson(base, f), gitJson(commit, f), changes);
+    const d = resultDelta(gitJson(base, f), gitJson(commit, f), changes, f);
     added += d.added; changed += d.changed; d.pmids.forEach(p => pmids.add(p));
   }
   const modal = modalFor(opts.branch);

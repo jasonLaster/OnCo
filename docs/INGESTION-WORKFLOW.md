@@ -74,6 +74,7 @@ wrote about 25 such scripts, and a third of them failed.
 D=scripts/reasoning/fulltext-digest.ts
 npx tsx $D --sources <pmid,pmid,...>      # repository and PDF leads for papers without usable XML
 npx tsx $D --pmid <pmid> --pdf <public-copy.pdf> --grep "Table" --max 5
+npx tsx $D --check-batch <file.json>       # local replay of final body, table and footnote locations
 npx tsx $D --available <pmid,pmid,...>    # PMCID or no-pmc, and which corpus files already key each PMID
 npx tsx $D --pmid <pmid>                  # outline: sections with sizes, tables with shape, figures, supplements
 npx tsx $D --pmid <pmid> --grep "hazard ratio|grade 3"   # matching sentences, tagged with their section
@@ -299,7 +300,9 @@ poppler as described in the pool brief. Keep the complete verifier JSON outside 
 local check or a newer integration check. If a worker used a verifier predating quote hashes, run the current
 verifier on the integrated batches and record again with that JSON. The most recent record for each pool wins.
 A changed or added row counts when its PMID, PMCID, result ID, location, article hash and quote hash match a unique
-successful check. A source version change needs review. A match verifies the quotation, not its interpretation.
+successful check. The verifier scans every paper-results JSON file so it includes upgrades in the original file.
+Rows without graph IDs use file, PMID and array position to join the check to that exact batch. This locator
+cannot be used as a graph ID. A source version change needs review. A match verifies the quotation, not its interpretation.
 
 `report` excludes dropped papers from verified counts. Coverage is the percentage of assigned papers with at least
 one retained verified result. Uncached input per verified result uses the worker's input less cache reads. If there

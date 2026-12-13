@@ -125,7 +125,7 @@ it("recognizes the first combined gate batch and reads the latest verifier log f
   for (const run of ["001", "002", "003"]) {
     const dir = join(root, run);
     mkdirSync(join(dir, "jobs"), { recursive: true });
-    const jobs = [{ name: "spans", cmd: "tsx verify-fulltext-spans.ts --json" }];
+    const jobs = [{ name: "before" }, { name: "spans", cmd: "tsx verify-fulltext-spans.ts --json" }];
     if (run !== "001") jobs.push({ name: "ts", cmd: "npm run typecheck" });
     writeFileSync(join(dir, "meta.json"), JSON.stringify({ branch: "pool", jobs }));
     writeFileSync(join(dir, "summary.json"), JSON.stringify({ ok: run !== "002" }));
@@ -135,4 +135,13 @@ it("recognizes the first combined gate batch and reads the latest verifier log f
   writeFileSync(join(root, "one.jsonl"), JSON.stringify({ cwd: "/w" }));
   writeFileSync(join(root, "two.jsonl"), '{}\n{"cwd":"/w"}');
   expect(rolloutsFor("/w", [root])).toEqual([join(root, "one.jsonl")]);
+});
+
+it("keeps distinct checks for diagnostic results without a graph ID", () => {
+  const first = { source: { section: "full-text", text: "first" } };
+  const second = { source: { section: "full-text", text: "second" } };
+  const changes: NonNullable<Parameters<typeof resultDelta>[2]> = [];
+  expect(resultDelta({ "123": [first] }, { "123": [first, second] }, changes, "src/data/paper-results-screen.json"))
+    .toEqual({ added: 1, changed: 0, pmids: ["123"] });
+  expect(changes.map(c => c.id)).toEqual(["paper-results-screen.json#123[1]"]);
 });

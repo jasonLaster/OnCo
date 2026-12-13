@@ -1,11 +1,11 @@
-import { existsSync, mkdtempSync, readdirSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 import { MissingToolError, describeNonZip, docxText, markerRange, readZip, requireTool, safeEntryPath,
   type PdfText, type TextMode } from "./supplements";
-import { verifyPaper } from "./verify-fulltext-spans";
+import { loadPapers, verifyPaper } from "./verify-fulltext-spans";
 
 /** A ZIP built in memory, stored or deflated, so no fixture file or zip tool is needed. */
 function zip(files: Record<string, string | Buffer>, deflate = false) {
@@ -179,7 +179,6 @@ describe("PMC archive fallback", () => {
   it("rejects wrong-paper responses and repairs a stale digest cache before reuse", async () => {
     const { xmlFor } = await import("./fulltext-digest");
     const cache = mkdtempSync(join(tmpdir(), "onco-body-"));
-    const { writeFileSync } = await import("node:fs");
     writeFileSync(join(cache, "PMC456.xml"), article.replace("123", "789"));
     await expect(xmlFor("123", "PMC456", false, cache, async () => new Response(article.replace("123", "789"))))
       .rejects.toThrow("unconfirmed article identity");
@@ -243,4 +242,24 @@ describe("versioned archive supplements", () => {
     expect(item.doi).toBe("10.1234/abc");
     expect(item.leads.map(l => l.url)).toEqual(["https://example.org/one.pdf"]);
   });
+});
+
+it("verifies upgraded full-text rows in their owning file alongside new pool rows", () => {
+  const dir = mkdtempSync(join(tmpdir(), "onco-rows-"));
+  const full = { section: "full-text", text: "from the body" };
+  writeFileSync(join(dir, "paper-results-colon.json"), JSON.stringify({ "123": [
+    { id: "upgraded", source: full }, { id: "excluded", source: { section: "abstract" } }, { source: full },
+  ] }));
+  writeFileSync(join(dir, "paper-results-fulltext-pool.json"), JSON.stringify({ "123": [{ id: "added", source: full }] }));
+  expect(loadPapers(dir)[0][1].map(r => r.id)).toEqual(["upgraded", "paper-results-colon.json#123[2]", "added"]);
+});
+
+it("checks the declared table in the local batch even if the same cells exist elsewhere", async () => {
+  const { checkBatch } = await import("./fulltext-digest");
+  const dir = mkdtempSync(join(tmpdir(), "onco-local-"));
+  const table = "<table-wrap><label>Table 1</label><table><tr><td>A</td><td>12</td></tr></table></table-wrap>";
+  writeFileSync(join(dir, "PMC456.xml"), article.replace("</body>", table + "</body>"));
+  const row = (location: string) => ({ id: location, source: { ...source, text: "A | 12", location } });
+  const result = checkBatch({ "123": [row("Table 1"), row("Table 2"), row("Supplementary Table S1")] }, dir);
+  expect(result).toEqual({ matched: 1, appendices: 1, problems: ["Table 2: mismatch at Table 2"] });
 });

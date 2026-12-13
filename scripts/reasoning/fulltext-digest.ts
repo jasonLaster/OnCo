@@ -34,7 +34,7 @@ import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
-import { checkedArticle, fetchArticle, findInSupplement, matchesFullTextSpan, normalize, readTable, tableText } from "./verify-fulltext-spans";
+import { checkedArticle, classify, type Span, fetchArticle, findInSupplement, matchesFullTextSpan, normalize, readTable, tableText } from "./verify-fulltext-spans";
 import { headings, IMAGE_ONLY_CHARS, pdftotext, MissingToolError, OCR_HEADER, ocrPages, pagesOf, POPPLER, requireTool, squeeze,
   supplementFiles, textChars, type SupplementFile } from "./supplements";
 
@@ -302,9 +302,37 @@ function sentences(text: string) {
   return text.split(/(?<=\.)\s+(?=[A-Z(])/u);
 }
 
+/** Check the final location and cell ordering before starting the independent remote audit. */
+export function checkBatch(batch: Record<string, Span[]>, cache = CACHE) {
+  const problems: string[] = [];
+  let matched = 0, appendices = 0;
+  for (const [pmid, rows] of Object.entries(batch)) {
+    const docs = new Map<string, ReturnType<typeof checkedArticle>>();
+    for (const [index, row] of rows.entries()) {
+      const { source } = row;
+      if (source.section === "abstract") continue;
+      const id = row.id ?? `${pmid}[${index}]`;
+      const pmcid = /\bPMC\d+\b/i.exec(source.url ?? "")?.[0].toUpperCase();
+      if (!pmcid) { problems.push(`${id}: missing PMCID`); continue; }
+      let doc = docs.get(pmcid);
+      if (!doc) {
+        const path = join(cache, pmcid + ".xml");
+        if (!existsSync(path)) throw new Error(`Read --pmid ${pmid} --pmcid ${pmcid} first to cache its XML`);
+        doc = checkedArticle(readFileSync(path, "utf8"), { pmid, pmcid }, "cache");
+        docs.set(pmcid, doc);
+      }
+      const status = classify(source, doc.article);
+      if (status === "in-supplementary-appendix") appendices++;
+      else if (status.startsWith("matched-")) matched++;
+      else problems.push(`${id}: ${status} at ${source.location ?? "unspecified location"}`);
+    }
+  }
+  return { matched, appendices, problems };
+}
+
 async function main() {
   const { values } = parseArgs({ options: {
-    sources: { type: "string" }, pdf: { type: "string" },
+    "check-batch": { type: "string" }, sources: { type: "string" }, pdf: { type: "string" },
     pmid: { type: "string" }, pmcid: { type: "string" }, available: { type: "string" },
     grep: { type: "string" }, section: { type: "string" }, table: { type: "string" },
     check: { type: "string", multiple: true }, max: { type: "string" },
@@ -313,6 +341,13 @@ async function main() {
   const max = Number(values.max ?? 40);
 
   if (!Number.isSafeInteger(max) || max < 1) throw new Error("Expected a positive --max");
+  if (values["check-batch"]) {
+    const { matched, appendices, problems } = checkBatch(JSON.parse(readFileSync(values["check-batch"], "utf8")));
+    console.log(`Local XML: ${matched} matched, ${appendices} need separate supplement verification, ${problems.length} problems`);
+    for (const problem of problems.slice(0, 10)) console.error(problem);
+    if (problems.length) process.exitCode = 1;
+    return;
+  }
   if (values.sources) {
     const ids = [...new Set(values.sources.split(/[,\s]+/).filter(Boolean))];
     console.log(JSON.stringify(await discover(ids), null, 2));

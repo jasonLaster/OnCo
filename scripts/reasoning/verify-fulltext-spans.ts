@@ -14,12 +14,13 @@ import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { resultLocator } from "./result-locator";
 import { setTimeout as delay } from "node:timers/promises";
 import { JSDOM } from "jsdom";
 import { IMAGE_ONLY_CHARS, MissingToolError, pagesOf, supplementFiles, textChars,
   type PdfText, type SupplementOptions, type Supplements, type TextMode } from "./supplements";
 
-type Span = { id: string; source: { section: string; text: string; url?: string; location?: string } };
+export type Span = { id: string; source: { section: string; text: string; url?: string; location?: string } };
 type DocumentId = { pmid: string; pmcid: string };
 type Status = "matched-body" | "matched-table" | "matched-footnote" | "matched-supplement" | "mismatch"
   | "in-supplementary-appendix" | "in-figure" | "xml-unavailable";
@@ -120,7 +121,7 @@ export function matchesFullTextSpan(text: string, normalizedArticle: string): bo
   return false;
 }
 
-function classify(source: Span["source"], article: ReturnType<typeof parseArticle>): Status {
+export function classify(source: Span["source"], article: ReturnType<typeof parseArticle>): Status {
   const { location = "", text } = source;
   const appendix = /\b(?:appendix|appendices|supplements?|supplementa(?:ry|l)|additional files?|extended data|online[- ](?:only|resources?|data)|web[- ]?(?:appendix|tables?|figures?)|e(?:tables?|figures?|figs?|appendix)(?:\d+[a-z]?)?|(?:tables?|figures?|figs?\.?)\s+(?:S|[SE]\d+[a-z]?))\b/i;
   const figure = /\b(?:figures?|figs?)\b/i;
@@ -167,13 +168,14 @@ export function findInSupplement(text: string, supp: Supplements, pdfText?: PdfT
   return undefined;
 }
 
-function loadPapers() {
-  const dir = resolve("src/data");
+/** Upgrading an abstract row in its owning file must put it through the same checks as new pool rows. */
+export function loadPapers(dir = resolve("src/data")) {
   const papers = new Map<string, Span[]>();
-  for (const file of readdirSync(dir).filter(f => /^paper-results-fulltext-.*-2026-12\.json$/.test(f)).sort()) {
+  for (const file of readdirSync(dir).filter(f => /paper-results.*\.json$/.test(f)).sort()) {
     const batch: Record<string, Span[]> = JSON.parse(readFileSync(resolve(dir, file), "utf8"));
     for (const [pmid, results] of Object.entries(batch)) {
-      const spans = results.filter(r => r.source.section !== "abstract");
+      const spans = results.flatMap((r, i) => r.source?.section === "full-text"
+        ? [{ ...r, id: resultLocator(r.id, file, pmid, i) }] : []);
       if (spans.length) papers.set(pmid, [...papers.get(pmid) ?? [], ...spans]);
     }
   }

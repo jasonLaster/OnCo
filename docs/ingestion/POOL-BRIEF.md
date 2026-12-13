@@ -20,9 +20,10 @@ were half of all context. Three rules decide most of the rest:
    (the kit prints the smallest) for the shape, once.
 3. Run `--check` on every span before writing it. A result quotes the paper it is keyed under.
 
-Before the first Modal batch, run `npx tsx scripts/reasoning/check-results.ts <your new paper-results JSON>` locally
-(about a second): in pools 188 to 190, every first Modal batch failed on a schema error it would have caught, and pool
-190 needed five batches.
+Before the first Modal batch, run both checks locally on the new JSON. Resolve failures before submitting.
+- `npx tsx scripts/reasoning/check-results.ts <file>` checks the schema and quoted numbers.
+- `npx tsx scripts/reasoning/fulltext-digest.ts --check-batch <file>` checks the final locations and table cells
+  against cached XML. Check appendix spans separately. The independent strict gate below still applies.
 
 Gates, on Modal (onco-modal-runner skill), two batches at most. Script names are exact:
 - `npm run validate && npm run typecheck`

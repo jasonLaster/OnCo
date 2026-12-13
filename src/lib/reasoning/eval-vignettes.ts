@@ -1433,6 +1433,47 @@ sequencing.push(
         open: [["vul-cisplatin-vinorelbine", "vul-cormio-response-no-control"]] })],
 );
 
+const penileModel = "penile-cancer-decision";
+const penile: Situation = { cancer: "penile", penileHistology: ["squamous"] };
+const penileSpread: Situation = { ...penile, penileSetting: ["metastatic"] };
+boundaries.push(
+  ["pscc-primary-depth", "How does invasion beyond the glans affect the operation for penile squamous cell cancer?",
+    single(penileModel, { ...penile, penileSetting: ["superficial"] },
+      { applies: ["pscc-local-therapy"], excludes: ["pscc-glansectomy", "pscc-penectomy"],
+        open: [["pscc-local-therapy", "pscc-local-no-control"]] }),
+    single(penileModel, { ...penile, penileSetting: ["invasive-glans"] },
+      { applies: ["pscc-glansectomy"], excludes: ["pscc-local-therapy", "pscc-penectomy"] }),
+    single(penileModel, { ...penile, penileSetting: ["extensive"] },
+      { applies: ["pscc-penectomy"], excludes: ["pscc-glansectomy", "pscc-local-therapy"],
+        against: [["pscc-penectomy", "pscc-function"]] })],
+  ["pscc-groin-burden", "How do clinically clear high-risk groins differ from mobile or fixed positive nodes?",
+    single(penileModel, { ...penile, penileSetting: ["cn0-high"] },
+      { applies: ["pscc-dsnb", "pscc-modified-ilnd"], excludes: ["pscc-surveillance", "pscc-ilnd", "pscc-neoadjuvant-tip"],
+        open: [["pscc-dsnb", "pscc-missed-no-control"]] }),
+    single(penileModel, { ...penile, penileSetting: ["mobile"] },
+      { applies: ["pscc-ilnd"], excludes: ["pscc-dsnb", "pscc-neoadjuvant-tip"] }),
+    single(penileModel, { ...penile, penileSetting: ["fixed-or-pelvic"] },
+      { applies: ["pscc-neoadjuvant-tip"], excludes: ["pscc-ilnd", "pscc-metastatic-tip", "pscc-dsnb"],
+        open: [["pscc-neoadjuvant-tip", "pscc-tip-response-no-control"]], against: [["pscc-neoadjuvant-tip", "pscc-tip-toxicity"]] })],
+);
+missing.push(
+  ["pscc-after-platinum-marker", "What remains uncertain after platinum if the tumour test results are missing?",
+    single(penileModel, { ...penileSpread, penilePrior: ["platinum"] },
+      { applies: ["pscc-research"], excludes: ["pscc-hercules", "pscc-pf"],
+        unknown: { "pscc-pembro-msi": ["penileMarker"], "pscc-pembro-tmb": ["penileMarker"] } })],
+);
+sequencing.push(
+  ["pscc-advanced-lines", "Which advanced penile cancer studies apply before and after platinum or checkpoint treatment?",
+    single(penileModel, { ...penileSpread, penilePrior: ["none"] },
+      { applies: ["pscc-hercules", "pscc-pf", "pscc-metastatic-tip"], excludes: ["pscc-neoadjuvant-tip", "pscc-pembro-msi"],
+        open: [["pscc-hercules", "pscc-hercules-response-no-control"]], against: [["pscc-hercules", "pscc-hercules-toxicity"]] }),
+    single(penileModel, { ...penileSpread, penilePrior: ["platinum"], penileMarker: ["msi-high-or-dmmr"] },
+      { applies: ["pscc-pembro-msi", "pscc-orpheus", "pscc-pericles"], excludes: ["pscc-pembro-tmb", "pscc-hercules", "pscc-pf"],
+        open: [["pscc-pembro-msi", "pscc-basket-no-control"]] }),
+    single(penileModel, { ...penileSpread, penilePrior: ["platinum-and-checkpoint"], penileMarker: ["msi-high-or-dmmr"] },
+      { applies: ["pscc-research"], excludes: ["pscc-orpheus", "pscc-pericles", "pscc-pembro-msi", "pscc-hercules"] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

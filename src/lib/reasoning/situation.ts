@@ -720,6 +720,12 @@ export const DIMENSIONS = {
   // The carcinoma trial excluded even a past autoimmune diagnosis. The universal immuneHistory safety gate
   // separately checks active disease and transplant and must remain independent of option matching.
   thymicCheckpointHistory: ["neither", "autoimmune-history", "transplant"],
+  // Penile SCC. The primary tumour and the groins are separate decisions even at the same visit.
+  penileHistology: ["squamous", "other"],
+  penileSetting: ["superficial", "invasive-glans", "extensive", "cn0-low", "cn0-intermediate", "cn0-high",
+    "mobile", "bulky-mobile", "fixed-or-pelvic", "unresectable", "metastatic", "other"],
+  penilePrior: ["none", "platinum", "platinum-and-checkpoint", "other"],
+  penileMarker: ["msi-high-or-dmmr", "tmb-high", "neither"],
   // Vulvar cancer. Melanoma and Bartholin gland tumours sit below the same cancer record, so cell type stays explicit.
   vulvarHistology: ["squamous", "other"],
   vulvarSetting: ["early-groin-staging", "node-positive-after-groin-surgery", "locally-advanced-unresectable", "recurrent-or-metastatic", "other"],
@@ -1168,6 +1174,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   thymicSetting: { cancers: ["thymic-epithelial"] },
   thymicOctreotideScan: { cancers: ["thymic-epithelial"] },
   thymicCheckpointHistory: { cancers: ["thymic-epithelial"] },
+  penileHistology: { cancers: ["penile"] },
+  penileSetting: { cancers: ["penile"] },
+  penilePrior: { cancers: ["penile"] },
+  penileMarker: { cancers: ["penile"] },
   vulvarHistology: { cancers: ["vulvar"] },
   vulvarSetting: { cancers: ["vulvar"] },
   vulvarEarlyTumour: { cancers: ["vulvar"] },

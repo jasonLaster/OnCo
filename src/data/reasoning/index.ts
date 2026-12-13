@@ -45,6 +45,7 @@ import { pcnslTreatment } from "./pcnsl-treatment";
 import { adrenocorticalCarcinoma } from "./adrenocortical-carcinoma";
 import { kaposiSarcoma } from "./kaposi-sarcoma-treatment";
 import { thymicTumours } from "./thymic-tumours";
+import { penileCancer } from "./penile-cancer";
 import { vulvarCancer } from "./vulvar-cancer";
 import { cllTreatment } from "./cll-treatment";
 import { amlMdsTreatment } from "./aml-mds-treatment";
@@ -177,6 +178,7 @@ const rawSlices = [
   ["pcnsl-treatment", pcnslTreatment],
   ["kaposi-sarcoma-treatment", kaposiSarcoma],
   ["thymic-tumours", thymicTumours],
+  ["penile-cancer", penileCancer],
   ["vulvar-cancer", vulvarCancer],
 ] as const;
 

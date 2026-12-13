@@ -34,6 +34,7 @@ import ingestionBackfillWave9GiGuPapers from "@/data/spikes/ingestion-backfill-w
 import ingestionBackfillWave9HemeGynaePapers from "@/data/spikes/ingestion-backfill-wave9-heme-gynae-papers";
 import kaposiSarcomaPapers from "@/data/spikes/kaposi-sarcoma-papers";
 import thymicTumoursPapers from "@/data/spikes/thymic-tumours-papers";
+import penileCancerPapers from "@/data/spikes/penile-cancer-papers";
 import vulvarCancerPapers from "@/data/spikes/vulvar-cancer-papers";
 import mastectomyTypePapers from "@/data/spikes/mastectomy-type-papers";
 import melanomaIoPapers from "@/data/spikes/melanoma-io-papers";
@@ -115,6 +116,7 @@ const RECORDS = [
   ingestionBackfillWave9HemeGynaePapers.entities,
   kaposiSarcomaPapers.entities,
   thymicTumoursPapers.entities,
+  penileCancerPapers.entities,
   vulvarCancerPapers.entities,
   mastectomyTypePapers.entities,
   melanomaIoPapers.entities,

@@ -71,3 +71,4 @@ import { pool240 } from "./ingestion-backfill-pool240-screening-registry-2026-12
 import { pool241 } from "./ingestion-backfill-pool241-tnbc-2026-12"; ingestionPools.push(pool241);
 import { pool242 } from "./ingestion-backfill-pool242-lung-2026-12"; ingestionPools.push(pool242);
 import { pool243 } from "./ingestion-backfill-pool243-ret-ros1-2026-12"; ingestionPools.push(pool243);
+import { pool244 } from "./ingestion-backfill-pool244-molecular-2026-12"; ingestionPools.push(pool244);

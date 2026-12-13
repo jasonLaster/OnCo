@@ -1,6 +1,7 @@
 import type { EntityInput } from "@/lib/schema";
 import reviews from "./fulltext-reviews-lung.json";
 import pool207Reviews from "./fulltext-reviews-pool207-2026-12.json";
+import pool244Reviews from "./fulltext-reviews-pool244-2026-12.json";
 
 /**
  * Twenty-five lung cancer publications read in full (December 2026), all already held as records, and the trials
@@ -23,7 +24,7 @@ export type FulltextReview = {
 export const lungReviews = reviews as unknown as { papers: Record<string, FulltextReview>; trials: Record<string, FulltextReview> };
 const REVIEWED_ON = "2026-12-10";
 
-const byId = new Map<string, FulltextReview>([...Object.entries(lungReviews.papers), ...Object.entries(lungReviews.trials), ...Object.entries(pool207Reviews)]);
+const byId = new Map<string, FulltextReview>([...Object.entries(lungReviews.papers), ...Object.entries(lungReviews.trials), ...Object.entries(pool207Reviews), ...Object.entries(pool244Reviews)]);
 const applied = new Set<string>();
 
 export function applyFulltextReview(e: EntityInput): EntityInput {

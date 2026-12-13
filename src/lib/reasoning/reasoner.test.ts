@@ -1,9 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { argumentGraph, decisionModels } from "@/data/reasoning";
+import { argumentData, argumentGraph, decisionModels } from "@/data/reasoning";
+import { graph } from "@/lib/graph";
+import { ArgumentGraph, type Claim } from "./argument";
 import type { DecisionModel } from "./decision";
 import { compareOptions, dominates } from "./reasoner";
 import type { Situation } from "./situation";
 import { tumorBoard } from "./tumor-board";
+import { trialsOfResult } from "./trial-outcomes";
 
 /**
  * Dominance between head-to-head options (Wave 22D). ASPEN compared zanubrutinib with ibrutinib in MYD88 L265P
@@ -24,6 +27,58 @@ const patients: [string, Situation][] = [
   ["relapsed before a covalent BTK inhibitor", { cancer: "waldenstrom", wmSetting: ["relapsed-before-covalent-btk"], wmMyd88: ["l265p"] } as Situation],
 ];
 const SLOW_MS = Number(process.env.SLOW_TEST_MS ?? 120_000);
+
+describe("single-arm certainty", () => {
+  const response = g.claims.get("rectal-dmmr-response")!;
+  const comparison = g.claims.get("her2-tdm1-idfs-residual")!;
+  const gradeWithoutObjections = (claim: Claim) => new ArgumentGraph({
+    ...argumentData, claims: [claim, comparison], defeaters: [],
+  }, g.results).gradeClaim(claim.id);
+
+  it("caps even a complete response in every completer, with or without a stated objection", () => {
+    const grade = gradeWithoutObjections(response);
+    expect(grade).toMatchObject({ tier: "low", basis: "prognostic-cohort" });
+    // The reported cohort includes stage I as well as II–III. That gap already costs one step.
+    expect(grade.ledger.filter(e => e.steps > 0)).toMatchObject([
+      { domain: "indirectness", steps: 1, keys: ["rectal-dmmr-response/cercek-ccr-2025/gap-clinicalStage"] },
+      { domain: "design", steps: 1, keys: ["rectal-dmmr-response/cercek-ccr-2025/single-arm"] },
+    ]);
+    expect(g.gradeClaim(response.id).tier).toBe("low");
+    expect(g.gradeClaim("mher2-db12-ild").tier).toBe("very-low");
+  });
+
+  it("cannot turn one group into a randomized effect by changing its inference or borrowing a premise", () => {
+    const evidence = response.evidence.map(l => ({ ...l, inference: "randomized-comparison" as const }));
+    expect(gradeWithoutObjections({ ...response, evidence, kind: "effect" })).toMatchObject({ start: "low", tier: "very-low", basis: "observational" });
+    expect(gradeWithoutObjections({ ...response, kind: "translation", premises: [comparison.id] }).tier).toBe("low");
+  });
+
+  it("grades a real comparison independently of a single-arm line", () => {
+    const mixed = g.gradeClaim("olaparib-with-radiotherapy-skin");
+    expect(mixed).toMatchObject({ basis: "randomized", tier: "moderate", primaryLines: ["s1706-grade-3-radiation-dermatitis"] });
+  });
+
+  it("finds no above-low claim supported only by single-arm results or trials across the corpus", () => {
+    const corpus = graph();
+    const papers = new Map(corpus.kind("paper").map(p => [p.pmid, p.studyDesign]));
+    const overgraded: string[] = [];
+    for (const c of g.claims.values()) {
+      const support = c.evidence.filter(l => l.direction === "supports" && l.result);
+      if (!support.length || !support.every(l => {
+        const { result, pmid } = g.results.get(l.result!)!;
+        if (l.inference === "single-arm" || ("groupBasis" in result && result.groupBasis === "single-group")) return true;
+        const paper = papers.get(pmid);
+        if (paper?.allocation?.designType === "single-arm" || paper?.arms?.some(a => a.role === "single-arm")) return true;
+        return trialsOfResult(g, l.result!).some(id => {
+          const t = corpus.get(id);
+          return t?.kind === "trial" && (t.allocation?.designType === "single-arm" || t.arms?.some(a => a.role === "single-arm"));
+        });
+      })) continue;
+      if (["high", "moderate"].includes(g.gradeClaim(c.id).tier)) overgraded.push(c.id);
+    }
+    expect(overgraded).toEqual([]);
+  });
+});
 
 describe("ASPEN: ibrutinib never dominates zanubrutinib in MYD88 L265P Waldenström", () => {
   it.each(patients)("%s: the pair is head to head on response, with conflicting safety trade-offs, and neither dominates", (_, patient) => {

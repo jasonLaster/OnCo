@@ -19,23 +19,28 @@ type Entry = string | [result: string, notes?: Notes, inference?: Line["inferenc
 type Spec = {
   population: Situation; endpoint: Endpoint; kind: ClaimInput["kind"]; inference: Line["inference"]; arms: Arms;
   lines: Entry[]; statement: string; limit: string; noControl?: string;
+  /** Subgroups bound in their own claim whose intervals include no difference. */
+  nullStrata?: string[];
 };
 
 const slice = (): SliceAddition => ({ claims: [], bindings: [], cohorts: [], defeaters: [] });
 const sameTrial = "These results come from the same trial and do not provide independent confirmation.";
 
 /** One claim with its bound results, a standing limit and, for a one-group result, the open no-control objection. */
-function claim(data: SliceAddition, { population, endpoint, kind, inference, arms, lines, statement, limit, noControl }: Spec) {
+function claim(data: SliceAddition, { population, endpoint, kind, inference, arms, lines, statement, limit, noControl, nullStrata = [] }: Spec) {
   const entries = lines.map(l => (typeof l === "string" ? [l] as const : l));
   const id = `${entries[0][0]}-claim`;
   const { intervention, comparator, regimen } = arms;
   for (const [result, , , binding] of entries) data.bindings.push({ ...arms, population, endpoint, result, ...binding });
   data.claims.push({
     id, kind, situation: population, statement, intervention, comparator, regimen, outcome: { endpoint },
-    evidence: entries.map(([result, notes, own], i) => ({
+    evidence: entries.map<Line>(([result, notes, own], i) => ({
       result, direction: "supports", inference: own ?? inference, applicability: notes ?? {},
       ...(i > 0 && { overlapNote: sameTrial }),
-    })),
+    })).concat(nullStrata.map((result): Line => ({
+      result, direction: "disputes", inference: "randomized-subgroup", applicability: exploratory,
+      overlapNote: "These participants are part of the overall trial. Their interval includes no difference and does not establish a different treatment effect.",
+    }))),
   });
   data.defeaters.push({ id: `${entries[0][0]}-limit`, kind: "undercutting", status: "residual", target: { claim: id }, basis: { result: entries[0][0] }, statement: limit });
   if (noControl) data.defeaters.push({ id: `${entries[0][0]}-no-control`, kind: "undercutting", status: "open", target: { claim: id }, basis: { result: entries[0][0] }, statement: noControl });
@@ -225,6 +230,7 @@ r302({
   endpoint: "overall-survival", kind: "effect", inference: "randomized-comparison",
   lines: ["oes-r302-os-hr", "oes-r302-os-median", "oes-r302-os-12m", "oes-r302-os-adjusted-pdl1"].map((result): Entry =>
     result === "oes-r302-os-adjusted-pdl1" ? [result, { analysis: "The adjustment for PD-L1 status was made after the results were known." }] : result),
+  nullStrata: ["oes-r302-os-tap-low", "oes-r302-os-tap-unknown"],
   statement: "In previously treated oesophageal squamous cell carcinoma, tislelizumab lengthened survival compared with chemotherapy: median 8.6 versus 6.3 months (hazard ratio 0.70), with 37.4% and 23.7% alive at 12 months.",
   limit: "Far more people in the chemotherapy group received another PD-1 or PD-L1 antibody afterwards, which the trial did not adjust for.",
 });

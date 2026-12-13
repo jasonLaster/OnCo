@@ -1,0 +1,3236 @@
+{
+ "30675515": [
+  {
+   "id": "p25-br-m3-median",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer",
+   "cohort": "mhrpos-m3",
+   "endpoint": "Progression-free survival",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "median",
+    "value": 26.73,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": true
+   },
+   "kind": "median-time-to-event",
+   "reader": "local",
+   "unit": "months",
+   "analysis": "primary",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "median": 28.18
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "median": 14.76
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results, efficacy",
+    "text": "At the final data cutoff, 246 PFS events had occurred, of which 138 (42.1%) were in the abemaciclib arm and 108 (65.5%) were in the placebo arm. The median follow-up was 26.73 months. The median investigator-assessed PFS was 28.18 months in the abemaciclib arm versus 14.76 months in the placebo arm (hazard ratio [HR] [95% confidence interval (CI)]: 0.540 [0.418 to 0.698]; p = .000002) (Fig. 1a). These PFS results were consistent with the independent central review assessment of PFS (HR [95% CI]: 0.465 [0.339 to 0.636]; p < .000001) (Fig. 1b)."
+   }
+  },
+  {
+   "id": "p25-br-m3-central",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer",
+   "cohort": "mhrpos-m3",
+   "endpoint": "Progression-free survival",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "median",
+    "value": 26.73,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": true
+   },
+   "kind": "relative-effect",
+   "reader": "central",
+   "measure": "hazard-ratio",
+   "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+   "referenceGroup": "Placebo plus nonsteroidal aromatase inhibitor",
+   "estimate": 0.465,
+   "confidenceInterval": {
+    "levelPercent": 95,
+    "lower": 0.339,
+    "upper": 0.636
+   },
+   "hypothesisTest": {
+    "pValue": 1e-06,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results, efficacy",
+    "text": "At the final data cutoff, 246 PFS events had occurred, of which 138 (42.1%) were in the abemaciclib arm and 108 (65.5%) were in the placebo arm. The median follow-up was 26.73 months. The median investigator-assessed PFS was 28.18 months in the abemaciclib arm versus 14.76 months in the placebo arm (hazard ratio [HR] [95% confidence interval (CI)]: 0.540 [0.418 to 0.698]; p = .000002) (Fig. 1a). These PFS results were consistent with the independent central review assessment of PFS (HR [95% CI]: 0.465 [0.339 to 0.636]; p < .000001) (Fig. 1b)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "A sensitivity analysis was planned to assess the PFS based on a fully blinded, independent central review."
+   }
+  },
+  {
+   "id": "p25-br-m3-events",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "clinical",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer",
+   "cohort": "mhrpos-m3",
+   "endpoint": "Progression or death",
+   "timeOrigin": "randomization",
+   "followUp": {
+    "statistic": "median",
+    "value": 26.73,
+    "unit": "months"
+   },
+   "maturity": {
+    "final": true
+   },
+   "kind": "observed-proportion",
+   "assessment": "Final progression-free survival cutoff",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 138,
+     "denominator": 328
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 108,
+     "denominator": 165
+    }
+   ],
+   "nEvents": 246,
+   "reader": "local",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results, efficacy",
+    "text": "At the final data cutoff, 246 PFS events had occurred, of which 138 (42.1%) were in the abemaciclib arm and 108 (65.5%) were in the placebo arm. The median follow-up was 26.73 months. The median investigator-assessed PFS was 28.18 months in the abemaciclib arm versus 14.76 months in the placebo arm (hazard ratio [HR] [95% confidence interval (CI)]: 0.540 [0.418 to 0.698]; p = .000002) (Fig. 1a). These PFS results were consistent with the independent central review assessment of PFS (HR [95% CI]: 0.465 [0.339 to 0.636]; p < .000001) (Fig. 1b)."
+   },
+   "context": {
+    "location": "Patients and treatment",
+    "text": "From November 18, 2014 to November 11, 2015, a total of 493 patients were randomly assigned to abemaciclib plus a nonsteroidal AI (n = 328) or placebo plus a nonsteroidal AI (n = 165) (Supplementary Fig. S1)."
+   }
+  },
+  {
+   "id": "p25-br-m3-orr",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer",
+   "cohort": "mhrpos-m3",
+   "kind": "observed-proportion",
+   "endpoint": "Objective response",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 163,
+     "denominator": 328,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44.3,
+      "upper": 55.1
+     }
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 61,
+     "denominator": 165,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 29.6,
+      "upper": 44.3
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.005,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 1, Best overall response",
+    "text": "Objective response rate (CR/PR)b | 163 (49.7) | 44.3, 55.1 | 61 (37.0) | 29.6, 44.3 | 0.005",
+    "tableHeader": "Best overall responsea | Abemaciclib plus nonsteroidal AI | Placebo plus nonsteroidal AI | p value"
+   },
+   "context": {
+    "location": "Table 1, response columns and population",
+    "text": "n (%) | 95% CI | n (%) | 95% CI\nAll patients, n | 328 | 165 | "
+   }
+  },
+  {
+   "id": "p25-br-m3-orr-measurable",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer with measurable disease",
+   "cohort": "p25-br-m3-measurable",
+   "subgroup": {
+    "definition": "Measurable disease at baseline",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "mhrpos-m3"
+   },
+   "kind": "observed-proportion",
+   "endpoint": "Objective response",
+   "assessment": "During study treatment",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 163,
+     "denominator": 267,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 55.2,
+      "upper": 66.9
+     }
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 60,
+     "denominator": 132,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 37,
+      "upper": 53.9
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "hypothesisTest": {
+    "pValue": 0.003,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 1, Best overall response",
+    "text": "Objective response rate (CR/PR)c | 163 (61.0) | 55.2, 66.9 | 60 (45.5) | 37.0, 53.9 | 0.003",
+    "tableHeader": "Best overall responsea | Abemaciclib plus nonsteroidal AI | Placebo plus nonsteroidal AI | p value"
+   },
+   "context": {
+    "location": "Table 1, response columns and population",
+    "text": "n (%) | 95% CI | n (%) | 95% CI\nPatients with measurable disease at baseline, n | 267 | 132 | "
+   }
+  },
+  {
+   "id": "p25-br-m3-any",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent adverse event",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 323,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 152,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Any adverse event | 323 (98.8) | 102 (31.2) | 169 (51.7) | 22 (6.7) | 152 (94.4) | 70 (43.5) | 36 (22.4) | 4 (2.5)",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-grade3",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 3 adverse event",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 169,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 36,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Any adverse event | 323 (98.8) | 102 (31.2) | 169 (51.7) | 22 (6.7) | 152 (94.4) | 70 (43.5) | 36 (22.4) | 4 (2.5)",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-grade4",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 4 adverse event",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 22,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 4,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Any adverse event | 323 (98.8) | 102 (31.2) | 169 (51.7) | 22 (6.7) | 152 (94.4) | 70 (43.5) | 36 (22.4) | 4 (2.5)",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-diarrhoea",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent diarrhoea",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 269,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 52,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Diarrhea | 269 (82.3) | 99 (30.3) | 31 (9.5) | 0 | 52 (32.3) | 14 (8.7) | 2 (1.2) | 0",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-diarrhoea-g3",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 3 diarrhoea",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 31,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 2,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Diarrhea | 269 (82.3) | 99 (30.3) | 31 (9.5) | 0 | 52 (32.3) | 14 (8.7) | 2 (1.2) | 0",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-neutropenia",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent neutropenia",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 143,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 3,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Neutropenia | 143 (43.7) | 53 (16.2) | 72 (22.0) | 6 (1.8) | 3 (1.9) | 1 (0.6) | 1 (0.6) | 1 (0.6)",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-neutropenia-g3",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 3 neutropenia",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 72,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 1,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Neutropenia | 143 (43.7) | 53 (16.2) | 72 (22.0) | 6 (1.8) | 3 (1.9) | 1 (0.6) | 1 (0.6) | 1 (0.6)",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-neutropenia-g4",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 4 neutropenia",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 6,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 1,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Neutropenia | 143 (43.7) | 53 (16.2) | 72 (22.0) | 6 (1.8) | 3 (1.9) | 1 (0.6) | 1 (0.6) | 1 (0.6)",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-fatigue",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent fatigue",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 135,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 54,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Fatigue | 135 (41.3) | 59 (18.0) | 6 (1.8) | – | 54 (33.5) | 21 (13.0) | 0 | –",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-anaemia-g3",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 3 anaemia",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 23,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 2,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Anemia | 103 (31.5) | 49 (15.0) | 23 (7.0) | 0 | 13 (8.1) | 3 (1.9) | 2 (1.2) | 0",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-leukopenia-g3",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 3 leukopenia",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 27,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 0,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "Leukopenia | 72 (22.0) | 31 (9.5) | 27 (8.3) | 1 (0.3) | 4 (2.5) | 1 (0.6) | 0 | 1 (0.6)",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-alt-g3",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment-emergent grade 3 ALT increase",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 20,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 3,
+     "denominator": 161
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Table 2, Treatment-emergent adverse events",
+    "text": "ALT increased | 57 (17.4) | 16 (4.9) | 20 (6.1) | 1 (0.3) | 12 (7.5) | 3 (1.9) | 3 (1.9) | 0",
+    "tableHeader": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   },
+   "context": {
+    "location": "Table 2, treatment arms and grades",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)\nAll grades | Grade 2 | Grade 3 | Grade 4 | All Grades | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-m3-vte",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Venous thromboembolic events",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 20,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 1,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results",
+    "text": "In this study, there was an imbalance of venous thromboembolic events (VTEs) (abemaciclib arm, n = 20 [6.1%]; placebo arm, n = 1 [0.6%]). Of these, 4 were reported after the interim analysis (all non-serious grade 2 deep vein thromboses)."
+   },
+   "context": {
+    "location": "Table 2, treated population",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   }
+  },
+  {
+   "id": "p25-br-m3-reduce",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Dose reduction due to an adverse event",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 152,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 10,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results",
+    "text": "In the abemaciclib versus placebo arms, 152 (46.5%) patients versus 10 (6.2%) patients, respectively, had at least one dose reduction of abemaciclib/placebo due to an adverse event."
+   },
+   "context": {
+    "location": "Table 2, treated population",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   }
+  },
+  {
+   "id": "p25-br-m3-stop-any",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Discontinuation of any study drug due to an adverse event",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 82,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 7,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results",
+    "text": "A total of 82 (25.1%) patients in abemaciclib arm and 7 (4.3%) patients in placebo arm discontinued any study drug as the result of AE."
+   },
+   "context": {
+    "location": "Table 2, treated population",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   }
+  },
+  {
+   "id": "p25-br-m3-stop-all",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Discontinuation of all study treatment due to an adverse event",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 54,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 5,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results",
+    "text": "Discontinuation of all study treatment due to an adverse event occurred in 54 (16.5%) patients in the abemaciclib arm and 5 (3.1%) in the placebo arm (Supplementary table S1)."
+   },
+   "context": {
+    "location": "Table 2, treated population",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   }
+  },
+  {
+   "id": "p25-br-m3-deaths",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-m3-safety",
+   "population": "MONARCH 3, postmenopausal women starting systemic therapy for HR-positive, HER2-negative advanced breast cancer, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Death on treatment or within 30 days of discontinuation",
+   "assessment": "Safety follow-up",
+   "groups": [
+    {
+     "group": "Abemaciclib plus nonsteroidal aromatase inhibitor",
+     "numerator": 15,
+     "denominator": 327
+    },
+    {
+     "group": "Placebo plus nonsteroidal aromatase inhibitor",
+     "numerator": 3,
+     "denominator": 161
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6336880/",
+    "location": "Results",
+    "text": "In the abemaciclib and placebo arms, 15 deaths (4.6%) (11 due to adverse events) and 3 (1.9%) (2 due to adverse events), respectively, occurred either while patients were receiving therapy or within 30 days of treatment discontinuation."
+   },
+   "context": {
+    "location": "Table 2, treated population",
+    "text": "≥15% occurrence in abemaciclib arm, n (%) | Abemaciclib plus nonsteroidal AI (n = 327) | Placebo plus nonsteroidal AI (n = 161)"
+   }
+  }
+ ],
+ "41289548": [
+  {
+   "id": "p25-br-tqb-c1-pcr",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c1",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 15,
+     "denominator": 26,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 43.2,
+      "upper": 71.3
+     }
+    }
+   ],
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.04,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "externalComparator": {
+    "basis": "assumed-in-design",
+    "description": "Historical response rate with neoadjuvant chemotherapy plus trastuzumab and pertuzumab",
+    "value": 40,
+    "unit": "percent",
+    "authorsConclusion": "target-met"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The tpCR rates were 57.7% (15 of 26 [90% CI, 43.2 to 71.3]; P = .04) in cohort 1, 76.9% (20 of 26 [90% CI, 62.3 to 87.6]; P < .01) in cohort 2, 61.5% (16 of 26 [90% CI, 46.5 to 74.8]; P = .02) in cohort 3, and 69.2% (18 of 26 [90% CI, 54.6 to 81.3]; P < .01) in cohort 4 (Fig 2A). The lower limits of all 90% CIs exceeded 40%, demonstrating superior efficacy versus historical controls in each cohort."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-pcr-positive",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c1-positive",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 7,
+     "denominator": 13,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 32.4,
+      "upper": 74.1
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-positive disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c1"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-positive subgroup, the tpCR rates were 53.8% (7 of 13 [90% CI, 32.4 to 74.1]) in cohort 1, 58.3% (7 of 12 [90% CI, 35.0 to 79.4]) in cohort 2, 35.7% (5 of 14 [90% CI, 18.3 to 57.8]) in cohort 3, and 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-pcr-negative",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c1-negative",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 8,
+     "denominator": 13,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 38.7,
+      "upper": 80.7
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-negative disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c1"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-negative subgroup, the tpCR rates were 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 1, 92.9% (13 of 14 [90% CI, 77.3 to 99.1]) in cohort 2, 91.7% (11 of 12 [90% CI, 73.4 to 99.9]) in cohort 3, and 76.9% (10 of 13 [90% CI, 53.4 to 91.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-severe",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c1",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher treatment-related adverse events",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 6,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "All randomly allocated patients received at least one treatment cycle and were included in the safety analyses. Grade ≥3 treatment-related adverse events (TRAEs) occurred in 23.1% (6 of 26), 30.8% (8 of 26), 30.8% (8 of 26), and 26.9% (7 of 26) of patients in cohorts 1-4, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-neutrophils",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c1",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher decrease in neutrophil count related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "With respect to hematologic toxicity, neutrophil count decreased was the most common grade ≥3 TRAE, which occurred in 3.8% (1 of 26), 3.8% (1 of 26), 11.5% (3 of 26), and 11.5% (3 of 26) of patients in cohorts 1-4, respectively."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-alt",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c1",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher rise in ALT related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "For nonhematologic toxicity, one of the most common grade ≥3 TRAEs was ALT increased [3.8% (1 of 26) for cohort 1, 11.5% (3 of 26) for cohort 2, 11.5% (3 of 26) for cohort 3, and 0% (0 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-potassium",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c1",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher hypokalaemia related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 2,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Hypokalemia [7.7% (2 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 7.7% (2 of 26) for cohort 3, and 7.7% (2 of 26) for cohort 4] was another common grade ≥3 TRAE."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-reduction",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c1",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The proportions of patients who required dose reductions were 3.8% (1 of 26), 3.8% (1 of 26), 3.8% (1 of 26), and 19.2% (5 of 26) in cohorts 1-4, respectively (Table 3)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c1-vomiting",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c1",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction due to vomiting",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 0,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Vomiting was the most frequent reason for dose reduction [0% (0 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 3.8% (1 of 26) for cohort 3, and 11.5% (3 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-pcr",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c2",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 20,
+     "denominator": 26,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 62.3,
+      "upper": 87.6
+     }
+    }
+   ],
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "externalComparator": {
+    "basis": "assumed-in-design",
+    "description": "Historical response rate with neoadjuvant chemotherapy plus trastuzumab and pertuzumab",
+    "value": 40,
+    "unit": "percent",
+    "authorsConclusion": "target-met"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The tpCR rates were 57.7% (15 of 26 [90% CI, 43.2 to 71.3]; P = .04) in cohort 1, 76.9% (20 of 26 [90% CI, 62.3 to 87.6]; P < .01) in cohort 2, 61.5% (16 of 26 [90% CI, 46.5 to 74.8]; P = .02) in cohort 3, and 69.2% (18 of 26 [90% CI, 54.6 to 81.3]; P < .01) in cohort 4 (Fig 2A). The lower limits of all 90% CIs exceeded 40%, demonstrating superior efficacy versus historical controls in each cohort."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-pcr-positive",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c2-positive",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 7,
+     "denominator": 12,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 35,
+      "upper": 79.4
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-positive disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c2"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-positive subgroup, the tpCR rates were 53.8% (7 of 13 [90% CI, 32.4 to 74.1]) in cohort 1, 58.3% (7 of 12 [90% CI, 35.0 to 79.4]) in cohort 2, 35.7% (5 of 14 [90% CI, 18.3 to 57.8]) in cohort 3, and 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-pcr-negative",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c2-negative",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 13,
+     "denominator": 14,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 77.3,
+      "upper": 99.1
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-negative disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c2"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-negative subgroup, the tpCR rates were 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 1, 92.9% (13 of 14 [90% CI, 77.3 to 99.1]) in cohort 2, 91.7% (11 of 12 [90% CI, 73.4 to 99.9]) in cohort 3, and 76.9% (10 of 13 [90% CI, 53.4 to 91.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-severe",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c2",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher treatment-related adverse events",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 8,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "All randomly allocated patients received at least one treatment cycle and were included in the safety analyses. Grade ≥3 treatment-related adverse events (TRAEs) occurred in 23.1% (6 of 26), 30.8% (8 of 26), 30.8% (8 of 26), and 26.9% (7 of 26) of patients in cohorts 1-4, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-neutrophils",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c2",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher decrease in neutrophil count related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "With respect to hematologic toxicity, neutrophil count decreased was the most common grade ≥3 TRAE, which occurred in 3.8% (1 of 26), 3.8% (1 of 26), 11.5% (3 of 26), and 11.5% (3 of 26) of patients in cohorts 1-4, respectively."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-alt",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c2",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher rise in ALT related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "For nonhematologic toxicity, one of the most common grade ≥3 TRAEs was ALT increased [3.8% (1 of 26) for cohort 1, 11.5% (3 of 26) for cohort 2, 11.5% (3 of 26) for cohort 3, and 0% (0 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-potassium",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c2",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher hypokalaemia related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Hypokalemia [7.7% (2 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 7.7% (2 of 26) for cohort 3, and 7.7% (2 of 26) for cohort 4] was another common grade ≥3 TRAE."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-reduction",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c2",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The proportions of patients who required dose reductions were 3.8% (1 of 26), 3.8% (1 of 26), 3.8% (1 of 26), and 19.2% (5 of 26) in cohorts 1-4, respectively (Table 3)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c2-vomiting",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c2",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 6.0 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "6.0 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction due to vomiting",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 6.0 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Vomiting was the most frequent reason for dose reduction [0% (0 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 3.8% (1 of 26) for cohort 3, and 11.5% (3 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-pcr",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c3",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 16,
+     "denominator": 26,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 46.5,
+      "upper": 74.8
+     }
+    }
+   ],
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.02,
+    "relation": "equal",
+    "sidedness": "one-sided"
+   },
+   "externalComparator": {
+    "basis": "assumed-in-design",
+    "description": "Historical response rate with neoadjuvant chemotherapy plus trastuzumab and pertuzumab",
+    "value": 40,
+    "unit": "percent",
+    "authorsConclusion": "target-met"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The tpCR rates were 57.7% (15 of 26 [90% CI, 43.2 to 71.3]; P = .04) in cohort 1, 76.9% (20 of 26 [90% CI, 62.3 to 87.6]; P < .01) in cohort 2, 61.5% (16 of 26 [90% CI, 46.5 to 74.8]; P = .02) in cohort 3, and 69.2% (18 of 26 [90% CI, 54.6 to 81.3]; P < .01) in cohort 4 (Fig 2A). The lower limits of all 90% CIs exceeded 40%, demonstrating superior efficacy versus historical controls in each cohort."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-pcr-positive",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c3-positive",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 5,
+     "denominator": 14,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 18.3,
+      "upper": 57.8
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-positive disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c3"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-positive subgroup, the tpCR rates were 53.8% (7 of 13 [90% CI, 32.4 to 74.1]) in cohort 1, 58.3% (7 of 12 [90% CI, 35.0 to 79.4]) in cohort 2, 35.7% (5 of 14 [90% CI, 18.3 to 57.8]) in cohort 3, and 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-pcr-negative",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c3-negative",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 11,
+     "denominator": 12,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 73.4,
+      "upper": 99.9
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-negative disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c3"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-negative subgroup, the tpCR rates were 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 1, 92.9% (13 of 14 [90% CI, 77.3 to 99.1]) in cohort 2, 91.7% (11 of 12 [90% CI, 73.4 to 99.9]) in cohort 3, and 76.9% (10 of 13 [90% CI, 53.4 to 91.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-severe",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c3",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher treatment-related adverse events",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 8,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "All randomly allocated patients received at least one treatment cycle and were included in the safety analyses. Grade ≥3 treatment-related adverse events (TRAEs) occurred in 23.1% (6 of 26), 30.8% (8 of 26), 30.8% (8 of 26), and 26.9% (7 of 26) of patients in cohorts 1-4, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-neutrophils",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c3",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher decrease in neutrophil count related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "With respect to hematologic toxicity, neutrophil count decreased was the most common grade ≥3 TRAE, which occurred in 3.8% (1 of 26), 3.8% (1 of 26), 11.5% (3 of 26), and 11.5% (3 of 26) of patients in cohorts 1-4, respectively."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-alt",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c3",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher rise in ALT related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "For nonhematologic toxicity, one of the most common grade ≥3 TRAEs was ALT increased [3.8% (1 of 26) for cohort 1, 11.5% (3 of 26) for cohort 2, 11.5% (3 of 26) for cohort 3, and 0% (0 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-potassium",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c3",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher hypokalaemia related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 2,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Hypokalemia [7.7% (2 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 7.7% (2 of 26) for cohort 3, and 7.7% (2 of 26) for cohort 4] was another common grade ≥3 TRAE."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-reduction",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c3",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The proportions of patients who required dose reductions were 3.8% (1 of 26), 3.8% (1 of 26), 3.8% (1 of 26), and 19.2% (5 of 26) in cohorts 1-4, respectively (Table 3)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c3-vomiting",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c3",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned six cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for six cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction due to vomiting",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "six cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 1,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Vomiting was the most frequent reason for dose reduction [0% (0 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 3.8% (1 of 26) for cohort 3, and 11.5% (3 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-pcr",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c4",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 18,
+     "denominator": 26,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 54.6,
+      "upper": 81.3
+     }
+    }
+   ],
+   "analysis": "primary",
+   "hypothesisTest": {
+    "pValue": 0.01,
+    "relation": "less-than",
+    "sidedness": "one-sided"
+   },
+   "externalComparator": {
+    "basis": "assumed-in-design",
+    "description": "Historical response rate with neoadjuvant chemotherapy plus trastuzumab and pertuzumab",
+    "value": 40,
+    "unit": "percent",
+    "authorsConclusion": "target-met"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The tpCR rates were 57.7% (15 of 26 [90% CI, 43.2 to 71.3]; P = .04) in cohort 1, 76.9% (20 of 26 [90% CI, 62.3 to 87.6]; P < .01) in cohort 2, 61.5% (16 of 26 [90% CI, 46.5 to 74.8]; P = .02) in cohort 3, and 69.2% (18 of 26 [90% CI, 54.6 to 81.3]; P < .01) in cohort 4 (Fig 2A). The lower limits of all 90% CIs exceeded 40%, demonstrating superior efficacy versus historical controls in each cohort."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-pcr-positive",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c4-positive",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 8,
+     "denominator": 13,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 38.7,
+      "upper": 80.7
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-positive disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c4"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-positive subgroup, the tpCR rates were 53.8% (7 of 13 [90% CI, 32.4 to 74.1]) in cohort 1, 58.3% (7 of 12 [90% CI, 35.0 to 79.4]) in cohort 2, 35.7% (5 of 14 [90% CI, 18.3 to 57.8]) in cohort 3, and 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-pcr-negative",
+   "groupBasis": "single-group",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-tqb-c4-negative",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "endpointDefinition": "No residual invasive cancer in the breast and negative regional nodes (ypT0/is, ypN0)",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 10,
+     "denominator": 13,
+     "confidenceInterval": {
+      "levelPercent": 90,
+      "lower": 53.4,
+      "upper": 91.7
+     }
+    }
+   ],
+   "subgroup": {
+    "definition": "hormone receptor-negative disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-tqb-c4"
+   },
+   "analysis": "exploratory",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "In the HR-negative subgroup, the tpCR rates were 61.5% (8 of 13 [90% CI, 38.7 to 80.7]) in cohort 1, 92.9% (13 of 14 [90% CI, 77.3 to 99.1]) in cohort 2, 91.7% (11 of 12 [90% CI, 73.4 to 99.9]) in cohort 3, and 76.9% (10 of 13 [90% CI, 53.4 to 91.7]) in cohort 4 (Fig 2B)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-severe",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c4",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher treatment-related adverse events",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 7,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "All randomly allocated patients received at least one treatment cycle and were included in the safety analyses. Grade ≥3 treatment-related adverse events (TRAEs) occurred in 23.1% (6 of 26), 30.8% (8 of 26), 30.8% (8 of 26), and 26.9% (7 of 26) of patients in cohorts 1-4, respectively (Table 2)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-neutrophils",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c4",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher decrease in neutrophil count related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "With respect to hematologic toxicity, neutrophil count decreased was the most common grade ≥3 TRAE, which occurred in 3.8% (1 of 26), 3.8% (1 of 26), 11.5% (3 of 26), and 11.5% (3 of 26) of patients in cohorts 1-4, respectively."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-alt",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c4",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher rise in ALT related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 0,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "For nonhematologic toxicity, one of the most common grade ≥3 TRAEs was ALT increased [3.8% (1 of 26) for cohort 1, 11.5% (3 of 26) for cohort 2, 11.5% (3 of 26) for cohort 3, and 0% (0 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-potassium",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c4",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 or higher hypokalaemia related to treatment",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 2,
+     "denominator": 26
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Hypokalemia [7.7% (2 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 7.7% (2 of 26) for cohort 3, and 7.7% (2 of 26) for cohort 4] was another common grade ≥3 TRAE."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-reduction",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c4",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 5,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "The proportions of patients who required dose reductions were 3.8% (1 of 26), 3.8% (1 of 26), 3.8% (1 of 26), and 19.2% (5 of 26) in cohorts 1-4, respectively (Table 3)."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  },
+  {
+   "id": "p25-br-tqb-c4-vomiting",
+   "groupBasis": "single-group",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-tqb-c4",
+   "population": "TQB2102-II-01, patients with HER2-positive breast cancer assigned eight cycles of TQB2102 at 7.5 mg/kg before surgery",
+   "intervention": [
+    {
+     "agent": "TQB2102",
+     "dose": "7.5 mg/kg",
+     "schedule": "Every three weeks for eight cycles"
+    }
+   ],
+   "kind": "observed-proportion",
+   "endpoint": "dose reduction due to vomiting",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "eight cycles of TQB2102 at 7.5 mg/kg",
+     "numerator": 3,
+     "denominator": 26
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12736407/",
+    "location": "Results",
+    "text": "Vomiting was the most frequent reason for dose reduction [0% (0 of 26) for cohort 1, 3.8% (1 of 26) for cohort 2, 3.8% (1 of 26) for cohort 3, and 11.5% (3 of 26) for cohort 4]."
+   },
+   "context": {
+    "location": "Random assignment and masking",
+    "text": "Patients were randomly assigned (1:1) to receive 6.0 mg/kg TQB2102 once every 3 weeks for six (cohort 1) or eight cycles (cohort 2). After completion of enrollment in the 6.0 mg/kg cohort, patients were randomly assigned (1:1) to 7.5 mg/kg TQB2102 once every 3 weeks for six (cohort 3) or eight cycles (cohort 4)."
+   }
+  }
+ ],
+ "42690668": [
+  {
+   "id": "p25-br-kn-pcr",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-itt",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 164,
+     "denominator": 263,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 56.2,
+      "upper": 68.2
+     }
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 132,
+     "denominator": 258,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 44.9,
+      "upper": 57.4
+     }
+    }
+   ],
+   "analysis": "primary",
+   "reader": "central",
+   "difference": {
+    "percentagePoints": 11.4,
+    "confidenceInterval": {
+     "levelPercent": 95,
+     "lower": 3.2,
+     "upper": 19.6
+    }
+   },
+   "hypothesisTest": {
+    "pValue": 0.004,
+    "relation": "equal",
+    "test": "Stratified Cochran-Mantel-Haenszel"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "At the database cutoff on January 28, 2026, all 521 patients were evaluable for the primary analysis. Based on blinded independent review committee evaluation, tpCR was achieved in 164 patients (62.4% [95% CI, 56.2% to 68.2%]) in the investigational group and 132 patients (51.2% [95% CI, 44.9% to 57.4%]) in the control group (absolute difference, 11.4 [95% CI, 3.2 to 19.6] percentage points; P = .004) (eFigure in Supplement 2)."
+   },
+   "context": {
+    "location": "Results",
+    "text": "A total of 612 patients underwent screening, of whom 521 patients (median [IQR] age, 52.0 [23-79] years) were eligible and randomly assigned to the investigational group (263 patients) or the control group (258 patients)."
+   }
+  },
+  {
+   "id": "p25-br-kn-secondary",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-itt",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 168,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 132,
+     "denominator": 258
+    }
+   ],
+   "analysis": "secondary",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "The tpCR, breast pCR, and overall response rates were 168 patients (63.9%), 173 patients (65.8%), and 248 patients (94.3%) in the investigational group and 132 patients (51.2%), 143 patients (55.4%), and 238 patients (92.2%) in the control group, respectively."
+   },
+   "context": {
+    "location": "Results",
+    "text": "A total of 612 patients underwent screening, of whom 521 patients (median [IQR] age, 52.0 [23-79] years) were eligible and randomly assigned to the investigational group (263 patients) or the control group (258 patients)."
+   }
+  },
+  {
+   "id": "p25-br-kn-breast",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-itt",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China",
+   "kind": "observed-proportion",
+   "endpoint": "Breast pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 173,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 143,
+     "denominator": 258
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "The tpCR, breast pCR, and overall response rates were 168 patients (63.9%), 173 patients (65.8%), and 248 patients (94.3%) in the investigational group and 132 patients (51.2%), 143 patients (55.4%), and 238 patients (92.2%) in the control group, respectively."
+   },
+   "context": {
+    "location": "Results",
+    "text": "A total of 612 patients underwent screening, of whom 521 patients (median [IQR] age, 52.0 [23-79] years) were eligible and randomly assigned to the investigational group (263 patients) or the control group (258 patients)."
+   }
+  },
+  {
+   "id": "p25-br-kn-orr",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-itt",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China",
+   "kind": "observed-proportion",
+   "endpoint": "Overall response",
+   "assessment": "During neoadjuvant therapy",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 248,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 238,
+     "denominator": 258
+    }
+   ],
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "The tpCR, breast pCR, and overall response rates were 168 patients (63.9%), 173 patients (65.8%), and 248 patients (94.3%) in the investigational group and 132 patients (51.2%), 143 patients (55.4%), and 238 patients (92.2%) in the control group, respectively."
+   },
+   "context": {
+    "location": "Results",
+    "text": "A total of 612 patients underwent screening, of whom 521 patients (median [IQR] age, 52.0 [23-79] years) were eligible and randomly assigned to the investigational group (263 patients) or the control group (258 patients)."
+   }
+  },
+  {
+   "id": "p25-br-kn-pcr-cb",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-cb",
+   "subgroup": {
+    "definition": "planned carboplatin",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt",
+    "prespecified": true
+   },
+   "analysis": "exploratory",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, planned carboplatin",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 and carboplatin",
+     "numerator": 74,
+     "denominator": 111
+    },
+    {
+     "group": "Trastuzumab, pertuzumab, docetaxel and carboplatin",
+     "numerator": 61,
+     "denominator": 112
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "Among patients who received carboplatin, tpCR occurred in 74 patients (66.7%) in the investigational group, compared with 61 patients (54.5%) in the control group. Among patients who did not receive carboplatin, tpCR occurred in 90 patients (59.2%) in the investigational group and 71 patients (48.6%) in the control group."
+   },
+   "context": {
+    "location": "Table 1, carboplatin use",
+    "text": "Yes | 111 (42.2) | 112 (43.4) | 223 (42.8)"
+   }
+  },
+  {
+   "id": "p25-br-kn-severe-cb",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-cb",
+   "subgroup": {
+    "definition": "planned carboplatin",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt"
+   },
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, planned carboplatin",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 and carboplatin",
+     "numerator": 38,
+     "denominator": 111
+    },
+    {
+     "group": "Trastuzumab, pertuzumab, docetaxel and carboplatin",
+     "numerator": 34,
+     "denominator": 112
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "In the investigational group, grade 3 or 4 TRAEs occurred in 38 of 111 patients (34.2%) with carboplatin, most commonly neutropenia (14 patients [12.6%]), leukopenia (11 patients [9.9%]), and anemia (12 patients [10.8%]), and in 39 of 152 patients (25.7%) without carboplatin, most commonly neutropenia (16 patients [10.5%]), leukopenia (9 patients [5.9%]), and anemia (5 patients [3.3%]). The corresponding frequencies in the control group was 34 patients (30.4%) among those receiving carboplatin and 39 patients (26.7%) among those not receiving carboplatin."
+   },
+   "context": {
+    "location": "Table 1, carboplatin use",
+    "text": "Yes | 111 (42.2) | 112 (43.4) | 223 (42.8)"
+   }
+  },
+  {
+   "id": "p25-br-kn-pcr-nocb",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-nocb",
+   "subgroup": {
+    "definition": "no planned carboplatin",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt",
+    "prespecified": true
+   },
+   "analysis": "exploratory",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, no planned carboplatin",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801",
+     "numerator": 90,
+     "denominator": 152
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel",
+     "numerator": 71,
+     "denominator": 146
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "Among patients who received carboplatin, tpCR occurred in 74 patients (66.7%) in the investigational group, compared with 61 patients (54.5%) in the control group. Among patients who did not receive carboplatin, tpCR occurred in 90 patients (59.2%) in the investigational group and 71 patients (48.6%) in the control group."
+   },
+   "context": {
+    "location": "Table 1, carboplatin use",
+    "text": "No | 152 (57.8) | 146 (56.6) | 298 (57.2)"
+   }
+  },
+  {
+   "id": "p25-br-kn-severe-nocb",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-nocb",
+   "subgroup": {
+    "definition": "no planned carboplatin",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt"
+   },
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, no planned carboplatin",
+   "kind": "observed-proportion",
+   "endpoint": "Grade 3 or 4 treatment-related adverse events",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801",
+     "numerator": 39,
+     "denominator": 152
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel",
+     "numerator": 39,
+     "denominator": 146
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "In the investigational group, grade 3 or 4 TRAEs occurred in 38 of 111 patients (34.2%) with carboplatin, most commonly neutropenia (14 patients [12.6%]), leukopenia (11 patients [9.9%]), and anemia (12 patients [10.8%]), and in 39 of 152 patients (25.7%) without carboplatin, most commonly neutropenia (16 patients [10.5%]), leukopenia (9 patients [5.9%]), and anemia (5 patients [3.3%]). The corresponding frequencies in the control group was 34 patients (30.4%) among those receiving carboplatin and 39 patients (26.7%) among those not receiving carboplatin."
+   },
+   "context": {
+    "location": "Table 1, carboplatin use",
+    "text": "No | 152 (57.8) | 146 (56.6) | 298 (57.2)"
+   }
+  },
+  {
+   "id": "p25-br-kn-pcr-pos",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-pos",
+   "subgroup": {
+    "definition": "hormone receptor-positive disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt",
+    "prespecified": true
+   },
+   "analysis": "exploratory",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, hormone receptor-positive disease",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 77,
+     "denominator": 149
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 63,
+     "denominator": 142
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "The tpCR rates in the investigational group and the control group were 77 patients (51.7%) and 63 patients (44.4%), respectively, among patients with HR-positive disease; 87 patients (76.3%) and 69 patients (59.5%), respectively, among those with HR-negative disease; 111 patients (63.8%) and 87 patients (51.8%), respectively, among those with early-stage disease; and 53 patients (59.6%) and 45 patients (50.0%), respectively, among those with locally advanced disease."
+   },
+   "context": {
+    "location": "Table 1, hormone receptor status",
+    "text": "Positive (ER-positive or PR-positive) | 149 (56.7) | 142 (55.0) | 291 (55.9)"
+   }
+  },
+  {
+   "id": "p25-br-kn-pcr-neg",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-neg",
+   "subgroup": {
+    "definition": "hormone receptor-negative disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt",
+    "prespecified": true
+   },
+   "analysis": "exploratory",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, hormone receptor-negative disease",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 87,
+     "denominator": 114
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 69,
+     "denominator": 116
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "The tpCR rates in the investigational group and the control group were 77 patients (51.7%) and 63 patients (44.4%), respectively, among patients with HR-positive disease; 87 patients (76.3%) and 69 patients (59.5%), respectively, among those with HR-negative disease; 111 patients (63.8%) and 87 patients (51.8%), respectively, among those with early-stage disease; and 53 patients (59.6%) and 45 patients (50.0%), respectively, among those with locally advanced disease."
+   },
+   "context": {
+    "location": "Table 1, hormone receptor status",
+    "text": "Negative (ER-negative and PR-negative) | 114 (43.3) | 116 (45.0) | 230 (44.1)"
+   }
+  },
+  {
+   "id": "p25-br-kn-pcr-early",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-early",
+   "subgroup": {
+    "definition": "early-stage disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt",
+    "prespecified": true
+   },
+   "analysis": "exploratory",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, early-stage disease",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 111,
+     "denominator": 174
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 87,
+     "denominator": 168
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "The tpCR rates in the investigational group and the control group were 77 patients (51.7%) and 63 patients (44.4%), respectively, among patients with HR-positive disease; 87 patients (76.3%) and 69 patients (59.5%), respectively, among those with HR-negative disease; 111 patients (63.8%) and 87 patients (51.8%), respectively, among those with early-stage disease; and 53 patients (59.6%) and 45 patients (50.0%), respectively, among those with locally advanced disease."
+   },
+   "context": {
+    "location": "Table 1, disease status",
+    "text": "Early stage | 174 (66.2) | 168 (65.1) | 342 (65.6)"
+   }
+  },
+  {
+   "id": "p25-br-kn-pcr-local",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "intention-to-treat",
+   "endpointType": "surrogate",
+   "cohort": "p25-br-kn-local",
+   "subgroup": {
+    "definition": "locally advanced disease",
+    "basis": "measured-characteristic",
+    "formedAt": "before-randomization",
+    "containedIn": "p25-br-kn-itt",
+    "prespecified": true
+   },
+   "analysis": "exploratory",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, locally advanced disease",
+   "endpointDefinition": "ypT0/is ypN0",
+   "missingData": "Patients without surgery counted as nonresponders",
+   "kind": "observed-proportion",
+   "endpoint": "Total pathologic complete response",
+   "assessment": "At surgery",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 53,
+     "denominator": 89
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 45,
+     "denominator": 90
+    }
+   ],
+   "reader": "central",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "The tpCR rates in the investigational group and the control group were 77 patients (51.7%) and 63 patients (44.4%), respectively, among patients with HR-positive disease; 87 patients (76.3%) and 69 patients (59.5%), respectively, among those with HR-negative disease; 111 patients (63.8%) and 87 patients (51.8%), respectively, among those with early-stage disease; and 53 patients (59.6%) and 45 patients (50.0%), respectively, among those with locally advanced disease."
+   },
+   "context": {
+    "location": "Table 1, disease status",
+    "text": "Locally advanced | 89 (33.8) | 90 (34.9) | 179 (34.4)"
+   }
+  },
+  {
+   "id": "p25-br-kn-leukopenia",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 treatment-related leukopenia",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 16,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 18,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Leukopenia | 25 (9.5) | 37 (14.1) | 16 (6.1) | 4 (1.5) | 27 (10.5) | 33 (12.8) | 18 (7.0) | 4 (1.6)",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-leukopenia-g4",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 4 treatment-related leukopenia",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 4,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 4,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Leukopenia | 25 (9.5) | 37 (14.1) | 16 (6.1) | 4 (1.5) | 27 (10.5) | 33 (12.8) | 18 (7.0) | 4 (1.6)",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-neutropenia",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 treatment-related neutropenia",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 20,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 15,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Neutropenia | 16 (6.1) | 24 (9.1) | 20 (7.6) | 10 (3.8) | 23 (8.9) | 30 (11.6) | 15 (5.8) | 13 (5.0)",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   },
+   "sourceConflict": {
+    "text": "For hematological toxic effects, the incidence of grade 3 neutropenia was 30 patients (11.4%) in the investigational group (14 patients [12.6%] receiving carboplatin and 16 patients [10.5%] not receiving without carboplatin) and 28 patients (10.9%) in the control group (15 patients [13.4%] receiving carboplatin and 13 patients [8.9%] not receiving carboplatin).",
+    "location": "Results, safety",
+    "note": "The prose labels larger counts as grade 3. The structured result uses the separate grade columns in the table."
+   }
+  },
+  {
+   "id": "p25-br-kn-neutropenia-g4",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 4 treatment-related neutropenia",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 10,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 13,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Neutropenia | 16 (6.1) | 24 (9.1) | 20 (7.6) | 10 (3.8) | 23 (8.9) | 30 (11.6) | 15 (5.8) | 13 (5.0)",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-platelets",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 treatment-related thrombocytopenia",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 6,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 2,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Thrombocytopenia | 44 (16.7) | 17 (6.5) | 6 (2.3) | 2 (0.8) | 40 (15.5) | 21 (8.1) | 2 (0.8) | 0",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-anaemia",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 treatment-related anaemia",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 17,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 13,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Anemia | 78 (29.7) | 103 (39.2) | 17 (6.5) | 0 | 85 (32.9) | 72 (27.9) | 13 (5.0) | 0",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-diarrhoea",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 treatment-related diarrhoea",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 8,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 7,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Diarrhea | 72 (27.4) | 63 (24.0) | 8 (3.0) | 0 | 61 (23.6) | 49 (19.0) | 7 (2.7) | 0",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-alt",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 treatment-related ALT elevation",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 2,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 5,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Alanine aminotransferase increased | 87 (33.1) | 13 (4.9) | 2 (0.8) | 0 | 88 (34.1) | 13 (5.0) | 5 (1.9) | 0",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-potassium",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "grade 3 treatment-related hypokalaemia",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 4,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 3,
+     "denominator": 258
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Table 2, Treatment-Related Adverse Events Occurring in at Least 10% of Patients",
+    "text": "Hypokalemia | 21 (8.0) | 8 (3.0) | 4 (1.5) | 2 (0.8) | 19 (7.4) | 8 (3.1) | 3 (1.2) | 3 (1.2)",
+    "tableHeader": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   },
+   "context": {
+    "location": "Table 2, treated population and grades",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)\nGrade 1 | Grade 2 | Grade 3 | Grade 4 | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+   }
+  },
+  {
+   "id": "p25-br-kn-stop",
+   "groupBasis": "assigned-treatment",
+   "analysisSet": "safety",
+   "endpointType": "safety",
+   "cohort": "p25-br-kn-safety",
+   "population": "Anbenitamab and HB1801 trial, early or locally advanced HER2-positive breast cancer in China, treated population",
+   "kind": "observed-proportion",
+   "endpoint": "Treatment discontinuation",
+   "assessment": "Neoadjuvant phase",
+   "groups": [
+    {
+     "group": "Anbenitamab plus HB1801 with or without carboplatin",
+     "numerator": 13,
+     "denominator": 263
+    },
+    {
+     "group": "Trastuzumab, pertuzumab and docetaxel with or without carboplatin",
+     "numerator": 9,
+     "denominator": 258
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13543038/",
+    "location": "Results",
+    "text": "Treatment discontinuation occurred in 13 patients (4.9%) in the investigational group (10 patients [9.0%] receiving carboplatin and 3 patients [2.0%] not receiving carboplatin) and in 9 patients (3.5%) in the control group (8 patients [7.1%] receiving carboplatin and 1 patients [0.7%] not receiving carboplatin) (eTable 4 in Supplement 2)."
+   },
+   "context": {
+    "location": "Table 2, safety population",
+    "text": "Anbenitamab + HB1801 ± Cb (n = 263) | THP ± Cb (n = 258)"
+   }
+  }
+ ]
+}

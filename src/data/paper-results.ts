@@ -116,6 +116,7 @@ import wave26BreastResults from "./paper-results-fulltext-wave26-breast-2026-12.
 import pool01BreastResults from "./paper-results-fulltext-pool01-breast-2026-12.json";
 import pool09BreastResults from "./paper-results-fulltext-pool09-breast-2026-12.json";
 import pool17BreastResults from "./paper-results-fulltext-pool17-breast-2026-12.json";
+import pool25BreastResults from "./paper-results-fulltext-pool25-breast-2026-12.json";
 import wave26ThoracicGynaeResults from "./paper-results-fulltext-wave26-thoracic-gynae-2026-12.json";
 import hemeLymphoidFullText from "./paper-results-fulltext-heme-lymphoid-2026-12.json";
 import pool02ThoracicGynaeResults from "./paper-results-fulltext-pool02-thoracic-gynae-2026-12.json";
@@ -156,6 +157,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   pool10GiResults,
   pool17BreastResults,
   pool18GiResults,
+  pool25BreastResults,
   pool05HemeResults,
   pool06CnsRare,
   pool08HemeResults,

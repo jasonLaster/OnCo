@@ -1,0 +1,3789 @@
+{
+  "22661320": [
+    {
+      "id": "p96-hist-k27",
+      "cohort": "p96-hist",
+      "endpoint": "Histone mutation in tumour tissue",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Biopsy or autopsy",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 30,
+          "denominator": 42
+        }
+      ],
+      "analysisUnit": "specimens",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "We identified the recurrent mutation in Histone H3.3 leading to K27M amino acid substitution in 30/42 (71 %) DIPGs (Table 1)."
+      }
+    },
+    {
+      "id": "p96-hist-hist1",
+      "cohort": "p96-hist",
+      "endpoint": "HIST1H3B mutation",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Molecular testing",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 0,
+          "denominator": 29
+        }
+      ],
+      "analysisUnit": "specimens",
+      "subgroup": {
+        "definition": "Tumours tested for HIST1H3B",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "No HIST1H3B (0/29, including 12 of the H3.3 wild-type patients tested for this mutation), IDH1 (0/23) or IDH2 (0/20) mutations were identified in our sample set."
+      }
+    },
+    {
+      "id": "p96-hist-idhone",
+      "cohort": "p96-hist",
+      "endpoint": "IDH1 mutation",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Molecular testing",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 0,
+          "denominator": 23
+        }
+      ],
+      "analysisUnit": "specimens",
+      "subgroup": {
+        "definition": "Tumours tested for IDH1",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "No HIST1H3B (0/29, including 12 of the H3.3 wild-type patients tested for this mutation), IDH1 (0/23) or IDH2 (0/20) mutations were identified in our sample set."
+      }
+    },
+    {
+      "id": "p96-hist-idhtwo",
+      "cohort": "p96-hist",
+      "endpoint": "IDH2 mutation",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Molecular testing",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 0,
+          "denominator": 20
+        }
+      ],
+      "analysisUnit": "specimens",
+      "subgroup": {
+        "definition": "Tumours tested for IDH2",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "No HIST1H3B (0/29, including 12 of the H3.3 wild-type patients tested for this mutation), IDH1 (0/23) or IDH2 (0/20) mutations were identified in our sample set."
+      }
+    },
+    {
+      "id": "p96-hist-location",
+      "cohort": "p96-hist-both",
+      "endpoint": "Histone mutation by tumour location",
+      "endpointType": "biomarker",
+      "population": "Paediatric pontine gliomas and supratentorial glioblastomas in the histone study",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "specimens",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Pontine",
+          "percent": 71
+        },
+        {
+          "group": "Supratentorial",
+          "percent": 14
+        }
+      ],
+      "assessment": "Tumour testing",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "test": "Fisher’s exact",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "The K27M-H3.3 mutation was more prevalent in DIPGs (71 %) compared to supratentorial GBMs (14 %) (Fig. 2a, p < 0.0001)."
+      }
+    },
+    {
+      "id": "p96-hist-atrx",
+      "cohort": "p96-hist",
+      "endpoint": "ATRX mutation or loss of staining",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "analysisUnit": "specimens",
+      "kind": "observed-proportion",
+      "assessment": "Tumour testing",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 2,
+          "denominator": 22
+        }
+      ],
+      "subgroup": {
+        "definition": "ATRX assessed",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "In the current study, using sequencing and/or immunohistochemical analysis, we identified 2/22 DIPG samples with ATRX mutation or loss of immunostaining (suggestive of an underlying mutation) (Table 1). Both cases with ATRX mutation also harbored the K27M-H3.3 mutation."
+      }
+    },
+    {
+      "id": "p96-hist-atrx-pons",
+      "cohort": "p96-hist",
+      "endpoint": "Age by ATRX status in the pontine series",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "measured-characteristic",
+      "kind": "continuous-summary",
+      "measure": "Age",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "ATRX mutant",
+          "summary": {
+            "statistic": "mean",
+            "value": 11.82
+          }
+        },
+        {
+          "group": "ATRX wild type",
+          "summary": {
+            "statistic": "mean",
+            "value": 5.2
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "test": "Unpaired two-tailed Student’s t test",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "In DIPGs, ATRX mutations tended to be found in older children [mean age 11.82 (±1.18) vs. 5.20 (±0.81) years, p = 0.02 for ATRX mutant versus wild-type DIPGs; Fig. 2b]. The same age-associated distribution of ATRX mutation was identified across the entire GBM cohort including both DIPGs and supratentorial GBM [mean age 16.91 (±2.11) vs. 8.00 (±0.69) years, p < 0.0001 for ATRX mutant versus wild-type cases; Fig. 2c)."
+      }
+    },
+    {
+      "id": "p96-hist-atrx-combined",
+      "cohort": "p96-hist-both",
+      "endpoint": "Age by ATRX status in the combined series",
+      "endpointType": "biomarker",
+      "population": "Paediatric pontine gliomas and supratentorial glioblastomas in the histone study",
+      "groupBasis": "measured-characteristic",
+      "kind": "continuous-summary",
+      "measure": "Age",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "ATRX mutant",
+          "summary": {
+            "statistic": "mean",
+            "value": 16.91
+          }
+        },
+        {
+          "group": "ATRX wild type",
+          "summary": {
+            "statistic": "mean",
+            "value": 8
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "test": "Unpaired two-tailed Student’s t test",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "In DIPGs, ATRX mutations tended to be found in older children [mean age 11.82 (±1.18) vs. 5.20 (±0.81) years, p = 0.02 for ATRX mutant versus wild-type DIPGs; Fig. 2b]. The same age-associated distribution of ATRX mutation was identified across the entire GBM cohort including both DIPGs and supratentorial GBM [mean age 16.91 (±2.11) vs. 8.00 (±0.69) years, p < 0.0001 for ATRX mutant versus wild-type cases; Fig. 2c)."
+      }
+    },
+    {
+      "id": "p96-hist-tp",
+      "cohort": "p96-hist",
+      "endpoint": "TP53 mutation",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "analysisUnit": "specimens",
+      "kind": "observed-proportion",
+      "assessment": "Tumour testing",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 17,
+          "denominator": 22
+        }
+      ],
+      "subgroup": {
+        "definition": "TP53 tested",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "As previously described, a significant number of DIPG samples carried mutations in TP53, (17/22, 77 %). Fourteen of these samples carrying TP53 mutations were also mutant for K27M-H3.3 (Table 1). However, even though there was overlap between K27M-H3.3 and TP53 mutations in DIPGs, there was no significant difference in the frequency of TP53 mutations between the K27M-H3.3 mutated and wild-type groups (78 and 75 %, respectively)."
+      }
+    },
+    {
+      "id": "p96-hist-tp-both",
+      "cohort": "p96-hist",
+      "endpoint": "Histone mutation among TP53-mutant tumours",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "analysisUnit": "specimens",
+      "kind": "observed-proportion",
+      "assessment": "Tumour testing",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 14,
+          "denominator": 17
+        }
+      ],
+      "subgroup": {
+        "definition": "TP53 mutation detected",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "As previously described, a significant number of DIPG samples carried mutations in TP53, (17/22, 77 %). Fourteen of these samples carrying TP53 mutations were also mutant for K27M-H3.3 (Table 1). However, even though there was overlap between K27M-H3.3 and TP53 mutations in DIPGs, there was no significant difference in the frequency of TP53 mutations between the K27M-H3.3 mutated and wild-type groups (78 and 75 %, respectively)."
+      }
+    },
+    {
+      "id": "p96-hist-tp-hist",
+      "cohort": "p96-hist",
+      "endpoint": "TP53 mutation by histone status",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "measured-characteristic",
+      "analysisUnit": "specimens",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "K27M mutant",
+          "percent": 78
+        },
+        {
+          "group": "Wild type",
+          "percent": 75
+        }
+      ],
+      "assessment": "Tumour testing",
+      "statedSignificance": "not-significant",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "As previously described, a significant number of DIPG samples carried mutations in TP53, (17/22, 77 %). Fourteen of these samples carrying TP53 mutations were also mutant for K27M-H3.3 (Table 1). However, even though there was overlap between K27M-H3.3 and TP53 mutations in DIPGs, there was no significant difference in the frequency of TP53 mutations between the K27M-H3.3 mutated and wild-type groups (78 and 75 %, respectively)."
+      }
+    },
+    {
+      "id": "p96-hist-pdgfra",
+      "cohort": "p96-hist",
+      "endpoint": "PDGFRA gain or amplification in histone-mutant tumours",
+      "endpointType": "biomarker",
+      "population": "Children with radiologically or pathologically defined pontine glioma in the histone study",
+      "groupBasis": "single-group",
+      "analysisUnit": "specimens",
+      "kind": "observed-proportion",
+      "assessment": "Copy number analysis",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 6,
+          "denominator": 15
+        }
+      ],
+      "subgroup": {
+        "definition": "Histone-mutant tumours with copy number data",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "Interestingly, PDGFRA gains/amplifications were found in 40 % (6/15; 1 pre-treatment, 5 post-treatment) of patients in the H3.3 mutant group, while no gains/amplifications of PDGFRA were detected in the H3.3 wild-type group."
+      }
+    },
+    {
+      "id": "p96-hist-median",
+      "cohort": "p96-hist-os",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "not-stated",
+      "unit": "years",
+      "groups": [
+        {
+          "group": "Pontine glioma",
+          "median": 0.83
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Methods",
+        "text": "The mean age of diagnosis was 7.12 years (range 0–17 years) with a median survival of 0.83 years (Fig. 1a)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "H3.3 mutational status and survival data were available for 39 DIPG patients, 27 of whom (69 %) carried the K27M-H3.3 mutation."
+      }
+    },
+    {
+      "id": "p96-hist-known",
+      "cohort": "p96-hist-os",
+      "endpoint": "Histone mutation among children with survival data",
+      "endpointType": "biomarker",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Survival analysis",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 27,
+          "denominator": 39
+        }
+      ],
+      "subgroup": {
+        "definition": "Survival data available",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "H3.3 mutational status and survival data were available for 39 DIPG patients, 27 of whom (69 %) carried the K27M-H3.3 mutation."
+      }
+    },
+    {
+      "id": "p96-hist-means",
+      "cohort": "p96-hist-os",
+      "endpoint": "Mean overall survival by histone status",
+      "endpointType": "clinical",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "measured-characteristic",
+      "kind": "continuous-summary",
+      "measure": "Overall survival",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "K27M mutant",
+          "summary": {
+            "statistic": "mean",
+            "value": 0.73
+          }
+        },
+        {
+          "group": "Wild type",
+          "summary": {
+            "statistic": "mean",
+            "value": 4.59
+          }
+        }
+      ],
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0008,
+        "test": "Unpaired two-tailed Student’s t test",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "The mean overall survival for patients with K27M-H3.3 mutated tumors was 0.73 years (±0.48) versus 4.59 years (±5.55) (p = 0.0008) for patients with wild-type tumors."
+      },
+      "context": {
+        "location": "Results",
+        "text": "H3.3 mutational status and survival data were available for 39 DIPG patients, 27 of whom (69 %) carried the K27M-H3.3 mutation."
+      }
+    },
+    {
+      "id": "p96-hist-km",
+      "cohort": "p96-hist-os",
+      "endpoint": "Overall survival by histone status, unstratified",
+      "endpointType": "clinical",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "K27M mutant",
+        "Wild type"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0027,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "direction": "Shorter with K27M",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "Kaplan–Meier survival analysis revealed significantly worse overall survival of DIPG patients carrying the K27M-H3.3 mutation (Log-rank p = 0.0027 vs. wild-type patients) (Fig. 1b). Similarly, when patients were stratified by underlying histologic diagnosis (anaplastic astrocytoma versus GBM), Kaplan–Meier survival analysis also demonstrated significantly worse overall survival of DIPG patients carrying the K27M-H3.3 mutation (Log-rank p = 0.013 vs. wild-type patients). All of the long-term survivors were included in the H3.3 wild-type group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "H3.3 mutational status and survival data were available for 39 DIPG patients, 27 of whom (69 %) carried the K27M-H3.3 mutation."
+      }
+    },
+    {
+      "id": "p96-hist-strata",
+      "cohort": "p96-hist-os",
+      "endpoint": "Overall survival by histone status, histology-stratified",
+      "endpointType": "clinical",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "K27M mutant",
+        "Wild type"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.013,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "direction": "Shorter with K27M",
+      "timeOrigin": "not-stated",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "Kaplan–Meier survival analysis revealed significantly worse overall survival of DIPG patients carrying the K27M-H3.3 mutation (Log-rank p = 0.0027 vs. wild-type patients) (Fig. 1b). Similarly, when patients were stratified by underlying histologic diagnosis (anaplastic astrocytoma versus GBM), Kaplan–Meier survival analysis also demonstrated significantly worse overall survival of DIPG patients carrying the K27M-H3.3 mutation (Log-rank p = 0.013 vs. wild-type patients). All of the long-term survivors were included in the H3.3 wild-type group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "H3.3 mutational status and survival data were available for 39 DIPG patients, 27 of whom (69 %) carried the K27M-H3.3 mutation."
+      }
+    },
+    {
+      "id": "p96-hist-age",
+      "cohort": "p96-hist-os",
+      "endpoint": "Age at diagnosis by histone status",
+      "endpointType": "biomarker",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "measured-characteristic",
+      "kind": "continuous-summary",
+      "measure": "Age at diagnosis",
+      "measureUnit": "years",
+      "groups": [
+        {
+          "group": "K27M mutant",
+          "summary": {
+            "statistic": "mean",
+            "value": 8.13
+          }
+        },
+        {
+          "group": "Wild type",
+          "summary": {
+            "statistic": "mean",
+            "value": 4.57
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "test": "Unpaired two-tailed Student’s t test",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Results",
+        "text": "The mean age of diagnosis of patients with K27M-H3.3 mutations was 8.13 (±3.75) years versus 4.57 (±4.07) years for the wild-type patients (p = 0.010)."
+      }
+    },
+    {
+      "id": "p96-hist-cox-mutant",
+      "cohort": "p96-hist-os",
+      "endpoint": "Adjusted overall survival association with K27-H3.3",
+      "endpointType": "clinical",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "K27M mutant",
+      "referenceGroup": "Wild type",
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age at diagnosis",
+          "Histology",
+          "H3.3 mutation status"
+        ]
+      },
+      "estimate": 4.277,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.264,
+        "upper": 14.472
+      },
+      "hypothesisTest": {
+        "pValue": 0.019,
+        "test": "Wald",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Table 2",
+        "text": "K27-H3.3 | 4.277 | 0.019 | 1.264 | 14.472",
+        "tableHeader": "Variable | HR | p value | Lower 95 % CI | Upper 95 % CI"
+      },
+      "context": {
+        "location": "Table 2, headings",
+        "text": "Variable | HR | p value | Lower 95 % CI | Upper 95 % CI"
+      },
+      "endpointDefinition": "Cox regression with age, histological diagnosis and mutation status. The publication does not state the survival time origin."
+    },
+    {
+      "id": "p96-hist-cox-histology",
+      "cohort": "p96-hist-os",
+      "endpoint": "Adjusted overall survival association with Histology",
+      "endpointType": "clinical",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Histology",
+      "referenceGroup": "not-stated",
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age at diagnosis",
+          "Histology",
+          "H3.3 mutation status"
+        ]
+      },
+      "estimate": 1.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.636,
+        "upper": 5.862
+      },
+      "hypothesisTest": {
+        "pValue": 0.246,
+        "test": "Wald",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Table 2",
+        "text": "Histology | 1.93 | 0.246 | 0.636 | 5.862",
+        "tableHeader": "Variable | HR | p value | Lower 95 % CI | Upper 95 % CI"
+      },
+      "context": {
+        "location": "Table 2, headings",
+        "text": "Variable | HR | p value | Lower 95 % CI | Upper 95 % CI"
+      },
+      "endpointDefinition": "Cox regression with age, histological diagnosis and mutation status. The publication does not state the survival time origin."
+    },
+    {
+      "id": "p96-hist-cox-age",
+      "cohort": "p96-hist-os",
+      "endpoint": "Adjusted overall survival association with Age Dx",
+      "endpointType": "clinical",
+      "population": "Children with pontine glioma and both histone status and survival data",
+      "groupBasis": "measured-characteristic",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "perUnit": "Year of age at diagnosis",
+      "timeOrigin": "not-stated",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "Age at diagnosis",
+          "Histology",
+          "H3.3 mutation status"
+        ]
+      },
+      "estimate": 0.96,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.823,
+        "upper": 1.121
+      },
+      "hypothesisTest": {
+        "pValue": 0.608,
+        "test": "Wald",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3422615/",
+        "location": "Table 2",
+        "text": "Age Dx | 0.96 | 0.608 | 0.823 | 1.121",
+        "tableHeader": "Variable | HR | p value | Lower 95 % CI | Upper 95 % CI"
+      },
+      "context": {
+        "location": "Table 2, headings",
+        "text": "Variable | HR | p value | Lower 95 % CI | Upper 95 % CI"
+      },
+      "endpointDefinition": "Cox regression with age, histological diagnosis and mutation status. The publication does not state the survival time origin."
+    }
+  ],
+  "29755954": [
+    {
+      "id": "p96-dc-progression",
+      "cohort": "p96-dc-screen",
+      "endpoint": "Exclusion for progression after radiation",
+      "endpointType": "clinical",
+      "population": "Children screened after radiotherapy for newly diagnosed pontine glioma",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "End of radiotherapy",
+      "groups": [
+        {
+          "group": "Screened",
+          "numerator": 11,
+          "denominator": 20
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "To date, 20 patients were evaluated for eligibility for the trial. Eleven patients were not eligible. All of them were not eligible due to local or metastatic tumor progression at the end of RT. Nine patients between 4 and 10 years of age were enrolled in the trial. Demographic, clinical, and tumor tissue data are summarized in Table 1."
+      }
+    },
+    {
+      "id": "p96-dc-production",
+      "cohort": "p96-dc",
+      "endpoint": "Dendritic cell vaccine production",
+      "endpointType": "clinical",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Vaccine preparation",
+      "groups": [
+        {
+          "group": "Enrolled",
+          "numerator": 9,
+          "denominator": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "Autologous dendritic cell vaccines were fabricated with no complications in all nine patients included in the study."
+      }
+    },
+    {
+      "id": "p96-dc-doses",
+      "cohort": "p96-dc",
+      "endpoint": "Induction doses administered",
+      "endpointType": "clinical",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Induction doses",
+          "events": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "In the absence of new clinical symptoms, patients received five outpatient ADCVs doses during this phase (AEMPS PEI 15-215). Forty-four dosages of ADCVs were administered. One patient did not receive the fifth dose of the induction phase due to tumor progression."
+      }
+    },
+    {
+      "id": "p96-dc-withdrawal",
+      "cohort": "p96-dc",
+      "endpoint": "Final induction dose omitted for progression",
+      "endpointType": "safety",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Induction",
+      "groups": [
+        {
+          "group": "Vaccinated children",
+          "numerator": 1,
+          "denominator": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "In the absence of new clinical symptoms, patients received five outpatient ADCVs doses during this phase (AEMPS PEI 15-215). Forty-four dosages of ADCVs were administered. One patient did not receive the fifth dose of the induction phase due to tumor progression."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Nine patients between 4 and 10 years of age were enrolled in the trial."
+      }
+    },
+    {
+      "id": "p96-dc-maintenance",
+      "cohort": "p96-dc",
+      "endpoint": "Patients receiving tumour lysate boosts",
+      "endpointType": "clinical",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Children receiving boosts",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "Up to the date of this report, four dosages of ATCL have been administered to three patients and three patients are still on trial within the maintenance phase (Figure 2)."
+      }
+    },
+    {
+      "id": "p96-dc-boosts",
+      "cohort": "p96-dc",
+      "endpoint": "Maintenance doses administered",
+      "endpointType": "clinical",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Maintenance doses",
+          "events": 4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "Up to the date of this report, four dosages of ATCL have been administered to three patients and three patients are still on trial within the maintenance phase (Figure 2)."
+      }
+    },
+    {
+      "id": "p96-dc-ongoing",
+      "cohort": "p96-dc",
+      "endpoint": "Still receiving maintenance",
+      "endpointType": "clinical",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Maintenance phase",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "Up to the date of this report, four dosages of ATCL have been administered to three patients and three patients are still on trial within the maintenance phase (Figure 2)."
+      }
+    },
+    {
+      "id": "p96-dc-bleed",
+      "cohort": "p96-dc",
+      "endpoint": "Induction doses delayed after intratumoral haemorrhage",
+      "endpointType": "safety",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Delayed induction dose number",
+      "measureUnit": "dose number",
+      "groups": [
+        {
+          "group": "First delay",
+          "summary": {
+            "statistic": "observed",
+            "value": 3
+          }
+        },
+        {
+          "group": "Second delay",
+          "summary": {
+            "statistic": "observed",
+            "value": 4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "Patient DIPG-DC006 developed an intratumoral hemorrhage after the second dose of the induction phase. Neurologic deterioration prompted delayed administration of doses 3 and 4."
+      },
+      "endpointDefinition": "Numbers of the two induction doses delayed by neurological deterioration. The authors did not grade the bleed."
+    },
+    {
+      "id": "p96-dc-bone",
+      "cohort": "p96-dc",
+      "endpoint": "Osteomyelitis, maximum CTCAE grade 3",
+      "endpointType": "safety",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Maximum adverse event grade",
+      "measureUnit": "CTCAE grade",
+      "groups": [
+        {
+          "group": "Child with osteomyelitis",
+          "summary": {
+            "statistic": "observed",
+            "value": 3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 2, DIPG_DC010",
+        "text": "Osteomielitis | 3",
+        "tableHeader": "AE | CTCAE grade (max. grade)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Patient DIPG-DC010 developed recurrent biopsy-tract infections: the first episode was recorded prior to the initiation of IT. When enrolled in the study, infection was under control. Thereafter, we do not think the infection is related to the ADCVs."
+      }
+    },
+    {
+      "id": "p96-dc-blood",
+      "cohort": "p96-dc",
+      "endpoint": "Blood T cell recognition of tumour lysate",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During vaccination",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 8,
+          "denominator": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Results",
+        "text": "It is important to highlight the recognition of ATCL in eight of nine patients at some point during ADCV therapy administration."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of note, as shown in the same table, case DIPG-DC003 showed pre-vaccination reactivity."
+      }
+    },
+    {
+      "id": "p96-dc-csf",
+      "cohort": "p96-dc",
+      "endpoint": "Immune response detected in cerebrospinal fluid",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After vaccination",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 2,
+          "denominator": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Discussion",
+        "text": "We could identify a similar response in 2/9 of patients’ CSF, one of them showing specific anti-DIPG response."
+      },
+      "context": {
+        "location": "Results",
+        "text": "We were able to expand and analyze the specificity of response from T-cells isolated from two patients (DIPG-DC003 and DIPG-DC009). Interestingly, after ADCV administration, KLH responding T-cells in the CSF were detected in both patients measured by cell proliferation (Figure 4A) IFN-γ production (Figure 4B)."
+      }
+    },
+    {
+      "id": "p96-dc-specific",
+      "cohort": "p96-dc",
+      "endpoint": "Tumour-specific T cells in cerebrospinal fluid",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After vaccination",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 1,
+          "denominator": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Discussion",
+        "text": "We could identify a similar response in 2/9 of patients’ CSF, one of them showing specific anti-DIPG response."
+      },
+      "context": {
+        "location": "Results",
+        "text": "For DIPG-DC003, ATCL specific T-cells were also identified in the CSF collected 2 weeks after the fifth ADCV dose administration showing specific anti-DIPG response."
+      },
+      "endpointDefinition": "One child had a specific response to tumour lysate. Only two children had cerebrospinal fluid T cells that could be expanded."
+    },
+    {
+      "id": "p96-dc-proliferation-1-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC001",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.2
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC001 | – | – | – | – | 3.2% | 3.5% | – | – | – | –",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-1-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC001",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.5
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC001 | – | – | – | – | 3.2% | 3.5% | – | – | – | –",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-2-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC002",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 4
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC002 | – | – | 4% | – | – | 1.4% | – | 3.6% | – | –",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-2-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC002",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 1.4
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.6
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC002 | – | – | 4% | – | – | 1.4% | – | 3.6% | – | –",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-3-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC003",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Before vaccination",
+          "summary": {
+            "statistic": "observed",
+            "value": 33
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.4
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC003 | 33%a | 3.5%a | – | 26% | – | 16.1% | – | 3.7% | 3.4% | 14.7%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-3-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC003",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Before vaccination",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.5
+          }
+        },
+        {
+          "group": "After induction dose 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 26
+          }
+        },
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 16.1
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.7
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 14.7
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC003 | 33%a | 3.5%a | – | 26% | – | 16.1% | – | 3.7% | 3.4% | 14.7%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-4-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC004",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 7.1
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.4
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.6
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC004 | – | – | – | 7.7% | 7.1% | 57.8% | 2.4% | 2.9% | 3.6% | 7.6%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-4-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC004",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 7.7
+          }
+        },
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 57.8
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.9
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 7.6
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC004 | – | – | – | 7.7% | 7.1% | 57.8% | 2.4% | 2.9% | 3.6% | 7.6%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-5-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC006",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 8.3
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 2.6
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 9.6
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC006 | – | – | – | – | 8.3% | 11.6% | 2.6% | 1.2% | 9.6% | 42%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-5-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC006",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 11.6
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 1.2
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 42
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC006 | – | – | – | – | 8.3% | 11.6% | 2.6% | 1.2% | 9.6% | 42%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-6-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC007",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 3.3
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC007 | – | – | – | – | – | – | – | 17 | 3.3 | 9.3",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-6-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC007",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 17
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 9.3
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC007 | – | – | – | – | – | – | – | 17 | 3.3 | 9.3",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-7-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC008",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 20
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC008 | – | – | – | 20% | nd | nd | – | – | – | –",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-8-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC009",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 31.7
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC009 | – | – | – | 18.6% | – | 6.3% | 31.7% | 33% | – | 18.3%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-8-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC009",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 18.6
+          }
+        },
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 6.3
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 33
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 18.3
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC009 | – | – | – | 18.6% | – | 6.3% | 31.7% | 33% | – | 18.3%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-9-lysate",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with tumour lysate in DIPG-DC010",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 4.3
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC010 | – | – | – | 1.5% | – | 1.5% | – | 8.8% | 4.3% | 26.6%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    },
+    {
+      "id": "p96-dc-proliferation-9-klh",
+      "cohort": "p96-dc",
+      "endpoint": "T cell proliferation with KLH in DIPG-DC010",
+      "endpointType": "biomarker",
+      "population": "Children with newly diagnosed pontine glioma vaccinated after responding to radiotherapy",
+      "groupBasis": "repeated-measurement",
+      "kind": "continuous-summary",
+      "measure": "Proliferating T cells after background subtraction",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "After induction dose 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 1.5
+          }
+        },
+        {
+          "group": "After induction dose 2",
+          "summary": {
+            "statistic": "observed",
+            "value": 1.5
+          }
+        },
+        {
+          "group": "After induction dose 3",
+          "summary": {
+            "statistic": "observed",
+            "value": 8.8
+          }
+        },
+        {
+          "group": "After induction dose 4",
+          "summary": {
+            "statistic": "observed",
+            "value": 26.6
+          }
+        }
+      ],
+      "analysisUnit": "cells",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5932163/",
+        "location": "Table 3",
+        "text": "DIPG-DC010 | – | – | – | 1.5% | – | 1.5% | – | 8.8% | 4.3% | 26.6%",
+        "tableHeader": " | Pre-vaccination | Post-1 induction | Post-2 induction | Post-3 induction | Post-4 induction\n | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH | Tumor lysate | KLH"
+      },
+      "endpointDefinition": "Per cent of proliferating T cells after subtracting unstimulated background. Only numeric measurements are included."
+    }
+  ],
+  "30137606": [
+    {
+      "id": "p96-laser-os",
+      "cohort": "p96-laser",
+      "endpoint": "Overall survival after laser ablation",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "All",
+          "median": 11.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.5,
+            "upper": 12.8
+          },
+          "range": {
+            "lower": 0,
+            "upper": 34.2
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "mean",
+        "value": 11.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "note": "Eight patients were still alive and one was lost to follow-up."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Median OS after LITT for the total cohort was 11.5 mo (95% confidence interval (CI) 8.5-12.8 mo, range 0-34.2 mo), and median progression-free survival (PFS) was 6.6 mo (95% CI 4.3-7.7 mo, range 0-32.0 mo)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Mean follow-up time was 11.5 ± 7 mo; only 8 patients in the cohort are still alive at present (14%) and only one was lost to follow-up."
+      }
+    },
+    {
+      "id": "p96-laser-pfs",
+      "cohort": "p96-laser",
+      "endpoint": "Progression-free survival after laser ablation",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "All",
+          "median": 6.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.3,
+            "upper": 7.7
+          },
+          "range": {
+            "lower": 0,
+            "upper": 32
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "mean",
+        "value": 11.5,
+        "unit": "months"
+      },
+      "maturity": {
+        "note": "Eight patients were still alive and one was lost to follow-up."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Median OS after LITT for the total cohort was 11.5 mo (95% confidence interval (CI) 8.5-12.8 mo, range 0-34.2 mo), and median progression-free survival (PFS) was 6.6 mo (95% CI 4.3-7.7 mo, range 0-32.0 mo)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Mean follow-up time was 11.5 ± 7 mo; only 8 patients in the cohort are still alive at present (14%) and only one was lost to follow-up."
+      }
+    },
+    {
+      "id": "p96-laser-alive",
+      "cohort": "p96-laser",
+      "endpoint": "Alive at the time of the study",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "At reporting",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 8,
+          "denominator": 54
+        }
+      ],
+      "timeOrigin": "surgery",
+      "followUp": {
+        "statistic": "mean",
+        "value": 11.5,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Discussion",
+        "text": "Follow-up data in this series were largely complete; at the time of this study, only 8 of 54 patients (14.8%) were alive."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Mean follow-up time was 11.5 ± 7 mo; only 8 patients in the cohort are still alive at present (14%) and only one was lost to follow-up."
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "only 8 patients in the cohort are still alive at present (14%)",
+        "note": "The Results and Discussion agree on the number still alive but give different percentages. The result retains the explicit counts."
+      }
+    },
+    {
+      "id": "p96-laser-line-os",
+      "cohort": "p96-laser",
+      "endpoint": "Overall survival after ablation by treatment setting",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Frontline",
+          "median": 9.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.2,
+            "upper": 14.2
+          },
+          "range": {
+            "lower": 0,
+            "upper": 25.4
+          },
+          "n": 17
+        },
+        {
+          "group": "Recurrent",
+          "median": 11.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.6,
+            "upper": 13.8
+          },
+          "range": {
+            "lower": 0,
+            "upper": 34.2
+          },
+          "n": 41
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.31,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "analysisUnit": "lesions",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "For primary GBMs treated with LITT as a frontline therapy (n = 17), OS was 9.1 mo (95% CI 4.2-14.2 mo, range 0-25.4 mo) and PFS was 3.6 mo (95% CI 0.37-7.67 mo, range 0-19.3 mo). Two of 17 patients in this cohort had no further therapy due to perioperative mortality and 15 had standard chemoradiation post-LITT. For recurrent GBMs (n = 41), OS was 11.8 mo (95% CI 8.6-13.8 mo, range 0-34.2 mo) and PFS was 7.3 mo (95% CI 5.1-8.9 mo, range 0-32 mo; Figure 3A and 3B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The difference in survival from time of LITT between primary and recurrent tumors was not significant (P = 0.31)."
+      },
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "Frontline or recurrent treatment"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Of the deep lesions, 9 (50%) were primary treatments and 9 (50%) were recurrences. Of the lobar lesions, 9 (23%) were primary treatments and 31 (77%) were recurrences.",
+        "note": "The location breakdown implies a different split between primary and recurrent procedures than the survival paragraph and Table 1. The survival analysis uses the groups printed beside its estimates."
+      }
+    },
+    {
+      "id": "p96-laser-line-pfs",
+      "cohort": "p96-laser",
+      "endpoint": "Progression-free survival after ablation by treatment setting",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Frontline",
+          "median": 3.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.37,
+            "upper": 7.67
+          },
+          "range": {
+            "lower": 0,
+            "upper": 19.3
+          },
+          "n": 17
+        },
+        {
+          "group": "Recurrent",
+          "median": 7.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.1,
+            "upper": 8.9
+          },
+          "range": {
+            "lower": 0,
+            "upper": 32
+          },
+          "n": 41
+        }
+      ],
+      "analysisUnit": "lesions",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "For primary GBMs treated with LITT as a frontline therapy (n = 17), OS was 9.1 mo (95% CI 4.2-14.2 mo, range 0-25.4 mo) and PFS was 3.6 mo (95% CI 0.37-7.67 mo, range 0-19.3 mo). Two of 17 patients in this cohort had no further therapy due to perioperative mortality and 15 had standard chemoradiation post-LITT. For recurrent GBMs (n = 41), OS was 11.8 mo (95% CI 8.6-13.8 mo, range 0-34.2 mo) and PFS was 7.3 mo (95% CI 5.1-8.9 mo, range 0-32 mo; Figure 3A and 3B)."
+      },
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "Frontline or recurrent treatment"
+      },
+      "sourceConflict": {
+        "location": "Results",
+        "text": "Of the deep lesions, 9 (50%) were primary treatments and 9 (50%) were recurrences. Of the lobar lesions, 9 (23%) were primary treatments and 31 (77%) were recurrences.",
+        "note": "The location breakdown implies a different split between primary and recurrent procedures than the survival paragraph and Table 1. The survival analysis uses the groups printed beside its estimates."
+      }
+    },
+    {
+      "id": "p96-laser-diagnosis",
+      "cohort": "p96-laser",
+      "endpoint": "Overall survival from initial histological diagnosis",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "received-treatment",
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Recurrent",
+          "median": 22.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.2,
+            "upper": 26.8
+          }
+        },
+        {
+          "group": "Frontline",
+          "median": 9.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "test": "log-rank",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "When calculated from time of initial histologic diagnosis of GBM, OS for the recurrent group was 22.3 mo (95% CI 16.2-26.8 mo), compared to 9.1 mo for the primary group (P < 0.0001; Figure 4)."
+      }
+    },
+    {
+      "id": "p96-laser-site-os",
+      "cohort": "p96-laser",
+      "endpoint": "Overall survival after ablation by location",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lobar",
+          "median": 11.3,
+          "range": {
+            "lower": 0,
+            "upper": 34.2
+          },
+          "n": 40
+        },
+        {
+          "group": "Deep",
+          "median": 11.5,
+          "range": {
+            "lower": 0,
+            "upper": 25.4
+          },
+          "n": 18
+        }
+      ],
+      "analysisUnit": "lesions",
+      "hypothesisTest": {
+        "pValue": 0.68,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Lesions that were deep-seated (corpus callosum, thalamus, insula) were compared to those in lobar locations. There were 18 deep-seated and 40 lobar lesions. Of the deep lesions, 9 (50%) were primary treatments and 9 (50%) were recurrences. Of the lobar lesions, 9 (23%) were primary treatments and 31 (77%) were recurrences. Median OS after LITT was 11.3 mo (range 0-34.2 mo) for lobar and 11.5 mo (range 0-25.4 mo) for deep-seated GBMs (P = 0.68). Median PFS after LITT was 6.8 mo (range 0-32 mo) for lobar and 6.0 mo (range 0-19.3) for deep GBMs (P = 0.44)."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "Lobar or deep-seated glioblastoma"
+      }
+    },
+    {
+      "id": "p96-laser-site-pfs",
+      "cohort": "p96-laser",
+      "endpoint": "Progression-free survival after ablation by location",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Lobar",
+          "median": 6.8,
+          "range": {
+            "lower": 0,
+            "upper": 32
+          },
+          "n": 40
+        },
+        {
+          "group": "Deep",
+          "median": 6,
+          "range": {
+            "lower": 0,
+            "upper": 19.3
+          },
+          "n": 18
+        }
+      ],
+      "analysisUnit": "lesions",
+      "hypothesisTest": {
+        "pValue": 0.44,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Lesions that were deep-seated (corpus callosum, thalamus, insula) were compared to those in lobar locations. There were 18 deep-seated and 40 lobar lesions. Of the deep lesions, 9 (50%) were primary treatments and 9 (50%) were recurrences. Of the lobar lesions, 9 (23%) were primary treatments and 31 (77%) were recurrences. Median OS after LITT was 11.3 mo (range 0-34.2 mo) for lobar and 11.5 mo (range 0-25.4 mo) for deep-seated GBMs (P = 0.68). Median PFS after LITT was 6.8 mo (range 0-32 mo) for lobar and 6.0 mo (range 0-19.3) for deep GBMs (P = 0.44)."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "Lobar or deep-seated glioblastoma"
+      }
+    },
+    {
+      "id": "p96-laser-complications",
+      "cohort": "p96-laser",
+      "endpoint": "Complications requiring further care within 30 days",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Within 30 days",
+      "groups": [
+        {
+          "group": "Laser treatments",
+          "percent": 15.5,
+          "denominator": 58
+        }
+      ],
+      "nEvents": 9,
+      "nAnalysed": 58,
+      "analysisUnit": "lesions",
+      "sourceConflict": {
+        "text": "There were 7 perioperative complications (12%) and 2 mortalities (3.4%).",
+        "location": "Abstract",
+        "note": "The abstract lists fewer complications than the detailed count within thirty days. Both report the same deaths."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "There were 9 complications within 30 d of procedure leading to further procedures, unexpected readmission, or transfer back to the ICU, or a rate of 15.5%. These consisted of complications from cerebral edema (n = 3), seizures (n = 3), hydrocephalus (n = 1), hyponatremia (n = 1), and infection (n = 1). There were 2 mortalities (3.4%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 58 LITT treatments were performed in 54 patients with a histological diagnosis of GBM (Table 1)."
+      }
+    },
+    {
+      "id": "p96-laser-edema",
+      "cohort": "p96-laser",
+      "endpoint": "Cerebral oedema requiring further care within 30 days",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Laser treatments",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "There were 9 complications within 30 d of procedure leading to further procedures, unexpected readmission, or transfer back to the ICU, or a rate of 15.5%. These consisted of complications from cerebral edema (n = 3), seizures (n = 3), hydrocephalus (n = 1), hyponatremia (n = 1), and infection (n = 1). There were 2 mortalities (3.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-seizures",
+      "cohort": "p96-laser",
+      "endpoint": "Seizures requiring further care within 30 days",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Laser treatments",
+          "events": 3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "There were 9 complications within 30 d of procedure leading to further procedures, unexpected readmission, or transfer back to the ICU, or a rate of 15.5%. These consisted of complications from cerebral edema (n = 3), seizures (n = 3), hydrocephalus (n = 1), hyponatremia (n = 1), and infection (n = 1). There were 2 mortalities (3.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-hydro",
+      "cohort": "p96-laser",
+      "endpoint": "Hydrocephalus requiring further care within 30 days",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Laser treatments",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "There were 9 complications within 30 d of procedure leading to further procedures, unexpected readmission, or transfer back to the ICU, or a rate of 15.5%. These consisted of complications from cerebral edema (n = 3), seizures (n = 3), hydrocephalus (n = 1), hyponatremia (n = 1), and infection (n = 1). There were 2 mortalities (3.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-sodium",
+      "cohort": "p96-laser",
+      "endpoint": "Hyponatraemia requiring further care within 30 days",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Laser treatments",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "There were 9 complications within 30 d of procedure leading to further procedures, unexpected readmission, or transfer back to the ICU, or a rate of 15.5%. These consisted of complications from cerebral edema (n = 3), seizures (n = 3), hydrocephalus (n = 1), hyponatremia (n = 1), and infection (n = 1). There were 2 mortalities (3.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-infection",
+      "cohort": "p96-laser",
+      "endpoint": "Infection requiring further care within 30 days",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Laser treatments",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "There were 9 complications within 30 d of procedure leading to further procedures, unexpected readmission, or transfer back to the ICU, or a rate of 15.5%. These consisted of complications from cerebral edema (n = 3), seizures (n = 3), hydrocephalus (n = 1), hyponatremia (n = 1), and infection (n = 1). There were 2 mortalities (3.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-deaths",
+      "cohort": "p96-laser",
+      "endpoint": "Perioperative deaths",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "Perioperative period",
+      "groups": [
+        {
+          "group": "Laser treatments",
+          "percent": 3.4,
+          "denominator": 58
+        }
+      ],
+      "nEvents": 2,
+      "nAnalysed": 58,
+      "analysisUnit": "lesions",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "There were 9 complications within 30 d of procedure leading to further procedures, unexpected readmission, or transfer back to the ICU, or a rate of 15.5%. These consisted of complications from cerebral edema (n = 3), seizures (n = 3), hydrocephalus (n = 1), hyponatremia (n = 1), and infection (n = 1). There were 2 mortalities (3.4%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 58 LITT treatments were performed in 54 patients with a histological diagnosis of GBM (Table 1)."
+      }
+    },
+    {
+      "id": "p96-laser-volume",
+      "cohort": "p96-laser",
+      "endpoint": "Mean tumour volume by complication status",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "observed-outcome",
+      "kind": "continuous-summary",
+      "measure": "Tumour volume",
+      "measureUnit": "cm³",
+      "groups": [
+        {
+          "group": "Complications",
+          "summary": {
+            "statistic": "mean",
+            "value": 15.5
+          }
+        },
+        {
+          "group": "No complications",
+          "summary": {
+            "statistic": "mean",
+            "value": 11.7
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.2,
+        "test": "Student’s t-test",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "In cases without complications, mean tumor volume was 11.7 cm3; in cases with complications, the mean volume of tumor was 15.5 cm3; this difference was not significant (P = 0.20)."
+      }
+    },
+    {
+      "id": "p96-laser-site-harm",
+      "cohort": "p96-laser",
+      "endpoint": "Complications by lesion location",
+      "endpointType": "safety",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "measured-characteristic",
+      "kind": "observed-proportion",
+      "assessment": "Perioperative period",
+      "groups": [
+        {
+          "group": "Lobar",
+          "numerator": 5,
+          "denominator": 40
+        },
+        {
+          "group": "Deep",
+          "numerator": 4,
+          "denominator": 18
+        }
+      ],
+      "analysisUnit": "lesions",
+      "hypothesisTest": {
+        "pValue": 0.37,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Discussion",
+        "text": "Only 13% (5 of 40) of patients with superficial/lobar GBMs experienced a complication, while 22% (4 of 18) patients with deep-seated lesions experienced a complication. However, this difference also was not significant (P = 0.37)."
+      }
+    },
+    {
+      "id": "p96-laser-front-death",
+      "cohort": "p96-laser-front",
+      "endpoint": "No further treatment due to perioperative death",
+      "endpointType": "safety",
+      "population": "Frontline laser ablation for primary glioblastoma",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Perioperative period",
+      "groups": [
+        {
+          "group": "Frontline ablation",
+          "numerator": 2,
+          "denominator": 17
+        }
+      ],
+      "subgroup": {
+        "definition": "Frontline treatment",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "For primary GBMs treated with LITT as a frontline therapy (n = 17), OS was 9.1 mo (95% CI 4.2-14.2 mo, range 0-25.4 mo) and PFS was 3.6 mo (95% CI 0.37-7.67 mo, range 0-19.3 mo). Two of 17 patients in this cohort had no further therapy due to perioperative mortality and 15 had standard chemoradiation post-LITT. For recurrent GBMs (n = 41), OS was 11.8 mo (95% CI 8.6-13.8 mo, range 0-34.2 mo) and PFS was 7.3 mo (95% CI 5.1-8.9 mo, range 0-32 mo; Figure 3A and 3B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Of the two mortalities (3.4%), one was a 78-yr old with a large parieto-occipital GBM which hemorrhaged after treatment; the patient's family elected for comfort measures only. The second patient developed fulminant Enterobacter meningitis, and analysis of the event traced this problem to a sterile-processing related contamination."
+      }
+    },
+    {
+      "id": "p96-laser-front-crt",
+      "cohort": "p96-laser-front",
+      "endpoint": "Chemoradiation after frontline ablation",
+      "endpointType": "clinical",
+      "population": "Frontline laser ablation for primary glioblastoma",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After ablation",
+      "groups": [
+        {
+          "group": "Frontline ablation",
+          "numerator": 15,
+          "denominator": 17
+        }
+      ],
+      "subgroup": {
+        "definition": "Frontline treatment",
+        "basis": "received-treatment"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "For primary GBMs treated with LITT as a frontline therapy (n = 17), OS was 9.1 mo (95% CI 4.2-14.2 mo, range 0-25.4 mo) and PFS was 3.6 mo (95% CI 0.37-7.67 mo, range 0-19.3 mo). Two of 17 patients in this cohort had no further therapy due to perioperative mortality and 15 had standard chemoradiation post-LITT. For recurrent GBMs (n = 41), OS was 11.8 mo (95% CI 8.6-13.8 mo, range 0-34.2 mo) and PFS was 7.3 mo (95% CI 5.1-8.9 mo, range 0-32 mo; Figure 3A and 3B)."
+      }
+    },
+    {
+      "id": "p96-laser-yellow-mean",
+      "cohort": "p96-laser-volume",
+      "endpoint": "Mean tumour volume treated at the yellow thermal threshold",
+      "endpointType": "surrogate",
+      "population": "Glioblastoma ablations with volumetric data",
+      "groupBasis": "single-group",
+      "analysisUnit": "lesions",
+      "subgroup": {
+        "definition": "Cases with volumetric data",
+        "basis": "measured-characteristic"
+      },
+      "kind": "continuous-summary",
+      "measure": "Treated fraction of tumour volume",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Ablation",
+          "summary": {
+            "statistic": "mean",
+            "value": 93.3,
+            "spread": {
+              "type": "sd",
+              "value": 10.6
+            }
+          }
+        }
+      ],
+      "sourceConflict": {
+        "location": "Table 3",
+        "text": "93.2 ± 10.6",
+        "note": "The tabulated mean differs from the Results text and abstract."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Volumetric data were available for 50 of 58 cases; the following data refer to this subgroup. Average tumor volume was 12.5 ± 13.4 cm3. Average percentage of tumor treated with the yellow TDT line was 93.3 ± 10.6%, and with the blue TDT line, 88.0 ± 14.2%. Thirty-eight patients (76%) had at least 90% of tumor volume treated by the yellow TDT line, and 33 patients (66%) had at least 90% of tumor volume treated by the blue TDT line. Twenty-one patients (42%) had total or supratotal ablation by the yellow TDT boundary, and 10 patients (17%) had total or supratotal ablation by the blue TDT boundary."
+      }
+    },
+    {
+      "id": "p96-laser-yellow-high",
+      "cohort": "p96-laser-volume",
+      "endpoint": "at least 90% coverage at the yellow thermal threshold",
+      "endpointType": "surrogate",
+      "population": "Glioblastoma ablations with volumetric data",
+      "groupBasis": "single-group",
+      "analysisUnit": "lesions",
+      "subgroup": {
+        "definition": "Cases with volumetric data",
+        "basis": "measured-characteristic"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At ablation",
+      "groups": [
+        {
+          "group": "yellow boundary",
+          "numerator": 38,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Volumetric data were available for 50 of 58 cases; the following data refer to this subgroup. Average tumor volume was 12.5 ± 13.4 cm3. Average percentage of tumor treated with the yellow TDT line was 93.3 ± 10.6%, and with the blue TDT line, 88.0 ± 14.2%. Thirty-eight patients (76%) had at least 90% of tumor volume treated by the yellow TDT line, and 33 patients (66%) had at least 90% of tumor volume treated by the blue TDT line. Twenty-one patients (42%) had total or supratotal ablation by the yellow TDT boundary, and 10 patients (17%) had total or supratotal ablation by the blue TDT boundary."
+      }
+    },
+    {
+      "id": "p96-laser-yellow-total",
+      "cohort": "p96-laser-volume",
+      "endpoint": "total or supratotal ablation at the yellow thermal threshold",
+      "endpointType": "surrogate",
+      "population": "Glioblastoma ablations with volumetric data",
+      "groupBasis": "single-group",
+      "analysisUnit": "lesions",
+      "subgroup": {
+        "definition": "Cases with volumetric data",
+        "basis": "measured-characteristic"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At ablation",
+      "groups": [
+        {
+          "group": "yellow boundary",
+          "numerator": 21,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Volumetric data were available for 50 of 58 cases; the following data refer to this subgroup. Average tumor volume was 12.5 ± 13.4 cm3. Average percentage of tumor treated with the yellow TDT line was 93.3 ± 10.6%, and with the blue TDT line, 88.0 ± 14.2%. Thirty-eight patients (76%) had at least 90% of tumor volume treated by the yellow TDT line, and 33 patients (66%) had at least 90% of tumor volume treated by the blue TDT line. Twenty-one patients (42%) had total or supratotal ablation by the yellow TDT boundary, and 10 patients (17%) had total or supratotal ablation by the blue TDT boundary."
+      }
+    },
+    {
+      "id": "p96-laser-blue-mean",
+      "cohort": "p96-laser-volume",
+      "endpoint": "Mean tumour volume treated at the blue thermal threshold",
+      "endpointType": "surrogate",
+      "population": "Glioblastoma ablations with volumetric data",
+      "groupBasis": "single-group",
+      "analysisUnit": "lesions",
+      "subgroup": {
+        "definition": "Cases with volumetric data",
+        "basis": "measured-characteristic"
+      },
+      "kind": "continuous-summary",
+      "measure": "Treated fraction of tumour volume",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Ablation",
+          "summary": {
+            "statistic": "mean",
+            "value": 88,
+            "spread": {
+              "type": "sd",
+              "value": 14.2
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Volumetric data were available for 50 of 58 cases; the following data refer to this subgroup. Average tumor volume was 12.5 ± 13.4 cm3. Average percentage of tumor treated with the yellow TDT line was 93.3 ± 10.6%, and with the blue TDT line, 88.0 ± 14.2%. Thirty-eight patients (76%) had at least 90% of tumor volume treated by the yellow TDT line, and 33 patients (66%) had at least 90% of tumor volume treated by the blue TDT line. Twenty-one patients (42%) had total or supratotal ablation by the yellow TDT boundary, and 10 patients (17%) had total or supratotal ablation by the blue TDT boundary."
+      }
+    },
+    {
+      "id": "p96-laser-blue-high",
+      "cohort": "p96-laser-volume",
+      "endpoint": "at least 90% coverage at the blue thermal threshold",
+      "endpointType": "surrogate",
+      "population": "Glioblastoma ablations with volumetric data",
+      "groupBasis": "single-group",
+      "analysisUnit": "lesions",
+      "subgroup": {
+        "definition": "Cases with volumetric data",
+        "basis": "measured-characteristic"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At ablation",
+      "groups": [
+        {
+          "group": "blue boundary",
+          "numerator": 33,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Volumetric data were available for 50 of 58 cases; the following data refer to this subgroup. Average tumor volume was 12.5 ± 13.4 cm3. Average percentage of tumor treated with the yellow TDT line was 93.3 ± 10.6%, and with the blue TDT line, 88.0 ± 14.2%. Thirty-eight patients (76%) had at least 90% of tumor volume treated by the yellow TDT line, and 33 patients (66%) had at least 90% of tumor volume treated by the blue TDT line. Twenty-one patients (42%) had total or supratotal ablation by the yellow TDT boundary, and 10 patients (17%) had total or supratotal ablation by the blue TDT boundary."
+      }
+    },
+    {
+      "id": "p96-laser-blue-total",
+      "cohort": "p96-laser-volume",
+      "endpoint": "total or supratotal ablation at the blue thermal threshold",
+      "endpointType": "surrogate",
+      "population": "Glioblastoma ablations with volumetric data",
+      "groupBasis": "single-group",
+      "analysisUnit": "lesions",
+      "subgroup": {
+        "definition": "Cases with volumetric data",
+        "basis": "measured-characteristic"
+      },
+      "kind": "reported-percentage",
+      "assessment": "At ablation",
+      "groups": [
+        {
+          "group": "blue boundary",
+          "percent": 17,
+          "numerator": 10
+        }
+      ],
+      "nEvents": 10,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Volumetric data were available for 50 of 58 cases; the following data refer to this subgroup. Average tumor volume was 12.5 ± 13.4 cm3. Average percentage of tumor treated with the yellow TDT line was 93.3 ± 10.6%, and with the blue TDT line, 88.0 ± 14.2%. Thirty-eight patients (76%) had at least 90% of tumor volume treated by the yellow TDT line, and 33 patients (66%) had at least 90% of tumor volume treated by the blue TDT line. Twenty-one patients (42%) had total or supratotal ablation by the yellow TDT boundary, and 10 patients (17%) had total or supratotal ablation by the blue TDT boundary."
+      },
+      "comparisonContext": {
+        "attributionLimit": "The report gives ten cases and seventeen percent despite restricting volumetric data to fifty cases. The denominator of this percentage is unclear."
+      },
+      "endpointDefinition": "The printed percentage has an unclear denominator. The authors report ten cases in the text."
+    },
+    {
+      "id": "p96-laser-mgmt-os",
+      "cohort": "p96-laser-mgmt",
+      "endpoint": "Overall survival by MGMT promoter methylation",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with laser ablation and known MGMT promoter methylation status",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Methylated",
+          "median": 11.6
+        },
+        {
+          "group": "Unmethylated",
+          "median": 11.1
+        }
+      ],
+      "subgroup": {
+        "definition": "Known MGMT promoter methylation status",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.32,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "In patients with MGMT, methylation OS was 11.6 mo and PFS was 6.0 mo, while for unmethylated MGMT OS was 11.1 and PFS was 6.3 mo (P = 0.32 and 0.44, respectively; Figure 5A and 5B). In patients with EGFR amplification, OS and PFS were 11.4 and 6.7 mo, respectively, and for those without amplification, 8.6 and 4.4 mo (P = 0.99 and 0.84, respectively; Figure 5C and 5D). We did not have sufficiently high numbers of other genetic markers (such as IDH-1 mutation) to permit survival analyses."
+      }
+    },
+    {
+      "id": "p96-laser-mgmt-pfs",
+      "cohort": "p96-laser-mgmt",
+      "endpoint": "Progression-free survival by MGMT promoter methylation",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with laser ablation and known MGMT promoter methylation status",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Methylated",
+          "median": 6
+        },
+        {
+          "group": "Unmethylated",
+          "median": 6.3
+        }
+      ],
+      "subgroup": {
+        "definition": "Known MGMT promoter methylation status",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.44,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "In patients with MGMT, methylation OS was 11.6 mo and PFS was 6.0 mo, while for unmethylated MGMT OS was 11.1 and PFS was 6.3 mo (P = 0.32 and 0.44, respectively; Figure 5A and 5B). In patients with EGFR amplification, OS and PFS were 11.4 and 6.7 mo, respectively, and for those without amplification, 8.6 and 4.4 mo (P = 0.99 and 0.84, respectively; Figure 5C and 5D). We did not have sufficiently high numbers of other genetic markers (such as IDH-1 mutation) to permit survival analyses."
+      }
+    },
+    {
+      "id": "p96-laser-egfr-os",
+      "cohort": "p96-laser-egfr",
+      "endpoint": "Overall survival by EGFR amplification",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with laser ablation and known EGFR amplification status",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Amplified",
+          "median": 11.4
+        },
+        {
+          "group": "Non-amplified",
+          "median": 8.6
+        }
+      ],
+      "subgroup": {
+        "definition": "Known EGFR amplification status",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.99,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "In patients with MGMT, methylation OS was 11.6 mo and PFS was 6.0 mo, while for unmethylated MGMT OS was 11.1 and PFS was 6.3 mo (P = 0.32 and 0.44, respectively; Figure 5A and 5B). In patients with EGFR amplification, OS and PFS were 11.4 and 6.7 mo, respectively, and for those without amplification, 8.6 and 4.4 mo (P = 0.99 and 0.84, respectively; Figure 5C and 5D). We did not have sufficiently high numbers of other genetic markers (such as IDH-1 mutation) to permit survival analyses."
+      }
+    },
+    {
+      "id": "p96-laser-egfr-pfs",
+      "cohort": "p96-laser-egfr",
+      "endpoint": "Progression-free survival by EGFR amplification",
+      "endpointType": "clinical",
+      "population": "Glioblastoma treated with laser ablation and known EGFR amplification status",
+      "groupBasis": "measured-characteristic",
+      "kind": "median-time-to-event",
+      "timeOrigin": "surgery",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Amplified",
+          "median": 6.7
+        },
+        {
+          "group": "Non-amplified",
+          "median": 4.4
+        }
+      ],
+      "subgroup": {
+        "definition": "Known EGFR amplification status",
+        "basis": "measured-characteristic"
+      },
+      "hypothesisTest": {
+        "pValue": 0.84,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "In patients with MGMT, methylation OS was 11.6 mo and PFS was 6.0 mo, while for unmethylated MGMT OS was 11.1 and PFS was 6.3 mo (P = 0.32 and 0.44, respectively; Figure 5A and 5B). In patients with EGFR amplification, OS and PFS were 11.4 and 6.7 mo, respectively, and for those without amplification, 8.6 and 4.4 mo (P = 0.99 and 0.84, respectively; Figure 5C and 5D). We did not have sufficiently high numbers of other genetic markers (such as IDH-1 mutation) to permit survival analyses."
+      }
+    },
+    {
+      "id": "p96-laser-marker-idh",
+      "cohort": "p96-laser",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "endpoint": "IDH-1 mutation in cases with available testing",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "Available pathology reports",
+      "groups": [
+        {
+          "group": "Cases with known status",
+          "numerator": 2,
+          "denominator": 45
+        }
+      ],
+      "subgroup": {
+        "definition": "Known status for IDH-1 mutation",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Only 2 patients harbored IDH-1 mutations out of 45 whose mutation status was known (4.4%). Similarly, 21 patients out of 45 showed MGMT methylation (46.6%), 4 out of 23 showed 1p19q deletion (17.4%), and 12 out of 27 showed EGFR amplification (44.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-marker-mgmt",
+      "cohort": "p96-laser",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "endpoint": "MGMT methylation in cases with available testing",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "Available pathology reports",
+      "groups": [
+        {
+          "group": "Cases with known status",
+          "numerator": 21,
+          "denominator": 45
+        }
+      ],
+      "subgroup": {
+        "definition": "Known status for MGMT methylation",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Only 2 patients harbored IDH-1 mutations out of 45 whose mutation status was known (4.4%). Similarly, 21 patients out of 45 showed MGMT methylation (46.6%), 4 out of 23 showed 1p19q deletion (17.4%), and 12 out of 27 showed EGFR amplification (44.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-marker-codeletion",
+      "cohort": "p96-laser",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "endpoint": "1p19q deletion in cases with available testing",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "Available pathology reports",
+      "groups": [
+        {
+          "group": "Cases with known status",
+          "numerator": 4,
+          "denominator": 23
+        }
+      ],
+      "subgroup": {
+        "definition": "Known status for 1p19q deletion",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Only 2 patients harbored IDH-1 mutations out of 45 whose mutation status was known (4.4%). Similarly, 21 patients out of 45 showed MGMT methylation (46.6%), 4 out of 23 showed 1p19q deletion (17.4%), and 12 out of 27 showed EGFR amplification (44.4%)."
+      }
+    },
+    {
+      "id": "p96-laser-marker-egfr",
+      "cohort": "p96-laser",
+      "population": "Glioblastoma treated with MRI-guided laser ablation at one centre",
+      "groupBasis": "single-group",
+      "endpoint": "EGFR amplification in cases with available testing",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "assessment": "Available pathology reports",
+      "groups": [
+        {
+          "group": "Cases with known status",
+          "numerator": 12,
+          "denominator": 27
+        }
+      ],
+      "subgroup": {
+        "definition": "Known status for EGFR amplification",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6425465/",
+        "location": "Results",
+        "text": "Only 2 patients harbored IDH-1 mutations out of 45 whose mutation status was known (4.4%). Similarly, 21 patients out of 45 showed MGMT methylation (46.6%), 4 out of 23 showed 1p19q deletion (17.4%), and 12 out of 27 showed EGFR amplification (44.4%)."
+      }
+    }
+  ],
+  "37735561": [
+    {
+      "id": "p96-vac-combo",
+      "cohort": "p96-vac",
+      "endpoint": "Concomitant checkpoint inhibition",
+      "endpointType": "clinical",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During vaccination",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 5,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Five patients (62.5%) received H3K27M-vac in combination with anti-PD-1 dependent on the treating physician’s discretion."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of eight adult patients with progressive, histologically confirmed H3K27M+ DMG after standard therapy options and not eligible to be enrolled in the currently ongoing multicenter, phase I clinical trial (NCT04808245) received H3K27M-vac on a compassionate use basis."
+      }
+    },
+    {
+      "id": "p96-vac-duration",
+      "cohort": "p96-vac",
+      "endpoint": "Duration of vaccine treatment",
+      "endpointType": "clinical",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Treatment duration",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Vaccinated",
+          "summary": {
+            "statistic": "median",
+            "value": 158,
+            "spread": {
+              "type": "range",
+              "lower": 78,
+              "upper": 1295
+            }
+          }
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "The duration of H3K27M-vac treatment ranged from 78 to 1,295 d (median 158 d) and the duration of observation since the start of H3K27M-vac administration ranged from 191 to 1,414 d (median 391 d)."
+      }
+    },
+    {
+      "id": "p96-vac-interrupt",
+      "cohort": "p96-vac",
+      "endpoint": "Interruption and restart of vaccination",
+      "endpointType": "safety",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During vaccination",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 1,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "One patient (ID 2) discontinued treatment with H3K27M-vac after eight vaccinations, but resumed treatment 20 months later."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of eight adult patients with progressive, histologically confirmed H3K27M+ DMG after standard therapy options and not eligible to be enrolled in the currently ongoing multicenter, phase I clinical trial (NCT04808245) received H3K27M-vac on a compassionate use basis."
+      }
+    },
+    {
+      "id": "p96-vac-restart",
+      "cohort": "p96-vac",
+      "endpoint": "Time off vaccine before restarting",
+      "endpointType": "safety",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Time off vaccine",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Patient who restarted",
+          "summary": {
+            "statistic": "observed",
+            "value": 20
+          }
+        }
+      ],
+      "timeOrigin": "post-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "One patient (ID 2) discontinued treatment with H3K27M-vac after eight vaccinations, but resumed treatment 20 months later."
+      }
+    },
+    {
+      "id": "p96-vac-local",
+      "cohort": "p96-vac",
+      "endpoint": "Vaccine-related injection site reactions",
+      "endpointType": "safety",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During observation",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "percent": 25,
+          "numerator": 2
+        }
+      ],
+      "nEvents": 2,
+      "adverseEventGrade": {
+        "minimum": 1,
+        "maximum": 1
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "No regimen-limiting toxicity was observed during the observation period. Two patients (25%) experienced CTCAE grade 1 injection site reactions that were attributed to the treatment with H3K27M-vac (Fig. 2b). Eight other CTCAE grade 1 events in the observation period were judged to be treatment related, but unrelated to H3K27M-vac; higher grade treatment-related toxicities have not occurred."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Regimen-limiting toxicity was defined as an occurrence of any treatment-related AE >grade 2 during the treatment phase."
+      }
+    },
+    {
+      "id": "p96-vac-other",
+      "cohort": "p96-vac",
+      "endpoint": "Other treatment-related events unrelated to the vaccine",
+      "endpointType": "safety",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Other treatment-related events",
+          "events": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Eight other CTCAE grade 1 events in the observation period were judged to be treatment related, but unrelated to H3K27M-vac; higher grade treatment-related toxicities have not occurred."
+      }
+    },
+    {
+      "id": "p96-vac-immune",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral mutation-specific T cell response",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During vaccination",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 5,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "We observed H3K27M-vac-induced peripheral T cell immune responses defined by mutation-specific interferon (IFN)-γ enzyme-linked immunosorbent spot (ELISpot) responses detected in peripheral blood in five of eight treated patients (62.5%; Fig. 2c)."
+      },
+      "endpointDefinition": "Mutation-specific interferon gamma response in peripheral blood measured by ELISpot."
+    },
+    {
+      "id": "p96-vac-improved",
+      "cohort": "p96-vac",
+      "endpoint": "Transient decrease in enhancing tumour area",
+      "endpointType": "surrogate",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After vaccination",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 6,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Transient radiographic improvement defined as reduction of the axial contrast-enhancing tumor area was observed in six patients and occurred shortly after first detection of H3K27M-specific immune responses in all five patients with immune response (Fig. 3a, Extended Data Fig. 3a,b and Supplementary Figs. 2–9)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of eight adult patients with progressive, histologically confirmed H3K27M+ DMG after standard therapy options and not eligible to be enrolled in the currently ongoing multicenter, phase I clinical trial (NCT04808245) received H3K27M-vac on a compassionate use basis."
+      },
+      "endpointDefinition": "Transient reduction of axial contrast-enhancing tumour area. This was not a confirmed objective response rate."
+    },
+    {
+      "id": "p96-vac-os",
+      "cohort": "p96-vac",
+      "endpoint": "Overall survival from first vaccination",
+      "endpointType": "clinical",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Vaccinated",
+          "median": 12.8,
+          "n": 8
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 391,
+        "unit": "days",
+        "spread": {
+          "type": "range",
+          "lower": 191,
+          "upper": 1414
+        }
+      },
+      "maturity": {
+        "note": "The report gives follow-up but no final event count."
+      },
+      "sourceConflict": {
+        "location": "Discussion",
+        "text": "the median OS of 12.8 months following a H3K27M-specific immune response",
+        "note": "The discussion refers to immune response. The Results and the survival plot specify the start of vaccination."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Median progression-free survival (PFS) after start of vaccination across all eight patients was 6.2 months and median OS was 12.8 months (Fig. 3b,c)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The duration of H3K27M-vac treatment ranged from 78 to 1,295 d (median 158 d) and the duration of observation since the start of H3K27M-vac administration ranged from 191 to 1,414 d (median 391 d)."
+      }
+    },
+    {
+      "id": "p96-vac-pfs",
+      "cohort": "p96-vac",
+      "endpoint": "Progression-free survival from first vaccination",
+      "endpointType": "clinical",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Vaccinated",
+          "median": 6.2,
+          "n": 8
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 391,
+        "unit": "days",
+        "spread": {
+          "type": "range",
+          "lower": 191,
+          "upper": 1414
+        }
+      },
+      "maturity": {
+        "note": "The report gives follow-up but no final event count."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Median progression-free survival (PFS) after start of vaccination across all eight patients was 6.2 months and median OS was 12.8 months (Fig. 3b,c)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The duration of H3K27M-vac treatment ranged from 78 to 1,295 d (median 158 d) and the duration of observation since the start of H3K27M-vac administration ranged from 191 to 1,414 d (median 391 d)."
+      }
+    },
+    {
+      "id": "p96-vac-complete",
+      "cohort": "p96-vac",
+      "endpoint": "Sustained complete remission",
+      "endpointType": "clinical",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 1,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "After PsPD, three out of the top ten vaccine-induced, H3K27M-expanded CD4+ T cell receptor (TCR) clonotypes from peripheral blood showing sequence similarities of the CDR3β region were detectable in the CSF of patient ID 1, who subsequently went into sustained complete remission for >31 months (Fig. 5k,l)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of eight adult patients with progressive, histologically confirmed H3K27M+ DMG after standard therapy options and not eligible to be enrolled in the currently ongoing multicenter, phase I clinical trial (NCT04808245) received H3K27M-vac on a compassionate use basis."
+      }
+    },
+    {
+      "id": "p96-vac-length",
+      "cohort": "p96-vac",
+      "endpoint": "Duration of ongoing complete remission",
+      "endpointType": "clinical",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Duration of complete remission",
+      "measureUnit": "months",
+      "groups": [
+        {
+          "group": "Patient in remission",
+          "summary": {
+            "statistic": "observed",
+            "relation": "greater-than",
+            "value": 31
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Patient in complete remission",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "After PsPD, three out of the top ten vaccine-induced, H3K27M-expanded CD4+ T cell receptor (TCR) clonotypes from peripheral blood showing sequence similarities of the CDR3β region were detectable in the CSF of patient ID 1, who subsequently went into sustained complete remission for >31 months (Fig. 5k,l)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "One patient treated with H3K27M-vac without concomitant anti-PD-1 therapy (ID 1) showed radiographic pseudoprogression (PsPD) according to immunotherapy response assessment in neuro-oncology (iRANO) criteria within 6 weeks after first detection of mutation-specific peripheral immune response (Fig. 3a,d, Extended Data Fig. 3c and Supplementary Fig. 2)."
+      }
+    },
+    {
+      "id": "p96-vac-pseudo",
+      "cohort": "p96-vac",
+      "endpoint": "Apparent progression classified as pseudoprogression by iRANO",
+      "endpointType": "surrogate",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "One patient treated with H3K27M-vac without concomitant anti-PD-1 therapy (ID 1) showed radiographic pseudoprogression (PsPD) according to immunotherapy response assessment in neuro-oncology (iRANO) criteria within 6 weeks after first detection of mutation-specific peripheral immune response (Fig. 3a,d, Extended Data Fig. 3c and Supplementary Fig. 2)."
+      },
+      "endpointDefinition": "Imaging course of an individual patient, without assuming that early enlargement was true tumour progression."
+    },
+    {
+      "id": "p96-vac-stable",
+      "cohort": "p96-vac",
+      "endpoint": "First week of radiographic stability after initial enlargement in an individual case",
+      "endpointType": "surrogate",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "First week of stability",
+      "measureUnit": "weeks",
+      "groups": [
+        {
+          "group": "Patient with delayed immune response",
+          "summary": {
+            "statistic": "observed",
+            "value": 22
+          }
+        }
+      ],
+      "timeOrigin": "start-of-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Another patient with large contrast-enhancing tumor mass at baseline and concomitant anti-PD-1 therapy (ID 8) showed an early radiographic progression followed by disease stabilization from week 22 onwards in line with a latency of 18 weeks until first detection of a mutation-specific peripheral immune response (Fig. 3e and Supplementary Fig. 9)."
+      },
+      "endpointDefinition": "Imaging course of an individual patient, without assuming that early enlargement was true tumour progression."
+    },
+    {
+      "id": "p96-vac-test-age",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and age",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.6,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-test-sex",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and sex",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.46,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-test-kpi",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and performance status",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.75,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-test-surgery",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and extent of resection",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.94,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-test-size",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and tumour size",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.08,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-test-time",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and time from diagnosis to vaccination",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-test-combo",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and concurrent checkpoint inhibition",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.57,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-test-steroids",
+      "cohort": "p96-vac",
+      "endpoint": "Peripheral immune response and baseline dexamethasone use",
+      "endpointType": "biomarker",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "measured-characteristic",
+      "kind": "comparison-test",
+      "groups": [
+        "Immune response",
+        "No immune response"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.15,
+        "test": "Fisher’s exact",
+        "relation": "equal"
+      },
+      "nAnalysed": 8,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In this eight-patient cohort, there was no apparent association between H3K27M-specific peripheral immune response and age (P = 0.60), sex (P = 0.46), KPI (P = 0.75), extent of resection (P = 0.94), tumor size (P = 0.08), time from histological diagnosis to start of vaccination (P = 0.06), concomitant anti-PD-1 treatment (P = 0.57), dexamethasone intake at baseline (P = 0.15) or HLA allelotype (Extended Data Table 2 and Extended Data Fig. 2a–c)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Association of patient characteristics with H3K27M-specific immune responses were assessed by Fisher’s exact test."
+      },
+      "endpointDefinition": "Fisher’s exact test of the association between the patient characteristic and the immune response. The paper gives no effect estimate."
+    },
+    {
+      "id": "p96-vac-onset",
+      "cohort": "p96-vac-responders",
+      "endpoint": "Time to first detectable immune response",
+      "endpointType": "biomarker",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "timeOrigin": "start-of-treatment",
+      "unit": "weeks",
+      "groups": [
+        {
+          "group": "Responders",
+          "median": 4,
+          "interquartileRange": {
+            "lower": 4,
+            "upper": 10
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Detectable immune response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "The median time to first detectable H3K27M-specific immune response was two vaccinations (median, interquartile range (IQR) 2–4), corresponding to 4 weeks (median, IQR 4–10) since the start of treatment."
+      },
+      "endpointDefinition": "First detection in peripheral blood, measured from the start of vaccination."
+    },
+    {
+      "id": "p96-vac-injections",
+      "cohort": "p96-vac-responders",
+      "endpoint": "Vaccinations to first detectable immune response",
+      "endpointType": "biomarker",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "kind": "continuous-summary",
+      "measure": "Injections",
+      "measureUnit": "doses",
+      "groups": [
+        {
+          "group": "Responders",
+          "summary": {
+            "statistic": "median",
+            "value": 2,
+            "spread": {
+              "type": "iqr",
+              "lower": 2,
+              "upper": 4
+            }
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Detectable immune response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "The median time to first detectable H3K27M-specific immune response was two vaccinations (median, interquartile range (IQR) 2–4), corresponding to 4 weeks (median, IQR 4–10) since the start of treatment."
+      }
+    },
+    {
+      "id": "p96-vac-decline",
+      "cohort": "p96-vac-responders",
+      "endpoint": "Decline in peripheral response over time",
+      "endpointType": "biomarker",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 4,
+          "denominator": 5
+        }
+      ],
+      "subgroup": {
+        "definition": "Detectable immune response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "In four out of five responding patients, the specific ELISpot responses detected in peripheral blood decreased over time (Extended Data Fig. 1)."
+      }
+    },
+    {
+      "id": "p96-vac-sustained",
+      "cohort": "p96-vac-responders",
+      "endpoint": "Sustained peripheral immune response",
+      "endpointType": "biomarker",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "kind": "reported-percentage",
+      "assessment": "During follow-up",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "percent": 80
+        }
+      ],
+      "subgroup": {
+        "definition": "Detectable immune response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Discussion",
+        "text": "Although sustained mutation-specific immune responses were detected in 80% of responding patients in our cohort, the strength of H3K27M-vac-induced peripheral immune responses tended to decrease over time and in one patient (ID 5) a previously existing ELISpot response was no longer detectable immediately before tumor progression."
+      }
+    },
+    {
+      "id": "p96-vac-responders",
+      "cohort": "p96-vac-responders",
+      "endpoint": "Transient imaging improvement among immune responders",
+      "endpointType": "surrogate",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "After detection of the immune response",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 5,
+          "denominator": 5
+        }
+      ],
+      "subgroup": {
+        "definition": "Detectable immune response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Transient radiographic improvement defined as reduction of the axial contrast-enhancing tumor area was observed in six patients and occurred shortly after first detection of H3K27M-specific immune responses in all five patients with immune response (Fig. 3a, Extended Data Fig. 3a,b and Supplementary Figs. 2–9)."
+      },
+      "endpointDefinition": "Transient reduction of axial contrast-enhancing tumour area. This was not a confirmed objective response rate."
+    },
+    {
+      "id": "p96-vac-pla",
+      "cohort": "p96-vac-tissue",
+      "endpoint": "Histone epitope colocalisation with HLA class II",
+      "endpointType": "biomarker",
+      "population": "Vaccinated adults with available primary tumour tissue",
+      "groupBasis": "single-group",
+      "kind": "observed-proportion",
+      "assessment": "Primary tumour tissue",
+      "groups": [
+        {
+          "group": "Study cohort",
+          "numerator": 7,
+          "denominator": 7
+        }
+      ],
+      "subgroup": {
+        "definition": "Available primary tumour tissue",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Proximity ligation assay (PLA) of formalin-fixed paraffin-embedded (FFPE) primary tumor tissue of seven patients for which tissue was available demonstrated that the H3K27M neoepitope colocalizes with HLA class II-DR expressed by glial fibrillary acidic protein (GFAP)-expressing tumor cells as well as single ionized calcium-binding adaptor molecule 1 (IBA1)-positive professional antigen-presenting cells (APCs) in all seven patients (Fig. 4a–c and Extended Data Figs. 4a–c and 5c–h,j–o)"
+      }
+    },
+    {
+      "id": "p96-vac-ihc",
+      "cohort": "p96-vac-tissue",
+      "endpoint": "MHC class II positive cells in the two patients with the most favourable outcomes",
+      "endpointType": "biomarker",
+      "population": "Vaccinated adults with available primary tumour tissue",
+      "groupBasis": "observed-outcome",
+      "kind": "continuous-summary",
+      "measure": "MHC class II positive cells",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "Patient 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 82
+          }
+        },
+        {
+          "group": "Patient 8",
+          "summary": {
+            "statistic": "observed",
+            "value": 85
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Two most favourable outcomes after immune response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Immunohistochemistry showed a clear interindividual heterogeneity of MHC class II-DR expression ranging from 22% to 85% positive cells as well as PLA signal intensity (295–2,100 spots per visual field) with the two patients experiencing the most favorable outcome after detection of a H3K27M-specific peripheral immune response (ID 1 and ID 8) showing top scores of 82% and 85% MHC class II-DR positive cells and 2,100 and 1,937 PLA spots per visual field, respectively (Fig. 4d,e, Extended Data Figs. 4h and 5a,b,i and Supplementary Fig. 10)."
+      }
+    },
+    {
+      "id": "p96-vac-signal",
+      "cohort": "p96-vac-tissue",
+      "endpoint": "Proximity ligation signal in the two patients with the most favourable outcomes",
+      "endpointType": "biomarker",
+      "population": "Vaccinated adults with available primary tumour tissue",
+      "groupBasis": "observed-outcome",
+      "kind": "continuous-summary",
+      "measure": "Proximity ligation signal",
+      "measureUnit": "spots per visual field",
+      "groups": [
+        {
+          "group": "Patient 1",
+          "summary": {
+            "statistic": "observed",
+            "value": 2100
+          }
+        },
+        {
+          "group": "Patient 8",
+          "summary": {
+            "statistic": "observed",
+            "value": 1937
+          }
+        }
+      ],
+      "subgroup": {
+        "definition": "Two most favourable outcomes after immune response",
+        "basis": "observed-outcome"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Immunohistochemistry showed a clear interindividual heterogeneity of MHC class II-DR expression ranging from 22% to 85% positive cells as well as PLA signal intensity (295–2,100 spots per visual field) with the two patients experiencing the most favorable outcome after detection of a H3K27M-specific peripheral immune response (ID 1 and ID 8) showing top scores of 82% and 85% MHC class II-DR positive cells and 2,100 and 1,937 PLA spots per visual field, respectively (Fig. 4d,e, Extended Data Figs. 4h and 5a,b,i and Supplementary Fig. 10)."
+      }
+    },
+    {
+      "id": "p96-vac-doses",
+      "cohort": "p96-vac",
+      "population": "Adults receiving the histone peptide vaccine for progressive diffuse midline glioma on compassionate use",
+      "groupBasis": "single-group",
+      "endpoint": "Number of vaccinations administered",
+      "endpointType": "clinical",
+      "kind": "continuous-summary",
+      "measure": "Vaccinations",
+      "measureUnit": "doses",
+      "groups": [
+        {
+          "group": "Vaccinated adults",
+          "summary": {
+            "statistic": "median",
+            "value": 8,
+            "spread": {
+              "type": "sd",
+              "value": 4.9
+            }
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Patients received a median of 8 ± 4.9 (median ± s.d.) vaccinations."
+      }
+    },
+    {
+      "id": "p96-vac-late",
+      "cohort": "p96-vac-responders",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "endpoint": "Latency of immune response in the case with delayed radiographic stability",
+      "endpointType": "biomarker",
+      "kind": "continuous-summary",
+      "measure": "Time to first detectable immune response",
+      "measureUnit": "weeks",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Patient with delayed immune response",
+          "summary": {
+            "statistic": "observed",
+            "value": 18
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "Another patient with large contrast-enhancing tumor mass at baseline and concomitant anti-PD-1 therapy (ID 8) showed an early radiographic progression followed by disease stabilization from week 22 onwards in line with a latency of 18 weeks until first detection of a mutation-specific peripheral immune response (Fig. 3e and Supplementary Fig. 9)."
+      },
+      "subgroup": {
+        "definition": "Individual with early enlargement followed by stable disease",
+        "basis": "observed-outcome"
+      }
+    },
+    {
+      "id": "p96-vac-loss",
+      "cohort": "p96-vac-responders",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "endpoint": "Loss of the blood immune response immediately before progression",
+      "endpointType": "biomarker",
+      "kind": "event-count",
+      "groups": [
+        {
+          "group": "Immune responders",
+          "events": 1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Discussion",
+        "text": "in one patient (ID 5) a previously existing ELISpot response was no longer detectable immediately before tumor progression."
+      },
+      "subgroup": {
+        "definition": "Detectable immune response",
+        "basis": "observed-outcome"
+      }
+    },
+    {
+      "id": "p96-vac-clones",
+      "cohort": "p96-vac-responders",
+      "population": "Vaccinated adults with a detectable peripheral immune response",
+      "groupBasis": "single-group",
+      "endpoint": "Expanded blood T cell clones also found in cerebrospinal fluid after pseudoprogression",
+      "endpointType": "biomarker",
+      "kind": "observed-proportion",
+      "analysisUnit": "clones",
+      "assessment": "After pseudoprogression",
+      "groups": [
+        {
+          "group": "Top expanded blood clones in one patient",
+          "numerator": 3,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10579055/",
+        "location": "Results",
+        "text": "After PsPD, three out of the top ten vaccine-induced, H3K27M-expanded CD4+ T cell receptor (TCR) clonotypes from peripheral blood showing sequence similarities of the CDR3β region were detectable in the CSF of patient ID 1, who subsequently went into sustained complete remission for >31 months (Fig. 5k,l)."
+      },
+      "subgroup": {
+        "definition": "Individual with pseudoprogression followed by remission",
+        "basis": "observed-outcome"
+      }
+    }
+  ]
+}

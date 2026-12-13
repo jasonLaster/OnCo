@@ -11,11 +11,18 @@ export const pool30ThoracicGynaeBackfill: Record<string, SliceAddition> = {
   "metastatic-nsclc": lung,
 };
 
-// Register only in vacant slots of the initial ingestion map, before the slices are extended.
+// Merge into existing backfill registry entries additively rather than replacing an earlier slice.
 export function registerPool30(registry: Record<string, SliceAddition>) {
   for (const [name, addition] of Object.entries(pool30ThoracicGynaeBackfill)) {
-    if (registry[name] && registry[name] !== addition) throw new Error("Duplicate ingestion slice: " + name);
-    registry[name] = addition;
+    const existing = registry[name];
+    if (!existing) { registry[name] = addition; continue; }
+    if (existing === addition) continue;
+    registry[name] = {
+      cohorts: [...existing.cohorts, ...addition.cohorts],
+      claims: [...existing.claims, ...addition.claims],
+      bindings: [...existing.bindings, ...addition.bindings],
+      defeaters: [...existing.defeaters, ...addition.defeaters],
+    };
   }
 }
 

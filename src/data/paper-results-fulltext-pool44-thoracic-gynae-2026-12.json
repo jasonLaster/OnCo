@@ -1,0 +1,2342 @@
+{
+ "34647988": [
+  {
+   "id": "p44-m-p-orr",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 28,
+     "denominator": 114,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 37
+     }
+    }
+   ],
+   "analysis": "primary",
+   "reader": "central",
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, platinum-pretreated cohort",
+    "text": "The confirmed ORR by IRC assessment was 28% (95% CI, 20%-37%) and by investigator assessment was 35% (95% CI, 26%-45%; Table 2)."
+   }
+  },
+  {
+   "id": "p44-m-p-local",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by investigators",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 35,
+     "denominator": 114,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 26,
+      "upper": 45
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "local",
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, platinum-pretreated cohort",
+    "text": "The confirmed ORR by IRC assessment was 28% (95% CI, 20%-37%) and by investigator assessment was 35% (95% CI, 26%-45%; Table 2)."
+   }
+  },
+  {
+   "id": "p44-m-p-pfs",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival by independent review",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "median": 7.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.5,
+      "upper": 9.2
+     }
+    }
+   ],
+   "reader": "central",
+   "analysis": "secondary",
+   "nEvents": 65,
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "nAnalysed": 114,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, platinum-pretreated cohort",
+    "text": "At data cutoff, 65 patients (57%) had events of IRC-assessed disease progression or death, with median PFS of 7.3 months (95% CI, 5.5-9.2; eFigure 2 in Supplement 3)."
+   }
+  },
+  {
+   "id": "p44-m-p-os",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "median": 24,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 14.6,
+      "upper": 28.8
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 14.2,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.7,
+     "upper": 35.8
+    }
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "Median (range) follow-up was 14.2 (0.7-35.8) months and 13.0 (0.7-18.8) months, respectively."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, platinum-pretreated cohort",
+    "text": "Median OS was 24.0 months (95% CI, 14.6-28.8; Figure 2D)."
+   }
+  },
+  {
+   "id": "p44-m-p-severe",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 69,
+     "denominator": 114,
+     "numerator": 79
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, platinum-pretreated cohort",
+    "text": "Any | 114 (100) | 79 (69) | 96 (100) | 63 (66)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-p-related",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 47,
+     "denominator": 114,
+     "numerator": 54
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, platinum-pretreated cohort",
+    "text": "Any treatment-related | 113 (99) | 54 (47) | 95 (99) | 40 (42)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-p-serious",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events of any grade",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 49,
+     "denominator": 114,
+     "numerator": 56
+    }
+   ],
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, platinum-pretreated cohort",
+    "text": "Serious | 56 (49) | 52 (46) | 45 (47) | 42 (44)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-p-diarrhoea",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher treatment-related diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 21,
+     "denominator": 114,
+     "numerator": 24
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, platinum-pretreated cohort",
+    "text": "Diarrhea | 104 (91) | 24 (21) | 89 (93) | 15 (16)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-p-rash",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related rash of any grade",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 45,
+     "denominator": 114,
+     "numerator": 51
+    }
+   ],
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, platinum-pretreated cohort",
+    "text": "Rash | 51 (45) | 0 | 43 (45) | 0",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-p-reduce",
+   "kind": "reported-percentage",
+   "endpoint": "Dose reduction because of adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 25,
+     "denominator": 114,
+     "numerator": 29
+    }
+   ],
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, safety",
+    "text": "In the PPP cohort, 19 of 114 patients (17%) discontinued treatment because of AEs. Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 5 [4%]), nausea (n = 4 [4%]), vomiting (n = 2 [2%]), decreased appetite (n = 2 [2%]), and stomatitis (n = 2 [2%]). Dose reductions due to an AE occurred in 29 patients (25%)."
+   }
+  },
+  {
+   "id": "p44-m-p-stop",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated cohort",
+   "cohort": "p44-m-p",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 17,
+     "denominator": 114,
+     "numerator": 19
+    }
+   ],
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, safety",
+    "text": "In the PPP cohort, 19 of 114 patients (17%) discontinued treatment because of AEs."
+   }
+  },
+  {
+   "id": "p44-m-x-orr",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 25,
+     "denominator": 96,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17,
+      "upper": 35
+     }
+    }
+   ],
+   "analysis": "primary",
+   "reader": "central",
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, EXCLAIM cohort",
+    "text": "The confirmed ORR in the EXCLAIM cohort was 25% (95% CI, 17%-35%) by IRC assessment and 32% (95% CI, 23%-43%) by investigators (Table 2)."
+   }
+  },
+  {
+   "id": "p44-m-x-local",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by investigators",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 32,
+     "denominator": 96,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23,
+      "upper": 43
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "local",
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, EXCLAIM cohort",
+    "text": "The confirmed ORR in the EXCLAIM cohort was 25% (95% CI, 17%-35%) by IRC assessment and 32% (95% CI, 23%-43%) by investigators (Table 2)."
+   }
+  },
+  {
+   "id": "p44-m-x-pfs",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival by independent review",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "median": 7.3,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.5,
+      "upper": 9.1
+     }
+    }
+   ],
+   "reader": "central",
+   "analysis": "secondary",
+   "nEvents": 53,
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "nAnalysed": 96,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, EXCLAIM cohort",
+    "text": "At data cutoff, IRC-assessed events of disease progression or death had occurred in 53 patients (55%), with median PFS of 7.3 (95% CI, 5.5-9.1) months."
+   }
+  },
+  {
+   "id": "p44-m-x-os",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "median": "not-reached"
+    }
+   ],
+   "analysis": "secondary",
+   "followUp": {
+    "statistic": "median",
+    "value": 13,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 0.7,
+     "upper": 18.8
+    }
+   },
+   "context": {
+    "location": "Results, patients",
+    "text": "Median (range) follow-up was 14.2 (0.7-35.8) months and 13.0 (0.7-18.8) months, respectively."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, EXCLAIM cohort",
+    "text": "Median OS was not reached."
+   }
+  },
+  {
+   "id": "p44-m-x-severe",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 66,
+     "denominator": 96,
+     "numerator": 63
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, EXCLAIM cohort",
+    "text": "Any | 114 (100) | 79 (69) | 96 (100) | 63 (66)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-x-related",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 42,
+     "denominator": 96,
+     "numerator": 40
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, EXCLAIM cohort",
+    "text": "Any treatment-related | 113 (99) | 54 (47) | 95 (99) | 40 (42)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-x-serious",
+   "kind": "reported-percentage",
+   "endpoint": "Serious adverse events of any grade",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 47,
+     "denominator": 96,
+     "numerator": 45
+    }
+   ],
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, EXCLAIM cohort",
+    "text": "Serious | 56 (49) | 52 (46) | 45 (47) | 42 (44)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-x-diarrhoea",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher treatment-related diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 16,
+     "denominator": 96,
+     "numerator": 15
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, EXCLAIM cohort",
+    "text": "Diarrhea | 104 (91) | 24 (21) | 89 (93) | 15 (16)",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-x-rash",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related rash of any grade",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 45,
+     "denominator": 96,
+     "numerator": 43
+    }
+   ],
+   "context": {
+    "location": "Table 3, column headings",
+    "text": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Table 3, EXCLAIM cohort",
+    "text": "Rash | 51 (45) | 0 | 43 (45) | 0",
+    "tableHeader": "PPP cohort (n = 114) | EXCLAIM cohort (n = 96)\nAny grade | Grade ≥3 | Any grade | Grade ≥3"
+   }
+  },
+  {
+   "id": "p44-m-x-reduce",
+   "kind": "reported-percentage",
+   "endpoint": "Dose reduction because of adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 22,
+     "denominator": 96,
+     "numerator": 21
+    }
+   ],
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, safety",
+    "text": "In the EXCLAIM cohort, 10 of 96 patients (10%) discontinued treatment because of AEs. Adverse events leading to discontinuation in at least 2 patients were diarrhea (n = 2 [2%]) and nausea (n = 2 [2%]). Dose reductions due to an AE occurred in 21 patients (22%)."
+   }
+  },
+  {
+   "id": "p44-m-x-stop",
+   "kind": "reported-percentage",
+   "endpoint": "Discontinuation because of adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, EXCLAIM cohort",
+   "cohort": "p44-m-x",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 10,
+     "denominator": 96,
+     "numerator": 10
+    }
+   ],
+   "context": {
+    "location": "Results, patients",
+    "text": "Between June 8, 2016, and November 1, 2020, 114 platinum-pretreated patients with EGFRex20ins-positive mNSCLC received mobocertinib, 160 mg once daily, in the dose-escalation part (n = 6), expansion cohort 1 (n = 22), and the EXCLAIM cohort (n = 86); the PPP cohort included these 114 patients (Figure 1). The EXCLAIM cohort included 96 patients (10 patients were not platinum pretreated and thus excluded from PPP cohort)."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, safety",
+    "text": "In the EXCLAIM cohort, 10 of 96 patients (10%) discontinued treatment because of AEs."
+   }
+  },
+  {
+   "id": "p44-m-io",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated patients with prior immunotherapy",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 24,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 13,
+      "upper": 39
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Patients with prior immunotherapy",
+    "basis": "received-treatment",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, treatment outcomes",
+    "text": "Responses were observed in all prespecified subgroups, with no significant differences (overlapping 95% CIs) in ORR between subgroups (eFigure 3 in Supplement 3). Confirmed ORRs by IRC were: 24% (95% CI, 13%-39%) and 31% (95% CI, 20%-43%) in patients with and without prior immunotherapy, respectively; 21% (95% CI, 8%-40%) and 31% (95% CI, 21%-42%) in patients with and without prior EGFR TKI treatment, respectively, and 18% (95% CI, 7%-33%) and 34% (95% CI, 23%-46%) in patients with and without baseline brain metastases, respectively."
+   }
+  },
+  {
+   "id": "p44-m-no-io",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated patients without prior immunotherapy",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 31,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 20,
+      "upper": 43
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Patients without prior immunotherapy",
+    "basis": "received-treatment",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, treatment outcomes",
+    "text": "Responses were observed in all prespecified subgroups, with no significant differences (overlapping 95% CIs) in ORR between subgroups (eFigure 3 in Supplement 3). Confirmed ORRs by IRC were: 24% (95% CI, 13%-39%) and 31% (95% CI, 20%-43%) in patients with and without prior immunotherapy, respectively; 21% (95% CI, 8%-40%) and 31% (95% CI, 21%-42%) in patients with and without prior EGFR TKI treatment, respectively, and 18% (95% CI, 7%-33%) and 34% (95% CI, 23%-46%) in patients with and without baseline brain metastases, respectively."
+   }
+  },
+  {
+   "id": "p44-m-tki",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated patients with prior EGFR inhibitor treatment",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 21,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 8,
+      "upper": 40
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Patients with prior EGFR inhibitor treatment",
+    "basis": "received-treatment",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, treatment outcomes",
+    "text": "Responses were observed in all prespecified subgroups, with no significant differences (overlapping 95% CIs) in ORR between subgroups (eFigure 3 in Supplement 3). Confirmed ORRs by IRC were: 24% (95% CI, 13%-39%) and 31% (95% CI, 20%-43%) in patients with and without prior immunotherapy, respectively; 21% (95% CI, 8%-40%) and 31% (95% CI, 21%-42%) in patients with and without prior EGFR TKI treatment, respectively, and 18% (95% CI, 7%-33%) and 34% (95% CI, 23%-46%) in patients with and without baseline brain metastases, respectively."
+   }
+  },
+  {
+   "id": "p44-m-no-tki",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated patients without prior EGFR inhibitor treatment",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 31,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 21,
+      "upper": 42
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Patients without prior EGFR inhibitor treatment",
+    "basis": "received-treatment",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, treatment outcomes",
+    "text": "Responses were observed in all prespecified subgroups, with no significant differences (overlapping 95% CIs) in ORR between subgroups (eFigure 3 in Supplement 3). Confirmed ORRs by IRC were: 24% (95% CI, 13%-39%) and 31% (95% CI, 20%-43%) in patients with and without prior immunotherapy, respectively; 21% (95% CI, 8%-40%) and 31% (95% CI, 21%-42%) in patients with and without prior EGFR TKI treatment, respectively, and 18% (95% CI, 7%-33%) and 34% (95% CI, 23%-46%) in patients with and without baseline brain metastases, respectively."
+   }
+  },
+  {
+   "id": "p44-m-brain",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated patients with brain metastases at baseline",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 18,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7,
+      "upper": 33
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Patients with brain metastases at baseline",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, treatment outcomes",
+    "text": "Responses were observed in all prespecified subgroups, with no significant differences (overlapping 95% CIs) in ORR between subgroups (eFigure 3 in Supplement 3). Confirmed ORRs by IRC were: 24% (95% CI, 13%-39%) and 31% (95% CI, 20%-43%) in patients with and without prior immunotherapy, respectively; 21% (95% CI, 8%-40%) and 31% (95% CI, 21%-42%) in patients with and without prior EGFR TKI treatment, respectively, and 18% (95% CI, 7%-33%) and 34% (95% CI, 23%-46%) in patients with and without baseline brain metastases, respectively."
+   }
+  },
+  {
+   "id": "p44-m-no-brain",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response by independent review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "Metastatic NSCLC with EGFR exon 20 insertions, platinum-pretreated patients without brain metastases at baseline",
+   "cohort": "p44-m-p",
+   "assessment": "Confirmed response by RECIST",
+   "groups": [
+    {
+     "group": "Mobocertinib",
+     "percent": 34,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23,
+      "upper": 46
+     }
+    }
+   ],
+   "reader": "central",
+   "subgroup": {
+    "definition": "Patients without brain metastases at baseline",
+    "basis": "measured-characteristic",
+    "prespecified": true
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8517885/",
+    "location": "Results, treatment outcomes",
+    "text": "Responses were observed in all prespecified subgroups, with no significant differences (overlapping 95% CIs) in ORR between subgroups (eFigure 3 in Supplement 3). Confirmed ORRs by IRC were: 24% (95% CI, 13%-39%) and 31% (95% CI, 20%-43%) in patients with and without prior immunotherapy, respectively; 21% (95% CI, 8%-40%) and 31% (95% CI, 21%-42%) in patients with and without prior EGFR TKI treatment, respectively, and 18% (95% CI, 7%-33%) and 34% (95% CI, 23%-46%) in patients with and without baseline brain metastases, respectively."
+   }
+  }
+ ],
+ "36716407": [
+  {
+   "id": "p44-s-central-cr",
+   "kind": "observed-proportion",
+   "endpoint": "Confirmed complete response by independent central review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, evaluable by central review",
+   "cohort": "p44-s-bicr",
+   "assessment": "Confirmed response",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "numerator": 6,
+     "denominator": 96
+    }
+   ],
+   "context": {
+    "location": "Methods, eligibility",
+    "text": "All patients were required to have platinum-resistant disease (see study protocol in the supplementary section for additional details) and high FRα tumor expression as assessed by the Ventana FOLR1 assay,28 with at least 75% of viable tumor cells exhibiting at least 2+ level membrane staining intensity by immunohistochemistry."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, efficacy",
+    "text": "In the BICR efficacy evaluable population (n = 96 patients), the ORR was 30.2% (95% CI, 21.3 to 40.4), with 6 and 23 patients having confirmed CR and PRs, respectively."
+   }
+  },
+  {
+   "id": "p44-s-central-pr",
+   "kind": "observed-proportion",
+   "endpoint": "Confirmed partial response by independent central review",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, evaluable by central review",
+   "cohort": "p44-s-bicr",
+   "assessment": "Confirmed response",
+   "reader": "central",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "numerator": 23,
+     "denominator": 96
+    }
+   ],
+   "context": {
+    "location": "Methods, eligibility",
+    "text": "All patients were required to have platinum-resistant disease (see study protocol in the supplementary section for additional details) and high FRα tumor expression as assessed by the Ventana FOLR1 assay,28 with at least 75% of viable tumor cells exhibiting at least 2+ level membrane staining intensity by immunohistochemistry."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, efficacy",
+    "text": "In the BICR efficacy evaluable population (n = 96 patients), the ORR was 30.2% (95% CI, 21.3 to 40.4), with 6 and 23 patients having confirmed CR and PRs, respectively."
+   }
+  },
+  {
+   "id": "p44-s-grade3",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 28,
+     "denominator": 106
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "Treatment-related adverse events (TRAEs) were experienced by 86% of patients, with 28% of patients experiencing at least 1 grade 3 event and 1% experiencing grade 4 (Table 4)."
+   }
+  },
+  {
+   "id": "p44-s-grade4",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 4 treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 1,
+     "denominator": 106
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "Treatment-related adverse events (TRAEs) were experienced by 86% of patients, with 28% of patients experiencing at least 1 grade 3 event and 1% experiencing grade 4 (Table 4)."
+   }
+  },
+  {
+   "id": "p44-s-cornea3",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 treatment-related keratopathy",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 8,
+     "denominator": 106
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "The most common TRAEs included blurred vision (41% all grades; 6% grade 3, no grade 4), keratopathy (29% all grades; 8% grade 3, 1% grade 4), and nausea (29% all grades; no grade ≥ 3; Table 5)."
+   }
+  },
+  {
+   "id": "p44-s-cornea4",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 4 treatment-related keratopathy",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 1,
+     "denominator": 106
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4,
+    "maximum": 4
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "The most common TRAEs included blurred vision (41% all grades; 6% grade 3, no grade 4), keratopathy (29% all grades; 8% grade 3, 1% grade 4), and nausea (29% all grades; no grade ≥ 3; Table 5)."
+   }
+  },
+  {
+   "id": "p44-s-platelets",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related thrombocytopenia of any grade",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 9,
+     "denominator": 106
+    }
+   ],
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "The most common hematologic TRAEs included neutropenia (13% all grades; 2% grade 3, no grade 4), thrombocytopenia (9% all grades; 2% grade 3, no grade 4), and anemia (8% all grades; 1% grade 3 and no grade 4)."
+   }
+  },
+  {
+   "id": "p44-s-platelets3",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 treatment-related thrombocytopenia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 2,
+     "denominator": 106
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "The most common hematologic TRAEs included neutropenia (13% all grades; 2% grade 3, no grade 4), thrombocytopenia (9% all grades; 2% grade 3, no grade 4), and anemia (8% all grades; 1% grade 3 and no grade 4)."
+   }
+  },
+  {
+   "id": "p44-s-anaemia",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related anaemia of any grade",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 8,
+     "denominator": 106
+    }
+   ],
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "The most common hematologic TRAEs included neutropenia (13% all grades; 2% grade 3, no grade 4), thrombocytopenia (9% all grades; 2% grade 3, no grade 4), and anemia (8% all grades; 1% grade 3 and no grade 4)."
+   }
+  },
+  {
+   "id": "p44-s-anaemia3",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 treatment-related anaemia",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 1,
+     "denominator": 106
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 3
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "The most common hematologic TRAEs included neutropenia (13% all grades; 2% grade 3, no grade 4), thrombocytopenia (9% all grades; 2% grade 3, no grade 4), and anemia (8% all grades; 1% grade 3 and no grade 4)."
+   }
+  },
+  {
+   "id": "p44-s-serious",
+   "kind": "reported-percentage",
+   "endpoint": "Serious grade 3 or higher treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 9,
+     "denominator": 106
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "Serious grade ≥ 3 TRAEs were reported in 9% of patients (Table 4), and no singular type was experienced by more than one patient."
+   }
+  },
+  {
+   "id": "p44-s-delay",
+   "kind": "reported-percentage",
+   "endpoint": "Dose delay because of treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 33,
+     "denominator": 106
+    }
+   ],
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "TRAEs led to dose delay in 33% of patients and dose reduction in 20% of patients."
+   }
+  },
+  {
+   "id": "p44-s-reduce",
+   "kind": "reported-percentage",
+   "endpoint": "Dose reduction because of treatment-related adverse events",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "SORAYA, platinum-resistant ovarian cancer with high folate receptor alpha expression after bevacizumab, safety population",
+   "cohort": "ovrec-soraya",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Mirvetuximab soravtansine",
+     "percent": 20,
+     "denominator": 106
+    }
+   ],
+   "analysisSet": "safety",
+   "context": {
+    "location": "Results, safety",
+    "text": "The safety population included 106 patients who received at least one dose of MIRV."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10150846/",
+    "location": "Results, safety",
+    "text": "TRAEs led to dose delay in 33% of patients and dose reduction in 20% of patients."
+   }
+  }
+ ],
+ "37689979": [
+  {
+   "id": "p44-h-orr",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "Confirmed response by blinded independent central review",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 29.8,
+     "denominator": 225,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 23.9,
+      "upper": 36.2
+     }
+    }
+   ],
+   "analysis": "primary",
+   "reader": "central",
+   "externalComparator": {
+    "description": "Historical response benchmark from the ramucirumab and docetaxel group of REVEL",
+    "basis": "assumed-in-design",
+    "value": 26.4,
+    "unit": "percent"
+   },
+   "context": {
+    "location": "Methods, statistical analysis",
+    "text": "The study sample size was based on the null hypothesis that the primary end point of confirmed ORR would be 26.4% (the upper bound of the exact 95% CI of the ORR [23%] observed in the ramucirumab plus docetaxel arm from the REVEL trial in patients with stage IV NSCLC that progressed on PBC)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, efficacy",
+    "text": "The confirmed ORR (by BICR) was 29.8% (n = 225; 95% CI, 23.9 to 36.2; Table 2)."
+   }
+  },
+  {
+   "id": "p44-h-pfs",
+   "kind": "median-time-to-event",
+   "endpoint": "Progression-free survival by central review",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "median": 5.5,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 5.1,
+      "upper": 5.9
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "reader": "central",
+   "nAnalysed": 225,
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, efficacy",
+    "text": "Median PFS was 5.5 (95% CI, 5.1 to 5.9) months (Fig 2A)."
+   }
+  },
+  {
+   "id": "p44-h-os",
+   "kind": "median-time-to-event",
+   "endpoint": "Overall survival",
+   "endpointType": "clinical",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "unit": "months",
+   "timeOrigin": "not-stated",
+   "estimator": "kaplan-meier",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "median": 11.9,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 11.2,
+      "upper": 13.1
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "nAnalysed": 225,
+   "followUp": {
+    "statistic": "median",
+    "value": 18.9,
+    "unit": "months",
+    "spread": {
+     "type": "range",
+     "lower": 14.9,
+     "upper": 27.5
+    }
+   },
+   "context": {
+    "location": "Results, snapshot cutoff",
+    "text": "At the subsequent snapshot data cutoff (May 18, 2023; median duration of follow-up, 18.9 [range, 14.9-27.5] months]), 13 patients (n = 225; HER3-DXd 5.6 mg/kg once every 3 weeks) were ongoing on study treatment and 212 had discontinued (Fig 1)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, efficacy",
+    "text": "Median OS was 11.9 (95% CI, 11.2 to 13.1) months (Table 2)."
+   }
+  },
+  {
+   "id": "p44-h-titrated",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, uptitration arm",
+   "cohort": "p44-h-titrated",
+   "assessment": "Confirmed response in the uptitration arm",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 16,
+     "denominator": 50,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 7.2,
+      "upper": 29.1
+     }
+    }
+   ],
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "On the basis of the protocol-specified benefit-risk analysis of the data in the ongoing phase I U31402-A-U102 study of the two dose regimens in a similar population, the uptitration arm was closed after 51 patients had been enrolled; 50 received ≥1 dose of HER3-DXd once every 3 weeks (Data Supplement, Tables S2-S4; the benefit-risk of using the uptitration regimen was consistent with the phase I study)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, efficacy",
+    "text": "In the uptitration arm (n = 50), confirmed ORR was 16.0% (95% CI, 7.2 to 29.1) and PFS was 6.7 (95% CI, 4.2 to 8.8) months."
+   }
+  },
+  {
+   "id": "p44-h-cns",
+   "kind": "reported-percentage",
+   "endpoint": "Intracranial objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, baseline brain metastases without previous brain radiotherapy",
+   "cohort": "p44-h-cns",
+   "assessment": "CNS RECIST",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 33.3,
+     "denominator": 30,
+     "numerator": 10,
+     "confidenceInterval": {
+      "levelPercent": 95,
+      "lower": 17.3,
+      "upper": 52.8
+     }
+    }
+   ],
+   "reader": "central",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Brain metastases at baseline without previous brain radiotherapy",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, objectives and end points",
+    "text": "An additional assessment of confirmed objective response of intracranial tumors by BICR using CNS RECIST was performed (CNS BICR; Data Supplement, Methods). This exploratory analysis was outside of the protocol but was planned before unblinding."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, efficacy",
+    "text": "An analysis of intracranial response was performed in 30 patients from the efficacy population who had brain metastases at baseline (by CNS BICR) with no previous radiotherapy of the brain (Fig 4). Target lesions were identified in seven of these patients; the remainder had only nontarget lesions. The CNS ORR (by CNS BICR) was 33.3% (10/30 patients; 95% CI, 17.3 to 52.8). There were nine CNS CRs (eight of which were in patients with only nontarget lesions) and one PR."
+   }
+  },
+  {
+   "id": "p44-h-cns-cr",
+   "kind": "observed-proportion",
+   "endpoint": "Intracranial complete response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, baseline brain metastases without previous brain radiotherapy",
+   "cohort": "p44-h-cns",
+   "assessment": "CNS RECIST",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "numerator": 9,
+     "denominator": 30
+    }
+   ],
+   "reader": "central",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Brain metastases at baseline without previous brain radiotherapy",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, objectives and end points",
+    "text": "An additional assessment of confirmed objective response of intracranial tumors by BICR using CNS RECIST was performed (CNS BICR; Data Supplement, Methods). This exploratory analysis was outside of the protocol but was planned before unblinding."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, efficacy",
+    "text": "An analysis of intracranial response was performed in 30 patients from the efficacy population who had brain metastases at baseline (by CNS BICR) with no previous radiotherapy of the brain (Fig 4). Target lesions were identified in seven of these patients; the remainder had only nontarget lesions. The CNS ORR (by CNS BICR) was 33.3% (10/30 patients; 95% CI, 17.3 to 52.8). There were nine CNS CRs (eight of which were in patients with only nontarget lesions) and one PR."
+   }
+  },
+  {
+   "id": "p44-h-cns-pr",
+   "kind": "observed-proportion",
+   "endpoint": "Intracranial partial response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, baseline brain metastases without previous brain radiotherapy",
+   "cohort": "p44-h-cns",
+   "assessment": "CNS RECIST",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "numerator": 1,
+     "denominator": 30
+    }
+   ],
+   "reader": "central",
+   "analysis": "exploratory",
+   "subgroup": {
+    "definition": "Brain metastases at baseline without previous brain radiotherapy",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, objectives and end points",
+    "text": "An additional assessment of confirmed objective response of intracranial tumors by BICR using CNS RECIST was performed (CNS BICR; Data Supplement, Methods). This exploratory analysis was outside of the protocol but was planned before unblinding."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, efficacy",
+    "text": "An analysis of intracranial response was performed in 30 patients from the efficacy population who had brain metastases at baseline (by CNS BICR) with no previous radiotherapy of the brain (Fig 4). Target lesions were identified in seven of these patients; the remainder had only nontarget lesions. The CNS ORR (by CNS BICR) was 33.3% (10/30 patients; 95% CI, 17.3 to 52.8). There were nine CNS CRs (eight of which were in patients with only nontarget lesions) and one PR."
+   }
+  },
+  {
+   "id": "p44-h-dep",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm with only EGFR-dependent resistance",
+   "cohort": "p44-h-dep",
+   "assessment": "Confirmed response by baseline resistance mechanism",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 32.4,
+     "denominator": 34,
+     "numerator": 11
+    }
+   ],
+   "subgroup": {
+    "definition": "only EGFR-dependent resistance",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, biomarker analyses",
+    "text": "Baseline genomic alterations were analyzed centrally in formalin-fixed, paraffin-embedded tumor tissue using the Oncomine Comprehensive Assay v3 (Thermo Fisher Scientific, Waltham, MA) and in circulating tumor DNA from blood using the GuardantOMNI assay (Guardant Health, Palo Alto, CA; a variant allelic frequency of 0.1% was used as a threshold for mutation detection)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, association of biomarkers with efficacy",
+    "text": "Genomic alterations known to be associated with EGFR TKI resistance were detected in tumors from 147 of 224 patients in the efficacy population with available baseline data (Data Supplement, Fig S4). Confirmed ORR was 32.4% (11/34) in patients with only EGFR-dependent resistance mechanisms, 27.2% (22/81) in patients with only EGFR-independent resistance mechanisms, and 37.5% (12/32) in patients with both (Data Supplement, Table S5). In patients with no identified EGFR TKI resistance–associated genomic alterations, confirmed ORR was 27.3% (21/77)."
+   }
+  },
+  {
+   "id": "p44-h-ind",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm with only EGFR-independent resistance",
+   "cohort": "p44-h-ind",
+   "assessment": "Confirmed response by baseline resistance mechanism",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 27.2,
+     "denominator": 81,
+     "numerator": 22
+    }
+   ],
+   "subgroup": {
+    "definition": "only EGFR-independent resistance",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, biomarker analyses",
+    "text": "Baseline genomic alterations were analyzed centrally in formalin-fixed, paraffin-embedded tumor tissue using the Oncomine Comprehensive Assay v3 (Thermo Fisher Scientific, Waltham, MA) and in circulating tumor DNA from blood using the GuardantOMNI assay (Guardant Health, Palo Alto, CA; a variant allelic frequency of 0.1% was used as a threshold for mutation detection)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, association of biomarkers with efficacy",
+    "text": "Genomic alterations known to be associated with EGFR TKI resistance were detected in tumors from 147 of 224 patients in the efficacy population with available baseline data (Data Supplement, Fig S4). Confirmed ORR was 32.4% (11/34) in patients with only EGFR-dependent resistance mechanisms, 27.2% (22/81) in patients with only EGFR-independent resistance mechanisms, and 37.5% (12/32) in patients with both (Data Supplement, Table S5). In patients with no identified EGFR TKI resistance–associated genomic alterations, confirmed ORR was 27.3% (21/77)."
+   }
+  },
+  {
+   "id": "p44-h-both",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm with both EGFR-dependent and EGFR-independent resistance",
+   "cohort": "p44-h-both",
+   "assessment": "Confirmed response by baseline resistance mechanism",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 37.5,
+     "denominator": 32,
+     "numerator": 12
+    }
+   ],
+   "subgroup": {
+    "definition": "both EGFR-dependent and EGFR-independent resistance",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, biomarker analyses",
+    "text": "Baseline genomic alterations were analyzed centrally in formalin-fixed, paraffin-embedded tumor tissue using the Oncomine Comprehensive Assay v3 (Thermo Fisher Scientific, Waltham, MA) and in circulating tumor DNA from blood using the GuardantOMNI assay (Guardant Health, Palo Alto, CA; a variant allelic frequency of 0.1% was used as a threshold for mutation detection)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, association of biomarkers with efficacy",
+    "text": "Genomic alterations known to be associated with EGFR TKI resistance were detected in tumors from 147 of 224 patients in the efficacy population with available baseline data (Data Supplement, Fig S4). Confirmed ORR was 32.4% (11/34) in patients with only EGFR-dependent resistance mechanisms, 27.2% (22/81) in patients with only EGFR-independent resistance mechanisms, and 37.5% (12/32) in patients with both (Data Supplement, Table S5). In patients with no identified EGFR TKI resistance–associated genomic alterations, confirmed ORR was 27.3% (21/77)."
+   }
+  },
+  {
+   "id": "p44-h-none",
+   "kind": "reported-percentage",
+   "endpoint": "Confirmed objective response",
+   "endpointType": "surrogate",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm with no identified resistance alterations",
+   "cohort": "p44-h-none",
+   "assessment": "Confirmed response by baseline resistance mechanism",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 27.3,
+     "denominator": 77,
+     "numerator": 21
+    }
+   ],
+   "subgroup": {
+    "definition": "no identified resistance alterations",
+    "basis": "measured-characteristic"
+   },
+   "context": {
+    "location": "Methods, biomarker analyses",
+    "text": "Baseline genomic alterations were analyzed centrally in formalin-fixed, paraffin-embedded tumor tissue using the Oncomine Comprehensive Assay v3 (Thermo Fisher Scientific, Waltham, MA) and in circulating tumor DNA from blood using the GuardantOMNI assay (Guardant Health, Palo Alto, CA; a variant allelic frequency of 0.1% was used as a threshold for mutation detection)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, association of biomarkers with efficacy",
+    "text": "Genomic alterations known to be associated with EGFR TKI resistance were detected in tumors from 147 of 224 patients in the efficacy population with available baseline data (Data Supplement, Fig S4). Confirmed ORR was 32.4% (11/34) in patients with only EGFR-dependent resistance mechanisms, 27.2% (22/81) in patients with only EGFR-independent resistance mechanisms, and 37.5% (12/32) in patients with both (Data Supplement, Table S5). In patients with no identified EGFR TKI resistance–associated genomic alterations, confirmed ORR was 27.3% (21/77)."
+   }
+  },
+  {
+   "id": "p44-h-severe",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher adverse events emerging during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 64.9,
+     "denominator": 225
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "Treatment-emergent adverse events (TEAEs) of grade ≥3 and ≥4 severity occurred in 64.9% and 28.9% of patients, respectively. The most common grade ≥3 TEAEs were hematologic toxicities; those occurring in >15% of patients were thrombocytopenia (20.9%; grouped preferred term) and neutropenia (19.1%; grouped preferred term; Fig 5)."
+   }
+  },
+  {
+   "id": "p44-h-grade4",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 4 or higher adverse events emerging during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 28.9,
+     "denominator": 225
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 4
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "Treatment-emergent adverse events (TEAEs) of grade ≥3 and ≥4 severity occurred in 64.9% and 28.9% of patients, respectively. The most common grade ≥3 TEAEs were hematologic toxicities; those occurring in >15% of patients were thrombocytopenia (20.9%; grouped preferred term) and neutropenia (19.1%; grouped preferred term; Fig 5)."
+   }
+  },
+  {
+   "id": "p44-h-platelets",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher thrombocytopenia emerging during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 20.9,
+     "denominator": 225
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "Treatment-emergent adverse events (TEAEs) of grade ≥3 and ≥4 severity occurred in 64.9% and 28.9% of patients, respectively. The most common grade ≥3 TEAEs were hematologic toxicities; those occurring in >15% of patients were thrombocytopenia (20.9%; grouped preferred term) and neutropenia (19.1%; grouped preferred term; Fig 5)."
+   }
+  },
+  {
+   "id": "p44-h-neutropenia",
+   "kind": "reported-percentage",
+   "endpoint": "Grade 3 or higher neutropenia emerging during treatment",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 19.1,
+     "denominator": 225
+    }
+   ],
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "context": {
+    "location": "Results, patient disposition",
+    "text": "Enrollment into the 5.6-mg/kg fixed-dose arm was continued; 226 patients were enrolled, and 225 received ≥1 dose of HER3-DXd once every 3 weeks and made up both the efficacy and safety populations."
+   },
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "Treatment-emergent adverse events (TEAEs) of grade ≥3 and ≥4 severity occurred in 64.9% and 28.9% of patients, respectively. The most common grade ≥3 TEAEs were hematologic toxicities; those occurring in >15% of patients were thrombocytopenia (20.9%; grouped preferred term) and neutropenia (19.1%; grouped preferred term; Fig 5)."
+   }
+  },
+  {
+   "id": "p44-h-pause",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events associated with dose interruption",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 40.4,
+     "denominator": 225,
+     "numerator": 91
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "TEAEs were associated with dose interruption in 40.4% of patients (91/225), dose reduction in 21.3% (48/225), and treatment discontinuation in 7.1% (16/225; Data Supplement, Table S4)."
+   }
+  },
+  {
+   "id": "p44-h-reduce",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events associated with dose reduction",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 21.3,
+     "denominator": 225,
+     "numerator": 48
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "TEAEs were associated with dose interruption in 40.4% of patients (91/225), dose reduction in 21.3% (48/225), and treatment discontinuation in 7.1% (16/225; Data Supplement, Table S4)."
+   }
+  },
+  {
+   "id": "p44-h-stop",
+   "kind": "reported-percentage",
+   "endpoint": "Adverse events associated with treatment discontinuation",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 7.1,
+     "denominator": 225,
+     "numerator": 16
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "TEAEs were associated with dose interruption in 40.4% of patients (91/225), dose reduction in 21.3% (48/225), and treatment discontinuation in 7.1% (16/225; Data Supplement, Table S4)."
+   }
+  },
+  {
+   "id": "p44-h-fatal",
+   "kind": "reported-percentage",
+   "endpoint": "Treatment-related adverse events associated with death",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 1.8,
+     "denominator": 225,
+     "numerator": 4
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "Treatment-related TEAEs were associated with death in 1.8% (4/225) of patients (Data Supplement, Table S4; pneumonitis, pneumonia, GI perforation, and respiratory failure [n = 1 each])."
+   }
+  },
+  {
+   "id": "p44-h-ild",
+   "kind": "reported-percentage",
+   "endpoint": "Adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm",
+   "cohort": "p44-h-fixed",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 5.3,
+     "denominator": 225,
+     "numerator": 12
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "The potential occurrence of ILD was identified in the safety data for 19 patients from the safety population (N = 225), of whom 12 (5.3%) were adjudicated to have had ILD (Data Supplement, Table S6; all were adjudicated as drug-related [one grade 1, eight grade 2, two grade 3, and one grade 5]). Median time to onset of adjudicated ILD was 53 (range, 9-230) days."
+   }
+  },
+  {
+   "id": "p44-h-io",
+   "kind": "reported-percentage",
+   "endpoint": "Adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm with previous immunotherapy",
+   "cohort": "p44-h-io",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 8,
+     "denominator": 90
+    }
+   ],
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "with previous immunotherapy",
+    "basis": "received-treatment"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "TEAE rates were numerically higher in patients who received previous immunotherapy (90/225) versus those who did not (135/225), although the differences were generally small (Data Supplement, Table S7). The rate of adjudicated ILD (all events were adjudicated as drug-related) was lower in patients with no previous immunotherapy (4%) than in patients with previous immunotherapy (8%; Data Supplement, Table S8)."
+   }
+  },
+  {
+   "id": "p44-h-no-io",
+   "kind": "reported-percentage",
+   "endpoint": "Adjudicated drug-related interstitial lung disease",
+   "endpointType": "safety",
+   "groupBasis": "single-group",
+   "population": "HERTHENA-Lung01, advanced EGFR-mutated NSCLC after EGFR inhibitor and platinum chemotherapy, fixed-dose arm without previous immunotherapy",
+   "cohort": "p44-h-no-io",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Patritumab deruxtecan",
+     "percent": 4,
+     "denominator": 135
+    }
+   ],
+   "analysisSet": "safety",
+   "subgroup": {
+    "definition": "without previous immunotherapy",
+    "basis": "received-treatment"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10713116/",
+    "location": "Results, safety",
+    "text": "TEAE rates were numerically higher in patients who received previous immunotherapy (90/225) versus those who did not (135/225), although the differences were generally small (Data Supplement, Table S7). The rate of adjudicated ILD (all events were adjudicated as drug-related) was lower in patients with no previous immunotherapy (4%) than in patients with previous immunotherapy (8%; Data Supplement, Table S8)."
+   }
+  }
+ ],
+ "42664473": [
+  {
+   "id": "p44-a-dfs-test",
+   "kind": "comparison-test",
+   "endpoint": "Disease-free survival at interim analysis",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, resected patients in the modified intention-to-treat population",
+   "cohort": "aegean-mitt-resected",
+   "groups": [
+    "Durvalumab",
+    "Placebo"
+   ],
+   "referenceGroup": "Placebo",
+   "analysis": "interim",
+   "hypothesisTest": {
+    "pValue": 0.0137,
+    "relation": "equal",
+    "prespecifiedAlpha": 0.0123,
+    "sidedness": "two-sided"
+   },
+   "multiplicity": {
+    "adjusted": true,
+    "method": "Prespecified multiple testing procedure"
+   },
+   "nAnalysed": 473,
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, efficacy",
+    "text": "Numerical improvement in DFS favored the durvalumab arm (Data Supplement, Fig S6A). However, following the prespecified multiple testing procedure (MTP), the between-arm difference did not cross the boundary for statistical significance at this interim analysis (P = .0137; two-sided alpha boundary: .0123); follow-up continues to final analysis."
+   }
+  },
+  {
+   "id": "p44-a-efs-nodes",
+   "kind": "effect-modification-claim",
+   "endpoint": "Event-free survival by nodal involvement",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, modified intention-to-treat population",
+   "cohort": "aegean-mitt",
+   "contrast": "Perioperative durvalumab versus placebo with preoperative chemotherapy",
+   "modifier": "N2 nodal involvement",
+   "modifierBasis": "measured-characteristic",
+   "strata": [
+    "Single-station N2 disease",
+    "Multi-station N2 disease"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "numbersIn": "Data Supplement, Figure S3",
+   "analysis": "interim",
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "nAnalysed": 740,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, efficacy",
+    "text": "EFS benefit favoring the durvalumab arm (Fig 2A) was consistent with that reported previously1 and continued to be observed across subgroups prespecified at baseline (Fig 2B), including by planned neoadjuvant platinum agent (Data Supplement, Fig S2) and among patients with N2 nodal status, including single- or multi-station disease (Data Supplement, Fig S3)."
+   }
+  },
+  {
+   "id": "p44-a-efs-pcr",
+   "kind": "effect-modification-claim",
+   "endpoint": "Event-free survival by pathologic complete response",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, modified intention-to-treat population",
+   "cohort": "aegean-mitt",
+   "contrast": "Perioperative durvalumab versus placebo with preoperative chemotherapy",
+   "modifier": "Pathologic complete response",
+   "modifierBasis": "observed-outcome",
+   "strata": [
+    "Complete response at surgery",
+    "No complete response at surgery"
+   ],
+   "claim": "consistent",
+   "support": "statement-only",
+   "numbersIn": "Data Supplement, Figure S4",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, efficacy",
+    "text": "In exploratory analyses with subgroups defined by post-random assignment variables, EFS benefit favored the durvalumab arm regardless of pCR status (Data Supplement, Fig S4) and was numerically improved with versus without adjuvant treatment (Data Supplement, Fig S5)."
+   }
+  },
+  {
+   "id": "p44-a-dfs-pcr",
+   "kind": "effect-modification-claim",
+   "endpoint": "Disease-free survival by pathologic complete response",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, resected patients in the modified intention-to-treat population",
+   "cohort": "aegean-mitt-resected",
+   "contrast": "Perioperative durvalumab versus placebo with preoperative chemotherapy",
+   "modifier": "Pathologic complete response",
+   "modifierBasis": "observed-outcome",
+   "strata": [
+    "Complete response at surgery",
+    "No complete response at surgery"
+   ],
+   "claim": "differs",
+   "support": "statement-only",
+   "numbersIn": "Data Supplement, Figures S6B and S6C",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, efficacy",
+    "text": "In exploratory analyses with subgroups defined by postrandom assignment variables, a larger magnitude of DFS benefit with durvalumab was observed in patients with versus without pCR (Data Supplement, Figs S6B and S6C)."
+   }
+  },
+  {
+   "id": "p44-a-os-sensitivity",
+   "kind": "stated-comparison",
+   "endpoint": "Overall survival with COVID-19 deaths censored",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, modified intention-to-treat population",
+   "cohort": "aegean-mitt",
+   "groups": [
+    {
+     "group": "Durvalumab"
+    },
+    {
+     "group": "Placebo"
+    }
+   ],
+   "direction": "Numerically favoured durvalumab",
+   "numbersIn": "Data Supplement, Figure S8",
+   "analysis": "interim",
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, efficacy",
+    "text": "Following the prespecified MTP, OS was not formally tested for statistical significance, although numerical improvement in OS favored the durvalumab arm (Fig 3A). In a preplanned sensitivity analysis censoring patients with deaths due to COVID-19, numerical improvement in OS favoring the durvalumab arm was maintained (Data Supplement, Fig S8)."
+   }
+  },
+  {
+   "id": "p44-a-specific",
+   "kind": "stated-comparison",
+   "endpoint": "Lung cancer–specific survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, modified intention-to-treat population",
+   "cohort": "aegean-mitt",
+   "groups": [
+    {
+     "group": "Durvalumab"
+    },
+    {
+     "group": "Placebo"
+    }
+   ],
+   "direction": "Favoured durvalumab",
+   "numbersIn": "Figure 3B",
+   "analysis": "exploratory",
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, efficacy",
+    "text": "In an exploratory analysis, LCSS, which was not formally tested, also favored the durvalumab arm (Fig 3B)."
+   }
+  },
+  {
+   "id": "p44-a-subsequent",
+   "kind": "reported-percentage",
+   "endpoint": "Receipt of subsequent anticancer therapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, modified intention-to-treat population",
+   "cohort": "aegean-mitt",
+   "assessment": "After discontinuation",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 19.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 29.7
+    }
+   ],
+   "analysisSet": "modified-intention-to-treat",
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "nAnalysed": 740,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, patients and treatments",
+    "text": "Following discontinuation, 19.4% and 29.7% in the durvalumab and placebo arms, respectively, (mITT population) received subsequent anticancer therapy (eg, 7.4% and 16.8% received immunotherapy; Data Supplement, Table S3)."
+   }
+  },
+  {
+   "id": "p44-a-immunotherapy",
+   "kind": "reported-percentage",
+   "endpoint": "Receipt of subsequent immunotherapy",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, modified intention-to-treat population",
+   "cohort": "aegean-mitt",
+   "assessment": "After discontinuation",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 7.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 16.8
+    }
+   ],
+   "analysisSet": "modified-intention-to-treat",
+   "context": {
+    "location": "Results, patients and treatments",
+    "text": "Eight hundred two patients were randomly assigned; 740 comprised the modified intention-to-treat (mITT) population, of whom 473 comprised its resected subpopulation for DFS analysis (Fig 1; Data Supplement, Table S1)."
+   },
+   "nAnalysed": 740,
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, patients and treatments",
+    "text": "Following discontinuation, 19.4% and 29.7% in the durvalumab and placebo arms, respectively, (mITT population) received subsequent anticancer therapy (eg, 7.4% and 16.8% received immunotherapy; Data Supplement, Table S3)."
+   }
+  },
+  {
+   "id": "p44-a-completion",
+   "kind": "reported-percentage",
+   "endpoint": "Completion of all adjuvant treatment",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, patients receiving adjuvant treatment",
+   "cohort": "p44-a-adj",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 68.6
+    },
+    {
+     "group": "Placebo",
+     "percent": 63.7
+    }
+   ],
+   "assessment": "Completion of adjuvant therapy",
+   "subgroup": {
+    "definition": "Patients who received adjuvant treatment",
+    "basis": "received-treatment",
+    "formedAt": "after-randomization"
+   },
+   "context": {
+    "location": "Methods, treatment",
+    "text": "Patients were randomly assigned (1:1; stratified by stage and PD-L1 expression) to four cycles of platinum-based chemotherapy plus durvalumab or placebo administered once every 3 weeks, followed by surgery (Data Supplement, Fig S1). Postsurgery, patients received 12 cycles of durvalumab/placebo once every 4 weeks."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, patients and treatments",
+    "text": "Overall, 64.7% of patients received adjuvant treatment (Data Supplement, Table S1), comprising proportionally more patients with better baseline performance status than patients without adjuvant treatment (Data Supplement, Table S2), of whom 68.6% and 63.7% in the durvalumab and placebo arms, respectively, completed all adjuvant treatment."
+   }
+  },
+  {
+   "id": "p44-a-severe",
+   "kind": "reported-percentage",
+   "endpoint": "Maximum grade 3 or 4 adverse events during adjuvant treatment",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "population": "AEGEAN, resectable NSCLC, patients receiving adjuvant treatment",
+   "cohort": "p44-a-adj",
+   "groups": [
+    {
+     "group": "Durvalumab",
+     "percent": 15.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 10.6
+    }
+   ],
+   "assessment": "Maximum grade during adjuvant treatment",
+   "adverseEventGrade": {
+    "minimum": 3,
+    "maximum": 4
+   },
+   "subgroup": {
+    "definition": "Patients who received adjuvant treatment",
+    "basis": "received-treatment",
+    "formedAt": "after-randomization"
+   },
+   "context": {
+    "location": "Methods, treatment",
+    "text": "Patients were randomly assigned (1:1; stratified by stage and PD-L1 expression) to four cycles of platinum-based chemotherapy plus durvalumab or placebo administered once every 3 weeks, followed by surgery (Data Supplement, Fig S1). Postsurgery, patients received 12 cycles of durvalumab/placebo once every 4 weeks."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13850801/",
+    "location": "Results, safety",
+    "text": "During adjuvant treatment, maximum grade 3/4 AEs occurred in 15.4% and 10.6% of patients in the durvalumab and placebo arms, respectively (Data Supplement, Table S6)."
+   }
+  }
+ ]
+}

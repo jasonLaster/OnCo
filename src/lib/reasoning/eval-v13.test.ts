@@ -64,14 +64,12 @@ describe("Eval v13 clinical safety, longitudinal replay and proof integrity", ()
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.knownGaps).toBe(15);
-    expect(report.passed).toBe(0);
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(15);
     expect(report.observations).toBe(62);
-    expect(report.observationsPassed).toBe(31);
-    // A partial fix (or a regression on a working surface) can leave the same
-    // headline score. Pin the failing requirements within each probe too.
-    expect(report.probes.map(p => p.observations.filter(o => !o.pass).length))
-      .toEqual([1, 1, 4, 4, 2, 2, 2, 1, 1, 2, 1, 2, 2, 1, 5]);
+    expect(report.observationsPassed).toBe(62);
+    expect(report.probes.flatMap(p => p.observations.filter(o => !o.pass))).toEqual([]);
+    expect(report.compositePct).toBe(100);
     expect(failsEvalV13(report, true)).toBe(false);
     expect(report.compositePct).toBe(100 * report.passed / 15);
     for (const p of report.probes.filter(p => p.knownGap)) expect(p.knownGap!.trim().length, p.id).toBeGreaterThan(40);

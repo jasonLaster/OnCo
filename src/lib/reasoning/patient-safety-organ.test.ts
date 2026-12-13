@@ -9,7 +9,7 @@ import type { AtomicValues, Situation } from "./situation";
 
 const g = argumentGraph();
 const situation = { cancer: "nsclc" };
-function screen(id: string, facts: Partial<Situation> = {}, atoms: AtomicValues = {}, coAdministered?: string[][]) {
+function screenRows(id: string, facts: Partial<Situation> = {}, atoms: AtomicValues = {}, coAdministered?: string[][]) {
   const patient = { ...situation, ...facts };
   const intervention = [id];
   const model: DecisionModel = { id, title: id, situation, options: [{
@@ -22,8 +22,10 @@ function screen(id: string, facts: Partial<Situation> = {}, atoms: AtomicValues 
   const signature = (rows: typeof lite | typeof full) => rows.filter(a => a.gate !== "hepatic-function")
     .map(({ gate, dimension, severity, drugs }) => ({ gate, dimension, severity, drugs })).sort((a, b) => a.gate.localeCompare(b.gate));
   expect(signature(lite), JSON.stringify({ id, facts, atoms })).toEqual(signature(full));
-  return signature(full);
+  return { full, lite, summary: signature(full) };
 }
+
+const screen = (...args: Parameters<typeof screenRows>) => screenRows(...args).summary;
 
 it("matches the full server projection from sourced label and dosing rows", () => {
   expect(organRulesLite).toEqual(organRules);
@@ -95,7 +97,10 @@ describe("hepatic limits", () => {
     expect(screen("doxorubicin", {}, { bilirubinTimesBaseline: 2 })).toEqual([]);
     expect(screen("doxorubicin", {}, { bilirubinUmolL: 19 })).toEqual([]);
     for (const bilirubinUmolL of [20, 50, 85]) expect(screen("doxorubicin", {}, { bilirubinUmolL })).toHaveLength(1);
-    expect(screen("docetaxel", { hepaticFunction: ["adequate"] }, { bilirubinTimesUln: 2 })).toEqual([]);
+    const { full, lite } = screenRows("docetaxel", { hepaticFunction: ["adequate"] }, { bilirubinTimesUln: 2 });
+    for (const rows of [full, lite]) expect(rows).toMatchObject([{
+      gate: "docetaxel-hepatic", severity: "hold", dimension: "bilirubin", basis: expect.stringMatching(/conflicts.*adequate liver function/i),
+    }]);
   });
 });
 

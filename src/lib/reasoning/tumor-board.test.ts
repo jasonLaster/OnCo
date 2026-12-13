@@ -12,6 +12,27 @@ const net = decisionModels.find(m => m.situation.cancer === "neuroendocrine")!;
 const P = (s: Record<string, unknown>) => s as Situation;
 const rules = (s: Record<string, unknown>) => situationConflicts(P(s), g.cancerParents).map(c => c.rule);
 
+describe("conventional gestational trophoblastic neoplasia", () => {
+  const cancer = "gestational-trophoblastic";
+  const model = decisionModels.find(m => m.id === "gtn-treatment-decision")!;
+  it("rejects a definite stage IV and low-risk conflict before ranking", () => {
+    for (const setting of ["low", "upper-low", "adverse"] as const) {
+      const b = compareOptionsForBoard(g, model, { cancer, clinicalStage: ["IV"], gtnSetting: [setting], gtnCourse: ["untreated"] });
+      expect(b.rejected).toBe(true);
+      expect(b.conflicts).toMatchObject([{ rule: "gtn-stage-iv-is-high-risk", dimensions: ["clinicalStage", "gtnSetting"] }]);
+      expect(b.strata).toEqual([]);
+      expect(b.pending).toEqual([]);
+    }
+  });
+  it("keeps mixed, missing, high-risk and separately classified settings open", () => {
+    for (const gtnSetting of [["high"], ["induction"], ["pstt-spread"], ["low", "high"]])
+      expect(rules({ cancer, clinicalStage: ["IV"], gtnSetting })).toEqual([]);
+    for (const clinicalStage of [undefined, ["I"], ["II"], ["III"], ["III", "IV"]])
+      expect(rules({ cancer, clinicalStage, gtnSetting: ["low"] })).toEqual([]);
+    expect(rules({ cancer: "breast-cancer", clinicalStage: ["IV"], gtnSetting: ["low"] })).toEqual([]);
+  });
+});
+
 describe("neuroendocrine grade and Ki-67 (WHO 2019)", () => {
   it("rejects a grade the Ki-67 index contradicts", () => {
     expect(rules({ cancer: "neuroendocrine", netGrade: ["grade-1"], netKi67: ["above-20-through-55"] })).toContain("net-grade-1-has-ki67-below-3");

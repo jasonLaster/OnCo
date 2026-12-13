@@ -652,6 +652,32 @@ describe("primary-specific replay and patient-wide safety (v13)", () => {
     expect(projectCareState(events, { ...feb, primaryId: "colorectal" }).toPatientInput(second.patient).patient).toEqual(first.patient);
   });
 
+  it("retains legacy exposure without using another cancer's treatment to qualify for maintenance", () => {
+    const events: CareEvent[] = [
+      { ...day("first"), kind: "diagnosis", cancerId: "pancreatic" },
+      { ...day("start", "2025-01-02"), kind: "treatment-start", drugs: ["gemcitabine"], line: 1 },
+      { ...day("stop", "2025-01-15"), kind: "treatment-stop", startEventId: "start", reason: "planned-completion" },
+      { ...day("next", "2025-02-01"), kind: "diagnosis", cancerId: "urothelial" },
+    ];
+    const read = () => projectCareState(events, march).toPatientInput(uro.situation);
+    const input = read();
+    expect(input.priorDrugs).toEqual(["gemcitabine"]);
+    expect(input.priorLines).toBeUndefined();
+    expect(input.priorDrugsForPrimary).toBeNull();
+    const prerequisite = (visit: typeof input) => tumorBoard(g, uro, visit.patient, visit).options
+      .find(o => o.id === "uro-avelumab")!.prerequisites[0].status;
+    expect(prerequisite(input)).toBe("unknown");
+    expect(prerequisite(JSON.parse(JSON.stringify(input)))).toBe("unknown");
+    events.push({ ...day("later", "2025-02-02"), kind: "treatment-start", drugs: ["cisplatin"], line: 1 });
+    const later = read();
+    expect(later.priorDrugsForPrimary).toEqual(["cisplatin"]);
+    expect(later.priorLines?.map(l => l.drug)).toEqual(["cisplatin"]);
+    expect(prerequisite(later)).toBe("unmet");
+    const scoped = projectCareState(events, { ...march, primaryId: "urothelial" }).toPatientInput(uro.situation);
+    expect(scoped.priorDrugs).toEqual(["cisplatin"]);
+    expect(scoped.timeline.lifetimeDrugs).toEqual(["gemcitabine", "cisplatin"]);
+  });
+
   it("keeps same-site primaries separate through a late corrected biopsy and linked treatment stop", () => {
     const events: CareEvent[] = [
       { ...day("dx"), primaryId: "a", kind: "diagnosis", cancerId: "rcc", stage: "IV", histology: "clear-cell" },
@@ -674,6 +700,7 @@ describe("primary-specific replay and patient-wide safety (v13)", () => {
     expect(second.timeline.primaryId).toBe("b");
     expect(second.patient).toEqual({ cancer: "rcc" });
     expect(second.priorDrugs).toBeUndefined();
+    expect(second.timeline.lifetimeDrugs).toEqual(["cisplatin"]);
     expect(second.atoms).toEqual({ priorCisplatinMgM2: 200 });
     expect(second.timeline.resistanceEvidence).toEqual([]);
     expect(b.progressions).toEqual([]);

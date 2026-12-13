@@ -28,8 +28,8 @@
  *  - A measured value acts only when it was measured. An absent, blank, non-numeric or negative value is silence,
  *    never reassurance and never a trigger. A measurement takes precedence over a stated band on the same quantity.
  *  - A cut is applied exactly as its label words it: "less than 45 mL/min" is strict, "30 to 50 mL/min" is inclusive.
- *  - A drug that only a co-administered backbone gives is never dropped. A board gate it trips is downgraded to a
- *    warning (the backbone was the investigator's choice); an organ screen holds only a drug every regimen gives.
+ *  - A drug that only a co-administered backbone gives is never dropped. The least restrictive permitted regimen decides
+ *    whether the gate blocks treatment. An organ screen holds only a drug every regimen gives.
  *  - A drug applied to the skin is read on its own label: a rule written for systemic treatment does not read it.
  *  - An option whose own evidence is written on the dimension is decided by its evidence; a model that reads the
  *    dimension elsewhere turns the rule's finding into a deferred warning.
@@ -42,6 +42,44 @@
 export type CompiledSeverity = "warning" | "hold" | "contraindicated";
 export const COMPILED_SEVERITIES: readonly CompiledSeverity[] = ["contraindicated", "hold", "warning"];
 const RANK: Readonly<Record<CompiledSeverity, number>> = { contraindicated: 0, hold: 1, warning: 2 };
+
+/** The cumulative anthracycline atoms and the dose at which each holds a further course of the class. */
+export const ANTHRACYCLINE_CUMULATIVE_ATOMS = [
+  { atom: "priorDoxorubicinMgM2", drug: "doxorubicin", holdAtMgM2: 400 },
+  { atom: "priorEpirubicinMgM2", drug: "epirubicin", holdAtMgM2: 900 },
+  { atom: "priorLiposomalDoxorubicinMgM2", drug: "liposomal doxorubicin", holdAtMgM2: 450 },
+] as const;
+
+// Salvage TIP in germ-cell cancer has a separate treatment context.
+export const isPenileTip = (cancer: string | undefined, drugs: readonly string[]) =>
+  cancer === "penile" && ["paclitaxel", "ifosfamide", "cisplatin"].every(d => drugs.includes(d)) && !drugs.includes("carboplatin");
+
+/** A drug contraindication blocks the choice only when even the least restrictive alternative blocks it.
+ * Unverified trial fitness remains a review of the chosen combination. */
+export function backboneSeverity(hits: readonly ({ severity: CompiledSeverity } | undefined)[], fitness: boolean): CompiledSeverity {
+  if (fitness || !hits.length || hits.some(h => !h || h.severity === "warning")) return "warning";
+  return hits.some(h => h?.severity === "hold") ? "hold" : "contraindicated";
+}
+
+// Only the irinotecan injection label below is being applied to *6 carriers.
+// A bare "6/6" can describe wild type at *28 and is not the diplotype "*6/*6".
+export const GENOTYPE_REVIEWS = [
+  {
+    gate: "ugt1a1-poor-metaboliser", atom: "ugt1a1Genotype", gene: "UGT1A1", drug: "irinotecan",
+    values: ["*6/*6", "*6/*28", "*28/*6"],
+    basis: "Reduced UGT1A1 activity increases the risk of severe neutropenia with irinotecan. Review the starting dose and blood count monitoring before treatment (US irinotecan label, DailyMed setid b3526a9e-9408-4be5-bac7-8b9cf1babdab, sections 2.3 and 5.3).",
+  },
+  ...([
+    { gate: "tpmt-deficiency", atom: "tpmtStatus", gene: "TPMT" },
+    { gate: "nudt15-deficiency", atom: "nudt15Status", gene: "NUDT15" },
+  ] as const).map(r => ({
+    ...r, drug: "mercaptopurine", values: ["poor-metaboliser"],
+    basis: `Poor metabolism due to ${r.gene} deficiency increases the risk of bone marrow suppression with mercaptopurine. Review the starting dose and blood count monitoring before treatment (US mercaptopurine label, DailyMed setid 0a366cf3-91f0-4aa4-8f34-a7a27cad8f15, sections 2.2 and 5.1).`,
+  })),
+] as const;
+
+export const homozygous28 = (value: unknown) => value === "*28/*28" || value === "homozygous-28";
+export const CYP_CONFLICT_REVIEW = "Both a strong CYP3A4 inducer and a strong inhibitor are active. Hold treatment until a pharmacist reviews the medicines.";
 
 export type SafetyRuleFamily =
   | "ddi" | "organ-renal" | "organ-hepatic" | "organ-haematologic" | "qtc" | "pharmacogenomic" | "comorbidity-or-exposure";
@@ -77,14 +115,14 @@ export type SafetyMetric = keyof typeof METRIC_ATOMS;
  * How a rule is applied to an option:
  *   gate         a board gate on a stated fact (or a measurement that refines one): skipped when the option's evidence
  *                is written on the dimension, deferred to a warning when the model reads it elsewhere, first rule per
- *                gate id wins, and a backbone-only trip is a warning.
+ *                gate id wins, and only mandatory backbone risks can block treatment.
  *   screen       an organ or blood-count screen over every drug of every regimen; holds only a drug every regimen
  *                gives, and yields to a board gate of the same id.
  *   own-measure  a measurement against the option's own drugs (QTc, cumulative dose); never deferred.
  *   interaction  a drug interaction over every regimen, with in-plan pairs read within one regimen only.
  */
 export type RuleMode = "gate" | "screen" | "own-measure" | "interaction";
-/** What a co-administered backbone does to the rule: downgrade a trip to a warning, read it as the option's own,
+/** What a co-administered backbone does to the rule: take the least restrictive match, read it as the option's own,
  * hold only a drug every regimen gives, or nothing (the rule reads the option's own drugs). */
 export type BackbonePolicy = "downgrade" | "as-own" | "every-regimen" | "none";
 
@@ -104,7 +142,7 @@ export type SafetyCondition =
     /** A measurement that replaces the stated band when given (`MEASURE_BANDS` names its band). */
     measured?: MeasuredCut & { severity?: CompiledSeverity };
   }
-  | ({ kind: "measured"; require?: Suppression; bandDimension?: string; suppressIf?: Suppression } & MeasuredCut)
+  | ({ kind: "measured"; enzymes?: typeof DOCETAXEL_LIMITS; require?: Suppression; bandDimension?: string; suppressIf?: Suppression } & MeasuredCut)
   | { kind: "grade"; metric: "childPugh"; grades: string[]; avoidSevere: boolean; bandDimension: string; suppressIf?: Suppression }
   | { kind: "range"; metric: SafetyMetric; ranges: [number, number][]; unit: string; suppressIf?: Suppression }
   | ({ kind: "qtc"; plausible: [number, number]; suppressIf?: Suppression } & MeasuredCut)
@@ -240,6 +278,39 @@ const nonNegative = (v: unknown): number | undefined => {
   const n = finite(v);
   return n !== undefined && n >= 0 ? n : undefined;
 };
+// Bilirubin conversion factor (https://pmc.ncbi.nlm.nih.gov/articles/PMC11135587/).
+// An absolute concentration and a multiple of normal are comparable only with the reporting lab's ULN.
+// When more than one reading is supplied, a lower one cannot clear a higher one.
+export function bilirubin(atoms: NonNullable<CompiledPatient["atoms"]>) {
+  const umol = (mg: number) => mg * 17.1;
+  const uln = nonNegative(atoms.bilirubinUlnUmolL) || umol(nonNegative(atoms.bilirubinUlnMgDl) ?? 0);
+  const absolute = Math.max(nonNegative(atoms.bilirubinUmolL) ?? 0, umol(nonNegative(atoms.bilirubinMgDl) ?? 0));
+  const multiple = nonNegative(atoms.bilirubinTimesUln) ?? 0;
+  return {
+    umol: Math.max(absolute, multiple * uln),
+    timesUln: Math.max(multiple, uln ? absolute / uln : 0),
+  };
+}
+
+export function childPughGrades(patient: Readonly<Record<string, unknown>>, atoms: NonNullable<CompiledPatient["atoms"]>) {
+  const bands = patient.hepaticFunction;
+  const child = String(atoms.childPugh ?? "").trim().toUpperCase();
+  const classes: Record<string, string> = { a: "A", b: "B", b7: "B", "b8-9": "B", c: "C" };
+  return /^[ABC]$/.test(child) ? [child]
+    : Array.isArray(patient.childPugh) && patient.childPugh.length ? patient.childPugh.map(g => classes[String(g).toLowerCase()])
+    : Array.isArray(bands) ? bands.map(b => HEPATIC_BAND_GRADES[b]) : [];
+}
+
+export const LIVER_DISCREPANCY = " This result conflicts with the recorded assessment of adequate liver function. Check both before treatment.";
+export const DOXORUBICIN_LIMIT = 85.5;
+export const DOCETAXEL_LIMITS = { transaminase: 1.5, alp: 2.5 };
+
+export function liverEnzymes(atoms: NonNullable<CompiledPatient["atoms"]>, limits = DOCETAXEL_LIMITS) {
+  const transaminase = Math.max(nonNegative(atoms.astTimesUln) ?? 0, nonNegative(atoms.altTimesUln) ?? 0);
+  const alp = Math.max(nonNegative(atoms.alkalinePhosphataseTimesUln) ?? 0, nonNegative(atoms.alpTimesUln) ?? 0);
+  if (transaminase > limits.transaminase && alp > limits.alp) return [String(transaminase), String(alp)];
+}
+
 export function compare(n: number, comparator: Comparator, cutoff: number): boolean {
   return comparator === "<" ? n < cutoff : comparator === "<=" ? n <= cutoff : comparator === ">" ? n > cutoff : n >= cutoff;
 }
@@ -337,8 +408,8 @@ export function evaluateCompiledRules(
 ): SafetyFinding[] {
   const list: readonly CompiledSafetyRule[] = isRuleList(rules) ? rules : rules.rules;
   const routeLabels: CompiledSafetyPack["routeLabels"] = isRuleList(rules) ? {} : rules.routeLabels;
-  const facts = patient.facts ?? {};
   const atoms = patient.atoms ?? {};
+  const facts: NonNullable<CompiledPatient["facts"]> = homozygous28(atoms.ugt1a1Genotype) ? { ...patient.facts, ugt1a1Genotype: ["homozygous-28"] } : patient.facts ?? {};
   const lineage = patient.lineage ?? [];
   const own = unique(option.drugs);
   const declared = option.regimens?.length ? option.regimens : undefined;
@@ -403,9 +474,10 @@ export function evaluateCompiledRules(
     let viaBackbone = false;
     if (m && rule.backbone === "as-own") viaBackbone = m.drugs.every(d => !own.includes(d));
     if (!m && rule.backbone === "downgrade" && declared) {
-      const found = unique(declared.flatMap(r => matchGate(rule, r, ctx)?.drugs ?? []));
+      const hits = declared.map(r => matchGate(rule, r, ctx));
+      const found = unique(hits.flatMap(h => h?.drugs ?? []));
       if (found.length) {
-        m = { drugs: found, severity: "warning" };
+        m = { drugs: found, severity: backboneSeverity(hits, !!c.fitness) };
         viaBackbone = true;
       }
     }
@@ -417,7 +489,8 @@ export function evaluateCompiledRules(
       ? { dimension: c.dimension, values: [...values], metric: c.measured!.metric, value: measuredValue }
       : { dimension: c.dimension, values: [...values] };
     const activeIld = patient.activeIld && c.dimension === "priorIld" && !viaBackbone;
-    out.push(finding(option, rule, deferred ? "warning" : activeIld ? "hold" : m.severity, m.drugs, trigger, { viaBackbone, deferredToModel: deferred }));
+    const tip = rule.gate === "neuropathy" && isPenileTip(option.modelCancer, own);
+    out.push(finding(option, rule, deferred ? "warning" : tip || activeIld ? "hold" : m.severity, m.drugs, trigger, { viaBackbone, deferredToModel: deferred }));
   }
 
   // Organ and blood-count screens over every regimen. A board gate of the same id has already spoken.
@@ -430,7 +503,9 @@ export function evaluateCompiledRules(
       if (!hit) continue;
       let severity = hit.severity ?? rule.severity;
       if (severity !== "warning" && !regimens.every(r => r.includes(drug))) severity = "warning";
-      out.push(finding(option, rule, severity, [drug], hit.trigger, { viaBackbone: !own.includes(drug) }));
+      const result = finding(option, rule, severity, [drug], hit.trigger, { viaBackbone: !own.includes(drug) });
+      if (rule.family === "organ-hepatic" && facts.hepaticFunction?.includes("adequate")) result.requiredCheck += LIVER_DISCREPANCY;
+      out.push(result);
       // Ordered label floors (e.g. gemcitabine) speak once per drug, at the first crossed floor.
       spoken.add(rule.gate);
     }
@@ -445,7 +520,8 @@ export function evaluateCompiledRules(
       if (!values?.length || !values.every(v => typeof v === "string" && c.allIn.includes(v))) continue;
       const found = routed(rule, everyDrug, option).filter(d => covers(rule, d));
       if (found.length) {
-        out.push(finding(option, rule, rule.severity, found, { dimension: c.dimension, values: values.map(String) },
+        const reported = rule.gate === "comedication-conflict" ? ["strong-inducer", "strong-inhibitor"] : values.map(String);
+        out.push(finding(option, rule, rule.severity, found, { dimension: c.dimension, values: reported },
           { viaBackbone: found.every(d => !own.includes(d)) }));
       }
     } else if (c.kind === "in-plan") {
@@ -527,8 +603,12 @@ function screenHit(
 ): { severity?: CompiledSeverity; trigger: SafetyFinding["trigger"] } | undefined {
   if (c.kind === "measured") {
     if (suppressed(c.suppressIf, facts) || (c.require && !suppressed(c.require, facts))) return undefined;
-    const n = nonNegative(atoms[METRIC_ATOMS[c.metric]]);
-    if (n !== undefined) return compare(n, c.comparator, c.cutoff) ? { trigger: { metric: c.metric, value: n } } : undefined;
+    const n = c.metric === "bilirubinUln" ? bilirubin(atoms).timesUln
+      : c.metric === "bilirubinUmol" ? bilirubin(atoms).umol : nonNegative(atoms[METRIC_ATOMS[c.metric]]);
+    if (n !== undefined && compare(n, c.comparator, c.cutoff)) return { trigger: { metric: c.metric, value: n } };
+    const enzymes = c.enzymes && liverEnzymes(atoms, c.enzymes);
+    if (enzymes) return { trigger: { dimension: "hepaticFunction", values: enzymes } };
+    if (n !== undefined) return undefined;
     if (!c.bandDimension) return undefined;
     // A broader band cannot prove that a narrower floor was crossed.
     const bands = stated(facts, c.bandDimension);
@@ -540,15 +620,16 @@ function screenHit(
   }
   if (c.kind === "grade") {
     if (suppressed(c.suppressIf, facts)) return undefined;
-    const bands = stated(facts, c.bandDimension);
-    const grades = bands ? bands.map(b => HEPATIC_BAND_GRADES[b]) : [atoms[METRIC_ATOMS.childPugh]];
-    if (!grades.every(g => typeof g === "string" && /^[ABC]$/.test(g) && c.grades.includes(g))) return undefined;
-    const severity: CompiledSeverity = c.avoidSevere && grades.every(g => g === "C") ? "hold" : "warning";
-    return { severity, trigger: bands ? { dimension: c.bandDimension, values: [...bands] } : { metric: "childPugh", value: String(grades[0]) } };
+    const grades = childPughGrades(facts ?? {}, atoms);
+    if (!grades.length || !grades.every(g => g && c.grades.includes(g))) return undefined;
+    return {
+      severity: c.avoidSevere && grades.every(g => g === "C") ? "hold" : undefined,
+      trigger: { dimension: c.bandDimension, values: grades },
+    };
   }
   if (c.kind === "range") {
     if (suppressed(c.suppressIf, facts)) return undefined;
-    const n = nonNegative(atoms[METRIC_ATOMS[c.metric]]);
+    const n = c.metric === "bilirubinUmol" ? bilirubin(atoms).umol : nonNegative(atoms[METRIC_ATOMS[c.metric]]);
     return n !== undefined && c.ranges.some(([lo, hi]) => n >= lo && n <= hi) ? { trigger: { metric: c.metric, value: n } } : undefined;
   }
   return undefined;
@@ -757,14 +838,14 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
   const RENAL = ["crcl-30-to-59", "crcl-under-30"];
   const UNDER_30 = [{ values: ["crcl-under-30"], severity: "hold" as const }];
 
-  // Renal: the label's own clearance rows (warnings), then the board's renal gates.
+  // Renal: the label clearance rows, including the brentuximab hold, then the board renal gates.
   const renalDrugs = Object.keys(source.organ.renal).sort();
   for (const drug of renalDrugs) {
     const r = source.organ.renal[drug];
     if (r.kind === "egfr" || HAND_RENAL.includes(drug)) continue;
     const cut = crclCut(r);
     gate({
-      ruleId: `${drug}-renal:label`, gate: `${drug}-renal`, family: "organ-renal", drugs: [drug], severity: "warning",
+      ruleId: `${drug}-renal:label`, gate: `${drug}-renal`, family: "organ-renal", drugs: [drug], severity: drug === "brentuximab-vedotin" ? "hold" : "warning",
       condition: { kind: "stated", dimension: "renalFunction", when: compare(59, cut.comparator, cut.cutoff) ? RENAL : ["crcl-under-30"], measured: cut },
       requiredCheck: "creatinine clearance (Cockcroft-Gault)",
     });
@@ -991,27 +1072,41 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
       condition: { kind: "measured", ...crclCut(r) }, requiredCheck: "eGFR", sourceBasis: labelBasis(drug),
     });
   }
-  const ADEQUATE: Suppression = { dimension: "hepaticFunction", values: ["adequate"], how: "any" };
   for (const drug of Object.keys(source.organ.liver).sort()) {
     const r = source.organ.liver[drug];
     const base = { ruleId: `${drug}-hepatic:label`, gate: `${drug}-hepatic`, family: "organ-hepatic" as const, drugs: [drug], sourceBasis: labelBasis(drug) };
     if (r.kind === "grades") {
       screen({
-        ...base, severity: "warning", requiredCheck: "Child-Pugh class",
-        condition: { kind: "grade", metric: "childPugh", grades: r.grades.split(""), avoidSevere: r.avoidSevere, bandDimension: "hepaticFunction", suppressIf: ADEQUATE },
+        ...base, severity: drug === "brentuximab-vedotin" ? "hold" : "warning", requiredCheck: "Child-Pugh class",
+        condition: { kind: "grade", metric: "childPugh", grades: r.grades.split(""), avoidSevere: r.avoidSevere, bandDimension: "hepaticFunction" },
       });
     } else if (r.kind === "umol") {
+      // Severe findings take precedence over dose review, even with a lower bilirubin.
+      if (drug === "doxorubicin") {
+        const severe = { ...base, severity: "contraindicated" as const, sourceBasis: { citation: "dailymed:5f71f79a-4f14-472d-b982-e28c3ce8f972", section: "4" } };
+        screen({
+          ...severe, ruleId: base.gate + ":class-c", requiredCheck: "Child-Pugh class",
+          condition: { kind: "grade", metric: "childPugh", grades: ["C"], avoidSevere: false, bandDimension: "hepaticFunction" },
+        });
+        screen({
+          ...severe, ruleId: base.gate + ":severe", requiredCheck: "bilirubin (µmol/L)",
+          condition: { kind: "measured", metric: "bilirubinUmol", comparator: ">", cutoff: DOXORUBICIN_LIMIT, unit: "µmol/L" },
+        });
+      }
       screen({
         ...base, severity: "warning", requiredCheck: "bilirubin (µmol/L)",
-        condition: { kind: "range", metric: "bilirubinUmol", ranges: r.ranges.map(([lo, hi]) => [lo, hi] as [number, number]), unit: "µmol/L", suppressIf: ADEQUATE },
+        condition: { kind: "range", metric: "bilirubinUmol", unit: "µmol/L",
+          ranges: drug === "doxorubicin" ? [[r.ranges[0][0], DOXORUBICIN_LIMIT]] : r.ranges.map(([lo, hi]) => [lo, hi] as [number, number]) },
       });
     } else {
       const uln = r.kind === "above-uln";
       screen({
-        ...base, severity: "hold", requiredCheck: uln ? "bilirubin against the upper limit of normal" : "bilirubin against baseline",
+        ...base, severity: "hold", requiredCheck: drug === "docetaxel" ? "bilirubin, AST, ALT and alkaline phosphatase against the upper limits of normal"
+          : uln ? "bilirubin against the upper limit of normal" : "bilirubin against baseline",
         condition: uln
-          ? { kind: "measured", metric: "bilirubinUln", comparator: ">", cutoff: 1, unit: "× ULN", suppressIf: ADEQUATE }
-          : { kind: "measured", metric: "bilirubinBaseline", comparator: ">=", cutoff: 2, unit: "× baseline", suppressIf: ADEQUATE },
+          ? { kind: "measured", metric: "bilirubinUln", comparator: ">", cutoff: 1, unit: "× ULN",
+            ...(drug === "docetaxel" ? { enzymes: { ...DOCETAXEL_LIMITS } } : {}) }
+          : { kind: "measured", metric: "bilirubinBaseline", comparator: ">=", cutoff: 2, unit: "× baseline" },
       });
     }
   }
@@ -1047,6 +1142,21 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     }
   }
 
+  for (const { gate, atom, gene, drug, values, basis } of GENOTYPE_REVIEWS) {
+    if (opts.includeBasisText) bases[gate] = basis;
+    rules.push({
+      ruleId: gate, gate, family: "pharmacogenomic", mode: "interaction", route: "any", drugs: [drug],
+      appliesToBackbones: true, backbone: "as-own", severity: "warning", gene, phenotype: [...values],
+      condition: { kind: "exposure", atom, dimension: atom, allIn: [...values] },
+      requiredCheck: `${gene} dose and toxicity review for ${drug}`, sourceBasis: basisFrom(basis, BOARD),
+    });
+  }
+  rules.push({
+    ruleId: "comedication-conflict", gate: "comedication-conflict", family: "ddi", mode: "interaction", route: "any",
+    drugs: sorted([...L.cyp3a4InducerTargets, ...L.cyp3a4InhibitorTargets]), appliesToBackbones: true, backbone: "as-own",
+    severity: "hold", condition: { kind: "exposure", atom: "cyp3a4ComedicationConflict", dimension: "cyp3a4Comedication", allIn: ["hold"] },
+    requiredCheck: CYP_CONFLICT_REVIEW, sourceBasis: { citation: "onco:care-timeline.ts" },
+  });
   // Interactions.
   const D = source.ddi;
   const interaction = (r: Omit<CompiledSafetyRule, "mode" | "appliesToBackbones" | "backbone" | "family" | "severity">) =>
@@ -1136,12 +1246,13 @@ export function compileSafetyRulePack(source: SafetyRuleSource, opts: { includeB
     requiredCheck: "nerve symptoms, hearing and kidney function", sourceBasis: { citation: "pmc:PMC10891440" },
   });
 
+  // Older proof builders pass the drug lists without the optional board tables.
+  for (const { atom, holdAtMgM2 } of source.board?.anthracyclineLimits ?? ANTHRACYCLINE_CUMULATIVE_ATOMS) own({
+    ruleId: `anthracycline-cumulative:${atom}`, gate: "anthracycline-cumulative", family: "comorbidity-or-exposure",
+    drugs: sorted(L.anthracyclines), severity: "hold", requiredCheck: "cumulative anthracycline exposure", sourceBasis: gateBasis("anthracycline-cumulative"),
+    condition: { kind: "measured", metric: atom, comparator: ">=", cutoff: holdAtMgM2, unit: "mg/m²" },
+  });
   if (source.board) {
-    for (const { atom, holdAtMgM2 } of source.board.anthracyclineLimits) own({
-      ruleId: `anthracycline-cumulative:${atom}`, gate: "anthracycline-cumulative", family: "comorbidity-or-exposure",
-      drugs: sorted(L.anthracyclines), severity: "hold", requiredCheck: "cumulative anthracycline exposure", sourceBasis: gateBasis("anthracycline-cumulative"),
-      condition: { kind: "measured", metric: atom, comparator: ">=", cutoff: holdAtMgM2, unit: "mg/m²" },
-    });
     // patient-safety.ts platinumFreeIntervalFinding and mediastinalRadiotherapyFinding include backbones.
     for (const [id, drugs, metric, comparator, cutoff, unit, backbone] of [
       ["platinum-free-interval", source.board.platinums, "platinumFreeMonths", "<", 6, "months", "downgrade"],
@@ -1264,10 +1375,7 @@ function wireDictionary() {
     const empty = compileSafetyRulePack({
       board: {
         cytotoxic: [], platinums: [], renal: {}, anc: [],
-        anthracyclineLimits: [
-          { atom: "priorDoxorubicinMgM2", holdAtMgM2: 0 }, { atom: "priorEpirubicinMgM2", holdAtMgM2: 0 },
-          { atom: "priorLiposomalDoxorubicinMgM2", holdAtMgM2: 0 },
-        ],
+        anthracyclineLimits: ANTHRACYCLINE_CUMULATIVE_ATOMS,
       },
       lists: {
         checkpoint: [], anthracyclines: [], her2Directed: [], lvefLabelled: [], neurotoxic: [], ildAdcs: [], ildLabelled: [],
@@ -1278,7 +1386,12 @@ function wireDictionary() {
       qt: { startLimitMs: {}, barredAtLimit: [], plausibleMs: [0, 0] }, cisplatinCumulativeReviewMgM2: 0,
       // Blank ids instantiate the generic per-drug row shapes without embedding a drug list.
       organ: {
-        renal: { "": { kind: "severe" } }, liver: { "": { kind: "grades", grades: "", avoidSevere: false } },
+        renal: { "": { kind: "severe" } },
+        liver: {
+          "": { kind: "grades", grades: "", avoidSevere: false },
+          // Instantiate the compound label checks so their full conditions need not travel per page.
+          docetaxel: { kind: "above-uln" }, doxorubicin: { kind: "umol", ranges: [[0, 0]] },
+        },
         counts: { "": { anc: { floor: 0, hold: true }, platelets: { floor: 0, hold: true } } },
       },
       ddi: { acid: {}, pgp: [], cyp2c8: [], cyp1a2: [], substrates: [], inducer: {}, inhibitor: {}, inr: [], inPlanExceptions: [] },
@@ -1486,7 +1599,14 @@ export function mirrorCases(pack: Pick<CompiledSafetyPack, "rules">, dimensionVa
     add("invalid", {}, { [atom]: "not measured" });
   }
   for (const g of ["A", "B", "C"]) add("boundary", {}, { childPugh: g });
-  // A measurement and a stated band that disagree: the measurement decides, and a stated band that silences it does.
+  for (const ugt1a1Genotype of ["*28/*28", "homozygous-28"]) add("positive", {}, { ugt1a1Genotype });
+  add("negative", {}, { ugt1a1Genotype: "*1/*1", tpmtStatus: "normal-metaboliser", nudt15Status: "normal-metaboliser" });
+  add("conflict", { cyp3a4Comedication: ["strong-inducer", "strong-inhibitor"] }, { cyp3a4ComedicationConflict: "hold" });
+  add("boundary", {}, { bilirubinMgDl: 5 });
+  add("boundary", {}, { bilirubinMgDl: 6 });
+  add("boundary", {}, { astTimesUln: 2, alkalinePhosphataseTimesUln: 3 });
+  add("boundary", {}, { altTimesUln: 2, alpTimesUln: 3 });
+  // Conflicts between measurements and stated bands.
   add("conflict", { renalFunction: ["crcl-60-or-higher"] }, { creatinineClearanceMlMin: 25 });
   add("conflict", { renalFunction: ["crcl-under-30"] }, { creatinineClearanceMlMin: 90 });
   add("conflict", { baselineQtc: ["qtc-over-480"] }, { qtcMs: 470 });

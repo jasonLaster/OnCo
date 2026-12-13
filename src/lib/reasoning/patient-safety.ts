@@ -1,3 +1,4 @@
+import { homozygous28, type GENOTYPE_REVIEWS } from "./safety-rules-compiled";
 import {
   FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS, isIntensiveRegimen, systemic, topicalDrugs,
 } from "./safety-fitness";
@@ -7,7 +8,7 @@ import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
-  ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
+  atomReviewAlerts, ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
   METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
 } from "@/components/ReasoningWorkbenchSafety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
@@ -298,6 +299,7 @@ export type SafetySeverity = "contraindicated" | "hold" | "warning";
 export type SafetyGateId =
   | OrganGate
   | DdiGate
+  | typeof GENOTYPE_REVIEWS[number]["gate"] | "comedication-conflict"
   | "checkpoint-ineligible" | "cisplatin-renal" | "cardiac-lvef" | "neuropathy" | "ild-deruxtecan" | "ild-checkpoint"
   | "fitness-not-fit" | "fitness-less-fit" | "performance-status-3-4" | "performance-status-2"
   | "plasma-ctdna-negative" | "pdl1-assay"
@@ -345,7 +347,7 @@ export type SafetyAlert = {
   kind: "contraindication" | "unverified-fitness" | "assay-sensitivity";
   severity: SafetySeverity;
   /** A stated dimension or the measured cumulative exposure that set the gate off. */
-  dimension: Dimension | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin"
+  dimension: Dimension | "tpmtStatus" | "nudt15Status" | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin"
     | "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2" | "priorMediastinalRadiotherapyGy";
   values: readonly string[];
   /** The option's drugs that trip the gate; empty for an assay gate. */
@@ -1090,7 +1092,10 @@ function screenedAlerts(
   model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>,
   atoms?: AtomicValues, measurements?: ReturnType<typeof measuredSafetyFacts>,
 ) {
-  const alerts = optionAlerts(model, o, patient, open, parents, atoms, measurements);
+  const facts: Situation = homozygous28(atoms?.ugt1a1Genotype) ? { ...patient, ugt1a1Genotype: ["homozygous-28"] } : patient;
+  const alerts = optionAlerts(model, o, facts, open, parents, atoms, measurements);
+  if (open && atoms) alerts.push(...atomReviewAlerts(o.id, safetyRegimens(o), atoms,
+    d => CYP3A4_INDUCER_TARGETS.includes(d) || CYP3A4_INHIBITOR_TARGETS.includes(d)));
   if (open && organScreen.hasInputs(patient, atoms))
     alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, atoms, alerts));
   return alerts;

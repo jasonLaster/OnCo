@@ -117,6 +117,8 @@ function phrasesOf(e: CorpusEntity | undefined, id: string): string[] {
 /** Cooperative groups and networks that trial names are written with in front ("CCTG CE.6", "EORTC 26062"). */
 const GROUP_PREFIX = /^(?:CCTG|NCIC(?: CTG)?|EORTC|NRG|RTOG|SWOG|ECOG(?:-ACRIN)?|GOG|ENGOT|AGO|GBG|NSABP|CALGB|ACOSOG|JCOG|WJOG|GETUG|UNICANCER|GORTEC|TROG|ANZUP|MRC|NCRI)[ -]+(.+)$/i;
 const STOPPY = /^(?:the|a|an|of|and|or|in|for|with|to|trial|study|cancer|drug|therapy)$/;
+/** Biomarker, target and cancer abbreviations that appear in parentheticals of descriptive registry titles (e.g. "(HER2)") and never name a trial. */
+const NOT_A_TRIAL_TERM = /^(?:her2|egfr|alk|ros1|ret|met|kras|braf|brca|brca1|brca2|pdl1|pd l1|msi|msi h|mmr|dmmr|tnbc|nsclc|sclc|dlbcl|cll|aml|mds|cml|all|rcc|hcc|crc|gist|hnscc|cscc|bcc|pcnsl|gtn|nmibc|cup|hr|er|pr)$/;
 /** A phrase that begins or ends on one of these is a fragment of a longer name ("and adc payloads"), not a name. */
 const CONNECTIVE = /^(?:the|a|an|of|and|or|in|for|with|to)$/;
 
@@ -139,6 +141,7 @@ function termRows(kind: ReasoningTerm[1], records: Array<{ id: string; phrases: 
       const n = normalise(p);
       const toks = n.split(" ").filter(Boolean);
       if (!toks.length || toks.length > 6 || n.length < 3 || toks.every((t) => STOPPY.test(t)) || /^\d+$/.test(n) || CONNECTIVE.test(toks[0]) || CONNECTIVE.test(toks[toks.length - 1])) continue;
+      if (kind === "trial" && NOT_A_TRIAL_TERM.test(n)) continue;
       (owner.get(n) ?? owner.set(n, new Set()).get(n)!).add(r.id);
       if (!spelled.has(`${n}|${r.id}`)) spelled.set(`${n}|${r.id}`, p);
       // A trial written as one word with its number ("SOLO1", "KEYNOTE189") is the name spaced out ("SOLO-1").

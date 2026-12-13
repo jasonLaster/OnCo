@@ -635,7 +635,9 @@ export function boardCaveats(
   const leptomeningeal = allIn(cns, ["leptomeningeal"]);
 
   for (const criterion of ENVELOPE_CRITERIA) {
-    if (encoded.has(criterion) || !enrolment) continue;
+    if (!enrolment) continue;
+    const measuredOutside = enrolment.cohorts.some(c => c.findings.some(x => x.criterion === criterion && x.via === "atom" && x.fit === "outside"));
+    if (encoded.has(criterion) && !measuredOutside) continue;
     const dimension = CRITERION_DIMENSION[criterion];
     const stated = enrolment.cohorts.flatMap(c => {
       const f = c.findings.find(x => x.criterion === criterion);

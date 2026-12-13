@@ -1,0 +1,631 @@
+{
+  "30449625": [
+    {
+      "id": "p154-rtog-os-margin",
+      "cohort": "hn-rtog1016-eligible",
+      "population": "RTOG 1016, eligible patients with HPV-positive oropharyngeal cancer receiving accelerated radiotherapy",
+      "endpoint": "Overall survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy with cetuximab",
+      "referenceGroup": "Radiotherapy with cisplatin",
+      "estimate": 1.45,
+      "timeOrigin": "randomization",
+      "confidenceBound": {
+        "levelPercent": 95,
+        "direction": "upper",
+        "value": 1.94
+      },
+      "analysis": "primary",
+      "analysisSet": "modified-intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 4.5,
+        "unit": "years"
+      },
+      "maturity": {
+        "eventsObserved": 133,
+        "final": false
+      },
+      "hypothesisTest": {
+        "testType": "non-inferiority",
+        "margin": 1.45,
+        "marginScale": "hazard-ratio",
+        "sidedness": "one-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Overall survival",
+        "text": "After a median follow-up of 4·5 years, there were 133 deaths: 78 in the cetuximab group and 55 in the cisplatin group. Radiotherapy plus cetuximab did not meet criterion for non-inferiority to radiotherapy plus cisplatin: HR 1·45; 1-sided 95% upper CI 1·94. OS was significantly worse with cetuximab (2-sided 95%CI 1·03-2·05; log-rank p=0·0163)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "For the primary endpoint, if the upper limit of the 1-sided 95% confidence interval (CI) for the HR estimated from the Cox proportional hazards model (unadjusted) was <1·45, non-inferiority of cetuximab would be concluded. In addition, the arms were compared by log-rank test, with reference to the 1-sided alternative hypothesis of cetuximab failure rate > cisplatin failure rate (non-pre-specified). All other tests and 95%CI were 2-sided."
+      }
+    },
+    {
+      "id": "p154-rtog-os-logrank",
+      "cohort": "hn-rtog1016-eligible",
+      "population": "RTOG 1016, eligible patients with HPV-positive oropharyngeal cancer receiving accelerated radiotherapy",
+      "endpoint": "Overall survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy with cetuximab",
+      "referenceGroup": "Radiotherapy with cisplatin",
+      "estimate": 1.45,
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "analysisSet": "modified-intention-to-treat",
+      "confidenceInterval": {
+        "lower": 1.03,
+        "upper": 2.05,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0163,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Overall survival",
+        "text": "After a median follow-up of 4·5 years, there were 133 deaths: 78 in the cetuximab group and 55 in the cisplatin group. Radiotherapy plus cetuximab did not meet criterion for non-inferiority to radiotherapy plus cisplatin: HR 1·45; 1-sided 95% upper CI 1·94. OS was significantly worse with cetuximab (2-sided 95%CI 1·03-2·05; log-rank p=0·0163)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "For the primary endpoint, if the upper limit of the 1-sided 95% confidence interval (CI) for the HR estimated from the Cox proportional hazards model (unadjusted) was <1·45, non-inferiority of cetuximab would be concluded. In addition, the arms were compared by log-rank test, with reference to the 1-sided alternative hypothesis of cetuximab failure rate > cisplatin failure rate (non-pre-specified). All other tests and 95%CI were 2-sided."
+      }
+    },
+    {
+      "id": "p154-rtog-distant",
+      "cohort": "hn-rtog1016-eligible",
+      "population": "RTOG 1016, eligible patients with HPV-positive oropharyngeal cancer receiving accelerated radiotherapy",
+      "endpoint": "Distant metastasis",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy with cetuximab",
+      "referenceGroup": "Radiotherapy with cisplatin",
+      "estimate": 1.49,
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "confidenceInterval": {
+        "lower": 0.94,
+        "upper": 2.36,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0885,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Cause-specific log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Secondary disease control endpoints",
+        "text": "There was no significant difference in rates of DM with cetuximab versus cisplatin (HR 1·49, 95%CI 0·94-2·36; p=0·0885; 5-year rates 11·7% vs. 8·6%)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "LRF, DM, and SPT were estimated using cumulative incidence functions with groups compared by cause-specific log-rank tests and HRs."
+      }
+    },
+    {
+      "id": "p154-rtog-local",
+      "cohort": "hn-rtog1016-eligible",
+      "population": "RTOG 1016, eligible patients with HPV-positive oropharyngeal cancer receiving accelerated radiotherapy",
+      "endpoint": "Locoregional failure",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy with cetuximab",
+      "referenceGroup": "Radiotherapy with cisplatin",
+      "estimate": 2.05,
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "confidenceInterval": {
+        "lower": 1.35,
+        "upper": 3.1,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.0005,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Cause-specific log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Secondary disease control endpoints",
+        "text": "Hazard of LRF in the cetuximab group was more than twice that of the cisplatin group (HR 2·05, 95%CI 1·35-3·10; p=0·0005; 5-year rates, 17·3 vs 9·9%; Figure 2B)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "LRF, DM, and SPT were estimated using cumulative incidence functions with groups compared by cause-specific log-rank tests and HRs."
+      }
+    },
+    {
+      "id": "p154-rtog-pfs-ps0",
+      "cohort": "p154-rtog-ps0",
+      "population": "RTOG 1016, eligible patients with HPV-positive oropharyngeal cancer receiving accelerated radiotherapy, Zubrod performance status 0",
+      "endpoint": "Progression-free survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy with cetuximab",
+      "referenceGroup": "Radiotherapy with cisplatin",
+      "estimate": 1.43,
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Zubrod performance status 0",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "reader": "local",
+      "confidenceInterval": {
+        "lower": 1.01,
+        "upper": 2.04,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Secondary disease control endpoints",
+        "text": "An analysis of the treatment effect of cetuximab versus cisplatin on PFS in subgroups (non-pre-specified) identified a larger difference for Zubrod 1 (HR 2·68, 95%CI 1·62-4·42) than for Zubrod 0 (HR 1·43, 95%CI 1·01-2·04), but after adjustment for multiple comparisons the difference was not significant."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "The Benjamini-Hochberg procedure with 5% false discovery rate was used to adjust for multiple comparisons of AE rates and for unplanned analysis of OS and PFS treatment effect in subgroups."
+      }
+    },
+    {
+      "id": "p154-rtog-pfs-ps1",
+      "cohort": "p154-rtog-ps1",
+      "population": "RTOG 1016, eligible patients with HPV-positive oropharyngeal cancer receiving accelerated radiotherapy, Zubrod performance status 1",
+      "endpoint": "Progression-free survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Radiotherapy with cetuximab",
+      "referenceGroup": "Radiotherapy with cisplatin",
+      "estimate": 2.68,
+      "timeOrigin": "randomization",
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Zubrod performance status 1",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": false
+      },
+      "reader": "local",
+      "confidenceInterval": {
+        "lower": 1.62,
+        "upper": 4.42,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Secondary disease control endpoints",
+        "text": "An analysis of the treatment effect of cetuximab versus cisplatin on PFS in subgroups (non-pre-specified) identified a larger difference for Zubrod 1 (HR 2·68, 95%CI 1·62-4·42) than for Zubrod 0 (HR 1·43, 95%CI 1·01-2·04), but after adjustment for multiple comparisons the difference was not significant."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "The Benjamini-Hochberg procedure with 5% false discovery rate was used to adjust for multiple comparisons of AE rates and for unplanned analysis of OS and PFS treatment effect in subgroups."
+      }
+    },
+    {
+      "id": "p154-rtog-acute",
+      "cohort": "p154-rtog-treated",
+      "population": "RTOG 1016, eligible patients who started protocol treatment",
+      "endpoint": "Acute grade 3 or 4 treatment-related adverse events",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Radiotherapy with cetuximab",
+          "percent": 77.4,
+          "confidenceInterval": {
+            "lower": 73,
+            "upper": 81.5,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy with cisplatin",
+          "percent": 81.7,
+          "confidenceInterval": {
+            "lower": 77.5,
+            "upper": 85.3,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "safety",
+      "hypothesisTest": {
+        "pValue": 0.1586,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "Acute toxicity through 180 days after treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Adverse events",
+        "text": "Table 2 shows rates of moderate-to-severe (CTCAE V4 grade 3-4) treatment-related acute and late AE (see also Tables S4 and S5). The rate of one or more grade 3-4 acute AE was similar in the cetuximab and cisplatin groups (77·4 [95%CI 73.0-81.5] vs. 81·7% [95%CI 77.5-85.3]; p=0·1586)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Safety analysis was limited to eligible patients who started protocol treatment. Mean raw T-scores and A-scores were calculated per the TAME method.13 AE and feeding tube rates were compared by Fisher’s exact test."
+      }
+    },
+    {
+      "id": "p154-rtog-late",
+      "cohort": "p154-rtog-treated",
+      "population": "RTOG 1016, eligible patients who started protocol treatment",
+      "endpoint": "Late grade 3 or 4 treatment-related adverse events",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Radiotherapy with cetuximab",
+          "percent": 16.5,
+          "confidenceInterval": {
+            "lower": 12.9,
+            "upper": 20.7,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Radiotherapy with cisplatin",
+          "percent": 20.4,
+          "confidenceInterval": {
+            "lower": 16.4,
+            "upper": 24.8,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "analysisSet": "safety",
+      "hypothesisTest": {
+        "pValue": 0.1904,
+        "relation": "equal",
+        "test": "Fisher’s exact test"
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "Late toxicity more than 180 days after treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6541928/",
+        "location": "Adverse events",
+        "text": "With regard to late toxicity in the cetuximab versus cisplatin groups, neither overall rates of one or more grade 3-4 AE (16·5 [95%CI 12.9-20.7] vs. 20·4 [95%CI 16.4-24.8], p=0·1904; Table 2) nor mean number of grade 3-4 AE (raw A-score, 0·27 versus 0·38; p=0·1189) were significantly different."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Safety analysis was limited to eligible patients who started protocol treatment. Mean raw T-scores and A-scores were calculated per the TAME method.13 AE and feeding tube rates were compared by Fisher’s exact test."
+      }
+    }
+  ],
+  "36774933": [
+    {
+      "id": "p154-cm914-central",
+      "cohort": "cm914-part-a",
+      "population": "CheckMate 914 part A, high-risk localised renal cell carcinoma after nephrectomy",
+      "endpoint": "Disease-free survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.92,
+      "timeOrigin": "randomization",
+      "analysis": "primary",
+      "reader": "central",
+      "analysisSet": "intention-to-treat",
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 1.19,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.53,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "The risk of disease recurrence or death was not significantly different with adjuvant nivolumab plus ipilimumab than with placebo (HR for recurrence or death, 0·92; 95% CI 0·71–1·19; p=0·53)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Disease-free survival was compared between treatment arms using a two-sided log-rank test stratified by the randomisation stratification factors (ie, pathological TNM staging and type of nephrectomy). The hazard ratio (HR) and confidence interval (CI) were calculated using a Cox proportional-hazards model with treatment arm as the sole covariate, stratified using the same stratification factors. Disease-free survival medians with 95% CIs and rates at fixed timepoints were estimated using Kaplan-Meier methods. The two-sided log-rank p value is reported."
+      }
+    },
+    {
+      "id": "p154-cm914-investigator",
+      "cohort": "cm914-part-a",
+      "population": "CheckMate 914 part A, high-risk localised renal cell carcinoma after nephrectomy",
+      "endpoint": "Disease-free survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.92,
+      "timeOrigin": "randomization",
+      "reader": "local",
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 1.2,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.54,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "The corresponding median disease-free survival as assessed by investigator was not reached in either arm (HR for recurrence or death, 0·92; 95% CI 0·71–1·20; p=0·54) and the percentages of patients who remained alive and recurrence-free at 24 months were 77% (95% CI 73–81) and 74% (95% CI 69–78), with nivolumab plus ipilimumab and placebo, respectively (figure S1)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint of CheckMate 914 was disease-free survival per BICR. Disease-free survival was defined as the time from randomisation to development of local disease recurrence (ie, recurrence of primary tumour in situ or occurrence of a secondary renal cell carcinoma primary cancer), distant metastasis, or death, whichever occurred first."
+      }
+    },
+    {
+      "id": "p154-cm914-uncensored",
+      "cohort": "cm914-part-a",
+      "population": "CheckMate 914 part A, high-risk localised renal cell carcinoma after nephrectomy",
+      "endpoint": "Disease-free survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.93,
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Without censoring for subsequent therapy",
+      "confidenceInterval": {
+        "lower": 0.72,
+        "upper": 1.2,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.5658,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "Median disease-free survival for the secondary definition of disease-free survival (without censoring for subsequent therapy) was not reached with nivolumab plus ipilimumab (95% CI not estimable) versus 50·7 months (95% CI 48·1-not estimable) with placebo; the HR was 0·93 (95% CI 0·72–1·20; p=0·5658) (figure S2)."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The secondary definition of disease-free survival was defined similar to the primary definition excluding censoring for subsequent therapy."
+      }
+    },
+    {
+      "id": "p154-cm914-dfs-24m",
+      "cohort": "cm914-part-a",
+      "population": "CheckMate 914 part A, high-risk localised renal cell carcinoma after nephrectomy",
+      "endpoint": "Disease-free survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "landmark-rate",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 76,
+          "confidenceInterval": {
+            "lower": 72,
+            "upper": 81,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Placebo",
+          "percent": 74,
+          "confidenceInterval": {
+            "lower": 69,
+            "upper": 78,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "reader": "central",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "The estimated percentage of patients who remained alive and recurrence-free at 24 months was 76% (95% CI 72–81) in the nivolumab plus ipilimumab arm and 74% (95% CI 69–78) in the placebo arm."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The primary endpoint of CheckMate 914 was disease-free survival per BICR. Disease-free survival was defined as the time from randomisation to development of local disease recurrence (ie, recurrence of primary tumour in situ or occurrence of a secondary renal cell carcinoma primary cancer), distant metastasis, or death, whichever occurred first."
+      }
+    },
+    {
+      "id": "p154-cm914-sarcomatoid",
+      "cohort": "p154-cm914-sarcomatoid",
+      "population": "CheckMate 914 part A, high-risk localised renal cell carcinoma after nephrectomy, sarcomatoid features",
+      "endpoint": "Disease-free survival",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.29,
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Sarcomatoid features at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "nAnalysed": 40,
+      "confidenceInterval": {
+        "lower": 0.09,
+        "upper": 0.91,
+        "levelPercent": 95
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "Exploratory disease-free survival analyses by stratification factors and other subgroups of clinical interest were performed (figure 3). Across most subgroups, there was no difference between treatment arms. However, disease-free survival favoured nivolumab plus ipilimumab versus placebo in a small subgroup of 40 patients with sarcomatoid features; the HR for disease recurrence or death was 0·29 (95% CI 0·09–0·91) (figure 3)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Prespecified exploratory analyses of efficacy endpoints were done in subgroups of demographic and clinical characteristics at baseline, with stratification factors displayed per case report form."
+      }
+    },
+    {
+      "id": "p154-cm914-deaths",
+      "cohort": "cm914-part-a",
+      "population": "CheckMate 914 part A, high-risk localised renal cell carcinoma after nephrectomy",
+      "endpoint": "Deaths from any cause at the overall survival cutoff",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "assessment": "At the data cutoff",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 33,
+          "denominator": 405
+        },
+        {
+          "group": "Placebo",
+          "numerator": 28,
+          "denominator": 411
+        }
+      ],
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "maturity": {
+        "final": false,
+        "eventsObserved": 61
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 37,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "The number of events required for the planned overall survival interim analysis was not reached at the time of the data cutoff, and only 61 events occurred (33 in the nivolumab plus ipilimumab arm and 28 in the placebo arm) at a median follow-up of 37·0 months."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between August 28, 2017, and March 16, 2021, a total of 816 patients were randomly assigned to receive either adjuvant nivolumab plus ipilimumab (405 patients) or placebo (411 patients) in the intention-to-treat population (figure 1)."
+      }
+    },
+    {
+      "id": "p154-cm914-related",
+      "cohort": "p154-cm914-treated",
+      "population": "CheckMate 914 part A, patients who received study treatment",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 28
+        },
+        {
+          "group": "Placebo",
+          "percent": 2
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During trial follow-up",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "A total of 359 (89%) of 404 patients treated with nivolumab plus ipilimumab and 231 (57%) of 407 patients treated with placebo had at least one treatment-related adverse event of any grade, including an event of grade 3 or 4 in 28% of patients treated with nivolumab plus ipilimumab and 2% of patients treated with placebo (table S2)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Disease-free survival was analysed in all randomised patients (intention-to-treat population); exposure, safety, and tolerability were analysed in all patients who received at least one dose of study drug (all treated population)."
+      }
+    },
+    {
+      "id": "p154-cm914-stop",
+      "cohort": "p154-cm914-treated",
+      "population": "CheckMate 914 part A, patients who received study treatment",
+      "endpoint": "Treatment-related adverse events leading to discontinuation",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "percent": 29
+        },
+        {
+          "group": "Placebo",
+          "percent": 1
+        }
+      ],
+      "analysisSet": "safety",
+      "assessment": "During trial follow-up",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10259621/",
+        "location": "Results",
+        "text": "Treatment-related adverse events of any grade led to the discontinuation of nivolumab plus ipilimumab in 117 (29%) of 404 treated patients and of placebo in four (1%) of 407 treated patients (table S2)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Adverse events and events leading to discontinuation of trial treatment or death were summarised descriptively."
+      }
+    }
+  ]
+}

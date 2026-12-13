@@ -1,0 +1,1142 @@
+{
+  "28438473": [
+    {
+      "id": "p158-gog-deaths",
+      "cohort": "ovrec-gog213-bev",
+      "population": "GOG-0213 bevacizumab comparison in platinum-sensitive recurrent ovarian, peritoneal or fallopian tube cancer",
+      "endpoint": "Overall survival deaths at database lock",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Bevacizumab plus carboplatin and paclitaxel",
+          "numerator": 201,
+          "denominator": 337
+        },
+        {
+          "group": "Carboplatin and paclitaxel",
+          "numerator": 214,
+          "denominator": 337
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "eventsObserved": 415
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 49.6,
+        "unit": "months"
+      },
+      "assessment": "At database lock",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715461/",
+        "location": "Results",
+        "text": "At time of database lock, 415 deaths had occurred (214 in the chemotherapy group and 201 in the bevacizumab group). Median follow-up was 49·6 months in each treatment group (IQR 41·5–62·2 for chemotherapy plus bevacizumab; 40·8–59·3 for chemotherapy alone). Median overall survival was 42·2 months (95% CI 37·7–46·2) in the chemotherapy plus bevacizumab group and 37·3 months (32·6–39·7) in the chemotherapy group (HR 0·829 [95% CI 0·683–1·005], p=0·056; figure 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between Dec 10, 2007, and Aug 26, 2011, 674 patients were enrolled (28 from South Korea, 49 from Japan, and 597 from the USA) and randomly allocated to standard carboplatin and paclitaxel chemotherapy (n=337) or standard chemotherapy plus bevacizumab (n=337), and all included in the primary analysis (figure 1)."
+      }
+    },
+    {
+      "id": "p158-gog-pfs",
+      "cohort": "ovrec-gog213-bev",
+      "population": "GOG-0213 bevacizumab comparison in platinum-sensitive recurrent ovarian, peritoneal or fallopian tube cancer",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Bevacizumab plus carboplatin and paclitaxel",
+      "referenceGroup": "Carboplatin and paclitaxel",
+      "estimate": 0.628,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.534,
+        "upper": 0.739
+      },
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "reader": "local",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "Stratified log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715461/",
+        "location": "Results",
+        "text": "Median progression-free survival was significantly longer with the addition of bevacizumab versus chemotherapy alone (10·4 months [95% CI 9·7–11·0] with chemotherapy alone vs 13·8 months [13·0–14·7] with chemotherapy plus bevacizumab; adjusted HR for surgery and treatment-free interval for progression or death 0·628 [95% CI 0·534–0·739], p<0·0001; figure 4)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "We calculated progression-free survival and overall survival from the date of randomisation. The primary analysis used a log-rank test stratified by treatment-free interval (declared at enrolment) and participation in the surgical objective to compare overall survival or progression-free survival between the treatment groups."
+      }
+    },
+    {
+      "id": "p158-gog-pfs-median",
+      "cohort": "ovrec-gog213-bev",
+      "population": "GOG-0213 bevacizumab comparison in platinum-sensitive recurrent ovarian, peritoneal or fallopian tube cancer",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Bevacizumab plus carboplatin and paclitaxel",
+          "median": 13.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13,
+            "upper": 14.7
+          }
+        },
+        {
+          "group": "Carboplatin and paclitaxel",
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.7,
+            "upper": 11
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "secondary",
+      "reader": "local",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715461/",
+        "location": "Results",
+        "text": "Median progression-free survival was significantly longer with the addition of bevacizumab versus chemotherapy alone (10·4 months [95% CI 9·7–11·0] with chemotherapy alone vs 13·8 months [13·0–14·7] with chemotherapy plus bevacizumab; adjusted HR for surgery and treatment-free interval for progression or death 0·628 [95% CI 0·534–0·739], p<0·0001; figure 4)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The primary endpoint for both the bevacizumab objective and the surgical objective was overall survival, measured from randomisation to death from any cause. Secondary endpoints were investigator-assessed progression-free survival, defined as the time from randomisation to disease progression or death due to any cause; the incidence of carboplatin and paclitaxel hypersensitivity; and the effect of treatment on patient-reported outcomes and quality of life."
+      }
+    },
+    {
+      "id": "p158-gog-subgroups",
+      "cohort": "ovrec-gog213-bev",
+      "population": "GOG-0213 bevacizumab comparison in platinum-sensitive recurrent ovarian, peritoneal or fallopian tube cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Adding bevacizumab to chemotherapy",
+      "modifier": "Participation in surgical randomisation",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Participated",
+        "Did not participate"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715461/",
+        "location": "Results",
+        "text": "The estimated effect on overall survival in the prespecified subgroups was consistent with the primary analysis (figure 3)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Patients were stratified a priori by treatment-free interval, defined as the time from completion of primary platinum-based chemotherapy (6–12 months vs >12 months) as reported from the site on the faxed FastFact checklist, and by participation in surgical randomisation (yes vs no). These variables, as well as previous bevacizumab exposure in first-line therapy, were pre-planned analytical subgroups."
+      }
+    },
+    {
+      "id": "p158-gog-response",
+      "cohort": "p158-gog-imaging",
+      "population": "GOG-0213 participants with measurable disease and serial imaging",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Bevacizumab plus carboplatin and paclitaxel",
+          "numerator": 196,
+          "denominator": 249
+        },
+        {
+          "group": "Carboplatin and paclitaxel",
+          "numerator": 152,
+          "denominator": 260
+        }
+      ],
+      "analysis": "post-hoc",
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "assessment": "On serial imaging",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715461/",
+        "location": "Results",
+        "text": "A significantly higher proportion of these patients achieved objective response in the chemotherapy plus bevacizumab group (196 [78%] of 249 patients) compared with the chemotherapy group (152 [59%] of 260 patients; p<0·0001), including a higher number of patients who achieved a complete response (79 [32%] of 249 patients vs 46 [18%] of 260 patients)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "An exploratory post-hoc analysis of investigator-assessed objective response (complete or partial response according to RECIST version 1.1) was done for the 509 (76%) patients with measurable disease in whom serial imaging was available to assess response."
+      }
+    },
+    {
+      "id": "p158-gog-severe",
+      "cohort": "ovrec-gog213-bev-safety",
+      "population": "GOG-0213 treated participants by assigned arm",
+      "endpoint": "Grade 3 or worse adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Bevacizumab plus carboplatin and paclitaxel",
+          "numerator": 317,
+          "denominator": 330
+        },
+        {
+          "group": "Carboplatin and paclitaxel",
+          "numerator": 282,
+          "denominator": 327
+        }
+      ],
+      "sourceConflict": {
+        "location": "Abstract, Findings",
+        "text": "In the safety population (all patients who initiated treatment), 317 (96%) of 325 patients in the chemotherapy plus bevacizumab group had at least one grade 3 or worse adverse event compared with 282 (86%) of 332 in the chemotherapy group; the most frequently reported of these in the chemotherapy plus bevacizumab group compared with the chemotherapy group were hypertension (39 [12%] vs two [1%]), fatigue (27 [8%] vs eight [2%]), and proteinuria (27 [8%] vs none).",
+        "note": "The abstract uses different arm denominators. The Results explicitly report events by assignment and note that five patients assigned bevacizumab did not receive it."
+      },
+      "assessment": "Through 30 days after the last treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5715461/",
+        "location": "Results",
+        "text": "More patients in the chemotherapy plus bevacizumab group had at least one adverse event of grade 3 or worse (317 [96%] of 330 patients) than in the chemotherapy group (282 [86%] of 327 patients; table 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "As noted previously, five patients in the chemotherapy plus bevacizumab group did not receive bevacizumab. Reported here are the adverse events related to the intention-to-treat allocation; adverse events related to actual administered therapy are reported in the appendix (pp 36–38)."
+      }
+    }
+  ],
+  "32209338": [
+    {
+      "id": "p158-pacific-pfs",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC, unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.52,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.65
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "maturity": {
+        "note": "Original trial-wide result recapitulated in the subgroup report. The later follow-up is separate."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",
+        "location": "Introduction, earlier trial-wide analyses",
+        "text": "In the PACIFIC trial of unresectable, stage III non-small-cell lung cancer (NSCLC) patients whose disease had responded or stabilised after concurrent chemoradiotherapy (cCRT),5,6 durvalumab significantly improved progression-free survival (PFS) [hazard ratio (HR), 0.52; 95% confidence interval (CI), 0.42–0.65; P < 0.0001; median 16.8 versus 5.6 months] and overall survival (OS) [HR, 0.68; 95% CI, 0.53–0.87; P = 0.00251; median not reached (NR) versus 28.7 months] versus placebo, with a manageable safety profile and without compromising patient-reported outcomes.5–8"
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "The PD-L1 subgroup analyses reported here were based on the following data cut-off (DCO) dates: 13 February 2017 (DCO for the primary analysis of PFS) for PFS and related secondary efficacy end points (ORR, DoR, ongoing response, and TTDM); 22 March 2018 for OS and safety (DCO for the primary analysis of OS and an updated analysis of safety for patients completing the initial 12 months of treatment); and 31 January 2019 for updated OS.22"
+      }
+    },
+    {
+      "id": "p158-pacific-os",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC, unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.00251,
+        "relation": "equal"
+      },
+      "maturity": {
+        "note": "Original trial-wide result recapitulated in the subgroup report. The later follow-up is separate."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",
+        "location": "Introduction, earlier trial-wide analyses",
+        "text": "In the PACIFIC trial of unresectable, stage III non-small-cell lung cancer (NSCLC) patients whose disease had responded or stabilised after concurrent chemoradiotherapy (cCRT),5,6 durvalumab significantly improved progression-free survival (PFS) [hazard ratio (HR), 0.52; 95% confidence interval (CI), 0.42–0.65; P < 0.0001; median 16.8 versus 5.6 months] and overall survival (OS) [HR, 0.68; 95% CI, 0.53–0.87; P = 0.00251; median not reached (NR) versus 28.7 months] versus placebo, with a manageable safety profile and without compromising patient-reported outcomes.5–8"
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "The PD-L1 subgroup analyses reported here were based on the following data cut-off (DCO) dates: 13 February 2017 (DCO for the primary analysis of PFS) for PFS and related secondary efficacy end points (ORR, DoR, ongoing response, and TTDM); 22 March 2018 for OS and safety (DCO for the primary analysis of OS and an updated analysis of safety for patients completing the initial 12 months of treatment); and 31 January 2019 for updated OS.22"
+      }
+    },
+    {
+      "id": "p158-pacific-high-pfs",
+      "cohort": "p158-pacific-high",
+      "population": "PACIFIC, tumour cell PD-L1 at least 25% before chemoradiotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.26,
+        "upper": 0.65
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Tumour cell PD-L1 at least 25%",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "reader": "central",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",
+        "location": "Efficacy",
+        "text": "For example, among patients with TC ≥25%, HR for PFS with durvalumab versus placebo was 0.41 (95% CI, 0.26–0.65), corresponding to a median PFS of 17.8 months with durvalumab versus 3.7 months with placebo."
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "Pre-specified analyses of PFS and ORR were carried out for the PD-L1 TC ≥25% and <25% patient subgroups (and for patients with unknown PD-L1 status); exploratory, post hoc analyses of OS, DoR, and TTDM were also carried out for these subgroups. Additional analyses were carried out for the exploratory, post hoc TC ≥1% and <1% subgroups (PFS, OS, ORR, DoR, and TTDM) and a TC 1%–24% subgroup (PFS and OS only). Adverse event (AE) data was summarised for all subgroups."
+      }
+    },
+    {
+      "id": "p158-pacific-low-pfs",
+      "cohort": "siii-low",
+      "population": "PACIFIC, tumour cell PD-L1 below 1% before chemoradiotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.48,
+        "upper": 1.11
+      },
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Tumour cell PD-L1 below 1%",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",
+        "location": "Efficacy",
+        "text": "Notably, PFS favoured durvalumab, versus placebo, in patients with TC < 1% [HR, 0.73 (95% CI, 0.48–1.11); median: 10.7 versus 5.6 months, respectively]."
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "Pre-specified analyses of PFS and ORR were carried out for the PD-L1 TC ≥25% and <25% patient subgroups (and for patients with unknown PD-L1 status); exploratory, post hoc analyses of OS, DoR, and TTDM were also carried out for these subgroups. Additional analyses were carried out for the exploratory, post hoc TC ≥1% and <1% subgroups (PFS, OS, ORR, DoR, and TTDM) and a TC 1%–24% subgroup (PFS and OS only). Adverse event (AE) data was summarised for all subgroups."
+      }
+    },
+    {
+      "id": "p158-pacific-low-os",
+      "cohort": "p158-pacific-imputed",
+      "population": "PACIFIC, tumour cell PD-L1 below 1% in the multiple-imputation analysis",
+      "endpoint": "Overall survival with imputed PD-L1 status",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 1.18,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.73,
+        "upper": 1.89
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Tumour cell PD-L1 below 1% after imputation",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "missingData": "Multiple imputation of missing PD-L1 status",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",
+        "location": "Efficacy",
+        "text": "The results of the exploratory multiple imputation model for OS (using the DCO for its primary analysis), which imputed missing data for the TC ≥1% and <1% subgroups, were similar: durvalumab improved OS versus placebo in the TC ≥1% subgroup [HR, 0.52 (95% CI, 0.38–0.70)] but not in the TC <1% subgroup [HR, 1.18 (95% CI, 0.73–1.89)]."
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "Pre-specified analyses of PFS and ORR were carried out for the PD-L1 TC ≥25% and <25% patient subgroups (and for patients with unknown PD-L1 status); exploratory, post hoc analyses of OS, DoR, and TTDM were also carried out for these subgroups. Additional analyses were carried out for the exploratory, post hoc TC ≥1% and <1% subgroups (PFS, OS, ORR, DoR, and TTDM) and a TC 1%–24% subgroup (PFS and OS only). Adverse event (AE) data was summarised for all subgroups."
+      }
+    },
+    {
+      "id": "p158-pacific-low-ttdm",
+      "cohort": "siii-low",
+      "population": "PACIFIC, tumour cell PD-L1 below 1% before chemoradiotherapy",
+      "endpoint": "Time to death or distant metastasis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.93,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.52,
+        "upper": 1.67
+      },
+      "timeOrigin": "randomization",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Tumour cell PD-L1 below 1%",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",
+        "location": "Efficacy",
+        "text": "At the DCO for the primary analysis of PFS, TTDM favoured durvalumab, versus placebo, across all PD-L1 subgroups but one, the TC <1% subgroup, in which the evidence was inconclusive [HR, 0.93 (95% CI, 0.52–1.67)] (supplementary Table S5, available at Annals of Oncology online)."
+      },
+      "context": {
+        "location": "End points and assessments",
+        "text": "The primary end points were PFS [per RECIST version 1.1 by blinded, independent, central review (BICR)] and OS. Secondary end points included: objective response rate (ORR), duration of response (DoR), and time to death or distant metastasis (TTDM), all assessed per BICR; 24-month OS; and safety (graded using the Common Terminology Criteria for Adverse Events version 4.03)."
+      }
+    },
+    {
+      "id": "p158-pacific-low-lung",
+      "cohort": "p158-pacific-low-safe",
+      "population": "PACIFIC, treated patients with tumour cell PD-L1 below 1%",
+      "endpoint": "Grade 3 pneumonitis or radiation pneumonitis",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 2.2
+        },
+        {
+          "group": "Placebo",
+          "percent": 3.5
+        }
+      ],
+      "subgroup": {
+        "definition": "Tumour cell PD-L1 below 1%",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "assessment": "Safety analysis at the primary overall survival cutoff",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8412232/",
+        "location": "Safety",
+        "text": "Any-grade pneumonitis/radiation pneumonitis was more common with durvalumab across all PD-L1 subgroups, ranging from 30.8% to 35.7% with durvalumab and 17.4% to 29.9% with placebo (supplementary Table S7, available at Annals of Oncology online); however, the incidences of grade 3 and grade 5 pneumonitis/radiation pneumonitis in the treatment arms were low (no grade 4 events were reported) and similar across all subgroups (e.g. within the TC <1% subgroup, 2.2% versus 3.5% were grade 3 and 1.1% versus 1.8% were grade 5 with durvalumab and placebo, respectively)."
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "Pre-specified analyses of PFS and ORR were carried out for the PD-L1 TC ≥25% and <25% patient subgroups (and for patients with unknown PD-L1 status); exploratory, post hoc analyses of OS, DoR, and TTDM were also carried out for these subgroups. Additional analyses were carried out for the exploratory, post hoc TC ≥1% and <1% subgroups (PFS, OS, ORR, DoR, and TTDM) and a TC 1%–24% subgroup (PFS and OS only). Adverse event (AE) data was summarised for all subgroups."
+      }
+    }
+  ],
+  "35045221": [
+    {
+      "id": "p158-k775-pfs-p",
+      "cohort": "gyn-k775-p",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum with proficient mismatch repair",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "median": 6.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 7.4
+          }
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "median": 3.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.6,
+            "upper": 5
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": true
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank comparison of the survival curves"
+      },
+      "subgroup": {
+        "definition": "Proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Efficacy",
+        "text": "In the pMMR population, progression-free survival as assessed on blinded independent central review according to RECIST, version 1.1, was significantly longer with lenvatinib plus pembrolizumab (median, 6.6 months; 95% CI, 5.6 to 7.4) than with chemotherapy (median, 3.8 months; 95% CI, 3.6 to 5.0) (hazard ratio for progression or death, 0.60; 95% CI, 0.50 to 0.72; P<0.001) (Fig. 1A)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Treatment differences in the analyses of progression-free survival and overall survival were assessed by means of the stratified log-rank test (with two-sided P values); the nonparametric Kaplan–Meier method was used to estimate curves."
+      }
+    },
+    {
+      "id": "p158-k775-pfs",
+      "cohort": "gyn-k775",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "median": 7.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.7,
+            "upper": 7.6
+          }
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "median": 3.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.6,
+            "upper": 4.2
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": true
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank comparison of the survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Efficacy",
+        "text": "Similar results were seen in the overall trial population; the median progression-free survival was 7.2 months (95% CI, 5.7 to 7.6) with lenvatinib plus pembrolizumab, as compared with 3.8 months (95% CI, 3.6 to 4.2) with chemotherapy (hazard ratio, 0.56; 95% CI, 0.47 to 0.66; P<0.001) (Fig. 1B)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Treatment differences in the analyses of progression-free survival and overall survival were assessed by means of the stratified log-rank test (with two-sided P values); the nonparametric Kaplan–Meier method was used to estimate curves."
+      }
+    },
+    {
+      "id": "p158-k775-os-p",
+      "cohort": "gyn-k775-p",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum with proficient mismatch repair",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "median": 17.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.2,
+            "upper": 19.9
+          }
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "median": 12,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.8,
+            "upper": 13.3
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank comparison of the survival curves"
+      },
+      "subgroup": {
+        "definition": "Proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Efficacy",
+        "text": "Overall survival in the pMMR population was significantly longer with lenvatinib plus pembrolizumab (median, 17.4 months; 95% CI, 14.2 to 19.9) than with chemotherapy (median, 12.0 months; 95% CI, 10.8 to 13.3) (hazard ratio for death, 0.68; 95% CI, 0.56 to 0.84; P<0.001) (Fig. 2A)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Treatment differences in the analyses of progression-free survival and overall survival were assessed by means of the stratified log-rank test (with two-sided P values); the nonparametric Kaplan–Meier method was used to estimate curves."
+      }
+    },
+    {
+      "id": "p158-k775-os",
+      "cohort": "gyn-k775",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "median": 18.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.2,
+            "upper": 20.5
+          }
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "median": 11.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10.5,
+            "upper": 12.9
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "estimator": "kaplan-meier",
+      "maturity": {
+        "final": false
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank comparison of the survival curves"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Efficacy",
+        "text": "Similar results were seen in the overall trial population; the median overall survival was 18.3 months (95% CI, 15.2 to 20.5) with lenvatinib plus pembrolizumab, as compared with 11.4 months (95% CI, 10.5 to 12.9) with chemotherapy (hazard ratio, 0.62; 95% CI, 0.51 to 0.75; P<0.001) (Fig. 2B)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Treatment differences in the analyses of progression-free survival and overall survival were assessed by means of the stratified log-rank test (with two-sided P values); the nonparametric Kaplan–Meier method was used to estimate curves."
+      }
+    },
+    {
+      "id": "p158-k775-response",
+      "cohort": "gyn-k775",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "percent": 31.9
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "percent": 14.7
+        }
+      ],
+      "analysis": "secondary",
+      "reader": "central",
+      "assessment": "At the first interim analysis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Efficacy",
+        "text": "In the pMMR population, the percentage of patients with a confirmed objective response as assessed on blinded independent central review according to RECIST, version 1.1, was higher with lenvatinib plus pembrolizumab (30.3%) than with chemotherapy (15.1%); in the overall trial population, the percentages were 31.9% and 14.7%, respectively (Table 2)."
+      },
+      "context": {
+        "location": "End Points",
+        "text": "The two primary end points were progression-free survival as assessed on blinded independent central review according to RECIST, version 1.1, and overall survival. Secondary end points included objective response as assessed on blinded independent central review according to RECIST, version 1.1; safety and side-effect profile; and health-related quality of life (assessed with the use of the global health status and quality-of-life score of the European Organization for Research and Treatment of Cancer Quality-of-Life Questionnaire–Core 30 [QLQ-C30]); and the exposure–safety relationship of lenvatinib therapy."
+      }
+    },
+    {
+      "id": "p158-k775-response-p",
+      "cohort": "gyn-k775-p",
+      "population": "KEYNOTE-775, advanced endometrial cancer after platinum with proficient mismatch repair",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "percent": 30.3
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "percent": 15.1
+        }
+      ],
+      "analysis": "secondary",
+      "reader": "central",
+      "subgroup": {
+        "definition": "Proficient mismatch repair",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "assessment": "At the first interim analysis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Efficacy",
+        "text": "In the pMMR population, the percentage of patients with a confirmed objective response as assessed on blinded independent central review according to RECIST, version 1.1, was higher with lenvatinib plus pembrolizumab (30.3%) than with chemotherapy (15.1%); in the overall trial population, the percentages were 31.9% and 14.7%, respectively (Table 2)."
+      },
+      "context": {
+        "location": "End Points",
+        "text": "The two primary end points were progression-free survival as assessed on blinded independent central review according to RECIST, version 1.1, and overall survival. Secondary end points included objective response as assessed on blinded independent central review according to RECIST, version 1.1; safety and side-effect profile; and health-related quality of life (assessed with the use of the global health status and quality-of-life score of the European Organization for Research and Treatment of Cancer Quality-of-Life Questionnaire–Core 30 [QLQ-C30]); and the exposure–safety relationship of lenvatinib therapy."
+      }
+    },
+    {
+      "id": "p158-k775-fatal",
+      "cohort": "gyn-k775-safety",
+      "population": "KEYNOTE-775, patients who received at least one dose",
+      "endpoint": "Grade 5 adverse events regardless of attribution",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "percent": 5.7
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "percent": 4.9
+        }
+      ],
+      "assessment": "During treatment",
+      "adverseEventGrade": {
+        "minimum": 5
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Exposure and Safety",
+        "text": "Grade 5 adverse events (regardless of the investigator’s assessment of relation to treatment) occurred in 5.7% of the patients receiving lenvatinib plus pembrolizumab and in 4.9% of those receiving chemotherapy."
+      },
+      "context": {
+        "location": "Exposure and Safety",
+        "text": "In the safety analysis population, the median duration of treatment was 231 days (range, 1 to 817) with lenvatinib plus pembrolizumab and 104.5 days (range, 1 to 785) with chemotherapy (Table S5)."
+      }
+    },
+    {
+      "id": "p158-k775-hypertension",
+      "cohort": "gyn-k775-safety",
+      "population": "KEYNOTE-775, patients who received at least one dose",
+      "endpoint": "Grade 3 or higher hypertension",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Lenvatinib plus pembrolizumab",
+          "percent": 37.9
+        },
+        {
+          "group": "Doxorubicin or paclitaxel",
+          "percent": 2.3
+        }
+      ],
+      "assessment": "At the first interim analysis",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11651366/",
+        "location": "Table 3",
+        "text": "Hypertension† | 260 (64.0) | 154 (37.9) | 20 (5.2) | 9 (2.3)",
+        "tableHeader": "Event | Lenvatinib plus Pembrolizumab (N = 406) | Chemotherapy (N = 388)"
+      },
+      "context": {
+        "location": "Table 3, grade columns",
+        "text": "Any Grade | Grade ≥3* | Any Grade | Grade ≥3*"
+      }
+    }
+  ],
+  "39288781": [
+    {
+      "id": "p158-k671-os",
+      "cohort": "keynote-671-itt",
+      "population": "KEYNOTE-671, resectable stage II, IIIA or IIIB (N2) NSCLC with neoadjuvant chemotherapy and planned surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "groups": [
+        {
+          "group": "Perioperative pembrolizumab",
+          "median": "not-reached"
+        },
+        {
+          "group": "Perioperative placebo",
+          "median": 52.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45.7,
+            "upper": "not-reached"
+          }
+        }
+      ],
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "analysis": "co-primary",
+      "hypothesisTest": {
+        "pValue": 0.0052,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Stratified log-rank comparison of survival curves"
+      },
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512588/",
+        "location": "Results",
+        "text": "Median overall survival and the boundaries of the 95% confidence interval were not reached in the pembrolizumab group and were 52·4 months (95% CI 45·7 to not reached) in the placebo group (HR 0·72 [95% CI 0·56–0·93]; one-sided p=0.0052)."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Between-group differences in overall survival in the overall population were assessed using the stratified log-rank test; because statistical significance for event-free survival was achieved previously,11 formal statistical testing for event-free survival was not performed at this analysis."
+      }
+    },
+    {
+      "id": "p158-k671-rmst",
+      "cohort": "keynote-671-itt",
+      "population": "KEYNOTE-671, resectable stage II, IIIA or IIIB (N2) NSCLC with neoadjuvant chemotherapy and planned surgery",
+      "endpoint": "Overall survival restricted to 60 months",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "restricted-mean-time",
+      "timeOrigin": "randomization",
+      "restriction": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Perioperative pembrolizumab",
+          "mean": 46.6
+        },
+        {
+          "group": "Perioperative placebo",
+          "mean": 42.5
+        }
+      ],
+      "difference": {
+        "value": 4.2,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": 1.1,
+          "upper": 7.3
+        }
+      },
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512588/",
+        "location": "Results",
+        "text": "In a prespecified sensitivity analysis, the restricted mean survival time at 60 months was 46·6 months in the pembrolizumab group and 42·5 months in the placebo group (difference 4·2 months [95% CI 1·1–7·3])."
+      },
+      "context": {
+        "location": "Statistical Analysis",
+        "text": "Event-free survival and overall survival were estimated from the time of randomisation (prespecified) and from the time of surgery (exploratory) using the Kaplan-Meier method; 36 months was a timepoint of interest."
+      }
+    },
+    {
+      "id": "p158-k671-efs",
+      "cohort": "keynote-671-itt",
+      "population": "KEYNOTE-671, resectable stage II, IIIA or IIIB (N2) NSCLC with neoadjuvant chemotherapy and planned surgery",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Perioperative pembrolizumab",
+          "percent": 54,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49,
+            "upper": 59
+          }
+        },
+        {
+          "group": "Perioperative placebo",
+          "percent": 35,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 30,
+            "upper": 41
+          }
+        }
+      ],
+      "analysis": "interim",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512588/",
+        "location": "Results",
+        "text": "Kaplan-Meier estimates of 36-month event-free survival were 54% (95% CI 49–59) in the pembrolizumab group and 35% (95% CI 30–41) in the placebo group."
+      },
+      "context": {
+        "location": "Outcomes",
+        "text": "The dual primary endpoints were event-free survival, defined as the time from randomisation to the first occurrence of local progression that precluded the planned surgery, unresectable tumour at the time of surgery, progression or recurrence per RECIST version 1.1 by the investigator’s assessment, or death from any cause, and overall survival, defined as the time from randomization to death from any cause."
+      }
+    },
+    {
+      "id": "p158-k671-ii",
+      "cohort": "p158-k671-ii",
+      "population": "KEYNOTE-671, resectable NSCLC, Stage II",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative pembrolizumab",
+      "referenceGroup": "Perioperative placebo",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 1.1
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Stage II",
+        "basis": "measured-characteristic",
+        "prespecified": true,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512588/",
+        "location": "Discussion",
+        "text": "An overall survival benefit was observed regardless of sex, clinical disease and nodal stages, histology, EGFR mutation status, and ALK translocation status. Notably, the relative benefit of pembrolizumab was similar in participants with stage II (HR 0·67 [95% CI 0·41–1·10]) and stage III N2 (HR 0·74 [95% CI 0·51–1·07]) disease."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Kaplan-Meier curves for the prespecified histology, disease stage (II vs III), and PD-L1 TPS subgroups, the post hoc nodal status, disease stage (IIA vs IIB vs IIIA vs IIIB), combined disease stage and nodal status (III N2 vs III non-N2) subgroups, and post hoc landmark analyses from the time of in-study surgery based on receipt of adjuvant therapy are available in the appendix (pp 11–16)."
+      }
+    },
+    {
+      "id": "p158-k671-n2",
+      "cohort": "p158-k671-n2",
+      "population": "KEYNOTE-671, resectable NSCLC, Stage III N2",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Perioperative pembrolizumab",
+      "referenceGroup": "Perioperative placebo",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 1.07
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Stage III N2",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512588/",
+        "location": "Discussion",
+        "text": "An overall survival benefit was observed regardless of sex, clinical disease and nodal stages, histology, EGFR mutation status, and ALK translocation status. Notably, the relative benefit of pembrolizumab was similar in participants with stage II (HR 0·67 [95% CI 0·41–1·10]) and stage III N2 (HR 0·74 [95% CI 0·51–1·07]) disease."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Kaplan-Meier curves for the prespecified histology, disease stage (II vs III), and PD-L1 TPS subgroups, the post hoc nodal status, disease stage (IIA vs IIB vs IIIA vs IIIB), combined disease stage and nodal status (III N2 vs III non-N2) subgroups, and post hoc landmark analyses from the time of in-study surgery based on receipt of adjuvant therapy are available in the appendix (pp 11–16)."
+      }
+    },
+    {
+      "id": "p158-k671-stages",
+      "cohort": "keynote-671-itt",
+      "population": "KEYNOTE-671, resectable stage II, IIIA or IIIB (N2) NSCLC with neoadjuvant chemotherapy and planned surgery",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Perioperative pembrolizumab versus placebo",
+      "modifier": "Clinical stage and nodal status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Stage II",
+        "Stage III N2"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "maturity": {
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512588/",
+        "location": "Discussion",
+        "text": "An overall survival benefit was observed regardless of sex, clinical disease and nodal stages, histology, EGFR mutation status, and ALK translocation status. Notably, the relative benefit of pembrolizumab was similar in participants with stage II (HR 0·67 [95% CI 0·41–1·10]) and stage III N2 (HR 0·74 [95% CI 0·51–1·07]) disease."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "The overall survival data remain immature at this analysis, which may explain the different results for event-free and overall survival in subgroups. The primary purpose of subgroup analyses is to explore the consistency of the treatment effect, and for all overall and event-free survival subgroups in KEYNOTE-671, the 95% CIs overlapped those of the overall population."
+      }
+    },
+    {
+      "id": "p158-k671-immune",
+      "cohort": "keynote-671-as-treated",
+      "population": "KEYNOTE-671, treated participants across all phases",
+      "endpoint": "Grade 3 or higher immune-mediated adverse events and infusion reactions",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Perioperative pembrolizumab",
+          "numerator": 26,
+          "denominator": 396
+        },
+        {
+          "group": "Perioperative placebo",
+          "numerator": 6,
+          "denominator": 399
+        }
+      ],
+      "assessment": "Across all treatment phases",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512588/",
+        "location": "Results",
+        "text": "Immune-mediated adverse events and infusion reactions occurred in 103 (26%) of participants in the pembrolizumab group and in 36 (9%) of participants in the placebo group (appendix p 38). These events were of grade ≥3 in 26 (7%) of participants in the pembrolizumab and 6 (2%) of participants in the placebo group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Across all treatment phases in the as-treated population, treatment-related adverse events occurred in 383 (97%) of 396 participants in the pembrolizumab group and 381 (95%) of 399 participants in the placebo group."
+      }
+    }
+  ]
+}

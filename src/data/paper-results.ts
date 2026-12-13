@@ -276,6 +276,9 @@ import supplementPool152 from "./paper-results-fulltext-pool152-unread-rcts-2026
 import supplementPool149 from "./paper-results-fulltext-pool149-heme-2026-12.json"; batches.push(supplementPool149);
 import supplementPool142 from "./paper-results-fulltext-pool142-floor-2026-12.json"; batches.push(supplementPool142);
 import supplementPool146 from "./paper-results-fulltext-pool146-breast-2026-12.json"; batches.push(supplementPool146);
+import supplementPool154 from "./paper-results-fulltext-pool154-gu-mel-hnscc-2026-12.json"; batches.push(supplementPool154);
+import supplementPool155 from "./paper-results-fulltext-pool155-breast-2026-12.json"; batches.push(supplementPool155);
+import supplementPool158 from "./paper-results-fulltext-pool158-thoracic-gynae-2026-12.json"; batches.push(supplementPool158);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

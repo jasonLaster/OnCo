@@ -280,5 +280,6 @@ bindLegacyResults(byPmid);
 import { appendPool77Results } from "./reasoning/ingestion-backfill-pool77-thoracic-gynae-2026-12"; appendPool77Results(byPmid);
 import { appendPool78Results } from "./reasoning/ingestion-backfill-pool78-gu-mel-2026-12"; appendPool78Results(byPmid);
 import { supplementPool82 } from "./reasoning/ingestion-backfill-pool82-gi-2026-12"; supplementPool82(byPmid);
+import { extendPool83 } from "./reasoning/ingestion-backfill-pool83-gu-mel-2026-12"; extendPool83(byPmid);
 
 export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);

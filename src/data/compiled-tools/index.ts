@@ -11,6 +11,7 @@ import { salivaryGlandConfig } from "./salivary-gland";
 import { nmibcTreatmentConfig } from "./nmibc-treatment";
 import { cupTreatmentConfig } from "./cup-treatment";
 import { neuroblastomaTreatmentConfig } from "./neuroblastoma-treatment";
+import { extragonadalGermCellConfig } from "./extragonadal-germ-cell";
 import { penileCancerConfig } from "./penile-cancer";
 import { prostateLocalisedCompiledConfig } from "./prostate-localised";
 import { tnbcAfterChemotherapyCompiledConfig } from "./tnbc-after-chemotherapy";
@@ -34,6 +35,7 @@ export const COMPILED_TOOL_CONFIGS: Record<string, CompileConfig> = {
   "nmibc-treatment-decision": nmibcTreatmentConfig,
   "cup-treatment-decision": cupTreatmentConfig,
   "neuroblastoma-treatment-decision": neuroblastomaTreatmentConfig,
+  "extragonadal-germ-cell-decision": extragonadalGermCellConfig,
   "penile-cancer-decision": penileCancerConfig,
   "prostate-localised-decision": prostateLocalisedCompiledConfig,
   "tnbc-residual-adjuvant-decision": tnbcAfterChemotherapyCompiledConfig,

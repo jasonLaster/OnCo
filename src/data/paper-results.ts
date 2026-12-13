@@ -217,6 +217,7 @@ import pool64FloorResults from "./paper-results-fulltext-pool64-floor-2026-12.js
 import pool66BreastResults from "./paper-results-fulltext-pool66-breast-2026-12.json"; batches.push(pool66BreastResults);
 import cupTreatment from "./paper-results-cup-2026-12.json"; batches.push(cupTreatment);
 import neuroblastomaTreatment from "./paper-results-neuroblastoma-2026-12.json"; batches.push(neuroblastomaTreatment);
+import extragonadalGct from "./paper-results-extragonadal-gct-2026-12.json"; batches.push(extragonadalGct);
 import pool67UnreadResults from "./paper-results-fulltext-pool67-unread-2026-12.json"; batches.push(pool67UnreadResults);
 import pool65GuMelResults from "./paper-results-fulltext-pool65-gu-mel-2026-12.json"; batches.push(pool65GuMelResults);
 import pool68CnsRareResults from "./paper-results-fulltext-pool68-cns-rare-2026-12.json"; batches.push(pool68CnsRareResults);

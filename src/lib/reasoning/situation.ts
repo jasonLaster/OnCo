@@ -739,6 +739,12 @@ export const DIMENSIONS = {
   nblSetting: ["infant", "local", "intermediate", "high", "relapse", "other"],
   nblPhase: ["induction", "consolidation", "immunotherapy", "after-antibody", "other"],
   nblPostAntibodyResponse: ["partial-or-better", "less"],
+  // The cancer id distinguishes chest from retroperitoneum. Only a small localised
+  // retroperitoneal seminoma has the separate radiotherapy discussion.
+  egctCourse: ["workup", "first", "residual", "salvage", "other"],
+  egctHistology: ["seminoma", "nonseminoma", "other"],
+  egctRisk: ["good", "good-local", "intermediate", "poor"],
+  egctBleomycin: ["suitable", "avoid"],
 
   // Salivary carcinoma. Local pathology, metastatic histology and tempo come from the team.
   // Keep AR and HER2 independent so that a dual-positive tumour can surface both discussions.
@@ -1216,6 +1222,10 @@ export const DIMENSION_META: { readonly [D in Dimension]: DimensionMeta } = {
   nblSetting: { cancers: ["neuroblastoma"] },
   nblPhase: { cancers: ["neuroblastoma"] },
   nblPostAntibodyResponse: { cancers: ["neuroblastoma"] },
+  egctCourse: { cancers: ["extragonadal-germ-cell-tumour"] },
+  egctHistology: { cancers: ["extragonadal-germ-cell-tumour"] },
+  egctRisk: { cancers: ["extragonadal-germ-cell-tumour"] },
+  egctBleomycin: { cancers: ["extragonadal-germ-cell-tumour"] },
   salivarySetting: { cancers: ["salivary-gland"] },
   salivaryAr: { cancers: ["salivary-gland"] },
   salivaryHer2: { cancers: ["salivary-gland"] },

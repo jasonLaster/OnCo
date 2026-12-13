@@ -1635,6 +1635,36 @@ boundaries.push(
     single(nblModel, nblCase("other"), { excludes: ["nbl-relapse", "nbl-induction"] })],
 );
 
+const egctModel = "extragonadal-germ-cell-decision";
+const rpFirst: Situation = { cancer: "retroperitoneal-germ-cell-tumour", egctCourse: ["first"], egctHistology: ["nonseminoma"], egctBleomycin: ["suitable"] };
+const chestFirst: Situation = { ...rpFirst, cancer: "mediastinal-germ-cell-tumour", egctBleomycin: ["avoid"] };
+boundaries.push(
+  ["egct-origin", "Can an apparent retroperitoneal primary still be a testicular tumour?",
+    single(egctModel, { ...rpFirst, egctCourse: ["workup"], egctRisk: ["good"] }, {
+      applies: ["egct-workup"], excludes: ["egct-bep-three", "egct-radiation"], open: [["egct-workup", "egct-origin-no-control"]] }),
+    single(egctModel, rpFirst, { unknown: { "egct-bep-three": ["egctRisk"], "egct-bep-four": ["egctRisk"] } })],
+  ["egct-seminoma", "Which seminomas have a local radiotherapy discussion?",
+    single(egctModel, { ...rpFirst, egctHistology: ["seminoma"], egctRisk: ["good-local"] }, {
+      applies: ["egct-radiation", "egct-bep-three"], excludes: ["egct-bep-four"], against: [["egct-radiation", "egct-progression"]],
+      open: [["egct-radiation", "egct-progression-no-control"], ["egct-radiation", "egct-progression-surrogate"]] }),
+    single(egctModel, { ...chestFirst, egctHistology: ["seminoma"], egctRisk: ["good"] }, {
+      applies: ["egct-ep"], excludes: ["egct-radiation", "egct-mediastinal-vip"] }),
+    single(egctModel, { ...chestFirst, egctHistology: ["seminoma"], egctRisk: ["intermediate"] }, {
+      applies: ["egct-vip"], excludes: ["egct-ep", "egct-radiation"] })],
+  ["egct-nonseminoma", "How do primary site and expected chest surgery affect the first regimen?",
+    single(egctModel, chestFirst, { applies: ["egct-mediastinal-vip"], excludes: ["egct-ep", "egct-bep-three", "egct-mediastinal-bep"],
+      open: [["egct-mediastinal-vip", "egct-respiratory-no-control"], ["egct-mediastinal-vip", "egct-blood-no-control"]],
+      against: [["egct-mediastinal-vip", "egct-vip-harm"]] }),
+    single(egctModel, { ...rpFirst, egctRisk: ["good"] }, { applies: ["egct-bep-three"], excludes: ["egct-bep-four"] }),
+    single(egctModel, { ...rpFirst, egctRisk: ["poor"] }, { applies: ["egct-bep-four"], excludes: ["egct-bep-three", "egct-mediastinal-bep"] })],
+  ["egct-residual", "When does salvage treatment replace the normal-marker residual mass pathway?",
+    single(egctModel, { ...rpFirst, egctCourse: ["residual"] }, { applies: ["egct-nodes"], excludes: ["egct-observe", "egct-tip"] }),
+    single(egctModel, { ...chestFirst, egctCourse: ["residual"] }, { applies: ["egct-thoracic"], excludes: ["egct-nodes", "egct-tip"] }),
+    single(egctModel, { ...chestFirst, egctCourse: ["salvage"] }, { applies: ["egct-tip", "egct-veip", "egct-mediastinal-transplant"],
+      excludes: ["egct-thoracic", "egct-mediastinal-vip"], uncertainty: ["egct-tip", "egct-tiger"],
+      open: [["egct-mediastinal-transplant", "egct-salvage-os-no-control"]] })],
+);
+
 export const vignetteCategories = { missing, boundaries, comparisons, sequencing, journeys };
 export type Category = keyof typeof vignetteCategories;
 type Check = { label: string; expected: string; actual: string; passed: boolean; gap?: string };

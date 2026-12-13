@@ -1,0 +1,1494 @@
+{
+  "36546651": [
+    {
+      "id": "p214-orr",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "assessment": "Blinded independent central review",
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "We did not establish a prespecified benchmark for response, and we did not plan hypothesis testing in the cohort of patients with tumor types other than lung or colorectal cancer."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 8,
+          "denominator": 38,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 10,
+            "upper": 37
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "Among the 38 patients in the two phases, 8 patients (21%; 95% confidence interval [CI], 10 to 37) had a confirmed partial response as assessed by blinded independent central review (Table 2). No patients had a complete response."
+      }
+    },
+    {
+      "id": "p214-orr-1",
+      "cohort": "p214-cb1",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, phase 1",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "assessment": "Blinded independent central review",
+      "context": {
+        "location": "Table 2",
+        "text": "Confirmed partial response | 3 (25) | 5 (19) | 8 (21)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "percent": 25,
+          "numerator": 3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6,
+            "upper": 57
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 2",
+        "text": "Percentage of patients with objective response (95% CI) - % | 25 (6-57) | 19 (7-39) | 21 (10-37)",
+        "tableHeader": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      }
+    },
+    {
+      "id": "p214-orr-2",
+      "cohort": "p214-cb2",
+      "kind": "reported-percentage",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, phase 2",
+      "groupBasis": "single-group",
+      "analysisSet": "as-treated",
+      "analysis": "primary",
+      "assessment": "Blinded independent central review",
+      "context": {
+        "location": "Table 2",
+        "text": "Confirmed partial response | 3 (25) | 5 (19) | 8 (21)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "percent": 19,
+          "numerator": 5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7,
+            "upper": 39
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 2",
+        "text": "Percentage of patients with objective response (95% CI) - % | 25 (6-57) | 19 (7-39) | 21 (10-37)",
+        "tableHeader": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      }
+    },
+    {
+      "id": "p214-dcr",
+      "cohort": "p214-cb",
+      "kind": "reported-percentage",
+      "endpoint": "Disease control including stable disease",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "assessment": "Blinded independent central review",
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "percent": 84,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 69,
+            "upper": 94
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 2",
+        "text": "Percentage of patients with disease control (95% CI) - %‡ | 75 (43-95) | 89 (70-98) | 84 (69-94)",
+        "tableHeader": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      }
+    },
+    {
+      "id": "p214-sd",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Stable disease",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "assessment": "Blinded independent central review",
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 24,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 2",
+        "text": "Stable disease | 6 (50) | 18 (69) | 24 (63)",
+        "tableHeader": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      }
+    },
+    {
+      "id": "p214-pd",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Progressive disease",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "assessment": "Blinded independent central review",
+      "context": {
+        "location": "Table 2",
+        "text": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 5,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 2",
+        "text": "Progressive disease | 2 (17) | 3 (12) | 5 (13)",
+        "tableHeader": "Variable | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      }
+    },
+    {
+      "id": "p214-ttr",
+      "cohort": "p214-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to objective response",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, confirmed responders in both phases",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nAnalysed": 8,
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Among the 38 patients in the two phases, 8 patients (21%; 95% confidence interval [CI], 10 to 37) had a confirmed partial response as assessed by blinded independent central review (Table 2). No patients had a complete response."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "median": 1.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "Among these 8 patients, the median time to a response was 1.5 months (range, 1.3 to 5.6), and the duration of response was 5.7 months (95% CI, 1.6 to could not be evaluated) (Table 2)."
+      }
+    },
+    {
+      "id": "p214-dor",
+      "cohort": "p214-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Duration of response",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, confirmed responders in both phases",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "nAnalysed": 8,
+      "estimator": "kaplan-meier",
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "Among the 38 patients in the two phases, 8 patients (21%; 95% confidence interval [CI], 10 to 37) had a confirmed partial response as assessed by blinded independent central review (Table 2). No patients had a complete response."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "median": 5.7
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "Among these 8 patients, the median time to a response was 1.5 months (range, 1.3 to 5.6), and the duration of response was 5.7 months (95% CI, 1.6 to could not be evaluated) (Table 2)."
+      }
+    },
+    {
+      "id": "p214-pfs",
+      "cohort": "p214-cb",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "analysisSet": "as-treated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "context": {
+        "location": "Results, Trial population",
+        "text": "All 38 patients received oral sotorasib at a dose of 960 mg daily and were included in the analysis."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "median": 4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.8,
+            "upper": 5.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "The median progression-free survival was 4.0 months (95% CI, 2.8 to 5.6) (Fig. 1C)."
+      }
+    },
+    {
+      "id": "p214-pfsl6",
+      "cohort": "p214-cb",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "analysisSet": "as-treated",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Trial population",
+        "text": "All 38 patients received oral sotorasib at a dose of 960 mg daily and were included in the analysis."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "percent": 31.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16.7,
+            "upper": 47.7
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "The Kaplan–Meier estimate of progression-free survival was 31.6% (95% CI, 16.7 to 47.7) at 6 months and 9.9% (95% CI, 2.0 to 25.6) at 9 months."
+      }
+    },
+    {
+      "id": "p214-pfsl9",
+      "cohort": "p214-cb",
+      "kind": "landmark-rate",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "analysisSet": "as-treated",
+      "landmark": {
+        "value": 9,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Trial population",
+        "text": "All 38 patients received oral sotorasib at a dose of 960 mg daily and were included in the analysis."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "percent": 9.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2,
+            "upper": 25.6
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "The Kaplan–Meier estimate of progression-free survival was 31.6% (95% CI, 16.7 to 47.7) at 6 months and 9.9% (95% CI, 2.0 to 25.6) at 9 months."
+      }
+    },
+    {
+      "id": "p214-os",
+      "cohort": "p214-cb",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "analysisSet": "as-treated",
+      "followUp": {
+        "statistic": "median",
+        "value": 16.8,
+        "unit": "months"
+      },
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "context": {
+        "location": "Results, Trial population",
+        "text": "All 38 patients received oral sotorasib at a dose of 960 mg daily and were included in the analysis."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "median": 6.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5,
+            "upper": 9.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "At a median follow-up of 16.8 months (95% CI, 9.5 to could not be evaluated), the median overall survival was 6.9 months (95% CI, 5.0 to 9.1) (Fig. 1D)."
+      }
+    },
+    {
+      "id": "p214-osl12",
+      "cohort": "p214-cb",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "timeOrigin": "not-stated",
+      "analysisSet": "as-treated",
+      "followUp": {
+        "statistic": "median",
+        "value": 16.8,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "context": {
+        "location": "Results, Efficacy",
+        "text": "At a median follow-up of 16.8 months (95% CI, 9.5 to could not be evaluated), the median overall survival was 6.9 months (95% CI, 5.0 to 9.1) (Fig. 1D)."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "percent": 19.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.2,
+            "upper": 36.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Efficacy",
+        "text": "The Kaplan–Meier estimate of overall survival at 12 months was 19.6% (95% CI, 7.2 to 36.3)."
+      }
+    },
+    {
+      "id": "p214-stop",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Stopped treatment for any reason",
+      "endpointType": "clinical",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "assessment": "At data cutoff",
+      "context": {
+        "location": "Results, Trial population",
+        "text": "All 38 patients received oral sotorasib at a dose of 960 mg daily and were included in the analysis."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 36,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Trial population",
+        "text": "As of the data-cutoff date (November 1, 2021), 36 patients (95%) had discontinued treatment, with disease progression as the most common reason (in 32 patients [84%])."
+      }
+    },
+    {
+      "id": "p214-any",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Any adverse event regardless of attribution",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 38,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Any adverse event | 12 (100) | 26 (100) | 38 (100) | 5 (42) | 11 (42) | 16 (42)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-any-related",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Any adverse event attributed to sotorasib",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 16,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Any adverse event | 12 (100) | 26 (100) | 38 (100) | 5 (42) | 11 (42) | 16 (42)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-g3",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher adverse event regardless of attribution",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 24,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Grade ≥3 | 9 (75) | 15 (58) | 24 (63) | 0 | 6 (23) | 6 (16)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-g3-related",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher adverse event attributed to sotorasib",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 6,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Grade ≥3 | 9 (75) | 15 (58) | 24 (63) | 0 | 6 (23) | 6 (16)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-serious",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Serious adverse event regardless of attribution",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 24,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Serious adverse event | 9 (75) | 15 (58) | 24 (63) | 0 | 3 (12) | 3 (8)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-serious-related",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Serious adverse event attributed to sotorasib",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 3,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Serious adverse event | 9 (75) | 15 (58) | 24 (63) | 0 | 3 (12) | 3 (8)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-dose",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse event leading to dose reduction or interruption regardless of attribution",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 14,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Adverse event leading to dose reduction or interruption of therapy | 5 (42) | 9 (35) | 14 (37) | 0 | 5 (19) | 5 (13)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-dose-related",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse event leading to dose reduction or interruption attributed to sotorasib",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 5,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Adverse event leading to dose reduction or interruption of therapy | 5 (42) | 9 (35) | 14 (37) | 0 | 5 (19) | 5 (13)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-discontinue",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse event leading to discontinuation regardless of attribution",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 2,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Adverse event leading to discontinuation of therapy | 1 (8) | 1 (4) | 2 (5) | 0 | 0 | 0",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-discontinue-related",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse event leading to discontinuation attributed to sotorasib",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 0,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Adverse event leading to discontinuation of therapy | 1 (8) | 1 (4) | 2 (5) | 0 | 0 | 0",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-fatal",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Fatal adverse event regardless of attribution",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 14,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Fatal adverse event | 7 (58) | 7 (27) | 14 (37) | 0 | 0 | 0",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-fatal-related",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Fatal adverse event attributed to sotorasib",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "assessment": "During treatment and up to 30 days after the last dose or trial end, whichever came first",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 0,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Fatal adverse event | 7 (58) | 7 (27) | 14 (37) | 0 | 0 | 0",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-phase1-safety",
+      "cohort": "p214-cb1",
+      "kind": "observed-proportion",
+      "endpoint": "Treatment-related adverse events of any grade",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, phase 1",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "assessment": "Phase 1 safety assessment",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 5,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Any adverse event | 12 (100) | 26 (100) | 38 (100) | 5 (42) | 11 (42) | 16 (42)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-phase1-g3",
+      "cohort": "p214-cb1",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher treatment-related adverse event",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, phase 1",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "analysis": "primary",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "assessment": "Phase 1 safety assessment",
+      "context": {
+        "location": "Table 3, phase columns",
+        "text": "Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38) | Phase 1 (N = 12) | Phase 2 (N = 26) | Combined Phase 1-2 (N = 38)"
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 0,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Table 3",
+        "text": "Grade ≥3 | 9 (75) | 15 (58) | 24 (63) | 0 | 6 (23) | 6 (16)",
+        "tableHeader": "Adverse Event | Adverse Events Reported during Treatment | Treatment-Related Adverse Events"
+      }
+    },
+    {
+      "id": "p214-diarrhoea",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 treatment-related diarrhoea",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "Investigator assessment of relatedness",
+      "context": {
+        "location": "Results, Trial population",
+        "text": "All 38 patients received oral sotorasib at a dose of 960 mg daily and were included in the analysis."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 2,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Safety",
+        "text": "The most common grade 3 treatment-related adverse events were diarrhea and fatigue (in 2 patients [5%] each)."
+      }
+    },
+    {
+      "id": "p214-fatigue",
+      "cohort": "p214-cb",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 treatment-related fatigue",
+      "endpointType": "safety",
+      "population": "Previously treated metastatic pancreatic cancer with KRAS G12C, both phases",
+      "groupBasis": "single-group",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "assessment": "Investigator assessment of relatedness",
+      "context": {
+        "location": "Results, Trial population",
+        "text": "All 38 patients received oral sotorasib at a dose of 960 mg daily and were included in the analysis."
+      },
+      "groups": [
+        {
+          "group": "Sotorasib",
+          "numerator": 2,
+          "denominator": 38
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10506456/",
+        "location": "Results, Safety",
+        "text": "The most common grade 3 treatment-related adverse events were diarrhea and fatigue (in 2 patients [5%] each)."
+      }
+    }
+  ],
+  "33558422": [
+    {
+      "id": "p214-ctdna",
+      "cohort": "p214-plasma",
+      "kind": "reported-percentage",
+      "endpoint": "Detectable circulating tumour DNA",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, trial screening and routine care",
+      "groupBasis": "single-group",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Discussion",
+        "text": "Finally, the routine clinical CGP prostate cancer samples available for this study do not uniformly represent mCRPC, and there is limited information on treatments the patients received prior to specimen collection."
+      },
+      "groups": [
+        {
+          "group": "Plasma samples",
+          "percent": 94
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Discussion",
+        "text": "Analysis of cfDNA extracted from plasma was feasible in these cohorts, with 94% of patients having detectable ctDNA and with higher ctDNA fraction among patients with more advanced disease."
+      }
+    },
+    {
+      "id": "p214-high",
+      "cohort": "p214-plasma",
+      "kind": "observed-proportion",
+      "endpoint": "Circulating tumour DNA fraction of at least 20%",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, trial screening and routine care",
+      "groupBasis": "single-group",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Results, Genomic landscape of prostate cancer ctDNA",
+        "text": "We examined the subset of samples with ≥20% ctDNA fraction (a threshold where there is >95% sensitivity of detection for amplifications (32))."
+      },
+      "groups": [
+        {
+          "group": "Plasma samples",
+          "numerator": 1282,
+          "denominator": 3334
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, Genomic landscape of prostate cancer ctDNA",
+        "text": "This subset included 1,282/3,334 (38%) of all samples (Table 1)."
+      }
+    },
+    {
+      "id": "p214-ga",
+      "cohort": "p214-plasma",
+      "kind": "observed-proportion",
+      "endpoint": "At least one predicted deleterious or oncogenic alteration",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, trial screening and routine care",
+      "groupBasis": "single-group",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Results, Patient characteristics and ctDNA shed",
+        "text": "Liquid biopsy CGP results from a total of 3,334 patients with prostate cancer were included."
+      },
+      "groups": [
+        {
+          "group": "Plasma samples",
+          "numerator": 2651,
+          "denominator": 3334
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, Patient characteristics and ctDNA shed",
+        "text": "Liquid biopsy identified at least one GA predicted to have deleterious/oncogenic effects on protein function in 2,651/3,334 (79.5%) of all patients and 1,888/2,213 (85.3%) of patients profiled using the 70 gene panel (Table 1)."
+      }
+    },
+    {
+      "id": "p214-ga-panel",
+      "cohort": "p214-panel",
+      "kind": "observed-proportion",
+      "endpoint": "At least one predicted deleterious or oncogenic alteration",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, plasma tested with the 70-gene panel",
+      "groupBasis": "single-group",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Results, Patient characteristics and ctDNA shed",
+        "text": "Liquid biopsy CGP results from a total of 3,334 patients with prostate cancer were included."
+      },
+      "groups": [
+        {
+          "group": "Plasma samples",
+          "numerator": 1888,
+          "denominator": 2213
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, Patient characteristics and ctDNA shed",
+        "text": "Liquid biopsy identified at least one GA predicted to have deleterious/oncogenic effects on protein function in 2,651/3,334 (79.5%) of all patients and 1,888/2,213 (85.3%) of patients profiled using the 70 gene panel (Table 1)."
+      }
+    },
+    {
+      "id": "p214-msi",
+      "cohort": "p214-panel",
+      "kind": "observed-proportion",
+      "endpoint": "High microsatellite instability",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, plasma tested with the 70-gene panel",
+      "groupBasis": "single-group",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Methods",
+        "text": "Microsatellite instability (MSI) status was determined in samples screened with the 70 gene panel, as described previously (33)."
+      },
+      "groups": [
+        {
+          "group": "Plasma samples",
+          "numerator": 31,
+          "denominator": 2213
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, Genomic landscape of prostate cancer ctDNA",
+        "text": "MSI-H status was found in 31/2,213 (1.4%) of patients (Table 1), comparable to the 2% of primary site and 3% of metastatic tissue biopsies (10,12)."
+      }
+    },
+    {
+      "id": "p214-brca",
+      "cohort": "p214-plasma",
+      "kind": "reported-percentage",
+      "endpoint": "BRCA1 or BRCA2 alteration in plasma, full-text estimate",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, trial screening and routine care",
+      "groupBasis": "single-group",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Results, Patient characteristics and ctDNA shed",
+        "text": "Liquid biopsy CGP results from a total of 3,334 patients with prostate cancer were included."
+      },
+      "groups": [
+        {
+          "group": "Plasma samples",
+          "percent": 8.9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 alterations",
+        "text": "BRCA1/2 was altered in 8.9% of all patients’ plasma samples (7.5% BRCA2, 1.6% BRCA1, 0.18% both genes)."
+      }
+    },
+    {
+      "id": "p214-brca-screen",
+      "cohort": "p214-screen",
+      "kind": "reported-percentage",
+      "endpoint": "BRCA1 or BRCA2 alteration in plasma by screening cohort",
+      "endpointType": "biomarker",
+      "population": "Metastatic castration-resistant prostate cancer at trial screening",
+      "groupBasis": "measured-characteristic",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Results, Patient characteristics and ctDNA shed",
+        "text": "Patients screened for TRITON3 (n = 818) had progressed on one prior ARSi therapy while patients screened for TRITON2 (n = 856) progressed on 1–2 lines of ARSi, followed by a taxane-based chemotherapy in the castration-resistant setting."
+      },
+      "groups": [
+        {
+          "group": "TRITON2 screening",
+          "percent": 12.3
+        },
+        {
+          "group": "TRITON3 screening",
+          "percent": 6.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 alterations",
+        "text": "The combined BRCA1/2 alteration frequency within the TRITON2 screening cohort was 12.3%-- nearly twice the frequency in the TRITON3 screening cohort (6.4%) (Fig 2A)."
+      }
+    },
+    {
+      "id": "p214-brca-both",
+      "cohort": "p214-paired",
+      "kind": "observed-proportion",
+      "endpoint": "BRCA1 or BRCA2 alteration detected in either assay or both",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, matched tissue and plasma samples",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, Overall concordance between tissue and liquid biopsies",
+        "text": "Patient-matched tissue samples were available for 837 of the 3,334 liquid biopsies (Table 1). Tissue specimens were collected a median 758 days before plasma collection (range: 19.9 years before - 1.8 years after liquid biopsy) (Table 1, Fig S7A)."
+      },
+      "groups": [
+        {
+          "group": "Patients with paired samples",
+          "numerator": 92,
+          "denominator": 837
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "Among 837 patients in the concordance analysis, 92 (11.0%) had a BRCA1/2 alteration detected by one or both assays."
+      }
+    },
+    {
+      "id": "p214-brca-shared",
+      "cohort": "p214-paired",
+      "kind": "observed-proportion",
+      "endpoint": "BRCA1 or BRCA2 alteration detected in both tissue and plasma",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, matched tissue and plasma samples",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "Among 837 patients in the concordance analysis, 92 (11.0%) had a BRCA1/2 alteration detected by one or both assays."
+      },
+      "groups": [
+        {
+          "group": "Patients with paired samples",
+          "numerator": 67,
+          "denominator": 837
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "67 (8.0%) had BRCA1/2 alterations detected concordantly in tissue and liquid, 5 (0.6%) exclusively in tissue biopsy, and 20 (2.4%) exclusively in the liquid biopsy (Fig 3A, 3B)."
+      }
+    },
+    {
+      "id": "p214-brca-tissue",
+      "cohort": "p214-paired",
+      "kind": "observed-proportion",
+      "endpoint": "BRCA1 or BRCA2 alteration detected in tissue only",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, matched tissue and plasma samples",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "Among 837 patients in the concordance analysis, 92 (11.0%) had a BRCA1/2 alteration detected by one or both assays."
+      },
+      "groups": [
+        {
+          "group": "Patients with paired samples",
+          "numerator": 5,
+          "denominator": 837
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "67 (8.0%) had BRCA1/2 alterations detected concordantly in tissue and liquid, 5 (0.6%) exclusively in tissue biopsy, and 20 (2.4%) exclusively in the liquid biopsy (Fig 3A, 3B)."
+      }
+    },
+    {
+      "id": "p214-brca-liquid",
+      "cohort": "p214-paired",
+      "kind": "observed-proportion",
+      "endpoint": "BRCA1 or BRCA2 alteration detected in plasma only",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, matched tissue and plasma samples",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "Among 837 patients in the concordance analysis, 92 (11.0%) had a BRCA1/2 alteration detected by one or both assays."
+      },
+      "groups": [
+        {
+          "group": "Patients with paired samples",
+          "numerator": 20,
+          "denominator": 837
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "67 (8.0%) had BRCA1/2 alterations detected concordantly in tissue and liquid, 5 (0.6%) exclusively in tissue biopsy, and 20 (2.4%) exclusively in the liquid biopsy (Fig 3A, 3B)."
+      }
+    },
+    {
+      "id": "p214-ppa",
+      "cohort": "p214-paired",
+      "kind": "reported-percentage",
+      "endpoint": "Patient-level positive agreement for BRCA1 or BRCA2 alterations",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, matched tissue and plasma samples",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "67 (8.0%) had BRCA1/2 alterations detected concordantly in tissue and liquid, 5 (0.6%) exclusively in tissue biopsy, and 20 (2.4%) exclusively in the liquid biopsy (Fig 3A, 3B)."
+      },
+      "groups": [
+        {
+          "group": "Plasma with tissue as reference",
+          "percent": 93.1
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "The percent positive agreement (PPA) between the tissue and liquid assays was 93.1% on the patient-level (Fig 3B)."
+      }
+    },
+    {
+      "id": "p214-low",
+      "cohort": "p214-tissue",
+      "kind": "observed-proportion",
+      "endpoint": "Circulating tumour DNA fraction at or below 1% among tissue-only BRCA findings",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, BRCA alteration detected only in tissue",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "67 (8.0%) had BRCA1/2 alterations detected concordantly in tissue and liquid, 5 (0.6%) exclusively in tissue biopsy, and 20 (2.4%) exclusively in the liquid biopsy (Fig 3A, 3B)."
+      },
+      "groups": [
+        {
+          "group": "Patients with a tissue-only BRCA alteration",
+          "numerator": 4,
+          "denominator": 5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "Lack of detection of BRCA1/2 variants in liquid was mostly attributable to low ctDNA fraction: of 5 patients with tissue-only detection of a BRCA1/2 alteration, 4 had ctDNA fractions of ≤1% (Fig 3A)."
+      }
+    },
+    {
+      "id": "p214-brca-germ",
+      "cohort": "p214-variants",
+      "kind": "observed-proportion",
+      "endpoint": "Plasma detection of predicted germline BRCA variants found in tissue",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, BRCA variants detected in tissue",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "BRCA1/2 alterations detected in tissue were predicted to be germline or somatic using a previously established and validated computational method(34)."
+      },
+      "groups": [
+        {
+          "group": "Tissue variants, predicted germline",
+          "numerator": 40,
+          "denominator": 40
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "All 40 predicted germline mutations were detected in the corresponding liquid biopsies at >40% VAF (Fig 3C,D)."
+      }
+    },
+    {
+      "id": "p214-brca-somatic",
+      "cohort": "p214-variants",
+      "kind": "observed-proportion",
+      "endpoint": "Plasma detection of predicted somatic BRCA variants found in tissue",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, BRCA variants detected in tissue",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "BRCA1/2 alterations detected in tissue were predicted to be germline or somatic using a previously established and validated computational method(34)."
+      },
+      "groups": [
+        {
+          "group": "Tissue variants, predicted somatic",
+          "numerator": 16,
+          "denominator": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "16/18 predicted somatic and 8/10 unknown status were detected in the corresponding liquid biopsy (Fig 3C), usually at lower VAF (Fig 3D)."
+      }
+    },
+    {
+      "id": "p214-brca-unknown",
+      "cohort": "p214-variants",
+      "kind": "observed-proportion",
+      "endpoint": "Plasma detection of unclassified BRCA variants found in tissue",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, BRCA variants detected in tissue",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "BRCA1/2 alterations detected in tissue were predicted to be germline or somatic using a previously established and validated computational method(34)."
+      },
+      "groups": [
+        {
+          "group": "Tissue variants, unclassified",
+          "numerator": 8,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, BRCA1/2 variant detection by liquid and tissue biopsy",
+        "text": "16/18 predicted somatic and 8/10 unknown status were detected in the corresponding liquid biopsy (Fig 3C), usually at lower VAF (Fig 3D)."
+      }
+    },
+    {
+      "id": "p214-ar",
+      "cohort": "p214-panel",
+      "kind": "observed-proportion",
+      "endpoint": "Androgen receptor alterations in plasma",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, plasma tested with the 70-gene panel",
+      "groupBasis": "single-group",
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Results, Patient characteristics and ctDNA shed",
+        "text": "Liquid biopsy identified at least one GA predicted to have deleterious/oncogenic effects on protein function in 2,651/3,334 (79.5%) of all patients and 1,888/2,213 (85.3%) of patients profiled using the 70 gene panel (Table 1)."
+      },
+      "groups": [
+        {
+          "group": "Plasma samples",
+          "numerator": 940,
+          "denominator": 2213
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, Putative and novel resistance AR alterations",
+        "text": "Liquid biopsy detected 1,090 AR alterations among 42% of evaluated patients (940/2,213)."
+      }
+    },
+    {
+      "id": "p214-ar-tissue",
+      "cohort": "p214-ar-tissue",
+      "kind": "observed-proportion",
+      "endpoint": "Plasma detection of androgen receptor amplification found in tissue",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, androgen receptor amplification in tissue",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, Overall concordance between tissue and liquid biopsies",
+        "text": "Patient-matched tissue samples were available for 837 of the 3,334 liquid biopsies (Table 1). Tissue specimens were collected a median 758 days before plasma collection (range: 19.9 years before - 1.8 years after liquid biopsy) (Table 1, Fig S7A)."
+      },
+      "groups": [
+        {
+          "group": "Tissue samples with amplification",
+          "numerator": 38,
+          "denominator": 72
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, AR variants in liquid and tissue biopsies",
+        "text": "AR amplifications were detected in 72 of the tissue samples, with a median copy number (CN) of 20 (IQR: 13–35). Liquid biopsy detected 53% of these amplifications (38/72), and 91% of amplifications when ctDNA fraction was ≥20% (32/35)."
+      }
+    },
+    {
+      "id": "p214-ar-tissue-high",
+      "cohort": "p214-ar-tissue-high",
+      "kind": "observed-proportion",
+      "endpoint": "Plasma detection of androgen receptor amplification found in tissue",
+      "endpointType": "biomarker",
+      "population": "Advanced prostate cancer, androgen receptor amplification in tissue and at least 20% circulating tumour DNA",
+      "groupBasis": "single-group",
+      "assessment": "Matched tissue and plasma profiling",
+      "context": {
+        "location": "Results, Overall concordance between tissue and liquid biopsies",
+        "text": "Patient-matched tissue samples were available for 837 of the 3,334 liquid biopsies (Table 1). Tissue specimens were collected a median 758 days before plasma collection (range: 19.9 years before - 1.8 years after liquid biopsy) (Table 1, Fig S7A)."
+      },
+      "groups": [
+        {
+          "group": "Tissue samples with amplification",
+          "numerator": 32,
+          "denominator": 35
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, AR variants in liquid and tissue biopsies",
+        "text": "AR amplifications were detected in 72 of the tissue samples, with a median copy number (CN) of 20 (IQR: 13–35). Liquid biopsy detected 53% of these amplifications (38/72), and 91% of amplifications when ctDNA fraction was ≥20% (32/35)."
+      }
+    },
+    {
+      "id": "p214-ar-screen",
+      "cohort": "p214-screen-ar",
+      "kind": "reported-percentage",
+      "endpoint": "Androgen receptor alterations in plasma by screening cohort",
+      "endpointType": "biomarker",
+      "population": "Metastatic castration-resistant prostate cancer at trial screening with androgen receptor testing",
+      "groupBasis": "measured-characteristic",
+      "hypothesisTest": {
+        "pValue": 3e-08,
+        "relation": "equal"
+      },
+      "assessment": "Plasma genomic profiling",
+      "context": {
+        "location": "Results, Putative and novel resistance AR alterations",
+        "text": "It is also possible that higher ctDNA fractions in the TRITON2 cohort allowed for more sensitive detection of certain variants, such as amplifications."
+      },
+      "groups": [
+        {
+          "group": "TRITON2 screening",
+          "percent": 52
+        },
+        {
+          "group": "TRITON3 screening",
+          "percent": 37
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9295199/",
+        "location": "Results, Putative and novel resistance AR alterations",
+        "text": "AR alterations were significantly more common among TRITON2 than TRITON3 screening samples (52% vs 37%, p=3.0E-8) (Table S4), consistent with progression on more lines of therapy and higher ctDNA fractions in the TRITON2 cohort."
+      }
+    }
+  ]
+}

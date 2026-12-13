@@ -95,13 +95,21 @@ export const papersPancreaticWave: PaperInput[] = [
   // KRAS G12C
   // ---------------------------------------------------------------------------------------------------------------------
   p({ id: "paper-codebreak-100-sotorasib-kras-g12c-pancreatic-nejm-2023", name: "CodeBreaK 100: sotorasib in KRAS p.G12C-mutated advanced pancreatic cancer",
-    tldr: "The first KRAS-blocking pill shrank tumours in about one in five patients with heavily pretreated pancreatic cancer carrying the G12C mutation and controlled the disease in most for a few months. Modest as that is, it was the first direct hit on the gene that drives nearly every pancreatic cancer.",
-    summary: "Phase 1 and 2 single-arm cohorts of the CodeBreaK 100 trial in 38 patients with KRAS p.G12C-mutated metastatic pancreatic ductal adenocarcinoma who had received at least one prior systemic therapy (most had received two or more), treated with sotorasib 960 mg once daily.\n\nThe confirmed objective response rate was 21 percent and disease control about 84 percent; median progression-free survival was 4.0 months and median overall survival 6.9 months. Treatment-related grade 3 adverse events occurred in about one in six patients, mainly diarrhoea and fatigue, with no fatal events.",
+    tldr: "Eight of 38 people with previously treated pancreatic cancer carrying the KRAS G12C mutation had a confirmed partial response to sotorasib. Everyone took the drug, so the study cannot tell us whether it helped people live longer.",
+    summary: "This open-label trial included 12 people in phase 1 and 26 in phase 2. All had metastatic pancreatic cancer and had received chemotherapy. They took 960 mg of sotorasib daily. Phase 1 assessed safety and dose. The main measure in phase 2 was a confirmed response on independent review of scans.\n\nAcross both phases, 8 people had a partial response and 24 had stable disease. Median progression-free survival was 4.0 months and median overall survival was 6.9 months. Investigators attributed severe side effects to treatment in 6 people. They attributed none of the 14 fatal events to sotorasib.",
     journal: "New England Journal of Medicine", year: 2023, doi: "10.1056/NEJMoa2208470", pmid: "36546651",
-    authors: "Strickler JH, Satake H, George TJ, et al.", paperType: "observational", participants: 38, changedPractice: true,
-    findings: ["Objective response 21 percent; disease control about 84 percent.", "Median progression-free survival 4.0 months and median overall survival 6.9 months."],
-    whatItMeans: "Sotorasib is a guideline-listed later-line option for the 1 to 2 percent of pancreatic cancers with KRAS G12C, and the proof that KRAS in pancreatic cancer is druggable; the larger opportunity lies with inhibitors of G12D and pan-RAS drugs.",
-    caveats: ["A small single-arm cohort with no comparator; the response rate is far below that seen in lung cancer.", "Responses were short, and resistance mechanisms in pancreatic cancer are only partly described."],
+    authors: "Strickler JH, Satake H, George TJ, et al.", paperType: "nonrandomized-trial", participants: 38, changedPractice: true,
+    studyRole: "primary-report", trials: ["codebreak-100"],
+    registrations: [{ registry: "ClinicalTrials.gov", id: "NCT03600883", relation: "primary-study", statedIn: "abstract" }],
+    studyDesign: { allocation: { method: "non-randomized", designType: "single-arm", masking: "open-label", sites: 25 } },
+    analysisTiming: { dataCutoff: "2021-11-01", medianFollowUpMonths: 16.8 },
+    cohorts: [
+      { name: "Phase 1 pancreatic cancer cohort", role: "study-cohort", n: 12 },
+      { name: "Phase 2 pancreatic cancer cohort", role: "study-cohort", n: 26 },
+    ],
+    findings: ["Independent reviewers confirmed a response in 21% of patients across both phases (95% confidence interval 10% to 37%).", "Disease control included stable disease and reached 84%.", "No one stopped treatment because of a side effect attributed to sotorasib."],
+    whatItMeans: "Some tumours with this particular mutation shrank after earlier chemotherapy. The trial did not compare sotorasib with another treatment.",
+    caveats: ["The researchers set no response benchmark and planned no hypothesis test for this cohort.", "There were too few patients to assess whether responses differed by other mutations."],
     links: [{ label: "N Engl J Med 2023", url: "https://doi.org/10.1056/NEJMoa2208470" }, { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/36546651/" }],
     cancers: ["kras-g12c-pdac", "pancreatic"], drugs: ["sotorasib"], journals: ["nejm"] }),
 

@@ -231,6 +231,7 @@ import pool79CnsRareResults from "./paper-results-fulltext-pool79-cns-rare-2026-
 import pool80UnreadResults from "./paper-results-fulltext-pool80-unread-2026-12.json"; batches.push(pool80UnreadResults);
 import pool84HemeResults from "./paper-results-fulltext-pool84-heme-2026-12.json"; batches.push(pool84HemeResults);
 import pool85FloorResults from "./paper-results-fulltext-pool85-floor-2026-12.json"; batches.push(pool85FloorResults);
+import pool86CnsRareResults from "./paper-results-fulltext-pool86-cns-rare-2026-12.json"; batches.push(pool86CnsRareResults);
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {
   for (const [pmid, results] of Object.entries(batch)) {

@@ -1,6 +1,8 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { paperResults } from "@/data/paper-results";
 import { argumentGraph } from "@/data/reasoning";
 import { graph } from "@/lib/graph";
+import { reviewResultNumbers, type PaperResult } from "@/lib/paper-result";
 import {
   loadEvalV12Audits, runEvalV12, scoreEvalV12, V12_TRACKS, type V12Audits, type V12Observation, type V12Report,
 } from "./eval-v12-end-state";
@@ -28,6 +30,42 @@ beforeAll(async () => {
 }, SLOW_MS);
 
 describe("Eval v12 end-state architecture and full-text rigor", () => {
+  it("finds no arm or qualifier conflict even on results without a citing claim", () => {
+    const alarms = Object.entries(paperResults).flatMap(([pmid, rows]) => rows.flatMap((r, index) =>
+      reviewResultNumbers(r).conflicts.map(detail => [pmid, index, detail])));
+    expect(alarms).toEqual([]);
+  }, SLOW_MS);
+
+  it("reads headings independently of array order and abstains on ambiguous or absent headings", () => {
+    const source = { section: "full-text" as const, location: "Table 1", text: "Response | 18 | 42" };
+    const groups = [{ group: "Beta", percent: 42 }, { group: "Alpha", percent: 18 }];
+    const row: PaperResult = {
+      kind: "reported-percentage", endpoint: "Response", population: "Study participants",
+      assessment: "At review", groupBasis: "assigned-treatment", groups, source,
+    };
+    const check = (tableHeader: string, text = source.text) =>
+      reviewResultNumbers({ ...row, source: { ...source, tableHeader, text } }).conflicts;
+    expect(check("Outcome | Alpha | Beta")).toEqual([]);
+    expect(check("Outcome | Beta | Alpha")).toHaveLength(1);
+    expect(check("Outcome | Beta | Alpha", source.text + " ⏎ Other | 42 | 18")).toEqual([]);
+    expect(check("Outcome | Beta | Beta")).toEqual([]);
+    expect(reviewResultNumbers(row).conflicts).toEqual([]);
+  });
+
+  it("distinguishes an explicit analysis population from a secondary mention and an all-grade endpoint", () => {
+    const row: PaperResult = {
+      kind: "reported-percentage", endpoint: "Adverse events of any grade", endpointType: "safety",
+      population: "Study participants", assessment: "On treatment", groupBasis: "single-group",
+      groups: [{ group: "Alpha", percent: 40 }], analysisSet: "safety",
+      source: { section: "abstract", text: "In the safety population, 40% had an adverse event and 8% had grade 3 or 4 events." },
+      context: { text: "The investigators also ran a per-protocol analysis." },
+    };
+    expect(reviewResultNumbers(row).conflicts).toEqual([]);
+    expect(reviewResultNumbers({ ...row, analysisSet: "intention-to-treat" }).conflicts).toHaveLength(1);
+    expect(reviewResultNumbers({ ...row, source: { section: "abstract", text: "40% had an adverse event." },
+      context: { text: "In the per-protocol set, all participants completed follow-up." } }).conflicts).toHaveLength(1);
+  });
+
   it("replays identically on the same live corpus and runs in under 20 seconds after the load", async () => {
     expect(elapsed).toBeLessThan(20_000);
     expect(JSON.stringify(await runEvalV12(argumentGraph(), { audits }))).toBe(JSON.stringify(report));

@@ -721,11 +721,11 @@ const intismeran: Binding = {
     "In CATNON, the overall survival hazard ratio with adjuvant temozolomide versus none was 0.65 at the first analysis and 0.64 at the next.",
     "Both analyses were interim. This question concerns adjuvant treatment and cannot establish benefit from concurrent dosing.");
   report("rate", "rate-description",
-    [line("idhg-e26951-codel-os-median", subgroup), line("idhg-e26951-codel-os-2013", exploratory, subgroup), line("idhg-e26951-codel-os-final", subgroup)],
+    [line("idhg-e26951-codel-os-median", subgroup), line("idhg-e26951-codel-os-2013", exploratory, subgroup, prior), line("idhg-e26951-codel-os-final", subgroup)],
     "In the codeleted subgroup of EORTC 26951, median survival with radiation and PCV was initially unreached and later estimated at 14.2 years versus 9.3 years with radiation alone.",
     "The early analysis was exploratory. Both hazard ratio intervals included one in this small subgroup.");
   report("rate", "rate-description",
-    [line("idhg-r9402-codel-os-median", subgroup), line("idhg-r9402-codel-os-2013", exploratory, subgroup), line("idhg-r9402-codel-os-final", subgroup)],
+    [line("idhg-r9402-codel-os-median", subgroup), line("idhg-r9402-codel-os-2013", exploratory, subgroup, prior), line("idhg-r9402-codel-os-final", subgroup)],
     "In the codeleted subgroup of RTOG 9402, median survival with PCV and radiation versus radiation alone was 14.7 versus 7.3 years initially and 13.2 versus 7.3 years at update.",
     "The earlier subgroup analysis was post hoc. The comparisons reuse patients selected by tumour testing.");
 }

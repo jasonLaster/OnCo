@@ -257,7 +257,7 @@ ino("febrile", "adverse-event", "Grade 3 or higher febrile neutropenia occurred 
 ino("platelet", "treatment-received", "Among treated patients, 64.6% on inotuzumab and 97.2% on chemotherapy received platelet transfusions.", "exposure");
 ino("red", "treatment-received", "Among treated patients, 61.6% on inotuzumab and 96.5% on chemotherapy received packed red blood cell transfusions.", "exposure");
 ino("liver", "adverse-event", "Liver-related adverse events occurred in 50.6% with inotuzumab and 36.4% with chemotherapy.", "exposure");
-ino("deaths", "overall-survival", "By the end of follow-up, 131 of 164 assigned inotuzumab and 126 of 162 assigned chemotherapy had died.", "inoTime");
+ino("deaths", "overall-survival", "By the end of follow-up, 131 of 164 inotuzumab recipients and 126 of 143 chemotherapy recipients had died.", "treated", ["confounded"]);
 ino("fatal", "adverse-event", "Investigators reported fatal treatment toxicity in 8 inotuzumab recipients and 2 chemotherapy recipients.", "exposure");
 
 export function appendPool51(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {

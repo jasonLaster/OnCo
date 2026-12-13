@@ -25,7 +25,7 @@ const checkedOn = "2026-12-11";
 export const claims: ClaimInput[] = [
   ...absenceClaims,
   finding("cochrane-os", "effect", review,
-    "The Cochrane review found very uncertain overall survival evidence for nipple versus skin preservation (hazard ratio 0.70, 95% CI 0.28 to 1.73).",
+    "The Cochrane review found very uncertain evidence about survival after nipple versus skin preservation. Its full text gives a hazard ratio of 0.70 (95% CI 0.28 to 1.72).",
     { imprecise, confounded: "Both contributing cohorts were subject to selection bias." }),
   finding("direct", "effect", comparison,
     "The prospective nonrandomised comparison recorded 5 deaths among 157 patients after endoscopic nipple preservation with an implant and 6 among 189 after conservation with radiation.",

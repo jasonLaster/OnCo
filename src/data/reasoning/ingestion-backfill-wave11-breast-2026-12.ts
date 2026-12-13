@@ -588,15 +588,18 @@ survivorship.claims.push({
   ],
 });
 
-// PMID 37133584 — POSITIVE 3-year distant recurrence safety (Q13)
+// POSITIVE distant recurrence (Q13). Keep the earlier binding for the history of the estimate.
 const interruption = { kind: "strategy" as const, id: "temporary-endocrine-interruption" };
-const hrPregnancy: Situation = {
-  ...positive,
-  receptorStatus: ["hr-positive-her2-negative"],
-};
-
 survivorship.bindings.push({
   result: "wave11i-positive-distant-recurrence-3y",
+  population: positive,
+  endpoint: "distant-metastasis",
+  intervention: [interruption],
+  comparator: [],
+  comparatorKind: "none",
+});
+survivorship.bindings.push({
+  result: "wave11i-positive-distant-recurrence-5y",
   population: positive,
   endpoint: "distant-metastasis",
   intervention: [interruption],
@@ -606,21 +609,17 @@ survivorship.bindings.push({
 survivorship.claims.push({
   id: "wave11i-positive-distant-recurrence-safety",
   kind: "safety",
-  situation: hrPregnancy,
+  situation: positive,
   intervention: [interruption],
   outcome: { endpoint: "distant-metastasis", timeOrigin: "registration" },
-  statement: "In POSITIVE, the 3-year cumulative incidence of distant recurrence after temporarily pausing endocrine therapy to attempt pregnancy was 4.5% (95% CI 2.7 to 6.4), compared with 5.8% in the matched external control cohort.",
-  evidence: [
-    supports("wave11i-positive-distant-recurrence-3y", "single-arm", {
-      receptorStatus: "POSITIVE enrolled young women with hormone receptor-positive early breast cancer without requiring negative HER2 status, whereas this claim is scoped to hormone receptor-positive, HER2-negative disease.",
-    }),
-  ],
+  statement: "At five years, the estimated risk of distant recurrence was 6.2% in POSITIVE and 8.3% in matched external controls. The estimates are compatible with either lower or higher risk during the study.",
+  evidence: [supports("wave11i-positive-distant-recurrence-5y", "single-arm")],
 });
 limit(
   survivorship,
   "wave11i-positive-distant-recurrence-safety",
-  "wave11i-positive-distant-recurrence-3y",
-  "POSITIVE was a single-group study compared against bootstrap-matched external trial controls over short-term follow-up, which cannot exclude late distant recurrences in hormone receptor-positive breast cancer.",
+  "wave11i-positive-distant-recurrence-5y",
+  "The comparison group came from other trials. Matching cannot rule out differences between the groups, and hormone receptor-positive breast cancer can recur later.",
 );
 
 // PMID 23129741 — ASCO 2013 breast cancer follow-up guideline update (Q14)

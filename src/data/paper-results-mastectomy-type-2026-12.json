@@ -14,13 +14,27 @@
    "measure": "hazard-ratio",
    "timeOrigin": "not-stated",
    "confidenceInterval": {
+    "levelPercent": 95,
     "lower": 0.28,
-    "upper": 1.73,
-    "levelPercent": 95
+    "upper": 1.72
    },
    "source": {
-    "section": "abstract",
-    "text": "For overall survival, the hazard ratio (HR) for NSM compared to SSM was 0.70 (95% CI 0.28 to 1.73; 2 studies; 781 participants) and the HR for NSM compared to MRM was 0.72 (95% CI 0.46 to 1.13; 2 studies, 1202 participants)."
+    "section": "full-text",
+    "location": "Results, Effects of interventions, Overall survival, Nipple-sparing mastectomy versus skin-sparing mastectomy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5868722/",
+    "text": "Two studies involving 781 participants evaluated overall survival for NSM versus SSM (Kim 2010; Poruk 2015), both of which had adjusted for some confounders including age and tumour stage. The HR was 0.70 (95% CI 0.28 to 1.72; 2 studies; 781 participants; Analysis 1.1; Figure 3) with no heterogeneity across studies (I2 = 0%; P =0.65). The confidence interval is too wide to draw any conclusions, and indeed crossed the specified non-inferiority bound of 1.13."
+   },
+   "analysis": "primary",
+   "nAnalysed": 781,
+   "hypothesisTest": {
+    "testType": "non-inferiority",
+    "margin": 1.13,
+    "marginScale": "hazard-ratio"
+   },
+   "sourceConflict": {
+    "location": "Abstract, Main results",
+    "text": "For overall survival, the hazard ratio (HR) for NSM compared to SSM was 0.70 (95% CI 0.28 to 1.73; 2 studies; 781 participants) and the HR for NSM compared to MRM was 0.72 (95% CI 0.46 to 1.13; 2 studies, 1202 participants).",
+    "note": "The abstract gives an upper confidence limit of 1.73. The Results and Analysis 1.1 give 1.72. Both intervals include no difference and extend beyond the review’s non-inferiority bound."
    }
   }
  ],

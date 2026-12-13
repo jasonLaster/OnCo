@@ -33,3 +33,4 @@ import { pool203 } from "./ingestion-backfill-pool203-gap70-biliary-2026-12"; in
 import { pool204 } from "./ingestion-backfill-pool204-lung-2026-12"; ingestionPools.push(pool204);
 import { pool206 } from "./ingestion-backfill-pool206-access-prostate-2026-12"; ingestionPools.push(pool206);
 import { pool207 } from "./ingestion-backfill-pool207-reviews-2026-12"; ingestionPools.push(pool207);
+import { pool208 } from "./ingestion-backfill-pool208-breast-2026-12"; ingestionPools.push(pool208);

@@ -530,13 +530,20 @@
       "groupBasis": "single-group",
       "endpoint": "Breast cancer events",
       "source": {
-        "section": "abstract",
-        "text": "At a median follow-up of 71 months in the POSITIVE cohort and 80 months in the SOFT/TEXT cohort, the 5-year cumulative incidence of BCFI events was 12.3% in POSITIVE and 13.2% in SOFT/TEXT [-0.9% difference, 95% confidence interval (CI) -4.2% to 2.6%]."
+        "section": "full-text",
+        "location": "Results, Breast Cancer Events and Distant Recurrences",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13501236/",
+        "text": "With a median follow-up of 71 months (5.9 years) and 80 months (6.6 years) in the POSITIVE and SOFT/TEXT control cohorts, respectively, the cumulative incidence of BCFI events at 5 years was 12.3% (95% CI: 9.4% to 15.2%) in POSITIVE compared to 13.2% (95% CI: 11.4% to 15.1%) in SOFT/TEXT, with a difference in the 5-year cumulative incidence of BCFI events between the two cohorts of −0.9% (95% CI: −4.2% to 2.6%) (Figure 2a)."
       },
       "groups": [
         {
           "group": "Temporary endocrine interruption",
-          "percent": 12.3
+          "percent": 12.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.4,
+            "upper": 15.2
+          }
         }
       ],
       "externalComparator": {
@@ -552,7 +559,28 @@
         "unit": "years"
       },
       "timeOrigin": "registration",
-      "supersedes": "bsurv-positive-3y"
+      "supersedes": "bsurv-positive-3y",
+      "context": {
+        "location": "Patients & Methods, Statistical Analysis",
+        "text": "Analyses regarding the safety of interrupting ET follow the intention-to-treat principle (ITT), with 516 out of 518 enrolled participants comprising the primary efficacy analysis population (Figure 1, Flow Diagram)."
+      },
+      "difference": {
+        "percentagePoints": -0.9,
+        "confidenceInterval": {
+          "levelPercent": 95,
+          "lower": -4.2,
+          "upper": 2.6
+        }
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nAnalysed": 516,
+      "endpointType": "clinical",
+      "followUp": {
+        "statistic": "median",
+        "value": 71,
+        "unit": "months"
+      }
     },
     {
       "id": "bsurv-positive-birth",
@@ -561,18 +589,23 @@
       "groupBasis": "single-group",
       "endpoint": "At least one live birth",
       "source": {
-        "section": "abstract",
-        "text": "Among 497 women followed for nondisease outcomes, 377 (76%) had ≥1 documented pregnancy on trial, and 343 of 497 (69%) had ≥1 live birth, totaling 440 offspring."
+        "section": "full-text",
+        "location": "Results, Pregnancy Outcomes",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13501236/",
+        "text": "The number of POSITIVE participants with at least one live birth was 343/497 (69%), representing 91% (343/377) of those who had at least one pregnancy on trial."
       },
       "groups": [
         {
           "group": "Temporary endocrine interruption",
+          "numerator": 343,
+          "denominator": 497,
           "percent": 69
         }
       ],
       "assessment": "Updated follow-up",
       "nAnalysed": 497,
-      "kind": "reported-percentage"
+      "kind": "reported-percentage",
+      "endpointType": "clinical"
     }
   ],
   "38059899": [

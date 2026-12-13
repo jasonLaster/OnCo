@@ -1,0 +1,80 @@
+{
+  "38819031": [
+    {
+      "id": "p153-crown-bicr",
+      "cohort": "crown-itt",
+      "population": "Previously untreated advanced ALK-positive non-small-cell lung cancer",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Progression-free survival by blinded independent central review",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "Lorlatinib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 0.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.19,
+        "upper": 0.41
+      },
+      "maturity": {
+        "final": false,
+        "note": "Prespecified interim analysis of the primary endpoint"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Introduction, original interim analysis",
+        "text": "At the interim analysis, median progression-free survival (PFS) by blinded independent central review (BICR) was not reached (NR [95% CI, NR to NR]) with lorlatinib and 9.3 months (95% CI, 7.6 to 11.1) with crizotinib, with a hazard ratio (HR) of 0.28 (95% CI, 0.19 to 0.41; P < .001)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Patients were randomly assigned 1:1 to receive lorlatinib 100 mg once daily or crizotinib 250 mg twice daily in 28-day cycles. The primary end point was PFS by BICR per RECIST version 1.1."
+      }
+    },
+    {
+      "id": "p153-crown-no-brain-mets",
+      "cohort": "p153-crown-no-brain-mets-cohort",
+      "population": "Previously untreated advanced ALK-positive non-small-cell lung cancer without baseline brain metastases",
+      "groupBasis": "assigned-treatment",
+      "endpoint": "Investigator-assessed progression-free survival",
+      "kind": "relative-effect",
+      "endpointType": "clinical",
+      "measure": "hazard-ratio",
+      "analysis": "post-hoc",
+      "analysisSet": "intention-to-treat",
+      "group": "Lorlatinib",
+      "referenceGroup": "Crizotinib",
+      "estimate": 0.24,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.16,
+        "upper": 0.36
+      },
+      "subgroup": {
+        "definition": "No brain metastases at baseline",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "containedIn": "crown-itt"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11458101/",
+        "location": "Results",
+        "text": "Among patients without baseline brain metastases, the HR for disease progression or death with lorlatinib versus crizotinib was 0.24 (95% CI 0.16 to 0.36)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "This is a post hoc analysis conducted after 5 years of follow-up to present efficacy by investigator assessment only, safety, and biomarker analyses. Because the primary objective of the study was met at the prespecified interim analysis,4 no further formal comparative analysis of PFS is planned, per protocol, and no formal statistical testing was performed."
+      }
+    }
+  ]
+}

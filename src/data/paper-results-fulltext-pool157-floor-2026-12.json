@@ -1,0 +1,292 @@
+{
+  "35643868": [
+    {
+      "id": "p157-bfore-mmr",
+      "endpoint": "Major molecular response by 18 months",
+      "cohort": "cml-bfore",
+      "population": "Newly diagnosed chronic-phase chronic myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "surrogate",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "group": "Bosutinib",
+      "referenceGroup": "Imatinib",
+      "measure": "odds-ratio",
+      "estimate": 1.47,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 1.04,
+        "upper": 2.08
+      },
+      "hypothesisTest": {
+        "pValue": 0.014,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.0125
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9252917/",
+        "location": "Results, Efficacy",
+        "text": "MMR by 18 months (secondary endpoint) was not statistically significantly higher with bosutinib versus imatinib at the prespecified 1-sided 0.0125 level (60.8% vs. 51.5%; OR, 1.47 [95% CI, 1.04–2.08], 1-sided P = 0.014)."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "This analysis evaluated efficacy in the ITT population (all randomized patients), with the exception of cytogenetic endpoints, which were evaluated in the mITT population (Ph+ patients with e13a2 and/or e14a2 transcripts). Results for prespecified endpoints in the hierarchical testing strategy are displayed for the ITT population (results were consistent with those in the mITT population [data not shown])."
+      }
+    },
+    {
+      "id": "p157-bfore-efs",
+      "endpoint": "On-treatment event-free survival",
+      "cohort": "cml-bfore",
+      "population": "Newly diagnosed chronic-phase chronic myeloid leukaemia",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "kind": "relative-effect",
+      "group": "Bosutinib",
+      "referenceGroup": "Imatinib",
+      "measure": "hazard-ratio",
+      "estimate": 0.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 1.27
+      },
+      "hypothesisTest": {
+        "pValue": 0.122,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.0125
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9252917/",
+        "location": "Results, Efficacy",
+        "text": "On-treatment EFS was not statistically significantly different between the two treatment arms at the prespecified 1-sided 0.0125 level (HR, 0.70 [95% CI, 0.38–1.27], 1-sided P = 0.122); the cumulative incidence (95% CI) of on-treatment progression/death at 60 months was 6.7% (4.1–10.1) for bosutinib versus 9.3% (6.2–13.2) for imatinib."
+      },
+      "context": {
+        "location": "Methods, Statistical analysis",
+        "text": "All efficacy analyses were based on assessments up through 28 days after the last dose of study medication except for OS, which included posttreatment follow-up data. Response data after treatment discontinuation were not collected."
+      }
+    }
+  ],
+  "38455595": [
+    {
+      "id": "p157-pacific-itt",
+      "endpoint": "Overall survival",
+      "cohort": "wave9h-pacific-itt",
+      "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent platinum chemoradiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "analysis": "co-primary",
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "value": 25.2,
+        "unit": "months"
+      },
+      "kind": "relative-effect",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "measure": "hazard-ratio",
+      "estimate": 0.68,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.87
+      },
+      "hypothesisTest": {
+        "pValue": 0.00251,
+        "relation": "equal"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10918565/",
+        "location": "Introduction, original trial comparison repeated in Table 1",
+        "text": "Durvalumab significantly prolonged progression-free survival (PFS) (stratified hazard ratio [HR] = 0.52, 95% confidence interval [CI]: 0.42–0.65, p < 0.0001) and OS (stratified HR = 0.68, 95% CI: 0.53–0.87, p = 0.00251), with manageable safety and no detrimental impact on quality of life versus placebo."
+      },
+      "context": {
+        "location": "Results, patients and follow-up",
+        "text": "As of March 22, 2018 (median follow-up, 25.2 mo [range, 0.2–43.1]), on-study, grade greater than or equal to 2 pneumonitis or RT-pneumonitis had occurred in 94 of 475 (19.8%) and 33 of 234 patients (14.1%) who received durvalumab and placebo, respectively (as-treated population)"
+      }
+    },
+    {
+      "id": "p157-pacific-model-1",
+      "endpoint": "Overall survival adjusted for time-dependent pneumonitis, model 1",
+      "cohort": "wave9h-pacific-itt",
+      "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent platinum chemoradiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "Age",
+          "Sex",
+          "Smoking history"
+        ],
+        "covariates": [
+          "Time-dependent occurrence of grade ≥2 pneumonitis or radiation pneumonitis"
+        ]
+      },
+      "kind": "relative-effect",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "measure": "hazard-ratio",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.85
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10918565/",
+        "location": "Table 1, OS, model 1, adjusted HR (95% CI) for durvalumab versus placebo",
+        "text": "0.67 (0.53–0.85)"
+      },
+      "context": {
+        "location": "Statistical Analyses",
+        "text": "Aligned with the methodology used for prespecified time-to-event analyses from PACIFIC, Cox proportional hazards models were used to estimate HRs and 95% CIs (based on the intent-to-treat population) for durvalumab versus placebo stratified by age, sex, and smoking history (the randomization stratification factors). Two models were fitted to the efficacy data to assess the impact of grade greater than or equal to 2 pneumonitis or RT-pneumonitis."
+      }
+    },
+    {
+      "id": "p157-pacific-model-2",
+      "endpoint": "Overall survival adjusted for time-dependent pneumonitis, model 2",
+      "cohort": "wave9h-pacific-itt",
+      "population": "Unresectable stage III non-small-cell lung cancer without progression after concurrent platinum chemoradiotherapy",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "Age",
+          "Sex",
+          "Smoking history"
+        ],
+        "covariates": [
+          "Time-dependent occurrence of grade ≥2 pneumonitis or radiation pneumonitis",
+          "Disease stage",
+          "Histology",
+          "Best response to prior therapy",
+          "WHO performance status",
+          "Region",
+          "Race"
+        ]
+      },
+      "kind": "relative-effect",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "measure": "hazard-ratio",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.5,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10918565/",
+        "location": "Table 1, OS, model 2, adjusted HR (95% CI) for durvalumab versus placebo",
+        "text": "0.63 (0.50–0.80)"
+      },
+      "context": {
+        "location": "Statistical Analyses",
+        "text": "Aligned with the methodology used for prespecified time-to-event analyses from PACIFIC, Cox proportional hazards models were used to estimate HRs and 95% CIs (based on the intent-to-treat population) for durvalumab versus placebo stratified by age, sex, and smoking history (the randomization stratification factors). Two models were fitted to the efficacy data to assess the impact of grade greater than or equal to 2 pneumonitis or RT-pneumonitis."
+      }
+    }
+  ],
+  "39082668": [
+    {
+      "id": "p157-cll14-ttnt",
+      "endpoint": "Time to next treatment or death",
+      "cohort": "cll-cll14",
+      "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "endpointType": "clinical",
+      "analysis": "secondary",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "Binet stage",
+          "Geographic region"
+        ]
+      },
+      "kind": "relative-effect",
+      "group": "Venetoclax plus obinutuzumab",
+      "referenceGroup": "Chlorambucil plus obinutuzumab",
+      "measure": "hazard-ratio",
+      "estimate": 0.44,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 0.58
+      },
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Log-rank"
+      },
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11551846/",
+        "location": "Results, TTNT",
+        "text": "TTNT, defined as initiation of a next line of antileukemic treatment or death, was significantly longer after Ven-Obi than after Clb-Obi treatment (median TTNT, not reached vs 52.9 months; 6-year TTNT rate, 65.2% vs 37.1%; HR, 0.44; 95% CI, 0.33-0.58; P < .0001; Figure 4 A)."
+      },
+      "context": {
+        "location": "Methods, Statistical analyses",
+        "text": "Kaplan-Meier estimates were used to analyze the time-to-event data of PFS, defined as time from randomization to first occurrence of progressive disease or death of any cause; TTNT, defined as time from randomization to first occurrence of next antileukemic therapy or death of any cause; and overall survival (OS), defined as time from randomization to death of any cause. Comparisons were done by a 2-sided log-rank test and Cox proportional hazards regression model (stratified by Binet stage and geographic region)."
+      }
+    },
+    {
+      "id": "p157-cll14-serious",
+      "endpoint": "Serious adverse events",
+      "cohort": "p157-cll14-treated",
+      "population": "Previously untreated chronic lymphocytic leukaemia with coexisting conditions",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "During the observation period under protocol reporting rules",
+      "groups": [
+        {
+          "group": "Venetoclax plus obinutuzumab",
+          "numerator": 133,
+          "denominator": 212
+        },
+        {
+          "group": "Chlorambucil plus obinutuzumab",
+          "numerator": 101,
+          "denominator": 214
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11551846/",
+        "location": "Results, Safety",
+        "text": "During the observation period (median, 76.8 months in the Ven-Obi arm, and 75.8 months in the Clb-Obi arm), serious AEs were reported in 133 of 212 (62.7%) treated patients in the Ven-Obi arm and in 101 of 214 (47.2%) treated patients in the Clb-Obi arm."
+      },
+      "context": {
+        "location": "Results, Safety",
+        "text": "As per study protocol, AE reporting (except related serious AEs and SPMs) was not required once a next line of treatment was started, therefore fewer events might have been reported in the Clb-Obi arm because of the higher number of next-line therapies and deaths."
+      }
+    }
+  ]
+}

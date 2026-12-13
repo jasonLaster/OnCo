@@ -1,0 +1,301 @@
+{
+  "26510020": [
+    {
+      "id": "p144-toparp-composite",
+      "cohort": "p144-toparp-evaluable",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A",
+      "groupBasis": "single-group",
+      "endpoint": "Composite response by RECIST, PSA decline or confirmed circulating tumour cell conversion",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 16,
+          "denominator": 49,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 20,
+            "upper": 48
+          }
+        }
+      ],
+      "analysisSet": "evaluable",
+      "analysis": "primary",
+      "endpointDefinition": "RECIST response, a PSA decline of at least 50% or confirmed conversion of the circulating tumour cell count from at least five to fewer than five per 7.5 ml.",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, antitumor activity",
+        "text": "Sixteen of the 49 patients who could be evaluated had a response to olaparib on the basis of the composite definition of response specified in the study protocol (response rate, 33%; 95% confidence interval, 20 to 48)."
+      },
+      "context": {
+        "location": "Methods, response definition",
+        "text": "The primary end point was the response rate. A response was defined as any of the following: a response according to RECIST, version 1.1; a reduction in the prostate-specific antigen (PSA) level of 50% or more; or a conversion in the circulating tumor-cell count, which is indicated by a reduction in the number of circulating tumor cells from 5 or more per 7.5 ml of blood at baseline to less than 5 per 7.5 ml during treatment, with a confirmatory assessment at least 4 weeks later."
+      }
+    },
+    {
+      "id": "p144-toparp-psa",
+      "cohort": "p144-toparp-evaluable",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A",
+      "groupBasis": "single-group",
+      "endpoint": "PSA decline of at least 50%",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 11,
+          "denominator": 49
+        }
+      ],
+      "analysisSet": "evaluable",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, antitumor activity",
+        "text": "Overall, 11 of the 49 patients (22%) had reductions in the PSA level of 50% or more."
+      },
+      "context": {
+        "location": "Methods, response definition",
+        "text": "The primary end point was the response rate. A response was defined as any of the following: a response according to RECIST, version 1.1; a reduction in the prostate-specific antigen (PSA) level of 50% or more; or a conversion in the circulating tumor-cell count, which is indicated by a reduction in the number of circulating tumor cells from 5 or more per 7.5 ml of blood at baseline to less than 5 per 7.5 ml during treatment, with a confirmatory assessment at least 4 weeks later."
+      }
+    },
+    {
+      "id": "p144-toparp-partial",
+      "cohort": "p144-toparp-measurable",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A with measurable disease at baseline",
+      "groupBasis": "single-group",
+      "endpoint": "Confirmed radiologic partial response",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 6,
+          "denominator": 32
+        }
+      ],
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "Measurable disease by RECIST at baseline",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, antitumor activity",
+        "text": "Of the 49 patients who could be evaluated, 32 (65%) had measurable disease at baseline according to RECIST, version 1.1; 6 of these patients (19%) had a confirmed radiologic partial response (Table 2)."
+      },
+      "context": {
+        "location": "Methods, response definition",
+        "text": "The primary end point was the response rate. A response was defined as any of the following: a response according to RECIST, version 1.1; a reduction in the prostate-specific antigen (PSA) level of 50% or more; or a conversion in the circulating tumor-cell count, which is indicated by a reduction in the number of circulating tumor cells from 5 or more per 7.5 ml of blood at baseline to less than 5 per 7.5 ml during treatment, with a confirmatory assessment at least 4 weeks later."
+      }
+    },
+    {
+      "id": "p144-toparp-positive",
+      "cohort": "p144-toparp-positive",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A, biomarker-positive",
+      "groupBasis": "single-group",
+      "endpoint": "Composite response by RECIST, PSA decline or confirmed circulating tumour cell conversion",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 14,
+          "denominator": 16
+        }
+      ],
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "DNA repair biomarker-positive",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, defects in DNA damage-repair genes",
+        "text": "14 of 16 biomarker-positive patients (88%) had a response to olaparib. Conversely, only 2 of 33 biomarker-negative patients (6%) were classified as having a response (sensitivity, 88%; specificity, 94%)."
+      },
+      "context": {
+        "location": "Methods, response definition",
+        "text": "The primary end point was the response rate. A response was defined as any of the following: a response according to RECIST, version 1.1; a reduction in the prostate-specific antigen (PSA) level of 50% or more; or a conversion in the circulating tumor-cell count, which is indicated by a reduction in the number of circulating tumor cells from 5 or more per 7.5 ml of blood at baseline to less than 5 per 7.5 ml during treatment, with a confirmatory assessment at least 4 weeks later."
+      }
+    },
+    {
+      "id": "p144-toparp-negative",
+      "cohort": "p144-toparp-negative",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A, biomarker-negative",
+      "groupBasis": "single-group",
+      "endpoint": "Composite response by RECIST, PSA decline or confirmed circulating tumour cell conversion",
+      "endpointType": "surrogate",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 2,
+          "denominator": 33
+        }
+      ],
+      "analysisSet": "evaluable",
+      "subgroup": {
+        "definition": "DNA repair biomarker-negative",
+        "basis": "measured-characteristic"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, defects in DNA damage-repair genes",
+        "text": "14 of 16 biomarker-positive patients (88%) had a response to olaparib. Conversely, only 2 of 33 biomarker-negative patients (6%) were classified as having a response (sensitivity, 88%; specificity, 94%)."
+      },
+      "context": {
+        "location": "Methods, response definition",
+        "text": "The primary end point was the response rate. A response was defined as any of the following: a response according to RECIST, version 1.1; a reduction in the prostate-specific antigen (PSA) level of 50% or more; or a conversion in the circulating tumor-cell count, which is indicated by a reduction in the number of circulating tumor cells from 5 or more per 7.5 ml of blood at baseline to less than 5 per 7.5 ml during treatment, with a confirmatory assessment at least 4 weeks later."
+      }
+    },
+    {
+      "id": "p144-toparp-os",
+      "cohort": "p144-toparp",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A",
+      "groupBasis": "single-group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "median": 10.1,
+          "interquartileRange": {
+            "lower": 5.1,
+            "upper": 15.6
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "estimator": "kaplan-meier",
+      "followUp": {
+        "statistic": "median",
+        "value": 14.4,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 1.4,
+          "upper": 21.9
+        }
+      },
+      "maturity": {
+        "eventsObserved": 35
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, study patients",
+        "text": "At the time of data cutoff, 35 of the 50 patients (70%) had died, with 4 patients remaining in the study after at least 40 weeks of therapy. The median overall survival was 10.1 months (interquartile range, 5.1 to 15.6), with a median follow-up of 14.4 months (range, 1.4 to 21.9)."
+      },
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "Time-to-event end points (radiologic progression–free, progression-free, and overall survival), measured from the time of study entry, were assessed by means of Kaplan–Meier methods."
+      }
+    },
+    {
+      "id": "p144-toparp-anemia",
+      "cohort": "p144-toparp",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or 4 drug-related anemia",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 10,
+          "denominator": 50
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, safety",
+        "text": "Grade 3 or 4 drug-related events were primarily anemia (in 10 of the 50 patients [20%]), fatigue (in 6 patients [12%]), leukopenia (in 3 patients [6%]), thrombocytopenia (in 2 patients [4%]), and neutropenia (in 2 patients [4%])."
+      },
+      "context": {
+        "location": "Results, study patients",
+        "text": "From July 2012 through September 2014, a total of 50 patients (30 in stage 1 and 20 in stage 2 of the study) were enrolled at seven centers. All patients received at least one dose of olaparib."
+      }
+    },
+    {
+      "id": "p144-toparp-fatigue",
+      "cohort": "p144-toparp",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A",
+      "groupBasis": "single-group",
+      "endpoint": "Grade 3 or 4 drug-related fatigue",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 6,
+          "denominator": 50
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, safety",
+        "text": "Grade 3 or 4 drug-related events were primarily anemia (in 10 of the 50 patients [20%]), fatigue (in 6 patients [12%]), leukopenia (in 3 patients [6%]), thrombocytopenia (in 2 patients [4%]), and neutropenia (in 2 patients [4%])."
+      },
+      "context": {
+        "location": "Results, study patients",
+        "text": "From July 2012 through September 2014, a total of 50 patients (30 in stage 1 and 20 in stage 2 of the study) were enrolled at seven centers. All patients received at least one dose of olaparib."
+      }
+    },
+    {
+      "id": "p144-toparp-stop",
+      "cohort": "p144-toparp",
+      "population": "Previously treated metastatic castration-resistant prostate cancer in TOPARP-A",
+      "groupBasis": "single-group",
+      "endpoint": "Permanent discontinuation because of adverse events",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "assessment": "During olaparib treatment",
+      "groups": [
+        {
+          "group": "Olaparib",
+          "numerator": 3,
+          "denominator": 50
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5228595/",
+        "location": "Results, safety",
+        "text": "Olaparib was permanently discontinued in 3 patients (6%) because of adverse events."
+      },
+      "context": {
+        "location": "Results, study patients",
+        "text": "From July 2012 through September 2014, a total of 50 patients (30 in stage 1 and 20 in stage 2 of the study) were enrolled at seven centers. All patients received at least one dose of olaparib."
+      }
+    }
+  ]
+}

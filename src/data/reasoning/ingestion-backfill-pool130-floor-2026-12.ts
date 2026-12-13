@@ -76,7 +76,10 @@ for (const [key, route, endpoint, inference, statement, limit] of readings) {
   const extra = additions[slice];
   const single = inference === "single-arm";
   const applicability: Record<string, string> = {};
-  if ("subgroup" in r && r.subgroup && !("prespecified" in r.subgroup && r.subgroup.prespecified)) applicability.subgroup = limit;
+  const subgroup = "subgroup" in r && r.subgroup && typeof r.subgroup === "object"
+    ? (r.subgroup as { prespecified?: boolean })
+    : undefined;
+  if (subgroup && !subgroup.prespecified) applicability.subgroup = limit;
   if ("analysis" in r && r.analysis === "interim") applicability.immature = limit;
   const evidence: Line[] = [{ result, direction: "supports", inference, applicability }];
   const id = result + "-claim";

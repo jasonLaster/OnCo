@@ -444,8 +444,32 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
 
   it("5. no internal id reaches the reader: notes name the trial, year and PMID, and the card cites trials and papers", () => {
     const resultIds = [...g.results.keys()];
+    // Index result IDs by 4-character prefix so exact substring detection is O(|text|) instead of O(|text| * |resultIds|).
+    const byPrefix = new Map<string, string[]>();
+    const shortIds: string[] = [];
+    for (const rid of resultIds) {
+      if (rid.length < 4) { shortIds.push(rid); continue; }
+      const k = rid.slice(0, 4);
+      let bucket = byPrefix.get(k);
+      if (!bucket) { bucket = []; byPrefix.set(k, bucket); }
+      bucket.push(rid);
+    }
+    const findLeakedId = (text: string): string | undefined => {
+      for (const rid of shortIds) if (text.includes(rid)) return rid;
+      const checked = new Set<string>();
+      for (let i = 0; i <= text.length - 4; i++) {
+        const k = text.slice(i, i + 4);
+        if (checked.has(k)) continue;
+        checked.add(k);
+        const bucket = byPrefix.get(k);
+        if (!bucket) continue;
+        for (const rid of bucket) if (text.includes(rid)) return rid;
+      }
+      return undefined;
+    };
     for (const c of index.claims.filter((x) => x.supersededNote)) {
-      for (const rid of resultIds) expect(c.supersededNote!.includes(rid), `${c.id}: ${rid}`).toBe(false);
+      const leaked = findLeakedId(c.supersededNote!);
+      expect(leaked, `${c.id}: ${leaked}`).toBeUndefined();
       expect(c.supersededNote!, c.id).toMatch(/^Cites the (\d{4} )?report/);
       expect(c.supersededNote!, c.id).toMatch(/PMID \d+/);
     }
@@ -454,7 +478,8 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
       const out = html(card);
       expect(out, q).not.toContain("<code>");
       for (const c of [...card.claims, ...card.questions]) expect(out.includes(`>${c.id}<`), `${q}: ${c.id}`).toBe(false);
-      for (const rid of resultIds) expect(out.includes(rid), `${q}: ${rid}`).toBe(false);
+      const leaked = findLeakedId(out);
+      expect(leaked, `${q}: ${leaked}`).toBeUndefined();
     }
     const adaura = must("ADAURA overall survival");
     expect(adaura.supersessionNote).toContain("Cites the 2023 report of ADAURA (PMID 37272535), an earlier cut; the latest is the 2026 report (PMID 42732874).");

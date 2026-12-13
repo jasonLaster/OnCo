@@ -117,6 +117,7 @@ export const decisions: DecisionModelInput[] = [{
       ],
       argumentsAgainst: [
         reason("elevate-tn-ao-vs-a", "Progression-free survival was longer when obinutuzumab was added."),
+        reason("p91-et-os-mono", "Overall survival at six years did not clearly differ from obinutuzumab with chlorambucil."),
         reason("nice-ta689-monotherapy", "NICE recommends it for untreated disease only with a 17p deletion or TP53 mutation, or when chemoimmunotherapy is unsuitable."),
       ],
       uncertainties: ["cll-no-zanubrutinib-vs-acalabrutinib", "cll-no-acalabrutinib-vs-venetoclax-obinutuzumab"],

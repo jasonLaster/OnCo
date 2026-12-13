@@ -238,12 +238,31 @@ record(soft, {
   "Among SOFT participants still followed and event-free at six years, fracture incidence over the next nine years was 6.6% with ovarian suppression plus tamoxifen and 4.2% with tamoxifen alone.",
   "Selection at six years can change the balance between arms. These estimates exclude earlier fractures from the observation window.");
 
-const earlierCuts = new Set(["bsurv-soft-dfs", "bsurv-soft-os"]);
+const earlierCuts: Record<string, NonNullable<ClaimInput["evidence"]>[number]> = {
+  "bsurv-soft-dfs": {
+    result: "p118-soft-dfs-15y", direction: "supports", inference: "rate-description", applicability: {},
+    overlapNote: "The fifteen-year final analysis follows the same SOFT participants.",
+  },
+  "bsurv-soft-os": {
+    result: "p118-soft-os-hr", direction: "supports", inference: "randomized-comparison",
+    applicability: { imprecise: "The interval includes no survival difference." },
+    overlapNote: "The fifteen-year final analysis follows the same SOFT participants.",
+  },
+};
 function noteEarlierCuts(claim: ClaimInput): ClaimInput {
-  if (!claim.evidence?.some(line => line.result && earlierCuts.has(line.result))) return claim;
-  return { ...claim, evidence: claim.evidence.map(line => line.result && earlierCuts.has(line.result)
+  if (!claim.evidence?.some(line => line.result && line.result in earlierCuts)) return claim;
+  const seen = new Set(claim.evidence.map(line => line.result).filter(Boolean));
+  const updated = claim.evidence.map(line => line.result && line.result in earlierCuts
     ? { ...line, applicability: { ...line.applicability, superseded: "This is the twelve-year SOFT analysis. The final analysis provides longer follow-up of the same participants." } }
-    : line) };
+    : line);
+  for (const line of claim.evidence) {
+    const head = line.result ? earlierCuts[line.result] : undefined;
+    if (head && !seen.has(head.result)) {
+      updated.push(head);
+      seen.add(head.result);
+    }
+  }
+  return { ...claim, evidence: updated };
 }
 
 export function appendPool118(name: string, slice: { [K in keyof SliceAddition]: readonly unknown[] }) {

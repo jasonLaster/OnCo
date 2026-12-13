@@ -1,0 +1,760 @@
+{
+  "25001888": [
+    {
+      "id": "p183-te23-response",
+      "cohort": "p183-te23",
+      "population": "MRC TE23 participants with poor-prognosis extracranial germ cell tumours, including testicular and extragonadal primaries",
+      "endpoint": "Favourable response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "After chemotherapy and assessment of residual disease",
+      "groups": [
+        {
+          "group": "CBOP/BEP",
+          "percent": 74.4,
+          "denominator": 43,
+          "confidenceInterval": {
+            "levelPercent": 90,
+            "lower": 61.2,
+            "upper": 84.9
+          }
+        },
+        {
+          "group": "BEP",
+          "percent": 60.9,
+          "denominator": 46,
+          "confidenceInterval": {
+            "levelPercent": 90,
+            "lower": 47.7,
+            "upper": 73
+          }
+        }
+      ],
+      "endpointDefinition": "Complete response or marker-negative partial response under the trial criteria",
+      "nAnalysed": 89,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4410298/",
+        "location": "Results",
+        "text": "Response was evaluated in all 89 patients (Table 3). FRRs were 60.9% (90% CI, 47.7–73.0) for the BEP arm and 74.4% (90% CI, 61.2–84.9) for the CBOP/BEP arm."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 89 patients were randomised from 16 UK centres, 46 to BEP and 43 to CBOP/BEP"
+      }
+    },
+    {
+      "id": "p183-te23-stabilisation",
+      "cohort": "p183-te23",
+      "population": "MRC TE23 participants with poor-prognosis extracranial germ cell tumours, including testicular and extragonadal primaries",
+      "endpoint": "Favourable response by prior stabilising chemotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "modifier": "Pre-protocol stabilising chemotherapy",
+      "strata": [
+        "Received",
+        "Did not receive"
+      ],
+      "claim": "differs",
+      "support": "stratum-estimates",
+      "contrast": "CBOP/BEP versus BEP",
+      "numbersIn": "Table 3",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4410298/",
+        "location": "Results",
+        "text": "The difference between arms appeared more marked in both those receiving pre-protocol chemotherapy and those without a histologic diagnosis"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "FRRs were also assessed according to receipt of pre-protocol stabilising chemotherapy (planned subgroup analysis) and according to histologic diagnosis (exploratory analysis)."
+      }
+    },
+    {
+      "id": "p183-te23-pfs",
+      "cohort": "p183-te23",
+      "population": "MRC TE23 participants with poor-prognosis extracranial germ cell tumours, including testicular and extragonadal primaries",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "CBOP/BEP",
+      "referenceGroup": "BEP",
+      "timeOrigin": "randomization",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.33,
+        "upper": 1.06
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months"
+      },
+      "nEvents": 48,
+      "nAnalysed": 89,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4410298/",
+        "location": "Results",
+        "text": "Median follow-up was 58 mo, with a minimum 18-mo follow-up for progression-free patients. There were 48 PFS events and 37 deaths (Fig. 3). The 1-yr PFS rates were 43% (95% CI, 29–57) for BEP and 65% (95% CI, 49–77%) for CBOP/BEP; HR: 0.59 (95% CI, 0.33–1.06). Two-year survival rates were 61% for BEP and 67% for CBOP/BEP (HR: 0.78 [95% CI, 0.41–1.50])."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 89 patients were randomised from 16 UK centres, 46 to BEP and 43 to CBOP/BEP"
+      }
+    },
+    {
+      "id": "p183-te23-pfs-year",
+      "cohort": "p183-te23",
+      "population": "MRC TE23 participants with poor-prognosis extracranial germ cell tumours, including testicular and extragonadal primaries",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months"
+      },
+      "landmark": {
+        "value": 1,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "CBOP/BEP",
+          "n": 43,
+          "percent": 65,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 49,
+            "upper": 77
+          }
+        },
+        {
+          "group": "BEP",
+          "n": 46,
+          "percent": 43,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29,
+            "upper": 57
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4410298/",
+        "location": "Results",
+        "text": "Median follow-up was 58 mo, with a minimum 18-mo follow-up for progression-free patients. There were 48 PFS events and 37 deaths (Fig. 3). The 1-yr PFS rates were 43% (95% CI, 29–57) for BEP and 65% (95% CI, 49–77%) for CBOP/BEP; HR: 0.59 (95% CI, 0.33–1.06). Two-year survival rates were 61% for BEP and 67% for CBOP/BEP (HR: 0.78 [95% CI, 0.41–1.50])."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 89 patients were randomised from 16 UK centres, 46 to BEP and 43 to CBOP/BEP"
+      }
+    },
+    {
+      "id": "p183-te23-os",
+      "cohort": "p183-te23",
+      "population": "MRC TE23 participants with poor-prognosis extracranial germ cell tumours, including testicular and extragonadal primaries",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "CBOP/BEP",
+      "referenceGroup": "BEP",
+      "timeOrigin": "randomization",
+      "estimate": 0.78,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 1.5
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 58,
+        "unit": "months"
+      },
+      "nEvents": 37,
+      "nAnalysed": 89,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4410298/",
+        "location": "Results",
+        "text": "Median follow-up was 58 mo, with a minimum 18-mo follow-up for progression-free patients. There were 48 PFS events and 37 deaths (Fig. 3). The 1-yr PFS rates were 43% (95% CI, 29–57) for BEP and 65% (95% CI, 49–77%) for CBOP/BEP; HR: 0.59 (95% CI, 0.33–1.06). Two-year survival rates were 61% for BEP and 67% for CBOP/BEP (HR: 0.78 [95% CI, 0.41–1.50])."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 89 patients were randomised from 16 UK centres, 46 to BEP and 43 to CBOP/BEP"
+      }
+    },
+    {
+      "id": "p183-te23-platelets",
+      "cohort": "p183-te23",
+      "population": "MRC TE23 participants with poor-prognosis extracranial germ cell tumours, including testicular and extragonadal primaries",
+      "endpoint": "Grade 3 or 4 thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "During chemotherapy",
+      "groups": [
+        {
+          "group": "CBOP/BEP",
+          "numerator": 23,
+          "percent": 54,
+          "denominator": 43
+        },
+        {
+          "group": "BEP",
+          "numerator": 8,
+          "percent": 18,
+          "denominator": 46
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4410298/",
+        "location": "Results",
+        "text": "Grade 3–4 thrombocytopenia occurred in 8 (18%) BEP and 23 (54%) CBOP/BEP patients."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 89 patients were randomised from 16 UK centres, 46 to BEP and 43 to CBOP/BEP"
+      }
+    }
+  ],
+  "35013615": [
+    {
+      "id": "p183-im-os",
+      "cohort": "p183-im",
+      "population": "IMbassador250 participants with metastatic castration-resistant prostate cancer after an androgen synthesis inhibitor",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus enzalutamide",
+      "referenceGroup": "Enzalutamide",
+      "timeOrigin": "randomization",
+      "estimate": 1.12,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.91,
+        "upper": 1.37
+      },
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal",
+        "test": "Stratified log-rank"
+      },
+      "nAnalysed": 759,
+      "maturity": {
+        "note": "Stopped early for futility. Median follow-up differed between arms.",
+        "final": false
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9406237/",
+        "location": "Results",
+        "text": "The median OS follow up was 15.2 months (95% CI, 14.0-17.0) in the atezolizumab + enzalutamide arm and 16.6 months (95% CI, 14.7-18.4) in the enzalutamide arm. No significant difference was observed for OS between arms in the ITT population (stratified HR, 1.12 [95% CI: 0.91, 1.37], P = 0.28"
+      },
+      "context": {
+        "location": "Results",
+        "text": "All randomised patients were included in the ITT population (N=759). Overall, 379 patients were randomised to the atezolizumab + enzalutamide arm and 380 patients to the enzalutamide monotherapy arm"
+      }
+    },
+    {
+      "id": "p183-im-clinical",
+      "cohort": "p183-im",
+      "population": "IMbassador250 participants with metastatic castration-resistant prostate cancer after an androgen synthesis inhibitor",
+      "endpoint": "Overall survival by clinical subgroup",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "modifier": "Clinical subgroup",
+      "strata": [
+        "Clinical subgroups",
+        "Overall randomised population"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "contrast": "Atezolizumab plus enzalutamide versus Enzalutamide",
+      "numbersIn": "Figure 2b and Extended Data Figure 1",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9406237/",
+        "location": "Results",
+        "text": "Forest plot analysis revealed clinical subgroups with similar outcomes to the primary population"
+      },
+      "context": {
+        "location": "Results",
+        "text": "No significant difference was observed for OS between arms in the ITT population (stratified HR, 1.12 [95% CI: 0.91, 1.37], P = 0.28"
+      }
+    },
+    {
+      "id": "p183-im-rpfs",
+      "cohort": "p183-im",
+      "population": "IMbassador250 participants with metastatic castration-resistant prostate cancer after an androgen synthesis inhibitor",
+      "endpoint": "Radiographic progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus enzalutamide",
+      "referenceGroup": "Enzalutamide",
+      "timeOrigin": "randomization",
+      "estimate": 0.9,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 1.07
+      },
+      "nAnalysed": 759,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9406237/",
+        "location": "Results",
+        "text": "No difference was observed for radiographic PFS (rPFS; stratified HR, 0.90 [95% CI: 0.75, 1.07]"
+      },
+      "context": {
+        "location": "Results",
+        "text": "All randomised patients were included in the ITT population (N=759). Overall, 379 patients were randomised to the atezolizumab + enzalutamide arm and 380 patients to the enzalutamide monotherapy arm"
+      }
+    },
+    {
+      "id": "p183-im-pdl1",
+      "cohort": "p183-im-positive",
+      "population": "IMbassador250 participants with PD-L1 IC2/3 tumours",
+      "endpoint": "Progression-free survival in PD-L1 IC2/3 tumours",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "exploratory",
+      "analysisSet": "evaluable",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Atezolizumab plus enzalutamide",
+      "referenceGroup": "Enzalutamide",
+      "timeOrigin": "randomization",
+      "estimate": 0.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.12,
+        "upper": 0.66
+      },
+      "nAnalysed": 22,
+      "subgroup": {
+        "definition": "PD-L1 IC2/3 on tumour-infiltrating immune cells",
+        "basis": "measured-characteristic",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9406237/",
+        "location": "Results",
+        "text": "In this study, approximately 2.9% of patients (22 of 759) had tumours that exhibited PD-L1 IC2/3 expression as measured by the VENTANA SP142 IHC assay (immune component) (Roche Diagnostics; Basel, Switzerland). In patients with IC2/3 tumours, fewer PFS events were observed in patients receiving atezolizumab + enzalutamide than in patients receiving enzalutamide alone (HR, 0.28; 95% CI, 0.12–0.66)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "To explore this hypothesis further we performed a preplanned efficacy analysis in the biomarker positive population to identify if activity occurred in this subgroup."
+      }
+    },
+    {
+      "id": "p183-im-orr",
+      "cohort": "p183-im-response",
+      "population": "IMbassador250 participants assessed for objective response",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "kind": "reported-percentage",
+      "assessment": "Best objective response",
+      "groups": [
+        {
+          "group": "Atezolizumab plus enzalutamide",
+          "percent": 13.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 8.4,
+            "upper": 20.7
+          },
+          "denominator": 131
+        },
+        {
+          "group": "Enzalutamide",
+          "percent": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.7,
+            "upper": 13
+          },
+          "denominator": 135
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9406237/",
+        "location": "Results",
+        "text": "Objective response rates (ORR) were 13.7% (95% CI, 8.4%-20.7%) with atezolizumab + enzalutamide vs 7.4% (95% CI, 3.7%-13.0%) with enzalutamide. Partial responses (PR) were seen in 12.2% of patients (16 of 131) in the atezolizumab + enzalutamide arm vs 6.7% of patients (9 of 135) in the enzalutamide arm."
+      }
+    },
+    {
+      "id": "p183-im-fatal",
+      "cohort": "p183-im-treated",
+      "population": "IMbassador250 participants who received study treatment",
+      "endpoint": "Grade 5 adverse events of any cause",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Safety assessment",
+      "groups": [
+        {
+          "group": "Atezolizumab plus enzalutamide",
+          "percent": 4.3,
+          "numerator": 16,
+          "denominator": 374
+        },
+        {
+          "group": "Enzalutamide",
+          "percent": 3.2,
+          "numerator": 12,
+          "denominator": 376
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9406237/",
+        "location": "Results",
+        "text": "Grade 5 AEs were seen in 4.3% of patients (16 of 374) receiving atezolizumab + enzalutamide and 3.2% of patients (12 of 376) receiving enzalutamide;"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "The safety population included all patients who received any component of study treatments."
+      }
+    }
+  ],
+  "39214051": [
+    {
+      "id": "p183-indu-orr",
+      "cohort": "p183-indu",
+      "population": "INDUCOMAIN participants with previously untreated metastatic urothelial carcinoma who were ineligible for cisplatin",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "assessment": "Confirmed complete or partial response by RECIST",
+      "groups": [
+        {
+          "group": "Avelumab induction, avelumab with carboplatin and gemcitabine, then avelumab maintenance",
+          "percent": 59.5,
+          "denominator": 42
+        },
+        {
+          "group": "Carboplatin and gemcitabine",
+          "percent": 53.5,
+          "denominator": 43
+        }
+      ],
+      "nAnalysed": 85,
+      "hypothesisTest": {
+        "pValue": 0.57,
+        "relation": "equal",
+        "test": "Chi-square"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402049/",
+        "location": "Results",
+        "text": "The primary endpoint of the study was not met. The ORR was similar in both treatment arms: 59.5% in the avelumab arm and 53.5% in the control arm (chi-Square P = 0.57)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "85 were randomized (43 patients to the control arm, 42 to the experimental arm)"
+      }
+    },
+    {
+      "id": "p183-indu-os",
+      "cohort": "p183-indu",
+      "population": "INDUCOMAIN participants with previously untreated metastatic urothelial carcinoma who were ineligible for cisplatin",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab induction, avelumab with carboplatin and gemcitabine, then avelumab maintenance",
+      "referenceGroup": "Carboplatin and gemcitabine",
+      "timeOrigin": "randomization",
+      "estimate": 0.91,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 1.46
+      },
+      "hypothesisTest": {
+        "pValue": 0.69,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 40.8,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 37.7,
+          "upper": 43.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402049/",
+        "location": "Results",
+        "text": "Median OS was 11.1 months (95% CI 7.4-15.8 months) and 13.2 months (95% CI 11.9-18.9 months) in the avelumab and control arms, respectively (HR 0.91, 95% CI 0.57-1.46, P = 0.69"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median follow-up was 40.8 months (95% CI 37.7-43.4 months)."
+      }
+    },
+    {
+      "id": "p183-indu-os-median",
+      "cohort": "p183-indu",
+      "population": "INDUCOMAIN participants with previously untreated metastatic urothelial carcinoma who were ineligible for cisplatin",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avelumab induction, avelumab with carboplatin and gemcitabine, then avelumab maintenance",
+          "median": 11.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.4,
+            "upper": 15.8
+          },
+          "n": 42
+        },
+        {
+          "group": "Carboplatin and gemcitabine",
+          "median": 13.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 18.9
+          },
+          "n": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402049/",
+        "location": "Results",
+        "text": "Median OS was 11.1 months (95% CI 7.4-15.8 months) and 13.2 months (95% CI 11.9-18.9 months) in the avelumab and control arms, respectively (HR 0.91, 95% CI 0.57-1.46, P = 0.69"
+      },
+      "context": {
+        "location": "Results",
+        "text": "85 were randomized (43 patients to the control arm, 42 to the experimental arm)"
+      }
+    },
+    {
+      "id": "p183-indu-pfs",
+      "cohort": "p183-indu",
+      "population": "INDUCOMAIN participants with previously untreated metastatic urothelial carcinoma who were ineligible for cisplatin",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Avelumab induction, avelumab with carboplatin and gemcitabine, then avelumab maintenance",
+      "referenceGroup": "Carboplatin and gemcitabine",
+      "timeOrigin": "randomization",
+      "estimate": 0.99,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.61,
+        "upper": 1.6
+      },
+      "hypothesisTest": {
+        "pValue": 0.95,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 40.8,
+        "unit": "months",
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 37.7,
+          "upper": 43.4
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402049/",
+        "location": "Results",
+        "text": "Median PFS was 6.9 months (95% CI 2.6-8.7 months) in the avelumab arm versus 7.4 months (95% CI 5.7-9.8 months) in the control arm (HR 0.99, 95% CI 0.61-1.60, P = 0.95"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median follow-up was 40.8 months (95% CI 37.7-43.4 months)."
+      }
+    },
+    {
+      "id": "p183-indu-pfs-median",
+      "cohort": "p183-indu",
+      "population": "INDUCOMAIN participants with previously untreated metastatic urothelial carcinoma who were ineligible for cisplatin",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Avelumab induction, avelumab with carboplatin and gemcitabine, then avelumab maintenance",
+          "median": 6.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.6,
+            "upper": 8.7
+          },
+          "n": 42
+        },
+        {
+          "group": "Carboplatin and gemcitabine",
+          "median": 7.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.7,
+            "upper": 9.8
+          },
+          "n": 43
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402049/",
+        "location": "Results",
+        "text": "Median PFS was 6.9 months (95% CI 2.6-8.7 months) in the avelumab arm versus 7.4 months (95% CI 5.7-9.8 months) in the control arm (HR 0.99, 95% CI 0.61-1.60, P = 0.95"
+      },
+      "context": {
+        "location": "Results",
+        "text": "85 were randomized (43 patients to the control arm, 42 to the experimental arm)"
+      }
+    },
+    {
+      "id": "p183-indu-cps",
+      "cohort": "p183-indu",
+      "population": "INDUCOMAIN participants with previously untreated metastatic urothelial carcinoma who were ineligible for cisplatin",
+      "endpoint": "Progression-free survival by PD-L1 expression",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "modifier": "PD-L1 combined positive score",
+      "strata": [
+        "Below 10",
+        "At least 10"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "contrast": "Avelumab induction, avelumab with carboplatin and gemcitabine, then avelumab maintenance versus Carboplatin and gemcitabine",
+      "numbersIn": "Table 2",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402049/",
+        "location": "Results",
+        "text": "PD-L1-positive expression was not associated with improved outcome in terms of OS or PFS with the addition of induction avelumab compared to the control arm."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Prespecified subgroup analysis of OS, PFS, and ORR was undertaken according to PD-L1 expression (CPS <10 versus CPS ≥10)."
+      }
+    },
+    {
+      "id": "p183-indu-severe",
+      "cohort": "p183-indu-treated",
+      "population": "INDUCOMAIN patients who received at least one dose of study treatment",
+      "endpoint": "Grade 3 or worse treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "safety",
+      "kind": "reported-percentage",
+      "assessment": "Through 90 days after the last dose",
+      "groups": [
+        {
+          "group": "Avelumab induction, avelumab with carboplatin and gemcitabine, then avelumab maintenance",
+          "percent": 70.7,
+          "numerator": 29
+        },
+        {
+          "group": "Carboplatin and gemcitabine",
+          "percent": 72.1,
+          "numerator": 31
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402049/",
+        "location": "Results",
+        "text": "Treatment-related AEs of grade 3 or worse were reported in 29 patients (70.7%) in the avelumab arm, compared to 31 patients (72.1%) in the control arm."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Safety was assessed in the as-treated population, which included all the patients who received at least one dose of study treatment."
+      }
+    }
+  ]
+}

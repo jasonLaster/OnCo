@@ -1,0 +1,1497 @@
+{
+  "22661587": [
+    {
+      "id": "gist-sunitinib-median",
+      "cohort": "gist-sunitinib",
+      "population": "Advanced GIST after imatinib resistance or intolerance",
+      "endpoint": "Time to tumour progression",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "weeks",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Sunitinib",
+          "median": 26.6,
+          "n": 243,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 16,
+            "upper": 32.1
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 6.4,
+          "n": 118,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.4,
+            "upper": 10
+          }
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "supersedes": "gist-sunitinib-median-early",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+        "location": "Results",
+        "text": "The median TTP among all patients in the final ITT population was 26.6 weeks (95% CI, 16.0–32.1) versus 6.4 weeks (95% CI: 4.4–10.0) in the sunitinib versus placebo arms, respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Following the interim analysis, enrollment continued through May 2005, ultimately with 361 patients from 56 sites randomized to either sunitinib (n = 243) or placebo (n = 118)"
+      }
+    },
+    {
+      "id": "gist-sunitinib-os",
+      "cohort": "gist-sunitinib",
+      "population": "Advanced GIST after imatinib resistance or intolerance",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sunitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.876,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.679,
+        "upper": 1.129
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.306,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 41.7,
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 40.3,
+          "upper": 43.8
+        }
+      },
+      "maturity": {
+        "final": true
+      },
+      "supersedes": "gist-sunitinib-os-early",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+        "location": "Results",
+        "text": "It is important to note that the “placebo arm” results in this analysis included survival data for patients who received open-label sunitinib (i.e., 103 of 118 patients randomized [87%]; Supplementary Figs. S2 and S3), and this difference was not statistically significant (P = 0.306; HR, 0.876; 95% CI, 0.679–1.129"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Over the entire trial including open-label treatment, with median follow-up of 41.7 months (95% confidence interval [CI], 40.3–43.8)"
+      }
+    },
+    {
+      "id": "p182-gist-os-median",
+      "cohort": "gist-sunitinib",
+      "population": "Advanced GIST after imatinib resistance or intolerance",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "weeks",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Sunitinib",
+          "median": 72.7,
+          "n": 243,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 61.3,
+            "upper": 83
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 64.9,
+          "n": 118,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 45.7,
+            "upper": 96
+          }
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 41.7,
+        "spread": {
+          "type": "confidence-interval",
+          "lower": 40.3,
+          "upper": 43.8
+        }
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+        "location": "Results",
+        "text": "Over the entire trial including open-label treatment, with median follow-up of 41.7 months (95% confidence interval [CI], 40.3–43.8), median OS for the sunitinib versus placebo arms was 72.7 weeks (95% CI, 61.3–83.0) versus 64.9 weeks (95% CI, 45.7–96.0), respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Following the interim analysis, enrollment continued through May 2005, ultimately with 361 patients from 56 sites randomized to either sunitinib (n = 243) or placebo (n = 118)"
+      }
+    },
+    {
+      "id": "p182-gist-model",
+      "cohort": "gist-sunitinib",
+      "population": "Advanced GIST after imatinib resistance or intolerance",
+      "endpoint": "Overall survival adjusted for crossover",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sunitinib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.505,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.262,
+        "upper": 1.134
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.306,
+        "relation": "equal"
+      },
+      "analysis": "exploratory",
+      "analysisMethod": "rpsft",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+        "location": "Results",
+        "text": "In this exploratory analysis, sunitinib nearly (1) doubled median OS and (2) halved the hazard of death versus placebo (HR, 0.505; 95% CI, 0.262–1.134; P = 0.306; Table 3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Over the entire trial including open-label treatment, with median follow-up of 41.7 months (95% confidence interval [CI], 40.3–43.8)"
+      }
+    },
+    {
+      "id": "p182-gist-response",
+      "cohort": "gist-sunitinib",
+      "population": "Advanced GIST after imatinib resistance or intolerance",
+      "endpoint": "Partial response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Double-blind phase",
+      "groups": [
+        {
+          "group": "Sunitinib",
+          "numerator": 16,
+          "denominator": 243
+        },
+        {
+          "group": "Placebo",
+          "numerator": 0,
+          "denominator": 118
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+        "location": "Results",
+        "text": "Partial responses (PRs) were observed in 16 sunitinib-treated patients (ORR, 7%) versus none in placebo-treated patients"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Following the interim analysis, enrollment continued through May 2005, ultimately with 361 patients from 56 sites randomized to either sunitinib (n = 243) or placebo (n = 118)"
+      }
+    },
+    {
+      "id": "p182-gist-deaths",
+      "cohort": "p182-gist-safe",
+      "population": "Advanced GIST after imatinib resistance or intolerance",
+      "endpoint": "Treatment-related deaths",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During blinded treatment",
+      "groups": [
+        {
+          "group": "Sunitinib",
+          "percent": 2,
+          "numerator": 4,
+          "denominator": 228
+        },
+        {
+          "group": "Placebo",
+          "percent": 2,
+          "numerator": 2,
+          "denominator": 114
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+        "location": "Results",
+        "text": "During blinded treatment, four treatment-related deaths were reported in the sunitinib arm (2%; cardiac arrest, cerebral ischemia, left ventricular failure, and multi-organ failure) and two (2%; cardiac arrest, gastrointestinal hemorrhage) in the placebo arm."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Randomized patients who received drug per protocol prior to unblinding of study medication included 228 in the sunitinib and 114 in the placebo arms, respectively"
+      }
+    },
+    {
+      "id": "p182-gist-switch",
+      "cohort": "p182-gist-switch",
+      "population": "Advanced GIST after imatinib resistance or intolerance",
+      "endpoint": "Time to tumour progression after crossover",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "kind": "median-time-to-event",
+      "unit": "weeks",
+      "timeOrigin": "start-of-treatment",
+      "groups": [
+        {
+          "group": "Open-label sunitinib after placebo",
+          "n": 99,
+          "median": 10.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.3,
+            "upper": 22
+          }
+        }
+      ],
+      "subgroup": {
+        "basis": "received-treatment",
+        "definition": "Placebo-treated patients who later received open-label sunitinib",
+        "formedAt": "after-randomization"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4030710/",
+        "location": "Results",
+        "text": "At final analysis, among the 99 placebo-treated patients who subsequently received open-label sunitinib treatment (Supplementary Fig. S2), median TTP was 10.4 weeks (95% CI, 4.3–22.0) on open-label sunitinib treatment."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "However, there was some indication that delaying initiation of sunitinib treatment compared unfavorably to earlier dosing with sunitinib, as median TTP after crossover in the placebo arm was 10.4 weeks."
+      }
+    }
+  ],
+  "24768112": [
+    {
+      "id": "thy-decision-pfs-hr",
+      "cohort": "thy-decision",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 0.76
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Log-rank"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 16.2,
+        "spread": {
+          "type": "range",
+          "lower": 0.03,
+          "upper": 33.2
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "The study met its primary endpoint, showing significant improvement in PFS for sorafenib compared with placebo (HR, 0·59; 95%CI, 0·45–0·76; P<0·0001; median 10·8 vs 5·8 months, respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median time from randomization until last known follow-up was 16.2 months (range, 0·03–33·2)."
+      }
+    },
+    {
+      "id": "thy-decision-pfs-median",
+      "cohort": "thy-decision",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Sorafenib",
+          "median": 10.8,
+          "n": 207
+        },
+        {
+          "group": "Placebo",
+          "median": 5.8,
+          "n": 210
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "The study met its primary endpoint, showing significant improvement in PFS for sorafenib compared with placebo (HR, 0·59; 95%CI, 0·45–0·76; P<0·0001; median 10·8 vs 5·8 months, respectively"
+      },
+      "context": {
+        "location": "Results",
+        "text": "From October 2009 to August 2011, 417 patients from 77 centres in 18 countries were randomized to sorafenib (n=207) or placebo (n=210)"
+      }
+    },
+    {
+      "id": "thy-decision-os-hr",
+      "cohort": "thy-decision",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.8,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.54,
+        "upper": 1.19
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.14,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "test": "Log-rank"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 16.2,
+        "spread": {
+          "type": "range",
+          "lower": 0.03,
+          "upper": 33.2
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "There was no statistically significant difference in OS (HR, 0·80; 95%CI, 0·54–1·19;P=0·14) (Fig. 3a). Median OS had not been reached at the time of primary analysis."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median time from randomization until last known follow-up was 16.2 months (range, 0·03–33·2)."
+      }
+    },
+    {
+      "id": "p182-dec-local",
+      "cohort": "thy-decision",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Progression-free survival by investigator review",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.61
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "Investigator-assessed PFS closely matched the central review: HR, 0·49; 95%CI, 0·39–0·61; P<0·0001; median 10·8 (sorafenib) versus 5·4 (placebo) months."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From October 2009 to August 2011, 417 patients from 77 centres in 18 countries were randomized to sorafenib (n=207) or placebo (n=210)"
+      }
+    },
+    {
+      "id": "p182-dec-ttp",
+      "cohort": "thy-decision",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Time to tumour progression",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.56,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.72
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "one-sided",
+        "test": "Log-rank"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "Median TTP was 11·1 months (95%CI, 9·3–14·8) with sorafenib versus 5·7 months (95%CI, 5·3–7·8) with placebo (HR, 0·56; 95%CI, 0·43–0·72; P<0·0001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From October 2009 to August 2011, 417 patients from 77 centres in 18 countries were randomized to sorafenib (n=207) or placebo (n=210)"
+      }
+    },
+    {
+      "id": "p182-dec-ttp-median",
+      "cohort": "thy-decision",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Time to tumour progression",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Sorafenib",
+          "median": 11.1,
+          "n": 207,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.3,
+            "upper": 14.8
+          }
+        },
+        {
+          "group": "Placebo",
+          "median": 5.7,
+          "n": 210,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.3,
+            "upper": 7.8
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "Median TTP was 11·1 months (95%CI, 9·3–14·8) with sorafenib versus 5·7 months (95%CI, 5·3–7·8) with placebo (HR, 0·56; 95%CI, 0·43–0·72; P<0·0001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From October 2009 to August 2011, 417 patients from 77 centres in 18 countries were randomized to sorafenib (n=207) or placebo (n=210)"
+      }
+    },
+    {
+      "id": "p182-dec-braf",
+      "cohort": "p182-dec-tissue",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Progression-free survival by BRAF status",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "analysis": "exploratory",
+      "contrast": "Sorafenib versus placebo",
+      "modifier": "BRAF mutation status",
+      "strata": [
+        "BRAF mutated",
+        "BRAF wild type"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.653,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "While BRAF and RAS mutations seemed to associate with prognosis, indicated by the difference in median PFS for patients with and without mutations in the placebo arm, neither BRAF nor RAS mutation status was predictive of sorafenib benefit for PFS, evidenced by the similar sorafenib/placebo HRs in each mutation subgroup (BRAF-PFS interaction P=0·653; RAS-PFS interaction P=0·422"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Tumour mutation data were available for 256 (61·4%) patients: 126 sorafenib and 130 placebo. The genetic subpopulation was similar to the overall population except for a lower percentage of patients from Asia (11·3% [n=29/256] vs 23·7% [n=99/417]) (Supplementary Appendix D, Table D2). BRAF mutations were present in 27·0% (n=34/126; sorafenib) and 33·1%(n=43/130; placebo) of tumour samples, and RAS mutations in 19·0% (n=24/126; sorafenib) and 20·0%(n=26/130; placebo)."
+      }
+    },
+    {
+      "id": "p182-dec-ras",
+      "cohort": "p182-dec-tissue",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Progression-free survival by RAS status",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "analysis": "exploratory",
+      "contrast": "Sorafenib versus placebo",
+      "modifier": "RAS mutation status",
+      "strata": [
+        "RAS mutated",
+        "RAS wild type"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.422,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "While BRAF and RAS mutations seemed to associate with prognosis, indicated by the difference in median PFS for patients with and without mutations in the placebo arm, neither BRAF nor RAS mutation status was predictive of sorafenib benefit for PFS, evidenced by the similar sorafenib/placebo HRs in each mutation subgroup (BRAF-PFS interaction P=0·653; RAS-PFS interaction P=0·422"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Tumour mutation data were available for 256 (61·4%) patients: 126 sorafenib and 130 placebo. The genetic subpopulation was similar to the overall population except for a lower percentage of patients from Asia (11·3% [n=29/256] vs 23·7% [n=99/417]) (Supplementary Appendix D, Table D2). BRAF mutations were present in 27·0% (n=34/126; sorafenib) and 33·1%(n=43/130; placebo) of tumour samples, and RAS mutations in 19·0% (n=24/126; sorafenib) and 20·0%(n=26/130; placebo)."
+      }
+    },
+    {
+      "id": "p182-dec-braf-mut",
+      "cohort": "p182-dec-braf",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.24,
+        "upper": 0.9
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.02,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "BRAF mutation",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "Median PFS was longer in patients with BRAF mutations treated with sorafenib compared to placebo (20·5 vs 9·4 months; HR, 0·46; 95%CI, 0·24–0·90; P=0·02"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Tumour mutation data were available for 256 (61·4%) patients: 126 sorafenib and 130 placebo. The genetic subpopulation was similar to the overall population except for a lower percentage of patients from Asia (11·3% [n=29/256] vs 23·7% [n=99/417]) (Supplementary Appendix D, Table D2). BRAF mutations were present in 27·0% (n=34/126; sorafenib) and 33·1%(n=43/130; placebo) of tumour samples, and RAS mutations in 19·0% (n=24/126; sorafenib) and 20·0%(n=26/130; placebo)."
+      }
+    },
+    {
+      "id": "p182-dec-braf-wt",
+      "cohort": "p182-dec-wt",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Sorafenib",
+      "referenceGroup": "Placebo",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.79
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "subgroup": {
+        "definition": "Wild-type BRAF",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "Sorafenib treatment also doubled median PFS in the wild-type BRAF subgroup (8·9 vs 3·8 months; HR, 0·55; 95%CI, 0·38–0·79; P<0·001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Tumour mutation data were available for 256 (61·4%) patients: 126 sorafenib and 130 placebo. The genetic subpopulation was similar to the overall population except for a lower percentage of patients from Asia (11·3% [n=29/256] vs 23·7% [n=99/417]) (Supplementary Appendix D, Table D2). BRAF mutations were present in 27·0% (n=34/126; sorafenib) and 33·1%(n=43/130; placebo) of tumour samples, and RAS mutations in 19·0% (n=24/126; sorafenib) and 20·0%(n=26/130; placebo)."
+      }
+    },
+    {
+      "id": "p182-dec-serious",
+      "cohort": "p182-dec-safe",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Double-blind period",
+      "groups": [
+        {
+          "group": "Sorafenib",
+          "percent": 37.2,
+          "numerator": 77,
+          "denominator": 207
+        },
+        {
+          "group": "Placebo",
+          "percent": 26.3,
+          "numerator": 55,
+          "denominator": 209
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "Serious AEs occurred in 77 (37·2%) patients receiving sorafenib and 55 (26·3%) patients receiving placebo. Serious AEs occurring in ≥2% of patients receiving sorafenib were secondary malignancy (4·3% [n=9/207]), dyspnoea (3·4% [n=7/207]), and pleural effusion (2·9% [n=6/207]); corresponding rates with placebo were 1·9% [n=4/209], 2·9% [n=6/209], and 1·9% [n=4/209], respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median treatment duration was 10·6 months (range, 0·07–31·1) with sorafenib, and 6·5 months (range, 0·4–30·4) with placebo."
+      }
+    },
+    {
+      "id": "p182-dec-withdraw",
+      "cohort": "p182-dec-safe",
+      "population": "Progressive radioiodine-refractory locally advanced or metastatic differentiated thyroid cancer in DECISION",
+      "endpoint": "Withdrawal due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Double-blind period",
+      "groups": [
+        {
+          "group": "Sorafenib",
+          "percent": 18.8,
+          "numerator": 39,
+          "denominator": 207
+        },
+        {
+          "group": "Placebo",
+          "percent": 3.8,
+          "numerator": 8,
+          "denominator": 209
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4366116/",
+        "location": "Results",
+        "text": "Dose interruptions, reductions, or withdrawals due to AEs occurred in 66·2% (n=137/207), 64·3% (n=133/207), and 18·8% (n=39/207) of patients, respectively, receiving sorafenib, and in 25·8% (n=54/209), 9·1% (n=19/209), and 3·8% (n=8/209) of patients, respectively, receiving placebo."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median treatment duration was 10·6 months (range, 0·07–31·1) with sorafenib, and 6·5 months (range, 0·4–30·4) with placebo."
+      }
+    }
+  ],
+  "40971156": [
+    {
+      "id": "p182-sib-pfs",
+      "cohort": "p182-sib",
+      "population": "Cervical cancer with full-thickness or outer full-thickness stromal invasion after radical hysterectomy, without parametrial involvement",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy with simultaneous integrated boost",
+      "referenceGroup": "Pelvic radiotherapy without simultaneous integrated boost",
+      "estimate": 0.64,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 0.99
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 33,
+        "spread": {
+          "type": "range",
+          "lower": 8,
+          "upper": 54
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449725/",
+        "location": "Results",
+        "text": "At a median follow-up of 33 months (range, 8-54 months), survival analysis revealed significant 3-year PFS improvement with SIB radiotherapy (84.6% vs 76.8%; P = .04) (Figure 2A). Cox proportional hazards regression confirmed a significant treatment effect (HR, 0.64; 95% CI, 0.42-0.99; P = .04), corresponding to a 35.7% reduction in progression risk."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Randomization was performed using computer-generated allocation, assigning patients equally to 2 groups of 233 each."
+      }
+    },
+    {
+      "id": "p182-sib-pfs-rate",
+      "cohort": "p182-sib",
+      "population": "Cervical cancer with full-thickness or outer full-thickness stromal invasion after radical hysterectomy, without parametrial involvement",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Pelvic radiotherapy with simultaneous integrated boost",
+          "percent": 84.6,
+          "n": 233
+        },
+        {
+          "group": "Pelvic radiotherapy without simultaneous integrated boost",
+          "percent": 76.8,
+          "n": 233
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "followUp": {
+        "statistic": "median",
+        "unit": "months",
+        "value": 33,
+        "spread": {
+          "type": "range",
+          "lower": 8,
+          "upper": 54
+        }
+      },
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449725/",
+        "location": "Results",
+        "text": "At a median follow-up of 33 months (range, 8-54 months), survival analysis revealed significant 3-year PFS improvement with SIB radiotherapy (84.6% vs 76.8%; P = .04)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Randomization was performed using computer-generated allocation, assigning patients equally to 2 groups of 233 each."
+      }
+    },
+    {
+      "id": "p182-sib-os",
+      "cohort": "p182-sib",
+      "population": "Cervical cancer with full-thickness or outer full-thickness stromal invasion after radical hysterectomy, without parametrial involvement",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Pelvic radiotherapy with simultaneous integrated boost",
+          "percent": 90.6,
+          "n": 233
+        },
+        {
+          "group": "Pelvic radiotherapy without simultaneous integrated boost",
+          "percent": 88.3,
+          "n": 233
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449725/",
+        "location": "Results",
+        "text": "However, no significant differences emerged in 3-year OS (90.6% vs 88.3%; P = .28)"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Randomization was performed using computer-generated allocation, assigning patients equally to 2 groups of 233 each."
+      }
+    },
+    {
+      "id": "p182-sib-squamous",
+      "cohort": "p182-sib",
+      "population": "Cervical cancer with full-thickness or outer full-thickness stromal invasion after radical hysterectomy, without parametrial involvement",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy with simultaneous integrated boost",
+      "referenceGroup": "Pelvic radiotherapy without simultaneous integrated boost",
+      "estimate": 0.57,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.34,
+        "upper": 0.96
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "Squamous cell carcinoma",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449725/",
+        "location": "Results",
+        "text": "Prespecified subgroup analyses revealed PFS benefits with SIB radiotherapy for patients with squamous cell carcinoma (HR, 0.57; 95% CI, 0.34-0.96; P = .03) and LVSI-positive patients (HR, 0.63; 95% CI, 0.40-0.98; P = .04)"
+      }
+    },
+    {
+      "id": "p182-sib-lvsi",
+      "cohort": "p182-sib",
+      "population": "Cervical cancer with full-thickness or outer full-thickness stromal invasion after radical hysterectomy, without parametrial involvement",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Pelvic radiotherapy with simultaneous integrated boost",
+      "referenceGroup": "Pelvic radiotherapy without simultaneous integrated boost",
+      "estimate": 0.63,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 0.98
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.04,
+        "relation": "equal"
+      },
+      "subgroup": {
+        "definition": "Lymphovascular space invasion present",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449725/",
+        "location": "Results",
+        "text": "Prespecified subgroup analyses revealed PFS benefits with SIB radiotherapy for patients with squamous cell carcinoma (HR, 0.57; 95% CI, 0.34-0.96; P = .03) and LVSI-positive patients (HR, 0.63; 95% CI, 0.40-0.98; P = .04)"
+      }
+    },
+    {
+      "id": "p182-sib-consistency",
+      "cohort": "p182-sib",
+      "population": "Cervical cancer with full-thickness or outer full-thickness stromal invasion after radical hysterectomy, without parametrial involvement",
+      "endpoint": "Progression-free survival across subgroups",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Simultaneous integrated boost versus no boost",
+      "modifier": "Histology and lymphovascular space invasion",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Squamous cell carcinoma",
+        "Lymphovascular space invasion present"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Supplement 2, eTable 2",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449725/",
+        "location": "Results",
+        "text": "No significant heterogeneity in treatment effect was observed across the subgroups analyzed"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Prespecified subgroup analyses revealed PFS benefits with SIB radiotherapy for patients with squamous cell carcinoma (HR, 0.57; 95% CI, 0.34-0.96; P = .03) and LVSI-positive patients (HR, 0.63; 95% CI, 0.40-0.98; P = .04)"
+      }
+    },
+    {
+      "id": "p182-sib-toxicity",
+      "cohort": "p182-sib",
+      "population": "Cervical cancer with full-thickness or outer full-thickness stromal invasion after radical hysterectomy, without parametrial involvement",
+      "endpoint": "Grade 3 to 4 haematologic toxicity",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Pelvic radiotherapy with simultaneous integrated boost",
+          "percent": 7.3,
+          "numerator": 17,
+          "denominator": 233
+        },
+        {
+          "group": "Pelvic radiotherapy without simultaneous integrated boost",
+          "percent": 5.2,
+          "numerator": 12,
+          "denominator": 233
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "hypothesisTest": {
+        "pValue": 0.13,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449725/",
+        "location": "Results",
+        "text": "Hematologic toxic effects predominated during treatment, with grade 3 to 4 events occurring in 17 of 233 patients in the SIB radiotherapy group (7.3%) vs 12 of 233 patients in the non-SIB radiotherapy group (5.2%) (P = .13)"
+      }
+    }
+  ],
+  "41514054": [
+    {
+      "id": "p182-scores-pfs",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Suvemcitug plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.46,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.35,
+        "upper": 0.6
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "nEvents": 308,
+      "maturity": {
+        "note": "Median follow-up was 14.4 months with suvemcitug and 14.3 months with placebo at the progression analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "The primary endpoint was PFS, as assessed by a blinded independent review committee (BIRC) per RECIST (v.1.1) when 308 events had occurred. At the data cutoff (December 8, 2023), the median follow-up duration was 14.4 and 14.3 months in the suvemcitug and placebo arms, respectively. The median PFS was 5.5 months in the suvemcitug arm (95% confidence interval (CI): 4.9–6.0) versus 2.7 months in the placebo arm (95% CI: 1.9–3.8; stratified hazard ratio (HR): 0.46, 95% CI: 0.35–0.60, P < 0.001)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 421 eligible participants were randomized (2:1) to receive suvemcitug (1.5 mg kg−1 infused on days 1 and 15 of each 4-week cycle) plus chemotherapy (suvemcitug arm; n = 281) or placebo plus chemotherapy (placebo arm; n = 140)"
+      }
+    },
+    {
+      "id": "p182-scores-pfs-median",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Suvemcitug plus chemotherapy",
+          "median": 5.5,
+          "n": 281,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.9,
+            "upper": 6
+          }
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "median": 2.7,
+          "n": 140,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": 3.8
+          }
+        }
+      ],
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "The primary endpoint was PFS, as assessed by a blinded independent review committee (BIRC) per RECIST (v.1.1) when 308 events had occurred. At the data cutoff (December 8, 2023), the median follow-up duration was 14.4 and 14.3 months in the suvemcitug and placebo arms, respectively. The median PFS was 5.5 months in the suvemcitug arm (95% confidence interval (CI): 4.9–6.0) versus 2.7 months in the placebo arm (95% CI: 1.9–3.8; stratified hazard ratio (HR): 0.46, 95% CI: 0.35–0.60, P < 0.001)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 421 eligible participants were randomized (2:1) to receive suvemcitug (1.5 mg kg−1 infused on days 1 and 15 of each 4-week cycle) plus chemotherapy (suvemcitug arm; n = 281) or placebo plus chemotherapy (placebo arm; n = 140)"
+      }
+    },
+    {
+      "id": "p182-scores-os",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Suvemcitug plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.77,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.6,
+        "upper": 0.99
+      },
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "final": true,
+        "note": "At final analysis, median follow-up was 23.7 months with suvemcitug and 23.4 months with placebo."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "At the final analysis (October 11, 2024), the median follow-up duration was 23.7 and 23.4 months in the suvemcitug and placebo arms, respectively. A total of 178 and 101 overall survival (OS) events occurred in the suvemcitug and placebo arms, respectively. The median OS was 15.3 months (95% CI: 13.7–17.8) in the suvemcitug arm versus 14.0 months (95% CI: 11.3–16.6) in the placebo arm (stratified HR: 0.77, 95% CI: 0.60–0.99, P = 0.03)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 421 eligible participants were randomized (2:1) to receive suvemcitug (1.5 mg kg−1 infused on days 1 and 15 of each 4-week cycle) plus chemotherapy (suvemcitug arm; n = 281) or placebo plus chemotherapy (placebo arm; n = 140)"
+      }
+    },
+    {
+      "id": "p182-scores-os-median",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Suvemcitug plus chemotherapy",
+          "median": 15.3,
+          "n": 281,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13.7,
+            "upper": 17.8
+          }
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "median": 14,
+          "n": 140,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.3,
+            "upper": 16.6
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "At the final analysis (October 11, 2024), the median follow-up duration was 23.7 and 23.4 months in the suvemcitug and placebo arms, respectively. A total of 178 and 101 overall survival (OS) events occurred in the suvemcitug and placebo arms, respectively. The median OS was 15.3 months (95% CI: 13.7–17.8) in the suvemcitug arm versus 14.0 months (95% CI: 11.3–16.6) in the placebo arm (stratified HR: 0.77, 95% CI: 0.60–0.99, P = 0.03)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 421 eligible participants were randomized (2:1) to receive suvemcitug (1.5 mg kg−1 infused on days 1 and 15 of each 4-week cycle) plus chemotherapy (suvemcitug arm; n = 281) or placebo plus chemotherapy (placebo arm; n = 140)"
+      }
+    },
+    {
+      "id": "p182-scores-response",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Confirmed objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Independent review at first analysis",
+      "groups": [
+        {
+          "group": "Suvemcitug plus chemotherapy",
+          "percent": 26,
+          "numerator": 73,
+          "denominator": 281,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 21,
+            "upper": 31.5
+          }
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 12.1,
+          "numerator": 17,
+          "denominator": 140,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.2,
+            "upper": 18.7
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "Objective response at the first analysis was confirmed in 73 of 281 participants (26.0%; 95% CI: 21.0–31.5%) by BIRC in the suvemcitug arm versus 17 of 140 participants (12.1%) in the placebo arm (95% CI: 7.2–18.7%, P = 0.001)"
+      }
+    },
+    {
+      "id": "p182-scores-paclitaxel",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Suvemcitug plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.45,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.31,
+        "upper": 0.65
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Chemotherapy partner was paclitaxel",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "In the paclitaxel cohort, suvemcitug led to a 2.2-month extension in the median PFS (6.0 months versus 3.7 months in the placebo arm; HR: 0.45, 95% CI: 0.31–0.65). In the topotecan cohort, the median PFS was 3.9 months in the suvemcitug arm versus 2.0 months in the placebo arm (HR: 0.37, 95% CI: 0.22–0.62). In the doxorubicin cohort, the median PFS was 5.3 months in the suvemcitug arm versus 3.7 months in the placebo arm (HR: 0.69, 95% CI: 0.45–1.05)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Randomization was stratified according to platinum-refractory status (yes versus no), number of prior systemic therapies (one versus two), chemotherapeutic agent (paclitaxel versus PEGylated liposomal doxorubicin versus topotecan) and prior antiangiogenic therapy (yes versus no)."
+      }
+    },
+    {
+      "id": "p182-scores-topotecan",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Suvemcitug plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.37,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.22,
+        "upper": 0.62
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Chemotherapy partner was topotecan",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "In the paclitaxel cohort, suvemcitug led to a 2.2-month extension in the median PFS (6.0 months versus 3.7 months in the placebo arm; HR: 0.45, 95% CI: 0.31–0.65). In the topotecan cohort, the median PFS was 3.9 months in the suvemcitug arm versus 2.0 months in the placebo arm (HR: 0.37, 95% CI: 0.22–0.62). In the doxorubicin cohort, the median PFS was 5.3 months in the suvemcitug arm versus 3.7 months in the placebo arm (HR: 0.69, 95% CI: 0.45–1.05)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Randomization was stratified according to platinum-refractory status (yes versus no), number of prior systemic therapies (one versus two), chemotherapeutic agent (paclitaxel versus PEGylated liposomal doxorubicin versus topotecan) and prior antiangiogenic therapy (yes versus no)."
+      }
+    },
+    {
+      "id": "p182-scores-pld",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Suvemcitug plus chemotherapy",
+      "referenceGroup": "Placebo plus chemotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 1.05
+      },
+      "timeOrigin": "randomization",
+      "subgroup": {
+        "definition": "Chemotherapy partner was pegylated liposomal doxorubicin",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization",
+        "prespecified": true
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "In the paclitaxel cohort, suvemcitug led to a 2.2-month extension in the median PFS (6.0 months versus 3.7 months in the placebo arm; HR: 0.45, 95% CI: 0.31–0.65). In the topotecan cohort, the median PFS was 3.9 months in the suvemcitug arm versus 2.0 months in the placebo arm (HR: 0.37, 95% CI: 0.22–0.62). In the doxorubicin cohort, the median PFS was 5.3 months in the suvemcitug arm versus 3.7 months in the placebo arm (HR: 0.69, 95% CI: 0.45–1.05)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Randomization was stratified according to platinum-refractory status (yes versus no), number of prior systemic therapies (one versus two), chemotherapeutic agent (paclitaxel versus PEGylated liposomal doxorubicin versus topotecan) and prior antiangiogenic therapy (yes versus no)."
+      }
+    },
+    {
+      "id": "p182-scores-prior-parp",
+      "cohort": "p182-scores",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Progression-free survival by prior PARP inhibitor use",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Suvemcitug plus chemotherapy versus placebo plus chemotherapy",
+      "modifier": "Previous PARP inhibitor use",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Previously exposed",
+        "No previous exposure"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "Notably, suvemcitug increased the median PFS regardless of previous exposure to PARP inhibitors (no, HR: 0.55, 95% CI: 0.40–0.77; yes, HR: 0.49, 95% CI: 0.35–0.69)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The results of subgroup analyses of BIRC-assessed PFS consistently favored the suvemcitug arm across all prespecified and unplanned post hoc analysis for previous PARP inhibitor exposure"
+      }
+    },
+    {
+      "id": "p182-scores-severe",
+      "cohort": "p182-scores-safe",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Final safety analysis",
+      "groups": [
+        {
+          "group": "Suvemcitug plus chemotherapy",
+          "percent": 83.3,
+          "numerator": 234,
+          "denominator": 281
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 66.2,
+          "numerator": 92,
+          "denominator": 139
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "Treatment-emergent adverse effects (TEAEs) of any grade occurred in 281 participants (100%; grade ≥3: 234 participants, 83.3%) in the suvemcitug arm and 137 participants (98.6%; grade ≥3: 92, 66.2%) in the placebo arm (Table 2). The most frequently reported grade ≥3 TEAEs (occurring in ≥15% of the participants in either arm) included neutrophil count decreased (suvemcitug: 49.8%, 140/281 versus placebo: 41.0%, 57/139), white blood cell count decreased (suvemcitug: 35.9%, 101/281 versus placebo: 27.3%, 38/139), hypertension (suvemcitug: 18.9%, 53/281 versus placebo: 0.7%, 1/139) and anemia (suvemcitug: 16.7%, 47/281 versus placebo: 17.3%, 24/139)"
+      },
+      "context": {
+        "location": "Table 2, Any, grade ≥3 P value",
+        "text": "<0.001"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Chi-square",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "p182-scores-bp",
+      "cohort": "p182-scores-safe",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Grade 3 or higher hypertension",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Final safety analysis",
+      "groups": [
+        {
+          "group": "Suvemcitug plus chemotherapy",
+          "percent": 18.9,
+          "numerator": 53,
+          "denominator": 281
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 0.7,
+          "numerator": 1,
+          "denominator": 139
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "The most frequently reported grade ≥3 TEAEs (occurring in ≥15% of the participants in either arm) included neutrophil count decreased (suvemcitug: 49.8%, 140/281 versus placebo: 41.0%, 57/139), white blood cell count decreased (suvemcitug: 35.9%, 101/281 versus placebo: 27.3%, 38/139), hypertension (suvemcitug: 18.9%, 53/281 versus placebo: 0.7%, 1/139) and anemia (suvemcitug: 16.7%, 47/281 versus placebo: 17.3%, 24/139)"
+      },
+      "context": {
+        "location": "Table 2, Hypertension, grade ≥3 P value",
+        "text": "<0.001"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Chi-square",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "p182-scores-serious",
+      "cohort": "p182-scores-safe",
+      "population": "Platinum-resistant recurrent ovarian, fallopian tube or primary peritoneal cancer in SCORES",
+      "endpoint": "Serious adverse events attributed to study antibody or placebo",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Final safety analysis",
+      "groups": [
+        {
+          "group": "Suvemcitug plus chemotherapy",
+          "percent": 22.4,
+          "numerator": 63,
+          "denominator": 281
+        },
+        {
+          "group": "Placebo plus chemotherapy",
+          "percent": 15.8,
+          "numerator": 22,
+          "denominator": 139
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12858396/",
+        "location": "Results",
+        "text": "Serious AEs related to suvemcitug or placebo occurred in 63 participants (22.4%) in the suvemcitug arm and 22 participants (15.8%) in the placebo arm"
+      },
+      "context": {
+        "location": "Results",
+        "text": "The most frequently reported grade ≥3 TEAEs (occurring in ≥15% of the participants in either arm) included neutrophil count decreased (suvemcitug: 49.8%, 140/281 versus placebo: 41.0%, 57/139), white blood cell count decreased (suvemcitug: 35.9%, 101/281 versus placebo: 27.3%, 38/139), hypertension (suvemcitug: 18.9%, 53/281 versus placebo: 0.7%, 1/139) and anemia (suvemcitug: 16.7%, 47/281 versus placebo: 17.3%, 24/139)"
+      }
+    }
+  ]
+}

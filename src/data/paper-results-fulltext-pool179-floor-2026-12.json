@@ -1,0 +1,1252 @@
+{
+  "38245661": [
+    {
+      "id": "p179-oct-combo",
+      "cohort": "octova-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "endpoint": "Progression-free survival",
+      "population": "Ovarian, fallopian tube or primary peritoneal cancer relapsed within 12 months of platinum, UK (OCTOVA), intention to treat",
+      "group": "Olaparib plus cediranib",
+      "referenceGroup": "Olaparib",
+      "estimate": 0.73,
+      "confidenceInterval": {
+        "levelPercent": 60,
+        "lower": 0.59,
+        "upper": 0.89
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951211/",
+        "location": "Results, primary analysis",
+        "text": "With a median follow-up of 18 months, disease progression or death occurred in 106/139 (76%) participants. The Kaplan–Meier (KM) estimates for median (IQR) progression-free survival in the ITT population were wP: 3.9 m (1.9, 9.1), O: 3.7 m (1.8, 7.6) and O + C: 5.4 (2.3, 9.6) (Fig. 2a). The Cox proportional hazards model showed no significant difference in PFS between wP and O (HR = 0.89, 60% CI: 0.72, 1.09; P = 0.69). However, PFS was increased for O + C versus O (HR = 0.73; 60% CI: 0.59, 0.89; P = 0.1)."
+      },
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.1,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.2
+      },
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "A one-sided P value of <0.2 was considered significant for the primary endpoint."
+      },
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 18,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p179-oct-broad-weekly",
+      "cohort": "octova-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "population": "Ovarian, fallopian tube or primary peritoneal cancer relapsed within 12 months of platinum, UK (OCTOVA), intention to treat",
+      "endpoint": "Progression-free survival",
+      "followUp": {
+        "statistic": "median",
+        "value": 18,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Weekly paclitaxel",
+      "referenceGroup": "Olaparib",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 60,
+        "lower": 0.71,
+        "upper": 1.05
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Supporting analysis including non-RECIST progression during follow-up for progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951211/",
+        "location": "Results",
+        "text": "A supporting analysis to assess the impact of non-RECIST progression (e.g. clinical progression) on the primary endpoint was also performed. This analysis used any available data showing progression but excluded clinical progressions that occurred after the date that patients stopped being followed for progression. The finding of this analysis supported the main ITT analysis: wP versus O (HR = 0.86, 60% CI: 0.71, 1.05); O + C versus O (HR = 0.71; 60% CI: 0.59, 0.87)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "With a median follow-up of 18 months, disease progression or death occurred in 106/139 (76%) participants."
+      }
+    },
+    {
+      "id": "p179-oct-broad-combo",
+      "cohort": "octova-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "population": "Ovarian, fallopian tube or primary peritoneal cancer relapsed within 12 months of platinum, UK (OCTOVA), intention to treat",
+      "endpoint": "Progression-free survival",
+      "followUp": {
+        "statistic": "median",
+        "value": 18,
+        "unit": "months"
+      },
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Olaparib plus cediranib",
+      "referenceGroup": "Olaparib",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 60,
+        "lower": 0.59,
+        "upper": 0.87
+      },
+      "timeOrigin": "randomization",
+      "endpointDefinition": "Supporting analysis including non-RECIST progression during follow-up for progression",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951211/",
+        "location": "Results",
+        "text": "A supporting analysis to assess the impact of non-RECIST progression (e.g. clinical progression) on the primary endpoint was also performed. This analysis used any available data showing progression but excluded clinical progressions that occurred after the date that patients stopped being followed for progression. The finding of this analysis supported the main ITT analysis: wP versus O (HR = 0.86, 60% CI: 0.71, 1.05); O + C versus O (HR = 0.71; 60% CI: 0.59, 0.87)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "With a median follow-up of 18 months, disease progression or death occurred in 106/139 (76%) participants."
+      }
+    },
+    {
+      "id": "p179-oct-modifier",
+      "cohort": "octova-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "effect-modification-claim",
+      "population": "Ovarian, fallopian tube or primary peritoneal cancer relapsed within 12 months of platinum, UK (OCTOVA), intention to treat",
+      "endpoint": "Progression-free survival",
+      "contrast": "Weekly paclitaxel or olaparib plus cediranib versus olaparib",
+      "modifier": "Prior PARP inhibition, prior anti-angiogenic treatment or BRCA status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Prior PARP inhibitor",
+        "No prior PARP inhibitor",
+        "Prior anti-angiogenic therapy",
+        "No prior anti-angiogenic therapy",
+        "BRCA mutation",
+        "No BRCA mutation"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951211/",
+        "location": "Results",
+        "text": "In the ITT population, planned exploratory subgroup analyses by the three stratification factors demonstrated that the observed treatment effects in PFS across the three arms were consistent across the subgroups: prior exposure to PARPi/anti-angiogenic agents or by BRCA mutational status (confidence intervals/no P values as exploratory—Fig. 4). However there appeared to be a trend favouring olaparib over weekly paclitaxel for the BRCA1/2-mutated group although the CI is wide and crosses 1 (CI 0.48–6.3)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 46 patients were allocated to Arm A, wP, 46 patients to Arm B, O and 47 patients to Arm C, O + C. Two patients in each Arm did not start study treatment; the remainder (44, 44 and 45 in wP, O and O + C, respectively) received the allocated intervention."
+      }
+    },
+    {
+      "id": "p179-oct-stop",
+      "cohort": "octova-ae-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "reported-percentage",
+      "endpoint": "Discontinuation because of adverse events",
+      "population": "OCTOVA treated patients",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Weekly paclitaxel",
+          "percent": 4
+        },
+        {
+          "group": "Olaparib",
+          "percent": 9
+        },
+        {
+          "group": "Olaparib plus cediranib",
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951211/",
+        "location": "Results",
+        "text": "Adverse events only led to treatment discontinuation in 4%, 9% and 2% in wP, O and O + C, respectively."
+      },
+      "analysisSet": "safety",
+      "context": {
+        "location": "Results",
+        "text": "In total, 46 patients were allocated to Arm A, wP, 46 patients to Arm B, O and 47 patients to Arm C, O + C. Two patients in each Arm did not start study treatment; the remainder (44, 44 and 45 in wP, O and O + C, respectively) received the allocated intervention."
+      }
+    },
+    {
+      "id": "p179-oct-response",
+      "cohort": "p179-oct-response",
+      "kind": "observed-proportion",
+      "endpoint": "Confirmed partial response",
+      "endpointType": "clinical",
+      "assessment": "Best RECIST response",
+      "population": "Ovarian, fallopian tube or primary peritoneal cancer relapsed within 12 months of platinum, UK (OCTOVA), evaluable for response",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "evaluable",
+      "groups": [
+        {
+          "group": "Weekly paclitaxel",
+          "numerator": 15,
+          "denominator": 44
+        },
+        {
+          "group": "Olaparib plus cediranib",
+          "numerator": 6,
+          "denominator": 44
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10951211/",
+        "location": "Results",
+        "text": "The proportion of patients with a confirmed partial response as the maximum response by RECIST v1.1 was 15/44 (34%) for paclitaxel; 6/43 (14%) partial response, and 1/43 (2%) complete response for O and 6/44 (14%) for O + C."
+      },
+      "context": {
+        "location": "Results",
+        "text": "In total, 46 patients were allocated to Arm A, wP, 46 patients to Arm B, O and 47 patients to Arm C, O + C. Two patients in each Arm did not start study treatment; the remainder (44, 44 and 45 in wP, O and O + C, respectively) received the allocated intervention."
+      }
+    }
+  ],
+  "38538574": [
+    {
+      "kind": "landmark-rate",
+      "id": "oxel-os-2y-itt",
+      "cohort": "oxel-itt",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "OS was defined as the time from date of randomization to death from any cause.",
+      "endpointType": "clinical",
+      "population": "OXEL: TNBC with residual invasive disease (at least 1.0 cm in the breast and/or at least ypN1) after neoadjuvant chemotherapy without immunotherapy, randomized 1:1:1",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 2,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Capecitabine (Arm B)",
+          "percent": 80
+        },
+        {
+          "group": "Nivolumab plus capecitabine (Arm C)",
+          "percent": 83
+        },
+        {
+          "group": "Nivolumab (Arm A)",
+          "percent": 70
+        }
+      ],
+      "statedSignificance": "not-significant",
+      "followUp": {
+        "statistic": "median",
+        "value": 20.4,
+        "unit": "months",
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973408/",
+        "location": "Results, secondary survival endpoints",
+        "text": "At a median follow-up of 20.4 months, 16 patients (35.6%) had experienced a distant recurrence and 7 (15.6%) had died. Among all patients, the iDFS probability was 0.73 (+/− 0.07) at 1 year, 0.63 (+/− 0.08) at 2 years, and 0.54 (+/− 0.11) at 3 years (Supplementary Table 6). The median iDFS was longer for patients in Arm C compared to Arms A and B, with a 2-year iDFS in Arm C of 91% compared to 47% in Arm A or 53% in Arm B, although the difference did not reach statistical significance (Fig. 2a and Supplementary Table 6). The 2-year OS was longer for patients in Arms B and C, 80% and 83% respectively, compared to 70% in Arm A, but did not reach statistical significance (Fig. 2b)."
+      },
+      "context": {
+        "location": "Results, peripheral immune profile",
+        "text": "Immunoscore #1, which is reflective of enhanced immune function, was not significantly altered after 6 weeks in patients enrolled in Arm A (who received nivolumab alone, p = 0.217), or Arm C (who received nivolumab plus chemotherapy, p = 0.100), but was significantly reduced (p = 0.005) in patients in Arm B who received chemotherapy alone (Fig. 1b). Significant increases in immunoscore #1 were noted at 6 weeks in analyses combining patients in Arms A and C (who received immunotherapy, p = 0.040)."
+      }
+    },
+    {
+      "id": "p179-ox-low",
+      "cohort": "p179-ox-low",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab plus capecitabine",
+      "referenceGroup": "Nivolumab",
+      "estimate": 0.027,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.002,
+        "upper": 0.35
+      },
+      "timeOrigin": "randomization",
+      "endpoint": "Invasive disease-free survival",
+      "population": "OXEL: TNBC with residual invasive disease (at least 1.0 cm in the breast and/or at least ypN1) after neoadjuvant chemotherapy without immunotherapy, randomized 1:1:1, baseline peripheral immunoscore #2 at or below the median",
+      "subgroup": {
+        "definition": "Baseline immunoscore #2 at or below the median",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "analysis": "post-hoc",
+      "hypothesisTest": {
+        "pValue": 0.0058,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973408/",
+        "location": "Results, treatment within the lower immunoscore group",
+        "text": "When analyzed by treatment arm, patients with landmark immunoscore #2 equal or below the median treated in Arm C experienced significantly improved iDFS compared to those treatment in Arm A (HR 0.027. 95% CI: 0.002–0.35, p = 0.0058) but there were no differences between Arm B and Arm A."
+      },
+      "context": {
+        "location": "Introduction, primary endpoint",
+        "text": "In this work, we describe our investigator-initiated randomized phase II study (OXEL) of adjuvant nivolumab, capecitabine, or a combination of nivolumab and capecitabine in early-stage TNBC patients with residual invasive disease after the completion of neoadjuvant chemotherapy. The primary endpoint of the current study was to evaluate whether there were changes at 6 weeks vs. baseline in a peripheral immunoscore (immunoscore #1) that differed among patients who received immunotherapy (Arms A and C combined) compared to chemotherapy (Arm B)."
+      }
+    },
+    {
+      "id": "p179-ox-dna",
+      "cohort": "oxel-ctdna-evaluable",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "ctDNA-positive at landmark",
+      "referenceGroup": "ctDNA-negative at landmark",
+      "estimate": 50.7,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 6.52,
+        "upper": 393.98
+      },
+      "timeOrigin": "randomization",
+      "endpoint": "Invasive disease-free survival",
+      "population": "OXEL: TNBC with residual invasive disease (at least 1.0 cm in the breast and/or at least ypN1) after neoadjuvant chemotherapy without immunotherapy, randomized 1:1:1, evaluable for circulating tumour DNA",
+      "analysis": "post-hoc",
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973408/",
+        "location": "Results",
+        "text": "Therefore, we only performed multivariate analysis for iDFS to further evaluate the effects of landmark ctDNA, landmark peripheral immunoscore #2, and treatment arms. Based on the multivariate Cox proportional hazard model, patients who were ctDNA-positive at landmark had significantly worsen iDFS compared to patients who were ctDNA-negative: hazard ratio (HR) 50.70 (95% CI: 6.52–393.98, p < 0.001)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "At a median follow-up of 20.4 months, among the 38 patients who underwent successful ctDNA testing, 14 experienced a distant recurrence."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 20.4,
+        "unit": "months"
+      }
+    },
+    {
+      "id": "p179-ox-os",
+      "cohort": "oxel-ctdna-evaluable",
+      "groupBasis": "measured-characteristic",
+      "endpointType": "clinical",
+      "kind": "comparison-test",
+      "endpoint": "Overall survival",
+      "population": "OXEL: TNBC with residual invasive disease (at least 1.0 cm in the breast and/or at least ypN1) after neoadjuvant chemotherapy without immunotherapy, randomized 1:1:1, evaluable for circulating tumour DNA",
+      "analysis": "post-hoc",
+      "groups": [
+        "ctDNA-positive at landmark",
+        "ctDNA-negative at landmark"
+      ],
+      "timeOrigin": "randomization",
+      "hypothesisTest": {
+        "pValue": 0.0012,
+        "relation": "equal",
+        "test": "log-rank"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 20.4,
+        "unit": "months"
+      },
+      "nAnalysed": 38,
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973408/",
+        "location": "Results",
+        "text": "Patients who were ctDNA-positive at landmark had an inferior median iDFS (4.52 months, 95% CI: 3.21–8.98) compared to patients who were ctDNA-negative (median iDFS: Not Yet Reached; log-rank p < 0.0001) (Fig. 2C) (Supplementary Table 11). The median OS was also inferior among patients who were ctDNA-positive at landmark compared to patients who were ctDNA-negative (log-rank p = 0.0012)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "At a median follow-up of 20.4 months, among the 38 patients who underwent successful ctDNA testing, 14 experienced a distant recurrence."
+      }
+    },
+    {
+      "id": "p179-ox-any",
+      "cohort": "oxel-itt",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "OXEL: TNBC with residual invasive disease (at least 1.0 cm in the breast and/or at least ypN1) after neoadjuvant chemotherapy without immunotherapy, randomized 1:1:1",
+      "endpoint": "At least one drug-related adverse event",
+      "analysisSet": "safety",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "numerator": 11,
+          "denominator": 15
+        },
+        {
+          "group": "Capecitabine",
+          "numerator": 14,
+          "denominator": 15
+        },
+        {
+          "group": "Nivolumab plus capecitabine",
+          "numerator": 14,
+          "denominator": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973408/",
+        "location": "Results",
+        "text": "A total of 11 of the patients in the nivolumab group (Arm A), 14 in the capecitabine group (Arm B) and 14 in the combination group (Arm C) had at least one drug-related adverse event."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The OXEL study was an open label randomized phase II trial that enrolled patients with residual disease after neoadjuvant systemic therapy and surgery for TNBC. A total of 45 women were enrolled between August 2018 and June 2021, with 15 patients randomized to each arm."
+      }
+    },
+    {
+      "id": "p179-ox-recurrence",
+      "cohort": "oxel-itt",
+      "kind": "observed-proportion",
+      "endpoint": "Distant recurrence across all treatment arms",
+      "endpointType": "clinical",
+      "assessment": "At data analysis",
+      "population": "OXEL: TNBC with residual invasive disease (at least 1.0 cm in the breast and/or at least ypN1) after neoadjuvant chemotherapy without immunotherapy, randomized 1:1:1",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All three OXEL groups",
+          "numerator": 16,
+          "denominator": 45
+        }
+      ],
+      "followUp": {
+        "value": 20.4,
+        "unit": "months",
+        "statistic": "median"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10973408/",
+        "location": "Results",
+        "text": "At a median follow-up of 20.4 months, 16 patients (35.6%) had experienced a distant recurrence and 7 (15.6%) had died."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The OXEL study was an open label randomized phase II trial that enrolled patients with residual disease after neoadjuvant systemic therapy and surgery for TNBC. A total of 45 women were enrolled between August 2018 and June 2021, with 15 patients randomized to each arm."
+      }
+    }
+  ],
+  "41314029": [
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "breastimmune-03-dfs-hr-itt",
+      "cohort": "breastimmune-03-itt",
+      "timeOrigin": "randomization",
+      "endpoint": "Disease-free survival",
+      "endpointDefinition": "The primary endpoint was the Disease-Free Survival (DFS) defined as the time from randomization until the first invasive relapse (local/regional recurrence or distant metastasis) or death.",
+      "endpointType": "clinical",
+      "population": "BREASTIMMUNE-03: TNBC with RCB class II-III after neoadjuvant chemotherapy without immunotherapy (prior ICI excluded), randomized 1:1",
+      "groupBasis": "assigned-treatment",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Capecitabine",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.45,
+        "upper": 1.59
+      },
+      "hypothesisTest": {
+        "pValue": 0.5938,
+        "test": "log-rank (stratified)",
+        "sidedness": "two-sided"
+      },
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "stratifiedBy": [
+          "center",
+          "ECOG performance status",
+          "RCB class"
+        ]
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 33,
+          "upper": 36
+        },
+        "method": "not-stated"
+      },
+      "maturity": {
+        "eventsObserved": 39,
+        "eventsPlanned": 46,
+        "final": true,
+        "note": "The independent data monitoring committee stopped the trial early for myocarditis, before planned enrolment and the planned number of events were reached."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "The median follow-up was 34.3 (33–36) months. Due to premature study termination, the efficacy analysis did not achieve the required number of events (n = 46). A total of 39 (41 %) events (disease recurrence or death) were notified for the whole population: 17 (38 %) for NIVO + IPI; 22 (44 %) for CT. NIVO + IPI treatment did not result in a significant difference in DFS compared to CT treatment (HR = 0.84; 95 % 95 %CI = 0.45–1.59; log-rank test p = 0.5938) (Fig. 2)."
+      },
+      "nEvents": 39,
+      "context": {
+        "location": "Results",
+        "text": "From July 2, 2019 to October 4, 2021, 17 French centers screened 123 patients for eligibility. 95 patients received either NIVO + IPI (n = 45, 47 %) or CT (n = 50, 53 %) and were included in the intention-to-treat and in the safety analysis (Fig. 1)."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "breastimmune-03-os-hr-itt",
+      "cohort": "breastimmune-03-itt",
+      "timeOrigin": "randomization",
+      "endpoint": "Overall survival",
+      "endpointDefinition": "Overall Survival (OS), measured as the date from randomization to the date of death of any cause",
+      "endpointType": "clinical",
+      "population": "BREASTIMMUNE-03: TNBC with RCB class II-III after neoadjuvant chemotherapy without immunotherapy (prior ICI excluded), randomized 1:1",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Capecitabine",
+      "estimate": 0.98,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.44,
+        "upper": 2.2
+      },
+      "hypothesisTest": {
+        "pValue": 0.9673,
+        "test": "log-rank"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 33,
+          "upper": 36
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "Similarly, no difference in OS (HR = 0.98; 95 %CI = 0.44–2.20; log-rank test p = 0.9673), nor in loco-regional free survival (HR = 1.31; 95 %CI = 0.40–4.28; log-rank test p = 0.6586) and metastatic free survival (HR = 0.86; 95 %CI = 0.42–1.77; log-rank test p = 0.6819) were observed."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up was 34.3 (33–36) months."
+      }
+    },
+    {
+      "id": "p179-bi-local",
+      "cohort": "breastimmune-03-itt",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "population": "BREASTIMMUNE-03: TNBC with RCB class II-III after neoadjuvant chemotherapy without immunotherapy (prior ICI excluded), randomized 1:1",
+      "assessment": "At analysis",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Local relapse",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 6,
+          "denominator": 45
+        },
+        {
+          "group": "Capecitabine",
+          "numerator": 5,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "Local relapse occurred in 6 (13 %) patients in the NIVO + IPI arm and in 5 (10 %) patients in the CT arm, while 13 (29 %) patients under NIVO + IPI treatment experienced metastatic relapse versus 17 (34 %) under CT treatment."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From July 2, 2019 to October 4, 2021, 17 French centers screened 123 patients for eligibility. 95 patients received either NIVO + IPI (n = 45, 47 %) or CT (n = 50, 53 %) and were included in the intention-to-treat and in the safety analysis (Fig. 1)."
+      }
+    },
+    {
+      "id": "p179-bi-distant",
+      "cohort": "breastimmune-03-itt",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "population": "BREASTIMMUNE-03: TNBC with RCB class II-III after neoadjuvant chemotherapy without immunotherapy (prior ICI excluded), randomized 1:1",
+      "assessment": "At analysis",
+      "analysisSet": "intention-to-treat",
+      "endpoint": "Metastatic relapse",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 13,
+          "denominator": 45
+        },
+        {
+          "group": "Capecitabine",
+          "numerator": 17,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "Local relapse occurred in 6 (13 %) patients in the NIVO + IPI arm and in 5 (10 %) patients in the CT arm, while 13 (29 %) patients under NIVO + IPI treatment experienced metastatic relapse versus 17 (34 %) under CT treatment."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From July 2, 2019 to October 4, 2021, 17 French centers screened 123 patients for eligibility. 95 patients received either NIVO + IPI (n = 45, 47 %) or CT (n = 50, 53 %) and were included in the intention-to-treat and in the safety analysis (Fig. 1)."
+      }
+    },
+    {
+      "id": "p179-bi-any",
+      "cohort": "breastimmune-03-itt",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "safety",
+      "kind": "observed-proportion",
+      "population": "BREASTIMMUNE-03: TNBC with RCB class II-III after neoadjuvant chemotherapy without immunotherapy (prior ICI excluded), randomized 1:1",
+      "assessment": "During treatment",
+      "analysisSet": "safety",
+      "endpoint": "Any treatment-related adverse event",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "numerator": 43,
+          "denominator": 45
+        },
+        {
+          "group": "Capecitabine",
+          "numerator": 48,
+          "denominator": 50
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "In the NIVO + IPI arm, 43 (96 %) patients reported treatment-related AEs (TRAEs) versus 48 (96 %) in the CT arm."
+      },
+      "context": {
+        "location": "Results",
+        "text": "From July 2, 2019 to October 4, 2021, 17 French centers screened 123 patients for eligibility. 95 patients received either NIVO + IPI (n = 45, 47 %) or CT (n = 50, 53 %) and were included in the intention-to-treat and in the safety analysis (Fig. 1)."
+      }
+    },
+    {
+      "id": "p179-bi-onset",
+      "cohort": "p179-bi-cases",
+      "groupBasis": "single-group",
+      "endpointType": "safety",
+      "kind": "continuous-summary",
+      "endpoint": "Time to grade 3 immune-related myocarditis",
+      "population": "Patients with grade 3 myocarditis on nivolumab plus ipilimumab",
+      "subgroup": {
+        "definition": "Patients who developed grade 3 myocarditis on combination immunotherapy",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "measure": "Time from treatment initiation to myocarditis",
+      "measureUnit": "days",
+      "groups": [
+        {
+          "group": "Nivolumab plus ipilimumab",
+          "n": 5,
+          "summary": {
+            "statistic": "median",
+            "value": 23
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "In the NIVO + IPI arm, 25 (56 %) patients experienced at least one immune-related AE (irAE) (Table 2). Notably, 5 (11 %) immune-related myocarditis occurred in the patients treated with NIVO + IPI. Five young patients (median age: 50 years) developed grade 3 myocarditis within a median of 23 days after treatment initiation, with markedly elevated troponin levels (up to 1080 ng/mL) despite preserved baseline cardiac function (LVEF ≥53 %)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "20, 2021, the independent data monitoring committee recommended premature study termination based on the higher-than-expected myocarditis rates in the NIVO + IPI arm (n = 5, 11 %) compared to the CT arm (n = 1, 2 %)."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "breastimmune-03-locoregional-hr-itt",
+      "cohort": "breastimmune-03-itt",
+      "timeOrigin": "randomization",
+      "endpoint": "Loco-regional recurrence-free survival",
+      "endpointType": "clinical",
+      "population": "BREASTIMMUNE-03: TNBC with RCB class II-III after neoadjuvant chemotherapy without immunotherapy (prior ICI excluded), randomized 1:1",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Capecitabine",
+      "estimate": 1.31,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.4,
+        "upper": 4.28
+      },
+      "hypothesisTest": {
+        "pValue": 0.6586,
+        "test": "log-rank"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 33,
+          "upper": 36
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "Similarly, no difference in OS (HR = 0.98; 95 %CI = 0.44–2.20; log-rank test p = 0.9673), nor in loco-regional free survival (HR = 1.31; 95 %CI = 0.40–4.28; log-rank test p = 0.6586) and metastatic free survival (HR = 0.86; 95 %CI = 0.42–1.77; log-rank test p = 0.6819) were observed."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up was 34.3 (33–36) months."
+      }
+    },
+    {
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "id": "breastimmune-03-metastasis-free-hr-itt",
+      "cohort": "breastimmune-03-itt",
+      "timeOrigin": "randomization",
+      "endpoint": "Distant metastasis-free survival",
+      "endpointType": "clinical",
+      "population": "BREASTIMMUNE-03: TNBC with RCB class II-III after neoadjuvant chemotherapy without immunotherapy (prior ICI excluded), randomized 1:1",
+      "groupBasis": "assigned-treatment",
+      "analysis": "secondary",
+      "analysisSet": "intention-to-treat",
+      "group": "Nivolumab plus ipilimumab",
+      "referenceGroup": "Capecitabine",
+      "estimate": 0.86,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.42,
+        "upper": 1.77
+      },
+      "hypothesisTest": {
+        "pValue": 0.6819,
+        "test": "log-rank"
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 34.3,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 33,
+          "upper": 36
+        },
+        "method": "not-stated"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12702069/",
+        "location": "Results",
+        "text": "Similarly, no difference in OS (HR = 0.98; 95 %CI = 0.44–2.20; log-rank test p = 0.9673), nor in loco-regional free survival (HR = 1.31; 95 %CI = 0.40–4.28; log-rank test p = 0.6586) and metastatic free survival (HR = 0.86; 95 %CI = 0.42–1.77; log-rank test p = 0.6819) were observed."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The median follow-up was 34.3 (33–36) months."
+      }
+    }
+  ],
+  "41378992": [
+    {
+      "id": "p179-logs-high",
+      "cohort": "logs-perk-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, high phospho-ERK",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Trametinib",
+          "median": 20.1
+        },
+        {
+          "group": "Standard of care",
+          "median": 5.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "In cases with high pERK expression, defined by a pERK histoscore greater than the median (histoscore >140), trametinib treatment was associated with significantly prolonged PFS (median 20.1 vs. 5.6 months in SOC arm, log-rank P < 0.0001), whereas those with low pERK expression (histoscore ≤140) demonstrated no significant difference in PFS time between each arm (7.2 months in trametinib-treated vs. 7.3 in SOC-treated; Fig. 3)."
+      },
+      "subgroup": {
+        "definition": "High phospho-ERK: histoscore above the cohort median of 140",
+        "basis": "measured-characteristic",
+        "containedIn": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue"
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "analysis": "exploratory",
+      "validation": "apparent",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "test": "log-rank"
+      },
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-low",
+      "cohort": "p179-logs-low",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, low phospho-ERK",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Trametinib",
+          "median": 7.2
+        },
+        {
+          "group": "Standard of care",
+          "median": 7.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "In cases with high pERK expression, defined by a pERK histoscore greater than the median (histoscore >140), trametinib treatment was associated with significantly prolonged PFS (median 20.1 vs. 5.6 months in SOC arm, log-rank P < 0.0001), whereas those with low pERK expression (histoscore ≤140) demonstrated no significant difference in PFS time between each arm (7.2 months in trametinib-treated vs. 7.3 in SOC-treated; Fig. 3)."
+      },
+      "subgroup": {
+        "definition": "Low phospho-ERK: histoscore 140 or less",
+        "basis": "measured-characteristic",
+        "containedIn": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue"
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "statedSignificance": "not-significant",
+      "analysis": "exploratory",
+      "validation": "apparent",
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-chemo-high",
+      "cohort": "logs-perk-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival against chemotherapy only",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, high phospho-ERK",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Trametinib",
+          "median": 15.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 13,
+            "upper": 21
+          }
+        },
+        {
+          "group": "Chemotherapy standard of care",
+          "median": 5.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.9,
+            "upper": 11.4
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "When comparing trametinib-treated patients against those who received chemotherapy SOC specifically (paclitaxel, liposomal doxorubicin, or topotecan), the benefit of trametinib in the high-pERK subgroup remained substantial [HR for trametinib vs chemotherapy SOC 0.23, 95% confidence interval (CI), 0.09–0.56; median PFS in the trametinib-treated group 15.9 months, 95% CI, 13.0–21.0; median PFS in the chemotherapy-treated group 5.4 months, 95% CI, 1.9–11.4]."
+      },
+      "subgroup": {
+        "definition": "High phospho-ERK: histoscore above the cohort median of 140",
+        "basis": "measured-characteristic",
+        "containedIn": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue"
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "analysis": "exploratory",
+      "validation": "apparent",
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-chemo-low",
+      "cohort": "p179-logs-low",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "median-time-to-event",
+      "endpoint": "Progression-free survival against chemotherapy only",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, low phospho-ERK",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Trametinib",
+          "median": 6.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.5,
+            "upper": 9.5
+          }
+        },
+        {
+          "group": "Chemotherapy standard of care",
+          "median": 10.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.5,
+            "upper": 13.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "Trametinib treatment was not associated with a significant survival benefit in those with low-pERK tumors (median PFS in the trametinib-treated group 6.8 months, 95% CI, 2.5–9.5; median PFS in the chemotherapy-treated group 10.2 months, 95% CI, 3.5–13.3"
+      },
+      "subgroup": {
+        "definition": "Low phospho-ERK: histoscore 140 or less",
+        "basis": "measured-characteristic",
+        "containedIn": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue"
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "analysis": "exploratory",
+      "validation": "apparent",
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-orr-high",
+      "cohort": "logs-perk-cohort",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, high phospho-ERK",
+      "assessment": "RECIST 1.1",
+      "groups": [
+        {
+          "group": "Trametinib",
+          "numerator": 10,
+          "denominator": 28
+        },
+        {
+          "group": "Standard of care",
+          "numerator": 3,
+          "denominator": 34
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "The response rate to trametinib and SOC in patients with high pERK tumors was 35.7% (10/28 evaluable cases) and 8.8% (3/34 cases), respectively. In patients with low pERK tumors (histoscore ≤140), the response rate to trametinib and SOC was 11.4% (4/35 cases) and 0% (0/41 cases), respectively."
+      },
+      "subgroup": {
+        "definition": "High phospho-ERK: histoscore above the cohort median of 140",
+        "basis": "measured-characteristic",
+        "containedIn": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue"
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "analysis": "exploratory",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-orr-low",
+      "cohort": "p179-logs-low",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, low phospho-ERK",
+      "assessment": "RECIST 1.1",
+      "groups": [
+        {
+          "group": "Trametinib",
+          "numerator": 4,
+          "denominator": 35
+        },
+        {
+          "group": "Standard of care",
+          "numerator": 0,
+          "denominator": 41
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "The response rate to trametinib and SOC in patients with high pERK tumors was 35.7% (10/28 evaluable cases) and 8.8% (3/34 cases), respectively. In patients with low pERK tumors (histoscore ≤140), the response rate to trametinib and SOC was 11.4% (4/35 cases) and 0% (0/41 cases), respectively."
+      },
+      "subgroup": {
+        "definition": "Low phospho-ERK: histoscore 140 or less",
+        "basis": "measured-characteristic",
+        "containedIn": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue"
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "analysis": "exploratory",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-pfs-test",
+      "cohort": "p179-logs-perk",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "endpoint": "Progression-free survival",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue",
+      "contrast": "Trametinib versus standard of care",
+      "modifier": "Phospho-ERK histoscore above or below the median",
+      "hypothesisTest": {
+        "pValue": 0.023,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "The interaction between pERK expression status, treatment, and PFS was statistically significant (test for interaction P = 0.023), and the observed pERK-high subgroup-specific PFS benefit was tolerant to adjusting the threshold for defining high pERK expression across the 120 to 160 histoscore range"
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "analysis": "exploratory",
+      "nAnalysed": 148,
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-orr-test",
+      "cohort": "p179-logs-perk",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "endpoint": "Objective response",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue",
+      "contrast": "Trametinib versus standard of care",
+      "modifier": "Phospho-ERK status",
+      "hypothesisTest": {
+        "pValue": 0.464,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "Although a significantly greater proportion of patients with high-pERK tumors demonstrated an objective response to trametinib compared with those with low-pERK tumors (35.7%, 10/28 vs. 11.4%, 4/35, Barnard’s P = 0.023; Fig. 2B), pERK expression status was not predictive of response (test for interaction P = 0.464)."
+      },
+      "biomarker": "Phospho-ERK histoscore",
+      "analysis": "exploratory",
+      "context": {
+        "location": "Results",
+        "text": "pERK expression status was available for 148 evaluable cases"
+      }
+    },
+    {
+      "id": "p179-logs-mut-pfs",
+      "cohort": "p179-logs-wes",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "contrast": "Trametinib versus standard of care",
+      "modifier": "KRAS, BRAF or NRAS mutation",
+      "strata": [
+        "Mutated",
+        "Wild type"
+      ],
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, sequenced tumours",
+      "analysis": "exploratory",
+      "endpoint": "Progression-free survival",
+      "timeOrigin": "registration",
+      "hypothesisTest": {
+        "pValue": 0.719,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "KRAS/BRAF/NRAS mutation status was not predictive of improved PFS on trametinib treatment (test for interaction P = 0.719)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The translational analysis cohort comprised 170 cases with suitable diagnostic FFPE tumor material that underwent molecular analysis [n = 112 with both WES and pERK expression analysis (Fig. 1); n = 36 with pERK analysis only; n = 22 with WES only]."
+      }
+    },
+    {
+      "id": "p179-logs-mut-orr",
+      "cohort": "p179-logs-wes",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "interaction-test",
+      "contrast": "Trametinib versus standard of care",
+      "modifier": "KRAS, BRAF or NRAS mutation",
+      "strata": [
+        "Mutated",
+        "Wild type"
+      ],
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, sequenced tumours",
+      "analysis": "exploratory",
+      "endpoint": "Objective response",
+      "hypothesisTest": {
+        "pValue": 0.054,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "As previously reported (19), tumor KRAS/BRAF/NRAS mutations were associated with higher response rate to trametinib (trametinib response 50% in KRAS/BRAF/NRAS-mutant, 11/22 cases vs. 8.3%, 4/48 in KRAS/BRAF/NRAS-WT; Barnard’s P = 0.0004. SOC response 9.1% in KRAS/BRAF/NRAS-mutant, 2/22 cases vs. 7.1%, 3/42 cases in KRAS/BRAF/NRAS-WT. Test for interaction P = 0.054; Fig. 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The translational analysis cohort comprised 170 cases with suitable diagnostic FFPE tumor material that underwent molecular analysis [n = 112 with both WES and pERK expression analysis (Fig. 1); n = 36 with pERK analysis only; n = 22 with WES only]."
+      }
+    },
+    {
+      "id": "p179-logs-orr-mut",
+      "cohort": "p179-logs-mut",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, KRAS, BRAF or NRAS mutation",
+      "assessment": "Best tumour response",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "KRAS, BRAF or NRAS mutation",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trametinib",
+          "numerator": 11,
+          "denominator": 22
+        },
+        {
+          "group": "Standard of care",
+          "numerator": 2,
+          "denominator": 22
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "As previously reported (19), tumor KRAS/BRAF/NRAS mutations were associated with higher response rate to trametinib (trametinib response 50% in KRAS/BRAF/NRAS-mutant, 11/22 cases vs. 8.3%, 4/48 in KRAS/BRAF/NRAS-WT; Barnard’s P = 0.0004. SOC response 9.1% in KRAS/BRAF/NRAS-mutant, 2/22 cases vs. 7.1%, 3/42 cases in KRAS/BRAF/NRAS-WT. Test for interaction P = 0.054; Fig. 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The translational analysis cohort comprised 170 cases with suitable diagnostic FFPE tumor material that underwent molecular analysis [n = 112 with both WES and pERK expression analysis (Fig. 1); n = 36 with pERK analysis only; n = 22 with WES only]."
+      }
+    },
+    {
+      "id": "p179-logs-orr-wt",
+      "cohort": "p179-logs-wt",
+      "groupBasis": "assigned-treatment",
+      "endpointType": "clinical",
+      "kind": "observed-proportion",
+      "endpoint": "Objective response",
+      "population": "Recurrent or persistent low-grade serous carcinoma, GOG281/LOGS patients with diagnostic tumour tissue, Wild type for KRAS, BRAF and NRAS",
+      "assessment": "Best tumour response",
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Wild type for KRAS, BRAF and NRAS",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "groups": [
+        {
+          "group": "Trametinib",
+          "numerator": 4,
+          "denominator": 48
+        },
+        {
+          "group": "Standard of care",
+          "numerator": 3,
+          "denominator": 42
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13056244/",
+        "location": "Results",
+        "text": "As previously reported (19), tumor KRAS/BRAF/NRAS mutations were associated with higher response rate to trametinib (trametinib response 50% in KRAS/BRAF/NRAS-mutant, 11/22 cases vs. 8.3%, 4/48 in KRAS/BRAF/NRAS-WT; Barnard’s P = 0.0004. SOC response 9.1% in KRAS/BRAF/NRAS-mutant, 2/22 cases vs. 7.1%, 3/42 cases in KRAS/BRAF/NRAS-WT. Test for interaction P = 0.054; Fig. 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "The translational analysis cohort comprised 170 cases with suitable diagnostic FFPE tumor material that underwent molecular analysis [n = 112 with both WES and pERK expression analysis (Fig. 1); n = 36 with pERK analysis only; n = 22 with WES only]."
+      }
+    }
+  ]
+}

@@ -374,6 +374,8 @@ for (const [pmid, rows] of Object.entries(pool115Results)) {
 namedSlices.forEach(([name, slice]) => appendPool115(name, slice));
 import { appendPool143, registerPool143Reports } from "./ingestion-backfill-pool143-floor-2026-12";
 registerPool143Reports(ALL_INPUTS);
+import { appendPool187, registerPool187Reports } from "./ingestion-backfill-pool187-floor-2026-12";
+registerPool187Reports(ALL_INPUTS);
 import { appendPool114, registerPool114 } from "./ingestion-backfill-pool114-paed-rt-surg-2026-12";
 registerPool114(paperResults, graph().kind("paper"));
 namedSlices.forEach(([name, slice]) => appendPool114(name, slice));
@@ -441,6 +443,16 @@ import { appendPool159 } from "./ingestion-backfill-pool159-pre2018-rcts-2026-12
 import { appendPool164 } from "./ingestion-backfill-pool164-gu-mel-hnscc-2026-12"; namedSlices.forEach(([name, slice]) => appendPool164(name, slice));
 import { pool163 } from "./ingestion-backfill-pool163-breast-2026-12"; namedSlices.forEach(([name, slice]) => pool163.append(name, slice, paperResults));
 import { appendPool170 } from "./ingestion-backfill-pool170-cns-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool170(name, slice));
+import { appendPool177 } from "./ingestion-backfill-pool177-cns-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool177(name, slice));
+import { appendPool179 } from "./ingestion-backfill-pool179-floor-2026-12"; namedSlices.forEach(([name, slice]) => appendPool179(name, slice));
+import { appendPool180 } from "./ingestion-backfill-pool180-floor-2026-12"; namedSlices.forEach(([name, slice]) => appendPool180(name, slice));
+import { appendPool181 } from "./ingestion-backfill-pool181-thoracic-2026-12"; namedSlices.forEach(([name, slice]) => appendPool181(name, slice));
+import { appendPool182 } from "./ingestion-backfill-pool182-gynae-rare-2026-12"; namedSlices.forEach(([name, slice]) => appendPool182(name, slice, paperResults));
+import { appendPool183 } from "./ingestion-backfill-pool183-gu-2026-12"; namedSlices.forEach(([name, slice]) => appendPool183(name, slice));
+import { appendPool184 } from "./ingestion-backfill-pool184-breast-heme-2026-12"; namedSlices.forEach(([name, slice]) => appendPool184(name, slice));
+import { appendPool185 } from "./ingestion-backfill-pool185-gi-mel-hnscc-2026-12"; namedSlices.forEach(([name, slice]) => appendPool185(name, slice));
+import { appendPool186 } from "./ingestion-backfill-pool186-pre2020-2026-12"; namedSlices.forEach(([name, slice]) => appendPool186(name, slice));
+namedSlices.forEach(([name, slice]) => appendPool187(name, slice));
 // Every pool registered in ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./ingestion-pools";
 for (const pool of ingestionPools) namedSlices.forEach(([name, slice]) => pool.append(name, slice, paperResults));
@@ -487,7 +499,8 @@ function protocolCohorts() {
 export const argumentData = {
   claims: z.array(ClaimSchema).parse(slices.flatMap(s => s.claims)),
   defeaters: z.array(DefeaterSchema).parse(slices.flatMap(s => s.defeaters)),
-  bindings: z.array(ResultBindingSchema).parse(slices.flatMap(s => s.bindings)),
+  // The schema checks each binding. Read them as unknown so the inferred union of slice types cannot narrow them first.
+  bindings: z.array(ResultBindingSchema).parse(slices.flatMap((s): readonly unknown[] => s.bindings)),
   cohorts: protocolCohorts(),
   consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
   inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),

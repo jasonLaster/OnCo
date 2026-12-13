@@ -1,0 +1,1232 @@
+{
+  "28249141": [
+    {
+      "id": "all-tower-os",
+      "cohort": "all-tower",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Blinatumomab",
+      "referenceGroup": "Standard-of-care chemotherapy",
+      "estimate": 0.71,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.55,
+        "upper": 0.93
+      },
+      "analysis": "primary",
+      "hypothesisTest": {
+        "test": "Stratified log-rank",
+        "sidedness": "two-sided",
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "maturity": {
+        "eventsObserved": 251,
+        "note": "Prespecified interim analysis. The monitoring committee recommended stopping for benefit."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Overall Survival",
+        "text": "For this prespecified interim analysis, 251 deaths were recorded. Overall survival was significantly longer in the blinatumomab group than in the chemotherapy group. The median overall survival was 7.7 months (95% confidence interval [CI], 5.6 to 9.6) in the blinatumomab group versus 4.0 months (95% CI, 2.9 to 5.3) in the chemotherapy group (hazard ratio for death, 0.71; 95% CI, 0.55 to 0.93; P = 0.01, which crossed the prespecified stopping boundary) (Fig. 1A), with a median duration of follow-up of 11.7 and 11.8 months, respectively."
+      },
+      "context": {
+        "location": "Results, Trial Population and Treatment",
+        "text": "Of the 405 patients who underwent randomization, 376 received open-label trial treatment (267 of 271 patients [99%] received blinatumomab and 109 of 134 patients [81%] received standard chemotherapy);"
+      }
+    },
+    {
+      "id": "all-tower-os-median",
+      "cohort": "all-tower",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Blinatumomab",
+          "median": 7.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.6,
+            "upper": 9.6
+          },
+          "n": 271
+        },
+        {
+          "group": "Standard-of-care chemotherapy",
+          "median": 4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.9,
+            "upper": 5.3
+          },
+          "n": 134
+        }
+      ],
+      "analysis": "primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Overall Survival",
+        "text": "For this prespecified interim analysis, 251 deaths were recorded. Overall survival was significantly longer in the blinatumomab group than in the chemotherapy group. The median overall survival was 7.7 months (95% confidence interval [CI], 5.6 to 9.6) in the blinatumomab group versus 4.0 months (95% CI, 2.9 to 5.3) in the chemotherapy group (hazard ratio for death, 0.71; 95% CI, 0.55 to 0.93; P = 0.01, which crossed the prespecified stopping boundary) (Fig. 1A), with a median duration of follow-up of 11.7 and 11.8 months, respectively."
+      },
+      "context": {
+        "location": "Results, Trial Population and Treatment",
+        "text": "Of the 405 patients who underwent randomization, 376 received open-label trial treatment (267 of 271 patients [99%] received blinatumomab and 109 of 134 patients [81%] received standard chemotherapy);"
+      }
+    },
+    {
+      "id": "p180-tower-os-6",
+      "cohort": "all-tower",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab",
+          "percent": 54,
+          "n": 271
+        },
+        {
+          "group": "Standard-of-care chemotherapy",
+          "percent": 39,
+          "n": 134
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Overall Survival",
+        "text": "Estimated survival at 6 months among all patients who underwent randomization was 54% in the blinatumomab group and 39% in the chemotherapy group."
+      },
+      "context": {
+        "location": "Results, Trial Population and Treatment",
+        "text": "Of the 405 patients who underwent randomization, 376 received open-label trial treatment (267 of 271 patients [99%] received blinatumomab and 109 of 134 patients [81%] received standard chemotherapy);"
+      }
+    },
+    {
+      "id": "p180-tower-subgroups",
+      "cohort": "all-tower",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "Blinatumomab versus Standard-of-care chemotherapy",
+      "modifier": "Key subgroups in the trial report",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "All randomised participants",
+        "Key subgroups in Figure 2A"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 2A",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Overall Survival",
+        "text": "The treatment benefit with respect to overall survival was generally consistent across key subgroups (Fig. 2A)."
+      },
+      "context": {
+        "location": "Results, Overall Survival",
+        "text": "The median overall survival was 7.7 months (95% confidence interval [CI], 5.6 to 9.6) in the blinatumomab group versus 4.0 months (95% CI, 2.9 to 5.3) in the chemotherapy group (hazard ratio for death, 0.71; 95% CI, 0.55 to 0.93; P = 0.01, which crossed the prespecified stopping boundary) (Fig. 1A), with a median duration of follow-up of 11.7 and 11.8 months, respectively."
+      }
+    },
+    {
+      "id": "p180-tower-efs",
+      "cohort": "all-tower",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia",
+      "endpoint": "Event-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Blinatumomab",
+      "referenceGroup": "Standard-of-care chemotherapy",
+      "estimate": 0.55,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.43,
+        "upper": 0.71
+      },
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified log-rank"
+      },
+      "endpointDefinition": "Randomisation to relapse after complete remission with full, partial or incomplete haematologic recovery, or death",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Event-Free Survival and Duration of Remission",
+        "text": "For the key secondary efficacy end point of event-free survival, 6-month estimates were 31% in the blinatumomab and 12% in the chemotherapy group, and the hazard ratio for a relapse after achieving a complete remission with full, partial, or incomplete hematologic recovery, or death, was 0.55 (95% CI, 0.43 to 0.71; P<0.001) (Fig. 1C)."
+      },
+      "context": {
+        "location": "Results, Trial Population and Treatment",
+        "text": "Of the 405 patients who underwent randomization, 376 received open-label trial treatment (267 of 271 patients [99%] received blinatumomab and 109 of 134 patients [81%] received standard chemotherapy);"
+      }
+    },
+    {
+      "id": "p180-tower-remission",
+      "cohort": "all-tower",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia",
+      "endpoint": "Complete remission with full, partial or incomplete haematologic recovery",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Blinatumomab",
+          "percent": 44,
+          "denominator": 271
+        },
+        {
+          "group": "Standard-of-care chemotherapy",
+          "percent": 25,
+          "denominator": 134
+        }
+      ],
+      "analysis": "secondary",
+      "assessment": "Within 12 weeks of starting treatment",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Stratified Cochran–Mantel–Haenszel"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Remission Rates",
+        "text": "Remission rates within 12 weeks after treatment initiation were significantly higher in the blinatumomab group than in the chemotherapy group with respect to complete remission with full hematologic recovery (CR, 34% vs. 16%; P<0.001) and with respect to complete remission with full, partial, or incomplete hematologic recovery (CR, CRh, or CRi, 44% vs. 25%; P<0.001) (Table 2)."
+      },
+      "context": {
+        "location": "Results, Trial Population and Treatment",
+        "text": "Of the 405 patients who underwent randomization, 376 received open-label trial treatment (267 of 271 patients [99%] received blinatumomab and 109 of 134 patients [81%] received standard chemotherapy);"
+      }
+    },
+    {
+      "id": "p180-tower-serious",
+      "cohort": "all-tower-safety",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia who received trial treatment",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "as-treated",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Blinatumomab",
+          "percent": 62,
+          "denominator": 267
+        },
+        {
+          "group": "Standard-of-care chemotherapy",
+          "percent": 45,
+          "denominator": 109
+        }
+      ],
+      "assessment": "During trial treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Adverse Events",
+        "text": "Serious adverse events were reported in 62% of the patients in the blinatumomab group and in 45% in the chemotherapy group (Table 3, and Table S5 in the Supplementary Appendix). After adjustment for treatment exposure, the event rate for serious adverse events was 349.4 per 100 patient-years in the blinatumomab group and 641.9 per 100 patient-years in the chemotherapy group."
+      },
+      "context": {
+        "location": "Results, Trial Population and Treatment",
+        "text": "Of the 405 patients who underwent randomization, 376 received open-label trial treatment (267 of 271 patients [99%] received blinatumomab and 109 of 134 patients [81%] received standard chemotherapy);"
+      }
+    },
+    {
+      "id": "p180-tower-stop",
+      "cohort": "all-tower-safety",
+      "population": "Adults with relapsed or refractory Philadelphia chromosome-negative B-cell precursor acute lymphoblastic leukaemia who received trial treatment",
+      "endpoint": "Treatment discontinuation due to any adverse event",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "as-treated",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Blinatumomab",
+          "percent": 12,
+          "denominator": 267
+        },
+        {
+          "group": "Standard-of-care chemotherapy",
+          "percent": 8,
+          "denominator": 109
+        }
+      ],
+      "assessment": "During trial treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5881572/",
+        "location": "Results, Adverse Events",
+        "text": "The rates of treatment discontinuation due to any adverse event were 12% in the blinatumomab group and 8% in the chemotherapy group, including 4% and 1%, respectively, due to a neurologic event and 1% and 0% due to the cytokine release syndrome."
+      },
+      "context": {
+        "location": "Results, Trial Population and Treatment",
+        "text": "Of the 405 patients who underwent randomization, 376 received open-label trial treatment (267 of 271 patients [99%] received blinatumomab and 109 of 134 patients [81%] received standard chemotherapy);"
+      }
+    }
+  ],
+  "35427471": [
+    {
+      "id": "mcrc-kn-os-final",
+      "cohort": "mcrc-kn",
+      "population": "Previously untreated MSI-high or mismatch repair-deficient metastatic colorectal cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Pembrolizumab",
+      "referenceGroup": "Chemotherapy with or without bevacizumab or cetuximab",
+      "estimate": 0.74,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 1.03
+      },
+      "analysis": "co-primary",
+      "hazards": "non-proportional",
+      "followUp": {
+        "statistic": "median",
+        "value": 44.5,
+        "unit": "months",
+        "spread": {
+          "type": "iqr",
+          "lower": 39.7,
+          "upper": 49.8
+        }
+      },
+      "hypothesisTest": {
+        "test": "Log-rank",
+        "pValue": 0.0359,
+        "relation": "equal",
+        "sidedness": "one-sided",
+        "testType": "superiority",
+        "prespecifiedAlpha": 0.0246
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+        "location": "Results",
+        "text": "At final analysis, overall survival with pembrolizumab (median not reached [NR], 95% confidence interval [CI], 49.2 to NR) versus chemotherapy (median 36.7 months, 95% CI, 27.6 to NR) did not meet the one-sided α boundary of 0.0246 required for superiority (hazard ratio [HR] 0.74, 95% CI, 0.53–1.03; P = 0.0359) (Figure 2). A total of 140 (45.6%) of 307 patients died, 62 (40.5%) of 153 in the pembrolizumab group and 78 (50.6%) of 154 in the chemotherapy group."
+      },
+      "context": {
+        "location": "Results",
+        "text": "At the data cut-off date of February 19, 2021, the median time from randomization to data cut-off was 44.5 months (IQR, 39.7–49.8)."
+      }
+    },
+    {
+      "id": "p180-kn-os-36",
+      "cohort": "mcrc-kn",
+      "population": "Previously untreated MSI-high or mismatch repair-deficient metastatic colorectal cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 61.4,
+          "n": 153,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 53.2,
+            "upper": 68.6
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "percent": 50.3,
+          "n": 154,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42,
+            "upper": 58
+          }
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+        "location": "Results",
+        "text": "The estimated 36-month overall survival rates for pembrolizumab versus chemotherapy were 61.4% (95% CI, 53.2%–68.6%) versus 50.3% (95% CI, 42.0%–58.0%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016 and February 19, 2018, 307 patients were randomized to receive pembrolizumab (n = 153) or chemotherapy (n = 154)."
+      }
+    },
+    {
+      "id": "p180-kn-pfs-36",
+      "cohort": "mcrc-kn",
+      "population": "Previously untreated MSI-high or mismatch repair-deficient metastatic colorectal cancer",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 36,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "percent": 42.3,
+          "n": 153,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 34,
+            "upper": 50.4
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "percent": 11.1,
+          "n": 154,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.1,
+            "upper": 17.9
+          }
+        }
+      ],
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+        "location": "Results",
+        "text": "The estimated 36-month progression-free survival for pembrolizumab versus chemotherapy was 42.3% (95% CI 34.0–50.4) versus 11.1% (95% CI 6.1–17.9) (Table 2), respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between February 11, 2016 and February 19, 2018, 307 patients were randomized to receive pembrolizumab (n = 153) or chemotherapy (n = 154)."
+      }
+    },
+    {
+      "id": "p180-kn-subgroups",
+      "cohort": "mcrc-kn",
+      "population": "Previously untreated MSI-high or mismatch repair-deficient metastatic colorectal cancer",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "Pembrolizumab versus Chemotherapy with or without bevacizumab or cetuximab",
+      "modifier": "Prespecified subgroups including BRAF status, age, region, disease history and primary site",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Prespecified subgroups in Figure 3",
+        "Overall intention-to-treat population"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 3",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+        "location": "Results",
+        "text": "Overall survival was generally consistent across most pre-specified subgroups (Figure 3)."
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "Prespecified subgroup categories for overall survival analysis included age, geographic region, recurrent versus new-diagnosed, BRAF wildtype versus BRAF V600E, and site of the primary tumor. Post hoc subgroups included sex, ECOG performance status, and presence of KRAS mutation. Formal statistical testing was not prespecified for overall survival by subgroups, and P values were nominal."
+      }
+    },
+    {
+      "id": "p180-kn-response",
+      "cohort": "mcrc-kn",
+      "population": "Previously untreated MSI-high or mismatch repair-deficient metastatic colorectal cancer",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 69,
+          "denominator": 153,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 37.1,
+            "upper": 53.3
+          }
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 51,
+          "denominator": 154,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 25.8,
+            "upper": 41.1
+          }
+        }
+      ],
+      "assessment": "At final analysis",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+        "location": "Results",
+        "text": "The proportion of patients with an objective response was 45.1% (69 of 153 [95% CI 37.1–53.3]) with pembrolizumab versus 33.1% (51 of 154 [95% CI 25.8–41.1]) with chemotherapy (Appendix, page 8)."
+      },
+      "context": {
+        "location": "Statistical analyses",
+        "text": "The ORR analysis was conducted only if the progression-free and overall survival null hypotheses were rejected."
+      }
+    },
+    {
+      "id": "p180-kn-serious",
+      "cohort": "mcrc-kn-treated",
+      "population": "Patients with MSI-high or mismatch repair-deficient metastatic colorectal cancer who received study treatment",
+      "endpoint": "Serious treatment-related adverse event",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "as-treated",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 25,
+          "denominator": 153
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 41,
+          "denominator": 143
+        }
+      ],
+      "assessment": "Through final analysis",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+        "location": "Results",
+        "text": "Serious adverse events attributed to study treatment occurred in 25 (16%) of 153 patients in the pembrolizumab group (most commonly colitis in 3 of 153 [2%] patients) and in 41 (29%) of 143 patients in the chemotherapy group (most commonly diarrhea in 9 of 143 [6%] patients and febrile neutropenia in 5 of 143 [4%] patients)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 296 patients received at least one dose of study treatment, 153 of 153 (100%) in the pembrolizumab group and 143 of 154 (93%) in the chemotherapy group."
+      }
+    },
+    {
+      "id": "p180-kn-fatal",
+      "cohort": "mcrc-kn-treated",
+      "population": "Patients with MSI-high or mismatch repair-deficient metastatic colorectal cancer who received study treatment",
+      "endpoint": "Grade 5 adverse events of any cause",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "as-treated",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Pembrolizumab",
+          "numerator": 6,
+          "denominator": 153
+        },
+        {
+          "group": "Chemotherapy with or without bevacizumab or cetuximab",
+          "numerator": 7,
+          "denominator": 143
+        }
+      ],
+      "assessment": "Through final analysis",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9533375/",
+        "location": "Results",
+        "text": "Any cause grade 5 adverse events regardless of attribution observed in 6 (3.9%) of 153 patients in the pembrolizumab group (1 of 153 [1%] patient each due to abdominal sepsis, death, diarrhea, duodenal perforation, failure to thrive, and pseudobulbar palsy) and 7 (4.9%) of 143 patients in the chemotherapy group (1 of 143 [1%] patient each due to aortic dissection, aspiration, cardiac arrest, cholangitis, intestinal perforation, pulmonary embolism, and upper gastrointestinal haemorrhage) (Table 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 296 patients received at least one dose of study treatment, 153 of 153 (100%) in the pembrolizumab group and 143 of 154 (93%) in the chemotherapy group."
+      }
+    }
+  ],
+  "39293462": [
+    {
+      "id": "psmafore-rpfs-primary",
+      "cohort": "psmafore-itt",
+      "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor",
+      "endpoint": "Radiographic progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "177Lu-PSMA-617",
+      "referenceGroup": "Change of androgen receptor pathway inhibitor",
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.29,
+        "upper": 0.56
+      },
+      "analysis": "primary",
+      "nEvents": 166,
+      "hypothesisTest": {
+        "test": "Stratified log-rank",
+        "pValue": 0.0001,
+        "relation": "less-than",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+        "location": "Results, Primary endpoint",
+        "text": "In the primary analysis (first data cut-off) after 166 rPFS events, the hazard ratio for radiographic progression or death with 177Lu-PSMA-617 vs ARPI change was 0·41 (95% CI, 0·29–0·56; two-sided p<0·0001); the median rPFS was 9·30 months (95% CI, 6·77–not estimable [NE]) vs 5·55 months (4·04–5·95) (Figure S2). The median follow-up time for rPFS in the full analysis set was 3·71 months (IQR, 3·91) in the 177Lu-PSMA-617 group (median number of cycles among patients who received at least one dose of 177Lu-PSMA-617, 3·0; IQR, 3·0 [Table S4]) and 2·35 months (3·75) in the ARPI change group."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Overall, 468/585 patients (80%) met all the eligibility criteria and were randomised between June 15, 2021 and October 7, 2022 to receive either 177Lu‑PSMA‑617 (n=234) or ARPI change (n=234)."
+      }
+    },
+    {
+      "id": "psmafore-rpfs-updated",
+      "cohort": "psmafore-itt",
+      "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor",
+      "endpoint": "Radiographic progression-free survival, updated",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "177Lu-PSMA-617",
+      "referenceGroup": "Change of androgen receptor pathway inhibitor",
+      "estimate": 0.49,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.39,
+        "upper": 0.61
+      },
+      "analysis": "post-hoc",
+      "nEvents": 334,
+      "supersedes": "psmafore-rpfs-primary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+        "location": "Results, Primary endpoint",
+        "text": "At third data cut-off after 334 rPFS events, the updated hazard ratio for radiographic progression or death with 177Lu-PSMA-617 vs ARPI change was 0·49 (95% CI, 0·39–0·61); the median rPFS was 11·60 months (95% CI, 9·30–14·19) vs 5·59 months (4·21–5·95) (Figure 2A). The median follow-up time for rPFS in all patients randomised was 8·77 months (IQR, 13·08) in the 177Lu-PSMA-617 group (median number of cycles among patients who received at least one dose of 177Lu-PSMA-617, 6·0; IQR, 2·0 [Table S4]) and 4·27 months (6·37) in the ARPI change group."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Overall, 468/585 patients (80%) met all the eligibility criteria and were randomised between June 15, 2021 and October 7, 2022 to receive either 177Lu‑PSMA‑617 (n=234) or ARPI change (n=234)."
+      }
+    },
+    {
+      "id": "p180-psma-median",
+      "cohort": "psmafore-itt",
+      "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor",
+      "endpoint": "Radiographic progression-free survival, updated",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617",
+          "median": 11.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.3,
+            "upper": 14.19
+          },
+          "n": 234
+        },
+        {
+          "group": "Change of androgen receptor pathway inhibitor",
+          "median": 5.59,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 4.21,
+            "upper": 5.95
+          },
+          "n": 234
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+        "location": "Results, Primary endpoint",
+        "text": "At third data cut-off after 334 rPFS events, the updated hazard ratio for radiographic progression or death with 177Lu-PSMA-617 vs ARPI change was 0·49 (95% CI, 0·39–0·61); the median rPFS was 11·60 months (95% CI, 9·30–14·19) vs 5·59 months (4·21–5·95) (Figure 2A). The median follow-up time for rPFS in all patients randomised was 8·77 months (IQR, 13·08) in the 177Lu-PSMA-617 group (median number of cycles among patients who received at least one dose of 177Lu-PSMA-617, 6·0; IQR, 2·0 [Table S4]) and 4·27 months (6·37) in the ARPI change group."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Overall, 468/585 patients (80%) met all the eligibility criteria and were randomised between June 15, 2021 and October 7, 2022 to receive either 177Lu‑PSMA‑617 (n=234) or ARPI change (n=234)."
+      },
+      "analysis": "post-hoc"
+    },
+    {
+      "id": "p180-psma-subgroups",
+      "cohort": "psmafore-itt",
+      "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor",
+      "endpoint": "Radiographic progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "177Lu-PSMA-617 versus Change of androgen receptor pathway inhibitor",
+      "modifier": "Prespecified subgroups at the third cut-off",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "All randomised participants",
+        "Prespecified subgroups in Figure S3"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure S3",
+      "timeOrigin": "randomization",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+        "location": "Results, Primary endpoint",
+        "text": "In prespecified subgroup analyses of rPFS, hazard ratios were <1 for 177Lu-PSMA-617 vs ARPI change in all subgroups (Figure S3)."
+      },
+      "context": {
+        "location": "Results, Primary endpoint",
+        "text": "At third data cut-off after 334 rPFS events, the updated hazard ratio for radiographic progression or death with 177Lu-PSMA-617 vs ARPI change was 0·49 (95% CI, 0·39–0·61); the median rPFS was 11·60 months (95% CI, 9·30–14·19) vs 5·59 months (4·21–5·95) (Figure 2A)."
+      }
+    },
+    {
+      "id": "p180-psma-psa",
+      "cohort": "psmafore-itt",
+      "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor",
+      "endpoint": "PSA decline of at least 50% from baseline",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617",
+          "percent": 51,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 43.8,
+            "upper": 57.5
+          }
+        },
+        {
+          "group": "Change of androgen receptor pathway inhibitor",
+          "percent": 17,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.6,
+            "upper": 22.9
+          }
+        }
+      ],
+      "assessment": "Third data cut-off",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+        "location": "Results, Other efficacy endpoints",
+        "text": "At third data cut-off, the proportion of patients with confirmed prostate-specific antigen (PSA) decline of at least 50% from baseline was higher with 177Lu-PSMA-617 vs ARPI change (51% [95% CI, 43·8–57·5] vs 17% [12·6–22·9]) (Figure 3A)."
+      },
+      "context": {
+        "location": "Results, Patients",
+        "text": "Overall, 468/585 patients (80%) met all the eligibility criteria and were randomised between June 15, 2021 and October 7, 2022 to receive either 177Lu‑PSMA‑617 (n=234) or ARPI change (n=234)."
+      }
+    },
+    {
+      "id": "p180-psma-related",
+      "cohort": "psmafore-initial-ae-cohort",
+      "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor who received study treatment",
+      "endpoint": "Grade 3 or higher treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617",
+          "numerator": 27,
+          "denominator": 227
+        },
+        {
+          "group": "Change of androgen receptor pathway inhibitor",
+          "numerator": 29,
+          "denominator": 232
+        }
+      ],
+      "assessment": "Third data cut-off",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+        "location": "Results, Treatment-emergent adverse events",
+        "text": "The incidence of treatment-emergent adverse events (TEAEs) of grade 3 or higher was lower with 177Lu-PSMA-617 vs ARPI change (81/227 patients [36%] vs 112/232 [48%]) (Table 2). These TEAEs were considered treatment-related by the investigator in 27/227 patients (12%) in the 177Lu-PSMA-617 group and in 29/232 (13%) in the ARPI change group (Table S7)."
+      },
+      "context": {
+        "location": "Endpoints",
+        "text": "Efficacy was analysed in all randomised participants. Safety was assessed in all participants who received at least one dose of study treatment."
+      }
+    },
+    {
+      "id": "p180-psma-platelets",
+      "cohort": "psmafore-initial-ae-cohort",
+      "population": "Taxane-naive men with PSMA-positive metastatic castration-resistant prostate cancer after one androgen receptor pathway inhibitor who received study treatment",
+      "endpoint": "Thrombocytopenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "177Lu-PSMA-617",
+          "numerator": 17,
+          "denominator": 227
+        },
+        {
+          "group": "Change of androgen receptor pathway inhibitor",
+          "numerator": 7,
+          "denominator": 232
+        }
+      ],
+      "assessment": "Third data cut-off",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12121614/",
+        "location": "Results, Treatment-emergent adverse events",
+        "text": "Thrombocytopenia was observed in 17/227 patients (7%) in the 177Lu-PSMA-617 group and 7/232 (3%) in the ARPI change group (Table S7)."
+      },
+      "context": {
+        "location": "Endpoints",
+        "text": "Efficacy was analysed in all randomised participants. Safety was assessed in all participants who received at least one dose of study treatment."
+      }
+    }
+  ],
+  "40998092": [
+    {
+      "id": "p180-renal-pfs",
+      "cohort": "cm9er-itt",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Nivolumab plus cabozantinib",
+      "referenceGroup": "Sunitinib",
+      "estimate": 0.58,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.49,
+        "upper": 0.7
+      },
+      "analysis": "exploratory",
+      "endpointDefinition": "Primary endpoint by blinded independent central review, from randomisation to progression or death",
+      "followUp": {
+        "statistic": "median",
+        "value": 67.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 60.2,
+          "upper": 80.2
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, intention-to-treat population",
+        "text": "In the ITT population, PFS per BICR was improved with NIVO+CABO versus SUN (HR 0.58 [95% CI, 0.49–0.70]) (Figure 1A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "At the time of the clinical data cutoff date (May 17, 2024), the median (range) follow-up was 67.6 (60.2–80.2) months in the ITT population."
+      },
+      "supersedes": "p52-renal-pfs-hr",
+      "reader": "central"
+    },
+    {
+      "id": "p180-renal-pfs-median",
+      "cohort": "cm9er-itt",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "median": 16.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.5,
+            "upper": 19.3
+          },
+          "n": 323
+        },
+        {
+          "group": "Sunitinib",
+          "median": 8.3,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7,
+            "upper": 9.7
+          },
+          "n": 328
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, intention-to-treat population",
+        "text": "The median PFS (95% CI) was 16.4 (12.5–19.3) months with NIVO+CABO versus 8.3 (7.0–9.7) months with SUN, with 60-month PFS probabilities of 13.6% versus 3.6%, respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between September 11, 2017, and May 14, 2019, 323 patients were randomized to NIVO+CABO and 328 patients randomized to SUN. Overall, 320 patients in each arm received study treatment."
+      },
+      "supersedes": "p52-renal-pfs-med",
+      "reader": "central"
+    },
+    {
+      "id": "cm9er-os-hr-itt-2026",
+      "cohort": "cm9er-itt",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Nivolumab plus cabozantinib",
+      "referenceGroup": "Sunitinib",
+      "estimate": 0.79,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.65,
+        "upper": 0.96
+      },
+      "supersedes": "cm9er-os-hr-itt-2024",
+      "followUp": {
+        "statistic": "median",
+        "value": 67.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 60.2,
+          "upper": 80.2
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, intention-to-treat population",
+        "text": "OS also favored NIVO+CABO versus SUN in the ITT population (HR 0.79 [95% CI, 0.65–0.96]) (Figure 1B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "At the time of the clinical data cutoff date (May 17, 2024), the median (range) follow-up was 67.6 (60.2–80.2) months in the ITT population."
+      }
+    },
+    {
+      "id": "p180-renal-os-median",
+      "cohort": "cm9er-itt",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "median": 46.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 40.6,
+            "upper": 53.8
+          },
+          "n": 323
+        },
+        {
+          "group": "Sunitinib",
+          "median": 35.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 29.2,
+            "upper": 42.8
+          },
+          "n": 328
+        }
+      ],
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, intention-to-treat population",
+        "text": "The median OS (95% CI) was 46.5 (40.6–53.8) months with NIVO+CABO versus 35.5 (29.2–42.8) months with SUN, with 60-month OS probabilities of 40.9% versus 35.4%, respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between September 11, 2017, and May 14, 2019, 323 patients were randomized to NIVO+CABO and 328 patients randomized to SUN. Overall, 320 patients in each arm received study treatment."
+      },
+      "supersedes": "p52-renal-os-med"
+    },
+    {
+      "id": "p180-renal-response",
+      "cohort": "cm9er-itt",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "percent": 55.7,
+          "denominator": 323,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 50.1,
+            "upper": 61.2
+          }
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 27.4,
+          "denominator": 328,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.7,
+            "upper": 32.6
+          }
+        }
+      ],
+      "assessment": "Independent central review at final follow-up",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, intention-to-treat population",
+        "text": "Objective response outcomes were better with NIVO+CABO versus SUN in the ITT population (Table 1). ORR (95% CI) was 55.7% (50.1%-61.2%) with NIVO+CABO versus 27.4% (22.7%-32.6%) with SUN."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between September 11, 2017, and May 14, 2019, 323 patients were randomized to NIVO+CABO and 328 patients randomized to SUN. Overall, 320 patients in each arm received study treatment."
+      },
+      "supersedes": "p52-renal-orr",
+      "reader": "central"
+    },
+    {
+      "id": "p180-renal-sites",
+      "cohort": "cm9er-itt",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "Nivolumab plus cabozantinib versus Sunitinib",
+      "modifier": "Site of metastasis at baseline",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "Liver",
+        "Bone",
+        "Lung"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "timeOrigin": "randomization",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Discussion",
+        "text": "In descriptive exploratory analyses of efficacy in patient subgroups based on the presence of liver, bone, or lung metastases at baseline, PFS, OS, and ORR favored NIVO+CABO versus SUN in each subgroup."
+      },
+      "context": {
+        "location": "Discussion",
+        "text": "Nevertheless, these analyses were descriptive, exploratory, and were not part of the prespecified formal statistical analysis."
+      },
+      "reader": "central"
+    },
+    {
+      "id": "p180-renal-stop",
+      "cohort": "p168-renal-treated",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component who received study treatment",
+      "endpoint": "Treatment discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "kind": "observed-proportion",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "numerator": 90,
+          "denominator": 320
+        },
+        {
+          "group": "Sunitinib",
+          "numerator": 35,
+          "denominator": 320
+        }
+      ],
+      "assessment": "Discontinuation of either study drug by final follow-up",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, Safety",
+        "text": "Treatment-related AEs of any grade led to the discontinuation of either study drug in 90 (28.1%) of 320 treated patients in the NIVO+CABO arm (NIVO only, 32 [10.0%]; CABO only, 34 [10.6%]; NIVO+CABO both simultaneously, 20 [6.3%]; and NIVO+CABO both sequentially 4 [1.3%]), and in 35 (10.9%) of 320 treated patients in the SUN arm."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Exposure, safety, and tolerability were assessed in all treated patients (patients who received at least one dose of any study drug)."
+      }
+    },
+    {
+      "id": "cm9er-os-60m-itt-2026",
+      "cohort": "cm9er-itt",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "percent": 40.9
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 35.4
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 67.6,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 60.2,
+          "upper": 80.2
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, intention-to-treat population",
+        "text": "The median OS (95% CI) was 46.5 (40.6–53.8) months with NIVO+CABO versus 35.5 (29.2–42.8) months with SUN, with 60-month OS probabilities of 40.9% versus 35.4%, respectively."
+      },
+      "context": {
+        "location": "Results",
+        "text": "At the time of the clinical data cutoff date (May 17, 2024), the median (range) follow-up was 67.6 (60.2–80.2) months in the ITT population."
+      }
+    },
+    {
+      "id": "cm9er-grade34-trae-2026",
+      "cohort": "p168-renal-treated",
+      "population": "Previously untreated advanced renal cell carcinoma with a clear-cell component who received study treatment",
+      "endpoint": "Grade 3 or 4 treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "safety",
+      "assessment": "Through final follow-up",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Nivolumab plus cabozantinib",
+          "percent": 67.8,
+          "denominator": 320,
+          "numerator": 217
+        },
+        {
+          "group": "Sunitinib",
+          "percent": 55,
+          "denominator": 320,
+          "numerator": 176
+        }
+      ],
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12522107/",
+        "location": "Results, Safety",
+        "text": "Treatment-related AEs of any grade and grade 3–4 occurred in 312 (97.5%) and 217 (67.8%) of 320 treated patients in the NIVO+CABO arm, and in 298 (93.1%) and 176 (55.0%) of 320 treated patients in the SUN arm (Table 3)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Exposure, safety, and tolerability were assessed in all treated patients (patients who received at least one dose of any study drug)."
+      }
+    }
+  ]
+}

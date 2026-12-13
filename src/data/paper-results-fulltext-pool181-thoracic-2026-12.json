@@ -1,0 +1,1247 @@
+{
+  "27604504": [
+    {
+      "id": "p181-quartz-qaly",
+      "cohort": "quartz-brain-cohort",
+      "population": "QUARTZ participants with NSCLC brain metastases unsuitable for surgery or stereotactic radiotherapy",
+      "endpoint": "Quality-adjusted life days",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "continuous-summary",
+      "analysis": "primary",
+      "analysisSet": "intention-to-treat",
+      "measure": "Mean quality-adjusted survival",
+      "measureUnit": "QALY days",
+      "groups": [
+        {
+          "group": "Supportive care plus whole-brain radiotherapy",
+          "n": 269,
+          "summary": {
+            "statistic": "mean",
+            "value": 46.4,
+            "spread": {
+              "type": "sd",
+              "value": 3.66
+            }
+          }
+        },
+        {
+          "group": "Supportive care alone",
+          "n": 269,
+          "summary": {
+            "statistic": "mean",
+            "value": 41.7,
+            "spread": {
+              "type": "sd",
+              "value": 3.23
+            }
+          }
+        }
+      ],
+      "difference": {
+        "value": -4.7,
+        "confidenceInterval": {
+          "levelPercent": 90,
+          "lower": -12.7,
+          "upper": 3.3
+        },
+        "comparison": "Supportive care alone minus supportive care plus radiotherapy"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "The primary outcome measure is QALYs, which combines overall survival and quality of life. The mean (SD) QALY for patients assigned to the OSC plus WBRT group was 46·4 days (3·66), and for those assigned to the OSC group was 41·7 days (3·23; figure 2C), a difference of −4·7 QALY days in favour of WBRT (90% CI of −12·7 to 3·3; appendix p 12)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between March 2, 2007, and Aug 29, 2014, 538 patients from 69 UK and three Australian centres were randomly assigned (1:1) to receive either OSC plus WBRT (269), or OSC alone (269). All randomly assigned patients were included in these analyses, on an intention-to-treat basis."
+      }
+    },
+    {
+      "id": "p181-quartz-median",
+      "cohort": "quartz-brain-cohort",
+      "population": "QUARTZ participants with NSCLC brain metastases unsuitable for surgery or stereotactic radiotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "weeks",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Supportive care plus whole-brain radiotherapy",
+          "median": 9.2,
+          "n": 269,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.2,
+            "upper": 11.1
+          }
+        },
+        {
+          "group": "Supportive care alone",
+          "median": 8.5,
+          "n": 269,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.1,
+            "upper": 9.9
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "maturity": {
+        "eventsObserved": 536
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "Overall survival in the two groups was similar (HR 1·06, 95% CI 0·90–1·26, p=0·8084; figure 2A). By the time of analysis, 536 of the 538 patients had died (267 in the OSC plus WBRT group and 269 in the OSC alone group) with a median survival (estimated from a flexible parametric model) of 9·2 weeks (95% CI 7·2–11·1) for patients who received OSC plus WBRT and 8·5 weeks (95% CI 7·1–9·9) for patients who received OSC."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between March 2, 2007, and Aug 29, 2014, 538 patients from 69 UK and three Australian centres were randomly assigned (1:1) to receive either OSC plus WBRT (269), or OSC alone (269). All randomly assigned patients were included in these analyses, on an intention-to-treat basis."
+      }
+    },
+    {
+      "id": "p181-quartz-deaths",
+      "cohort": "quartz-brain-cohort",
+      "population": "QUARTZ participants with NSCLC brain metastases unsuitable for surgery or stereotactic radiotherapy",
+      "endpoint": "Overall survival deaths at analysis",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "At analysis",
+      "groups": [
+        {
+          "group": "Supportive care plus whole-brain radiotherapy",
+          "numerator": 267,
+          "denominator": 269
+        },
+        {
+          "group": "Supportive care alone",
+          "numerator": 269,
+          "denominator": 269
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "maturity": {
+        "eventsObserved": 536
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "Overall survival in the two groups was similar (HR 1·06, 95% CI 0·90–1·26, p=0·8084; figure 2A). By the time of analysis, 536 of the 538 patients had died (267 in the OSC plus WBRT group and 269 in the OSC alone group) with a median survival (estimated from a flexible parametric model) of 9·2 weeks (95% CI 7·2–11·1) for patients who received OSC plus WBRT and 8·5 weeks (95% CI 7·1–9·9) for patients who received OSC."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between March 2, 2007, and Aug 29, 2014, 538 patients from 69 UK and three Australian centres were randomly assigned (1:1) to receive either OSC plus WBRT (269), or OSC alone (269). All randomly assigned patients were included in these analyses, on an intention-to-treat basis."
+      }
+    },
+    {
+      "id": "p181-quartz-kps",
+      "cohort": "quartz-brain-cohort",
+      "population": "QUARTZ participants with NSCLC brain metastases unsuitable for surgery or stereotactic radiotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Adding whole-brain radiotherapy to supportive care",
+      "modifier": "Karnofsky performance status",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0964
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "A significant interaction was found between treatment group and age (p=0·0062), and a non-significant association between treatment group and KPS (p=0·0964) and status of NSCLC (p=0·0941), suggesting a possible difference in treatment effect across values of these factors."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between March 2, 2007, and Aug 29, 2014, 538 patients from 69 UK and three Australian centres were randomly assigned (1:1) to receive either OSC plus WBRT (269), or OSC alone (269). All randomly assigned patients were included in these analyses, on an intention-to-treat basis."
+      }
+    },
+    {
+      "id": "p181-quartz-status",
+      "cohort": "quartz-brain-cohort",
+      "population": "QUARTZ participants with NSCLC brain metastases unsuitable for surgery or stereotactic radiotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "contrast": "Adding whole-brain radiotherapy to supportive care",
+      "modifier": "Status of the primary lung cancer",
+      "analysis": "exploratory",
+      "analysisSet": "intention-to-treat",
+      "hypothesisTest": {
+        "pValue": 0.0941
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "A significant interaction was found between treatment group and age (p=0·0062), and a non-significant association between treatment group and KPS (p=0·0964) and status of NSCLC (p=0·0941), suggesting a possible difference in treatment effect across values of these factors."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between March 2, 2007, and Aug 29, 2014, 538 patients from 69 UK and three Australian centres were randomly assigned (1:1) to receive either OSC plus WBRT (269), or OSC alone (269). All randomly assigned patients were included in these analyses, on an intention-to-treat basis."
+      }
+    },
+    {
+      "id": "p181-quartz-drowsy",
+      "cohort": "p181-quartz-drowsy",
+      "population": "QUARTZ participants reporting drowsiness status at four weeks",
+      "endpoint": "Moderate or severe drowsiness",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "At 4 weeks",
+      "groups": [
+        {
+          "group": "Supportive care plus whole-brain radiotherapy",
+          "numerator": 67,
+          "denominator": 159
+        },
+        {
+          "group": "Supportive care alone",
+          "numerator": 39,
+          "denominator": 139
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.0151
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "At 4 weeks there was little difference in symptoms and side-effects between the two groups (appendix p 1). Data were collected for 20 different symptoms and side-effects. Those receiving OSC plus WBRT reported more moderate or severe episodes of drowsiness than those receiving OSC alone (67 [42%] of 159 vs 39 [28%] of 139, respectively, p=0·0151), hair loss (51 [34%] of 149 vs 1 [1%] of 137, respectively, p=0·0001), nausea (15 [10%] of 151 vs 3 [2%] of 139, respectively, p=0·0067), and dry or itchy scalp (11 (7%] of 148 vs 1 [1%] of 138, respectively, p=0·0057; appendix p 1)."
+      },
+      "endpointDefinition": "Patients reporting moderate or severe drowsiness"
+    },
+    {
+      "id": "p181-quartz-steroid",
+      "cohort": "p181-quartz-steroid",
+      "population": "QUARTZ participants assessed for dexamethasone use through eight weeks",
+      "endpoint": "Time off dexamethasone",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Any time off dexamethasone by 8 weeks",
+      "groups": [
+        {
+          "group": "Supportive care plus whole-brain radiotherapy",
+          "numerator": 30,
+          "denominator": 245
+        },
+        {
+          "group": "Supportive care alone",
+          "numerator": 24,
+          "denominator": 233
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.5641
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "At randomisation 525 (98%) of 538 patients received dexamethasone (median 8 mg a day). By 4 weeks post-randomisation, 11 (5%) of 233 patients receiving OSC and 16 (7%) of 245 patients receiving OSC plus WBRT had spent some time off dexamethasone (p=0·4328), and this number increased to 24 (10%) of 233 and 30 (12%) of 245, respectively, at 8 weeks (p=0·5641)."
+      }
+    },
+    {
+      "id": "p181-quartz-later-rt",
+      "cohort": "p181-quartz-later",
+      "population": "QUARTZ participants with subsequent treatment information",
+      "endpoint": "Additional radiotherapy",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "After randomisation",
+      "groups": [
+        {
+          "group": "Supportive care plus whole-brain radiotherapy",
+          "numerator": 27,
+          "denominator": 259
+        },
+        {
+          "group": "Supportive care alone",
+          "numerator": 55,
+          "denominator": 246
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5082599/",
+        "location": "Results",
+        "text": "More patients reported receiving additional anticancer therapy in the OSC group (86 [35%] of 246 patients) than in the OSC plus WBRT group (54 [21%] of 259 patients, p=0·0005). This difference was predominantly due to an increase in the amount of radiotherapy given (55 [22%] of 246 patients receiving OSC compared with 27 [10%] of 259 patients receiving OSC plus WBRT), with the thorax being the most common site of treatment, although seven patients, assigned to receive OSC alone, also received WBRT."
+      }
+    }
+  ],
+  "35108059": [
+    {
+      "id": "p181-pacific-deaths",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC participants with unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Overall survival deaths by data cutoff",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "numerator": 264,
+          "denominator": 476,
+          "percent": 55.5
+        },
+        {
+          "group": "Placebo",
+          "numerator": 155,
+          "denominator": 237,
+          "percent": 65.4
+        }
+      ],
+      "assessment": "January 2021 data cutoff",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.2,
+        "unit": "months",
+        "method": "all-patients",
+        "spread": {
+          "type": "range",
+          "lower": 0.2,
+          "upper": 74.7
+        }
+      },
+      "maturity": {
+        "eventsObserved": 419
+      },
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Results",
+        "text": "As of January 11, 2021, 419 of 713 (58.8%) patients had died, including 264 of 476 (55.5%) and 155 of 237 (65.4%) patients who were randomly assigned to durvalumab and placebo, respectively (Fig 1)"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median duration of follow-up was 34.2 months (range, 0.2-74.7 months) for all randomly assigned patients and 61.6 months (0.4-74.7 months) for censored patients (ie, patients last known to be alive)."
+      }
+    },
+    {
+      "id": "p181-pacific-subgroups",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC participants with unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "effect-modification-claim",
+      "contrast": "Durvalumab versus Placebo",
+      "modifier": "Smoking history (a randomisation factor)",
+      "strata": [
+        "Current or former smoker",
+        "Never smoked"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Discussion",
+        "text": "Consistent with previous reports,1,2,4,5 OS and PFS benefit continued to favor durvalumab over placebo in all prespecified patient subgroups in the updated analyses, supporting the use of the PACIFIC regimen in a broad population."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Patients were randomly assigned (2:1), stratified by age (< 65 v ≥ 65 years), sex, and smoking history (current or former smoker v never smoked), to durvalumab (10 mg/kg intravenously) or placebo, administered once every 2 weeks for up to 12 months"
+      }
+    },
+    {
+      "id": "p181-pacific-lesions",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC participants with unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Incidence of new lesions",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Updated central assessment",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 24.2
+        },
+        {
+          "group": "Placebo",
+          "percent": 33.3
+        }
+      ],
+      "reader": "central",
+      "analysisSet": "intention-to-treat",
+      "analysis": "exploratory",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Results",
+        "text": "The incidence of new lesions (BICR) was proportionally lower with durvalumab (24.2%) versus placebo (33.3%); brain metastases were detected in 6.5% versus 11.8% of patients, respectively (imaging assessments of the CNS were performed at the investigator's discretion; Table 1)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 709 of 713 randomly assigned patients received study treatment in the durvalumab (473 of 476) and placebo arms (236 of 237)."
+      }
+    },
+    {
+      "id": "p181-pacific-completion",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC participants with unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Completion of study treatment",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Completion of 12 months",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 49
+        },
+        {
+          "group": "Placebo",
+          "percent": 34.7
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Results",
+        "text": "Overall, 49.0% and 34.7% of patients randomly assigned to durvalumab and placebo completed 12 months of study treatment, respectively; 31.3% versus 49.6% discontinued because of disease progression and 15.4% versus 9.7% discontinued because of AEs."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 709 of 713 randomly assigned patients received study treatment in the durvalumab (473 of 476) and placebo arms (236 of 237)."
+      }
+    },
+    {
+      "id": "p181-pacific-first",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC participants with unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Time to first subsequent therapy or death",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.79
+      },
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.2,
+        "unit": "months",
+        "method": "all-patients",
+        "spread": {
+          "type": "range",
+          "lower": 0.2,
+          "upper": 74.7
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Results",
+        "text": "TFST (stratified HR, 0.65; 95% CI, 0.53 to 0.79) and TSST (stratified HR, 0.65; 95% CI, 0.53 to 0.80) were improved with durvalumab versus placebo"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median duration of follow-up was 34.2 months (range, 0.2-74.7 months) for all randomly assigned patients and 61.6 months (0.4-74.7 months) for censored patients (ie, patients last known to be alive)."
+      }
+    },
+    {
+      "id": "p181-pacific-second",
+      "cohort": "wave9h-pacific-itt",
+      "population": "PACIFIC participants with unresectable stage III NSCLC without progression after concurrent chemoradiotherapy",
+      "endpoint": "Time to second subsequent therapy or death",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Durvalumab",
+      "referenceGroup": "Placebo",
+      "estimate": 0.65,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.8
+      },
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "analysis": "exploratory",
+      "adjustment": "adjusted",
+      "followUp": {
+        "statistic": "median",
+        "value": 34.2,
+        "unit": "months",
+        "method": "all-patients",
+        "spread": {
+          "type": "range",
+          "lower": 0.2,
+          "upper": 74.7
+        }
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Results",
+        "text": "TFST (stratified HR, 0.65; 95% CI, 0.53 to 0.79) and TSST (stratified HR, 0.65; 95% CI, 0.53 to 0.80) were improved with durvalumab versus placebo"
+      },
+      "context": {
+        "location": "Results",
+        "text": "Median duration of follow-up was 34.2 months (range, 0.2-74.7 months) for all randomly assigned patients and 61.6 months (0.4-74.7 months) for censored patients (ie, patients last known to be alive)."
+      }
+    },
+    {
+      "id": "p181-pacific-severe",
+      "cohort": "siii-pacific-treated",
+      "population": "PACIFIC participants who received study treatment at the original overall survival analysis",
+      "endpoint": "Maximum grade 3 or 4 adverse events from any cause",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Original overall survival analysis",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 30.5
+        },
+        {
+          "group": "Placebo",
+          "percent": 26.1
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Discussion",
+        "text": "At the time of the primary OS analysis, all-causality AEs of maximum toxicity grade 3/4 occurred in 30.5% and 26.1% (and fatal AEs in 4.4% and 6.4%) of patients receiving durvalumab and placebo, respectively; 15.4% and 9.8% discontinued durvalumab and placebo because of AEs, mostly pneumonitis, radiation pneumonitis, and pneumonia."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 709 of 713 randomly assigned patients received study treatment in the durvalumab (473 of 476) and placebo arms (236 of 237)."
+      }
+    },
+    {
+      "id": "p181-pacific-stop",
+      "cohort": "siii-pacific-treated",
+      "population": "PACIFIC participants who received study treatment at the original overall survival analysis",
+      "endpoint": "Discontinuation because of adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Original overall survival analysis",
+      "groups": [
+        {
+          "group": "Durvalumab",
+          "percent": 15.4
+        },
+        {
+          "group": "Placebo",
+          "percent": 9.8
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9015199/",
+        "location": "Discussion",
+        "text": "At the time of the primary OS analysis, all-causality AEs of maximum toxicity grade 3/4 occurred in 30.5% and 26.1% (and fatal AEs in 4.4% and 6.4%) of patients receiving durvalumab and placebo, respectively; 15.4% and 9.8% discontinued durvalumab and placebo because of AEs, mostly pneumonitis, radiation pneumonitis, and pneumonia."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 709 of 713 randomly assigned patients received study treatment in the durvalumab (473 of 476) and placebo arms (236 of 237)."
+      }
+    }
+  ],
+  "35706488": [
+    {
+      "id": "p181-vim-pfs",
+      "cohort": "p181-vim",
+      "population": "VIM participants with pleural mesothelioma progressing after platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Active symptom control plus oral vinorelbine",
+      "referenceGroup": "Active symptom control alone",
+      "estimate": 0.6,
+      "timeOrigin": "randomization",
+      "confidenceBound": {
+        "levelPercent": 80,
+        "direction": "upper",
+        "value": 0.7
+      },
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "maturity": {
+        "eventsObserved": 109
+      },
+      "analysis": "primary",
+      "adjustment": "unadjusted",
+      "hypothesisTest": {
+        "pValue": 0.0022,
+        "sidedness": "one-sided",
+        "test": "Log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "Investigator reported median progression-free survival was 4.2 months (IQR 2.2–8.0) for the ASC+vinorelbine arm versus 2.8 months (IQR 1.4–4.1) for ASC; unadjusted one-sided log rank test p-value=0.0022; adjusted one-sided log rank test p-value<0.001,The unadjusted HR was 0.60 (one-sided 80% confidence interval [CI] upper limit 0.7 and adjusted HR 0.6 (one-sided 80% CI upper limit 0.7), corresponding to a significantly longer progression-free survival with ASC+vinorelbine, (Figure 2A)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "PFS and OS were described using Kaplan Meier curves for both arms of the trial. We analysed the data after 109 PFS events."
+      }
+    },
+    {
+      "id": "p181-vim-adjusted",
+      "cohort": "p181-vim",
+      "population": "VIM participants with pleural mesothelioma progressing after platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Active symptom control plus oral vinorelbine",
+      "referenceGroup": "Active symptom control alone",
+      "estimate": 0.6,
+      "timeOrigin": "randomization",
+      "confidenceBound": {
+        "levelPercent": 80,
+        "direction": "upper",
+        "value": 0.7
+      },
+      "analysisSet": "intention-to-treat",
+      "reader": "local",
+      "maturity": {
+        "eventsObserved": 109
+      },
+      "adjustment": "adjusted",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "sidedness": "one-sided",
+        "test": "Log-rank",
+        "relation": "less-than"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "Investigator reported median progression-free survival was 4.2 months (IQR 2.2–8.0) for the ASC+vinorelbine arm versus 2.8 months (IQR 1.4–4.1) for ASC; unadjusted one-sided log rank test p-value=0.0022; adjusted one-sided log rank test p-value<0.001,The unadjusted HR was 0.60 (one-sided 80% confidence interval [CI] upper limit 0.7 and adjusted HR 0.6 (one-sided 80% CI upper limit 0.7), corresponding to a significantly longer progression-free survival with ASC+vinorelbine, (Figure 2A)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "PFS and OS were described using Kaplan Meier curves for both arms of the trial. We analysed the data after 109 PFS events."
+      }
+    },
+    {
+      "id": "p181-vim-median",
+      "cohort": "p181-vim",
+      "population": "VIM participants with pleural mesothelioma progressing after platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "analysisSet": "intention-to-treat",
+      "kind": "median-time-to-event",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "Active symptom control plus oral vinorelbine",
+          "median": 4.2,
+          "n": 98,
+          "interquartileRange": {
+            "lower": 2.2,
+            "upper": 8
+          }
+        },
+        {
+          "group": "Active symptom control alone",
+          "median": 2.8,
+          "n": 56,
+          "interquartileRange": {
+            "lower": 1.4,
+            "upper": 4.1
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "Investigator reported median progression-free survival was 4.2 months (IQR 2.2–8.0) for the ASC+vinorelbine arm versus 2.8 months (IQR 1.4–4.1) for ASC; unadjusted one-sided log rank test p-value=0.0022; adjusted one-sided log rank test p-value<0.001,The unadjusted HR was 0.60 (one-sided 80% confidence interval [CI] upper limit 0.7 and adjusted HR 0.6 (one-sided 80% CI upper limit 0.7), corresponding to a significantly longer progression-free survival with ASC+vinorelbine, (Figure 2A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 225 patients were screened and we enrolled 154 patients who were randomised to either ASC (n = 56) or ASC+vinorelbine (n = 98) (Figure 1)."
+      }
+    },
+    {
+      "id": "p181-vim-os",
+      "cohort": "p181-vim",
+      "population": "VIM participants with pleural mesothelioma progressing after platinum chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Active symptom control plus oral vinorelbine",
+          "median": 9.3,
+          "n": 98
+        },
+        {
+          "group": "Active symptom control alone",
+          "median": 9.1,
+          "n": 56
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "Median overall survival did not differ significantly between treatment arms and was 9.3 months in the ASC+vinorelbine arm versus 9.1 months in the ASC arm (Figure 2B)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 225 patients were screened and we enrolled 154 patients who were randomised to either ASC (n = 56) or ASC+vinorelbine (n = 98) (Figure 1)."
+      }
+    },
+    {
+      "id": "p181-vim-response",
+      "cohort": "p181-vim",
+      "population": "VIM participants with pleural mesothelioma progressing after platinum chemotherapy",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Best overall response",
+      "groups": [
+        {
+          "group": "Active symptom control plus oral vinorelbine",
+          "numerator": 3,
+          "denominator": 98
+        },
+        {
+          "group": "Active symptom control alone",
+          "numerator": 1,
+          "denominator": 56
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "Median overall survival did not differ significantly between treatment arms and was 9.3 months in the ASC+vinorelbine arm versus 9.1 months in the ASC arm (Figure 2B). The best overall response observed was partial response (PR), which was reported in 3 (3%) patients receiving ASC+vinorelbine arm and in 1 (2%) patient in the ASC arm (Table 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "A total of 225 patients were screened and we enrolled 154 patients who were randomised to either ASC (n = 56) or ASC+vinorelbine (n = 98) (Figure 1)."
+      }
+    },
+    {
+      "id": "p181-vim-strata",
+      "cohort": "p181-vim",
+      "population": "VIM participants with pleural mesothelioma progressing after platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Active symptom control plus oral vinorelbine versus Active symptom control alone",
+      "modifier": "Baseline characteristics",
+      "strata": [
+        "Epithelioid histology",
+        "Biphasic or sarcomatoid histology"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "The forest plot of treatment effect (progression-free survival)) in favour of ASC+vinorelbine across sub-groups and baseline characteristics is shown in Figure 3."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Histological subtype was balanced; in the ASC arm [epithelioid (48/56; 86%), biphasic or sarcomatoid (3/56; 5%), and not otherwise specified (NOS) or missing (5/56; 9%)] versus ASC+vinorelbine arm [epithelioid (81/98; 83%), biphasic or sarcomatoid (13/98; 13%) and NOS or missing (4/98; 4%)]."
+      }
+    },
+    {
+      "id": "p181-vim-neutropenia",
+      "cohort": "p181-vim-safe",
+      "population": "VIM participants with toxicity data in the per-protocol analysis",
+      "endpoint": "Grade 3 or higher neutropenia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Active symptom control plus oral vinorelbine",
+          "numerator": 12,
+          "denominator": 96
+        },
+        {
+          "group": "Active symptom control alone",
+          "numerator": 0,
+          "denominator": 51
+        }
+      ],
+      "analysisSet": "per-protocol",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "The most commonly reported Grade 3+ adverse events in the ASC+vinorelbine arm versus ASC were neutropenia (12/96; 13% vs 0/51 (0%), dyspnoea (6/96; 6% vs 0/51; 0%) and lower respiratory infection (5/96; 5% vs 3/51; 6%). 5 patients in the ASC arm had no toxicity data reported."
+      }
+    },
+    {
+      "id": "p181-vim-dyspnoea",
+      "cohort": "p181-vim-safe",
+      "population": "VIM participants with toxicity data in the per-protocol analysis",
+      "endpoint": "Grade 3 or higher dyspnoea",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "During treatment",
+      "groups": [
+        {
+          "group": "Active symptom control plus oral vinorelbine",
+          "numerator": 6,
+          "denominator": 96
+        },
+        {
+          "group": "Active symptom control alone",
+          "numerator": 0,
+          "denominator": 51
+        }
+      ],
+      "analysisSet": "per-protocol",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/",
+        "location": "Results",
+        "text": "The most commonly reported Grade 3+ adverse events in the ASC+vinorelbine arm versus ASC were neutropenia (12/96; 13% vs 0/51 (0%), dyspnoea (6/96; 6% vs 0/51; 0%) and lower respiratory infection (5/96; 5% vs 3/51; 6%). 5 patients in the ASC arm had no toxicity data reported."
+      }
+    }
+  ],
+  "42933636": [
+    {
+      "id": "p181-dellphi-os",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tarlatamab",
+      "referenceGroup": "Investigator-choice chemotherapy",
+      "estimate": 0.62,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.51,
+        "upper": 0.76
+      },
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "adjustment": "adjusted",
+      "maturity": {
+        "eventsObserved": 388,
+        "note": "Median follow-up for OS was 23.3 months in the tarlatamab group and 22.8 months in the chemotherapy group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Median follow-up for OS was 23.3 months in the tarlatamab group and 22.8 months in the chemotherapy group. At data cutoff, 388 deaths had occurred including 176 in the tarlatamab and 212 in the chemotherapy group. Median OS with tarlatamab was 13.6 months (95% CI, 11.9–15.8) versus 8.4 months (95% CI, 7.2–10.2) with chemotherapy (stratified hazard ratio [HR], 0.62; 95% CI, 0.51–0.76; Figure 1A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      }
+    },
+    {
+      "id": "sclc-dellphi304-update-os-median",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "n": 254,
+          "median": 13.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 11.9,
+            "upper": 15.8
+          }
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "n": 255,
+          "median": 8.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.2,
+            "upper": 10.2
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "maturity": {
+        "eventsObserved": 388,
+        "note": "Median follow-up for OS was 23.3 months in the tarlatamab group and 22.8 months in the chemotherapy group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Median follow-up for OS was 23.3 months in the tarlatamab group and 22.8 months in the chemotherapy group. At data cutoff, 388 deaths had occurred including 176 in the tarlatamab and 212 in the chemotherapy group. Median OS with tarlatamab was 13.6 months (95% CI, 11.9–15.8) versus 8.4 months (95% CI, 7.2–10.2) with chemotherapy (stratified hazard ratio [HR], 0.62; 95% CI, 0.51–0.76; Figure 1A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      },
+      "supersedes": "sclc-dellphi304-os-median"
+    },
+    {
+      "id": "p181-dellphi-deaths",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Overall survival deaths by data cutoff",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "February 2026 data cutoff",
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "numerator": 176,
+          "denominator": 254
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "numerator": 212,
+          "denominator": 255
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "maturity": {
+        "eventsObserved": 388,
+        "note": "Median follow-up for OS was 23.3 months in the tarlatamab group and 22.8 months in the chemotherapy group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Median follow-up for OS was 23.3 months in the tarlatamab group and 22.8 months in the chemotherapy group. At data cutoff, 388 deaths had occurred including 176 in the tarlatamab and 212 in the chemotherapy group. Median OS with tarlatamab was 13.6 months (95% CI, 11.9–15.8) versus 8.4 months (95% CI, 7.2–10.2) with chemotherapy (stratified hazard ratio [HR], 0.62; 95% CI, 0.51–0.76; Figure 1A)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      }
+    },
+    {
+      "id": "p181-dellphi-pfs",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Tarlatamab",
+      "referenceGroup": "Investigator-choice chemotherapy",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.57,
+        "upper": 0.84
+      },
+      "timeOrigin": "randomization",
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "adjustment": "adjusted",
+      "reader": "local",
+      "maturity": {
+        "note": "Median follow-up for PFS was 22.2 months in the tarlatamab group and 21.9 months in the chemotherapy group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Median follow-up for PFS was 22.2 months in the tarlatamab group and 21.9 months in the chemotherapy group. Median PFS was 4.2 months (95% CI, 3.0–4.4) with tarlatamab and 3.2 months (95% CI, 2.9–4.2) with chemotherapy (stratified HR, 0.69; 95% CI, 0.57–0.84; Figure 1B). Kaplan-Meier estimated PFS rates at 12, and 24 months were 20.6% and 14.2%, respectively, with tarlatamab, compared with 5.9% and 2.3%, with chemotherapy."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      }
+    },
+    {
+      "id": "p181-dellphi-pfs-median",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "unit": "months",
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "median": 4.2,
+          "n": 254,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3,
+            "upper": 4.4
+          }
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "median": 3.2,
+          "n": 255,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.9,
+            "upper": 4.2
+          }
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "reader": "local",
+      "maturity": {
+        "note": "Median follow-up for PFS was 22.2 months in the tarlatamab group and 21.9 months in the chemotherapy group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Median follow-up for PFS was 22.2 months in the tarlatamab group and 21.9 months in the chemotherapy group. Median PFS was 4.2 months (95% CI, 3.0–4.4) with tarlatamab and 3.2 months (95% CI, 2.9–4.2) with chemotherapy (stratified HR, 0.69; 95% CI, 0.57–0.84; Figure 1B). Kaplan-Meier estimated PFS rates at 12, and 24 months were 20.6% and 14.2%, respectively, with tarlatamab, compared with 5.9% and 2.3%, with chemotherapy."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      }
+    },
+    {
+      "id": "p181-dellphi-pfs-landmark",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "percent": 14.2,
+          "n": 254
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "percent": 2.3,
+          "n": 255
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "maturity": {
+        "note": "Median follow-up for PFS was 22.2 months in the tarlatamab group and 21.9 months in the chemotherapy group."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Median follow-up for PFS was 22.2 months in the tarlatamab group and 21.9 months in the chemotherapy group. Median PFS was 4.2 months (95% CI, 3.0–4.4) with tarlatamab and 3.2 months (95% CI, 2.9–4.2) with chemotherapy (stratified HR, 0.69; 95% CI, 0.57–0.84; Figure 1B). Kaplan-Meier estimated PFS rates at 12, and 24 months were 20.6% and 14.2%, respectively, with tarlatamab, compared with 5.9% and 2.3%, with chemotherapy."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      }
+    },
+    {
+      "id": "p181-dellphi-response",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Objective response",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Best response by investigator assessment",
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "numerator": 90,
+          "denominator": 254
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "numerator": 52,
+          "denominator": 255
+        }
+      ],
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "reader": "local",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Investigator-assessed objective response was observed in 90 patients (35.4%) in the tarlatamab group, including 6 confirmed complete responses and 84 partial responses, versus 52 patients (20.4%) with partial responses in the chemotherapy group (Table 1; Figure 1C)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between May 31, 2023, and July 30, 2024, 688 patients were evaluated, of whom 509 eligible patients were randomly assigned to receive either tarlatamab (n = 254) or chemotherapy (n = 255)."
+      }
+    },
+    {
+      "id": "p181-dellphi-subgroups",
+      "cohort": "sclc-dellphi304",
+      "population": "DeLLphi-304 participants with small-cell lung cancer after first-line platinum chemotherapy",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Tarlatamab versus Investigator-choice chemotherapy",
+      "modifier": "Baseline brain metastases",
+      "strata": [
+        "Brain metastases present",
+        "Brain metastases absent"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "analysisSet": "intention-to-treat",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Discussion",
+        "text": "Results of prespecified subgroup analyses were generally consistent with the overall population, including patients with poor prognostic factors such as a chemotherapy-free interval of <90 days or brain metastases."
+      }
+    },
+    {
+      "id": "p181-dellphi-severe",
+      "cohort": "sclc-dellphi304-safety",
+      "population": "DeLLphi-304 patients who received treatment",
+      "endpoint": "Grade 3 or higher treatment-emergent adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "assessment": "Extended safety follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "percent": 59.9
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "percent": 80.7
+        }
+      ],
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Grade ≥3 treatment-emergent adverse events (TEAEs) occurred in 59.9% and 80.7% of patients in tarlatamab and chemotherapy groups, respectively; 27.8% and 62.7% had treatment-related AEs (TRAEs; Table S2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "As of the data cutoff date (February 18, 2026), median duration of tarlatamab exposure (range) was 18.2 weeks (0.1–129.0) and 10.9 weeks (0.1–118.0) with chemotherapy."
+      }
+    },
+    {
+      "id": "p181-dellphi-taste",
+      "cohort": "sclc-dellphi304-safety",
+      "population": "DeLLphi-304 patients who received treatment",
+      "endpoint": "Treatment-related dysgeusia",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "observed-proportion",
+      "assessment": "Extended safety follow-up",
+      "groups": [
+        {
+          "group": "Tarlatamab",
+          "numerator": 60,
+          "denominator": 252
+        },
+        {
+          "group": "Investigator-choice chemotherapy",
+          "numerator": 3,
+          "denominator": 244
+        }
+      ],
+      "analysisSet": "safety",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13718749/",
+        "location": "Results",
+        "text": "Treatment-related dysgeusia occurred more frequently with tarlatamab (23.8%; 60/252) than with chemotherapy (1.2%; 3/244); all events were grade 1–2 (Table S4)."
+      }
+    }
+  ]
+}

@@ -288,6 +288,12 @@ import supplementPool159 from "./paper-results-fulltext-pool159-pre2018-rcts-202
 import supplementPool164 from "./paper-results-fulltext-pool164-gu-mel-hnscc-2026-12.json"; batches.push(supplementPool164);
 import supplementPool163 from "./paper-results-fulltext-pool163-breast-2026-12.json"; batches.push(supplementPool163);
 import supplementPool170 from "./paper-results-fulltext-pool170-cns-rare-2026-12.json"; batches.push(supplementPool170);
+import { pool177Results } from "./reasoning/ingestion-backfill-pool177-cns-rare-2026-12"; batches.push(pool177Results());
+import supplementPool183 from "./paper-results-fulltext-pool183-gu-2026-12.json"; batches.push(supplementPool183);
+import supplementPool184 from "./paper-results-fulltext-pool184-breast-heme-2026-12.json"; batches.push(supplementPool184);
+import supplementPool186 from "./paper-results-fulltext-pool186-pre2020-2026-12.json"; batches.push(supplementPool186);
+import pool187 from "./paper-results-fulltext-pool187-floor-2026-12.json";
+batches.push(pool187);
 // Every pool registered in reasoning/ingestion-pools.ts, in its order. Add a pool there, not here.
 import { ingestionPools } from "./reasoning/ingestion-pools"; for (const pool of ingestionPools) batches.push(pool.results);
 const byPmid: Record<string, unknown[]> = {};
@@ -338,6 +344,42 @@ for (const [pmid, results] of Object.entries(wave9hBackfill)) {
 }
 
 bindLegacyResults(byPmid);
+import pool179 from "./paper-results-fulltext-pool179-floor-2026-12.json";
+import { registerPool179 } from "./reasoning/ingestion-backfill-pool179-floor-2026-12";
+registerPool179(byPmid, pool179);
+// Retain the printed intervals and the differences between Figure 3 and the
+// prose. ENZAMET defines deterioration-free survival from random assignment.
+for (const [domain, key] of [
+  ["physical functioning", "physical"], ["overall health and quality of life", "overall"],
+  ["cognitive functioning", "cognitive"], ["fatigue", "fatigue"],
+] as const) {
+  const rows = byPmid["34928708"];
+  const i = rows.findIndex(r => (r as { endpoint?: string }).endpoint === "Deterioration-free survival, " + domain);
+  const row = PaperResultSchema.parse(rows[i]);
+  if (row.kind !== "landmark-rate" || row.id || !row.source.location?.startsWith("Figure 3")) {
+    throw new Error("Check ENZAMET Figure 3, " + domain);
+  }
+  // This is a composite patient-reported outcome. The safety classifier
+  // mistakes "discontinuation" alone for a toxicity endpoint. Keep the full
+  // Methods wording in context, including the threshold for later recovery.
+  rows[i] = {
+    ...row, id: "p187-enza-" + key, cohort: "enzamet-itt", timeOrigin: "randomization",
+    endpointDefinition: "Time from randomisation to a fall of at least 10 points from baseline without later improvement of at least 10 points over baseline, clinical progression, stopping study treatment or death from any cause, whichever came first.",
+    context: {
+      location: "Statistical Considerations",
+      text: "It was defined as the time from random assignment until the earliest of the following events: a 10-point or greater deterioration from baseline in the pertinent aspect of HRQL (without a subsequent 10-point or greater improvement compared with baseline), clinical progression, treatment discontinuation, or death from any cause.",
+    },
+  };
+}
+// NCT01772004, dose expansion secondary outcomes. Both survival clocks
+// start at first administration. Keep the existing results and their claims.
+for (const id of ["acc-avel-mpfs", "acc-avel-mos", "acc-avel-os-year"]) {
+  const rows = byPmid["30348224"];
+  const i = rows.findIndex(r => (r as { id?: string }).id === id);
+  const row = PaperResultSchema.parse(rows[i]);
+  if (!("timeOrigin" in row) || row.timeOrigin !== "not-stated") throw new Error("Check JAVELIN clock for " + id);
+  rows[i] = { ...row, timeOrigin: "start-of-treatment" };
+}
 import { appendPool77Results } from "./reasoning/ingestion-backfill-pool77-thoracic-gynae-2026-12"; appendPool77Results(byPmid);
 import { appendPool78Results } from "./reasoning/ingestion-backfill-pool78-gu-mel-2026-12"; appendPool78Results(byPmid);
 import { supplementPool82 } from "./reasoning/ingestion-backfill-pool82-gi-2026-12"; supplementPool82(byPmid);
@@ -356,6 +398,13 @@ import { supplementPool145 } from "./reasoning/ingestion-backfill-pool145-thorac
 import { supplementPool151 } from "./reasoning/ingestion-backfill-pool151-cns-rare-2026-12"; supplementPool151(byPmid);
 import { supplementPool144 } from "./reasoning/ingestion-backfill-pool144-gu-mel-hnscc-2026-12"; supplementPool144(byPmid);
 import { supplementPool148 } from "./reasoning/ingestion-backfill-pool148-gi-2026-12"; supplementPool148(byPmid);
+import { supplementPool180 } from "./reasoning/ingestion-backfill-pool180-floor-2026-12"; supplementPool180(byPmid);
+import pool181 from "./paper-results-fulltext-pool181-thoracic-2026-12.json";
+import { registerPool181 } from "./reasoning/ingestion-backfill-pool181-thoracic-2026-12";
+registerPool181(byPmid, pool181);
+import pool185 from "./paper-results-fulltext-pool185-gi-mel-hnscc-2026-12.json";
+import { registerPool185 } from "./reasoning/ingestion-backfill-pool185-gi-mel-hnscc-2026-12";
+registerPool185(byPmid, pool185);
 // Pool 147 supplies earlier estimates of these same contrasts. Keep the later
 // reports as the current readings and preserve the existing SOFT follow-up chain.
 for (const [pmid, later, earlier] of [
@@ -413,6 +462,118 @@ for (const { pmid, pmcid, doi, nct, ...report } of [
       { label: "PubMed Central", url: `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/` },
       { label: "ClinicalTrials.gov", url: `https://clinicaltrials.gov/study/${nct}` },
     ],
+  });
+}
+
+// VIM has a PubMed registration but no separate trial page in the corpus.
+if (!keyPapers.some(p => p.pmid === "35706488")) {
+  keyPapers.push({
+    id: "paper-vim-fennell-eclinm-2022", kind: "paper", asOf: "2026-12-12",
+    name: "VIM: Oral vinorelbine with active symptom control for relapsed pleural mesothelioma",
+    authors: "Fennell DA, Porter C, Lester J, et al.", journal: "EClinicalMedicine", year: 2022,
+    pmid: "35706488", doi: "10.1016/j.eclinm.2022.101432", paperType: "rct", studyRole: "primary-report",
+    pubmedIndex: {
+      pmid: "35706488", pmcid: "PMC9124711", doi: "10.1016/j.eclinm.2022.101432",
+      registrations: ["NCT02139904"], publicationTypes: ["Journal Article"],
+    },
+    cancers: ["pleural-mesothelioma"], drugs: ["vinorelbine"], participants: 154,
+    tldr: "Adding oral vinorelbine to symptom care delayed worsening of mesothelioma after platinum chemotherapy. The trial did not show that people lived longer.",
+    summary: "This open-label phase 2 trial randomly assigned 98 people to oral vinorelbine with active symptom control and 56 to symptom control alone. The main outcome was time until the cancer grew or the person died.",
+    findings: [
+      "Median progression-free survival was 4.2 months with vinorelbine and 2.8 months with symptom control alone.",
+      "Median overall survival was 9.3 and 9.1 months, respectively.",
+      "Severe neutropenia affected 12 of 96 people assessed on vinorelbine and none of 51 assessed on symptom control alone.",
+    ],
+    whatItMeans: "A delay in progression came with a risk of a severe fall in infection-fighting white blood cells.",
+    caveats: ["The investigators knew the treatment assignments. This phase 2 screening trial used a one-sided 80% confidence bound."],
+    links: [
+      { label: "EClinicalMedicine", url: "https://doi.org/10.1016/j.eclinm.2022.101432" },
+      { label: "PubMed", url: "https://pubmed.ncbi.nlm.nih.gov/35706488/" },
+      { label: "PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9124711/" },
+      { label: "ClinicalTrials.gov", url: "https://clinicaltrials.gov/study/NCT02139904" },
+    ],
+  });
+}
+import pool182 from "./paper-results-fulltext-pool182-gynae-rare-2026-12.json";
+import { registerPool182 } from "./reasoning/ingestion-backfill-pool182-gynae-rare-2026-12";
+registerPool182(byPmid, keyPapers, pool182);
+
+// Pool 183 adds three first readings. Register their primary sources alongside
+// the batch so each PMID resolves to a paper and each cohort to its own trial.
+import { trials } from "./trials";
+const guSources = [
+  {
+    pmid: "25001888", pmcid: "PMC4410298", doi: "10.1016/j.eururo.2014.06.034",
+    id: "paper-mrc-te23-huddart-eur-urol-2015", trial: "mrc-te23",
+    name: "MRC TE23: intensive induction chemotherapy versus standard BEP for poor-prognosis germ cell tumours",
+    journal: "European Urology", journals: ["european-urology"], year: 2015,
+    authors: "Huddart RA, Gabe R, Cafferty FH, et al.", participants: 89,
+    cancers: ["non-seminoma"], drugs: ["carboplatin", "bleomycin", "vincristine", "cisplatin", "etoposide"],
+    registration: { registry: "ISRCTN", id: "ISRCTN53643604" },
+    publicationTypes: ["Clinical Trial, Phase II", "Comparative Study", "Research Support, Non-U.S. Gov't", "Multicenter Study", "Randomized Controlled Trial", "Journal Article"],
+    tldr: "The intensive regimen met the response target but caused more severe blood problems.",
+    summary: "This randomised phase 2 trial compared intensive induction followed by modified BEP with standard BEP. It included testicular and extragonadal tumours. The main test asked whether the intensive regimen cleared a prespecified response threshold.",
+    findings: ["A favourable response occurred in 74.4% with CBOP/BEP and 60.9% with BEP."],
+    whatItMeans: "The results supported further study. Whether the intensive regimen helps people live longer remained uncertain.",
+    caveats: ["The trial was too small for a definitive survival comparison. The estimates combine several primary sites."],
+  },
+  {
+    pmid: "35013615", pmcid: "PMC9406237", doi: "10.1038/s41591-021-01600-6",
+    id: "paper-imbassador250-powles-nat-med-2022", trial: "imbassador250",
+    name: "IMbassador250: atezolizumab with enzalutamide versus enzalutamide alone in metastatic castration-resistant prostate cancer",
+    journal: "Nature Medicine", journals: ["nature-medicine"], year: 2022,
+    authors: "Powles T, Yuen KC, Gillessen S, et al.", participants: 759,
+    cancers: ["prostate"], drugs: ["atezolizumab", "enzalutamide"],
+    registration: { registry: "ClinicalTrials.gov", id: "NCT03016312" },
+    publicationTypes: ["Clinical Trial, Phase III", "Research Support, Non-U.S. Gov't", "Randomized Controlled Trial", "Journal Article"],
+    tldr: "Adding atezolizumab to enzalutamide did not show a survival benefit.",
+    summary: "This open-label phase 3 trial enrolled men whose prostate cancer had progressed after treatment to block androgen production. The monitoring committee recommended stopping early because a survival benefit was unlikely.",
+    findings: ["The hazard ratio for death was 1.12 with atezolizumab plus enzalutamide versus enzalutamide alone."],
+    whatItMeans: "The trial left open whether any small subgroup might benefit from adding immunotherapy.",
+    caveats: ["The biomarker analyses were exploratory and some subgroups were small."],
+  },
+  {
+    pmid: "39214051", pmcid: "PMC11402049", doi: "10.1016/j.esmoop.2024.103690",
+    id: "paper-inducomain-rodriguez-vida-esmo-open-2024", trial: "inducomain",
+    name: "INDUCOMAIN: avelumab before, during and after chemotherapy for metastatic urothelial carcinoma",
+    journal: "ESMO Open", journals: ["esmo-open"], year: 2024,
+    authors: "Rodriguez-Vida A, Valderrama BP, Castellano D, et al.", participants: 85,
+    cancers: ["urothelial"], drugs: ["avelumab", "carboplatin", "gemcitabine"],
+    registration: { registry: "ClinicalTrials.gov", id: "NCT03390595" },
+    publicationTypes: ["Clinical Trial, Phase II", "Multicenter Study", "Randomized Controlled Trial", "Journal Article"],
+    tldr: "Starting avelumab before chemotherapy did not significantly improve the response rate.",
+    summary: "This randomised phase 2 trial compared an avelumab sequence with carboplatin and gemcitabine alone in people who could not receive cisplatin. The experimental group started avelumab alone and continued it during and after chemotherapy.",
+    findings: ["The response rate was 59.5% with the avelumab sequence and 53.5% with chemotherapy alone."],
+    whatItMeans: "This trial cannot tell us the effect of starting avelumab only after chemotherapy has controlled the cancer.",
+    caveats: ["Some patients progressed or died during induction before chemotherapy could start."],
+  },
+];
+
+for (const { trial, registration, publicationTypes, pmid, pmcid, doi, ...paper } of guSources) {
+  const links = [
+    { label: paper.journal, url: `https://doi.org/${doi}` },
+    { label: "PubMed", url: `https://pubmed.ncbi.nlm.nih.gov/${pmid}/` },
+    { label: "PubMed Central", url: `https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/` },
+  ];
+  const nct = registration.registry === "ClinicalTrials.gov" ? registration.id : undefined;
+  if (nct) links.push({ label: "ClinicalTrials.gov", url: `https://clinicaltrials.gov/study/${nct}` });
+  const common = { asOf: "2026-12-12", links, registrations: [registration] };
+  keyPapers.push({
+    ...paper, ...common, kind: "paper", paperType: "rct", studyRole: "primary-report", pmid, doi, trials: [trial],
+    pubmedIndex: { pmid, pmcid, doi, publicationTypes, registrations: nct ? [nct] : [] },
+    ...(trial === "imbassador250" && { analysisTiming: { arms: [
+      { name: "Atezolizumab plus enzalutamide", medianFollowUpMonths: 15.2, spread: { type: "confidence-interval" as const, lower: 14, upper: 17 } },
+      { name: "Enzalutamide", medianFollowUpMonths: 16.6, spread: { type: "confidence-interval" as const, lower: 14.7, upper: 18.4 } },
+    ] } }),
+  });
+  // IMbassador250 already has a trial record in the prostate treatment spike.
+  if (trial === "imbassador250") continue;
+  trials.push({
+    ...common, kind: "trial", id: trial, name: trial === "mrc-te23" ? "MRC TE23" : "INDUCOMAIN",
+    phase: "2", yearReported: paper.year, nct, keyPapers: [paper.id], cancers: paper.cancers, drugs: paper.drugs,
+    setting: trial === "mrc-te23" ? "First-line treatment for poor-prognosis extracranial germ cell tumours"
+      : "First-line treatment for metastatic urothelial carcinoma in people ineligible for cisplatin",
+    tldr: paper.tldr, summary: paper.summary, result: paper.findings[0],
   });
 }
 

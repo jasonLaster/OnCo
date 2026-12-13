@@ -20,12 +20,18 @@ const lowMagnesium = { magnesiumMmolL: 0.4 };
 const highGlucose = { glucoseMgDl: 251 };
 const melena = { recentMelena: "present" };
 const hypertension = { hypertension: "uncontrolled" };
+const fastingGlucose = { fastingGlucoseMgDl: 161 };
+const lowPlatelets = { platelets: 49_000 };
+const proteinuria = { urineProteinG24h: 3 };
+const fever = { temperatureF: 100.4 };
 const allRisks = {
   ...cmt, ...obstruction, ...surgery, ...bleeding, ...effusion, ...uti, ...steroids, ...catheter, ...infarction,
   ...lowPotassium, ...lowMagnesium, ...highGlucose, ...melena, ...hypertension,
+  ...fastingGlucose, ...lowPlatelets, ...proteinuria, ...fever,
 };
 const allDrugs = ["vincristine", "ifosfamide", "bevacizumab", "methotrexate",
-  "bcg-intravesical", "cyclophosphamide", "doxorubicin", "nilotinib", "ribociclib", "enfortumab-vedotin", "cabozantinib", "lenvatinib"];
+  "bcg-intravesical", "cyclophosphamide", "doxorubicin", "nilotinib", "ribociclib", "enfortumab-vedotin", "cabozantinib", "lenvatinib",
+  "capivasertib", "ponatinib", "sunitinib", "dabrafenib", "trametinib"];
 const bev = (atoms: AtomicValues) => labelSpecificSafetyAlerts("mcrc-doublet-bev", ["bevacizumab"], atoms);
 
 // Use the actual expanded options on both sides, including optional trial backbones.
@@ -73,6 +79,12 @@ describe("label-specific safety on expanded regimens", () => {
       severity: "hold", reason: /hold.*recent melena/i, source: "3850cce2-6137-42e5-a792-d318c4a4b3b5" },
     { id: "opt-rcc-1l-lenvatinib-pembrolizumab", atoms: hypertension, control: { hypertension: "controlled" }, drug: "lenvatinib",
       severity: "hold", reason: /defer starting.*blood pressure.*controlled/i, source: "f4bedd21-efde-44c6-9d9c-b48b78d7ed1e" },
+    { id: "mhrpos-capivasertib-after-ribociclib", atoms: fastingGlucose, control: { fastingGlucoseMgDl: 160 }, drug: "capivasertib",
+      severity: "hold", reason: /hold.*fasting glucose.*160 mg\/dL or below/i, source: "d698c106-2322-401e-b738-cbd83c843ecf" },
+    { id: "cml-ponatinib-t315i", atoms: lowPlatelets, control: { platelets: 50_000 }, drug: "ponatinib",
+      severity: "hold", reason: /interrupt.*platelets below 50,000.*restart.*75,000.*neutrophil.*1,500/i, source: "16d804b6-4957-43ee-b18c-3b36ec37c5ac" },
+    { id: "gist-sunitinib", atoms: proteinuria, control: { urineProteinG24h: 2.99 }, drug: "sunitinib",
+      severity: "hold", reason: /withhold.*urine protein.*3 g.*24 hours/i, source: "43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c" },
   ])("$id responds to $atoms and stays silent on its control", ({ id, atoms, control, drug, severity, reason, source }) => {
     expect(evaluate(id, control)).toEqual([]);
     expect(evaluate(id, {})).toEqual([]);
@@ -167,6 +179,35 @@ describe("enfortumab vedotin glucose boundary", () => {
   });
 });
 
+describe("measured label holds", () => {
+  it("requires a fasting measurement for capivasertib and preserves fractional readings", () => {
+    const id = "mhrpos-capivasertib-after-ribociclib";
+    expect(evaluate(id, highGlucose)).toEqual([]);
+    expect(evaluate(id, { fastingGlucoseMgDl: " 160.01 " })).toHaveLength(1);
+    expect(evaluate("uro-ev-pembrolizumab", { fastingGlucoseMgDl: 251 })).toEqual([]);
+  });
+
+  it("uses the ponatinib interruption threshold only for a measured platelet count", () => {
+    for (const platelets of [0, "49999"]) expect(evaluate("cml-ponatinib-t315i", { platelets })).toHaveLength(1);
+    for (const platelets of ["50000", 74_999, "below-50000", -1, " ", NaN]) {
+      expect(evaluate("cml-ponatinib-t315i", { platelets })).toEqual([]);
+    }
+  });
+
+  it("holds both drugs in one fever alert at 100.4°F", () => {
+    const id = "opt-mel-first-braf-mek";
+    expect(evaluate(id, {})).toEqual([]);
+    expect(evaluate(id, { temperatureF: 100.3 })).toEqual([]);
+    expect(evaluate(id, fever)).toMatchObject([{
+      severity: "hold", drugs: ["dabrafenib", "trametinib"], dimension: "temperatureF", values: ["100.4"],
+      detail: expect.stringMatching(/temperature.*100\.4°F.*trametinib.*dabrafenib.*hold both/i),
+      basis: expect.stringContaining("DailyMed setid 0002ad27-779d-42ab-83b5-bc65453412a1"),
+    }]);
+    expect(labelSpecificSafetyAlerts(id, [["dabrafenib", "trametinib"], ["nivolumab"]], fever))
+      .toMatchObject([{ severity: "warning", drugs: ["dabrafenib", "trametinib"] }]);
+  });
+});
+
 describe("Avastin boundaries", () => {
   it.each([0, 10, 27, 27.99, " 27 "])("holds at day %s even if healed", daysSinceMajorSurgery => {
     expect(bev({ daysSinceMajorSurgery, woundHealing: "healed" })).toMatchObject([{ severity: "hold", dimension: "daysSinceMajorSurgery" }]);
@@ -226,7 +267,7 @@ describe("label rule contract", () => {
     const json = JSON.stringify(LABEL_SPECIFIC_SAFETY_RULES);
     const rules: LabelSpecificSafetyRule[] = JSON.parse(json);
     expect(rules).toEqual(LABEL_SPECIFIC_SAFETY_RULES);
-    expect(rules).toHaveLength(17);
+    expect(rules).toHaveLength(21);
     expect(new Set(rules.map(r => r.gate)).size).toBe(rules.length);
     const slice = rules.filter(r => r.drugs.some(d => d === "bevacizumab"));
     expect(labelSpecificSafetyAlerts("mcrc-doublet-bev", allDrugs, allRisks, {}, slice)).toEqual(bev(allRisks));

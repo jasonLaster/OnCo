@@ -2,6 +2,7 @@ import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COM
 import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
 import { ddiWarnings, STATED_CYP3A4_LITE, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
 import { evaluateEligibilityLite, unreadDimensionsLite, withoutIndeterminateLite } from "@/lib/reasoning/eligibility";
+import type { Situation } from "@/lib/reasoning/situation";
 
 /**
  * PATIENT-SAFETY FACTS ON THE /reasoning/ PROFILE FILTER, FOR THE BROWSER.
@@ -515,6 +516,23 @@ function numLite(atoms: SafetyAtomsLite | undefined, key: string): number | unde
   return Number.isFinite(n) ? n : undefined;
 }
 
+/** Project adverse measurements onto the existing drug gates only. A reassuring atom cannot erase a stated risk.
+ * Active ILD needs a review even for drugs that would only warn on a history of ILD. */
+export function measuredSafetyFacts(atoms: SafetyAtomsLite) {
+  const facts: Pick<Situation, "baselineNeuropathy" | "cardiacFunction" | "priorIld" | "anticoagulation" | "bleedingRisk"> = {};
+  const text = (v: number | string | undefined) => typeof v === "string" ? v.trim().toLowerCase() : undefined;
+  const lvef = numLite(atoms, "lvefPercent");
+  const ild = text(atoms.interstitialLungDisease);
+  if ((numLite(atoms, "neuropathyGrade") ?? 0) >= 2) facts.baselineNeuropathy = ["grade-2-or-higher"];
+  if (lvef !== undefined && lvef < 50) facts.cardiacFunction = ["lvef-reduced"];
+  if (ild === "history" || ild === "active") facts.priorIld = ["history-of-ild"];
+  if (text(atoms.anticoagulation) === "therapeutic") facts.anticoagulation = ["therapeutic"];
+  if (text(atoms.bleedingRisk) === "high") facts.bleedingRisk = ["high"];
+  return { facts, activeIld: ild === "active", lvef };
+}
+
+export const ACTIVE_ILD_BASIS = "These drugs can cause interstitial pneumonitis. With active interstitial lung disease, treatment needs a pulmonary review before starting.";
+
 /**
  * patient-safety.ts `measuredDrugFindings` (its QTc findings) and `platinumFreeIntervalFinding`, as
  * `contraindicationAlertsFor` raises them: a measured QTc against each drug's starting limit, or one outside the
@@ -804,7 +822,8 @@ export function safetyAlertsLite(
   atoms?: SafetyAtomsLite,
 ): SafetyAlertLite[] {
   const allBranches = options.map((o) => o.branches as unknown as Lite[]);
-  const measuredNeuropathy = (numLite(atoms, "neuropathyGrade") ?? 0) >= 2;
+  const measured = atoms && measuredSafetyFacts(atoms);
+  const safetyPatient: Patient = measured ? { ...patient, ...measured.facts } : patient;
   const out: SafetyAlertLite[] = [];
   // Keep the profile toggles separate from gates that screen externally supplied facts.
   const setting = { cancer: patient.cancer ?? situation.cancer, parents };
@@ -814,7 +833,7 @@ export function safetyAlertsLite(
     ...FITNESS_GATES,
   ];
   const active = expandedGates.filter(gate => {
-    const values = patient[gate.dimension];
+    const values = safetyPatient[gate.dimension];
     return Array.isArray(values) && values.some(v => gate.when.includes(v)) && !values.some(v => gate.unless?.includes(v));
   });
   const pregnant = Array.isArray(patient.pregnancyStatus) && patient.pregnancyStatus.length > 0 && patient.pregnancyStatus.every(v => v === "pregnant");
@@ -843,7 +862,7 @@ export function safetyAlertsLite(
       // As in the engine, the first screen gate of an id to match an option speaks for the id.
       if (SCREEN_GATE_SET.has(gate) && screened.has(gate.id)) continue;
       const reading = atoms && organScreenLite.clearance(gate.id, atoms.creatinineClearanceMlMin);
-      const values = gate.id === "neuropathy" && measuredNeuropathy ? ["grade-2-or-higher"] : reading?.values ?? patient[gate.dimension];
+      const values = reading?.values ?? safetyPatient[gate.dimension];
       if (!Array.isArray(values) || !values.length || (!reading && !values.every((v) => gate.when.includes(v)))) continue;
       if (readsDimension([branches], undefined, gate.dimension, patient.cancer, parents, String(values[0]))) continue;
       const stated = values.map(String);
@@ -851,13 +870,16 @@ export function safetyAlertsLite(
         const read = gate.systemicOnly ? regimen.filter(d => !topicalDrugs(o).includes(d)) : regimen;
         return read.length ? gate.match(read, stated, o.intervention, reading?.n, topicalDrugs(o)) : undefined;
       };
-      const m = match(drugs) ?? backboneMatchLite(o, match);
+      const own = match(drugs);
+      const m = own ?? backboneMatchLite(o, match);
       if (!m) continue;
       if (gate.kind === "unverified-fitness") fitness.add(gate.dimension);
       if (SCREEN_GATE_SET.has(gate)) screened.add(gate.id);
       const deferred = readsDimension(allBranches, situation, gate.dimension, patient.cancer, parents, String(values[0]));
-      const basis = gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis;
-      out.push({ option: o.id, gate: gate.id, severity: deferred ? "warning" : m.severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis });
+      const activeIld = gate.dimension === "priorIld" && measured?.activeIld;
+      const basis = activeIld ? ACTIVE_ILD_BASIS : gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis;
+      const severity = deferred ? "warning" : activeIld && own ? "hold" : m.severity;
+      out.push({ option: o.id, gate: gate.id, severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis });
     }
     if (organScreenLite.hasInputs(patient, atoms))
       out.push(...organScreenLite.alerts(o.id, safetyRegimensLite(o), patient, atoms, out));
@@ -875,7 +897,7 @@ export function safetyAlertsLite(
         dimension: "pregnancyStatus", drugs: fields, deferredToModel: false, basis: RADIOTHERAPY_PREGNANCY_BASIS_LITE,
       });
     }
-    out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], patient, undefined, atoms?.pgpComedication));
+    out.push(...ddiWarnings(o.id, o.coAdministered?.length ? safetyRegimensLite(o) : [drugs], safetyPatient, undefined, atoms?.pgpComedication));
     if (atoms) out.push(...measuredAlertsLite(o, patient, atoms));
   }
   return out;

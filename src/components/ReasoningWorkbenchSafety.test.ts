@@ -542,6 +542,8 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
     { priorDoxorubicinMgM2: 450 }, { priorEpirubicinMgM2: 900 }, { priorLiposomalDoxorubicinMgM2: 450 }, { priorCisplatinMgM2: 300 },
     { qtcMs: 485 }, { platinumFreeMonths: 5 },
     { neuropathyGrade: 2 }, { priorMediastinalRadiotherapyGy: 20 }, { pgpComedication: "strong-inducer" }, { pgpComedication: "strong-inhibitor" },
+    { lvefPercent: 40 }, { interstitialLungDisease: "active" }, { interstitialLungDisease: "history" },
+    { anticoagulation: "therapeutic" }, { bleedingRisk: "high" },
   ];
 
   it("copies the hepatitis B lists and the assay dimensions word for word", () => {
@@ -606,6 +608,23 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
       expect(result.browser).toEqual(result.server);
     }
     expect(both(option, { baselineNeuropathy: ["none-or-grade-1"] }, { neuropathyGrade: 1 }).browser).not.toContain("neuropathy/warning/cabazitaxel");
+  });
+
+  it("keeps measured holds distinct from warnings and counts a risk stated twice only once", () => {
+    const cases = [
+      ["tet-cap", { cardiacFunction: ["lvef-reduced"] }, { lvefPercent: "40" }, "cardiac-lvef/hold/doxorubicin"],
+      ["tet-pembrolizumab", { priorIld: ["history-of-ild"] }, { interstitialLungDisease: "history" }, "ild-checkpoint/warning/pembrolizumab"],
+      ["tet-pembrolizumab", { priorIld: ["history-of-ild"] }, { interstitialLungDisease: " ACTIVE " }, "ild-checkpoint/hold/pembrolizumab"],
+      ["tet-everolimus-t", { priorIld: ["history-of-ild"] }, { interstitialLungDisease: "active" }, "ild-labelled/hold/everolimus"],
+      ["pcnsl-ibrutinib", { anticoagulation: ["therapeutic"] }, { anticoagulation: "therapeutic" }, "bleeding-anticoagulation/warning/ibrutinib"],
+      ["tet-lenvatinib", { bleedingRisk: ["high"] }, { bleedingRisk: "high" }, "bleeding-high-risk/warning/lenvatinib"],
+    ] as const;
+    for (const [id, facts, atoms, expected] of cases) {
+      for (const result of [both(id, {}, atoms), both(id, facts, atoms)]) {
+        expect(result.server.filter(s => s.startsWith(expected.split("/")[0] + "/")), id).toEqual([expected]);
+        expect(result.browser, id).toEqual(result.server);
+      }
+    }
   });
 
   it("warns for mediastinal irradiation with or without an independent cumulative hold", () => {

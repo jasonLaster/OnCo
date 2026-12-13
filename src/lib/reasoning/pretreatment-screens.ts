@@ -2,7 +2,7 @@ import { agents } from "@/data/interactions";
 import type { DecisionOption } from "./decision";
 import {
   ANTHRACYCLINES, ANTI_CD20, ANTI_CD38, BTK_INHIBITORS, CAR_T, CD20_BISPECIFICS, FLUOROPYRIMIDINES, HER2_DIRECTED, LVEF_LABELLED, QT_START_THRESHOLD,
-  SAFETY_GATES, implausibleQtcMs, measuredQtcMs, optionDrugs, optionReads, safetyFactValue, topicalDrugs,
+  SAFETY_GATES, implausibleQtcMs, measuredQtcMs, optionDrugs, optionReads, safetyFactValue, safetyRegimens, topicalDrugs,
 } from "./patient-safety";
 import { cancerRelation, type AtomicValues, type Dimension, type Situation } from "./situation";
 
@@ -43,6 +43,8 @@ export type ScreenRule = {
   sources: readonly string[];
   /** Read from a systemic label: not asked for a drug the option applies to the skin. */
   systemicOnly?: boolean;
+  /** Ask conditionally when only a trial-allowed chemotherapy combination contains the drug. */
+  includeBackbones?: boolean;
 } & (
   | { dimension: Dimension | UnstatedTest }
   | { dimension: Precaution; precaution: (patient: Situation, parents?: ReadonlyMap<string, string>) => string }
@@ -101,8 +103,8 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
   },
   {
     // Methotrexate's renal function before the first dose (December 2026); a measured clearance settles it.
-    dimension: "renalFunction", test: "creatinine clearance (Cockcroft-Gault) and serum creatinine", drugs: ["methotrexate"],
-    basis: "The methotrexate injection label asks for renal function before treatment: \"Monitor serum creatinine, electrolytes, at baseline and at least daily during therapy\" (2.2). It says \"Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault]\" (8.6) and \"Methotrexate can cause renal toxicity including irreversible acute renal failure.\" (5.6) (DailyMed, read 2026-12-12).",
+    dimension: "renalFunction", test: "creatinine clearance (Cockcroft-Gault) and serum creatinine", drugs: ["methotrexate"], includeBackbones: true,
+    basis: "The methotrexate injection label calls for monitoring renal function (5.6). For high-dose regimens it specifies \"Monitor serum creatinine, electrolytes, at baseline and at least daily during therapy\" (2.2). It says \"Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault]\" (8.6) and \"Methotrexate can cause renal toxicity including irreversible acute renal failure.\" (5.6) (DailyMed, read 2026-12-12).",
     sources: [dailymed("a63364d5-4dfa-49d7-8a5e-c8959ae1d37a")],
   },
   {
@@ -135,11 +137,10 @@ export const PRETREATMENT_SCREENS: readonly ScreenRule[] = [
   },
 ];
 
-/** A measured creatinine clearance in mL/min, which answers the renal screen whatever band is stated. */
-function measuredClearance(atoms: AtomicValues | undefined): number | undefined {
-  const v = atoms?.creatinineClearanceMlMin;
+/** Missing, blank or out-of-range measurements cannot settle a screen. */
+function measured(v: number | string | undefined, max = Infinity): boolean {
   const n = typeof v === "number" ? v : typeof v === "string" && v.trim() !== "" ? Number(v) : NaN;
-  return Number.isFinite(n) && n >= 0 ? n : undefined;
+  return Number.isFinite(n) && n >= 0 && n <= max;
 }
 
 /**
@@ -158,12 +159,13 @@ function settled(dimension: Dimension, values: readonly string[], drugs: readonl
  */
 export function requiredScreensFor(o: DecisionOption, patient: Situation, cancerParents?: ReadonlyMap<string, string>, atoms?: AtomicValues): RequiredScreen[] {
   const drugs = optionDrugs(o);
-  if (!drugs.length) return [];
+  if (!drugs.length && !o.coAdministered?.length) return [];
   const topical = topicalDrugs(o);
   const out: RequiredScreen[] = [];
   let reads: Set<Dimension> | undefined;
   for (const rule of PRETREATMENT_SCREENS) {
-    const found = drugs.filter(d => rule.drugs.includes(d) && !(rule.systemicOnly && topical.includes(d)));
+    const eligible = rule.includeBackbones && o.coAdministered?.length ? [...new Set(safetyRegimens(o).flat())] : drugs;
+    const found = eligible.filter(d => rule.drugs.includes(d) && !(rule.systemicOnly && topical.includes(d)));
     if (!found.length) continue;
     const screen = { option: o.id, dimension: rule.dimension, test: rule.test, drugs: found, basis: rule.basis, sources: rule.sources };
     if ("precaution" in rule) {
@@ -172,19 +174,23 @@ export function requiredScreensFor(o: DecisionOption, patient: Situation, cancer
     }
     const dimension = rule.dimension;
     if (dimension === "baselineQtc" && measuredQtcMs(atoms) !== undefined) continue;
-    if (dimension === "renalFunction" && measuredClearance(atoms) !== undefined) continue;
+    if (dimension === "renalFunction" && measured(atoms?.creatinineClearanceMlMin)) continue;
+    if (dimension === "cardiacFunction" && measured(atoms?.lvefPercent, 100)) continue;
     const unstated = dimension === "thiamineLevel";
     const stated = unstated ? undefined : patient[dimension] as readonly string[] | undefined;
     if (!unstated && stated?.length && settled(dimension, stated, found, patient, topical)) continue;
     reads ??= optionReads(o, cancerParents);
     if (!unstated && reads.has(dimension)) continue;
+    const exposure = found.every(d => drugs.includes(d))
+      ? `${o.label} gives ${found.join(", ")}; `
+      : `If the chosen regimen includes ${found.join(" or ")}, `;
     out.push({
       ...screen,
       detail: stated?.length
-        ? `${o.label} gives ${found.join(", ")}; ${rule.test} is stated only as ${stated.map(v => safetyFactValue(dimension as Dimension, v)).join(" or ")}, which is not a result. Test before the first dose.`
+        ? `${exposure}${rule.test} is stated only as ${stated.map(v => safetyFactValue(dimension as Dimension, v)).join(" or ")}, which is not a result. Test before the first dose.`
         : dimension === "baselineQtc" && implausibleQtcMs(atoms) !== undefined
           ? `${o.label} gives ${found.join(", ")}; the QTc given (${implausibleQtcMs(atoms)}) is outside the range a QTc in milliseconds can take, so ${rule.test} is not known. Check the ECG before the first dose.`
-          : `${o.label} gives ${found.join(", ")}; ${rule.test} is not ${unstated ? "recorded" : "stated"}. Test before the first dose.`,
+          : `${exposure}${rule.test} is not ${unstated ? "recorded" : "stated"}. Test before the first dose.`,
     });
   }
   return out;

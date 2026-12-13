@@ -242,6 +242,33 @@ describe("priorIld and deruxtecan conjugates", () => {
 });
 
 describe("cardiac function and neuropathy", () => {
+  it("reads a measured ejection fraction once and asks for a result only when still missing", () => {
+    const m = model("thymic-tumours-decision");
+    const patient = optionSituations(m.options.find(o => o.id === "tet-cap")!)[0];
+    for (const lvefPercent of ["40", 50, 60, " ", 101]) {
+      const b = tumorBoard(g, m, patient, { atoms: { lvefPercent } });
+      const row = b.options.find(o => o.id === "tet-cap")!;
+      expect(row.requiredScreens.some(s => s.dimension === "cardiacFunction")).toBe(lvefPercent === " " || lvefPercent === 101);
+      const alerts = row.safety.filter(a => a.gate === "cardiac-lvef");
+      if (lvefPercent === "40") {
+        expectExcluded(b, row.id, "hold", "cardiacFunction");
+        expect(alerts).toMatchObject([{ drugs: ["doxorubicin"], detail: expect.stringContaining("40%") }]);
+      } else expect(alerts).toEqual([]);
+    }
+  });
+
+  it("holds a checkpoint inhibitor for active ILD and keeps a warning for history alone", () => {
+    const m = model("thymic-tumours-decision");
+    const id = "tet-pembrolizumab";
+    const patient = optionSituations(m.options.find(o => o.id === id)!)[0];
+    const board = (interstitialLungDisease: string) => tumorBoard(g, m, patient, { atoms: { interstitialLungDisease } });
+    const active = board("active");
+    expectExcluded(active, id, "hold", "priorIld");
+    expect(active.options.find(o => o.id === id)!.safety.find(a => a.gate === "ild-checkpoint")?.detail).toMatch(/active interstitial lung disease.*pulmonary review/i);
+    expect(board("history").safetyWarnings.some(a => a.option === id && a.gate === "ild-checkpoint")).toBe(true);
+    expect(board("none").options.find(o => o.id === id)!.safety.some(a => a.dimension === "priorIld")).toBe(false);
+  });
+
   it("warns on cabazitaxel for baseline grade 2 or worse without excluding the option", () => {
     const m = model("metastatic-prostate-decision");
     const option = "mprost-cabazitaxel";

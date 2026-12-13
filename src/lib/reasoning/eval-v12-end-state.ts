@@ -1077,9 +1077,9 @@ function depthHarmSpecialty({ g, audits, step }: Run): V12Observation[] {
       return [precisDeaths.size > 0 && argued.every(Boolean), precisDeaths.size + " stored treatment-related death result(s) for PMID " + PRECIS.pmid + ". "
         + PRECIS.options.map((id, i) => id + ": " + (argued[i] ?? "no harm argument cites one")).join("; ")];
     }),
-    control("the specialty benchmark asked its 96 question families", () => [specialty.overall.total === 96, specialty.overall.total + " families in " + specialty.groups.length + " groups"]),
-    fixture("the specialty benchmark passes 96 of 96 with no critical safety miss", () =>
-      [specialty.overall.passed === 96 && specialty.overall.total === 96 && specialty.overall.criticalSafetyMisses === 0,
+    control("the specialty benchmark covers at least 128 question families", () => [specialty.overall.total >= 128, specialty.overall.total + " families in " + specialty.groups.length + " groups"]),
+    fixture("the specialty benchmark passes every family with no critical safety miss", () =>
+      [specialty.overall.passed === specialty.overall.total && specialty.overall.total >= 128 && specialty.overall.criticalSafetyMisses === 0,
         specialty.overall.passed + "/" + specialty.overall.total + ", " + specialty.overall.criticalSafetyMisses + " critical safety miss(es)"]),
   ];
 }
@@ -1094,15 +1094,12 @@ const DEFINITIONS: Definition[] = [
   { track: "A", id: "v12-window-grade-set", fixture: "assessment, adverseEventGrade and analysisSet on eight pinned results", run: windowGradeSet },
   { track: "A", id: "v12-supplement-status", fixture: "scripts/reasoning/verify-fulltext-spans.ts on a synthetic JATS article", run: supplementStatus },
   { track: "B", id: "v12-replay-knowledge", fixture: "authored creatinine clearance and cisplatin timelines", run: replayKnowledge },
-  { track: "B", id: "v12-missing-not-reassurance", fixture: THYMIC + "/" + CAP, run: missingNotReassurance,
-    knownGap: "The 500 mg/m² pegylated liposomal doxorubicin course supplies no prior dose to the board, so the cumulative anthracycline hold is absent." },
+  { track: "B", id: "v12-missing-not-reassurance", fixture: THYMIC + "/" + CAP, run: missingNotReassurance },
   { track: "B", id: "v12-freshness-by-kind", fixture: "authored neutrophil, ejection fraction and pregnancy timelines", run: freshnessByKind },
   { track: "B", id: "v12-field-comed-specimen", fixture: "authored radiotherapy, comedication and specimen timelines", run: fieldComedSpecimen },
   { track: "C", id: "v12-parity-full-sweep", fixture: "every decision model, every value of every safety dimension", run: parityFullSweep },
-  { track: "C", id: "v12-plan-board-parity", fixture: PLAN_MODELS.join(", "), run: planBoardParity,
-    knownGap: "The board misses plan findings for therapeutic anticoagulation (1 option), high bleeding risk (4), measured ejection fraction (5), interstitial lung disease (24) and neuropathy (8)." },
-  { track: "C", id: "v12-label-gate-table", fixture: "seven label rules on every option holding the drug", run: labelGateTable,
-    knownGap: "Only 12 of 23 options containing methotrexate request a kidney function test when the result is missing." },
+  { track: "C", id: "v12-plan-board-parity", fixture: PLAN_MODELS.join(", "), run: planBoardParity },
+  { track: "C", id: "v12-label-gate-table", fixture: "seven label rules on every option holding the drug", run: labelGateTable },
   { track: "D", id: "v12-forged-pair", fixture: PROOF_TOOL + "#" + PROOF_CARD, run: forgedPair },
   { track: "D", id: "v12-manifest-slot-binding", fixture: PROOF_TOOL + "#" + PROOF_CARD, run: manifestSlotBinding },
   { track: "D", id: "v12-impact-closure", fixture: "pcnsl-ielsg43-pfs and " + WITHDRAWN, run: impactClosure },

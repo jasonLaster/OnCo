@@ -7,7 +7,7 @@ import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
-  CABAZITAXEL_NEUROPATHY_BASIS, mediastinalRadiotherapyFinding,
+  ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, measuredSafetyFacts, mediastinalRadiotherapyFinding,
   METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
 } from "@/components/ReasoningWorkbenchSafety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
@@ -1000,9 +1000,9 @@ export function contraindicationAlertsFor(
   const parents = g.cancerParents;
   const rows = new Map((evaluations ?? evaluateDecision(g, model, patient, context)).map(e => [e.id, e]));
   const lowClearance = organScreen.clearance("cisplatin-renal", context.atoms?.creatinineClearanceMlMin)?.values.length;
-  // The plan already reads the numeric grade in contextSafetyFindings. The board uses the same gate as a stated grade.
-  const safetyPatient: Situation = (num(context.atoms, "neuropathyGrade") ?? 0) >= 2
-    ? { ...patient, baselineNeuropathy: ["grade-2-or-higher"] } : patient;
+  // A measured risk and its stated band are one fact. Keep this projection out of evidence eligibility.
+  const measured = context.atoms && measuredSafetyFacts(context.atoms);
+  const safetyPatient: Situation = measured ? { ...patient, ...measured.facts } : patient;
   return model.options.flatMap(o => {
     const row = rows.get(o.id);
     // Measured cisplatin unfitness is an atomic exclusion, so evidenceEligibility alone
@@ -1012,10 +1012,10 @@ export function contraindicationAlertsFor(
     if (!open && lowClearance && row?.situationEligibility && optionDrugs(o).includes("cisplatin")) {
       open = evidenceEligibility({ ...row, criteria: optionCriteria(o, context) }) !== "ineligible";
     }
-    const alerts = optionAlerts(model, o, safetyPatient, open, parents, context.atoms);
+    const alerts = optionAlerts(model, o, safetyPatient, open, parents, context.atoms, measured);
     if (open && organScreen.hasInputs(patient, context.atoms))
       alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, context.atoms, alerts));
-    if (open) alerts.push(...ddiAlertsFor(g, o.id, safetyRegimens(o), patient, CYP3A4_SUBSTRATES, context.atoms?.pgpComedication));
+    if (open) alerts.push(...ddiAlertsFor(g, o.id, safetyRegimens(o), safetyPatient, CYP3A4_SUBSTRATES, context.atoms?.pgpComedication));
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
         const qt = f.gate === "qtc-measured" || f.gate === "qtc-implausible";
@@ -1091,7 +1091,10 @@ function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">
 }
 
 /** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
-function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>, atoms?: AtomicValues): SafetyAlert[] {
+function optionAlerts(
+  model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>,
+  atoms?: AtomicValues, measurements?: ReturnType<typeof measuredSafetyFacts>,
+): SafetyAlert[] {
   const out: SafetyAlert[] = [];
   // Exact clearance resolves bands that straddle different drugs’ limits.
   const clearance = num(atoms, "creatinineClearanceMlMin");
@@ -1118,8 +1121,8 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
       const pregnancy = PREGNANCY_GATES.includes(gate.id);
       const read = pregnancy ? [...new Set([...drugs, ...backbones.flat()])]
         : gate.systemicOnly ? drugs.filter(d => !setting.topical?.includes(d)) : drugs;
-      const m = (read.length ? gate.match(read, { ...setting, values, clearance: reading?.n }) : undefined)
-        ?? (pregnancy ? undefined : backboneMatch(gate, o, gate.systemicOnly ? backbones.map(r => r.filter(d => !setting.topical?.includes(d))) : backbones, { ...setting, values, clearance: reading?.n }));
+      const own = read.length ? gate.match(read, { ...setting, values, clearance: reading?.n }) : undefined;
+      const m = own ?? (pregnancy ? undefined : backboneMatch(gate, o, gate.systemicOnly ? backbones.map(r => r.filter(d => !setting.topical?.includes(d))) : backbones, { ...setting, values, clearance: reading?.n }));
       if (!m) continue;
       // The broader of two fitness gates on one dimension (less fit includes not fit) is silent once the narrower,
       // listed first, has spoken. Other gates on one dimension act on different drugs and all speak.
@@ -1127,14 +1130,18 @@ function optionAlerts(model: DecisionModel, o: DecisionOption, patient: Situatio
       if (fired.has(key)) continue;
       fired.add(key);
       const deferred = modelReads.has(gate.dimension);
-      const severity: SafetySeverity = deferred ? "warning" : m.severity;
-      const fact = reading ? `creatinine clearance is ${reading.n} mL/min` : safetyFact(gate.dimension, values);
+      const activeIld = gate.dimension === "priorIld" && measurements?.activeIld;
+      const severity: SafetySeverity = deferred ? "warning" : activeIld && own ? "hold" : m.severity;
+      const fact = reading ? `creatinine clearance is ${reading.n} mL/min`
+        : gate.dimension === "cardiacFunction" && measurements?.facts.cardiacFunction ? `measured LVEF is ${measurements.lvef}%`
+        : safetyFact(gate.dimension, values);
       out.push({
         option: o.id, gate: gate.id, kind: gate.kind, severity, dimension: gate.dimension, values, drugs: m.drugs, deferredToModel: deferred,
-        detail: `${o.label} gives ${m.drugs.join(", ")} and ${fact}`
+        detail: activeIld ? `Active interstitial lung disease (ILD). ${own ? "Arrange a pulmonary review before giving" : "Arrange a pulmonary review if the chosen regimen includes"} ${m.drugs.join(", ")}.`
+          : `${o.label} gives ${m.drugs.join(", ")} and ${fact}`
           + (m.note ? `; ${m.note}` : "")
           + (deferred ? `; the model reads ${safetyFactName(gate.dimension)} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
-        basis: gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis,
+        basis: activeIld ? ACTIVE_ILD_BASIS : gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis,
       });
     }
   }

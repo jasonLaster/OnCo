@@ -128,10 +128,13 @@ it("recognizes the first combined gate batch and reads the latest verifier log f
     const jobs = [{ name: "before" }, { name: "spans", cmd: "tsx verify-fulltext-spans.ts --json" }];
     if (run !== "001") jobs.push({ name: "ts", cmd: "npm run typecheck" });
     writeFileSync(join(dir, "meta.json"), JSON.stringify({ branch: "pool", jobs }));
-    writeFileSync(join(dir, "summary.json"), JSON.stringify({ ok: run !== "002" }));
+    writeFileSync(join(dir, "summary.json"), JSON.stringify(run === "002"
+      ? { ok: false, failed: ["eval", "private-label"], jobs: [{ job: "eval", exit: 143 }] }
+      : { ok: true }));
     writeFileSync(join(dir, "jobs/spans.log"), "{}");
   }
-  expect(modalFor("pool", root)).toMatchObject({ runs: 3, firstBatchPassed: false, spans: join(root, "003/jobs/spans.log") });
+  expect(modalFor("pool", root)).toMatchObject({ runs: 3, firstBatchPassed: false,
+    firstBatchFailures: ["eval(143)", "other"], spans: join(root, "003/jobs/spans.log") });
   writeFileSync(join(root, "one.jsonl"), JSON.stringify({ cwd: "/w" }));
   writeFileSync(join(root, "two.jsonl"), '{}\n{"cwd":"/w"}');
   expect(rolloutsFor("/w", [root])).toEqual([join(root, "one.jsonl")]);

@@ -25,7 +25,8 @@ Before the first Modal batch, run both checks locally on the new JSON. Resolve f
 - `npx tsx scripts/reasoning/fulltext-digest.ts --check-batch <file>` checks the final locations and table cells
   against cached XML. Check appendix spans separately. The independent strict gate below still applies.
 
-Gates, on Modal (onco-modal-runner skill), two batches at most. Script names are exact:
+Run the following gates on Modal (onco-modal-runner skill), two batches at most. The coordinator runs
+the corpus-wide `eval.ts` separately on the integrated wave. Keep each gate in its own job.
 - `npm run validate && npm run typecheck`
 - `npx tsx scripts/reasoning/lint.ts`, `trace-lineage.ts --audit`, `check-freshness-ratchet.ts --strict-all-fields`,
   `verify-fulltext-spans.ts --pmid <your pmids> --cloud-first --strict --json --no-supplement` in its own job named spans,

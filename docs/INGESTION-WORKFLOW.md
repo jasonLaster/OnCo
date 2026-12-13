@@ -213,8 +213,10 @@ uv run --script $R run --worktree "$PWD" --label "ingest <pmid>" \
   --cmd "lint=npx tsx scripts/reasoning/lint.ts" \
   --cmd "lineage=npx tsx scripts/reasoning/trace-lineage.ts --audit" \
   --cmd "fresh=npx tsx scripts/reasoning/check-freshness-ratchet.ts --strict-all-fields" \
-  --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid>" \
-  --cmd "eval=npx tsx scripts/reasoning/eval.ts && npx tsx scripts/reasoning/eval-vignettes.ts --strict"
+  --cmd "spans=npx tsx scripts/reasoning/verify-fulltext-spans.ts --pmid <pmid,pmid> --strict --json --cloud-first"
+uv run --script $R run --worktree "$PWD" --label "integrated evaluation" \
+  --cmd "eval=npx tsx scripts/reasoning/eval.ts" \
+  --cmd "vignettes=npx tsx scripts/reasoning/eval-vignettes.ts --strict"
 uv run --script $R run --worktree "$PWD" --gates validate,typecheck,lint
 uv run --script $R run --worktree "$PWD" --cmd "t=npx vitest run src/lib/reasoning/gates.test.ts \
   src/lib/paper-result.test.ts src/lib/tone.test.ts src/lib/corpus-rules.test.ts src/data/paper-identity.test.ts \
@@ -308,7 +310,10 @@ cannot be used as a graph ID. A source version change needs review. A match veri
 one retained verified result. Uncached input per verified result uses the worker's input less cache reads. If there
 is no verification log or no verified result, the cost ratio is unknown. First-batch success counts the earliest
 completed Modal run containing both a span check and a validation or typecheck job. Runs without such a batch stay
-outside the denominator. Compare providers separately and inspect low coverage alongside cost.
+outside the denominator. The aggregate status includes every job in that batch. `firstBatchFailures` lists failed
+job categories with exit codes when available. Keep corpus-wide evaluation separate from worker gates so an
+interrupted evaluation cannot mask the extraction outcome. Run the evaluation against the integrated wave.
+Compare providers separately and inspect low coverage alongside cost.
 
 ### The improvement loop
 

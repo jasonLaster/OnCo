@@ -50,6 +50,7 @@ export type Run = { event: "run"; at: string; pool: string; branch: string; comm
   pmids: string[]; resultsAdded: number; resultsChanged: number; filesChanged: number;
   verification?: { byPmid: Record<string, number>; checked: number };
   firstBatchPassed?: boolean;
+  firstBatchFailures?: string[];
   usage?: Usage; modalRuns: number; modalSeconds: number; kind?: string;
   /** Share of context residency by kind of tool call, in per cent, from agent-diagnose. */
   sinks?: Record<string, number> };
@@ -256,6 +257,7 @@ export function rolloutsFor(worktree: string, roots = [join(homedir(), ".codex",
 /** Modal traces for a branch: run count, wall seconds, and the worktree the runs came from. */
 export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "traces")) {
   let runs = 0, seconds = 0;
+  let firstBatchFailures: string[] | undefined;
   let worktree: string | undefined, firstBatchPassed: boolean | undefined, spans: string | undefined;
   for (const run of existsSync(root) ? readdirSync(root).sort() : []) {
     const meta = join(root, run, "meta.json");
@@ -270,7 +272,16 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
     if (job && existsSync(summary)) {
       const result = JSON.parse(readFileSync(summary, "utf8"));
       // Only count batches that actually ran verification. A stand-alone lookup is not a gate.
-      if (m.jobs.some((j: { cmd?: string }) => /\b(?:typecheck|validate)\b/.test(j.cmd ?? ""))) firstBatchPassed ??= result.ok;
+      if (firstBatchPassed === undefined && m.jobs.some((j: { cmd?: string }) => /\b(?:typecheck|validate)\b/.test(j.cmd ?? ""))) {
+        firstBatchPassed = result.ok;
+        // Keep the aggregate verdict. Distinguish a stopped evaluation from an extraction failure
+        // without copying local paths, commands or arbitrary job names to the published ledger.
+        if (result.failed?.length) firstBatchFailures = result.failed.map((name: string) => {
+          const category = /^(eval|lint|fresh|spans|tests|validate|typecheck|lineage|style|audit|results)$/.test(name) ? name : "other";
+          const exit = result.jobs?.find((j: { job: string }) => j.job === name)?.exit;
+          return Number.isInteger(exit) ? `${category}(${exit})` : category;
+        });
+      }
       const log = join(root, run, "jobs", job.name + ".log");
       if (job.cmd.includes("--json") && existsSync(log)) spans = log;
     }
@@ -280,7 +291,7 @@ export function modalFor(branch: string, root = join(homedir(), ".onco-modal", "
       seconds += Math.round(Math.max(0, ...ts));
     }
   }
-  return { runs, seconds, worktree, firstBatchPassed, spans };
+  return { runs, seconds, worktree, firstBatchPassed, firstBatchFailures, spans };
 }
 
 type ResultRow = { id?: string; source?: { section?: string; location?: string; text?: string } };
@@ -359,7 +370,7 @@ export function record(opts: { pool: string; branch: string; commit?: string; ba
   }
   return { event: "run", at: new Date().toISOString(), pool: opts.pool, branch: opts.branch, commit, base,
     pmids: [...pmids].sort(), resultsAdded: added, resultsChanged: changed, filesChanged: files.length,
-    verification, firstBatchPassed: modal.firstBatchPassed,
+    verification, firstBatchPassed: modal.firstBatchPassed, firstBatchFailures: modal.firstBatchFailures,
     ...(usage ? { usage } : {}), modalRuns: modal.runs, modalSeconds: modal.seconds,
     ...(opts.kind && opts.kind !== "pool" ? { kind: opts.kind } : {}), ...(sinks ? { sinks } : {}) };
 }
@@ -398,7 +409,7 @@ export function report(events: LedgerEvent[], wave?: string) {
       verifiedResults: count, verifiedPapers: verified?.length ?? null,
       coveragePct: verified && assigned ? Math.round(1000 * verified.length / assigned) / 10 : null,
       uncachedPerVerifiedResult: u && count ? Math.round((u.input - u.cached) / count) : null,
-      firstBatchPassed: r.firstBatchPassed ?? null,
+      firstBatchPassed: r.firstBatchPassed ?? null, firstBatchFailures: r.firstBatchFailures ?? null,
       resultsChanged: r.resultsChanged, inputTokens: u?.input ?? null, uncachedInput: u ? u.input - u.cached : null,
       outputTokens: u?.output ?? null, peakContext: u?.peakContext ?? null, toolCalls: u?.toolCalls ?? null,
       failedCommandPct: u && u.commands ? Math.round(1000 * u.failedCommands / u.commands) / 10 : null,
@@ -495,7 +506,7 @@ async function main() {
     const r = report(events, v.wave);
     if (v.json) { console.log(JSON.stringify(r, null, 1)); return; }
     const cols = ["pool", "provider", "papers", "resultsAdded", "resultsChanged", "inputTokens", "uncachedInput", "peakContext",
-      "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "coveragePct", "uncachedPerVerifiedResult", "firstBatchPassed"] as const;
+      "toolCalls", "failedCommandPct", "modalRuns", "inputTokensPerResult", "verifiedResults", "coveragePct", "uncachedPerVerifiedResult", "firstBatchPassed", "firstBatchFailures"] as const;
     console.log(cols.join("\t"));
     for (const row of r.rows) console.log(cols.map(c => row[c] ?? "-").join("\t"));
     console.log(`\nmedians ${JSON.stringify(r.medians)}`);

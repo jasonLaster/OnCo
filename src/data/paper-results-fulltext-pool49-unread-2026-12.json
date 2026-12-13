@@ -1,0 +1,4069 @@
+{
+ "22022341": [
+  {
+   "id": "p49-xm-complete",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Complete haemoglobin response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "endpointDefinition": "Haemoglobin increase of at least two grams per decilitre without transfusion in the preceding four weeks",
+   "kind": "reported-percentage",
+   "assessment": "During the treatment period",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 72.6,
+     "numerator": 69,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "percent": 25.3,
+     "numerator": 23,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Complete Hb response without blood transfusion: N (%) 23 (25.3%) 69 (72.6%)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95)"
+   }
+  },
+  {
+   "id": "p49-xm-complete-odds",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Complete haemoglobin response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "primary",
+   "endpointDefinition": "Haemoglobin increase of at least two grams per decilitre without transfusion in the preceding four weeks",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Epoetin theta",
+   "referenceGroup": "Placebo",
+   "estimate": 7.944,
+   "confidenceInterval": {
+    "lower": 4.182,
+    "upper": 15.632,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Type of cancer",
+     "Baseline haemoglobin"
+    ]
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Complete Hb response without blood transfusion: N (%) 23 (25.3%) 69 (72.6%) P value <0.0001 Odds ratio (95% CI) 7.944 (4.182, 15.632)"
+   },
+   "context": {
+    "location": "Statistical methods",
+    "text": "A logistic regression analysis with treatment and type of cancer as explanatory and baseline haemoglobin value as continuos variables was performed to estimate the difference in the proportion of complete haemoglobin responders between Epoetin theta and placebo in the confirmatory analysis of the primary efficacy endpoint. For the other binary secondary efficacy endpoints the same logistic regression model as for the primary endpoint was estimated."
+   }
+  },
+  {
+   "id": "p49-xm-complete-start",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Complete haemoglobin response at the starting dose",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Haemoglobin increase of at least two grams per decilitre without transfusion in the preceding four weeks, without dose adjustment",
+   "kind": "reported-percentage",
+   "assessment": "During the treatment period",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 45.3,
+     "numerator": 43,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "percent": 9.9,
+     "numerator": 9,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Complete Hb response without blood transfusion and dose adjustment: N (%) 9 (9.9%) 43 (45.3%)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95)"
+   }
+  },
+  {
+   "id": "p49-xm-complete-start-odds",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Complete haemoglobin response at the starting dose",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Haemoglobin increase of at least two grams per decilitre without transfusion in the preceding four weeks, without dose adjustment",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Epoetin theta",
+   "referenceGroup": "Placebo",
+   "estimate": 7.728,
+   "confidenceInterval": {
+    "lower": 3.59,
+    "upper": 18.285,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Type of cancer",
+     "Baseline haemoglobin"
+    ]
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Complete Hb response without blood transfusion and dose adjustment: N (%) 9 (9.9%) 43 (45.3%) P value <0.0001 Odds ratio (95% CI) 7.728 (3.590, 18.285)"
+   },
+   "context": {
+    "location": "Statistical methods",
+    "text": "A logistic regression analysis with treatment and type of cancer as explanatory and baseline haemoglobin value as continuos variables was performed to estimate the difference in the proportion of complete haemoglobin responders between Epoetin theta and placebo in the confirmatory analysis of the primary efficacy endpoint. For the other binary secondary efficacy endpoints the same logistic regression model as for the primary endpoint was estimated."
+   }
+  },
+  {
+   "id": "p49-xm-partial",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Partial haemoglobin response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Haemoglobin increase of at least one grams per decilitre without transfusion in the preceding four weeks",
+   "kind": "reported-percentage",
+   "assessment": "During the treatment period",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 82.1,
+     "numerator": 78,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "percent": 61.5,
+     "numerator": 56,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Partial Hb response without blood transfusion: N (%) 56 (61.5%) 78 (82.1%)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95)"
+   }
+  },
+  {
+   "id": "p49-xm-partial-odds",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Partial haemoglobin response",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Haemoglobin increase of at least one grams per decilitre without transfusion in the preceding four weeks",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Epoetin theta",
+   "referenceGroup": "Placebo",
+   "estimate": 2.841,
+   "confidenceInterval": {
+    "lower": 1.462,
+    "upper": 5.694,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Type of cancer",
+     "Baseline haemoglobin"
+    ]
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.0025,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Partial Hb response without blood transfusion: N (%) 56 (61.5%) 78 (82.1%) P value 0.0025 Odds ratio (95% CI) 2.841 (1.462, 5.694)"
+   },
+   "context": {
+    "location": "Statistical methods",
+    "text": "A logistic regression analysis with treatment and type of cancer as explanatory and baseline haemoglobin value as continuos variables was performed to estimate the difference in the proportion of complete haemoglobin responders between Epoetin theta and placebo in the confirmatory analysis of the primary efficacy endpoint. For the other binary secondary efficacy endpoints the same logistic regression model as for the primary endpoint was estimated."
+   }
+  },
+  {
+   "id": "p49-xm-partial-start",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Partial haemoglobin response at the starting dose",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Haemoglobin increase of at least one grams per decilitre without transfusion in the preceding four weeks, without dose adjustment",
+   "kind": "reported-percentage",
+   "assessment": "During the treatment period",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 58.9,
+     "numerator": 56,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "percent": 26.4,
+     "numerator": 24,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Partial Hb response without blood transfusion and dose adjustment: N (%) 24 (26.4%) 56 (58.9%)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95)"
+   }
+  },
+  {
+   "id": "p49-xm-partial-start-odds",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Partial haemoglobin response at the starting dose",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Haemoglobin increase of at least one grams per decilitre without transfusion in the preceding four weeks, without dose adjustment",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Epoetin theta",
+   "referenceGroup": "Placebo",
+   "estimate": 4.028,
+   "confidenceInterval": {
+    "lower": 2.179,
+    "upper": 7.632,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Type of cancer",
+     "Baseline haemoglobin"
+    ]
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.0001,
+    "relation": "less-than"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Partial Hb response without blood transfusion and dose adjustment: N (%) 24 (26.4%) 56 (58.9%) P value <0.0001 Odds ratio (95% CI) 4.028 (2.179, 7.632)"
+   },
+   "context": {
+    "location": "Statistical methods",
+    "text": "A logistic regression analysis with treatment and type of cancer as explanatory and baseline haemoglobin value as continuos variables was performed to estimate the difference in the proportion of complete haemoglobin responders between Epoetin theta and placebo in the confirmatory analysis of the primary efficacy endpoint. For the other binary secondary efficacy endpoints the same logistic regression model as for the primary endpoint was estimated."
+   }
+  },
+  {
+   "id": "p49-xm-transfusion",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Blood transfusion after randomisation",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Receipt of a blood transfusion after randomisation",
+   "kind": "reported-percentage",
+   "assessment": "During the treatment period",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 13.7,
+     "numerator": 13,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "percent": 25.3,
+     "numerator": 23,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Patients received blood transfusions N (%) 23 (25.3%) 13 (13.7%)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95)"
+   }
+  },
+  {
+   "id": "p49-xm-transfusion-odds",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Blood transfusion after randomisation",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "endpointDefinition": "Receipt of a blood transfusion after randomisation",
+   "kind": "relative-effect",
+   "measure": "odds-ratio",
+   "group": "Epoetin theta",
+   "referenceGroup": "Placebo",
+   "estimate": 0.352,
+   "confidenceInterval": {
+    "lower": 0.133,
+    "upper": 0.868,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "logistic",
+    "covariates": [
+     "Type of cancer",
+     "Baseline haemoglobin"
+    ]
+   },
+   "adjustment": "adjusted",
+   "hypothesisTest": {
+    "pValue": 0.0277,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 2",
+    "text": "Patients received blood transfusions N (%) 23 (25.3%) 13 (13.7%) P value 0.0277 Odds ratio (95% CI) 0.352 (0.133, 0.868)"
+   },
+   "context": {
+    "location": "Statistical methods",
+    "text": "A logistic regression analysis with treatment and type of cancer as explanatory and baseline haemoglobin value as continuos variables was performed to estimate the difference in the proportion of complete haemoglobin responders between Epoetin theta and placebo in the confirmatory analysis of the primary efficacy endpoint. For the other binary secondary efficacy endpoints the same logistic regression model as for the primary endpoint was estimated."
+   }
+  },
+  {
+   "id": "p49-xm-anaemia",
+   "cohort": "p49-xm-qol",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer, valid questionnaires",
+   "endpoint": "FACT-An total score change from baseline",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "kind": "continuous-summary",
+   "measure": "Change in FACT-An total score",
+   "measureUnit": "points",
+   "timepoint": "End of study",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "patientReported": {
+    "instrument": "FACT-An",
+    "domain": "total score"
+   },
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "n": 88,
+     "summary": {
+      "statistic": "mean",
+      "value": 6.3,
+      "spread": {
+       "type": "sd",
+       "value": 21.7
+      }
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 84,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.6,
+      "spread": {
+       "type": "sd",
+       "value": 22
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "test": "Wilcoxon-Mann-Whitney",
+    "pValue": 0.243,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 3",
+    "text": "FACT-An Total Mean ± SD 0.6 ± 22.0 6.3 ± 21.7 P value P = 0.243"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Score type Placebo (n = 91) N valid = 84 Epoetin theta (n = 95) N valid = 88"
+   }
+  },
+  {
+   "id": "p49-xm-index",
+   "cohort": "p49-xm-qol",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer, valid questionnaires",
+   "endpoint": "FACT-An trial outcome index change from baseline",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "kind": "continuous-summary",
+   "measure": "Change in FACT-An trial outcome index",
+   "measureUnit": "points",
+   "timepoint": "End of study",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "patientReported": {
+    "instrument": "FACT-An",
+    "domain": "trial outcome index"
+   },
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "n": 88,
+     "summary": {
+      "statistic": "mean",
+      "value": 5.6,
+      "spread": {
+       "type": "sd",
+       "value": 17.1
+      }
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 84,
+     "summary": {
+      "statistic": "mean",
+      "value": 1.2,
+      "spread": {
+       "type": "sd",
+       "value": 18.8
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "test": "Wilcoxon-Mann-Whitney",
+    "pValue": 0.222,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 3",
+    "text": "FACT-An Trial outcome index Mean ± SD 1.2 ± 18.8 5.6 ± 17.1 P value P = 0.222"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Score type Placebo (n = 91) N valid = 84 Epoetin theta (n = 95) N valid = 88"
+   }
+  },
+  {
+   "id": "p49-xm-fatigue",
+   "cohort": "p49-xm-qol",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer, valid questionnaires",
+   "endpoint": "FACT-F fatigue module change from baseline",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "kind": "continuous-summary",
+   "measure": "Change in FACT-F fatigue module",
+   "measureUnit": "points",
+   "timepoint": "End of study",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "patientReported": {
+    "instrument": "FACT-F",
+    "domain": "fatigue module"
+   },
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "n": 88,
+     "summary": {
+      "statistic": "mean",
+      "value": 2.9,
+      "spread": {
+       "type": "sd",
+       "value": 7.9
+      }
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 84,
+     "summary": {
+      "statistic": "mean",
+      "value": 0.6,
+      "spread": {
+       "type": "sd",
+       "value": 8.8
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "test": "Wilcoxon-Mann-Whitney",
+    "pValue": 0.142,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 3",
+    "text": "FACT-F Fatigue module Mean ± SD 0.6 ± 8.8 2.9 ± 7.9 P value P = 0.142"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Score type Placebo (n = 91) N valid = 84 Epoetin theta (n = 95) N valid = 88"
+   }
+  },
+  {
+   "id": "p49-xm-general",
+   "cohort": "p49-xm-qol",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer, valid questionnaires",
+   "endpoint": "FACT-G total score change from baseline",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "kind": "continuous-summary",
+   "measure": "Change in FACT-G total score",
+   "measureUnit": "points",
+   "timepoint": "End of study",
+   "analysis": "secondary",
+   "analysisSet": "evaluable",
+   "patientReported": {
+    "instrument": "FACT-G",
+    "domain": "total score"
+   },
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "n": 88,
+     "summary": {
+      "statistic": "mean",
+      "value": 3,
+      "spread": {
+       "type": "sd",
+       "value": 12.7
+      }
+     }
+    },
+    {
+     "group": "Placebo",
+     "n": 84,
+     "summary": {
+      "statistic": "mean",
+      "value": -0.2,
+      "spread": {
+       "type": "sd",
+       "value": 12.4
+      }
+     }
+    }
+   ],
+   "hypothesisTest": {
+    "test": "Wilcoxon-Mann-Whitney",
+    "pValue": 0.224,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 3",
+    "text": "FACT-G Total score Mean ± SD −0.2 ± 12.4 3.0 ± 12.7 P value P = 0.224"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Score type Placebo (n = 91) N valid = 84 Epoetin theta (n = 95) N valid = 88"
+   }
+  },
+  {
+   "id": "p49-xm-any",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Any adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "numerator": 76,
+     "percent": 80,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "numerator": 71,
+     "percent": 78,
+     "denominator": 91
+    }
+   ],
+   "assessment": "During the study",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 4",
+    "text": "Any AE 71 78.0 76 80.0 147 79.0"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95) Total (n = 186) Category of AE n % n % n %"
+   }
+  },
+  {
+   "id": "p49-xm-related",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Suspected adverse drug reaction",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "numerator": 27,
+     "percent": 28.4,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "numerator": 18,
+     "percent": 19.8,
+     "denominator": 91
+    }
+   ],
+   "assessment": "During the study",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 4",
+    "text": "Related AE = ADR 18 19.8 27 28.4 45 24.2"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95) Total (n = 186) Category of AE n % n % n %"
+   }
+  },
+  {
+   "id": "p49-xm-serious",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Serious adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "numerator": 11,
+     "percent": 11.6,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "numerator": 14,
+     "percent": 15.4,
+     "denominator": 91
+    }
+   ],
+   "assessment": "During the study",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 4",
+    "text": "Serious AE 14 15.4 11 11.6 25 13.4"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95) Total (n = 186) Category of AE n % n % n %"
+   }
+  },
+  {
+   "id": "p49-xm-serious-related",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Serious adverse drug reaction",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "numerator": 0,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "numerator": 1,
+     "denominator": 91
+    }
+   ],
+   "assessment": "During the study",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 4",
+    "text": "Serious ADR 1 1.1 0 — 1 0.5"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95) Total (n = 186) Category of AE n % n % n %"
+   }
+  },
+  {
+   "id": "p49-xm-death",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Death during the study",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "numerator": 6,
+     "percent": 6.3,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "numerator": 5,
+     "percent": 5.5,
+     "denominator": 91
+    }
+   ],
+   "assessment": "During the study",
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Table 4",
+    "text": "Death 5 5.5 6 6.3 11 5.9"
+   },
+   "context": {
+    "location": "Table 4",
+    "text": "Placebo (n = 91) Epoetin theta (n = 95) Total (n = 186) Category of AE n % n % n %"
+   }
+  },
+  {
+   "id": "p49-xm-hypertension",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Hypertension",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During the study",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 8.4
+    },
+    {
+     "group": "Placebo",
+     "percent": 1.1
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Results",
+    "text": "Hypertension was the only AE that was more frequent in the Epoetin theta group compared to the placebo group (8.4 vs. 1.1%)."
+   },
+   "context": {
+    "location": "Study design",
+    "text": "A total of 186 patients were randomised using a computer-generated allocation schedule in a 1:1 ratio stratified by country to double blind treatment for 12 weeks with either Epoetin theta (N = 95) or placebo (N = 91)."
+   }
+  },
+  {
+   "id": "p49-xm-skin",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Possible injection-related skin reactions",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During the study",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 13.7
+    },
+    {
+     "group": "Placebo",
+     "percent": 7.7
+    }
+   ],
+   "analysisSet": "safety",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Results",
+    "text": "Skin reactions that might have been caused by the subcutaneous administration of study medication were reported in 20 patients (13 Epoetin theta, 13.7% and 7 placebo, 7.7%). None of the skin reactions was severe or serious."
+   },
+   "context": {
+    "location": "Study design",
+    "text": "A total of 186 patients were randomised using a computer-generated allocation schedule in a 1:1 ratio stratified by country to double blind treatment for 12 weeks with either Epoetin theta (N = 95) or placebo (N = 91)."
+   }
+  },
+  {
+   "id": "p49-xm-tumour",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Complete or partial tumour response to chemotherapy",
+   "endpointType": "surrogate",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During the study",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "percent": 45.3
+    },
+    {
+     "group": "Placebo",
+     "percent": 40.7
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Results",
+    "text": "The response rate (complete plus partial response) to chemotherapy was slightly higher in the Epoetin theta group (45.3 vs. 40.7%), therefore there is no evidence that Epoetin theta could have had a negative impact on the course of the disease or on the efficacy of the chemotherapy."
+   },
+   "context": {
+    "location": "Study design",
+    "text": "A total of 186 patients were randomised using a computer-generated allocation schedule in a 1:1 ratio stratified by country to double blind treatment for 12 weeks with either Epoetin theta (N = 95) or placebo (N = 91)."
+   }
+  },
+  {
+   "id": "p49-xm-stopped",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Premature study discontinuation",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During the study",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "numerator": 10,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "numerator": 15,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Results",
+    "text": "Of the 25 patients who prematurely discontinued the study, 15 were in the placebo group and 10 in the Epoetin theta group. The most common reason for discontinuation was the occurrence of an AE (10 patients), followed by patient's request (9 patients)."
+   },
+   "context": {
+    "location": "Study design",
+    "text": "A total of 186 patients were randomised using a computer-generated allocation schedule in a 1:1 ratio stratified by country to double blind treatment for 12 weeks with either Epoetin theta (N = 95) or placebo (N = 91)."
+   }
+  },
+  {
+   "id": "p49-xm-stopped-ae",
+   "cohort": "p49-xm",
+   "population": "Adults with anaemia during nonplatinum chemotherapy for nonmyeloid cancer",
+   "endpoint": "Study discontinuation after an adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "assessment": "During the study",
+   "groups": [
+    {
+     "group": "Epoetin theta",
+     "numerator": 4,
+     "denominator": 95
+    },
+    {
+     "group": "Placebo",
+     "numerator": 6,
+     "denominator": 91
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3193379/",
+    "location": "Results",
+    "text": "AEs leading to study discontinuation were reported in 10 patients (4 Epoetin theta, 6 placebo) and 1 patient in the placebo group discontinued due to a ADR (thrombophlebitis)."
+   },
+   "context": {
+    "location": "Study design",
+    "text": "A total of 186 patients were randomised using a computer-generated allocation schedule in a 1:1 ratio stratified by country to double blind treatment for 12 weeks with either Epoetin theta (N = 95) or placebo (N = 91)."
+   }
+  }
+ ],
+ "32778876": [
+  {
+   "id": "p49-asp-first",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from cancer after a first recorded cancer event",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.35,
+   "confidenceInterval": {
+    "lower": 1.13,
+    "upper": 1.61,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "First incident cancer 981 (23.9) 952 (23.0) 1.04 (0.95 to 1.14) 283 (6.4) 212 (4.8) 1.35 (1.13 to 1.61)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-first-rates",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from cancer after a first recorded cancer event per 1000 person-years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "incidence-rate",
+   "perPersonYears": 1000,
+   "groups": [
+    {
+     "group": "Aspirin",
+     "rate": 6.4,
+     "events": 283
+    },
+    {
+     "group": "Placebo",
+     "rate": 4.8,
+     "events": 212
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "First incident cancer 981 (23.9) 952 (23.0) 1.04 (0.95 to 1.14) 283 (6.4) 212 (4.8) 1.35 (1.13 to 1.61)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-localised",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from cancer presenting as localised disease",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.47,
+   "confidenceInterval": {
+    "lower": 1.07,
+    "upper": 2.02,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Incident localized cancer 631 (15.2) 639 (15.3) 0.99 (0.89 to 1.11) 93 (2.1) 64 (1.4) 1.47 (1.07 to 2.02)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-localised-rates",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from cancer presenting as localised disease per 1000 person-years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "incidence-rate",
+   "perPersonYears": 1000,
+   "groups": [
+    {
+     "group": "Aspirin",
+     "rate": 2.1,
+     "events": 93
+    },
+    {
+     "group": "Placebo",
+     "rate": 1.4,
+     "events": 64
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Incident localized cancer 631 (15.2) 639 (15.3) 0.99 (0.89 to 1.11) 93 (2.1) 64 (1.4) 1.47 (1.07 to 2.02)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-metastatic",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from metastatic cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.3,
+   "confidenceInterval": {
+    "lower": 1.03,
+    "upper": 1.63,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Metastatic cancer 258 (6.1) 218 (5.1) 1.19 (1.00 to 1.43) 171 (3.9) 133 (3.0) 1.30 (1.03 to 1.63)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-metastatic-rates",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from metastatic cancer per 1000 person-years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "incidence-rate",
+   "perPersonYears": 1000,
+   "groups": [
+    {
+     "group": "Aspirin",
+     "rate": 3.9,
+     "events": 171
+    },
+    {
+     "group": "Placebo",
+     "rate": 3,
+     "events": 133
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Metastatic cancer 258 (6.1) 218 (5.1) 1.19 (1.00 to 1.43) 171 (3.9) 133 (3.0) 1.30 (1.03 to 1.63)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-metastatic-incidence",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Occurrence of metastatic cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.19,
+   "confidenceInterval": {
+    "lower": 1,
+    "upper": 1.43,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Metastatic cancer 258 (6.1) 218 (5.1) 1.19 (1.00 to 1.43) 171 (3.9) 133 (3.0) 1.30 (1.03 to 1.63)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-new-metastatic",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from newly diagnosed metastatic cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.32,
+   "confidenceInterval": {
+    "lower": 1.03,
+    "upper": 1.7,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Incident metastatic cancer 196 (4.6) 167 (3.9) 1.18 (0.96 to 1.46) 143 (3.2) 109 (2.5) 1.32 (1.03 to 1.70)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-new-metastatic-rates",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from newly diagnosed metastatic cancer per 1000 person-years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "incidence-rate",
+   "perPersonYears": 1000,
+   "groups": [
+    {
+     "group": "Aspirin",
+     "rate": 3.2,
+     "events": 143
+    },
+    {
+     "group": "Placebo",
+     "rate": 2.5,
+     "events": 109
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Incident metastatic cancer 196 (4.6) 167 (3.9) 1.18 (0.96 to 1.46) 143 (3.2) 109 (2.5) 1.32 (1.03 to 1.70)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-new-metastatic-incidence",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Occurrence of newly diagnosed metastatic cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.18,
+   "confidenceInterval": {
+    "lower": 0.96,
+    "upper": 1.46,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Incident metastatic cancer 196 (4.6) 167 (3.9) 1.18 (0.96 to 1.46) 143 (3.2) 109 (2.5) 1.32 (1.03 to 1.70)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-recurrent",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from metastatic spread of a cancer reported before enrolment",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.18,
+   "confidenceInterval": {
+    "lower": 0.68,
+    "upper": 2.03,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Metastatic spread from cancer reported prior to random assignmentd 62 (1.5) 51 (1.2) 1.23 (0.85 to 1.77) 28 (0.6) 24 (0.5) 1.18 (0.68 to 2.03)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   },
+   "endpointDefinition": "Distant recurrence of the same cancer reported before randomisation followed by death from that cancer"
+  },
+  {
+   "id": "p49-asp-recurrent-rates",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from metastatic spread of a cancer reported before enrolment per 1000 person-years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "incidence-rate",
+   "perPersonYears": 1000,
+   "groups": [
+    {
+     "group": "Aspirin",
+     "rate": 0.6,
+     "events": 28
+    },
+    {
+     "group": "Placebo",
+     "rate": 0.5,
+     "events": 24
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Metastatic spread from cancer reported prior to random assignmentd 62 (1.5) 51 (1.2) 1.23 (0.85 to 1.77) 28 (0.6) 24 (0.5) 1.18 (0.68 to 2.03)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   },
+   "endpointDefinition": "Distant recurrence of the same cancer reported before randomisation followed by death from that cancer"
+  },
+  {
+   "id": "p49-asp-recurrent-incidence",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Occurrence of metastatic spread of a cancer reported before enrolment",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.23,
+   "confidenceInterval": {
+    "lower": 0.85,
+    "upper": 1.77,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Metastatic spread from cancer reported prior to random assignmentd 62 (1.5) 51 (1.2) 1.23 (0.85 to 1.77) 28 (0.6) 24 (0.5) 1.18 (0.68 to 2.03)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   },
+   "endpointDefinition": "Distant recurrence of the same cancer reported before randomisation"
+  },
+  {
+   "id": "p49-asp-blood",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from blood or lymphatic cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.28,
+   "confidenceInterval": {
+    "lower": 0.65,
+    "upper": 2.51,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Hematological or lymphatic cancer 92 (2.2) 95 (2.2) 0.98 (0.73 to 1.30) 19 (0.4) 15 (0.3) 1.28 (0.65 to 2.51)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-blood-rates",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from blood or lymphatic cancer per 1000 person-years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "incidence-rate",
+   "perPersonYears": 1000,
+   "groups": [
+    {
+     "group": "Aspirin",
+     "rate": 0.4,
+     "events": 19
+    },
+    {
+     "group": "Placebo",
+     "rate": 0.3,
+     "events": 15
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 2",
+    "text": "Hematological or lymphatic cancer 92 (2.2) 95 (2.2) 0.98 (0.73 to 1.30) 19 (0.4) 15 (0.3) 1.28 (0.65 to 2.51)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Cancer endpoint Cancer incidencea Cancer mortalityb,c No. individuals with cancer diagnosis (rate per 1000 person-years) Aspirin vs placebo No. individuals dying from cancer (rate per 1000 person-years) Aspirin vs placebo Aspirin Placebo HR (95% CI) Aspirin Placebo HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-solid",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from solid tumours",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.33,
+   "confidenceInterval": {
+    "lower": 1.11,
+    "upper": 1.61,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "All solid tumorsb 893 (21.7) 859 (20.7) 1.05 (0.95 to 1.15) 259 (5.9) 196 (4.4) 1.33 (1.11 to 1.61)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-solid-rates",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from solid tumours per 1000 person-years",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "incidence-rate",
+   "perPersonYears": 1000,
+   "groups": [
+    {
+     "group": "Aspirin",
+     "rate": 5.9,
+     "events": 259
+    },
+    {
+     "group": "Placebo",
+     "rate": 4.4,
+     "events": 196
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "All solid tumorsb 893 (21.7) 859 (20.7) 1.05 (0.95 to 1.15) 259 (5.9) 196 (4.4) 1.33 (1.11 to 1.61)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-stage-one",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from stage I solid tumours",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 0.56,
+   "confidenceInterval": {
+    "lower": 0.19,
+    "upper": 1.67,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Stage 1 210 (5.0) 225 (5.3) 0.94 (0.78 to 1.13) 5 (0.1) 9 (0.2) 0.56 (0.19 to 1.67)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-stage-two",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from stage II solid tumours",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.8,
+   "confidenceInterval": {
+    "lower": 0.79,
+    "upper": 4.06,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Stage 2 219 (5.2) 236 (5.5) 0.94 (0.78 to 1.12) 16 (0.4) 9 (0.2) 1.80 (0.79 to 4.06)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-stage-three",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from stage III solid tumours",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 2.11,
+   "confidenceInterval": {
+    "lower": 1.03,
+    "upper": 4.33,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Stage 3 98 (2.3) 99 (2.3) 1.00 (0.75 to 1.32) 23 (0.5) 11 (0.2) 2.11 (1.03 to 4.33)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-stage-four",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from stage IV solid tumours",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.31,
+   "confidenceInterval": {
+    "lower": 1.04,
+    "upper": 1.64,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Stage 4c 275 (6.5) 228 (5.3) 1.22 (1.02 to 1.45) 172 (3.9) 133 (3.00) 1.31 (1.04 to 1.64)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-unstaged",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from solid tumours of uncertain stage",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.89,
+   "confidenceInterval": {
+    "lower": 1.03,
+    "upper": 3.47,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Uncertain stage 91 (2.1) 71 (1.7) 1.29 (0.95 to 1.76) 30 (0.7) 16 (0.4) 1.89 (1.03 to 3.47)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-prostate",
+   "cohort": "p49-asp-men",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer, men",
+   "endpoint": "Death from prostate cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.02,
+   "confidenceInterval": {
+    "lower": 0.52,
+    "upper": 2.01,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Prostatee 199 (11.1) 202 (11.1) 1.00 (0.82 to 1.21) 17 (0.9) 17 (0.9) 1.02 (0.52 to 2.01)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-colorectal",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from colorectal cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.77,
+   "confidenceInterval": {
+    "lower": 1.02,
+    "upper": 3.06,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Colorectal 139 (3.3) 137 (3.2) 1.02 (0.81 to 1.30) 35 (0.8) 20 (0.5) 1.77 (1.02 to 3.06)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-breast",
+   "cohort": "p49-asp-women",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer, women",
+   "endpoint": "Death from breast cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 2.15,
+   "confidenceInterval": {
+    "lower": 0.88,
+    "upper": 5.27,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Breastf 127 (5.3) 124 (5.1) 1.03 (0.80 to 1.32) 15 (0.6) 7 (0.3) 2.15 (0.88 to 5.27)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-melanoma",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from melanoma",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.51,
+   "confidenceInterval": {
+    "lower": 0.62,
+    "upper": 3.69,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Melanoma 87 (2.0) 106 (2.5) 0.83 (0.62 to 1.10) 12 (0.3) 8 (0.2) 1.51 (0.62 to 3.69)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-lung",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from lung cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.09,
+   "confidenceInterval": {
+    "lower": 0.74,
+    "upper": 1.59,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Lung 86 (2.0) 84 (2.0) 1.03 (0.76 to 1.40) 55 (1.2) 51 (1.1) 1.09 (0.74 to 1.59)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-bladder",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from bladder cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 0.9,
+   "confidenceInterval": {
+    "lower": 0.35,
+    "upper": 2.33,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Bladder 37 (0.9) 38 (0.9) 0.98 (0.62 to 1.54) 8 (0.2) 9 (0.2) 0.90 (0.35 to 2.33)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-brain",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from brain cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.57,
+   "confidenceInterval": {
+    "lower": 0.68,
+    "upper": 3.62,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Brain 18 (0.4) 9 (0.2) 2.02 (0.91 to 4.49) 14 (0.3) 9 (0.2) 1.57 (0.68 to 3.62)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-biliary",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from gallbladder or bile duct cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.01,
+   "confidenceInterval": {
+    "lower": 0.38,
+    "upper": 2.69,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Gallbladder or bile duct 11 (0.3) 12 (0.3) 0.93 (0.41 to 2.10) 8 (0.2) 8 (0.2) 1.01 (0.38 to 2.69)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-kidney",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from kidney cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 2.28,
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 7.39,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Kidney 25 (0.6) 18 (0.4) 1.40 (0.76 to 2.57) 9 (0.2) 4 (0.1) 2.28 (0.70 to 7.39)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-mesothelioma",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from mesothelioma",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 2.53,
+   "confidenceInterval": {
+    "lower": 0.49,
+    "upper": 13.03,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Mesothelioma 9 (0.2) 6 (0.1) 1.52 (0.54 to 4.26) 5 (0.1) 2 (0.05) 2.53 (0.49 to 13.03)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-oesophageal",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from oesophageal cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 0.54,
+   "confidenceInterval": {
+    "lower": 0.22,
+    "upper": 1.36,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Esophageal 11 (0.3) 18 (0.4) 0.62 (0.29 to 1.30) 7 (0.2) 13 (0.3) 0.54 (0.22 to 1.36)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-gynae",
+   "cohort": "p49-asp-women",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer, women",
+   "endpoint": "Death from ovarian or endometrial cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.16,
+   "confidenceInterval": {
+    "lower": 0.55,
+    "upper": 2.43,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Ovary or endometriumf 40 (1.6) 37 (1.5) 1.09 (0.69 to 1.70) 15 (0.6) 13 (0.5) 1.16 (0.55 to 2.43)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-pancreas",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from pancreatic cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 1.39,
+   "confidenceInterval": {
+    "lower": 0.8,
+    "upper": 2.45,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Pancreatic 37 (0.9) 29 (0.7) 1.29 (0.79 to 2.09) 29 (0.7) 21 (0.5) 1.39 (0.80 to 2.45)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  },
+  {
+   "id": "p49-asp-stomach",
+   "cohort": "p49-asp",
+   "population": "Community-dwelling older adults in Australia and the United States, with or without prior cancer",
+   "endpoint": "Death from stomach cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "analysis": "secondary",
+   "timeOrigin": "randomization",
+   "analysisSet": "intention-to-treat",
+   "kind": "relative-effect",
+   "measure": "hazard-ratio",
+   "group": "Aspirin",
+   "referenceGroup": "Placebo",
+   "estimate": 2.27,
+   "confidenceInterval": {
+    "lower": 0.7,
+    "upper": 7.38,
+    "levelPercent": 95
+   },
+   "model": {
+    "type": "cox"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7936068/",
+    "location": "Table 3",
+    "text": "Stomach 18 (0.4) 11 (0.3) 1.65 (0.78 to 3.49) 9 (0.2) 4 (0.1) 2.27 (0.70 to 7.38)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Cancer stage at diagnosis or anatomical site Cancer incidencea Cancer mortalitya Aspirin Placebo Aspirin vs placebo Aspirin Placebo Aspirin vs placebo No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI) No. cancer events (rate per 1000 person-years) No. cancer events (rate per 1000 person-years) HR (95% CI)"
+   }
+  }
+ ],
+ "33991479": [
+  {
+   "id": "p49-uk-mms-deaths",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer by end of follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "observed-proportion",
+   "assessment": "Through June 2020",
+   "groups": [
+    {
+     "group": "Annual multimodal screening",
+     "numerator": 296,
+     "denominator": 50625
+    },
+    {
+     "group": "No screening",
+     "numerator": 619,
+     "denominator": 101314
+    }
+   ],
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "At censorship, 1206 (0·6%) women had died of ovarian cancer: 296 (0·6%) of 50 625 in the MMS group, 291 (0·6%) of 50 623 in the USS group, and 619 (0·6%) of 101 314 in the no screening group."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "All analyses were by intention to screen. The primary mortality analysis was an MMS versus no screening and USS versus no screening analysis of the primary outcome using the versatile test,19 with a Royston-Parmar model to estimate survival differences. We defined survival time from date of randomisation (t0=0) to date of death due to ovarian or tubal cancer or censorship, or sooner if the volunteer died of another cause or was lost to follow-up."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p49-uk-mms-primary",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer, primary test",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "comparison-test",
+   "groups": [
+    "Annual multimodal screening",
+    "No screening"
+   ],
+   "referenceGroup": "No screening",
+   "hypothesisTest": {
+    "test": "Versatile test",
+    "pValue": 0.58,
+    "relation": "equal"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "The versatile test (primary analysis) showed that there was no evidence of a reduction in ovarian and tubal cancer deaths in either the MMS (p=0·58) or USS (p=0·36) group compared with the no screening group (table 3)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "All analyses were by intention to screen. The primary mortality analysis was an MMS versus no screening and USS versus no screening analysis of the primary outcome using the versatile test,19 with a Royston-Parmar model to estimate survival differences. We defined survival time from date of randomisation (t0=0) to date of death due to ovarian or tubal cancer or censorship, or sooner if the volunteer died of another cause or was lost to follow-up."
+   }
+  },
+  {
+   "id": "p49-uk-mms-sensitivity",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer, comparable electronic records only",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "comparison-test",
+   "groups": [
+    "Annual multimodal screening",
+    "No screening"
+   ],
+   "referenceGroup": "No screening",
+   "hypothesisTest": {
+    "test": "Versatile test",
+    "pValue": 0.6,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "A sensitivity analysis that only considered data obtained by equivalent means of electronic health records across all three groups also showed no evidence of a difference using the versatile test result for both the MMS (p=0·60) and USS (p=0·37) group (appendix p 9)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "All analyses were by intention to screen. The primary mortality analysis was an MMS versus no screening and USS versus no screening analysis of the primary outcome using the versatile test,19 with a Royston-Parmar model to estimate survival differences. We defined survival time from date of randomisation (t0=0) to date of death due to ovarian or tubal cancer or censorship, or sooner if the volunteer died of another cause or was lost to follow-up."
+   }
+  },
+  {
+   "id": "p49-uk-mms-invasive",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from invasive epithelial ovarian or tubal cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "comparison-test",
+   "groups": [
+    "Annual multimodal screening",
+    "No screening"
+   ],
+   "referenceGroup": "No screening",
+   "hypothesisTest": {
+    "test": "Versatile test",
+    "pValue": 0.6,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "The versatile test for mortality reduction showed no evidence of difference in both the MMS group (p=0·60) and the USS group (p=0·33)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "We undertook a subgroup analysis using the versatile test of invasive epithelial ovarian and tubal cancer death, in which other ovarian cancers were censored at death."
+   }
+  },
+  {
+   "id": "p49-uk-mms-cox",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer, Cox model over all follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "analysis": "secondary",
+   "group": "Annual multimodal screening",
+   "referenceGroup": "No screening",
+   "model": {
+    "type": "cox"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.96,
+   "confidenceInterval": {
+    "lower": 0.83,
+    "upper": 1.1,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.52,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Table 3",
+    "text": "MMS 50 625 296 0·96 (0·83 to 1·10; 0·068) 0·52"
+   },
+   "context": {
+    "location": "Results",
+    "text": "A Cox model (secondary analysis) estimated a HR of 0·96 (95%CI 0·83–1·10) for MMS versus no screening and 0·94 (0·82–1·08) for USS versus no screening. A Cox model fitted only to data from 2015 onwards (secondary analysis) estimated a HR of 1·05 (95%CI 0·86–1·30) for MMS versus no screening and 0·99 (0·80–1·22) for USS versus no screening."
+   }
+  },
+  {
+   "id": "p49-uk-mms-late",
+   "cohort": "p49-uk-late",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen, follow-up from 2015 onwards",
+   "endpoint": "Death from ovarian or tubal cancer, Cox model from 2015 onwards",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "analysis": "secondary",
+   "group": "Annual multimodal screening",
+   "referenceGroup": "No screening",
+   "model": {
+    "type": "cox"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 1.05,
+   "confidenceInterval": {
+    "lower": 0.86,
+    "upper": 1.3,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.63,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Table 3",
+    "text": "MMS 45 999 136 1·05 (0·86 to 1·30; 0·112) 0·63"
+   },
+   "context": {
+    "location": "Results",
+    "text": "A Cox model (secondary analysis) estimated a HR of 0·96 (95%CI 0·83–1·10) for MMS versus no screening and 0·94 (0·82–1·08) for USS versus no screening. A Cox model fitted only to data from 2015 onwards (secondary analysis) estimated a HR of 1·05 (95%CI 0·86–1·30) for MMS versus no screening and 0·99 (0·80–1·22) for USS versus no screening."
+   }
+  },
+  {
+   "id": "p49-uk-uss-deaths",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer by end of follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "observed-proportion",
+   "assessment": "Through June 2020",
+   "groups": [
+    {
+     "group": "Annual transvaginal ultrasound",
+     "numerator": 291,
+     "denominator": 50623
+    },
+    {
+     "group": "No screening",
+     "numerator": 619,
+     "denominator": 101314
+    }
+   ],
+   "sourceConflict": {
+    "location": "Table 3",
+    "text": "USS 50 622 291 1·23 0·36",
+    "note": "The mortality table gives one fewer woman in the ultrasound arm than the cohort and mortality paragraphs. The counts here follow the prose."
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "At censorship, 1206 (0·6%) women had died of ovarian cancer: 296 (0·6%) of 50 625 in the MMS group, 291 (0·6%) of 50 623 in the USS group, and 619 (0·6%) of 101 314 in the no screening group."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "All analyses were by intention to screen. The primary mortality analysis was an MMS versus no screening and USS versus no screening analysis of the primary outcome using the versatile test,19 with a Royston-Parmar model to estimate survival differences. We defined survival time from date of randomisation (t0=0) to date of death due to ovarian or tubal cancer or censorship, or sooner if the volunteer died of another cause or was lost to follow-up."
+   },
+   "analysis": "primary"
+  },
+  {
+   "id": "p49-uk-uss-primary",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer, primary test",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "comparison-test",
+   "groups": [
+    "Annual transvaginal ultrasound",
+    "No screening"
+   ],
+   "referenceGroup": "No screening",
+   "hypothesisTest": {
+    "test": "Versatile test",
+    "pValue": 0.36,
+    "relation": "equal"
+   },
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "The versatile test (primary analysis) showed that there was no evidence of a reduction in ovarian and tubal cancer deaths in either the MMS (p=0·58) or USS (p=0·36) group compared with the no screening group (table 3)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "All analyses were by intention to screen. The primary mortality analysis was an MMS versus no screening and USS versus no screening analysis of the primary outcome using the versatile test,19 with a Royston-Parmar model to estimate survival differences. We defined survival time from date of randomisation (t0=0) to date of death due to ovarian or tubal cancer or censorship, or sooner if the volunteer died of another cause or was lost to follow-up."
+   }
+  },
+  {
+   "id": "p49-uk-uss-sensitivity",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer, comparable electronic records only",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "comparison-test",
+   "groups": [
+    "Annual transvaginal ultrasound",
+    "No screening"
+   ],
+   "referenceGroup": "No screening",
+   "hypothesisTest": {
+    "test": "Versatile test",
+    "pValue": 0.37,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "A sensitivity analysis that only considered data obtained by equivalent means of electronic health records across all three groups also showed no evidence of a difference using the versatile test result for both the MMS (p=0·60) and USS (p=0·37) group (appendix p 9)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "All analyses were by intention to screen. The primary mortality analysis was an MMS versus no screening and USS versus no screening analysis of the primary outcome using the versatile test,19 with a Royston-Parmar model to estimate survival differences. We defined survival time from date of randomisation (t0=0) to date of death due to ovarian or tubal cancer or censorship, or sooner if the volunteer died of another cause or was lost to follow-up."
+   }
+  },
+  {
+   "id": "p49-uk-uss-invasive",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from invasive epithelial ovarian or tubal cancer",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "comparison-test",
+   "groups": [
+    "Annual transvaginal ultrasound",
+    "No screening"
+   ],
+   "referenceGroup": "No screening",
+   "hypothesisTest": {
+    "test": "Versatile test",
+    "pValue": 0.33,
+    "relation": "equal"
+   },
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Results",
+    "text": "The versatile test for mortality reduction showed no evidence of difference in both the MMS group (p=0·60) and the USS group (p=0·33)."
+   },
+   "context": {
+    "location": "Statistical analysis",
+    "text": "We undertook a subgroup analysis using the versatile test of invasive epithelial ovarian and tubal cancer death, in which other ovarian cancers were censored at death."
+   }
+  },
+  {
+   "id": "p49-uk-uss-cox",
+   "cohort": "p49-uk",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen",
+   "endpoint": "Death from ovarian or tubal cancer, Cox model over all follow-up",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "analysis": "secondary",
+   "group": "Annual transvaginal ultrasound",
+   "referenceGroup": "No screening",
+   "model": {
+    "type": "cox"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.94,
+   "confidenceInterval": {
+    "lower": 0.82,
+    "upper": 1.08,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.37,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Table 3",
+    "text": "USS 50 622 291 0·94 (0·82 to 1·08; 0·067) 0·37"
+   },
+   "context": {
+    "location": "Results",
+    "text": "A Cox model (secondary analysis) estimated a HR of 0·96 (95%CI 0·83–1·10) for MMS versus no screening and 0·94 (0·82–1·08) for USS versus no screening. A Cox model fitted only to data from 2015 onwards (secondary analysis) estimated a HR of 1·05 (95%CI 0·86–1·30) for MMS versus no screening and 0·99 (0·80–1·22) for USS versus no screening."
+   }
+  },
+  {
+   "id": "p49-uk-uss-late",
+   "cohort": "p49-uk-late",
+   "population": "Postmenopausal women without increased familial ovarian cancer risk, intention to screen, follow-up from 2015 onwards",
+   "endpoint": "Death from ovarian or tubal cancer, Cox model from 2015 onwards",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-strategy",
+   "timeOrigin": "randomization",
+   "kind": "relative-effect",
+   "analysis": "secondary",
+   "group": "Annual transvaginal ultrasound",
+   "referenceGroup": "No screening",
+   "model": {
+    "type": "cox"
+   },
+   "measure": "hazard-ratio",
+   "estimate": 0.99,
+   "confidenceInterval": {
+    "lower": 0.8,
+    "upper": 1.22,
+    "levelPercent": 95
+   },
+   "hypothesisTest": {
+    "pValue": 0.91,
+    "relation": "equal"
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8192829/",
+    "location": "Table 3",
+    "text": "USS 46 079 128 0·99 (0·80 to 1·22; 0·107) 0·91"
+   },
+   "context": {
+    "location": "Results",
+    "text": "A Cox model (secondary analysis) estimated a HR of 0·96 (95%CI 0·83–1·10) for MMS versus no screening and 0·94 (0·82–1·08) for USS versus no screening. A Cox model fitted only to data from 2015 onwards (secondary analysis) estimated a HR of 1·05 (95%CI 0·86–1·30) for MMS versus no screening and 0·99 (0·80–1·22) for USS versus no screening."
+   }
+  }
+ ],
+ "34265047": [
+  {
+   "id": "p49-rock-best",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Best overall response at any time",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "at any time",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 74,
+     "numerator": 49,
+     "denominator": 66,
+     "confidenceInterval": {
+      "lower": 62,
+      "upper": 84,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 77,
+     "numerator": 51,
+     "denominator": 66,
+     "confidenceInterval": {
+      "lower": 65,
+      "upper": 87,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysisSet": "modified-intention-to-treat",
+   "endpointDefinition": "Complete or partial response by site investigators using NIH criteria for chronic graft-versus-host disease",
+   "analysis": "primary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "ORR 49 (74) 51 (77) 100 (76) 95% CI 62-84 65-87 68-83"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Efficacy end point Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total (N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-six",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Best overall response within six months",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "within six months",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 71,
+     "numerator": 47,
+     "denominator": 66,
+     "confidenceInterval": {
+      "lower": 59,
+      "upper": 82,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 73,
+     "numerator": 48,
+     "denominator": 66,
+     "confidenceInterval": {
+      "lower": 60,
+      "upper": 83,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysisSet": "modified-intention-to-treat",
+   "endpointDefinition": "Complete or partial response by site investigators using NIH criteria for chronic graft-versus-host disease",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "ORR for responses occurring within 6 mo of treatment 47 (71) 48 (73) 95 (72) 95% CI 59-82 60-83 64-80"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Efficacy end point Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total (N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-year",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Best overall response within twelve months",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "within twelve months",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 74,
+     "numerator": 49,
+     "denominator": 66,
+     "confidenceInterval": {
+      "lower": 62,
+      "upper": 84,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 76,
+     "numerator": 50,
+     "denominator": 66,
+     "confidenceInterval": {
+      "lower": 64,
+      "upper": 86,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysisSet": "modified-intention-to-treat",
+   "endpointDefinition": "Complete or partial response by site investigators using NIH criteria for chronic graft-versus-host disease",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "ORR for responses occurring within 12 mo of treatment 49 (74) 50 (76) 99 (75) 95% CI 62-84 64-86 67-82"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Efficacy end point Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total (N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-cr-six",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Complete response within six months",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "within six months",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 3,
+     "numerator": 2,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 2,
+     "numerator": 1,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "ORR for responses occurring within 6 mo of treatment 47 (71) 48 (73) 95 (72) 95% CI 59-82 60-83 64-80 CR 2 (3) 1 (2) 3 (2)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Efficacy end point Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total (N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-cr-year",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Complete response within twelve months",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "within twelve months",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 6,
+     "numerator": 4,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 3,
+     "numerator": 2,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "ORR for responses occurring within 12 mo of treatment 49 (74) 50 (76) 99 (75) 95% CI 62-84 64-86 67-82 CR 4 (6) 2 (3) 6 (5)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Efficacy end point Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total (N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-steroid-reduction",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Reduced their corticosteroid dose",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 64,
+     "numerator": 42,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 67,
+     "numerator": 44,
+     "denominator": 66
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "Proportion with CS reduction 42 (64) 44 (67) 86 (65)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Efficacy end point Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total (N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-steroid-stop",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Stopped corticosteroids",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 20,
+     "numerator": 13,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 23,
+     "numerator": 15,
+     "denominator": 66
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "CS discontinuation 13 (20) 15 (23) 28 (21)"
+   },
+   "context": {
+    "location": "Table 2",
+    "text": "Efficacy end point Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total (N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-symptoms",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Clinically meaningful symptom improvement",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment compared with baseline",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 59,
+     "numerator": 39
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 62,
+     "numerator": 41
+    }
+   ],
+   "patientReported": {
+    "instrument": "Lee Symptom Scale",
+    "domain": "Seven-day summary score",
+    "meaningfulChange": {
+     "points": 7,
+     "direction": "improvement"
+    }
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "analysis": "secondary",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "Overall 39 (59) 41 (62) 80 (61)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Clinically meaningful improvement (≥7-point reduction) in 7-day LSS summary score from baseline with belumosudil 200 mg daily and 200 mg twice daily was observed in 59% and 62% of the mITT population, respectively."
+   }
+  },
+  {
+   "id": "p49-rock-responders",
+   "cohort": "p49-rock-responders",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants, responders",
+   "endpoint": "Clinically meaningful symptom improvement",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment compared with baseline",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 69,
+     "numerator": 34,
+     "denominator": 49
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 71,
+     "numerator": 36,
+     "denominator": 51
+    }
+   ],
+   "patientReported": {
+    "instrument": "Lee Symptom Scale",
+    "domain": "Seven-day summary score",
+    "meaningfulChange": {
+     "points": 7,
+     "direction": "improvement"
+    }
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "Responder, n/N (%) 34/49 (69) 36/51 (71) 70/100 (70)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Clinically meaningful improvement (≥7-point reduction) in 7-day LSS summary score from baseline with belumosudil 200 mg daily and 200 mg twice daily was observed in 59% and 62% of the mITT population, respectively."
+   }
+  },
+  {
+   "id": "p49-rock-nonresponders",
+   "cohort": "p49-rock-nonresponders",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants, nonresponders",
+   "endpoint": "Clinically meaningful symptom improvement",
+   "endpointType": "patient-reported",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "assessment": "During treatment compared with baseline",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 29,
+     "numerator": 5,
+     "denominator": 17
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 33,
+     "numerator": 5,
+     "denominator": 15
+    }
+   ],
+   "patientReported": {
+    "instrument": "Lee Symptom Scale",
+    "domain": "Seven-day summary score",
+    "meaningfulChange": {
+     "points": 7,
+     "direction": "improvement"
+    }
+   },
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "Nonresponder, n/N (%) 5/17 (29) 5/15 (33) 10/32 (31)"
+   },
+   "context": {
+    "location": "Results",
+    "text": "Clinically meaningful improvement (≥7-point reduction) in 7-day LSS summary score from baseline with belumosudil 200 mg daily and 200 mg twice daily was observed in 59% and 62% of the mITT population, respectively."
+   }
+  },
+  {
+   "id": "p49-rock-ffs-six",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Failure-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 6,
+    "unit": "months"
+   },
+   "timeOrigin": "start-of-treatment",
+   "endpointDefinition": "Freedom from new therapy for chronic graft-versus-host disease, relapse or non-relapse mortality",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 73,
+     "confidenceInterval": {
+      "lower": 61,
+      "upper": 83,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 76,
+     "confidenceInterval": {
+      "lower": 63,
+      "upper": 84,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "FFS at 6 mo (95% CI), % 73 (61-83) 76 (63-84) 75 (66-81)"
+   },
+   "context": {
+    "location": "Study end points",
+    "text": "FFS was defined as the interval between the start of belumosudil and the addition of a new cGVHD therapy, relapse, or NRM."
+   }
+  },
+  {
+   "id": "p49-rock-ffs-year",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Failure-free survival",
+   "endpointType": "clinical",
+   "groupBasis": "assigned-treatment",
+   "kind": "landmark-rate",
+   "landmark": {
+    "value": 12,
+    "unit": "months"
+   },
+   "timeOrigin": "start-of-treatment",
+   "endpointDefinition": "Freedom from new therapy for chronic graft-versus-host disease, relapse or non-relapse mortality",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "percent": 57,
+     "confidenceInterval": {
+      "lower": 44,
+      "upper": 68,
+      "levelPercent": 95
+     }
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "percent": 56,
+     "confidenceInterval": {
+      "lower": 43,
+      "upper": 67,
+      "levelPercent": 95
+     }
+    }
+   ],
+   "analysis": "secondary",
+   "analysisSet": "modified-intention-to-treat",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 2",
+    "text": "FFS at 12 mo (95% CI), % 57 (44-68) 56 (43-67) 56 (47-64)"
+   },
+   "context": {
+    "location": "Study end points",
+    "text": "FFS was defined as the interval between the start of belumosudil and the addition of a new cGVHD therapy, relapse, or NRM."
+   }
+  },
+  {
+   "id": "p49-rock-any-adverse-event",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Any adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 65,
+     "percent": 99,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 66,
+     "percent": 100,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Any AE 65 (99) 66 (100) 131 (99)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-any-grade-3-or-higher-adverse-event",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Any grade 3 or higher adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 37,
+     "percent": 56,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 34,
+     "percent": 52,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Grade ≥3 AEs 37 (56) 34 (52) 71 (54)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-drug-related-adverse-event",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Drug-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 49,
+     "percent": 74,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 40,
+     "percent": 61,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Drug-related AEs 49 (74) 40 (61) 89 (67)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-serious-adverse-event",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Serious adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 27,
+     "percent": 41,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 23,
+     "percent": 35,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "SAEs 27 (41) 23 (35) 50 (38)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-death-during-the-study",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Death during the study",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 8,
+     "percent": 12,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 6,
+     "percent": 9,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Deaths* 8 (12) 6 (9) 14 (11)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-drug-related-serious-adverse-event",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Drug-related serious adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 5,
+     "percent": 8,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 2,
+     "percent": 3,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Drug-related SAEs 5 (8) 2 (3) 7 (5)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-fatigue",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Fatigue",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 30,
+     "percent": 46
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 20,
+     "percent": 30
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Fatigue 30 (46) 20 (30) 50 (38)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-diarrhoea",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Diarrhoea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 23,
+     "percent": 35
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 21,
+     "percent": 32
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Diarrhea 23 (35) 21 (32) 44 (33)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-nausea",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Nausea",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 23,
+     "percent": 35
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 18,
+     "percent": 27
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Nausea 23 (35) 18 (27) 41 (31)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-cough",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Cough",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 20,
+     "percent": 30
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 17,
+     "percent": 26
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Cough 20 (30) 17 (26) 37 (28)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-upper-respiratory-tract-infection",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Upper respiratory tract infection",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 17,
+     "percent": 26
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 18,
+     "percent": 27
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Upper respiratory tract infection 17 (26) 18 (27) 35 (27)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-shortness-of-breath",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Shortness of breath",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 21,
+     "percent": 32
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 12,
+     "percent": 18
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Dyspnea 21 (32) 12 (18) 33 (25)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-headache",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Headache",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 13,
+     "percent": 20
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 18,
+     "percent": 27
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Headache 13 (20) 18 (27) 31 (24)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-peripheral-oedema",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Peripheral oedema",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 17,
+     "percent": 26
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 13,
+     "percent": 20
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Peripheral edema 17 (26) 13 (20) 30 (23)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-vomiting",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Vomiting",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 18,
+     "percent": 27
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 10,
+     "percent": 15
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Vomiting 18 (27) 10 (15) 28 (21)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-muscle-spasms",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Muscle spasms",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 13,
+     "percent": 20
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 13,
+     "percent": 20
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Muscle spasms 13 (20) 13 (20) 26 (20)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "All grades in ≥20% of subjects (overall)"
+   }
+  },
+  {
+   "id": "p49-rock-grade-3-or-higher-pneumonia",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Grade 3 or higher pneumonia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 6,
+     "percent": 9
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 4,
+     "percent": 6
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Pneumonia 6 (9) 4 (6) 10 (8)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Grade ≥3 in ≥5% of subjects in either arm"
+   }
+  },
+  {
+   "id": "p49-rock-grade-3-or-higher-hypertension",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Grade 3 or higher hypertension",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 4,
+     "percent": 6
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 4,
+     "percent": 6
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Hypertension 4 (6) 4 (6) 8 (6)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Grade ≥3 in ≥5% of subjects in either arm"
+   }
+  },
+  {
+   "id": "p49-rock-grade-3-or-higher-hyperglycaemia",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Grade 3 or higher hyperglycaemia",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 3,
+     "percent": 5
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 3,
+     "percent": 5
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "adverseEventGrade": {
+    "minimum": 3
+   },
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Hyperglycemia 3 (5) 3 (5) 6 (5)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "Grade ≥3 in ≥5% of subjects in either arm"
+   }
+  },
+  {
+   "id": "p49-rock-liver-related-adverse-event",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Liver-related adverse event",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 12,
+     "percent": 18,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 19,
+     "percent": 29,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Liver-related AEs 12 (18) 19 (29) 31 (24)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-increased-gamma-glutamyltransferase",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Increased gamma-glutamyltransferase",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 6,
+     "percent": 9,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 10,
+     "percent": 15,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "GGT increased 6 (9) 10 (15) 16 (12)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-increased-aspartate-aminotransferase",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Increased aspartate aminotransferase",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 5,
+     "percent": 8,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 8,
+     "percent": 12,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "AST increased 5 (8) 8 (12) 13 (10)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-increased-alanine-aminotransferase",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Increased alanine aminotransferase",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 4,
+     "percent": 6,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 7,
+     "percent": 11,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "ALT increased 4 (6) 7 (11) 11 (8)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-increased-blood-alkaline-phosphatase",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Increased blood alkaline phosphatase",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 4,
+     "percent": 6,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 6,
+     "percent": 9,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Blood alkaline phosphatase increased 4 (6) 6 (9) 10 (8)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-low-albumin",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Low albumin",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 2,
+     "percent": 3,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 2,
+     "percent": 3,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Hypoalbuminemia 2 (3) 2 (3) 4 (3)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-increased-transaminases",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Increased transaminases",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "reported-percentage",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 1,
+     "percent": 2,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 1,
+     "percent": 2,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Transaminases increased 1 (2) 1 (2) 2 (2)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-increased-conjugated-bilirubin",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Increased conjugated bilirubin",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 1,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 0,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "Bilirubin conjugated increased 1 (2) 0 1 (1)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  },
+  {
+   "id": "p49-rock-increased-liver-function-test",
+   "cohort": "p49-rock",
+   "population": "Chronic graft-versus-host disease after two to five systemic lines, treated participants",
+   "endpoint": "Increased liver function test",
+   "endpointType": "safety",
+   "groupBasis": "assigned-treatment",
+   "kind": "observed-proportion",
+   "groups": [
+    {
+     "group": "Belumosudil once daily",
+     "numerator": 1,
+     "denominator": 66
+    },
+    {
+     "group": "Belumosudil twice daily",
+     "numerator": 0,
+     "denominator": 66
+    }
+   ],
+   "analysisSet": "safety",
+   "assessment": "During ROCKstar",
+   "source": {
+    "section": "full-text",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8641099/",
+    "location": "Table 3",
+    "text": "LFT increased 1 (2) 0 1 (1)"
+   },
+   "context": {
+    "location": "Table 3",
+    "text": "AE Belumosudil, 200 mg daily(n = 66) Belumosudil, 200 mg twice daily(n = 66) Total(N = 132)"
+   }
+  }
+ ]
+}

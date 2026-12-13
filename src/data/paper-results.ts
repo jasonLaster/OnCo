@@ -453,5 +453,8 @@ if (!keyPapers.some(p => p.pmid === "35706488")) {
     ],
   });
 }
+import pool182 from "./paper-results-fulltext-pool182-gynae-rare-2026-12.json";
+import { registerPool182 } from "./reasoning/ingestion-backfill-pool182-gynae-rare-2026-12";
+registerPool182(byPmid, keyPapers, pool182);
 
 export const paperResults: Record<string, PaperResult[]> = z.record(z.string().regex(/^\d+$/), z.array(PaperResultSchema).min(1)).parse(byPmid);

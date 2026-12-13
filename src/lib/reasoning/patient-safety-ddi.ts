@@ -45,6 +45,8 @@ export function ddiIndex(g: ArgumentGraph, substrates: readonly string[]): DdiIn
     }
   }
   index.inr = [...inr].sort();
+  // RAPAMUNE §7, DailyMed 3275b824-3f82-4151-2ab2-0036a9ba0acc, supplements the interaction table.
+  if (!index.pgp.includes("sirolimus")) index.pgp.push("sirolimus");
   index.pgp.sort();
   index.cyp2c8.sort();
   index.cyp1a2.sort();
@@ -52,6 +54,6 @@ export function ddiIndex(g: ArgumentGraph, substrates: readonly string[]): DdiIn
   return index;
 }
 
-export function ddiAlertsFor(g: ArgumentGraph, option: string, regimens: string[][], patient: Situation, substrates: readonly string[]) {
-  return ddiWarnings(option, regimens, patient, ddiIndex(g, substrates));
+export function ddiAlertsFor(g: ArgumentGraph, option: string, regimens: string[][], patient: Situation, substrates: readonly string[], pgpExposure?: string | number) {
+  return ddiWarnings(option, regimens, patient, ddiIndex(g, substrates), pgpExposure);
 }

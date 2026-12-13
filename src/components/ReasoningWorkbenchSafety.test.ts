@@ -537,10 +537,11 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
       return false;
     });
   };
-  const atomCases: Record<string, number>[] = [
+  const atomCases: Record<string, number | string>[] = [
     { anc: 800 }, { anc: 1200 }, { anc: 1500 }, { creatinineClearanceMlMin: 25 }, { creatinineClearanceMlMin: 45 }, { creatinineClearanceMlMin: 75 },
     { priorDoxorubicinMgM2: 450 }, { priorEpirubicinMgM2: 900 }, { priorLiposomalDoxorubicinMgM2: 450 }, { priorCisplatinMgM2: 300 },
     { qtcMs: 485 }, { platinumFreeMonths: 5 },
+    { neuropathyGrade: 2 }, { priorMediastinalRadiotherapyGy: 20 }, { pgpComedication: "strong-inducer" }, { pgpComedication: "strong-inhibitor" },
   ];
 
   it("copies the hepatitis B lists and the assay dimensions word for word", () => {
@@ -558,9 +559,9 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
     const serverOnly: string[] = [], browserOnly: string[] = [];
     for (const m of decisionModels) {
       const options = liteOptions(m);
-      const cases: [string, Situation, Record<string, number> | undefined][] = [
+      const cases: [string, Situation, Record<string, number | string> | undefined][] = [
         ...SAFETY_DIMENSIONS.flatMap((d) => (values[d] ?? []).map((v) => [`${d}=${v}`, { ...m.situation, [d]: [v] } as Situation, undefined] as [string, Situation, undefined])),
-        ...atomCases.map((atoms) => [JSON.stringify(atoms), m.situation as Situation, atoms] as [string, Situation, Record<string, number>]),
+        ...atomCases.map((atoms) => [JSON.stringify(atoms), m.situation as Situation, atoms] as [string, Situation, Record<string, number | string>]),
       ];
       for (const [label, patient, atoms] of cases) {
         runs++;
@@ -596,6 +597,39 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
       browser: safetyAlertsLite(liteOptions(m), m.situation as never, patient as never, parents, atoms).filter((a) => a.option === option).map(pick).sort(),
     };
   };
+
+  it("warns once for cabazitaxel with stated or measured grade 2 or worse neuropathy", () => {
+    const option = "mprost-cabazitaxel";
+    const high = { baselineNeuropathy: ["grade-2-or-higher"] };
+    for (const result of [both(option, high), both(option, {}, { neuropathyGrade: 2 }), both(option, high, { neuropathyGrade: 3 })]) {
+      expect(result.server.filter(x => x.startsWith("neuropathy/"))).toEqual(["neuropathy/warning/cabazitaxel"]);
+      expect(result.browser).toEqual(result.server);
+    }
+    expect(both(option, { baselineNeuropathy: ["none-or-grade-1"] }, { neuropathyGrade: 1 }).browser).not.toContain("neuropathy/warning/cabazitaxel");
+  });
+
+  it("warns for mediastinal irradiation with or without an independent cumulative hold", () => {
+    const gate = "anthracycline-after-mediastinal-radiotherapy/warning/";
+    for (const priorDoxorubicinMgM2 of [100, 400]) {
+      const { server, browser } = both("tet-cap", {}, { priorDoxorubicinMgM2, priorMediastinalRadiotherapyGy: "20" });
+      expect(server).toContain(gate + "doxorubicin");
+      expect(server.includes("anthracycline-cumulative/hold/doxorubicin")).toBe(priorDoxorubicinMgM2 === 400);
+      expect(browser).toEqual(server);
+    }
+    expect(both("ks-art-pld", {}, { priorMediastinalRadiotherapyGy: 1 }).browser).toContain(gate + "pegylated-liposomal-doxorubicin");
+    expect(both("tet-cap", {}, { priorMediastinalRadiotherapyGy: 0 }).browser).not.toContain(gate + "doxorubicin");
+  });
+
+  it("screens the sirolimus switch for P-gp exposure in either direction", () => {
+    for (const direction of ["inhibitor", "inducer"]) {
+      const { server, browser } = both("ks-sirolimus-switch", {}, { pgpComedication: "strong-" + direction });
+      expect(server).toContain(`pgp-${direction}/warning/sirolimus`);
+      expect(browser).toEqual(server);
+    }
+    const stated = both("ks-sirolimus-switch", { pgpComedication: ["inhibitor"] });
+    expect(stated.server).toContain("pgp-inhibitor/warning/sirolimus");
+    expect(stated.browser).toEqual(stated.server);
+  });
 
   it("holds liposomal doxorubicin and liposomal daunorubicin for Kaposi sarcoma on a reduced ejection fraction (P0-1)", () => {
     for (const option of ["ks-art-pld", "ks-art-liposomal-daunorubicin", "ks-classic-pld"]) {

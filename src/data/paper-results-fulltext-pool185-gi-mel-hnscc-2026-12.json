@@ -1,0 +1,1664 @@
+{
+  "29884413": [
+    {
+      "id": "hn-cm141-os-2018",
+      "cohort": "hn-cm141",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy (240 assigned nivolumab, 121 assigned investigator’s choice)",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+      "estimate": 0.68,
+      "timeOrigin": "randomization",
+      "confidenceInterval": {
+        "lower": 0.54,
+        "upper": 0.86,
+        "levelPercent": 95
+      },
+      "maturity": {
+        "note": "Two-year follow-up with a minimum of 24.2 months; data cutoff September 2017."
+      },
+      "supersedes": "hn-cm141-os-2016",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "Consistent with the primary analysis, nivolumab demonstrated sustained OS benefit compared with IC, with a 32% reduction in risk of death; HR =0.68 (95% CI 0.54–0.86) with long-term follow-up (minimum 24.2 months)."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "context": {
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients.",
+        "location": "Methods, analysis populations and cutoff"
+      }
+    },
+    {
+      "id": "hn-cm141-os-24m",
+      "cohort": "hn-cm141",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy (240 assigned nivolumab, 121 assigned investigator’s choice)",
+      "kind": "landmark-rate",
+      "landmark": {
+        "value": 24,
+        "unit": "months"
+      },
+      "timeOrigin": "randomization",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 16.9,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.4,
+            "upper": 22
+          }
+        },
+        {
+          "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+          "percent": 6.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.7,
+            "upper": 11.3
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "The Kaplan-Meier–estimated 24-month OS rate with nivolumab (16.9% [95% CI 12.4%–22.0%]) was nearly triple that of IC (6.0% [95% CI 2.7%–11.3%])."
+      },
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "context": {
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients.",
+        "location": "Methods, analysis populations and cutoff"
+      }
+    },
+    {
+      "id": "p185-hn-consistency",
+      "cohort": "hn-cm141",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "effect-modification-claim",
+      "contrast": "Nivolumab versus investigator’s choice",
+      "modifier": "HPV status",
+      "modifierBasis": "measured-characteristic",
+      "strata": [
+        "HPV positive",
+        "HPV negative"
+      ],
+      "claim": "consistent",
+      "support": "stratum-estimates",
+      "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy (240 assigned nivolumab, 121 assigned investigator’s choice)",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "OS benefit with nivolumab was observed in both patients with HPVpositive and HPV-negative tumors, and benefit was maintained with long-term (2-year) follow-up (Fig. 3). Nivolumab demonstrated approximately 40% reduction in the risk of death compared with IC in both the HPV-positive subgroup (HR =0.60 [95% CI 0.37–0.97]) as well as the HPV-negative subgroup (HR =0.59 [95% CI 0.38–0.92])."
+      },
+      "context": {
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients.",
+        "location": "Methods, analysis populations and cutoff"
+      }
+    },
+    {
+      "id": "p185-hn-hpv-pos",
+      "cohort": "p185-hn-hpv-pos",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+      "estimate": 0.6,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.37,
+        "upper": 0.97
+      },
+      "subgroup": {
+        "definition": "HPV-positive by p16 staining",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy (240 assigned nivolumab, 121 assigned investigator’s choice)",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "Nivolumab demonstrated approximately 40% reduction in the risk of death compared with IC in both the HPV-positive subgroup (HR =0.60 [95% CI 0.37–0.97]) as well as the HPV-negative subgroup (HR =0.59 [95% CI 0.38–0.92])."
+      },
+      "context": {
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients.",
+        "location": "Methods, analysis populations and cutoff"
+      }
+    },
+    {
+      "id": "p185-hn-hpv-neg",
+      "cohort": "p185-hn-hpv-neg",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.38,
+        "upper": 0.92
+      },
+      "subgroup": {
+        "definition": "HPV-negative by p16 staining",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy (240 assigned nivolumab, 121 assigned investigator’s choice)",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "Nivolumab demonstrated approximately 40% reduction in the risk of death compared with IC in both the HPV-positive subgroup (HR =0.60 [95% CI 0.37–0.97]) as well as the HPV-negative subgroup (HR =0.59 [95% CI 0.38–0.92])."
+      },
+      "context": {
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients.",
+        "location": "Methods, analysis populations and cutoff"
+      }
+    },
+    {
+      "id": "p185-hn-pfs-pos",
+      "cohort": "hn-cm141-pdl1-pos",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+      "estimate": 0.59,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.41,
+        "upper": 0.84
+      },
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression at least 1%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy (240 assigned nivolumab, 121 assigned investigator’s choice)",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "The HR for PFS was 0.59 (95% CI 0.41–0.84) in PD-L1 expressors and 1.13 (95% CI 0.75–1.71) in PD-L1 non-expressors."
+      },
+      "context": {
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients.",
+        "location": "Methods, analysis populations and cutoff"
+      }
+    },
+    {
+      "id": "p185-hn-pfs-neg",
+      "cohort": "hn-cm141-pdl1-neg",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Nivolumab",
+      "referenceGroup": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+      "estimate": 1.13,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.75,
+        "upper": 1.71
+      },
+      "subgroup": {
+        "definition": "Tumour PD-L1 expression below 1%",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "population": "CheckMate 141, recurrent squamous-cell carcinoma of the head and neck progressing within 6 months of platinum-based chemotherapy (240 assigned nivolumab, 121 assigned investigator’s choice)",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "minimum",
+        "value": 24.2,
+        "unit": "months"
+      },
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "The HR for PFS was 0.59 (95% CI 0.41–0.84) in PD-L1 expressors and 1.13 (95% CI 0.75–1.71) in PD-L1 non-expressors."
+      },
+      "context": {
+        "text": "The current analyses are based on a September 2017 data cutoff, representing a minimum follow-up of 24.2 months. Efficacy analyses were conducted in all randomized patients (intent-to-treat [ITT] population), and safety analyses were conducted in all treated patients.",
+        "location": "Methods, analysis populations and cutoff"
+      }
+    },
+    {
+      "id": "p185-hn-serious",
+      "cohort": "p164-hn-treated",
+      "endpoint": "Serious treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "CheckMate 141, all treated patients (236 nivolumab, 111 investigator’s choice)",
+      "analysisSet": "safety",
+      "nAnalysed": 347,
+      "kind": "reported-percentage",
+      "assessment": "Through the September 2017 cutoff",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 7.2
+        },
+        {
+          "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+          "percent": 15.3
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "The incidence of serious TRAEs was lower in the nivolumab arm (7.2%) compared with the IC arm (15.3%). A greater proportion of patients in the IC arm compared with the nivolumab arm discontinued the study due to TRAEs at any time (9.0% vs 4.2%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Among all treated patients (n =347), nivolumab demonstrated a favorable safety profile compared with IC with long-term follow-up."
+      }
+    },
+    {
+      "id": "p185-hn-stop",
+      "cohort": "p164-hn-treated",
+      "endpoint": "Study discontinuation due to treatment-related adverse events",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "CheckMate 141, all treated patients (236 nivolumab, 111 investigator’s choice)",
+      "analysisSet": "safety",
+      "nAnalysed": 347,
+      "kind": "reported-percentage",
+      "assessment": "Through the September 2017 cutoff",
+      "groups": [
+        {
+          "group": "Nivolumab",
+          "percent": 4.2
+        },
+        {
+          "group": "Investigator's choice of methotrexate, docetaxel or cetuximab",
+          "percent": 9
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6563923/",
+        "location": "Results",
+        "text": "The incidence of serious TRAEs was lower in the nivolumab arm (7.2%) compared with the IC arm (15.3%). A greater proportion of patients in the IC arm compared with the nivolumab arm discontinued the study due to TRAEs at any time (9.0% vs 4.2%)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Among all treated patients (n =347), nivolumab demonstrated a favorable safety profile compared with IC with long-term follow-up."
+      }
+    }
+  ],
+  "28632865": [
+    {
+      "id": "p185-cal-os-med",
+      "cohort": "biologic-first-line-cohort",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Cetuximab plus chemotherapy",
+          "median": 30,
+          "n": 578
+        },
+        {
+          "group": "Bevacizumab plus chemotherapy",
+          "median": 29,
+          "n": 559
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "Of 1137 patients, 874 (76.9%) patients died. Median follow-up for surviving patients (n = 263) was 47.4 months (range, 0.0–110.7 months). Eighty-two percent of patients (938 of 1137) experienced disease progression. No significant differences were observed for either overall survival or progression-free survival in the primary analysis cohort. Median overall survival was 30.0 months in the cetuximab-chemotherapy group and 29.0 months in the bevacizumab-chemotherapy group (stratified HR, 0.88; 95% CI, 0.77–1.01; P = .08)."
+      },
+      "analysis": "primary",
+      "endpointDefinition": "From study entry to death",
+      "followUp": {
+        "statistic": "median",
+        "value": 47.4,
+        "unit": "months",
+        "method": "survivors-only",
+        "spread": {
+          "type": "range",
+          "lower": 0,
+          "upper": 110.7
+        }
+      },
+      "context": {
+        "location": "Results",
+        "text": "Cure was the intent for 17.1% (99 of 578) of patients in the cetuximab group vs 13.2% (74 of 559) in the bevacizumab group."
+      },
+      "timeOrigin": "registration"
+    },
+    {
+      "id": "biologic-first-line-os",
+      "cohort": "biologic-first-line-cohort",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "group": "Cetuximab plus chemotherapy",
+      "referenceGroup": "Bevacizumab plus chemotherapy",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 1.01,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "Of 1137 patients, 874 (76.9%) patients died. Median follow-up for surviving patients (n = 263) was 47.4 months (range, 0.0–110.7 months). Eighty-two percent of patients (938 of 1137) experienced disease progression. No significant differences were observed for either overall survival or progression-free survival in the primary analysis cohort. Median overall survival was 30.0 months in the cetuximab-chemotherapy group and 29.0 months in the bevacizumab-chemotherapy group (stratified HR, 0.88; 95% CI, 0.77–1.01; P = .08)."
+      },
+      "analysis": "primary",
+      "endpointDefinition": "From study entry to death",
+      "context": {
+        "location": "Results",
+        "text": "Cure was the intent for 17.1% (99 of 578) of patients in the cetuximab group vs 13.2% (74 of 559) in the bevacizumab group."
+      },
+      "hypothesisTest": {
+        "pValue": 0.08,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "registration",
+      "analysisSet": "intention-to-treat",
+      "followUp": {
+        "statistic": "median",
+        "value": 47.4,
+        "unit": "months",
+        "method": "survivors-only",
+        "spread": {
+          "type": "range",
+          "lower": 0,
+          "upper": 110.7
+        }
+      }
+    },
+    {
+      "id": "p185-cal-pfs-med",
+      "cohort": "biologic-first-line-cohort",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "analysisSet": "intention-to-treat",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Cetuximab plus chemotherapy",
+          "median": 10.5,
+          "n": 578
+        },
+        {
+          "group": "Bevacizumab plus chemotherapy",
+          "median": 10.6,
+          "n": 559
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "Median progression-free survival was 10.5 months in the chemotherapy-cetuximab group and 10.6 months in the chemotherapy-bevacizumab (stratified HR, 0.95; 95% CI, 0.84–1.08; P = .45; Figure 2 and eFigure 3 in Supplement 1)."
+      },
+      "analysis": "secondary",
+      "endpointDefinition": "From study entry to first documented progression or death",
+      "timeOrigin": "registration",
+      "context": {
+        "location": "Results",
+        "text": "Cure was the intent for 17.1% (99 of 578) of patients in the cetuximab group vs 13.2% (74 of 559) in the bevacizumab group."
+      }
+    },
+    {
+      "id": "p185-cal-pfs",
+      "cohort": "biologic-first-line-cohort",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "group": "Cetuximab plus chemotherapy",
+      "referenceGroup": "Bevacizumab plus chemotherapy",
+      "estimate": 0.95,
+      "confidenceInterval": {
+        "lower": 0.84,
+        "upper": 1.08,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "Median progression-free survival was 10.5 months in the chemotherapy-cetuximab group and 10.6 months in the chemotherapy-bevacizumab (stratified HR, 0.95; 95% CI, 0.84–1.08; P = .45; Figure 2 and eFigure 3 in Supplement 1)."
+      },
+      "analysis": "secondary",
+      "endpointDefinition": "From study entry to first documented progression or death",
+      "context": {
+        "location": "Results",
+        "text": "Cure was the intent for 17.1% (99 of 578) of patients in the cetuximab group vs 13.2% (74 of 559) in the bevacizumab group."
+      },
+      "hypothesisTest": {
+        "pValue": 0.45,
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "registration",
+      "analysisSet": "intention-to-treat"
+    },
+    {
+      "id": "p185-cal-ras-os",
+      "cohort": "p185-cal-ras",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer, no RAS mutation on expanded testing",
+      "group": "Cetuximab plus chemotherapy",
+      "referenceGroup": "Bevacizumab plus chemotherapy",
+      "estimate": 0.88,
+      "confidenceInterval": {
+        "lower": 0.72,
+        "upper": 1.08,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "The results for overall survival (HR, 0.88; 95% CI, 0.72–1.08) and progression-free survival (HR, 1.03; 95% CI, 0.86–1.24) in the expanded RAS wt cohort were similar to those in the full cohort (Figure 2 and eFigure 3 in Supplement 2)."
+      },
+      "analysis": "post-hoc",
+      "context": {
+        "location": "Results",
+        "text": "Unplanned subgroup analyses were conducted for the expanded RAS, sex, race, and chemotherapy subsets."
+      },
+      "subgroup": {
+        "definition": "No mutation in expanded KRAS or NRAS testing",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration"
+    },
+    {
+      "id": "p185-cal-ras-pfs",
+      "cohort": "p185-cal-ras",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer, no RAS mutation on expanded testing",
+      "group": "Cetuximab plus chemotherapy",
+      "referenceGroup": "Bevacizumab plus chemotherapy",
+      "estimate": 1.03,
+      "confidenceInterval": {
+        "lower": 0.86,
+        "upper": 1.24,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "The results for overall survival (HR, 0.88; 95% CI, 0.72–1.08) and progression-free survival (HR, 1.03; 95% CI, 0.86–1.24) in the expanded RAS wt cohort were similar to those in the full cohort (Figure 2 and eFigure 3 in Supplement 2)."
+      },
+      "analysis": "post-hoc",
+      "context": {
+        "location": "Results",
+        "text": "Unplanned subgroup analyses were conducted for the expanded RAS, sex, race, and chemotherapy subsets."
+      },
+      "subgroup": {
+        "definition": "No mutation in expanded KRAS or NRAS testing",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration"
+    },
+    {
+      "id": "p185-cal-folfox",
+      "cohort": "p185-cal-folfox",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer, treated with mFOLFOX6",
+      "group": "Cetuximab plus chemotherapy",
+      "referenceGroup": "Bevacizumab plus chemotherapy",
+      "estimate": 0.83,
+      "confidenceInterval": {
+        "lower": 0.71,
+        "upper": 0.98,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "A difference in overall survival was observed with mFOLFOX6 in favor of cetuximab (HR, 0.83; 95% CI, 0.71–0.98; eFigure 4 in Supplement 2) but not with FOLFIRI, for which the HR for overall survival was 1.04 (CI 95%, 0.79–1.35)."
+      },
+      "analysis": "post-hoc",
+      "context": {
+        "location": "Results",
+        "text": "Unplanned subgroup analyses were conducted for the expanded RAS, sex, race, and chemotherapy subsets."
+      },
+      "subgroup": {
+        "definition": "mFOLFOX6 chosen by patient and physician before randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration"
+    },
+    {
+      "id": "p185-cal-folfiri",
+      "cohort": "p185-cal-folfiri",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer, treated with FOLFIRI",
+      "group": "Cetuximab plus chemotherapy",
+      "referenceGroup": "Bevacizumab plus chemotherapy",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "lower": 0.79,
+        "upper": 1.35,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "A difference in overall survival was observed with mFOLFOX6 in favor of cetuximab (HR, 0.83; 95% CI, 0.71–0.98; eFigure 4 in Supplement 2) but not with FOLFIRI, for which the HR for overall survival was 1.04 (CI 95%, 0.79–1.35)."
+      },
+      "analysis": "post-hoc",
+      "context": {
+        "location": "Results",
+        "text": "Unplanned subgroup analyses were conducted for the expanded RAS, sex, race, and chemotherapy subsets."
+      },
+      "subgroup": {
+        "definition": "FOLFIRI chosen by patient and physician before randomisation",
+        "basis": "measured-characteristic",
+        "prespecified": false,
+        "formedAt": "before-randomization"
+      },
+      "timeOrigin": "registration"
+    },
+    {
+      "id": "biologic-first-line-os-interaction",
+      "cohort": "biologic-first-line-cohort",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "analysis": "post-hoc",
+      "contrast": "Cetuximab plus chemotherapy versus Bevacizumab plus chemotherapy",
+      "modifier": "Chemotherapy backbone, mFOLFOX6 or FOLFIRI",
+      "strata": [
+        "mFOLFOX6",
+        "FOLFIRI"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.11
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "The chemotherapy by biologic interaction HR for overall survival was 1.27 (95% CI, 0.94–1.73; P for interaction, .11; eFigures 4 and 5 in Supplement 2)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Unplanned subgroup analyses were conducted for the expanded RAS, sex, race, and chemotherapy subsets."
+      },
+      "timeOrigin": "registration"
+    },
+    {
+      "id": "p185-cal-early",
+      "cohort": "p185-cal-early",
+      "endpoint": "Death within 60 days of starting treatment",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "analysisSet": "safety",
+      "analysis": "secondary",
+      "assessment": "60 days",
+      "groups": [
+        {
+          "group": "Cetuximab plus chemotherapy",
+          "numerator": 12,
+          "denominator": 571
+        },
+        {
+          "group": "Bevacizumab plus chemotherapy",
+          "numerator": 8,
+          "denominator": 555
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.5,
+        "test": "Fisher exact"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "No significant difference in 60-day mortality was observed (1.4% [8 of 555] for bevacizumab; 2.0% [12 of 571] for cetuximab (Fisher exact test, P = .50)."
+      },
+      "timeOrigin": "start-of-treatment",
+      "context": {
+        "location": "Methods, end points",
+        "text": "An additional secondary end point was 60-day mortality assessed as the proportion of patients dying due to any cause within 60 days of beginning protocol therapy."
+      }
+    },
+    {
+      "id": "p185-cal-sex",
+      "cohort": "biologic-first-line-cohort",
+      "endpoint": "Overall survival, interaction of biologic treatment with sex",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpointDefinition": "Interaction term only. The report does not specify the reference category.",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "analysis": "post-hoc",
+      "timeOrigin": "registration",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Treatment by sex interaction",
+      "referenceGroup": "not-stated",
+      "estimate": 0.92,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.7,
+        "upper": 1.21
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "No significant interactions were observed for sex (HR for interaction, 0.92; 95% CI, 0.70–1.21) or race (HR for interaction, 1.04; 95% CI, 0.71–1.51) by biologic."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Unplanned subgroup analyses were conducted for the expanded RAS, sex, race, and chemotherapy subsets."
+      }
+    },
+    {
+      "id": "p185-cal-race",
+      "cohort": "biologic-first-line-cohort",
+      "endpoint": "Overall survival, interaction of biologic treatment with race",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "endpointDefinition": "Interaction term only. The report does not specify the reference category.",
+      "population": "Previously untreated advanced or metastatic KRAS wild-type (exon 2) colorectal cancer",
+      "analysis": "post-hoc",
+      "timeOrigin": "registration",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Treatment by race interaction",
+      "referenceGroup": "not-stated",
+      "estimate": 1.04,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.71,
+        "upper": 1.51
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5545896/",
+        "location": "Results",
+        "text": "No significant interactions were observed for sex (HR for interaction, 0.92; 95% CI, 0.70–1.21) or race (HR for interaction, 1.04; 95% CI, 0.71–1.51) by biologic."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Unplanned subgroup analyses were conducted for the expanded RAS, sex, race, and chemotherapy subsets."
+      }
+    }
+  ],
+  "31262657": [
+    {
+      "id": "redos-received",
+      "cohort": "redos-cohort",
+      "endpoint": "Completed two cycles and started cycle 3",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "endpointDefinition": "Completed two cycles of treatment and initiated the third cycle",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "analysis": "primary",
+      "assessment": "At the start of cycle 3",
+      "hypothesisTest": {
+        "pValue": 0.043,
+        "sidedness": "one-sided",
+        "test": "Fisher's exact",
+        "prespecifiedAlpha": 0.2,
+        "testType": "superiority"
+      },
+      "groups": [
+        {
+          "group": "Dose escalation (80 to 160 mg)",
+          "numerator": 23,
+          "denominator": 54,
+          "confidenceInterval": {
+            "lower": 29,
+            "upper": 56,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Standard dose (160 mg)",
+          "numerator": 16,
+          "denominator": 62,
+          "confidenceInterval": {
+            "lower": 15,
+            "upper": 37,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "The proportion of patients who completed two cycles of therapy and initiated cycle 3 was significantly higher in the dose-escalation group than in the standard-dose group (23 [43%, 95% CI 29–56] of 54 patients in the dose-escalation group vs 16 [26%, 15–37] of 62 patients in the standard-dose group; one-sided p=0·043; appendix p 4)."
+      },
+      "context": {
+        "location": "Statistical analysis",
+        "text": "The dose-escalation strategy was declared promising if the p value from the one-sided Fisher’s exact test was less than 0·2."
+      }
+    },
+    {
+      "id": "redos-received-interaction",
+      "cohort": "redos-cohort",
+      "endpoint": "Test for interaction between dosing strategy and clobetasol plan",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "interaction-test",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "contrast": "Dose escalation versus standard dose",
+      "modifier": "Pre-emptive versus reactive clobetasol",
+      "strata": [
+        "Pre-emptive clobetasol",
+        "Reactive clobetasol"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.74
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Statistical analysis",
+        "text": "After randomisation to the four preplanned groups, we formally tested the interaction between the two interventions (regorafenib dosing strategy and clobetasol usage) and given the absence of a significant interaction (p=0·74; appendix p 2), we decided to pool the data for the pre-emptive and reactive treatment with clobetasol and instead compared just the two dosing strategies (regorafenib dose-escalation vs regorafenib standard dose)."
+      }
+    },
+    {
+      "id": "p185-re-os-med",
+      "cohort": "redos-cohort",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpointDefinition": "Randomisation to death from any cause",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Dose escalation (80 to 160 mg)",
+          "median": 9.8,
+          "confidenceInterval": {
+            "lower": 7.5,
+            "upper": 11.9,
+            "levelPercent": 95
+          },
+          "n": 54
+        },
+        {
+          "group": "Standard dose (160 mg)",
+          "median": 6,
+          "confidenceInterval": {
+            "lower": 4.9,
+            "upper": 10.2,
+            "levelPercent": 95
+          },
+          "n": 62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "At data cutoff on July 24, 2018, median follow-up was 1·18 years (IQR 0·98–1·57). The median overall survival for the dose-escalation group was 9·8 months (95% CI 7·5–11·9) compared with 6·0 months (4·9–10·2) for the standard-dose group (HR 0·72, 95% CI 0·47–1·10; log-rank p=0·12; figure 2A). 40 (74%) of 54 patients in the dose-escalation group and 46 (74%) of 62 in the standard-dose group had died by data cutoff."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between June 2, 2015, and June 22, 2017, 123 patients were enrolled and randomly assigned to one of the four preplanned treatment groups (figure 1). The data cutoff was July 24, 2018. 116 patients (54 in the dose-escalation group and 62 in the standard-dose group) were evaluable for the primary endpoint."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 1.18,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 0.98,
+          "upper": 1.57
+        }
+      }
+    },
+    {
+      "id": "redos-os",
+      "cohort": "redos-cohort",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "measure": "hazard-ratio",
+      "estimate": 0.72,
+      "confidenceInterval": {
+        "lower": 0.47,
+        "upper": 1.1,
+        "levelPercent": 95
+      },
+      "group": "Dose escalation (80 to 160 mg)",
+      "referenceGroup": "Standard dose (160 mg)",
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "At data cutoff on July 24, 2018, median follow-up was 1·18 years (IQR 0·98–1·57). The median overall survival for the dose-escalation group was 9·8 months (95% CI 7·5–11·9) compared with 6·0 months (4·9–10·2) for the standard-dose group (HR 0·72, 95% CI 0·47–1·10; log-rank p=0·12; figure 2A). 40 (74%) of 54 patients in the dose-escalation group and 46 (74%) of 62 in the standard-dose group had died by data cutoff."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 1.18,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 0.98,
+          "upper": 1.57
+        }
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between June 2, 2015, and June 22, 2017, 123 patients were enrolled and randomly assigned to one of the four preplanned treatment groups (figure 1). The data cutoff was July 24, 2018. 116 patients (54 in the dose-escalation group and 62 in the standard-dose group) were evaluable for the primary endpoint."
+      }
+    },
+    {
+      "id": "p185-re-kras",
+      "cohort": "redos-cohort",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "analysis": "post-hoc",
+      "measure": "hazard-ratio",
+      "estimate": 0.742,
+      "confidenceInterval": {
+        "lower": 0.478,
+        "upper": 1.151,
+        "levelPercent": 95
+      },
+      "group": "Dose escalation (80 to 160 mg)",
+      "referenceGroup": "Standard dose (160 mg)",
+      "adjustment": "adjusted",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "KRAS mutation status"
+        ]
+      },
+      "hypothesisTest": {
+        "pValue": 0.18,
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "We noted that the proportion of patients with a KRAS-mutant tumour was lower in the dose-escalation group than in the standard-dose group (table 1), which raised the concern that the difference might have affected overall survival. In a post-hoc analysis, the adjusted hazard ratio of overall survival for the regorafenib dose escalation group compared with the regorafenib standard dose group was 0·742 (95% CI 0·478–1·151; p=0·18)."
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Statistical analysis",
+        "text": "Evaluable patients were defined as those who were eligible, consented, and received any protocol treatment. All endpoints were analysed in this population per protocol."
+      }
+    },
+    {
+      "id": "p185-re-pfs-med",
+      "cohort": "redos-cohort",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "median-time-to-event",
+      "endpointDefinition": "Randomisation to progression or death from any cause",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Dose escalation (80 to 160 mg)",
+          "median": 2.8,
+          "confidenceInterval": {
+            "lower": 2,
+            "upper": 5,
+            "levelPercent": 95
+          },
+          "n": 54
+        },
+        {
+          "group": "Standard dose (160 mg)",
+          "median": 2,
+          "confidenceInterval": {
+            "lower": 1.8,
+            "upper": 2.8,
+            "levelPercent": 95
+          },
+          "n": 62
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "Progression-free survival was similar in the dose-escalation group (median 2·8 months, 95% CI 2·0–5·0) and the standard-dose group (2·0 months, 1·8–2·8; HR 0·84, 95% CI 0·57–1·24; log-rank p=0·38; figure 2B) with 48 progression-free survival events in the dose-escalation group versus 58 events in the standard-dose group reported by data cutoff."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 1.18,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 0.98,
+          "upper": 1.57
+        }
+      },
+      "context": {
+        "location": "Results",
+        "text": "At data cutoff on July 24, 2018, median follow-up was 1·18 years (IQR 0·98–1·57). The median overall survival for the dose-escalation group was 9·8 months (95% CI 7·5–11·9) compared with 6·0 months (4·9–10·2) for the standard-dose group (HR 0·72, 95% CI 0·47–1·10; log-rank p=0·12; figure 2A). 40 (74%) of 54 patients in the dose-escalation group and 46 (74%) of 62 in the standard-dose group had died by data cutoff."
+      }
+    },
+    {
+      "id": "p185-re-pfs",
+      "cohort": "redos-cohort",
+      "endpoint": "Progression-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "measure": "hazard-ratio",
+      "estimate": 0.84,
+      "confidenceInterval": {
+        "lower": 0.57,
+        "upper": 1.24,
+        "levelPercent": 95
+      },
+      "group": "Dose escalation (80 to 160 mg)",
+      "referenceGroup": "Standard dose (160 mg)",
+      "hypothesisTest": {
+        "pValue": 0.38,
+        "test": "log-rank",
+        "relation": "equal"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "Progression-free survival was similar in the dose-escalation group (median 2·8 months, 95% CI 2·0–5·0) and the standard-dose group (2·0 months, 1·8–2·8; HR 0·84, 95% CI 0·57–1·24; log-rank p=0·38; figure 2B) with 48 progression-free survival events in the dose-escalation group versus 58 events in the standard-dose group reported by data cutoff."
+      },
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "followUp": {
+        "statistic": "median",
+        "value": 1.18,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 0.98,
+          "upper": 1.57
+        }
+      },
+      "context": {
+        "location": "Results",
+        "text": "At data cutoff on July 24, 2018, median follow-up was 1·18 years (IQR 0·98–1·57). The median overall survival for the dose-escalation group was 9·8 months (95% CI 7·5–11·9) compared with 6·0 months (4·9–10·2) for the standard-dose group (HR 0·72, 95% CI 0·47–1·10; log-rank p=0·12; figure 2A). 40 (74%) of 54 patients in the dose-escalation group and 46 (74%) of 62 in the standard-dose group had died by data cutoff."
+      }
+    },
+    {
+      "id": "p185-re-fatigue",
+      "cohort": "redos-cohort",
+      "endpoint": "Grade 3–4 fatigue",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "kind": "reported-percentage",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During protocol treatment",
+      "groups": [
+        {
+          "group": "Dose escalation (80 to 160 mg)",
+          "denominator": 54,
+          "percent": 13
+        },
+        {
+          "group": "Standard dose (160 mg)",
+          "denominator": 62,
+          "percent": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "The most common grade 3–4 adverse events were fatigue (seven [13%] patients in the dose-escalation group vs 11 [18%] in the standard-dose group), hand-foot skin reaction (eight [15%] patients vs ten [16%] patients), abdominal pain (nine [17%] patients vs four [6%] patients), and hypertension (four [7%] patients vs nine [15%] patients)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between June 2, 2015, and June 22, 2017, 123 patients were enrolled and randomly assigned to one of the four preplanned treatment groups (figure 1). The data cutoff was July 24, 2018. 116 patients (54 in the dose-escalation group and 62 in the standard-dose group) were evaluable for the primary endpoint."
+      }
+    },
+    {
+      "id": "p185-re-hand-foot",
+      "cohort": "redos-cohort",
+      "endpoint": "Grade 3–4 hand-foot skin reaction",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "kind": "reported-percentage",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During protocol treatment",
+      "groups": [
+        {
+          "group": "Dose escalation (80 to 160 mg)",
+          "denominator": 54,
+          "percent": 15
+        },
+        {
+          "group": "Standard dose (160 mg)",
+          "denominator": 62,
+          "percent": 16
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "The most common grade 3–4 adverse events were fatigue (seven [13%] patients in the dose-escalation group vs 11 [18%] in the standard-dose group), hand-foot skin reaction (eight [15%] patients vs ten [16%] patients), abdominal pain (nine [17%] patients vs four [6%] patients), and hypertension (four [7%] patients vs nine [15%] patients)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between June 2, 2015, and June 22, 2017, 123 patients were enrolled and randomly assigned to one of the four preplanned treatment groups (figure 1). The data cutoff was July 24, 2018. 116 patients (54 in the dose-escalation group and 62 in the standard-dose group) were evaluable for the primary endpoint."
+      }
+    },
+    {
+      "id": "p185-re-pain",
+      "cohort": "redos-cohort",
+      "endpoint": "Grade 3–4 abdominal pain",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "kind": "reported-percentage",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During protocol treatment",
+      "groups": [
+        {
+          "group": "Dose escalation (80 to 160 mg)",
+          "denominator": 54,
+          "percent": 17
+        },
+        {
+          "group": "Standard dose (160 mg)",
+          "denominator": 62,
+          "percent": 6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "The most common grade 3–4 adverse events were fatigue (seven [13%] patients in the dose-escalation group vs 11 [18%] in the standard-dose group), hand-foot skin reaction (eight [15%] patients vs ten [16%] patients), abdominal pain (nine [17%] patients vs four [6%] patients), and hypertension (four [7%] patients vs nine [15%] patients)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between June 2, 2015, and June 22, 2017, 123 patients were enrolled and randomly assigned to one of the four preplanned treatment groups (figure 1). The data cutoff was July 24, 2018. 116 patients (54 in the dose-escalation group and 62 in the standard-dose group) were evaluable for the primary endpoint."
+      }
+    },
+    {
+      "id": "p185-re-hypertension",
+      "cohort": "redos-cohort",
+      "endpoint": "Grade 3–4 hypertension",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "population": "116 evaluable patients with refractory metastatic colorectal cancer (54 dose escalation, 62 standard dose)",
+      "analysisSet": "per-protocol",
+      "kind": "reported-percentage",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "assessment": "During protocol treatment",
+      "groups": [
+        {
+          "group": "Dose escalation (80 to 160 mg)",
+          "denominator": 54,
+          "percent": 7
+        },
+        {
+          "group": "Standard dose (160 mg)",
+          "denominator": 62,
+          "percent": 15
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9187307/",
+        "location": "Results",
+        "text": "The most common grade 3–4 adverse events were fatigue (seven [13%] patients in the dose-escalation group vs 11 [18%] in the standard-dose group), hand-foot skin reaction (eight [15%] patients vs ten [16%] patients), abdominal pain (nine [17%] patients vs four [6%] patients), and hypertension (four [7%] patients vs nine [15%] patients)."
+      },
+      "context": {
+        "location": "Results",
+        "text": "Between June 2, 2015, and June 22, 2017, 123 patients were enrolled and randomly assigned to one of the four preplanned treatment groups (figure 1). The data cutoff was July 24, 2018. 116 patients (54 in the dose-escalation group and 62 in the standard-dose group) were evaluable for the primary endpoint."
+      }
+    }
+  ],
+  "35263150": [
+    {
+      "id": "wave9h-stellar-dfs-hr",
+      "cohort": "wave9h-stellar-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "analysis": "primary",
+      "population": "599 patients with cT3-4 or node-positive adenocarcinoma of the middle or low rectum",
+      "analysisSet": "intention-to-treat",
+      "group": "Short-course radiotherapy then CAPOX (TNT)",
+      "referenceGroup": "Long-course chemoradiotherapy",
+      "estimate": 0.883,
+      "maturity": {
+        "final": true,
+        "note": "The final disease-free survival analysis met the event threshold specified in Statistical Analysis. The companion three-year estimate gives the observed event count."
+      },
+      "confidenceBound": {
+        "direction": "upper",
+        "value": 1.11,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "testType": "non-inferiority",
+        "margin": 1.43,
+        "marginScale": "hazard-ratio",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.05
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "The HR for DFS between the two groups was 0.883 (one-sided 95% CI, not applicable to 1.11), with a one-sided noninferiority P < .001 (Fig 2A). The 95% upper bound of HR was below the prespecified noninferiority (NI) margin of 1.43, so the noninferiority hypothesis was confirmed."
+      },
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "The primary end point DFS was also reported at a one-sided significance level of 0.05 using the log-rank test, along with a 95% CI of HR. All other statistical tests were carried out at a two-sided significance level of 0.05, and estimate uncertainties were based on 95% CIs."
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "wave9h-stellar-dfs-3y",
+      "cohort": "wave9h-stellar-itt",
+      "endpoint": "Disease-free survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "endpointDefinition": "From randomization to locoregional failure, distant metastasis, second primary tumour or death",
+      "analysis": "primary",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "population": "599 patients with cT3-4 or node-positive adenocarcinoma of the middle or low rectum",
+      "analysisSet": "intention-to-treat",
+      "context": {
+        "location": "Results",
+        "text": "From August 30, 2015, to August 27, 2018, a total of 629 patients entered screening, of whom 599 were enrolled in this study (Fig 1). Of these, 302 patients were assigned to the TNT group and 297 patients to the CRT group. After random assignment, four patients in each group withdrew consent, and a total of 591 patients received protocol treatment. Pretreatment clinical characteristics were well balanced between groups (Table 1)."
+      },
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "percent": 64.5,
+          "confidenceInterval": {
+            "lower": 58.3,
+            "upper": 70.7,
+            "levelPercent": 95
+          },
+          "n": 302
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "percent": 62.3,
+          "confidenceInterval": {
+            "lower": 56.1,
+            "upper": 68.5,
+            "levelPercent": 95
+          },
+          "n": 297
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "The median duration of follow-up was 35.0 (range, 8.3-63.9) months. In the ITT population (n = 599), locoregional recurrence (LRR), metastasis, or death as a result of any cause was observed in 202 patients (99 in the TNT group and 103 in the CRT group); for details, see Appendix Table A2 (online only). Three-year DFS was 64.5% (95% CI, 58.3 to 70.7) in the TNT group compared with 62.3% (95% CI, 56.1 to 68.5) in the CRT group."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 8.3,
+          "upper": 63.9
+        }
+      },
+      "nAnalysed": 599,
+      "nEvents": 202,
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "wave9h-stellar-os-3y",
+      "cohort": "wave9h-stellar-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "population": "599 patients with cT3-4 or node-positive adenocarcinoma of the middle or low rectum",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "percent": 86.5,
+          "confidenceInterval": {
+            "lower": 82.1,
+            "upper": 90.8,
+            "levelPercent": 95
+          },
+          "n": 302
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "percent": 75.1,
+          "confidenceInterval": {
+            "lower": 69.4,
+            "upper": 80.8,
+            "levelPercent": 95
+          },
+          "n": 297
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "Three-year OS was 86.5% (95% CI, 82.1 to 90.8) in the TNT group compared with 75.1% (95% CI, 69.4 to 80.8) in the CRT group (HR = 0.67, 95% CI, 0.46 to 0.97; log-rank, P = .033; Fig 2B)."
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results",
+        "text": "From August 30, 2015, to August 27, 2018, a total of 629 patients entered screening, of whom 599 were enrolled in this study (Fig 1). Of these, 302 patients were assigned to the TNT group and 297 patients to the CRT group. After random assignment, four patients in each group withdrew consent, and a total of 591 patients received protocol treatment. Pretreatment clinical characteristics were well balanced between groups (Table 1)."
+      }
+    },
+    {
+      "id": "p185-st-os",
+      "cohort": "wave9h-stellar-itt",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "analysis": "secondary",
+      "population": "599 patients with cT3-4 or node-positive adenocarcinoma of the middle or low rectum",
+      "analysisSet": "intention-to-treat",
+      "group": "Short-course radiotherapy then CAPOX (TNT)",
+      "referenceGroup": "Long-course chemoradiotherapy",
+      "estimate": 0.67,
+      "confidenceInterval": {
+        "lower": 0.46,
+        "upper": 0.97,
+        "levelPercent": 95
+      },
+      "hypothesisTest": {
+        "pValue": 0.033,
+        "test": "log-rank",
+        "relation": "equal",
+        "sidedness": "two-sided"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "Three-year OS was 86.5% (95% CI, 82.1 to 90.8) in the TNT group compared with 75.1% (95% CI, 69.4 to 80.8) in the CRT group (HR = 0.67, 95% CI, 0.46 to 0.97; log-rank, P = .033; Fig 2B)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 35,
+        "unit": "months",
+        "spread": {
+          "type": "range",
+          "lower": 8.3,
+          "upper": 63.9
+        }
+      },
+      "timeOrigin": "randomization",
+      "context": {
+        "location": "Results",
+        "text": "The median duration of follow-up was 35.0 (range, 8.3-63.9) months."
+      }
+    },
+    {
+      "id": "p185-st-lrr",
+      "cohort": "wave9h-stellar-itt",
+      "endpoint": "Locoregional recurrence",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "kind": "landmark-rate",
+      "estimand": "cumulative-incidence",
+      "competingRisks": "Death without locoregional recurrence",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "population": "599 patients with cT3-4 or node-positive adenocarcinoma of the middle or low rectum",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "percent": 8.4,
+          "confidenceInterval": {
+            "lower": 4.6,
+            "upper": 12.2,
+            "levelPercent": 95
+          }
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "percent": 11,
+          "confidenceInterval": {
+            "lower": 6.5,
+            "upper": 15.5,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.461,
+        "test": "log-rank"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "The 3-year LRR rate was 8.4% (95% CI, 4.6 to 12.2) in the TNT group and 11.0% (95% CI, 6.5 to 15.5) in the CRT group (log-rank, P = .461; Fig 2D)."
+      },
+      "context": {
+        "location": "Methods",
+        "text": "LRR was analyzed using competing risks methods where death without locoregional recurrence was a competing risk, summarized with cumulative incidences"
+      },
+      "timeOrigin": "randomization"
+    },
+    {
+      "id": "p185-st-blood",
+      "cohort": "wave9h-stellar-safety",
+      "endpoint": "Grade 3 to 4 haematological toxicity",
+      "endpointType": "safety",
+      "groupBasis": "received-treatment",
+      "kind": "reported-percentage",
+      "population": "Patients who received protocol treatment",
+      "assessment": "Preoperative treatment",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "percent": 15.8
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "percent": 2
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "The most common grade 3-4 acute toxicity was hematologic, with 15.8% in the TNT group versus 2.0% in the CRT group (P < .001; Table 2)."
+      },
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "analysisSet": "safety",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "nAnalysed": 591,
+      "context": {
+        "location": "Results",
+        "text": "From August 30, 2015, to August 27, 2018, a total of 629 patients entered screening, of whom 599 were enrolled in this study (Fig 1). Of these, 302 patients were assigned to the TNT group and 297 patients to the CRT group. After random assignment, four patients in each group withdrew consent, and a total of 591 patients received protocol treatment. Pretreatment clinical characteristics were well balanced between groups (Table 1)."
+      }
+    },
+    {
+      "id": "p185-st-ccr",
+      "cohort": "wave9h-stellar-safety",
+      "endpoint": "Clinical complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "kind": "observed-proportion",
+      "population": "591 patients re-evaluated after neoadjuvant treatment",
+      "assessment": "After neoadjuvant treatment",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "numerator": 33,
+          "denominator": 298
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "numerator": 13,
+          "denominator": 293
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "Of 591 patients who underwent re-evaluation with MRI, colonoscopy, and digital rectal examination after neoadjuvant therapy, 33 of 298 patients (11.1%) in the TNT group and 13 of 293 (4.4%) in the CRT group achieved cCR, regardless of watch-and-wait or surgery."
+      }
+    },
+    {
+      "id": "p185-st-no-surgery",
+      "cohort": "wave9h-stellar-safety",
+      "endpoint": "Clinical complete response without further surgery",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "population": "591 patients re-evaluated after neoadjuvant treatment",
+      "kind": "reported-percentage",
+      "assessment": "After preoperative treatment",
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "denominator": 298,
+          "numerator": 28,
+          "percent": 9.4
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "denominator": 293,
+          "numerator": 10,
+          "percent": 3.4
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "Of 591 patients who underwent re-evaluation with MRI, colonoscopy, and digital rectal examination after neoadjuvant therapy, 33 of 298 patients (11.1%) in the TNT group and 13 of 293 (4.4%) in the CRT group achieved cCR, regardless of watch-and-wait or surgery. Moreover, 28 patients (9.4%) in the TNT group and 10 patients (3.4%) in the CRT group achieved cCR after preoperative treatment and did not undergo further surgery."
+      }
+    },
+    {
+      "id": "p185-st-regrowth",
+      "cohort": "p185-st-nonoperative",
+      "endpoint": "Regrowth after clinical complete response without surgery",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "population": "STELLAR patients with a clinical complete response who did not undergo surgery",
+      "kind": "reported-percentage",
+      "assessment": "During follow-up",
+      "subgroup": {
+        "definition": "Clinical complete response and no further surgery",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "groups": [
+        {
+          "group": "Short-course radiotherapy then CAPOX (TNT)",
+          "denominator": 28,
+          "numerator": 2,
+          "percent": 7.1
+        },
+        {
+          "group": "Long-course chemoradiotherapy",
+          "denominator": 10,
+          "numerator": 1,
+          "percent": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9113208/",
+        "location": "Results",
+        "text": "Moreover, 28 patients (9.4%) in the TNT group and 10 patients (3.4%) in the CRT group achieved cCR after preoperative treatment and did not undergo further surgery. For the latter patients, two (7.1%) patients in the TNT group and one (10.0%) in the CRT group occurred regrowth."
+      }
+    }
+  ]
+}

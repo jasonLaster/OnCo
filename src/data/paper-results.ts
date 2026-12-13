@@ -366,6 +366,9 @@ import { supplementPool180 } from "./reasoning/ingestion-backfill-pool180-floor-
 import pool181 from "./paper-results-fulltext-pool181-thoracic-2026-12.json";
 import { registerPool181 } from "./reasoning/ingestion-backfill-pool181-thoracic-2026-12";
 registerPool181(byPmid, pool181);
+import pool185 from "./paper-results-fulltext-pool185-gi-mel-hnscc-2026-12.json";
+import { registerPool185 } from "./reasoning/ingestion-backfill-pool185-gi-mel-hnscc-2026-12";
+registerPool185(byPmid, pool185);
 // Pool 147 supplies earlier estimates of these same contrasts. Keep the later
 // reports as the current readings and preserve the existing SOFT follow-up chain.
 for (const [pmid, later, earlier] of [

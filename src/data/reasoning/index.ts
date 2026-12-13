@@ -499,7 +499,8 @@ function protocolCohorts() {
 export const argumentData = {
   claims: z.array(ClaimSchema).parse(slices.flatMap(s => s.claims)),
   defeaters: z.array(DefeaterSchema).parse(slices.flatMap(s => s.defeaters)),
-  bindings: z.array(ResultBindingSchema).parse(slices.flatMap(s => s.bindings)),
+  // The schema checks each binding. Read them as unknown so the inferred union of slice types cannot narrow them first.
+  bindings: z.array(ResultBindingSchema).parse(slices.flatMap((s): readonly unknown[] => s.bindings)),
   cohorts: protocolCohorts(),
   consumers: z.array(ConsumerSchema).parse(slices.flatMap(s => s.consumers)),
   inputs: z.array(ModelInputSchema).parse(slices.flatMap(s => s.inputs ?? [])),

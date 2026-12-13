@@ -1,0 +1,2914 @@
+{
+  "24846037": [
+    {
+      "id": "p210-lc-full-any",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "At least one oncogenic driver detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 466,
+          "denominator": 733,
+          "percent": 64.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 60.0,
+            "upper": 67.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "Any gene(s) | 623 (62) [59-65] | 466 (64) [60-67] | 275 (44)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-any",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "At least one oncogenic driver detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 623,
+          "denominator": 1007,
+          "percent": 62.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 59.0,
+            "upper": 65.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "Any gene(s) | 623 (62) [59-65] | 466 (64) [60-67] | 275 (44)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-any",
+      "cohort": "p210-lc-drv-any",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, At least one oncogenic driver",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one oncogenic driver",
+          "numerator": 275,
+          "denominator": 623,
+          "percent": 44
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "Any gene(s) | 623 (62) [59-65] | 466 (64) [60-67] | 275 (44)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-kras",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 182,
+          "denominator": 733,
+          "percent": 25.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.0,
+            "upper": 28.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "KRAS | 245 (24) [22-27] | 182 (25) [22-28] | 22 (9)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-kras",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "KRAS (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 245,
+          "denominator": 1007,
+          "percent": 24.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 22.0,
+            "upper": 27.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "KRAS | 245 (24) [22-27] | 182 (25) [22-28] | 22 (9)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-kras",
+      "cohort": "p210-lc-drv-kras",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, KRAS (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "KRAS (single driver gene)",
+          "numerator": 22,
+          "denominator": 245,
+          "percent": 9
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "KRAS | 245 (24) [22-27] | 182 (25) [22-28] | 22 (9)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-egfr-sens",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR (sensitizing) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 122,
+          "denominator": 733,
+          "percent": 17.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 14.0,
+            "upper": 20.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "EGFR (sensitizing)e | 175 (17) [15-20] | 122 (17) [14-20] | 146 (83)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-egfr-sens",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR (sensitizing) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 175,
+          "denominator": 1007,
+          "percent": 17.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 15.0,
+            "upper": 20.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "EGFR (sensitizing)e | 175 (17) [15-20] | 122 (17) [14-20] | 146 (83)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-egfr-sens",
+      "cohort": "p210-lc-drv-egfr-sens",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, EGFR (sensitizing) (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "EGFR (sensitizing) (single driver gene)",
+          "numerator": 146,
+          "denominator": 175,
+          "percent": 83
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "EGFR (sensitizing)e | 175 (17) [15-20] | 122 (17) [14-20] | 146 (83)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-ex19del",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR exon 19 deletion (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 68,
+          "denominator": 733,
+          "percent": 9.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 7.0,
+            "upper": 12.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "exon19 del | 103 (10) [9-12] | 68 (9) [7-12] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-ex19del",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR exon 19 deletion (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 103,
+          "denominator": 1007,
+          "percent": 10.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.0,
+            "upper": 12.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "exon19 del | 103 (10) [9-12] | 68 (9) [7-12] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-l858r",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR L858R (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 47,
+          "denominator": 733,
+          "percent": 6.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.0,
+            "upper": 9.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "L858R | 64 (6) [5-8] | 47 (6) [5-9] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-l858r",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR L858R (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 64,
+          "denominator": 1007,
+          "percent": 6.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 5.0,
+            "upper": 8.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "L858R | 64 (6) [5-8] | 47 (6) [5-9] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-g719x",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR G719X (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 5,
+          "denominator": 733,
+          "percent": 0.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "G719X | 5 (0.5) [0.2-1] | 5 (0.7) [0.3-2] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-g719x",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR G719X (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 5,
+          "denominator": 1007,
+          "percent": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "G719X | 5 (0.5) [0.2-1] | 5 (0.7) [0.3-2] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-l861q",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR L861Q (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 4,
+          "denominator": 733,
+          "percent": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "L861Q | 5 (0.5) [0.2-1] | 4 (0.5) [0.2-2] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-l861q",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR L861Q (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 5,
+          "denominator": 1007,
+          "percent": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "L861Q | 5 (0.5) [0.2-1] | 4 (0.5) [0.2-2] | ",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-alk",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "ALK (rearrangement) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 57,
+          "denominator": 733,
+          "percent": 8.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.0,
+            "upper": 10.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "ALK (rearrangement) | 80 (8) [6-10] | 57 (8) [6-10] | 52 (65)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-alk",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "ALK (rearrangement) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 80,
+          "denominator": 1007,
+          "percent": 8.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 6.0,
+            "upper": 10.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "ALK (rearrangement) | 80 (8) [6-10] | 57 (8) [6-10] | 52 (65)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-alk",
+      "cohort": "p210-lc-drv-alk",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, ALK (rearrangement) (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "ALK (rearrangement) (single driver gene)",
+          "numerator": 52,
+          "denominator": 80,
+          "percent": 65
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "ALK (rearrangement) | 80 (8) [6-10] | 57 (8) [6-10] | 52 (65)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-egfr-other",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR (other) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 29,
+          "denominator": 733,
+          "percent": 4.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.0,
+            "upper": 6.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "EGFR (other)f | 35 (4) [3-5] | 29 (4) [3-6] | 23 (66)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-egfr-other",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR (other) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 35,
+          "denominator": 1007,
+          "percent": 4.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.0,
+            "upper": 5.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "EGFR (other)f | 35 (4) [3-5] | 29 (4) [3-6] | 23 (66)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-egfr-other",
+      "cohort": "p210-lc-drv-egfr-other",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, EGFR (other) (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "EGFR (other) (single driver gene)",
+          "numerator": 23,
+          "denominator": 35,
+          "percent": 66
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "EGFR (other)f | 35 (4) [3-5] | 29 (4) [3-6] | 23 (66)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-erbb2",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "ERBB2 (formerly HER2) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 19,
+          "denominator": 733,
+          "percent": 3.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.0,
+            "upper": 4.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "ERBB2 (formerly HER2) | 23 (2) [2-4] | 19 (3) [2-4] | 11 (48)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-erbb2",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "ERBB2 (formerly HER2) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 23,
+          "denominator": 1007,
+          "percent": 2.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.0,
+            "upper": 4.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "ERBB2 (formerly HER2) | 23 (2) [2-4] | 19 (3) [2-4] | 11 (48)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-erbb2",
+      "cohort": "p210-lc-drv-erbb2",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, ERBB2 (formerly HER2) (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "ERBB2 (formerly HER2) (single driver gene)",
+          "numerator": 11,
+          "denominator": 23,
+          "percent": 48
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "ERBB2 (formerly HER2) | 23 (2) [2-4] | 19 (3) [2-4] | 11 (48)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-braf",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 16,
+          "denominator": 733,
+          "percent": 2.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.3,
+            "upper": 3.6
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "BRAF | 18 (2) [1-3] | 16 (2) [1.3-3.6] | 3 (17)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-braf",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 18,
+          "denominator": 1007,
+          "percent": 2.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 1.0,
+            "upper": 3.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "BRAF | 18 (2) [1-3] | 16 (2) [1.3-3.6] | 3 (17)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-braf",
+      "cohort": "p210-lc-drv-braf",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, BRAF (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "BRAF (single driver gene)",
+          "numerator": 3,
+          "denominator": 18,
+          "percent": 17
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "BRAF | 18 (2) [1-3] | 16 (2) [1.3-3.6] | 3 (17)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-v600e",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF V600E (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 12,
+          "denominator": 733,
+          "percent": 2.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.9,
+            "upper": 3.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "V600E | 14 (1) [0.8-2] | 12 (2) [0.9-3] | 2 (14)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-v600e",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF V600E (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 14,
+          "denominator": 1007,
+          "percent": 1.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.8,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "V600E | 14 (1) [0.8-2] | 12 (2) [0.9-3] | 2 (14)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-v600e",
+      "cohort": "p210-lc-drv-v600e",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, BRAF V600E (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "BRAF V600E (single driver gene)",
+          "numerator": 2,
+          "denominator": 14,
+          "percent": 14
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "V600E | 14 (1) [0.8-2] | 12 (2) [0.9-3] | 2 (14)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-non-v600e",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF other than V600E (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 4,
+          "denominator": 733,
+          "percent": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "Non-V600E | 4 (0.4) [0.1-1] | 4 (0.5) [0.2-2] | 1 (25)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-non-v600e",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "BRAF other than V600E (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 4,
+          "denominator": 1007,
+          "percent": 0.4,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.1,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "Non-V600E | 4 (0.4) [0.1-1] | 4 (0.5) [0.2-2] | 1 (25)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-non-v600e",
+      "cohort": "p210-lc-drv-non-v600e",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, BRAF other than V600E (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "BRAF other than V600E (single driver gene)",
+          "numerator": 1,
+          "denominator": 4,
+          "percent": 25
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "Non-V600E | 4 (0.4) [0.1-1] | 4 (0.5) [0.2-2] | 1 (25)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-pik3ca",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "PIK3CA (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 6,
+          "denominator": 733,
+          "percent": 0.8,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "PIK3CA | 7 (0.7) [0.3-2] | 6 (0.8) [0.3-2] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-pik3ca",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "PIK3CA (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 7,
+          "denominator": 1007,
+          "percent": 0.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "PIK3CA | 7 (0.7) [0.3-2] | 6 (0.8) [0.3-2] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-pik3ca",
+      "cohort": "p210-lc-drv-pik3ca",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, PIK3CA (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "PIK3CA (single driver gene)",
+          "numerator": 0,
+          "denominator": 7
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "PIK3CA | 7 (0.7) [0.3-2] | 6 (0.8) [0.3-2] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-met",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "MET (amplification) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 5,
+          "denominator": 733,
+          "percent": 0.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "MET (amplification) | 6 (0.6) [0.2-1] | 5 (0.7) [0.3-2] | 3 (50)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-met",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "MET (amplification) (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 6,
+          "denominator": 1007,
+          "percent": 0.6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "MET (amplification) | 6 (0.6) [0.2-1] | 5 (0.7) [0.3-2] | 3 (50)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-met",
+      "cohort": "p210-lc-drv-met",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, MET (amplification) (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "MET (amplification) (single driver gene)",
+          "numerator": 3,
+          "denominator": 6,
+          "percent": 50
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "MET (amplification) | 6 (0.6) [0.2-1] | 5 (0.7) [0.3-2] | 3 (50)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-nras",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "NRAS (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 5,
+          "denominator": 733,
+          "percent": 0.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.3,
+            "upper": 2.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "NRAS | 5 (0.5) [0.2-1] | 5 (0.7) [0.3-2] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-nras",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "NRAS (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 5,
+          "denominator": 1007,
+          "percent": 0.5,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.2,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "NRAS | 5 (0.5) [0.2-1] | 5 (0.7) [0.3-2] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-nras",
+      "cohort": "p210-lc-drv-nras",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, NRAS (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "NRAS (single driver gene)",
+          "numerator": 0,
+          "denominator": 5
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "NRAS | 5 (0.5) [0.2-1] | 5 (0.7) [0.3-2] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-mek1",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "MEK1 (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 1,
+          "denominator": 733,
+          "percent": 0.1,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "MEK1 | 2 (0.2) [0.03-1] | 1 (0.1) [0-1] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-mek1",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "MEK1 (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 2,
+          "denominator": 1007,
+          "percent": 0.2,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.03,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "MEK1 | 2 (0.2) [0.03-1] | 1 (0.1) [0-1] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-mek1",
+      "cohort": "p210-lc-drv-mek1",
+      "kind": "observed-proportion",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, MEK1 (single driver gene)",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "MEK1 (single driver gene)",
+          "numerator": 0,
+          "denominator": 2
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "MEK1 | 2 (0.2) [0.03-1] | 1 (0.1) [0-1] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-akt1",
+      "cohort": "p210-lc-full",
+      "kind": "observed-proportion",
+      "endpoint": "AKT1 (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 0,
+          "denominator": 733,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "AKT1 | 0 [0-1] | 0 [0-1] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-akt1",
+      "cohort": "p210-lc-any",
+      "kind": "observed-proportion",
+      "endpoint": "AKT1 (single driver gene) detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 0,
+          "denominator": 1007,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 0.0,
+            "upper": 1.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "primary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": "AKT1 | 0 [0-1] | 0 [0-1] | 0",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-full-double",
+      "cohort": "p210-lc-full",
+      "kind": "reported-percentage",
+      "endpoint": "Drivers in two genes detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All ten genes tested",
+          "numerator": 24,
+          "denominator": 733,
+          "percent": 3.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.0,
+            "upper": 5.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": ">1 gene | 27 (3) [2-4] | 24 (3) [2-5] | 15 (56)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-any-double",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "Drivers in two genes detected",
+      "endpointType": "biomarker",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "At least one gene tested, including incomplete testing",
+          "numerator": 27,
+          "denominator": 1007,
+          "percent": 3.0,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.0,
+            "upper": 4.0
+          }
+        }
+      ],
+      "assessment": "At genotyping",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": ">1 gene | 27 (3) [2-4] | 24 (3) [2-5] | 15 (56)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-double",
+      "cohort": "p210-lc-drv-double",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, Drivers in two genes",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Drivers in two genes",
+          "numerator": 15,
+          "denominator": 27,
+          "percent": 56
+        }
+      ],
+      "assessment": "Treatment recorded by the consortium",
+      "analysis": "secondary",
+      "context": {
+        "location": "Table 2, genotyping groups",
+        "text": "Any (n = 1007)a,b | Full (n = 733)b"
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Table 2",
+        "text": ">1 gene | 27 (3) [2-4] | 24 (3) [2-5] | 15 (56)",
+        "tableHeader": "Gene With Mutational or Structural Change | Genotyping, No. (%) [95% CI] | Patients Receiving Targeted Therapy No. (%)c"
+      }
+    },
+    {
+      "id": "p210-lc-tx-overall",
+      "cohort": "p210-lc-any",
+      "kind": "reported-percentage",
+      "endpoint": "Receipt of targeted therapy",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested",
+      "groupBasis": "single-group",
+      "assessment": "Treatment recorded by the consortium",
+      "groups": [
+        {
+          "group": "Eligible patients as reported by the authors",
+          "percent": 28,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 24,
+            "upper": 30
+          }
+        }
+      ],
+      "analysis": "secondary",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Results",
+        "text": "Overall, 28% (95% CI, 24%-30%) of eligible patients and 44% of individuals with drivers detected received a targeted therapy."
+      }
+    },
+    {
+      "id": "p210-lc-os",
+      "cohort": "p210-lc-os",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, survival evaluable",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "All with survival data",
+          "median": 2.7,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.4,
+            "upper": 2.9
+          }
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "years",
+      "nAnalysed": 938,
+      "maturity": {
+        "eventsObserved": 482
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 1.67,
+        "unit": "years"
+      },
+      "timeOrigin": "diagnosis",
+      "endpointDefinition": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up.",
+      "analysis": "secondary",
+      "context": {
+        "location": "Results",
+        "text": "Among the 1007 patients tested for at least 1 driver, 93% had sufficient information to be included in the survival analysis (456 were alive and 482 had died); among this group, median follow-up was 1.67 years (IQR, 0.9-2.69); range, 0-18.56."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Results",
+        "text": "The median survival for all 938 patients with adequate data was 2.7 years (95% CI, 2.4-2.9) (Figure 1A)."
+      }
+    },
+    {
+      "id": "p210-lc-os-drivers",
+      "cohort": "p210-lc-drivers",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, driver detected and survival evaluable",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Driver detected, targeted therapy",
+          "median": 3.5
+        },
+        {
+          "group": "Driver detected, no targeted therapy",
+          "median": 2.4
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "years",
+      "timeOrigin": "diagnosis",
+      "endpointDefinition": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up.",
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods, Statistical Methods",
+        "text": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Results",
+        "text": "The 260 patients with an oncogenic driver and treatment with a targeted agent had a median survival of 3.5 years; the 318 patients with a driver and no targeted therapy, 2.4 years; and the 360 patients with no driver identified, 2.1 years (P < .001; Figure 2A)."
+      }
+    },
+    {
+      "id": "p210-lc-os-full-drivers",
+      "cohort": "p210-lc-full-drivers",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, all ten genes tested, driver detected and survival evaluable",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Driver detected, targeted therapy",
+          "median": 3.5
+        },
+        {
+          "group": "Driver detected, no targeted therapy",
+          "median": 2.5
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "years",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank"
+      },
+      "timeOrigin": "diagnosis",
+      "endpointDefinition": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up.",
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods, Statistical Methods",
+        "text": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Results",
+        "text": "The 190 patients with an oncogenic driver and treatment with a targeted agent had a median survival of 3.5 years (IQR, 1.96-7.70); the 248 with a driver and no targeted therapy, 2.5 years (P < .001, eFigure 4 in the Supplement)."
+      }
+    },
+    {
+      "id": "p210-lc-os-recent",
+      "cohort": "p210-lc-recent",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, metastatic diagnosis within six months before entry, driver detected and survival evaluable",
+      "groupBasis": "received-treatment",
+      "groups": [
+        {
+          "group": "Driver detected, targeted therapy",
+          "median": 2.7
+        },
+        {
+          "group": "Driver detected, no targeted therapy",
+          "median": 1.5
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "years",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank"
+      },
+      "timeOrigin": "diagnosis",
+      "endpointDefinition": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up.",
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods, Statistical Methods",
+        "text": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Results",
+        "text": "For the 442 patients with metastatic disease diagnosed at 6 months or less prior to the LCMC start date, the 189 with drivers who received targeted therapy had a median survival of 2.7 years, whereas the 253 with drivers who did not receive targeted treatment had a median survival of 1.5 years (P < .001; eFigure 5 in the Supplement)."
+      }
+    },
+    {
+      "id": "p210-lc-os-negative",
+      "cohort": "p210-lc-negative",
+      "kind": "median-time-to-event",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, no driver detected and survival evaluable",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "No driver identified",
+          "median": 2.1
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "years",
+      "timeOrigin": "diagnosis",
+      "endpointDefinition": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up.",
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods, Statistical Methods",
+        "text": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Results",
+        "text": "The 260 patients with an oncogenic driver and treatment with a targeted agent had a median survival of 3.5 years; the 318 patients with a driver and no targeted therapy, 2.4 years; and the 360 patients with no driver identified, 2.1 years (P < .001; Figure 2A)."
+      }
+    },
+    {
+      "id": "p210-lc-hr",
+      "cohort": "p210-lc-drivers",
+      "kind": "relative-effect",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Lung Cancer Mutation Consortium, stage IV or recurrent lung adenocarcinoma, at least one gene tested, driver detected and survival evaluable",
+      "groupBasis": "received-treatment",
+      "group": "Driver detected, targeted therapy",
+      "referenceGroup": "Driver detected, no targeted therapy",
+      "measure": "hazard-ratio",
+      "estimate": 0.69,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.53,
+        "upper": 0.9
+      },
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted",
+      "hazards": "proportional",
+      "model": {
+        "type": "cox",
+        "covariates": [
+          "propensity score",
+          "stage"
+        ]
+      },
+      "timeOrigin": "diagnosis",
+      "endpointDefinition": "Overall survival time was defined as the time from date of diagnosis of metastatic cancer to date of death or last follow-up.",
+      "analysis": "secondary",
+      "context": {
+        "location": "Methods, Statistical Methods",
+        "text": "Because of limited sample size, propensity score and stage were included in the Cox model to control for selection bias, and the proportional hazards assumption was assessed."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4163053/",
+        "location": "Results",
+        "text": "Compared with patients with any oncogenic driver(s) who did not receive genotype-directed therapy (n = 318, 169 deaths), patients with a driver and genotype-directed therapy (n = 260, 111 deaths) showed a decreased risk of death (HR, 0.69 [95% CI, 0.53-0.9], P = .006)."
+      }
+    }
+  ],
+  "30073261": [
+    {
+      "id": "p210-ox-biopsy",
+      "cohort": "p210-ox-inst",
+      "kind": "observed-proportion",
+      "endpoint": "Availability of a resistance biopsy adequate for genomic analysis after progression",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Institutional cohort",
+          "numerator": 41,
+          "denominator": 143
+        }
+      ],
+      "assessment": "At resistance assessment",
+      "context": {
+        "location": "Results",
+        "text": "We first studied a cohort of 143 patients from 4 institutions with EGFR-mutant NSCLC who were EGFR T790M-positive based on either a tumor or plasma genotyping assay prior to starting single-agent osimertinib."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "41 patients progressed and underwent a resistance biopsy adequate for genomic analysis (Figure 1A)."
+      }
+    },
+    {
+      "id": "p210-ox-evaluable",
+      "cohort": "p210-ox-plasma",
+      "kind": "observed-proportion",
+      "endpoint": "EGFR driver detectable in plasma",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with plasma at resistance",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "AURA plasma samples",
+          "numerator": 110,
+          "denominator": 157
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Of 157 patients with plasma available after development of resistance, 110 had a driver EGFR mutation detected in plasma cfDNA and were deemed adequate for resistance analysis."
+      }
+    },
+    {
+      "id": "p210-ox-bx-loss",
+      "cohort": "p210-ox-bx",
+      "kind": "reported-percentage",
+      "endpoint": "Loss of EGFR T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Resistance biopsy",
+          "numerator": 28,
+          "denominator": 41,
+          "percent": 68
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "41 patients progressed and underwent a resistance biopsy adequate for genomic analysis (Figure 1A)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Maintained EGFR T790M was detected in 13 patients (32%) while loss of T790M was seen in 28 patients (68%)."
+      }
+    },
+    {
+      "id": "p210-ox-bx-kept",
+      "cohort": "p210-ox-bx",
+      "kind": "reported-percentage",
+      "endpoint": "Retention of EGFR T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Resistance biopsy",
+          "numerator": 13,
+          "denominator": 41,
+          "percent": 32
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "41 patients progressed and underwent a resistance biopsy adequate for genomic analysis (Figure 1A)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Maintained EGFR T790M was detected in 13 patients (32%) while loss of T790M was seen in 28 patients (68%)."
+      }
+    },
+    {
+      "id": "p210-ox-bx-c797s",
+      "cohort": "p210-ox-bx",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR C797S detected with retained T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Resistance biopsy",
+          "numerator": 9,
+          "denominator": 41,
+          "percent": 22
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "41 patients progressed and underwent a resistance biopsy adequate for genomic analysis (Figure 1A)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "EGFR C797S mutations were detected in 9 patients (22% overall; 69% of those with retained T790M), all in cis with a maintained T790M."
+      }
+    },
+    {
+      "id": "p210-ox-bx-odds",
+      "cohort": "p210-ox-bx",
+      "kind": "comparison-test",
+      "endpoint": "Association of longer time on osimertinib with lower odds of T790M loss at resistance",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "T790M lost",
+        "T790M retained"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Logistic regression modeling was used to estimate the association of time on therapy with the odds of T790M loss at the time of resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Patients with T790M loss had a median TTD of 6.1 months, shorter than the median TTD of 15.2 months in patients with maintained T790M (Figure 2), and the likelihood of T790M loss was lower for patients with a longer TTD (p = 0.003)."
+      }
+    },
+    {
+      "id": "p210-ox-bx-ttd",
+      "cohort": "p210-ox-bx",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to osimertinib discontinuation for any reason",
+      "endpointType": "clinical",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "median": 6.1
+        },
+        {
+          "group": "T790M retained",
+          "median": 15.2
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "endpointDefinition": "Time on osimertinib until therapy ended for any reason, censored at the last date known on treatment.",
+      "context": {
+        "location": "Methods",
+        "text": "To study clinical outcomes on osimertinib, time to treatment discontinuation (TTD) was measured,16 defined as the time until end of therapy for any reason."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Patients with T790M loss had a median TTD of 6.1 months, shorter than the median TTD of 15.2 months in patients with maintained T790M (Figure 2), and the likelihood of T790M loss was lower for patients with a longer TTD (p = 0.003)."
+      }
+    },
+    {
+      "id": "p210-ox-bx-all",
+      "cohort": "p210-ox-bx",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to osimertinib discontinuation for any reason",
+      "endpointType": "clinical",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Evaluable resistance biopsies",
+          "median": 8
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "endpointDefinition": "Time on osimertinib until therapy ended for any reason, censored at the last date known on treatment.",
+      "context": {
+        "location": "Methods",
+        "text": "To study clinical outcomes on osimertinib, time to treatment discontinuation (TTD) was measured,16 defined as the time until end of therapy for any reason."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "The median TTD for these patients was 8.0 months, lower than the expected PFS on osimertinib."
+      }
+    },
+    {
+      "id": "p210-ox-aura-loss",
+      "cohort": "p210-ox-aura",
+      "kind": "reported-percentage",
+      "endpoint": "Loss of EGFR T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "AURA resistance plasma with detectable driver EGFR",
+          "numerator": 52,
+          "denominator": 110,
+          "percent": 47
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "Of 157 patients with plasma available after development of resistance, 110 had a driver EGFR mutation detected in plasma cfDNA and were deemed adequate for resistance analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "52 patients (47%) had loss of T790M while 58 patients (53%) maintained the T790M mutation (eTable 2B), and 24 patients (22%) acquired EGFR C797S, all with maintained T790M."
+      }
+    },
+    {
+      "id": "p210-ox-aura-kept",
+      "cohort": "p210-ox-aura",
+      "kind": "reported-percentage",
+      "endpoint": "Retention of EGFR T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "AURA resistance plasma with detectable driver EGFR",
+          "numerator": 58,
+          "denominator": 110,
+          "percent": 53
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "Of 157 patients with plasma available after development of resistance, 110 had a driver EGFR mutation detected in plasma cfDNA and were deemed adequate for resistance analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "52 patients (47%) had loss of T790M while 58 patients (53%) maintained the T790M mutation (eTable 2B), and 24 patients (22%) acquired EGFR C797S, all with maintained T790M."
+      }
+    },
+    {
+      "id": "p210-ox-aura-c797s",
+      "cohort": "p210-ox-aura",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR C797S detected with retained T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "AURA resistance plasma with detectable driver EGFR",
+          "numerator": 24,
+          "denominator": 110,
+          "percent": 22
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "Of 157 patients with plasma available after development of resistance, 110 had a driver EGFR mutation detected in plasma cfDNA and were deemed adequate for resistance analysis."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "52 patients (47%) had loss of T790M while 58 patients (53%) maintained the T790M mutation (eTable 2B), and 24 patients (22%) acquired EGFR C797S, all with maintained T790M."
+      }
+    },
+    {
+      "id": "p210-ox-aura-odds",
+      "cohort": "p210-ox-aura",
+      "kind": "comparison-test",
+      "endpoint": "Association of longer time on osimertinib with lower odds of T790M loss at resistance",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "T790M lost",
+        "T790M retained"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "equal",
+        "test": "Logistic regression"
+      },
+      "context": {
+        "location": "Methods",
+        "text": "Logistic regression modeling was used to estimate the association of time on therapy with the odds of T790M loss at the time of resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Patients with loss of T790M had a shorter median TTD (5.5 months; Figure 3B) than patients with maintained T790M either without C797S (12.6 months) or with C797S (12.4 months), and odds of T790M loss was lower for patients with a longer TTD (p=0.001)."
+      }
+    },
+    {
+      "id": "p210-ox-aura-without",
+      "cohort": "p210-ox-aura-without",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to osimertinib discontinuation for any reason",
+      "endpointType": "clinical",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "median": 5.5
+        },
+        {
+          "group": "T790M retained, C797S absent",
+          "median": 12.6
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "endpointDefinition": "Time on osimertinib until therapy ended for any reason, censored at the last date known on treatment.",
+      "context": {
+        "location": "Methods",
+        "text": "To study clinical outcomes on osimertinib, time to treatment discontinuation (TTD) was measured,16 defined as the time until end of therapy for any reason."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Patients with loss of T790M had a shorter median TTD (5.5 months; Figure 3B) than patients with maintained T790M either without C797S (12.6 months) or with C797S (12.4 months), and odds of T790M loss was lower for patients with a longer TTD (p=0.001)."
+      }
+    },
+    {
+      "id": "p210-ox-aura-with",
+      "cohort": "p210-ox-aura-with",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to osimertinib discontinuation for any reason",
+      "endpointType": "clinical",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "median": 5.5
+        },
+        {
+          "group": "T790M retained, C797S present",
+          "median": 12.4
+        }
+      ],
+      "estimator": "kaplan-meier",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "post-hoc",
+      "endpointDefinition": "Time on osimertinib until therapy ended for any reason, censored at the last date known on treatment.",
+      "context": {
+        "location": "Methods",
+        "text": "To study clinical outcomes on osimertinib, time to treatment discontinuation (TTD) was measured,16 defined as the time until end of therapy for any reason."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Patients with loss of T790M had a shorter median TTD (5.5 months; Figure 3B) than patients with maintained T790M either without C797S (12.6 months) or with C797S (12.4 months), and odds of T790M loss was lower for patients with a longer TTD (p=0.001)."
+      }
+    },
+    {
+      "id": "p210-ox-bx-kept-c797s",
+      "cohort": "p210-ox-retained",
+      "kind": "reported-percentage",
+      "endpoint": "EGFR C797S detected",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy, retained T790M",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "T790M retained",
+          "numerator": 9,
+          "denominator": 13,
+          "percent": 69
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "Maintained EGFR T790M was detected in 13 patients (32%) while loss of T790M was seen in 28 patients (68%)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "EGFR C797S mutations were detected in 9 patients (22% overall; 69% of those with retained T790M), all in cis with a maintained T790M."
+      }
+    },
+    {
+      "id": "p210-ox-bx-other",
+      "cohort": "p210-ox-bx",
+      "kind": "observed-proportion",
+      "endpoint": "Non-EGFR resistance mechanism detected",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Resistance biopsy",
+          "numerator": 19,
+          "denominator": 41
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "41 patients progressed and underwent a resistance biopsy adequate for genomic analysis (Figure 1A)."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Non-EGFR resistance mechanisms were identified in 19 patients, 17 of them occurring with T790M loss (Figure 1A)."
+      }
+    },
+    {
+      "id": "p210-ox-bx-other-loss",
+      "cohort": "p210-ox-other",
+      "kind": "observed-proportion",
+      "endpoint": "Loss of EGFR T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy, non-EGFR resistance mechanism detected",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Non-EGFR resistance",
+          "numerator": 17,
+          "denominator": 19
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Non-EGFR resistance mechanisms were identified in 19 patients, 17 of them occurring with T790M loss (Figure 1A)."
+      }
+    },
+    {
+      "id": "p210-ox-loss-sclc",
+      "cohort": "p210-ox-loss",
+      "kind": "observed-proportion",
+      "endpoint": "Small cell transformation",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy, loss of T790M, mechanisms may overlap",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "numerator": 6,
+          "denominator": 28
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Of the 28 patients with T790M loss, 13 developed resistance mechanisms which are well described after 1st-generation EGFR TKIs: 6 small cell lung cancer transformation, 4 MET amplification, 2 PIK3CA mutations, and 2 BRAF mutations."
+      }
+    },
+    {
+      "id": "p210-ox-loss-met",
+      "cohort": "p210-ox-loss",
+      "kind": "observed-proportion",
+      "endpoint": "MET amplification",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy, loss of T790M, mechanisms may overlap",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "numerator": 4,
+          "denominator": 28
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Of the 28 patients with T790M loss, 13 developed resistance mechanisms which are well described after 1st-generation EGFR TKIs: 6 small cell lung cancer transformation, 4 MET amplification, 2 PIK3CA mutations, and 2 BRAF mutations."
+      }
+    },
+    {
+      "id": "p210-ox-loss-pik3ca",
+      "cohort": "p210-ox-loss",
+      "kind": "observed-proportion",
+      "endpoint": "PIK3CA mutation",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy, loss of T790M, mechanisms may overlap",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "numerator": 2,
+          "denominator": 28
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Of the 28 patients with T790M loss, 13 developed resistance mechanisms which are well described after 1st-generation EGFR TKIs: 6 small cell lung cancer transformation, 4 MET amplification, 2 PIK3CA mutations, and 2 BRAF mutations."
+      }
+    },
+    {
+      "id": "p210-ox-loss-braf",
+      "cohort": "p210-ox-loss",
+      "kind": "observed-proportion",
+      "endpoint": "BRAF mutation",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy, loss of T790M, mechanisms may overlap",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "numerator": 2,
+          "denominator": 28
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Of the 28 patients with T790M loss, 13 developed resistance mechanisms which are well described after 1st-generation EGFR TKIs: 6 small cell lung cancer transformation, 4 MET amplification, 2 PIK3CA mutations, and 2 BRAF mutations."
+      }
+    },
+    {
+      "id": "p210-ox-bx-tp53",
+      "cohort": "p210-ox-bx",
+      "kind": "observed-proportion",
+      "endpoint": "Pathogenic TP53 mutation or two-copy loss",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Resistance biopsy",
+          "numerator": 26,
+          "denominator": 41
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "TP53 mutational status was available for all 41 patients with resistance biopsies, and 26 had a pathogenic TP53 mutation or two-copy loss of TP53."
+      }
+    },
+    {
+      "id": "p210-ox-tp53-status",
+      "cohort": "p210-ox-bx",
+      "kind": "reported-percentage",
+      "endpoint": "Pathogenic TP53 mutation or two-copy loss by T790M status",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional cohort with an evaluable resistance biopsy",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "T790M lost",
+          "percent": 71
+        },
+        {
+          "group": "T790M retained",
+          "percent": 46
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.17,
+        "relation": "equal"
+      },
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "TP53 mutational status was available for all 41 patients with resistance biopsies, and 26 had a pathogenic TP53 mutation or two-copy loss of TP53."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "While these mutations were more common in patients with T790M loss (71% versus 46%), the difference was not statistically significant (p=0.17)."
+      }
+    },
+    {
+      "id": "p210-ox-aura-early",
+      "cohort": "p210-ox-early",
+      "kind": "reported-percentage",
+      "endpoint": "Loss of EGFR T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance, Time to discontinuation up to 5.5 months",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Time to discontinuation up to 5.5 months",
+          "numerator": 26,
+          "denominator": 38,
+          "percent": 68
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Dividing the cohort into tertiles, loss of T790M was seen in 26 of 38 patients (68%) with ≤5.5-month TTD while maintained T790M was seen in 26 of 36 patients (72%) with >13-month TTD (Figure 3C)."
+      }
+    },
+    {
+      "id": "p210-ox-aura-late",
+      "cohort": "p210-ox-late",
+      "kind": "reported-percentage",
+      "endpoint": "Retention of EGFR T790M",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance, Time to discontinuation over 13 months",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Time to discontinuation over 13 months",
+          "numerator": 26,
+          "denominator": 36,
+          "percent": 72
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "analysis": "post-hoc",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Dividing the cohort into tertiles, loss of T790M was seen in 26 of 38 patients (68%) with ≤5.5-month TTD while maintained T790M was seen in 26 of 36 patients (72%) with >13-month TTD (Figure 3C)."
+      }
+    },
+    {
+      "id": "p210-ox-loss-cohorts",
+      "cohort": "p210-ox-both",
+      "kind": "reported-percentage",
+      "endpoint": "Loss of T790M across differently sampled cohorts",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, resistance assessed by tissue in the institutional cohort and plasma in AURA",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        {
+          "group": "Institutional biopsy cohort",
+          "percent": 68
+        },
+        {
+          "group": "AURA plasma cohort",
+          "percent": 47
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "analysis": "post-hoc",
+      "assessment": "At osimertinib resistance",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Discussion",
+        "text": "Because loss of T790M is associated with early resistance, this phenomenon could be more evident in usual clinical care than prospective cohorts would suggest – indeed it was seen in 68% of patients in our post-hoc institutional cohort, but 47% of patients in the prospective AURA cohort (p = 0.03)."
+      }
+    },
+    {
+      "id": "p210-ox-baseline",
+      "cohort": "p210-ox-paired",
+      "kind": "continuous-summary",
+      "endpoint": "Pretreatment plasma T790M allele fraction relative to EGFR driver",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance, paired samples",
+      "groupBasis": "measured-characteristic",
+      "measure": "Pretreatment plasma T790M allele fraction relative to EGFR driver",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "T790M retained",
+          "summary": {
+            "statistic": "median",
+            "value": 38
+          }
+        },
+        {
+          "group": "T790M lost",
+          "summary": {
+            "statistic": "median",
+            "value": 29
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.06,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results",
+        "text": "50 patients from the AURA cohort had plasma genotyping before osimertinib and after resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "However, studying this relationship in a dichotomous fashion, patients who develop T790M loss have only a slightly lower relative T790M AF pre-osimertinib (29% vs 38% median, p=0.06, Figure 4B)."
+      }
+    },
+    {
+      "kind": "model-discrimination",
+      "model": "Pretreatment plasma T790M allele fraction relative to the EGFR driver",
+      "predictionTask": "Loss of T790M at osimertinib resistance",
+      "evaluationPopulation": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, AURA participants with detectable driver EGFR in plasma at resistance, paired samples",
+      "evaluationUnit": "patients",
+      "auroc": 0.66,
+      "context": {
+        "location": "Results",
+        "text": "50 patients from the AURA cohort had plasma genotyping before osimertinib and after resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Generation of a receiver operating curve (eFigure 4) reveals an AUC of 0.66, suggesting poor performance as a diagnostic test for predicting loss of T790M."
+      }
+    },
+    {
+      "id": "p210-ox-early-t790m",
+      "cohort": "p210-ox-serial",
+      "kind": "continuous-summary",
+      "endpoint": "Decrease in plasma T790M after one to three weeks",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional serial plasma subset grouped by T790M status in plasma at resistance",
+      "groupBasis": "measured-characteristic",
+      "measure": "Decrease in plasma T790M after one to three weeks",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "T790M retained",
+          "summary": {
+            "statistic": "median",
+            "value": 100
+          }
+        },
+        {
+          "group": "T790M lost",
+          "summary": {
+            "statistic": "median",
+            "value": 100
+          }
+        }
+      ],
+      "context": {
+        "location": "Results",
+        "text": "19 subjects from the institutional cohort had an early response plasma specimen (after 1–3 weeks) and detectable tumor DNA pretreatment and at resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Studying the relative change in plasma EGFR mutation concentration after 1–3 weeks on osimertinib, a dramatic decrease in plasma T790M levels (ΔT790M) was seen both in patients with maintained T790M and T790M loss (median 100% decrease for both; Figure 4C)."
+      }
+    },
+    {
+      "id": "p210-ox-early-driver",
+      "cohort": "p210-ox-serial",
+      "kind": "continuous-summary",
+      "endpoint": "Decrease in plasma EGFR driver after one to three weeks",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional serial plasma subset grouped by T790M status in plasma at resistance",
+      "groupBasis": "measured-characteristic",
+      "measure": "Decrease in plasma EGFR driver after one to three weeks",
+      "measureUnit": "percent",
+      "groups": [
+        {
+          "group": "T790M retained",
+          "summary": {
+            "statistic": "median",
+            "value": 100
+          }
+        },
+        {
+          "group": "T790M lost",
+          "summary": {
+            "statistic": "median",
+            "value": 83
+          }
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results",
+        "text": "19 subjects from the institutional cohort had an early response plasma specimen (after 1–3 weeks) and detectable tumor DNA pretreatment and at resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Studying instead the relative change in EGFR driver levels (ΔDriver), a larger decrease was seen for patients with maintained T790M versus those who lost T790M (median 100% decrease versus 83% decrease, p=0.01)."
+      }
+    },
+    {
+      "id": "p210-ox-differential",
+      "cohort": "p210-ox-serial",
+      "kind": "comparison-test",
+      "endpoint": "Difference between early plasma EGFR driver and T790M responses",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional serial plasma subset grouped by T790M status in plasma at resistance",
+      "groupBasis": "measured-characteristic",
+      "groups": [
+        "T790M lost",
+        "T790M retained"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results",
+        "text": "19 subjects from the institutional cohort had an early response plasma specimen (after 1–3 weeks) and detectable tumor DNA pretreatment and at resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "We then studied the differential plasma response between the EGFR driver and T790M (ΔDriver – ΔT790M), and found this difference was significantly different comparing patients that went on to have T790M loss or T790M maintained at resistance (p=0.003; Figure 4D)."
+      }
+    },
+    {
+      "id": "p210-ox-differential-loss",
+      "cohort": "p210-ox-greater",
+      "kind": "observed-proportion",
+      "endpoint": "Loss of EGFR T790M in plasma",
+      "endpointType": "biomarker",
+      "population": "Advanced non-small cell lung cancer treated with osimertinib after T790M-positive resistance to a prior EGFR inhibitor, institutional serial plasma subset grouped by T790M status in plasma at resistance, larger early fall in T790M than in the EGFR driver",
+      "groupBasis": "single-group",
+      "groups": [
+        {
+          "group": "Larger early fall in T790M",
+          "numerator": 8,
+          "denominator": 9
+        }
+      ],
+      "assessment": "At osimertinib resistance",
+      "context": {
+        "location": "Results",
+        "text": "19 subjects from the institutional cohort had an early response plasma specimen (after 1–3 weeks) and detectable tumor DNA pretreatment and at resistance."
+      },
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6240476/",
+        "location": "Results",
+        "text": "Eight of nine patients with a greater decrease in T790M than in driver EGFR mutation (ΔDriver – ΔT790M >1%) went on to develop loss of T790M at resistance."
+      }
+    }
+  ]
+}

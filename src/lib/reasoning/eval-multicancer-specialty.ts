@@ -359,9 +359,11 @@ export const specialtyCases: Scenario[] = [
         eligibility: "ineligible", alerts: [["cisplatin-renal", "contraindicated"]] } }),
     yes("uro-ev-pembrolizumab", patient("urothelial", { phase: first, platinumFitness: "carboplatin-only", renalFunction: "crcl-30-to-59" }),
       undefined, { challenge: warning(neuropathy, "neuropathy") })),
-  gu("U6", "Testicular", "How do good and poor risk change BEP cycles, and is prior lung disease flagged?",
+  gu("U6", "Testicular", "How do good and poor risk change BEP cycles, is prior lung disease flagged, and does primary mediastinal non-seminoma switch to VIP when bleomycin should be avoided?",
     yes("tgct-bep-three-cycles", testis("good"), "tgctIgcccg", { challenge: warning(ild, "ild-labelled") }),
-    no("tgct-bep-three-cycles", testis("poor")), yes("tgct-bep-four-cycles", testis("poor"))),
+    no("tgct-bep-three-cycles", testis("poor")), yes("tgct-bep-four-cycles", testis("poor")),
+    yes("egct-mediastinal-vip", patient("mediastinal-germ-cell-tumour", { egctCourse: "first", egctHistology: "nonseminoma", egctBleomycin: "avoid" }), "egctBleomycin"),
+    no("egct-mediastinal-vip", patient("mediastinal-germ-cell-tumour", { egctCourse: "first", egctHistology: "nonseminoma", egctBleomycin: "suitable" }))),
 
   gu("U7", "Testicular", "At stage I, is one-cycle BEP confined to non-seminoma with vascular invasion and screened for lung and kidney risks?",
     yes("tgct-surveillance-seminoma", patient("seminoma", { tgctSetting: "stage-i" }), "tgctSetting"),

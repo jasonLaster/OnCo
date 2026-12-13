@@ -125,7 +125,7 @@ const CONNECTIVE = /^(?:the|a|an|of|and|or|in|for|with|to)$/;
  * likely to be the word as the trial, so the matcher takes one only when it is spelled as the trial is, or when a drug
  * or cancer of the trial's own claims stands beside it.
  */
-const COMMON_TRIAL_WORDS = new Set(["alex", "alina", "alliance", "altair", "ascent", "atomic", "card", "crown", "dynamic", "emerald", "galaxy", "idea", "impact", "mosaic", "pivot", "polo", "prima", "prospect", "protect", "quasar", "scot", "sins", "solo", "stampede", "vega"]);
+const COMMON_TRIAL_WORDS = new Set(["alex", "alina", "alliance", "altair", "ascent", "atomic", "card", "crown", "dynamic", "emerald", "galaxy", "idea", "impact", "mosaic", "pivot", "polo", "prima", "prospect", "protect", "quasar", "response", "scot", "sins", "solo", "stampede", "vega"]);
 
 const CANCER_WORD = /cancer|carcinoma|tumou?r|neoplasm|malignan|leuk|lymphoma|melanoma|sarcoma|blastoma|myeloma|glioma/i;
 const GENERIC_CANCER = new Set(["adenocarcinoma", "carcinoma", "tumor", "tumour", "neoplasm", "cancer", "adult", "malignancy", "sarcoma"]);
@@ -300,7 +300,15 @@ export function buildReasoningAskIndex(g: ArgumentGraph, models: readonly Decisi
     }).sort();
     const uncertain = openQuestions.flatMap((id) => ongoingOf(g.claims.get(id)!));
     const replacing = heads.filter((h) => supersessionFor(h));
-    const stale = lines.filter((l) => headOf(g, l.result!) !== l.result).map((l) => {
+    const stale = lines.filter((l) => {
+      const head = headOf(g, l.result!);
+      if (head === l.result) return false;
+      // A landmark rate can cite earlier hazard ratios for history (OlympiA). When it
+      // also cites their replacement, the latest-cut summary already covers that chain.
+      // Keep warnings for superseded rates, missing replacements and effect claims.
+      return !(c.kind === "rate" && l.applicability.superseded && g.results.get(l.result!)?.result.kind === "relative-effect"
+        && lines.some(other => other.result === head));
+    }).map((l) => {
       const trial = trialOfResult(l.result!);
       const name = trial ? displayName(entity(trial), trial) : undefined;
       return `Cites ${cutPhrase(g, l.result!, name, paperYear)}, an earlier cut; the latest is ${cutPhrase(g, headOf(g, l.result!), undefined, paperYear)}.`;

@@ -145,9 +145,9 @@ function Claim({ c }: { c: ClaimView }) {
   );
 }
 
-function ClaimList({ title, claims, cap = 6, compact = false, level = 4 }: { title: string; claims: ClaimView[]; cap?: number; compact?: boolean; level?: 3 | 4 }) {
+function ClaimList({ title, claims, cap = 6, linkedOverflow = false, level = 4 }: { title: string; claims: ClaimView[]; cap?: number; linkedOverflow?: boolean; level?: 3 | 4 }) {
   if (!claims.length) return null;
-  const shown = claims.slice(0, cap), rest = compact ? [] : claims.slice(cap);
+  const shown = claims.slice(0, cap), rest = linkedOverflow ? [] : claims.slice(cap);
   const H = `h${level}` as "h3" | "h4";
   return (
     <div>
@@ -266,8 +266,10 @@ function CancerGroup({ c, compact = false }: { c: DrugCancerView; compact?: bool
   const total = c.efficacy.length + c.overallSurvival.length + c.safety.length + c.absence.length;
   const effCap = compact ? 1 : 4;
   const safeCap = compact ? 1 : 3;
-  // Compact lists show one lead per category. All overflow goes to the same cancer filter.
-  const more = compact && [c.efficacy, c.overallSurvival, c.safety, c.absence].some(group => group.length > 1);
+  // Even a single cancer can have dozens of secondary results. Keep the full ledgers
+  // for the leading claims and link once per cancer instead of embedding every other row.
+  const more = c.efficacy.length > effCap || c.overallSurvival.length > effCap
+    || c.safety.length > safeCap || c.absence.length > safeCap;
   return (
     <div className="card p-4">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
@@ -275,10 +277,10 @@ function CancerGroup({ c, compact = false }: { c: DrugCancerView; compact?: bool
         <span className="text-xs text-muted tabular-nums">{total} {total === 1 ? "claim" : "claims"}</span>
       </div>
       <div className="space-y-4">
-        <ClaimList title="Efficacy" claims={c.efficacy} cap={effCap} compact={compact} />
-        <ClaimList title="Overall survival" claims={c.overallSurvival} cap={effCap} compact={compact} />
-        <ClaimList title="Safety" claims={c.safety} cap={safeCap} compact={compact} />
-        <ClaimList title="Not yet tested" claims={c.absence} cap={safeCap} compact={compact} />
+        <ClaimList title="Efficacy" claims={c.efficacy} cap={effCap} linkedOverflow />
+        <ClaimList title="Overall survival" claims={c.overallSurvival} cap={effCap} linkedOverflow />
+        <ClaimList title="Safety" claims={c.safety} cap={safeCap} linkedOverflow />
+        <ClaimList title="Not yet tested" claims={c.absence} cap={safeCap} linkedOverflow />
         {more && <Link className="text-xs underline" href={`/reasoning/?tab=claims&cancer=${encodeURIComponent(c.cancer)}`}>See all claims for this cancer</Link>}
         {c.ongoingTrials.length > 0 && <div className="flex flex-wrap items-center gap-1.5"><span className="kicker me-1">Ongoing registered trials</span>{c.ongoingTrials.map(nctLink)}</div>}
       </div>
@@ -300,14 +302,14 @@ function DrugStanding({ v, name }: { v: DrugReasoningView; name: string }) {
       {rest.length > 0 && (
         <details className="card p-4">
           <summary className="cursor-pointer text-sm font-medium">{rest.length} more {rest.length === 1 ? "cancer" : "cancers"} in the argument graph</summary>
-          <ul className="mt-2 space-y-1 text-xs text-muted">
+          <ul className="mt-2 space-y-1 text-xs text-muted tabular-nums [&_a]:font-medium [&_a]:text-foreground [&_a]:underline">
             {rest.map((c) => {
               const record = graph().get(c.cancer);
               const total = c.efficacy.length + c.overallSurvival.length + c.safety.length + c.absence.length;
               return (
                 <li key={c.cancer}>
-                  {record ? <Link className="font-medium text-foreground underline" href={routeFor(record)}>{record.name}</Link> : <span className="font-medium text-foreground">{c.cancer.replace(/-/g, " ")}</span>}
-                  {" — "}<span className="tabular-nums">{total} {total === 1 ? "claim" : "claims"}</span>
+                  {record ? <Link href={routeFor(record)}>{record.name}</Link> : c.cancer.replace(/-/g, " ")}
+                  {" — "}{total} {total === 1 ? "claim" : "claims"}
                 </li>
               );
             })}
@@ -315,7 +317,7 @@ function DrugStanding({ v, name }: { v: DrugReasoningView; name: string }) {
           <p className="mt-2 text-xs text-muted">Explore every cancer and claim in the <Link className="underline" href="/reasoning/">reasoning workbench</Link>.</p>
         </details>
       )}
-      <ModelList models={v.decisionModels} />
+      {compact ? <ModelLinks models={v.decisionModels} /> : <ModelList models={v.decisionModels} />}
     </Frame>
   );
 }

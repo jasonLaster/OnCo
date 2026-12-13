@@ -175,6 +175,7 @@ describe("a trial or a drug in a setting: the standing of the evidence", () => {
     expect(card.supersessionNote).toContain("hazard ratio 0.72 (95% CI 0.56 to 0.93)");
     expect(card.supersessionNote).toContain("2 earlier cuts of this estimate are replaced");
     expect(card.supersessionNote).not.toContain("34081848");
+    expect(card.supersessionNote).not.toContain("36228963");
     expect(c.tier).toBe(g.gradeClaim(c.id).tier);
     expect(c.downgrades.map((d) => d.domain)).toEqual(expect.arrayContaining(["imprecision", "indirectness"]));
   });
@@ -198,10 +199,13 @@ describe("a trial or a drug in a setting: the standing of the evidence", () => {
     expect(ask("what is the idea behind adjuvant chemotherapy trials?")).toBeUndefined();
     expect(ask("how long is it reasonable to wait, and what would make waiting a bad idea?", "prognosis")).toBeUndefined();
     expect(ask("IDEA trial 3 versus 6 months of oxaliplatin in colon cancer")).toBeDefined();
+    expect(ask("Will pembrolizumab continue after surgery whatever the pathology shows, and is there a trial testing whether it can stop after a complete response?", "trials")).toBeUndefined();
+    expect(must("RESPONSE trial ruxolitinib").matched.trials).toContain("response");
   });
 
   it("a single drug in a single setting is matched only when the question adds words the claim shares", () => {
     expect(ask("osimertinib in lung cancer")).toBeUndefined();
+    expect(ask("Is six months of capecitabine tablets recommended for me, what does the evidence say it adds, and what are the side effects to watch for?", "side-effects")).toBeUndefined();
     expect(ask("osimertinib")).toBeUndefined();
     const card = must("does adjuvant osimertinib improve overall survival in resected EGFR lung cancer");
     expect(card.claims.length).toBeGreaterThan(0);
@@ -434,7 +438,16 @@ describe("Waves 6F and 6H: the six matcher and grounding defects", () => {
     expect(ids("abemaciclib early breast cancer")).toContain("hrpos-abemaciclib-idfs-node-positive");
     expect(ids("daratumumab survival myeloma")).toContain("mm-maia-os");
     expect(ids("temozolomide older glioblastoma")).toContain("gbm-perry-os");
-    expect(ids("olaparib safe with radiotherapy")).toEqual(["olaparib-with-radiotherapy-skin"]);
+    // S1706 also reports chest-region and gastrointestinal events. Keep dermatitis first,
+    // and check every additional harm against the intervention the graph actually studied.
+    const harms = must("olaparib safe with radiotherapy").claims;
+    expect(harms[0].id).toBe("olaparib-with-radiotherapy-skin");
+    for (const c of harms) {
+      expect(c.kind, c.id).toBe("safety");
+      expect(g.claims.get(c.id)!.intervention, c.id).toEqual(expect.arrayContaining([
+        "olaparib", expect.objectContaining({ kind: "radiotherapy" }),
+      ]));
+    }
     // Still silent: a drug and a cancer with nothing asked of them, and side-effect questions that share only "side effects".
     expect(ask("osimertinib in lung cancer")).toBeUndefined();
     expect(ask("If I do not carry a BRCA variant, is capecitabine an option for me, for how long, and what are the side effects?", "side-effects")).toBeUndefined();

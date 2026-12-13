@@ -355,6 +355,19 @@ describe("probe 10: the regulatory chain", () => {
     expect(audit.counts.statementsOwned).toBe(audit.counts.statementsRegulatory);
   });
 
+  it("separates a terminated follicular lymphoma appraisal from a negative recommendation", () => {
+    const carT = byId.get("nice-ta1186-2026-08-20")!;
+    const combination = byId.get("nice-ta1206-2026-11-04")!;
+    expect(carT.status).toBe("terminated");
+    expect(statementsOfRecord(registry, carT)[0]!.text).toContain("did not provide an evidence submission");
+    expect(registry.claimsById.get(carT.affectedClaims[0]!)!.situation.flSetting).toEqual(["relapsed-after-two-or-more-lines"]);
+    expect(combination.status).toBe("not-recommended");
+    expect(statementsOfRecord(registry, combination)[0]!.text).toContain("should not be used");
+    expect(registry.claimsById.get(combination.affectedClaims[0]!)!.situation.flSetting).toEqual([
+      "relapsed-after-one-line", "relapsed-after-two-or-more-lines",
+    ]);
+  });
+
   it("limits the commercial withdrawal of Grastofil to that filgrastim product", () => {
     const grastofil = byId.get("ema-grastofil-withdrawn-2025-01-13")!;
     const nivestim = byId.get("ema-nivestim-epar")!;
@@ -459,14 +472,14 @@ describe("probe 10: the regulatory chain", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, SNAPSHOT, TODAY);
     const revised = [
       "fda-nubeqa-label-2026-09-28", "fda-vinorelbine-label-2026-09-28", "fda-zepzelca-label-2026-09-30", "fda-zepzelca-relapse-withdrawn-2026-09-30", "nice-ta1195-2026-09-30", "fda-xospata-label-2026-10-01", "fda-jaypirca-label-2026-10-02",
-      "fda-pirtobrutinib-first-2026-10-02", "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-tucatinib-maintenance-2026-10-07", "nice-ta1197-2026-10-07", "fda-atezolizumab-colon-2026-10-08", "fda-matulane-label-2026-10-09", "nice-ta1198-2026-10-13", "fda-busulfex-label-2026-10-14", "fda-nogapendekin-expanded-2026-10-14", "nice-ta1199-2026-10-14",
+      "fda-pirtobrutinib-first-2026-10-02", "fda-avastin-label-2026-10-06", "fda-ifex-label-2026-10-07", "fda-tucatinib-maintenance-2026-10-07", "nice-ta1197-2026-10-07", "fda-atezolizumab-colon-2026-10-08", "fda-orgovyx-label-2026-10-08", "fda-matulane-label-2026-10-09", "nice-ta1198-2026-10-13", "fda-busulfex-label-2026-10-14", "fda-nogapendekin-expanded-2026-10-14", "fda-tukysa-label-2026-10-14", "nice-ta1199-2026-10-14",
       "fda-keytruda-label-2026-10-16", "fda-keytruda-qlex-label-2026-10-16", "fda-pembrolizumab-tmb-high-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-tivdak-label-2026-10-16", "fda-cytarabine-label-2026-10-19", "fda-dostarlimab-2026-10-19", "fda-jemperli-label-2026-10-19",
-      "fda-ayvakit-label-2026-10-20", "fda-inlexzo-label-2026-10-26", "fda-kymriah-label-2026-10-26", "fda-tabrecta-label-2026-10-26", "fda-talazoparib-enzalutamide-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
-      "fda-lumakras-label-2026-11-03", "fda-amivantamab-hyaluronidase-2026-11-05", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "fda-pimicotinib-2026-11-10", "fda-orserdu-label-2026-11-11", "nice-htg786-2026-11-12",
-      "fda-durvalumab-enfortumab-bladder-2026-11-13", "fda-herceptin-label-2026-11-13", "fda-imfinzi-label-2026-11-13", "fda-rozlytrek-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
-      "ema-rasonque-epar", "fda-akynzeo-label-2026-11-16", "fda-giredestrant-everolimus-2026-11-16", "fda-breyanzi-label-2026-11-17", "fda-neladalkib-2026-11-17", "fda-gazyva-label-2026-11-18", "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "nice-ta1208-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20", "fda-giredestrant-adjuvant-2026-11-23",
-      "fda-bezuclastinib-sunitinib-2026-11-24", "fda-oncaspar-label-2026-11-27", "fda-cabometyx-label-2026-11-30", "fda-columvi-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
+      "fda-ayvakit-label-2026-10-20", "fda-inlexzo-label-2026-10-26", "fda-kymriah-label-2026-10-26", "fda-tabrecta-label-2026-10-26", "fda-talazoparib-enzalutamide-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-piqray-label-2026-10-28", "fda-talzenna-label-2026-10-28", "fda-methotrexate-injection-label-2026-10-29",
+      "fda-xalkori-label-2026-10-29", "fda-lumakras-label-2026-11-03", "nice-ta1206-2026-11-04", "fda-amivantamab-hyaluronidase-2026-11-05", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "fda-darzalex-label-2026-11-10", "fda-pimicotinib-2026-11-10", "fda-fotivda-label-2026-11-11", "fda-orserdu-label-2026-11-11", "ema-ruxolitinib-zentiva-epar", "fda-axycis-label-2026-11-12", "nice-htg786-2026-11-12",
+      "ema-pebrilzo-epar", "fda-durvalumab-enfortumab-bladder-2026-11-13", "fda-herceptin-label-2026-11-13", "fda-imfinzi-label-2026-11-13", "fda-phesgo-label-2026-11-13", "fda-rozlytrek-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
+      "ema-gevalka-epar", "ema-rasonque-epar", "fda-akynzeo-label-2026-11-16", "fda-giredestrant-everolimus-2026-11-16", "fda-breyanzi-label-2026-11-17", "fda-neladalkib-2026-11-17", "fda-gazyva-label-2026-11-18", "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "nice-ta1208-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20", "fda-giredestrant-adjuvant-2026-11-23",
+      "fda-bezuclastinib-sunitinib-2026-11-24", "fda-elahere-label-2026-11-24", "fda-oncaspar-label-2026-11-27", "fda-cabometyx-label-2026-11-30", "fda-columvi-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-ibrance-label-2026-11-30", "fda-xeloda-label-2026-11-30",
       "fda-asparlas-label-2026-12-02", "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
       "fda-talquetamab-myeloma-2026-12-10",
       "fda-teclistamab-monotherapy-2026-12-10",
@@ -479,6 +492,7 @@ describe("probe 10: the regulatory chain", () => {
     const exceptions: Record<string, RegulatoryRecord["status"]> = {
       "fda-zepzelca-relapse-withdrawn-2026-09-30": "withdrawn",
       "nice-ta1195-2026-09-30": "optimized",
+      "nice-ta1206-2026-11-04": "not-recommended",
       "nice-ta1197-2026-10-07": "optimized",
       "nice-ta1198-2026-10-13": "terminated",
       "nice-ta1199-2026-10-14": "optimized",
@@ -1138,6 +1152,9 @@ describe("probe 10: the regulatory chain", () => {
       "fda-penpulimab-nasopharyngeal-2025-04-23:published:certain", "fda-trastuzumab-deruxtecan-pertuzumab-2025-12-15:published:certain",
       "nice-ta1040-2025-02-12:published:certain", "nice-ta1076-2025-07-02:terminated:certain",
       "nice-ta1110-2025-11-19:published:certain", "nice-ta1112-2025-11-19:terminated:certain",
+      "ema-trabectedin-accord-epar:published:certain", "fda-mektovi-label-2025-03-20:published:certain", "fda-gilotrif-label-2025-11-13:published:certain",
+      "fda-torisel-label-2025-12-26:published:certain", "fda-zytiga-label-2025-03-28:published:certain", "fda-rezlidhia-label-2025-11-05:published:certain",
+      "fda-kyprolis-label-2025-06-18:published:certain", "nice-ta1072-2025-06-19:terminated:certain", "nice-ta1068-2025-05-29:terminated:certain",
     ].sort());
     const ng101 = replay.transitions.find(t => t.recordId === "nice-ng101-2025-04")!;
     expect(ng101.supersedes).toBe("nice-ng101-2018");

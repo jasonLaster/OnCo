@@ -1,0 +1,941 @@
+{
+  "34740862": [
+    {
+      "id": "p219-ric-stk-pfs",
+      "cohort": "p219-ric-kras",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant",
+      "endpoint": "Progression-free survival by STK11 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34740862/",
+        "text": "STK11 and KEAP1 mutations were associated with significantly worse progression-free (STK11 hazard ratio [HR] = 2.04, p < 0.0001; KEAP1 HR = 2.05, p < 0.0001) and overall (STK11 HR = 2.09, p < 0.0001; KEAP1 HR = 2.24, p < 0.0001) survival to immunotherapy uniquely among KRASMUT but not KRASWT LUADs."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 2.04,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p219-ric-stk-os",
+      "cohort": "p219-ric-kras",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant",
+      "endpoint": "Overall survival by STK11 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34740862/",
+        "text": "STK11 and KEAP1 mutations were associated with significantly worse progression-free (STK11 hazard ratio [HR] = 2.04, p < 0.0001; KEAP1 HR = 2.05, p < 0.0001) and overall (STK11 HR = 2.09, p < 0.0001; KEAP1 HR = 2.24, p < 0.0001) survival to immunotherapy uniquely among KRASMUT but not KRASWT LUADs."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 2.09,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p219-ric-kea-pfs",
+      "cohort": "p219-ric-both",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant with KEAP1 assessed",
+      "endpoint": "Progression-free survival by KEAP1 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34740862/",
+        "text": "STK11 and KEAP1 mutations were associated with significantly worse progression-free (STK11 hazard ratio [HR] = 2.04, p < 0.0001; KEAP1 HR = 2.05, p < 0.0001) and overall (STK11 HR = 2.09, p < 0.0001; KEAP1 HR = 2.24, p < 0.0001) survival to immunotherapy uniquely among KRASMUT but not KRASWT LUADs."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant with KEAP1 assessed"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 mutation",
+      "referenceGroup": "KEAP1 wild type",
+      "estimate": 2.05,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p219-ric-kea-os",
+      "cohort": "p219-ric-both",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant with KEAP1 assessed",
+      "endpoint": "Overall survival by KEAP1 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34740862/",
+        "text": "STK11 and KEAP1 mutations were associated with significantly worse progression-free (STK11 hazard ratio [HR] = 2.04, p < 0.0001; KEAP1 HR = 2.05, p < 0.0001) and overall (STK11 HR = 2.09, p < 0.0001; KEAP1 HR = 2.24, p < 0.0001) survival to immunotherapy uniquely among KRASMUT but not KRASWT LUADs."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant with KEAP1 assessed"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 mutation",
+      "referenceGroup": "KEAP1 wild type",
+      "estimate": 2.24,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p219-ric-stk-adj-pfs",
+      "cohort": "p219-ric-model",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, STK11 multivariable analysis",
+      "endpoint": "Progression-free survival by STK11 status in the multivariable model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "STK11 mutation was confirmed to be an independent predictor of shorter PFS (hazard ratio [HR] = 1.46, p = 0.01) and OS (HR = 1.73, p = 0.002) to ICI in multivariable analysis in the combined cohort"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 1.46,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "p219-ric-stk-adj-os",
+      "cohort": "p219-ric-model",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, STK11 multivariable analysis",
+      "endpoint": "Overall survival by STK11 status in the multivariable model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "STK11 mutation was confirmed to be an independent predictor of shorter PFS (hazard ratio [HR] = 1.46, p = 0.01) and OS (HR = 1.73, p = 0.002) to ICI in multivariable analysis in the combined cohort"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 1.73,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "p219-ric-kea-adj-pfs",
+      "cohort": "p219-ric-both",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant with KEAP1 assessed",
+      "endpoint": "Progression-free survival by KEAP1 status in the multivariable model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "KEAP1 mutation also retained a significant association with shorter PFS (HR = 2.15, p < 0.0001) and OS (HR = 2.44, p < 0.0001) among KRASMUT cases in multivariable models in the combined cohort"
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant with KEAP1 assessed"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 mutation",
+      "referenceGroup": "KEAP1 wild type",
+      "estimate": 2.15,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "Both STK11 and KEAP1 mutations were associated with lower PFS and OS, whereas the interaction term was not associated with PFS and OS, suggesting an additive effect of STK11 and KEAP1 mutations on immunotherapy outcomes."
+      }
+    },
+    {
+      "id": "p219-ric-kea-adj-os",
+      "cohort": "p219-ric-both",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant with KEAP1 assessed",
+      "endpoint": "Overall survival by KEAP1 status in the multivariable model",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "KEAP1 mutation also retained a significant association with shorter PFS (HR = 2.15, p < 0.0001) and OS (HR = 2.44, p < 0.0001) among KRASMUT cases in multivariable models in the combined cohort"
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant with KEAP1 assessed"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 mutation",
+      "referenceGroup": "KEAP1 wild type",
+      "estimate": 2.44,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "adjustment": "adjusted",
+      "context": {
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "Both STK11 and KEAP1 mutations were associated with lower PFS and OS, whereas the interaction term was not associated with PFS and OS, suggesting an additive effect of STK11 and KEAP1 mutations on immunotherapy outcomes."
+      }
+    },
+    {
+      "id": "p219-ric-stk-only-pfs",
+      "cohort": "p219-ric-keawt",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant and KEAP1 wild-type",
+      "endpoint": "Progression-free survival by STK11 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "We first analyzed the impact of STK11 mutation among KRASMUT/KEAP1WT LUADs and found that cases harboring and STK11 mutation had a significantly lower ORR (p = 0.004), shorter mPFS (HR = 1.93, p < 0.0001), and mOS (HR = 1.89, p < 0.0001) to ICI compared with KRASMUT/KEAP1WT/STK11WT cases"
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant and KEAP1 wild-type"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 1.93,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p219-ric-stk-only-os",
+      "cohort": "p219-ric-keawt",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant and KEAP1 wild-type",
+      "endpoint": "Overall survival by STK11 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "We first analyzed the impact of STK11 mutation among KRASMUT/KEAP1WT LUADs and found that cases harboring and STK11 mutation had a significantly lower ORR (p = 0.004), shorter mPFS (HR = 1.93, p < 0.0001), and mOS (HR = 1.89, p < 0.0001) to ICI compared with KRASMUT/KEAP1WT/STK11WT cases"
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant and KEAP1 wild-type"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 1.89,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p219-ric-kea-only-pfs",
+      "cohort": "p219-ric-stwt",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant and STK11 wild-type with KEAP1 assessed",
+      "endpoint": "Progression-free survival by KEAP1 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "Nevertheless, the mPFS and mOS were significantly shorter among cases with KEAP1 mutation compared with KRASMUT/STK11WT/KEAP1WT cases (PFS HR = 1.80, p = 0.002; mOS HR = 2.06, p = 0.002, Supplementary Fig. 16E and F)"
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant and STK11 wild-type with KEAP1 assessed"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 mutation",
+      "referenceGroup": "KEAP1 wild type",
+      "estimate": 1.8,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "When we analyzed the effect of KEAP1 mutation among KRASMUT/STK11WT cases, there was no difference in ORR to immunotherapy between KEAP1MUT and KEAP1WT cases (p = 0.99, Supplementary Fig. 16D)."
+      }
+    },
+    {
+      "id": "p219-ric-kea-only-os",
+      "cohort": "p219-ric-stwt",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KRAS-mutant and STK11 wild-type with KEAP1 assessed",
+      "endpoint": "Overall survival by KEAP1 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "Nevertheless, the mPFS and mOS were significantly shorter among cases with KEAP1 mutation compared with KRASMUT/STK11WT/KEAP1WT cases (PFS HR = 1.80, p = 0.002; mOS HR = 2.06, p = 0.002, Supplementary Fig. 16E and F)"
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "KRAS-mutant and STK11 wild-type with KEAP1 assessed"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 mutation",
+      "referenceGroup": "KEAP1 wild type",
+      "estimate": 2.06,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "context": {
+        "location": "Results, Impact of STK11 and KEAP1 Mutation Status on Clinical Outcomes to Programmed Cell Death Protein-1 Inhibition in KRASMUT and KRASWT LUAD",
+        "text": "When we analyzed the effect of KEAP1 mutation among KRASMUT/STK11WT cases, there was no difference in ORR to immunotherapy between KEAP1MUT and KEAP1WT cases (p = 0.99, Supplementary Fig. 16D)."
+      }
+    },
+    {
+      "id": "p219-ric-freq-kras",
+      "cohort": "p219-ric",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts",
+      "endpoint": "KRAS mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34740862/",
+        "text": "KRAS mutations were detected in 536 cases (42.5%), and deleterious STK11 and KEAP1 mutations were found in 20.6% (260 of 1261) and 19.2% (231 of 1202) of assessable cases, respectively."
+      },
+      "kind": "reported-percentage",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "All tumours",
+          "numerator": 536,
+          "percent": 42.5
+        }
+      ]
+    },
+    {
+      "id": "p219-ric-freq-stk",
+      "cohort": "p219-ric",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts",
+      "endpoint": "STK11 mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34740862/",
+        "text": "KRAS mutations were detected in 536 cases (42.5%), and deleterious STK11 and KEAP1 mutations were found in 20.6% (260 of 1261) and 19.2% (231 of 1202) of assessable cases, respectively."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "All tumours",
+          "numerator": 260,
+          "denominator": 1261
+        }
+      ]
+    },
+    {
+      "id": "p219-ric-freq-kea",
+      "cohort": "p219-ric-kea",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KEAP1 assessable",
+      "endpoint": "KEAP1 mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "abstract",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34740862/",
+        "text": "KRAS mutations were detected in 536 cases (42.5%), and deleterious STK11 and KEAP1 mutations were found in 20.6% (260 of 1261) and 19.2% (231 of 1202) of assessable cases, respectively."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "KEAP1 assessable tumours",
+          "numerator": 231,
+          "denominator": 1202
+        }
+      ]
+    },
+    {
+      "id": "p219-ric-freq-ks",
+      "cohort": "p219-ric",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts",
+      "endpoint": "KRAS and STK11 co-mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Patient Population",
+        "text": "In the combined cohort, co-occurring mutations in KRAS/STK11, KRAS/KEAP1, and STK11/KEAP1 were found in 10.9% (138 of 1261), 8.4% (101 of 1202), and 9.4% (113 of 1202) of KEAP1 assessable cases, respectively"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "All tumours",
+          "numerator": 138,
+          "denominator": 1261
+        }
+      ]
+    },
+    {
+      "id": "p219-ric-freq-kk",
+      "cohort": "p219-ric-kea",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KEAP1 assessable",
+      "endpoint": "KRAS and KEAP1 co-mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Patient Population",
+        "text": "In the combined cohort, co-occurring mutations in KRAS/STK11, KRAS/KEAP1, and STK11/KEAP1 were found in 10.9% (138 of 1261), 8.4% (101 of 1202), and 9.4% (113 of 1202) of KEAP1 assessable cases, respectively"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "KEAP1 assessable tumours",
+          "numerator": 101,
+          "denominator": 1202
+        }
+      ]
+    },
+    {
+      "id": "p219-ric-freq-sk",
+      "cohort": "p219-ric-kea",
+      "population": "Advanced lung adenocarcinoma treated with PD-(L)1 blockade, combined discovery and validation cohorts, KEAP1 assessable",
+      "endpoint": "STK11 and KEAP1 co-mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10980559/",
+        "location": "Results, Patient Population",
+        "text": "In the combined cohort, co-occurring mutations in KRAS/STK11, KRAS/KEAP1, and STK11/KEAP1 were found in 10.9% (138 of 1261), 8.4% (101 of 1202), and 9.4% (113 of 1202) of KEAP1 assessable cases, respectively"
+      },
+      "kind": "observed-proportion",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "KEAP1 assessable tumours",
+          "numerator": 113,
+          "denominator": 1202
+        }
+      ]
+    }
+  ],
+  "29089357": [
+    {
+      "id": "p219-arb-os",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "Overall survival from diagnosis of advanced disease",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Co-occurring Mutations and Survival",
+        "text": "The median overall survival (mOS) for all patients with KRAS-mutant advanced lung cancers in this cohort was 17 months (95% CI: 14–25)."
+      },
+      "kind": "median-time-to-event",
+      "timeOrigin": "diagnosis",
+      "unit": "months",
+      "groups": [
+        {
+          "group": "All patients",
+          "median": 17,
+          "confidenceInterval": {
+            "lower": 14,
+            "upper": 25,
+            "levelPercent": 95
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, Co-occurring Mutations and Survival",
+        "text": "The median follow-up among the 177 patients alive at the data cutoff of January 2017 was 12 months (range 1–114)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 12,
+        "unit": "months"
+      },
+      "endpointDefinition": "From diagnosis of metastatic or recurrent disease. Median follow-up refers to those alive at the cutoff."
+    },
+    {
+      "id": "p219-arb-keadj",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "Overall survival from diagnosis of advanced disease by KEAP1 or NFE2L2 status (adjusted)",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Table 3, Multivariate Analysis of Overall Survival",
+        "text": "KEAP1/NFE2L2 (+/-) | 1.96 (1.33 to 2.92) | <0.001",
+        "tableHeader": "Variable | HR (95% CI of HR) | p-Value"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Variable | HR (95% CI of HR) | p-Value"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 or NFE2L2 mutation",
+      "referenceGroup": "Neither mutation",
+      "estimate": 1.96,
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "lower": 1.33,
+        "upper": 2.92,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "p219-arb-stadj",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "Overall survival from diagnosis of advanced disease by STK11 status (adjusted)",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Table 3, Multivariate Analysis of Overall Survival",
+        "text": "STK11 (+ vs -) | 1.30 (0.86 to 1.97) | 0.216",
+        "tableHeader": "Variable | HR (95% CI of HR) | p-Value"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Variable | HR (95% CI of HR) | p-Value"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 1.3,
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.216,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 0.86,
+        "upper": 1.97,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "p219-arb-tpadj",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "Overall survival from diagnosis of advanced disease by TP53 status (adjusted)",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Table 3, Multivariate Analysis of Overall Survival",
+        "text": "TP53 (+ vs -) | 1.11 (0.77 to 1.58) | 0.581",
+        "tableHeader": "Variable | HR (95% CI of HR) | p-Value"
+      },
+      "context": {
+        "location": "Table 3, column headings",
+        "text": "Variable | HR (95% CI of HR) | p-Value"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TP53 mutation",
+      "referenceGroup": "TP53 wild type",
+      "estimate": 1.11,
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.581,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 0.77,
+        "upper": 1.58,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "p219-arb-ke",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "Overall survival from diagnosis of advanced disease by KEAP1 or NFE2L2 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Co-occurring Mutations and Survival",
+        "text": "In addition, patients with concurrent mutation in KEAP1 or NFE2L2 (KRAS/KEAP1/NFE2L2) were also found to have a shorter OS (HR 2.1, 95% CI 1.4–3.1, p<.0001, Figure 2B)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 or NFE2L2 mutation",
+      "referenceGroup": "Neither mutation",
+      "estimate": 2.1,
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.0001,
+        "relation": "less-than"
+      },
+      "confidenceInterval": {
+        "lower": 1.4,
+        "upper": 3.1,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted"
+    },
+    {
+      "id": "p219-arb-st",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "Overall survival from diagnosis of advanced disease by STK11 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Co-occurring Mutations and Survival",
+        "text": "Patients with a concurrent mutation in STK11 (KRAS/STK11) were found to have a shorter overall survival (OS) (HR 1.7, 95% CI 1.1–2.4, p=0.002, Figure 2A)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "STK11 mutation",
+      "referenceGroup": "STK11 wild type",
+      "estimate": 1.7,
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.002,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 1.1,
+        "upper": 2.4,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted"
+    },
+    {
+      "id": "p219-arb-tp",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "Overall survival from diagnosis of advanced disease by TP53 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Co-occurring Mutations and Survival",
+        "text": "Patients with and without concurrent mutation in TP53 had a similar overall survival (HR 0.9, 95% CI 0.6–1.2, p=0.5)."
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "TP53 mutation",
+      "referenceGroup": "TP53 wild type",
+      "estimate": 0.9,
+      "timeOrigin": "diagnosis",
+      "hypothesisTest": {
+        "pValue": 0.5,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 0.6,
+        "upper": 1.2,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted"
+    },
+    {
+      "id": "p219-arb-chemoadj",
+      "cohort": "p219-arb-chemo",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering, initial platinum and pemetrexed with or without bevacizumab",
+      "endpoint": "Duration of initial chemotherapy by KEAP1 or NFE2L2 status (adjusted)",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Initial chemotherapy and co-mutational status",
+        "text": "A multivariable Cox proportional hazards model (adjusting for STK11, TP53, KEAP1/NFE2L2 as well as clinical characteristics of age, gender, performance status, and smoking history, and bevacizumab use), found KEAP1/NFE2L2 was associated with shorter treatment duration (HR 1.64, 95% CI 1.04–2.59, p=0.03, Supplemental Table 1)."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "initial platinum and pemetrexed with or without bevacizumab"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 or NFE2L2 mutation",
+      "referenceGroup": "Neither mutation",
+      "estimate": 1.64,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.03,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 1.04,
+        "upper": 2.59,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted",
+      "endpointDefinition": "Time on chemotherapy. Treatment could stop for reasons other than progression."
+    },
+    {
+      "id": "p219-arb-chemo",
+      "cohort": "p219-arb-chemo",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering, initial platinum and pemetrexed with or without bevacizumab",
+      "endpoint": "Duration of initial chemotherapy by KEAP1 or NFE2L2 status",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Initial chemotherapy and co-mutational status",
+        "text": "In a univariate analysis the presence of a co-occurring mutation in KEAP1/ NFE2L2 was associated with a shorter duration of therapy (HR 1.6 95% CI 1.1–2.4, p=0.008, Supplemental Figure 1)."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "initial platinum and pemetrexed with or without bevacizumab"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 or NFE2L2 mutation",
+      "referenceGroup": "Neither mutation",
+      "estimate": 1.6,
+      "timeOrigin": "not-stated",
+      "hypothesisTest": {
+        "pValue": 0.008,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 1.1,
+        "upper": 2.4,
+        "levelPercent": 95
+      },
+      "adjustment": "unadjusted",
+      "endpointDefinition": "Time on chemotherapy. Treatment could stop for reasons other than progression."
+    },
+    {
+      "id": "p219-arb-immune",
+      "cohort": "p219-arb-io",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering, nivolumab or pembrolizumab alone",
+      "endpoint": "Overall survival from the start of immunotherapy by KEAP1 or NFE2L2 status (adjusted)",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Immunotherapy and co-mutation",
+        "text": "Patients with a co-occurring mutation in KEAP1 or NFE2L2 were found to have a shorter overall survival from the start of immune checkpoint inhibitor in both a univariate (Figure 3) and multivariate analysis (HR 3.54, 95% CI 1.55–8.11, p=0.003, Supplemental Table 3) adjusting for co-mutations as well as, tumor mutation burden, age, gender, performance status, and line of therapy."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "nivolumab or pembrolizumab alone"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "KEAP1 or NFE2L2 mutation",
+      "referenceGroup": "Neither mutation",
+      "estimate": 3.54,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.003,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 1.55,
+        "upper": 8.11,
+        "levelPercent": 95
+      },
+      "adjustment": "adjusted"
+    },
+    {
+      "id": "p219-arb-tmb",
+      "cohort": "p219-arb-io",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering, nivolumab or pembrolizumab alone",
+      "endpoint": "Overall survival from the start of immunotherapy by Tumour mutation burden",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Results, Immunotherapy and co-mutation",
+        "text": "Tumor mutation burden was associated with difference in overall survival from time of initiation of immunotherapy as patients with higher mutation burdens were found to have longer survival from start of treatment (HR 0.9, 95% CI 0.83–0.99, p=0.025, Supplemental Table 3)."
+      },
+      "subgroup": {
+        "basis": "measured-characteristic",
+        "definition": "nivolumab or pembrolizumab alone"
+      },
+      "kind": "relative-effect",
+      "measure": "hazard-ratio",
+      "group": "Higher normalised tumour mutation burden",
+      "referenceGroup": "Lower normalised tumour mutation burden",
+      "estimate": 0.9,
+      "timeOrigin": "start-of-treatment",
+      "hypothesisTest": {
+        "pValue": 0.025,
+        "relation": "equal"
+      },
+      "confidenceInterval": {
+        "lower": 0.83,
+        "upper": 0.99,
+        "levelPercent": 95
+      },
+      "endpointDefinition": "Mutation burden was modelled continuously after normalisation by the size of the sequenced region."
+    },
+    {
+      "id": "p219-arb-tpf",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "TP53 co-mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Table 2, Most Frequent Co-Occurring Mutations",
+        "text": "TP53 | 42% (138)",
+        "tableHeader": "Mutation | Frequency (n)"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Mutation | Frequency (n)"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "KRAS-mutant tumours",
+          "numerator": 138,
+          "percent": 42
+        }
+      ]
+    },
+    {
+      "id": "p219-arb-stf",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "STK11 co-mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Table 2, Most Frequent Co-Occurring Mutations",
+        "text": "STK11 | 29% (95)",
+        "tableHeader": "Mutation | Frequency (n)"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Mutation | Frequency (n)"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "KRAS-mutant tumours",
+          "numerator": 95,
+          "percent": 29
+        }
+      ]
+    },
+    {
+      "id": "p219-arb-kef",
+      "cohort": "p219-arb",
+      "population": "Metastatic or recurrent KRAS-mutant non-small-cell lung cancer at Memorial Sloan Kettering",
+      "endpoint": "KEAP1 or NFE2L2 co-mutation",
+      "endpointType": "biomarker",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5771996/",
+        "location": "Table 2, Most Frequent Co-Occurring Mutations",
+        "text": "KEAP1/NFE2L2 | 27% (93)",
+        "tableHeader": "Mutation | Frequency (n)"
+      },
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Mutation | Frequency (n)"
+      },
+      "kind": "reported-percentage",
+      "assessment": "Tumour genomic profiling",
+      "groups": [
+        {
+          "group": "KRAS-mutant tumours",
+          "numerator": 93,
+          "percent": 27
+        }
+      ],
+      "endpointDefinition": "The count and percentage are as printed in the table. They do not agree with each other for the full cohort."
+    }
+  ]
+}

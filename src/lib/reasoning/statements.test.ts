@@ -424,9 +424,9 @@ describe("probe 10: the regulatory chain", () => {
       "fda-keytruda-label-2026-10-16", "fda-keytruda-qlex-label-2026-10-16", "fda-rucaparib-2026-10-16", "fda-sprycel-label-2026-10-16",
       "fda-cytarabine-label-2026-10-19", "fda-jemperli-label-2026-10-19",
       "fda-ayvakit-label-2026-10-20", "fda-kymriah-label-2026-10-26", "fda-anktiva-label-2026-10-27", "fda-carmustine-label-2026-10-27", "fda-methotrexate-injection-label-2026-10-29",
-      "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "nice-htg786-2026-11-12",
+      "fda-lumakras-label-2026-11-03", "fda-welireg-label-2026-11-06", "fda-mimrylo-label-2026-11-07", "fda-orserdu-label-2026-11-11", "nice-htg786-2026-11-12",
       "fda-herceptin-label-2026-11-13", "fda-imfinzi-label-2026-11-13", "fda-rozlytrek-label-2026-11-13", "fda-tecentriq-hybreza-label-2026-11-13", "fda-tecentriq-label-2026-11-13",
-      "fda-lonsurf-label-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
+      "fda-lazcluze-label-2026-11-18", "fda-lonsurf-label-2026-11-18", "fda-gavreto-label-2026-11-19", "fda-doxorubicin-label-2026-11-20", "fda-votrient-label-2026-11-20",
       "fda-cabometyx-label-2026-11-30", "fda-columvi-label-2026-11-30", "fda-cometriq-label-2026-11-30", "fda-xeloda-label-2026-11-30",
       "fda-tirabrutinib-2026-12-03", "fda-velexbru-label-2026-12-03", "nice-ta1213-2026-12-03", "fda-turalio-label-2026-12-04", "fda-prednisone-label-2026-12-08", "fda-vykoura-label-2026-12-09",
     ];
@@ -439,6 +439,40 @@ describe("probe 10: the regulatory chain", () => {
     // The labels and approvals with no date are named, not guessed.
     expect(replay.undated.sort()).toEqual(REGULATORY_RECORDS.filter(r => !r.effectiveDate).map(r => r.id).sort());
     expect(replay.undated.length).toBeGreaterThan(0);
+  });
+
+  it("keeps elacestrant treatment history specific to each authority", () => {
+    const claim = (region: string) => registry.claimsById.get(`mhrpos-reg-${region}-elacestrant`)!;
+    for (const region of ["us", "eu", "nice"]) expect(claim(region).situation.esr1Mutation).toEqual(["mutated"]);
+    expect(claim("us").evidence[0]!.quote!.text).toContain("at least one line of endocrine therapy");
+    expect(claim("eu").evidence[0]!.quote!.text).toContain("including a CDK 4/6 inhibitor");
+    expect(claim("nice").evidence[0]!.quote!.text).toContain("at least 12 months of endocrine treatment plus a CDK 4 and 6 inhibitor");
+  });
+
+  it("separates the sacituzumab indications and the two NICE appraisals", () => {
+    expect(registry.claimsById.get("mtnbc-reg-us-sacituzumab-alone")!.situation.checkpointEligibility).toEqual(["ineligible"]);
+    const combination = registry.claimsById.get("mtnbc-reg-us-sacituzumab-pembrolizumab")!;
+    expect(combination.situation.pdl1Cps).toEqual(["10-or-more"]);
+    expect(combination.evidence[0]!.quote!.text).toContain("CPS ≥ 10");
+    expect(byId.get("nice-ta819-2022-08-17")).toMatchObject({ status: "optimized", affectedClaims: ["mtnbc-reg-nice-sacituzumab-later"] });
+    expect(byId.get("nice-ta1089-2025-08-13")).toMatchObject({ status: "terminated", affectedClaims: ["mhrpos-reg-nice-sacituzumab-govitecan"] });
+  });
+
+  it("replays the discontinued ROS1 appraisal without changing the NTRK claims on the same labels", () => {
+    const records = ["fda-augtyro-label-2024-06-13", "ema-augtyro-epar", "nice-gid-ta11302-2026-02-10"].map(id => byId.get(id)!);
+    for (const region of ["us", "eu", "nice"]) {
+      expect(registry.claimsById.get(`mnsclc-reg-${region}-repotrectinib`)!.situation.driverAlteration).toEqual(["ros1-rearranged"]);
+    }
+    const day = replayRegulatoryAsOf(records, "2026-02-09", "2026-02-10");
+    expect(day.transitions).toMatchObject([{ authority: "NICE", kind: "terminated", date: "2026-02-10" }]);
+    expect(day.affectedClaims).toEqual(["mnsclc-reg-nice-repotrectinib"]);
+  });
+
+  it("keeps the US CLDN18.2 staining threshold and NICE non-recommendation distinct", () => {
+    const us = byId.get("fda-vyloy-label-2026-08-11")!;
+    expect(statementsOfRecord(registry, us).some(s => s.text.includes("≥75% of tumor cells"))).toBe(true);
+    expect(byId.get("ema-vyloy-epar")!.status).toBe("active-label");
+    expect(byId.get("nice-ta1046-2025-03-12")).toMatchObject({ status: "not-recommended", affectedClaims: ["gge-reg-nice-zolbetuximab"] });
   });
 
   it("separates the withdrawn EU thyroid application and US medullary indication from the retained US RET fusion label", () => {
@@ -619,6 +653,10 @@ describe("probe 10: the regulatory chain", () => {
   it("replays a year of supersession and termination, carrying the superseded record's claims and cards to the successor", () => {
     const replay = replayRegulatoryAsOf(REGULATORY_RECORDS, "2024-12-31", "2025-12-31");
     expect(replay.transitions.map(t => `${t.recordId}:${t.kind}:${t.certainty}`).sort()).toEqual([
+      "ema-datroway-epar:published:certain", "ema-itovebi-epar:published:certain", "ema-lazcluze-epar:published:certain",
+      "ema-ziihera-epar:published:certain", "nice-ta1030-2025-01-15:published:certain", "nice-ta1036-2025-02-05:published:certain",
+      "nice-ta1046-2025-03-12:published:certain", "nice-ta1060-2025-05-08:published:certain", "nice-ta1063-2025-05-15:published:certain",
+      "nice-ta1086-2025-08-06:published:certain", "nice-ta1089-2025-08-13:terminated:certain", "nice-ta1090-2025-08-19:published:certain",
       "ema-augtyro-epar:published:certain", "fda-balversa-label-2025-10-24:published:certain", "fda-talvey-label-2025-10-08:published:certain",
       "nice-ta1062-2025-05-12:published:certain", "nice-ta1097-2025-09-11:published:certain",
       "fda-olaparib-2025-07-10:published:certain", "ema-imbruvica-mcl-ii-0092:published:certain",

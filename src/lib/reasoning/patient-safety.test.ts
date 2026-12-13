@@ -1121,7 +1121,7 @@ describe("Wave 16A: hidden chemotherapy backbones (coAdministered)", () => {
     expect(rechallengeWarnings(g, m, o, ["paclitaxel", "carboplatin"])).toEqual(rechallengeWarnings(g, m, bare, ["paclitaxel", "carboplatin"]));
   });
 
-  it("raises a backbone finding as a warning that names the backbones, never an exclusion", () => {
+  it("warns and names the alternatives when a different backbone avoids the finding", () => {
     const neuro = boardFixture("mtnbc-pembro-chemo", { baselineNeuropathy: ["grade-2-or-higher"] });
     const a = boardRow(neuro).safety.find(x => x.gate === "neuropathy")!;
     expect(a).toMatchObject({ severity: "warning", drugs: ["nab-paclitaxel", "paclitaxel"] });
@@ -1131,12 +1131,38 @@ describe("Wave 16A: hidden chemotherapy backbones (coAdministered)", () => {
     expect(renal.find(x => x.gate === "cisplatin-renal")).toMatchObject({ severity: "warning", drugs: ["cisplatin"] });
     expect(renal.find(x => x.gate === "pemetrexed-renal")).toMatchObject({ severity: "warning", drugs: ["pemetrexed"] });
     expect(renal.find(x => x.gate === "cisplatin-renal")!.detail).toMatch(/would be contraindicated/);
-    // Whatever the patient states, an alert that acts only through the backbone is a warning and excludes nothing.
+    const mandatory = boardRow(boardFixture("opt-nsclc-pembrolizumab", { renalFunction: ["crcl-under-30"] })).safety;
+    expect(mandatory.find(x => x.gate === "cisplatin-renal")?.severity).toBe("contraindicated");
+    expect(mandatory.find(x => x.gate === "pemetrexed-renal")?.severity).toBe("warning");
+    // A substitutable drug must not block the entire option. Every drug contraindication
+    // that does block it must be independently supported by each alternative.
     for (const { o } of declared) {
       for (const extra of [{ treatmentFitness: ["not-fit"] }, { renalFunction: ["crcl-under-30"] }, { hbvStatus: ["hbsag-positive"] }]) {
         const f = boardFixture(o.id, extra);
-        for (const a of boardRow(f).safety.filter(x => !x.drugs.some(d => optionDrugs(o).includes(d)))) expect(a.severity, `${o.id} ${a.gate}`).toBe("warning");
+        for (const a of boardRow(f).safety.filter(x => !x.drugs.some(d => optionDrugs(o).includes(d)))) {
+          const gate = SAFETY_GATES.find(g => g.id === a.gate && g.basis === a.basis);
+          const levels = safetyRegimens(o).map(r => gate?.match(r, { cancer: f.patient.cancer, values: a.values })?.severity);
+          const blocked = a.kind === "contraindication" && !a.deferredToModel &&
+            levels.every(level => level === "hold" || level === "contraindicated");
+          expect(a.severity !== "warning", `${o.id} ${a.gate}`).toBe(blocked);
+        }
       }
+    }
+  });
+
+  it("blocks complete DPD deficiency on every allowed doublet, but warns if exposure is optional", () => {
+    const id = "mcrc-doublet-bev";
+    const f = boardFixture(id, { dpydStatus: ["poor-metaboliser"] });
+    expect(ranked(f.board)).not.toContain(id);
+    expect(f.board.contraindicated.find(c => c.option === id)).toMatchObject({ severity: "contraindicated" });
+    expect(boardRow(f).safety).toContainEqual(expect.objectContaining({ gate: "dpyd-deficiency", drugs: ["fluorouracil"], severity: "contraindicated" }));
+    const normal = boardFixture(id, { dpydStatus: ["normal-metaboliser"] });
+    expect(ranked(normal.board)).toContain(id);
+    expect(boardRow(normal).safety.some(a => a.gate === "dpyd-deficiency")).toBe(false);
+    for (const [other, severity] of [["capecitabine", "contraindicated"], ["gemcitabine", "warning"]] as const) {
+      const option = { ...f.o, coAdministered: [["fluorouracil"], [other]] };
+      const alerts = contraindicationAlertsFor(g, { ...f.m, options: [option] }, f.patient);
+      expect(alerts.find(a => a.gate === "dpyd-deficiency")?.severity).toBe(severity);
     }
   });
 
@@ -1144,6 +1170,79 @@ describe("Wave 16A: hidden chemotherapy backbones (coAdministered)", () => {
     // Obinutuzumab is in the option's own drugs: the anti-CD20 hepatitis B hold is unchanged by the backbone.
     const f = boardFixture("fl-obinutuzumab-chemo", { hbvStatus: ["hbsag-positive"] });
     expect(f.board.contraindicated.find(x => x.option === "fl-obinutuzumab-chemo")?.severity).toBe("hold");
+  });
+});
+
+describe("organ safety across ranking and plan validation", () => {
+  function check(id: string, atoms: NonNullable<EvaluationContext["atoms"]>, gate: string, drug: string,
+    severity: "hold" | "contraindicated" | "warning" | undefined, facts: Partial<Situation> = {}) {
+    const { m, o, patient } = boardFixture(id, facts);
+    const board = compareOptionsForBoard(g, m, patient, { atoms, priorDrugs: o.requiresPrior });
+    const row = board.options.find(r => r.id === id)!;
+    const alerts = row.safety.filter(a => a.gate === gate);
+    const plan = validatePlan(g, m, patient, [id], o.requiresPrior, { atoms });
+    const errors = plan.issues.filter(i => i.kind === "contraindication" && i.severity === "error" && i.detail.includes(drug));
+    if (!severity) {
+      expect(alerts).toEqual([]);
+      expect(errors).toEqual([]);
+      expect(ranked(board)).toContain(id);
+      return;
+    }
+    expect(alerts).toMatchObject([{ severity, drugs: [drug] }]);
+    if (severity === "warning") expect(errors).toEqual([]);
+    else {
+      expect(ranked(board)).not.toContain(id);
+      expect(errors.map(e => e.detail)).toContain(`${severity === "hold" ? "on hold" : "contraindicated"}: ${alerts[0].detail}`);
+    }
+    return alerts[0];
+  }
+
+  it("blocks each severe doxorubicin criterion independently and keeps the dose review at the boundary", () => {
+    for (const id of ["dlbcl-pola-r-chp", "dlbcl-r-chop"]) {
+      const hepatic = (atoms: NonNullable<EvaluationContext["atoms"]>, level?: "contraindicated" | "warning") =>
+        check(id, atoms, "doxorubicin-hepatic", "doxorubicin", level);
+      for (const atoms of [{ childPugh: "C", bilirubinMgDl: 0.8 }, { bilirubinMgDl: "6" }, { bilirubinUmolL: 85.51 },
+        { bilirubinUmolL: 200 }, { bilirubinTimesUln: 6, bilirubinUlnMgDl: 1 }]) hepatic(atoms, "contraindicated");
+      for (const atoms of [{ bilirubinMgDl: 5 }, { bilirubinUmolL: 85.5 }]) hepatic(atoms, "warning");
+      hepatic({ childPugh: "A", bilirubinMgDl: 0.8 });
+      hepatic({ bilirubinTimesUln: 6 }); // No absolute threshold can be inferred without this lab's ULN.
+    }
+  });
+
+  it("keeps both docetaxel avoidance pathways despite an adequate band and respects strict boundaries", () => {
+    const docetaxel = (atoms: NonNullable<EvaluationContext["atoms"]>, hold: boolean) =>
+      check("mprost-adt-docetaxel", atoms, "docetaxel-hepatic", "docetaxel", hold ? "hold" : undefined, { hepaticFunction: ["adequate"] });
+    for (const atoms of [{ bilirubinTimesUln: 2 }, { bilirubinMgDl: 2, bilirubinUlnMgDl: 1.2 },
+      { bilirubinUmolL: 22, bilirubinUlnUmolL: 20 }, { astTimesUln: 1.51, alkalinePhosphataseTimesUln: 2.51 },
+      { altTimesUln: 2, alpTimesUln: 3, bilirubinTimesUln: 1 }])
+      expect(docetaxel(atoms, true)?.detail).toMatch(/conflicts.*adequate/);
+    docetaxel({ bilirubinTimesUln: 1, astTimesUln: 1, altTimesUln: 1, alpTimesUln: 1 }, false);
+    docetaxel({ astTimesUln: 1.5, alpTimesUln: 3 }, false);
+    docetaxel({ altTimesUln: 2, alpTimesUln: 2.5 }, false);
+    check("mprost-adt-docetaxel", { bilirubinTimesUln: 2 }, "docetaxel-hepatic", "docetaxel", "hold");
+    check("mprost-adt-docetaxel", { anc: 1000 }, "docetaxel-anc", "docetaxel", "hold");
+  });
+
+  it("holds brentuximab for either renal or hepatic impairment", () => {
+    const drug = "brentuximab-vedotin";
+    check("chl-bv-relapse", { creatinineClearanceMlMin: 29 }, drug + "-renal", drug, "hold");
+    check("chl-bv-relapse", { creatinineClearanceMlMin: 30 }, drug + "-renal", drug, undefined, { hepaticFunction: ["adequate"] });
+    for (const childPugh of ["B", "C"])
+      check("chl-bv-relapse", { childPugh }, drug + "-hepatic", drug, "hold", { hepaticFunction: ["adequate"] });
+  });
+
+  it("holds both penile TIP options for stated or measured grade 2 neuropathy", () => {
+    for (const id of ["pscc-neoadjuvant-tip", "pscc-metastatic-tip"]) {
+      for (const facts of [{ baselineNeuropathy: ["grade-2-or-higher"] }, { neuropathy: ["grade-2-or-worse"] }, {}]) {
+        const { m, patient } = boardFixture(id, facts);
+        const atoms = Object.keys(facts).length ? {} : { neuropathyGrade: 2 };
+        const board = compareOptionsForBoard(g, m, patient, { atoms });
+        expect(ranked(board)).not.toContain(id);
+        expect(board.options.find(o => o.id === id)?.safety.filter(a => a.gate === "neuropathy")).toMatchObject([{ severity: "hold" }]);
+        expect(validatePlan(g, m, patient, [id], [], { atoms }).issues.some(i => i.severity === "error" && /neuropathy/.test(i.detail))).toBe(true);
+      }
+      expect(ranked(boardFixture(id, { baselineNeuropathy: ["none-or-grade-1"] }).board)).toContain(id);
+    }
   });
 });
 

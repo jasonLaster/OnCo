@@ -7,7 +7,7 @@ import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
-  ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, measuredSafetyFacts, mediastinalRadiotherapyFinding,
+  ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
   METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
 } from "@/components/ReasoningWorkbenchSafety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
@@ -92,8 +92,8 @@ export function optionDrugs(o: DecisionOption): string[] {
 /**
  * The regimens the safety gates read for an option: its own drugs (`optionDrugs`) once for each backbone its trials
  * allowed (`DecisionOption.coAdministered`), with that backbone's drugs added and regimen ids expanded; just its own
- * drugs when no backbone is declared. Only the safety gates read it: eligibility, the evidence, `rechallengeWarnings`
- * and `validatePlan` keep to `optionDrugs`, since a backbone the protocol let the investigator choose is not a drug the
+ * drugs when no backbone is declared. The board and plan screen these combinations. The evidence and
+ * `rechallengeWarnings` keep to `optionDrugs`, since a backbone the protocol let the investigator choose is not a drug the
  * option is known to have given.
  */
 export function safetyRegimens(o: Pick<DecisionOption, "intervention" | "coAdministered">): string[][] {
@@ -1001,20 +1001,19 @@ export function contraindicationAlertsFor(
   const rows = new Map((evaluations ?? evaluateDecision(g, model, patient, context)).map(e => [e.id, e]));
   const lowClearance = organScreen.clearance("cisplatin-renal", context.atoms?.creatinineClearanceMlMin)?.values.length;
   // A measured risk and its stated band are one fact. Keep this projection out of evidence eligibility.
-  const measured = context.atoms && measuredSafetyFacts(context.atoms);
-  const safetyPatient: Situation = measured ? { ...patient, ...measured.facts } : patient;
+  const measured = measuredSafetyFacts(context.atoms ?? {}, patient);
+  const safetyPatient: Situation = { ...patient, ...measured.facts };
   return model.options.flatMap(o => {
     const row = rows.get(o.id);
     // Measured cisplatin unfitness is an atomic exclusion, so evidenceEligibility alone
     // would hide its own alert. Recheck only the option's declared criteria in this case.
     // An unrelated situation, prior-line or trial criterion must still close the option.
     let open = !row || evidenceEligibility(row) !== "ineligible";
-    if (!open && lowClearance && row?.situationEligibility && optionDrugs(o).includes("cisplatin")) {
+    if (!open && row?.situationEligibility && ((lowClearance && optionDrugs(o).includes("cisplatin")) ||
+        (measured.facts.baselineNeuropathy && isPenileTip(model.situation.cancer, optionDrugs(o))))) {
       open = evidenceEligibility({ ...row, criteria: optionCriteria(o, context) }) !== "ineligible";
     }
-    const alerts = optionAlerts(model, o, safetyPatient, open, parents, context.atoms, measured);
-    if (open && organScreen.hasInputs(patient, context.atoms))
-      alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, context.atoms, alerts));
+    const alerts = screenedAlerts(model, o, safetyPatient, open, parents, context.atoms, measured);
     if (open) alerts.push(...ddiAlertsFor(g, o.id, safetyRegimens(o), safetyPatient, CYP3A4_SUBSTRATES, context.atoms?.pgpComedication));
     if (open && context.atoms) {
       for (const f of measuredDrugFindings(optionDrugs(o), patient, context.atoms, strategyAlternatives(o.intervention))) {
@@ -1065,12 +1064,7 @@ function preoperativeOnly(o: DecisionOption, parents?: ReadonlyMap<string, strin
 
 const SEVERITY_ORDER: readonly SafetySeverity[] = ["contraindicated", "hold", "warning"];
 
-/**
- * A gate that its option's own drugs leave silent, read against each backbone the option's trials allowed
- * (`safetyRegimens`). A finding there is always a warning, whatever the gate would say of the backbone alone: the
- * backbone was the investigator's choice in the trial, the model does not say whether it can change, and so the board
- * flags it for review and never excludes on it. The note names the backbones and which of them the gate acts on.
- */
+/** Read each trial combination separately, retaining a block when no permitted alternative escapes it. */
 function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">, backbones: readonly string[][], setting: GateSetting): { drugs: string[]; severity: SafetySeverity; note: string } | undefined {
   if (!backbones.length || !o.coAdministered) return undefined;
   const hits = backbones.map(r => gate.match(r, setting));
@@ -1079,15 +1073,27 @@ function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">
   const named = o.coAdministered.map((alt, i) => ({ alt: alt.join(" with "), hit: hits[i] }));
   const acting = named.filter(n => n.hit);
   const worst = SEVERITY_ORDER.find(x => acting.some(n => n.hit!.severity === x))!;
+  const severity = backboneSeverity(hits, gate.kind === "unverified-fitness");
   const which = acting.length === named.length
-    ? `every backbone the trial allowed (${named.map(n => n.alt).join("; or ")}) gives ${found.join(", ")}`
+    ? `every backbone the trial allowed (${named.map(n => n.alt).join("; or ")}) triggers this check for ${found.join(" or ")}`
     : `the backbone${acting.length > 1 ? "s" : ""} ${acting.map(n => n.alt).join("; or ")} give${acting.length > 1 ? "" : "s"} ${found.join(", ")}, and the trial also allowed ${named.filter(n => !n.hit).map(n => n.alt).join("; or ")}`;
   return {
-    drugs: found, severity: "warning",
+    drugs: found, severity,
     note: `the trial gave this option with chemotherapy its drug list does not name: ${which}`
-      + (worst !== "warning" ? `; given alone, that backbone would be ${worst === "hold" ? "on hold" : "contraindicated"}, so review the backbone before starting` : "")
+      + (severity === "warning" && worst !== "warning" ? `; given alone, that backbone would be ${worst === "hold" ? "on hold" : "contraindicated"}, so review the backbone before starting` : "")
       + (acting[0].hit!.note ? `; ${acting[0].hit!.note}` : ""),
   };
+}
+
+/** Board and plan share the full organ screen, even when no categorical gate has a value. */
+function screenedAlerts(
+  model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>,
+  atoms?: AtomicValues, measurements?: ReturnType<typeof measuredSafetyFacts>,
+) {
+  const alerts = optionAlerts(model, o, patient, open, parents, atoms, measurements);
+  if (open && organScreen.hasInputs(patient, atoms))
+    alerts.push(...organScreen.alerts(o.id, safetyRegimens(o), patient, atoms, alerts));
+  return alerts;
 }
 
 /** One option's safety alerts. `open`: the evidence leaves the option open, so the drug gates apply to it. */
@@ -1131,7 +1137,8 @@ function optionAlerts(
       fired.add(key);
       const deferred = modelReads.has(gate.dimension);
       const activeIld = gate.dimension === "priorIld" && measurements?.activeIld;
-      const severity: SafetySeverity = deferred ? "warning" : activeIld && own ? "hold" : m.severity;
+      const tip = gate.id === "neuropathy" && isPenileTip(model.situation.cancer, drugs);
+      const severity: SafetySeverity = deferred ? "warning" : tip || (activeIld && own) ? "hold" : m.severity;
       const fact = reading ? `creatinine clearance is ${reading.n} mL/min`
         : gate.dimension === "cardiacFunction" && measurements?.facts.cardiacFunction ? `measured LVEF is ${measurements.lvef}%`
         : safetyFact(gate.dimension, values);
@@ -1141,7 +1148,7 @@ function optionAlerts(
           : `${o.label} gives ${m.drugs.join(", ")} and ${fact}`
           + (m.note ? `; ${m.note}` : "")
           + (deferred ? `; the model reads ${safetyFactName(gate.dimension)} in other options but this option's evidence leaves it open, so this is a warning, not an exclusion` : ""),
-        basis: activeIld ? ACTIVE_ILD_BASIS : gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis,
+        basis: tip ? TIP_NEUROPATHY_BASIS : activeIld ? ACTIVE_ILD_BASIS : gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis,
       });
     }
   }
@@ -1583,7 +1590,9 @@ export function planSafetyIssues(model: DecisionModel, o: DecisionOption, patien
     ? { kind: "safety-warning" as const, severity: "warning" as const, detail }
     : { kind: "contraindication" as const, severity: "error" as const, detail: `${severity === "hold" ? "on hold" : "contraindicated"}: ${detail}` };
   const drugs = optionDrugs(o);
-  const alerts = optionAlerts(model, o, patient, open, parents, context.atoms).filter(a => !decidesEligibility(a));
+  const high = neuropathyBand(patient, isPenileTip(model.situation.cancer, drugs) ? context.atoms : undefined);
+  const facts = high ? { ...patient, baselineNeuropathy: high } : patient;
+  const alerts = screenedAlerts(model, o, facts, open, parents, context.atoms).filter(a => !decidesEligibility(a));
   const issues = alerts.map(a => issue(a.severity, a.detail));
   if (!open) return issues;
   // IFEX section 2.1: "Administer IFEX with mesna to reduce the incidence or severity of hemorrhagic cystitis"

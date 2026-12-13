@@ -541,7 +541,8 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
     { anc: 800 }, { anc: 1200 }, { anc: 1500 }, { creatinineClearanceMlMin: 25 }, { creatinineClearanceMlMin: 45 }, { creatinineClearanceMlMin: 75 },
     { priorDoxorubicinMgM2: 450 }, { priorEpirubicinMgM2: 900 }, { priorLiposomalDoxorubicinMgM2: 450 }, { priorCisplatinMgM2: 300 },
     { qtcMs: 485 }, { platinumFreeMonths: 5 },
-    { neuropathyGrade: 2 }, { priorMediastinalRadiotherapyGy: 20 }, { pgpComedication: "strong-inducer" }, { pgpComedication: "strong-inhibitor" },
+    { bilirubinMgDl: 6 }, { bilirubinUmolL: 86 }, { bilirubinTimesUln: 2 }, { childPugh: "B" }, { childPugh: "C" },
+    { astTimesUln: 2, alkalinePhosphataseTimesUln: 3 }, { neuropathyGrade: 2 }, { priorMediastinalRadiotherapyGy: 20 }, { pgpComedication: "strong-inducer" }, { pgpComedication: "strong-inhibitor" },
     { lvefPercent: 40 }, { interstitialLungDisease: "active" }, { interstitialLungDisease: "history" },
     { anticoagulation: "therapeutic" }, { bleedingRisk: "high" },
   ];
@@ -599,6 +600,28 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
       browser: safetyAlertsLite(liteOptions(m), m.situation as never, patient as never, parents, atoms).filter((a) => a.option === option).map(pick).sort(),
     };
   };
+
+  it("matches every new blocking alert across the workbench and board, including overlapping facts", () => {
+    const adequate = { hepaticFunction: ["adequate"] };
+    const cases: [string, Record<string, string[]>, Record<string, number | string>, string][] = [
+      ["mcrc-doublet-bev", { dpydStatus: ["poor-metaboliser"] }, {}, "dpyd-deficiency/contraindicated/fluorouracil"],
+      ["dlbcl-pola-r-chp", adequate, { childPugh: "C" }, "doxorubicin-hepatic/contraindicated/doxorubicin"],
+      ["dlbcl-r-chop", {}, { bilirubinMgDl: 6 }, "doxorubicin-hepatic/contraindicated/doxorubicin"],
+      ["mprost-adt-docetaxel", adequate, { bilirubinTimesUln: 2 }, "docetaxel-hepatic/hold/docetaxel"],
+      ["mprost-adt-docetaxel", adequate, { altTimesUln: 2, alpTimesUln: 3 }, "docetaxel-hepatic/hold/docetaxel"],
+      ["chl-bv-relapse", adequate, { childPugh: "B" }, "brentuximab-vedotin-hepatic/hold/brentuximab-vedotin"],
+      ["chl-bv-relapse", {}, { creatinineClearanceMlMin: 29 }, "brentuximab-vedotin-renal/hold/brentuximab-vedotin"],
+      ["tgct-tip-second-line", { baselineNeuropathy: ["grade-2-or-higher"] }, {}, "neuropathy/warning/cisplatin+paclitaxel"],
+      ["pscc-neoadjuvant-tip", { baselineNeuropathy: ["grade-2-or-higher"] }, {}, "neuropathy/hold/cisplatin+paclitaxel"],
+      ["pscc-metastatic-tip", { neuropathy: ["grade-2-or-worse"] }, {}, "neuropathy/hold/cisplatin+paclitaxel"],
+      ["pscc-metastatic-tip", {}, { neuropathyGrade: 2 }, "neuropathy/hold/cisplatin+paclitaxel"],
+    ];
+    for (const [option, facts, atoms, expected] of cases) {
+      const { server, browser } = both(option, facts, atoms);
+      expect(browser, option).toEqual(server);
+      expect(server, option).toContain(expected);
+    }
+  });
 
   it("warns once for cabazitaxel with stated or measured grade 2 or worse neuropathy", () => {
     const option = "mprost-cabazitaxel";

@@ -52,3 +52,4 @@ import { pool221 } from "./ingestion-backfill-pool221-biliary-2026-12"; ingestio
 import { pool222 } from "./ingestion-backfill-pool222-colorectal-2026-12"; ingestionPools.push(pool222);
 import { pool223 } from "./ingestion-backfill-pool223-prostate-2026-12"; ingestionPools.push(pool223);
 import { pool224 } from "./ingestion-backfill-pool224-detection-2026-12"; ingestionPools.push(pool224);
+import { pool225 } from "./ingestion-backfill-pool225-pancreatic-2026-12"; ingestionPools.push(pool225);

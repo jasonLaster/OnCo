@@ -21,7 +21,7 @@ const additions: Record<string, SliceAddition> = {
 };
 
 const vaccine: PoolDesign = {
-  slice: "gynae-endometrial-cervical", population: { cancer: "cervical" },
+  slice: "gynae-endometrial-cervical", population: { cancer: "cervical", phase: ["primary-prevention"] },
   intervention: ["hpv-bivalent-vaccine"], comparator: [], comparatorKind: "observation",
   regimen: "Prevention of cervical precancer in Costa Rica, vaccinated women and newly enrolled unvaccinated controls",
 };

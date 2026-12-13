@@ -17,12 +17,13 @@ export const DIMENSIONS = {
   receptorStatus: ["triple-negative", "hr-positive-her2-negative", "her2-positive"],
   /** Clinical stage before treatment, by AJCC group. */
   clinicalStage: ["I", "II", "III", "IV"],
-  /** Where in the course of treatment the statement applies. */
   /**
+   * Where in prevention or treatment the statement applies. For primary prevention the cancer
+   * identifies the disease being prevented, without implying that participants have it.
    * `extended-adjuvant` (appended for the HER2-positive slice): after a completed course of adjuvant HER2-directed
    * treatment, as in ExteNET, where neratinib began once a year of trastuzumab had ended.
    */
-  phase: ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery", "metastatic-first-line", "metastatic-later-line", "extended-adjuvant", "metastatic-maintenance"],
+  phase: ["neoadjuvant", "post-neoadjuvant", "adjuvant-after-primary-surgery", "metastatic-first-line", "metastatic-later-line", "extended-adjuvant", "metastatic-maintenance", "primary-prevention"],
   /** What surgery after neoadjuvant treatment found. */
   pathologicResponse: ["pcr", "rcb-i", "rcb-ii", "rcb-iii", "residual-class-not-stated"],
   /** Pembrolizumab or another PD-1/PD-L1 antibody given with neoadjuvant chemotherapy. */

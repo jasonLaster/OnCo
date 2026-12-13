@@ -6,7 +6,7 @@ import { graph } from "@/lib/graph";
 import { evaluateDecision, optionSituations } from "./decision";
 import { evaluateEligibilityLite } from "./eligibility";
 import { compareOptions } from "./reasoner";
-import type { Situation } from "./situation";
+import { within, type Situation } from "./situation";
 
 const g = argumentGraph();
 const endo = decisionModels.find(m => m.id === "gyn-endometrial-decision")!;
@@ -22,6 +22,17 @@ function eligible(patient: Situation, model = endo) {
 }
 
 describe("endometrial and cervical trial evidence", () => {
+  it("requires a prevention setting for Costa Rica HPV vaccine safety claims", () => {
+    const claims = [...g.claims.values()].filter(c => c.id.startsWith("p205-cvt-"));
+    expect(claims).toHaveLength(4);
+    for (const claim of claims) {
+      expect(within({ cancer: "cervical", phase: ["primary-prevention"] }, claim.situation)).toBe(true);
+      expect(within({ cancer: "cervical" }, claim.situation)).toBe(false);
+      expect(within({ cancer: "cervical", phase: ["metastatic-first-line"] }, claim.situation)).toBe(false);
+      expect(within(advanced, claim.situation, g.cancerParents)).toBe(false);
+    }
+  });
+
   it("never ranks checkpoint inhibitors across trials or transfers the wrong repair stratum", () => {
     expect(eligible(untreated)).toEqual([]);
     for (const repair of ["deficient", "proficient"] as const) {

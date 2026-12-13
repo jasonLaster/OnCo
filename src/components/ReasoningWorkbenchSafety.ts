@@ -1,7 +1,7 @@
 import { labelSpecificSafetyAlerts, type LabelSpecificGateId } from "@/lib/reasoning/label-specific-safety";
 import {
   BLEOMYCIN_BASIS, BLEOMYCIN_REVIEW, BLEOMYCIN_REVIEW_UNITS, CHECKPOINT_BASIS, CHECKPOINT_HOLD, checkpointReviewDetail, firstAtomTrigger,
-  ANTHRACYCLINE_CUMULATIVE_ATOMS, CYP_CONFLICT_REVIEW, GENOTYPE_REVIEWS, backboneSeverity, homozygous28, isPenileTip,
+  ANTHRACYCLINE_CUMULATIVE_ATOMS, CYP_CONFLICT_REVIEW, cypConflictValues, GENOTYPE_REVIEWS, RECHALLENGE_RULES, type RechallengeRule, backboneSeverity, homozygous28, isPenileTip,
 } from "@/lib/reasoning/safety-rules-compiled";
 import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, systemic, topicalDrugs } from "@/lib/reasoning/safety-fitness";
 import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
@@ -34,7 +34,7 @@ import type { Situation } from "@/lib/reasoning/situation";
 
 export type SafetySeverityLite = "contraindicated" | "hold" | "warning";
 export type SafetyGateLiteId =
-  | LabelSpecificGateId | "checkpoint-rechallenge" | "bleomycin-cumulative"
+  | LabelSpecificGateId | RechallengeRule["gate"] | "checkpoint-rechallenge" | "bleomycin-cumulative"
   | OrganGate
   | typeof GENOTYPE_REVIEWS[number]["gate"] | "comedication-conflict"
   | DdiGate
@@ -814,7 +814,28 @@ export function safetyTogglesFor(options: readonly SafetyOptionLite[], situation
   });
 }
 
-export type SafetyAlertLite = { option: string; gate: SafetyGateLiteId; severity: SafetySeverityLite; dimension: string; drugs: string[]; deferredToModel: boolean; basis: string };
+export type SafetyAlertLite = { option: string; gate: SafetyGateLiteId; severity: SafetySeverityLite; dimension: string; drugs: string[]; deferredToModel: boolean; basis: string; trigger?: { values: string[] } };
+
+/** Attributed prior toxicities still matter when another criterion already excludes the option. */
+export function rechallengeAlerts(
+  option: string, regimens: readonly (readonly string[])[], atoms: SafetyAtomsLite, checkpoint: readonly string[],
+) {
+  const alerts = [];
+  for (const rule of Object.values(RECHALLENGE_RULES)) {
+    const trigger = firstAtomTrigger(rule.anyOf, atoms);
+    if (!trigger) continue;
+    const drugs = rule.drugs.filter(d => regimens.some(r => r.includes(d)));
+    if (!drugs.length) continue;
+    const mandatory = regimens.every(r => drugs.some(d => r.includes(d)));
+    const detail = mandatory ? rule.detail : `Only some regimens include this drug. ${rule.detail}`;
+    alerts.push({
+      option, ...trigger, drugs, gate: rule.gate, kind: "contraindication" as const,
+      severity: mandatory ? rule.severity : "warning" as const, deferredToModel: false, detail, basis: `${detail} ${rule.basis}`,
+    });
+  }
+  return [...alerts, ...checkpointRechallengeAlerts(option, regimens, atoms, checkpoint)];
+}
+
 /** Trial ineligibility cannot erase a prior checkpoint toxicity. Only mandatory exposure blocks the option. */
 export function checkpointRechallengeAlerts(
   option: string, regimens: readonly (readonly string[])[], atoms: SafetyAtomsLite, checkpoint: readonly string[],
@@ -835,7 +856,7 @@ export function checkpointRechallengeAlerts(
  * Only its explicit conflict atom requires a hold. Screen every drug the option may give. */
 export function atomReviewAlerts(
   option: string, regimens: readonly (readonly string[])[], atoms: SafetyAtomsLite,
-  sensitive: (drug: string) => boolean,
+  sensitive: (drug: string) => boolean, cyp3a4Comedication?: string | readonly string[],
 ) {
   const drugs = [...new Set(regimens.flat())];
   const alerts = [];
@@ -858,7 +879,7 @@ export function atomReviewAlerts(
   if (atoms.cyp3a4ComedicationConflict === "hold") {
     const found = drugs.filter(sensitive);
     if (found.length) alerts.push({
-      option, gate: "comedication-conflict" as const, dimension: "cyp3a4Comedication" as const, values: ["strong-inducer", "strong-inhibitor"],
+      option, gate: "comedication-conflict" as const, dimension: "cyp3a4Comedication" as const, values: cypConflictValues(cyp3a4Comedication),
       drugs: found, severity: "hold" as const, kind: "contraindication" as const, deferredToModel: false,
       basis: CYP_CONFLICT_REVIEW, detail: `${found.join(", ")}. ${CYP_CONFLICT_REVIEW}`,
     });
@@ -909,7 +930,7 @@ export function safetyAlertsLite(
     // The assay gates read the option's evidence, not its drugs, and speak for a closed option too (patient-safety.ts).
     out.push(...assayAlertsLite(o, branches, open, patient, (d, v) => reads([branches], undefined, d, v), (d, v) => reads(allBranches, situation, d, v)));
     const regimens = o.coAdministered?.length ? safetyRegimensLite(o) : [drugs];
-    if (atoms) out.push(...checkpointRechallengeAlerts(o.id, regimens, atoms, DRUG_LISTS_LITE.checkpoint));
+    if (atoms) out.push(...rechallengeAlerts(o.id, regimens, atoms, DRUG_LISTS_LITE.checkpoint));
     if (!open) continue;
     out.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, patient));
     // A preoperative option for disease stated unresectable, where neither the option nor the model reads resectability.
@@ -944,7 +965,8 @@ export function safetyAlertsLite(
       const tip = gate.id === "neuropathy" && isPenileTip(situation.cancer, drugs);
       const basis = tip ? TIP_NEUROPATHY_BASIS : activeIld ? ACTIVE_ILD_BASIS : gate.id === "neuropathy" && m.drugs.includes("cabazitaxel") ? CABAZITAXEL_NEUROPATHY_BASIS : gate.basis;
       const severity = deferred ? "warning" : tip || (activeIld && own) ? "hold" : m.severity;
-      out.push({ option: o.id, gate: gate.id, severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis });
+      out.push({ option: o.id, gate: gate.id, severity, dimension: gate.dimension, drugs: m.drugs, deferredToModel: deferred, basis,
+        ...(gate.dimension === "cyp3a4Comedication" ? { trigger: { values: stated } } : {}) });
     }
     if (organScreenLite.hasInputs(patient, atoms))
       out.push(...organScreenLite.alerts(o.id, regimens, patient, atoms, out));
@@ -964,7 +986,7 @@ export function safetyAlertsLite(
     }
     out.push(...ddiWarnings(o.id, regimens, safetyPatient, undefined, atoms));
     if (atoms) {
-      out.push(...atomReviewAlerts(o.id, regimens, atoms, d => STATED_CYP3A4_LITE.some(g => g.match([d], setting))));
+      out.push(...atomReviewAlerts(o.id, regimens, atoms, d => STATED_CYP3A4_LITE.some(g => g.match([d], setting)), patient.cyp3a4Comedication));
       out.push(...measuredAlertsLite(o, patient, atoms));
     }
   }

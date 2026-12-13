@@ -1,5 +1,5 @@
 import { LABEL_SPECIFIC_SAFETY_RULES, labelSpecificSafetyAlerts, type LabelSpecificDimension, type LabelSpecificGateId } from "./label-specific-safety";
-import { homozygous28, type CheckpointAtom, type GENOTYPE_REVIEWS, type METHOTREXATE_INTERACTIONS } from "./safety-rules-compiled";
+import { homozygous28, type CheckpointAtom, type RechallengeRule, type GENOTYPE_REVIEWS, type METHOTREXATE_INTERACTIONS } from "./safety-rules-compiled";
 import {
   FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS, isIntensiveRegimen, systemic, topicalDrugs,
 } from "./safety-fitness";
@@ -9,7 +9,7 @@ import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
 import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
 import {
   ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
-  atomReviewAlerts, checkpointRechallengeAlerts, ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
+  atomReviewAlerts, rechallengeAlerts, ACTIVE_ILD_BASIS, CABAZITAXEL_NEUROPATHY_BASIS, TIP_NEUROPATHY_BASIS, backboneSeverity, isPenileTip, neuropathyBand, measuredSafetyFacts, mediastinalRadiotherapyFinding,
   METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
 } from "@/components/ReasoningWorkbenchSafety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
@@ -309,7 +309,7 @@ function safetyAtoms({ atoms, safetyHolds }: SafetyContext) {
 }
 
 export type SafetyGateId =
-  | LabelSpecificGateId | "checkpoint-rechallenge" | "bleomycin-cumulative"
+  | LabelSpecificGateId | RechallengeRule["gate"] | "checkpoint-rechallenge" | "bleomycin-cumulative"
   | OrganGate
   | DdiGate
   | typeof GENOTYPE_REVIEWS[number]["gate"] | "comedication-conflict"
@@ -360,7 +360,7 @@ export type SafetyAlert = {
   kind: "contraindication" | "unverified-fitness" | "assay-sensitivity";
   severity: SafetySeverity;
   /** A stated dimension or the measured cumulative exposure that set the gate off. */
-  dimension: Dimension | LabelSpecificDimension | CheckpointAtom | "priorBleomycinUnits" | typeof METHOTREXATE_INTERACTIONS[number]["atom"]
+  dimension: Dimension | LabelSpecificDimension | CheckpointAtom | RechallengeRule["anyOf"][number]["atom"] | "priorBleomycinUnits" | typeof METHOTREXATE_INTERACTIONS[number]["atom"]
     | "tpmtStatus" | "nudt15Status" | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin"
     | "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2" | "priorMediastinalRadiotherapyGy";
   values: readonly string[];
@@ -915,7 +915,7 @@ const FACT_WORDS: { readonly [D in Dimension]?: { name: string; values?: { reado
   baselineQtc: { name: "baseline QTc", values: { "qtc-480-or-below": "480 ms or below", "qtc-over-480": "above 480 ms" } },
   hbvStatus: { name: "hepatitis B status", values: { "not-infected": "not infected", "hbsag-positive": "surface antigen positive", "resolved-anti-hbc-positive": "past infection (core antibody positive, surface antigen negative)", "on-antiviral-prophylaxis": "on antiviral prophylaxis" } },
   immuneHistory: { name: "immune history", values: { none: "none", "solid-organ-transplant": "a solid-organ transplant", "active-autoimmune-disease": "active autoimmune disease" } },
-  cyp3a4Comedication: { name: "CYP3A4 co-medication", values: { none: "none", "strong-inhibitor": "a strong CYP3A4 inhibitor", "strong-inducer": "a strong CYP3A4 inducer" } },
+  cyp3a4Comedication: { name: "CYP3A4 co-medication", values: { none: "none", "strong-inhibitor": "a strong CYP3A4 inhibitor", "moderate-inhibitor": "a moderate CYP3A4 inhibitor", "strong-inducer": "a strong CYP3A4 inducer" } },
   cyp2d6Comedication: { name: "CYP2D6 co-medication" },
   pregnancyStatus: { name: "pregnancy" },
   treatmentFitness: { name: "fitness for treatment" },
@@ -1112,7 +1112,7 @@ function backboneMatch(gate: DrugGate, o: Pick<DecisionOption, "coAdministered">
   };
 }
 
-/** Board and plan share label, history, organ and interaction checks. Checkpoint holds also apply to closed options. */
+/** Board and plan share label, history, organ and interaction checks. Rechallenge holds also apply to closed options. */
 function screenedAlerts(
   model: DecisionModel, o: DecisionOption, patient: Situation, open: boolean, parents?: ReadonlyMap<string, string>,
   atoms?: AtomicValues, measurements?: ReturnType<typeof measuredSafetyFacts>, g?: ArgumentGraph,
@@ -1120,11 +1120,11 @@ function screenedAlerts(
   const facts: Situation = homozygous28(atoms?.ugt1a1Genotype) ? { ...patient, ugt1a1Genotype: ["homozygous-28"] } : patient;
   const alerts = optionAlerts(model, o, facts, open, parents, atoms, measurements);
   const regimens = safetyRegimens(o);
-  if (atoms) alerts.push(...checkpointRechallengeAlerts(o.id, regimens, atoms, CHECKPOINT_INHIBITORS));
+  if (atoms) alerts.push(...rechallengeAlerts(o.id, regimens, atoms, CHECKPOINT_INHIBITORS));
   if (!open) return alerts;
   alerts.push(...labelSpecificSafetyAlerts(o.id, regimens, atoms, facts));
   if (atoms) alerts.push(...atomReviewAlerts(o.id, regimens, atoms,
-    d => CYP3A4_INDUCER_TARGETS.includes(d) || CYP3A4_INHIBITOR_TARGETS.includes(d)));
+    d => CYP3A4_INDUCER_TARGETS.includes(d) || CYP3A4_INHIBITOR_TARGETS.includes(d), patient.cyp3a4Comedication));
   if (organScreen.hasInputs(patient, atoms)) alerts.push(...organScreen.alerts(o.id, regimens, patient, atoms, alerts));
   alerts.push(...ddiAlertsFor(g, o.id, regimens, patient, CYP3A4_SUBSTRATES, atoms));
   return alerts;

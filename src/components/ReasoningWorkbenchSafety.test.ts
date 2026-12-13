@@ -364,8 +364,8 @@ describe("safety facts supplied outside the profile toggles", () => {
       const patient: Situation = { ...situation, cyp3a4Comedication: [value] };
       const full = contraindicationAlertsFor(g, model, patient);
       const lite = safetyAlertsLite(options, situation, patient, parents);
-      expect(lite).toEqual(full.map(({ option, gate, drugs, dimension, severity, deferredToModel, basis }) =>
-        ({ option, gate, drugs, dimension, severity, deferredToModel, basis })));
+      expect(lite).toEqual(full.map(({ option, gate, drugs, dimension, severity, deferredToModel, basis, values }) =>
+        ({ option, gate, drugs, dimension, severity, deferredToModel, basis, trigger: { values } })));
       const targets = value === "strong-inducer" ? CYP3A4_INDUCER_TARGETS : CYP3A4_INHIBITOR_TARGETS;
       expect(sorted(lite.map(a => a.option))).toEqual(sorted(targets));
       expect(lite.find(a => a.option === "pacritinib")?.severity).toBe("contraindicated");
@@ -542,6 +542,7 @@ describe("clinical-safety sweep: the browser raises every alert the board raises
     { daysSinceMajorSurgery: 10 }, { woundHealing: "unhealed" }, { recentHemoptysisMl: 2.5 }, { recentHaemoptysisMl: 5 },
     { thirdSpaceFluid: "significant-ascites" }, { priorBleomycinUnits: 420 }, { activeIbuprofen: "active" }, { activeProbenecid: "active" },
     { priorCheckpointMyocarditisGrade: 2 }, { priorCheckpointPneumonitisGrade: 3 }, { checkpointRechallengeHold: "hold" },
+    { priorPaclitaxelHypersensitivityGrade: 4 }, { priorPlatinumHypersensitivityGrade: 4 }, { priorBevacizumabGiPerforation: 1 },
     { anc: 800 }, { anc: 1200 }, { anc: 1500 }, { creatinineClearanceMlMin: 25 }, { creatinineClearanceMlMin: 45 }, { creatinineClearanceMlMin: 75 },
     { priorDoxorubicinMgM2: 450 }, { priorEpirubicinMgM2: 900 }, { priorLiposomalDoxorubicinMgM2: 450 }, { priorCisplatinMgM2: 300 },
     { qtcMs: 449 }, { qtcMs: 450 }, { qtcMs: 485 }, { platinumFreeMonths: 5 },

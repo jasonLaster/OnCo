@@ -419,8 +419,8 @@ export const DIMENSIONS = {
   hbvStatus: ["not-infected", "hbsag-positive", "resolved-anti-hbc-positive", "on-antiviral-prophylaxis"],
   /** A solid-organ transplant, or active autoimmune disease needing systemic treatment, before a checkpoint inhibitor. */
   immuneHistory: ["none", "solid-organ-transplant", "active-autoimmune-disease"],
-  /** A strong CYP3A4 inhibitor or inducer among the medicines the patient takes. */
-  cyp3a4Comedication: ["none", "strong-inhibitor", "strong-inducer"],
+  /** A CYP3A4 inhibitor or strong inducer among the medicines the patient takes. */
+  cyp3a4Comedication: ["none", "strong-inhibitor", "strong-inducer", "moderate-inhibitor"],
 
   // Head and neck squamous cell carcinoma. KEYNOTE-048 cuts the PD-L1 combined positive score at 1 and 20,
   // KEYNOTE-689 at 1 and 10. Four bands let each trial's population be written as a union of them.

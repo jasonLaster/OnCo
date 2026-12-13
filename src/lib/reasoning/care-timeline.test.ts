@@ -581,6 +581,32 @@ describe("red-team regressions", () => {
     expect(after.atoms.activeProbenecid).toBe("active");
   });
 
+  it("screens named anticoagulants and inhibitors only while active", () => {
+    const med = (drugId: string): CareEvent =>
+      ({ ...day(drugId), kind: "comorbidity-or-context", context: "comedication", drugId, value: "active" });
+    const read = (...events: CareEvent[]) => projectCareState(events, feb).toPatientInput({ cancer: "breast-cancer" });
+    for (const [dimension, value, drugs] of [
+      ["anticoagulation", "therapeutic", ["apixaban", "rivaroxaban", "edoxaban", "dabigatran", "warfarin"]],
+      ["cyp2d6Comedication", "strong-inhibitor", ["paroxetine", "fluoxetine", "bupropion", "quinidine", "terbinafine", "cinacalcet"]],
+      ["cyp3a4Comedication", "moderate-inhibitor", ["fluconazole", "diltiazem", "verapamil", "erythromycin", "aprepitant"]],
+      ["cyp3a4Comedication", "strong-inhibitor", ["itraconazole"]],
+    ] as const) for (const drugId of drugs) {
+      expect(read(med(drugId)).patient[dimension], drugId).toEqual([value]);
+      expect(read(med(drugId), {
+        ...day("stop", feb.asOfClinical), kind: "comorbidity-or-context", context: "comedication", drugId, value: "stopped",
+      }).patient[dimension], drugId).toBeUndefined();
+    }
+    const prevention = read(med("apixaban"), {
+      ...day("dose"), kind: "comorbidity-or-context", context: "anticoagulation", value: "prophylactic",
+    });
+    expect(prevention.patient.anticoagulation).toEqual(["prophylactic"]);
+    expect(prevention.atoms.anticoagulant).not.toBe("warfarin");
+    const both = read(med("fluconazole"), med("itraconazole"));
+    expect(both.patient.cyp3a4Comedication).toEqual(["strong-inhibitor"]);
+    expect(both.safetyHolds).toEqual([]);
+    expect(read(med("fluconazole"), med("rifampin")).atoms.cyp3a4ComedicationConflict).toBe("hold");
+  });
+
   it("maps named comedications onto the interaction screens (P1-5)", () => {
     const med = (id: string, drug: string): CareEvent =>
       ({ ...day(id), kind: "comorbidity-or-context", context: "comedication", drugId: drug, value: "active" });

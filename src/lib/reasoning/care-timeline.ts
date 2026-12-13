@@ -14,7 +14,7 @@ import {
 } from "./patient-safety";
 import { gradeClaim } from "./reasoner";
 import { RADIOTHERAPY_WORDS, radiotherapyPregnancyAlerts } from "./reproductive-safety";
-import { BLEOMYCIN_REVIEW_UNITS, CHECKPOINT_BASIS, HEPATIC_BAND_GRADES, METHOTREXATE_INTERACTIONS } from "./safety-rules-compiled";
+import { BLEOMYCIN_REVIEW_UNITS, CHECKPOINT_BASIS, HEPATIC_BAND_GRADES, METHOTREXATE_INTERACTIONS, RECHALLENGE_RULES } from "./safety-rules-compiled";
 import { DIMENSIONS, SituationSchema, type Dimension, type Situation } from "./situation";
 import { normalizeToxicity } from "./toxicity-normalization";
 import { tumorBoard, type BoardOptions, type TumorBoardAssessment } from "./tumor-board";
@@ -695,19 +695,26 @@ const contextKeys = {
 // P-gp inhibitors too, and spells rifampicin "rifampin". Proton pump inhibitors and H2 antagonists are named by class.
 const PROTON_PUMP_INHIBITORS = ["omeprazole", "esomeprazole", "lansoprazole", "dexlansoprazole", "pantoprazole", "rabeprazole"];
 const H2_ANTAGONISTS = ["famotidine", "cimetidine", "nizatidine", "ranitidine"];
-const strongIn = (table: Readonly<Record<string, string>>) => Object.keys(table).filter(d => table[d] === "strong");
+const agentsOfStrength = (table: Readonly<Record<string, string>>, strength: "strong" | "moderate") =>
+  Object.keys(table).filter(d => table[d] === strength);
 export const COMEDICATION_FACTS: Readonly<Record<string, readonly (readonly [Dimension, string])[]>> = (() => {
   const out: Record<string, [Dimension, string][]> = {};
   const add = (ids: readonly string[], dimension: Dimension, value: string) => {
     for (const id of ids) (out[id] ??= []).push([dimension, value]);
   };
-  add([...strongIn(DDI_LITE.inhibitor), "itraconazole"], "cyp3a4Comedication", "strong-inhibitor");
-  add([...strongIn(DDI_LITE.inducer), "rifampin"], "cyp3a4Comedication", "strong-inducer");
+  add([...agentsOfStrength(DDI_LITE.inhibitor, "strong"), "itraconazole"], "cyp3a4Comedication", "strong-inhibitor");
+  add([...agentsOfStrength(DDI_LITE.inhibitor, "moderate"), "verapamil", "erythromycin"], "cyp3a4Comedication", "moderate-inhibitor");
+  add([...agentsOfStrength(DDI_LITE.inducer, "strong"), "rifampin"], "cyp3a4Comedication", "strong-inducer");
+  // FDA table above and paroxetine §5.12 (DailyMed setid 326e8ab0-6886-4749-9544-885b37070051).
+  // For cinacalcet follow the Sensipar interaction label (45028573-13c4-4c8b-ae62-6c75bba97c81),
+  // which calls inhibition strong. The FDA clinical table lists moderate. Both trigger tamoxifen review.
+  add(["paroxetine", "fluoxetine", "bupropion", "quinidine", "terbinafine", "cinacalcet"], "cyp2d6Comedication", "strong-inhibitor");
   add(["itraconazole", "ketoconazole", "clarithromycin"], "pgpComedication", "inhibitor");
   add(PROTON_PUMP_INHIBITORS, "acidReducer", "ppi");
   add(H2_ANTAGONISTS, "acidReducer", "h2");
-  // Warfarin is dosed to a target INR. An explicit anticoagulation record, where there is one, says which dose.
-  add(["warfarin"], "anticoagulation", "therapeutic");
+  // Use the treatment-dose screen unless a dose was recorded. Imbruvica §5.1 warns about
+  // concomitant anticoagulants at either dose (DailyMed setid 0dfd0279-ff17-4ea9-89be-9803c71bab44).
+  add(["warfarin", "apixaban", "rivaroxaban", "edoxaban", "dabigatran"], "anticoagulation", "therapeutic");
   return out;
 })();
 
@@ -753,24 +760,19 @@ function projectToxicities(
     // The attributed drug stays on the flag even when the label concerns another platinum.
     if (grade > 0 && canonicalDrug && ["anaphylaxis", "severe-hypersensitivity", "hypersensitivity"].includes(canonicalTerm) &&
         (canonicalDrug === "paclitaxel" || DRUG_CLASSES.platinum.includes(canonicalDrug))) {
-      const paclitaxel = canonicalDrug === "paclitaxel";
-      peak(paclitaxel ? "priorPaclitaxelHypersensitivityGrade" : "priorPlatinumHypersensitivityGrade", grade);
+      const rule = canonicalDrug === "paclitaxel" ? RECHALLENGE_RULES.paclitaxel : RECHALLENGE_RULES.oxaliplatin;
+      peak(rule.anyOf[0].atom, grade);
       flags.push({
         kind: "hypersensitivity-rechallenge", severity: "hold", eventIds: [e.id], drugId: canonicalDrug, grade,
-        detail: `Grade ${grade} ${e.rawTerm} attributed to ${canonicalDrug}. ` + (paclitaxel
-          ? "Paclitaxel injection is contraindicated after a hypersensitivity reaction to paclitaxel injection."
-          : "Oxaliplatin is contraindicated after a hypersensitivity reaction to oxaliplatin or another platinum drug."),
-        basis: paclitaxel
-          ? "Paclitaxel injection US prescribing information, Contraindications and Warnings (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4be6cbf-72b9-4f7f-9b1b-459b2d35961a)."
-          : "Oxaliplatin US prescribing information, section 4 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64).",
+        detail: `Grade ${grade} ${e.rawTerm} attributed to ${canonicalDrug}. ${rule.detail}`, basis: rule.basis,
       });
     }
     if (grade > 0 && canonicalTerm === "gastrointestinal-perforation" && canonicalDrug === "bevacizumab") {
-      peak("priorBevacizumabGiPerforation", grade);
+      const rule = RECHALLENGE_RULES.bevacizumab;
+      peak(rule.anyOf[0].atom, grade);
       flags.push({
         kind: "bevacizumab-gi-perforation", severity: "hold", eventIds: [e.id], drugId: canonicalDrug, grade,
-        detail: `Grade ${grade} gastrointestinal perforation attributed to bevacizumab. The Avastin label calls for discontinuation for gastrointestinal perforation of any grade.`,
-        basis: "Avastin US prescribing information, sections 2.9 and 5.1 (DailyMed https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e).",
+        detail: `Grade ${grade} gastrointestinal perforation attributed to bevacizumab. ${rule.detail}`, basis: rule.basis,
       });
     }
     const lung = canonicalTerm === "ild", myocarditis = canonicalTerm === "myocarditis";
@@ -985,6 +987,8 @@ function project(h: History, q: Query, heads: CareEvent[]) {
   }
   for (const [dimension, entry] of comedicationFacts) {
     if (entry.values.size > 1) entry.values.delete("none");
+    // Two confirmed inhibitors still require the stronger screen. An inducer remains a separate conflict.
+    if (dimension === "cyp3a4Comedication" && entry.values.has("strong-inhibitor")) entry.values.delete("moderate-inhibitor");
     // Concurrent acid reducers are confirmed exposures. Retain both classes and project the PPI separately.
     if (dimension === "acidReducer") continue;
     // The screens act on a fact only when every stated value agrees, so two different exposures would silence both.

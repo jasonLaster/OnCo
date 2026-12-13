@@ -210,6 +210,22 @@ describe("compiled safety rules: boundaries, exactly as each label words its cut
     expect(run(opt(["bevacizumab"]), {}, { daysSinceMajorSurgery: 28, recentHemoptysisMl: 2.49 })).toEqual([]);
   });
 
+  it.each([
+    ["paclitaxel", "priorPaclitaxelHypersensitivityGrade", "contraindicated", "e4be6cbf-72b9-4f7f-9b1b-459b2d35961a"],
+    ["oxaliplatin", "priorPlatinumHypersensitivityGrade", "contraindicated", "e9e47f3c-9acc-44f5-b0bd-d26fe9d35d64"],
+    ["bevacizumab", "priorBevacizumabGiPerforation", "hold", "939b5d1f-9fb2-4499-80ef-0607aa6b114e"],
+  ])("blocks mandatory %s re-exposure and warns for an optional backbone", (drug, atom, severity, setid) => {
+    const atoms = { [atom]: 4 };
+    expect(run(opt([drug]), {}, atoms)).toMatchObject([{
+      drugs: [drug], severity, trigger: { dimension: atom, values: ["4"] }, sourceBasis: { citation: "dailymed:" + setid },
+    }]);
+    expect(run(opt([], { regimens: [[drug], ["cisplatin"]] }), {}, atoms)).toMatchObject([{
+      drugs: [drug], severity: "warning", viaBackbone: true,
+    }]);
+    expect(run(opt([drug]), {}, { [atom]: 0 })).toEqual([]);
+    expect(run(opt(["carboplatin"]), {}, atoms)).toEqual([]);
+  });
+
   it("reports checkpoint history conflicts with the toxicity and never blocks for a conflict alone", () => {
     const atoms = { checkpointHistoryConflict: "conflict", priorCheckpointMyocarditisGrade: 2, checkpointRechallengeHold: "hold" };
     const option = opt(["nivolumab", "ipilimumab"]);
@@ -413,6 +429,27 @@ describe("compiled safety rules: route, backbone, absence and lineage", () => {
     expect(brief(run(option, {}, { tpmtStatus: "poor-metaboliser", nudt15Status: "poor-metaboliser" }))).toEqual([
       "nudt15-deficiency:warning:mercaptopurine", "tpmt-deficiency:warning:mercaptopurine",
     ]);
+  });
+
+  it("screens each six-month colon backbone for poor DPYD metabolism", () => {
+    const o = decisionModels.flatMap(m => m.options).find(o => o.id === "opt-colon-doublet-6m")!;
+    const regimens = safetyRegimens(o);
+    expect(regimens).toEqual([["oxaliplatin", "capecitabine"], ["oxaliplatin", "fluorouracil"]]);
+    const option = opt(optionDrugs(o), { regimens });
+    expect(run(option, { dpydStatus: ["poor-metaboliser"] })).toMatchObject([{
+      gate: "dpyd-deficiency", severity: "contraindicated", drugs: ["capecitabine", "fluorouracil"], viaBackbone: true,
+    }]);
+    expect(run(option, { dpydStatus: ["normal-metaboliser"] })).toEqual([]);
+  });
+
+  it("keeps moderate CYP3A inhibition distinct from strong-only restrictions", () => {
+    const facts = { cyp3a4Comedication: ["moderate-inhibitor"] };
+    expect(run(opt(["olaparib"]), facts)).toMatchObject([{
+      gate: "drug-interaction-cyp3a4", severity: "warning", drugs: ["olaparib"],
+      trigger: { dimension: "cyp3a4Comedication", values: ["moderate-inhibitor"] },
+      sourceBasis: { citation: "dailymed:741ff3e3-dc1a-45a6-84e5-2481b27131aa" },
+    }]);
+    expect(run(opt(["pacritinib"]), facts)).toEqual([]);
   });
 
   it("requires a confirmed simultaneous CYP3A4 exposure for the pharmacist hold", () => {

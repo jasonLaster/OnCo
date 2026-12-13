@@ -1,0 +1,3321 @@
+{
+  "28379796": [
+    {
+      "id": "p08-heme-ifm2009-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, progression or death",
+        "text": "The median duration of follow-up from randomization was 43 months. Disease progression or death occurred in 368 patients (211 in the RVD group and 157 in the transplant group). Median progression-free survival was 36 months in the RVD group versus 50 months in the transplant group (hazard ratio, 0.65; P<0.001). Four-year progression-free survival was 35% in the RVD group versus 50% in the transplant group (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results, random assignment",
+        "text": "Seven hundred patients were randomized, 350 to the RVD group and 350 to the transplant group. Baseline characteristics were well balanced between the treatment groups (Table 1)."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 43,
+        "unit": "months",
+        "method": "reverse-kaplan-meier"
+      },
+      "nEvents": 368,
+      "endpointDefinition": "Progression or death from any cause after randomisation",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "median": 50,
+          "n": 350
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "median": 36,
+          "n": 350
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-pfs-hr",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, progression or death",
+        "text": "The median duration of follow-up from randomization was 43 months. Disease progression or death occurred in 368 patients (211 in the RVD group and 157 in the transplant group). Median progression-free survival was 36 months in the RVD group versus 50 months in the transplant group (hazard ratio, 0.65; P<0.001). Four-year progression-free survival was 35% in the RVD group versus 50% in the transplant group (Fig. 1A)."
+      },
+      "context": {
+        "location": "Methods, statistical analysis",
+        "text": "Time-to-event end points were analyzed by Kaplan-Meier method, using a stratified log-rank test to compare the treatment arms and a Cox proportional hazards model to estimate hazard ratios along with 95% confidence intervals."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 43,
+        "unit": "months",
+        "method": "reverse-kaplan-meier"
+      },
+      "nEvents": 368,
+      "endpointDefinition": "Progression or death from any cause after randomisation",
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "RVD with upfront transplant",
+      "referenceGroup": "RVD without upfront transplant",
+      "estimate": 0.65,
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Stratified log-rank",
+        "sidedness": "two-sided"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-pfs-rate",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, progression or death",
+        "text": "The median duration of follow-up from randomization was 43 months. Disease progression or death occurred in 368 patients (211 in the RVD group and 157 in the transplant group). Median progression-free survival was 36 months in the RVD group versus 50 months in the transplant group (hazard ratio, 0.65; P<0.001). Four-year progression-free survival was 35% in the RVD group versus 50% in the transplant group (Fig. 1A)."
+      },
+      "context": {
+        "location": "Results, random assignment",
+        "text": "Seven hundred patients were randomized, 350 to the RVD group and 350 to the transplant group. Baseline characteristics were well balanced between the treatment groups (Table 1)."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "followUp": {
+        "statistic": "median",
+        "value": 43,
+        "unit": "months",
+        "method": "reverse-kaplan-meier"
+      },
+      "nEvents": 368,
+      "endpointDefinition": "Progression or death from any cause after randomisation",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "percent": 50,
+          "n": 350
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "percent": 35,
+          "n": 350
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-os",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, overall survival",
+        "text": "Overall survival at 4 years was similar in the two study groups (82% in the RVD group, 81% in the transplant group; P=0.43) (Fig. 1B). Median survival was not reached in either group."
+      },
+      "context": {
+        "location": "Results, random assignment",
+        "text": "Seven hundred patients were randomized, 350 to the RVD group and 350 to the transplant group. Baseline characteristics were well balanced between the treatment groups (Table 1)."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 4,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "percent": 81,
+          "n": 350
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "percent": 82,
+          "n": 350
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.43,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-os-median",
+      "kind": "median-time-to-event",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, overall survival",
+        "text": "Overall survival at 4 years was similar in the two study groups (82% in the RVD group, 81% in the transplant group; P=0.43) (Fig. 1B). Median survival was not reached in either group."
+      },
+      "context": {
+        "location": "Results, random assignment",
+        "text": "Seven hundred patients were randomized, 350 to the RVD group and 350 to the transplant group. Baseline characteristics were well balanced between the treatment groups (Table 1)."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "timeOrigin": "randomization",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "median": "not-reached",
+          "n": 350
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "median": "not-reached",
+          "n": 350
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-cr",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 2, complete response",
+        "text": "Complete response — n (%) | 169 (48) | 205 (59) | 0.006"
+      },
+      "context": {
+        "location": "Table 2, randomised groups",
+        "text": "RVD Group (N = 350) Transplant Group (N = 350) P Value"
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "secondary",
+      "assessment": "Best response during the study",
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 205,
+          "denominator": 350,
+          "percent": 59
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 169,
+          "denominator": 350,
+          "percent": 48
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.006,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-mrd",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-marrow",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Undetectable residual disease",
+      "endpointType": "biomarker",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 2, marrow assessment",
+        "text": "MRD negative during study — n (%) ¶ | 171/265 (65) | 220/278 (79) | <0.001"
+      },
+      "context": {
+        "location": "Table 2, response requirement",
+        "text": "¶ MRD denotes minimal residual disease and was measured by flow cytometry, in bone marrow samples taken from patients achieving a complete or a very good partial response."
+      },
+      "analysisSet": "evaluable",
+      "assessment": "Marrow flow cytometry after a complete or very good partial response",
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 220,
+          "denominator": 278,
+          "percent": 79
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 171,
+          "denominator": 265,
+          "percent": 65
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-mrd-pfs",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ifm2009-marrow",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, association with residual disease",
+        "text": "Progression-free survival was prolonged in MRD-negative versus MRD-positive patients (hazard ratio, 0.33; P<0.001) (Fig. S1A in the supplementary appendix). This benefit was similar in the two treatment groups (P=0.941 for interaction)."
+      },
+      "context": {
+        "location": "Methods, marrow collection",
+        "text": "Bone marrow samples were collected from all patients at enrollment for cytogenetic evaluation, and also after consolidation and maintenance from patients who achieved a complete or very good partial response, for minimal residual disease (MRD) measurement by 7-color flow cytometry (sensitivity level 10−4)19."
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "MRD negative",
+      "referenceGroup": "MRD positive",
+      "estimate": 0.33,
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-mrd-os",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ifm2009-marrow",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, association with residual disease",
+        "text": "Overall survival was prolonged in MRD-negative versus MRD-positive patients (hazard ratio, 0.37; P<0.001) (Fig. S1B in the supplementary appendix)."
+      },
+      "context": {
+        "location": "Methods, marrow collection",
+        "text": "Bone marrow samples were collected from all patients at enrollment for cytogenetic evaluation, and also after consolidation and maintenance from patients who achieved a complete or very good partial response, for minimal residual disease (MRD) measurement by 7-color flow cytometry (sensitivity level 10−4)19."
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "MRD negative",
+      "referenceGroup": "MRD positive",
+      "estimate": 0.37,
+      "analysisSet": "evaluable",
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-interaction",
+      "kind": "interaction-test",
+      "cohort": "p08-heme-ifm2009-marrow",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, residual disease by treatment",
+        "text": "Progression-free survival was prolonged in MRD-negative versus MRD-positive patients (hazard ratio, 0.33; P<0.001) (Fig. S1A in the supplementary appendix). This benefit was similar in the two treatment groups (P=0.941 for interaction)."
+      },
+      "context": {
+        "location": "Methods, marrow collection",
+        "text": "Bone marrow samples were collected from all patients at enrollment for cytogenetic evaluation, and also after consolidation and maintenance from patients who achieved a complete or very good partial response, for minimal residual disease (MRD) measurement by 7-color flow cytometry (sensitivity level 10−4)19."
+      },
+      "analysisSet": "evaluable",
+      "contrast": "MRD negative versus MRD positive",
+      "modifier": "Assigned treatment",
+      "strata": [
+        "RVD with upfront transplant",
+        "RVD without upfront transplant"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.941,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-subgroups",
+      "kind": "effect-modification-claim",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, baseline factors",
+        "text": "Age, sex, isotype of the monoclonal component, International Staging System disease stage, and cytogenetic profile did not significantly modify the progression-free survival benefit associated with transplantation (Fig. 2)."
+      },
+      "context": {
+        "location": "Methods, subgroup analyses",
+        "text": "Analyses of progression-free survival in specific subgroups were pre-specified in the statistical analysis plan and performed using Cox models with terms for treatment arm, subgroup, and the interaction between subgroup and treatment. The interaction terms were evaluated for statistical significance."
+      },
+      "analysisSet": "intention-to-treat",
+      "contrast": "Upfront transplant versus RVD alone",
+      "modifier": "Baseline patient and disease characteristics",
+      "strata": [
+        "Age",
+        "Sex",
+        "Monoclonal component isotype",
+        "International Staging System stage",
+        "Cytogenetic profile"
+      ],
+      "claim": "consistent",
+      "support": "statement-only",
+      "numbersIn": "Figure 2"
+    },
+    {
+      "id": "p08-heme-ifm2009-severe",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Any adverse event of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Any adverse event",
+        "text": "Any event | 292 (83.4) | 340 (97.1)"
+      },
+      "context": {
+        "location": "Table 3, caption and group sizes",
+        "text": "Grade 3 and 4 Adverse Events Occurring in at least 2% of Patients. RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 340,
+          "denominator": 350,
+          "percent": 97.1
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 292,
+          "denominator": 350,
+          "percent": 83.4
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-blood",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Blood and lymphatic system disorders of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Blood and lymphatic system disorders",
+        "text": "RVD group (N = 350) Transplant group (N = 350) Patients — n (%) Any event 292 (83.4) 340 (97.1) Blood and lymphatic system disorders 223 (63.7) 332 (94.9)"
+      },
+      "context": {
+        "location": "Results, adverse events",
+        "text": "Grade 3 or 4 adverse events that occurred more frequently in the transplant group versus the RVD group were: hematologic toxicity (95% vs. 64%, P<0.001), gastrointestinal disorders (28% vs. 7%, P<0.001), and infections (20% vs. 9%, P<0.001)."
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 332,
+          "denominator": 350,
+          "percent": 94.9
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 223,
+          "denominator": 350,
+          "percent": 63.7
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-neutropenia",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Neutropenia of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Neutropenia",
+        "text": "Neutropenia | 166 (47.4) | 322 (92.0)"
+      },
+      "context": {
+        "location": "Table 3, caption and group sizes",
+        "text": "Grade 3 and 4 Adverse Events Occurring in at least 2% of Patients. RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 322,
+          "denominator": 350,
+          "percent": 92
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 166,
+          "denominator": 350,
+          "percent": 47.4
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-febrile",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Febrile neutropenia of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Febrile neutropenia",
+        "text": "Febrile neutopenia | 12 (3.4) | 52 (14.9)"
+      },
+      "context": {
+        "location": "Table 3, caption and group sizes",
+        "text": "Grade 3 and 4 Adverse Events Occurring in at least 2% of Patients. RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 52,
+          "denominator": 350,
+          "percent": 14.9
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 12,
+          "denominator": 350,
+          "percent": 3.4
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-platelets",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Thrombocytopenia of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Thrombocytopenia",
+        "text": "Thrombocytopenia | 50 (14.3) | 291 (83.1)"
+      },
+      "context": {
+        "location": "Table 3, caption and group sizes",
+        "text": "Grade 3 and 4 Adverse Events Occurring in at least 2% of Patients. RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 291,
+          "denominator": 350,
+          "percent": 83.1
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 50,
+          "denominator": 350,
+          "percent": 14.3
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-gi",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Gastrointestinal disorders of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Gastrointestinal disorders",
+        "text": "RVD group (N = 350) Transplant group (N = 350) Patients — n (%) Any event 292 (83.4) 340 (97.1) Blood and lymphatic system disorders 223 (63.7) 332 (94.9) Neutropenia 166 (47.4) 322 (92.0) Febrile neutopenia 12 (3.4) 52 (14.9) Anemia 31 (8.9) 69 (19.7) Thrombocytopenia 50 (14.3) 291 (83.1) Gastrointestinal disorders 24 (6.9) 97 (27.7)"
+      },
+      "context": {
+        "location": "Results, adverse events",
+        "text": "Grade 3 or 4 adverse events that occurred more frequently in the transplant group versus the RVD group were: hematologic toxicity (95% vs. 64%, P<0.001), gastrointestinal disorders (28% vs. 7%, P<0.001), and infections (20% vs. 9%, P<0.001)."
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 97,
+          "denominator": 350,
+          "percent": 27.7
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 24,
+          "denominator": 350,
+          "percent": 6.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-infection",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Infections of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Infections",
+        "text": "RVD group (N = 350) Transplant group (N = 350) Patients — n (%) Any event 292 (83.4) 340 (97.1) Blood and lymphatic system disorders 223 (63.7) 332 (94.9) Neutropenia 166 (47.4) 322 (92.0) Febrile neutopenia 12 (3.4) 52 (14.9) Anemia 31 (8.9) 69 (19.7) Thrombocytopenia 50 (14.3) 291 (83.1) Gastrointestinal disorders 24 (6.9) 97 (27.7) Nausea and Vomiting 5 (1.4) 25 (7.1) Stomatitis 0 59 (16.9) Diarrhea 10 (2.9) 15 (4.3) Hepatobiliary disorders 14 (4.0) 16 (4.6) Cytolytic hepatitis 11 (3.1) 7 (2.0) General disorders 22 (6.3) 30 (8.6) Fatigue 7 (2.0) 6 (1.7) Pyrexia 1 (0.3) 13 (3.7) General physical health deterioration 7 (2.0) 2 (0.6) Infections 31 (8.9) 71 (20.3)"
+      },
+      "context": {
+        "location": "Results, adverse events",
+        "text": "Grade 3 or 4 adverse events that occurred more frequently in the transplant group versus the RVD group were: hematologic toxicity (95% vs. 64%, P<0.001), gastrointestinal disorders (28% vs. 7%, P<0.001), and infections (20% vs. 9%, P<0.001)."
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 71,
+          "denominator": 350,
+          "percent": 20.3
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 31,
+          "denominator": 350,
+          "percent": 8.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than"
+      }
+    },
+    {
+      "id": "p08-heme-ifm2009-sepsis",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Sepsis of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Sepsis",
+        "text": "Sepsis | 6 (1.7) | 18 (5.1)"
+      },
+      "context": {
+        "location": "Table 3, caption and group sizes",
+        "text": "Grade 3 and 4 Adverse Events Occurring in at least 2% of Patients. RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 18,
+          "denominator": 350,
+          "percent": 5.1
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 6,
+          "denominator": 350,
+          "percent": 1.7
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-neuropathy",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Peripheral neuropathy of grade 3 or 4",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Table 3, Peripheral neuropathy",
+        "text": "Peripheral neuropathy | 42 (12.0) | 45 (12.9)"
+      },
+      "context": {
+        "location": "Table 3, caption and group sizes",
+        "text": "Grade 3 and 4 Adverse Events Occurring in at least 2% of Patients. RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 45,
+          "denominator": 350,
+          "percent": 12.9
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 42,
+          "denominator": 350,
+          "percent": 12
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-stop",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ifm2009-itt",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Discontinuation due to adverse events",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, adverse events",
+        "text": "In the RVD group, 32 patients (9%) discontinued treatment because of adverse events. In the transplant group, 39 patients (11%) discontinued treatment because of adverse events, and four transplant-related deaths occurred."
+      },
+      "context": {
+        "location": "Table 3, safety denominators",
+        "text": "RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During study treatment",
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 39,
+          "denominator": 350,
+          "percent": 11
+        },
+        {
+          "group": "RVD without upfront transplant",
+          "numerator": 32,
+          "denominator": 350,
+          "percent": 9
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ifm2009-fatal",
+      "kind": "observed-proportion",
+      "cohort": "p08-heme-ifm2009-transplant",
+      "population": "Transplant-eligible patients aged up to 65 years with newly diagnosed symptomatic myeloma",
+      "endpoint": "Transplant-related deaths",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6201242/",
+        "location": "Results, adverse events",
+        "text": "In the transplant group, 39 patients (11%) discontinued treatment because of adverse events, and four transplant-related deaths occurred."
+      },
+      "context": {
+        "location": "Table 3, transplant arm",
+        "text": "RVD group (N = 350) Transplant group (N = 350)"
+      },
+      "analysisSet": "safety",
+      "assessment": "In the arm assigned to upfront transplantation",
+      "groups": [
+        {
+          "group": "RVD with upfront transplant",
+          "numerator": 4,
+          "denominator": 350
+        }
+      ]
+    }
+  ],
+  "36322844": [
+    {
+      "id": "p08-heme-ahod1331-efs",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, intention-to-treat analysis",
+        "text": "At a median follow-up of 42.1 months (range, 0.1 to 80.9), the 3-year event-free survival in the intention-to-treat analysis was 92.1% (95% CI, 88.4 to 94.7) in the brentuximab vedotin group and 82.5% (95% CI, 77.4 to 86.5) in the standard-care group (Fig. 1A), indicating that the risk of an event or death was 9.6 percentage points lower in the brentuximab vedotin group than in the standard-care group (P<0.001 by a two-sided log-rank test). The assumptions of a Cox proportional-hazards model were assessed and considered to be adequate. The hazard ratio for an event or death was 0.41 (95% CI, 0.25 to 0.67) in favor of therapy with brentuximab vedotin."
+      },
+      "context": {
+        "location": "Results, allocation",
+        "text": "A total of 298 patients were randomly assigned to receive the brentuximab vedotin–based regimen, and 289 to receive the standard regimen. The characteristics of the patients at baseline were balanced across the two treatment groups."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "endpointDefinition": "Progression, relapse, a second malignant neoplasm or death",
+      "followUp": {
+        "statistic": "median",
+        "value": 42.1,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "percent": 92.1,
+          "n": 298,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 88.4,
+            "upper": 94.7
+          }
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "percent": 82.5,
+          "n": 289,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 77.4,
+            "upper": 86.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-efs-hr",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, intention-to-treat analysis",
+        "text": "At a median follow-up of 42.1 months (range, 0.1 to 80.9), the 3-year event-free survival in the intention-to-treat analysis was 92.1% (95% CI, 88.4 to 94.7) in the brentuximab vedotin group and 82.5% (95% CI, 77.4 to 86.5) in the standard-care group (Fig. 1A), indicating that the risk of an event or death was 9.6 percentage points lower in the brentuximab vedotin group than in the standard-care group (P<0.001 by a two-sided log-rank test). The assumptions of a Cox proportional-hazards model were assessed and considered to be adequate. The hazard ratio for an event or death was 0.41 (95% CI, 0.25 to 0.67) in favor of therapy with brentuximab vedotin."
+      },
+      "context": {
+        "location": "Results, first events",
+        "text": "The independent data and safety monitoring committee recommended the release of the results after the occurrence of 74 events or deaths, because the pace of events made it unlikely that 77 events or deaths would be reached in a time period that would allow for the timely reporting of the results (Table S3)."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "endpointDefinition": "Progression, relapse, a second malignant neoplasm or death",
+      "followUp": {
+        "statistic": "median",
+        "value": 42.1,
+        "unit": "months"
+      },
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "test": "Log-rank",
+        "sidedness": "two-sided"
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Brentuximab vedotin plus chemotherapy",
+      "referenceGroup": "Standard chemotherapy with bleomycin",
+      "estimate": 0.41,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.25,
+        "upper": 0.67
+      },
+      "maturity": {
+        "eventsObserved": 74,
+        "eventsPlanned": 77,
+        "final": true
+      }
+    },
+    {
+      "id": "p08-heme-ahod1331-os",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, overall survival",
+        "text": "The cumulative incidence of relapse was lower in the brentuximab vedotin group (7.5%; 95% CI, 4.9 to 10.9) than in the standard-care group (17.1%; 95% CI, 12.9 to 21.8) (Fig. 1B). The 3-year overall survival was 99.3% (95% CI, 97.3 to 99.8) in the brentuximab vedotin group and 98.5% (95% CI, 96.0 to 99.4) in the standard-care group."
+      },
+      "context": {
+        "location": "Results, allocation",
+        "text": "A total of 298 patients were randomly assigned to receive the brentuximab vedotin–based regimen, and 289 to receive the standard regimen. The characteristics of the patients at baseline were balanced across the two treatment groups."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "exploratory",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "percent": 99.3,
+          "n": 298,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 97.3,
+            "upper": 99.8
+          }
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "percent": 98.5,
+          "n": 289,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 96,
+            "upper": 99.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-metabolic",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ahod1331-end",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Complete metabolic response",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, completion of chemotherapy",
+        "text": "Among 577 patients who could be evaluated in a prespecified analysis to examine interim response, the percentage of patients with slow-responding lesions according to the interim PET assessment was similar in the brentuximab vedotin group and the standard-care group (18.8% and 19.3%, respectively) (Table S2B). The percentage of patients with a complete metabolic response at the completion of chemotherapy was likewise similar in the brentuximab vedotin group and the standard-care group (89.7% and 86.7%, respectively)."
+      },
+      "analysis": "secondary",
+      "assessment": "After completion of chemotherapy",
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "percent": 89.7
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "percent": 86.7
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-slow-efs",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-ahod1331-slow",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, Slow response on interim PET",
+        "text": "Post hoc analysis indicated that patients who received the brentuximab vedotin–based regimen and had slow-responding lesions according to the interim PET assessment had a 3-year event-free survival of 90.7%, as compared with 68.3% among the patients who received the standard regimen and had slow-responding lesions according to the interim PET assessment (hazard ratio for event or death, 0.28; 95% CI, 0.10 to 0.76) (Fig. 3 and Fig. S2)."
+      },
+      "context": {
+        "location": "Methods, post hoc comparisons",
+        "text": "Descriptive statistics were used to tabulate the incidence of toxic effects, the incidence of interim response that was categorized as being positive on the interim PET assessment if any slow-responding lesion was present, the percentage of patients with a metabolic response at the end of therapy, and the receipt of involved-site radiation therapy to a large mediastinal mass or slow-responding lesion (as an as-treated analysis). Post hoc comparisons of event-free survival between the two treatment groups according to demographic and disease characteristics of interest and for prespecified interim and end-of-chemotherapy response categories were included."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Slow response on interim PET",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "percent": 90.7
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "percent": 68.3
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-slow-hr",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ahod1331-slow",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, Slow response on interim PET",
+        "text": "Post hoc analysis indicated that patients who received the brentuximab vedotin–based regimen and had slow-responding lesions according to the interim PET assessment had a 3-year event-free survival of 90.7%, as compared with 68.3% among the patients who received the standard regimen and had slow-responding lesions according to the interim PET assessment (hazard ratio for event or death, 0.28; 95% CI, 0.10 to 0.76) (Fig. 3 and Fig. S2)."
+      },
+      "context": {
+        "location": "Methods, post hoc comparisons",
+        "text": "Descriptive statistics were used to tabulate the incidence of toxic effects, the incidence of interim response that was categorized as being positive on the interim PET assessment if any slow-responding lesion was present, the percentage of patients with a metabolic response at the end of therapy, and the receipt of involved-site radiation therapy to a large mediastinal mass or slow-responding lesion (as an as-treated analysis). Post hoc comparisons of event-free survival between the two treatment groups according to demographic and disease characteristics of interest and for prespecified interim and end-of-chemotherapy response categories were included."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Slow response on interim PET",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Brentuximab vedotin plus chemotherapy",
+      "referenceGroup": "Standard chemotherapy with bleomycin",
+      "estimate": 0.28,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.1,
+        "upper": 0.76
+      }
+    },
+    {
+      "id": "p08-heme-ahod1331-rapid-efs",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-ahod1331-rapid",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, Rapid response on interim PET",
+        "text": "Among those with rapid-responding lesions, 3-year event-free survival was 92.3% in the brentuximab vedotin group and 85.7% in the standard-care group (hazard ratio, 0.48; 95% CI, 0.27 to 0.84)."
+      },
+      "context": {
+        "location": "Methods, post hoc comparisons",
+        "text": "Descriptive statistics were used to tabulate the incidence of toxic effects, the incidence of interim response that was categorized as being positive on the interim PET assessment if any slow-responding lesion was present, the percentage of patients with a metabolic response at the end of therapy, and the receipt of involved-site radiation therapy to a large mediastinal mass or slow-responding lesion (as an as-treated analysis). Post hoc comparisons of event-free survival between the two treatment groups according to demographic and disease characteristics of interest and for prespecified interim and end-of-chemotherapy response categories were included."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Rapid response on interim PET",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "percent": 92.3
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "percent": 85.7
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-rapid-hr",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ahod1331-rapid",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, Rapid response on interim PET",
+        "text": "Among those with rapid-responding lesions, 3-year event-free survival was 92.3% in the brentuximab vedotin group and 85.7% in the standard-care group (hazard ratio, 0.48; 95% CI, 0.27 to 0.84)."
+      },
+      "context": {
+        "location": "Methods, post hoc comparisons",
+        "text": "Descriptive statistics were used to tabulate the incidence of toxic effects, the incidence of interim response that was categorized as being positive on the interim PET assessment if any slow-responding lesion was present, the percentage of patients with a metabolic response at the end of therapy, and the receipt of involved-site radiation therapy to a large mediastinal mass or slow-responding lesion (as an as-treated analysis). Post hoc comparisons of event-free survival between the two treatment groups according to demographic and disease characteristics of interest and for prespecified interim and end-of-chemotherapy response categories were included."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Rapid response on interim PET",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Brentuximab vedotin plus chemotherapy",
+      "referenceGroup": "Standard chemotherapy with bleomycin",
+      "estimate": 0.48,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.27,
+        "upper": 0.84
+      }
+    },
+    {
+      "id": "p08-heme-ahod1331-mass-hr",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ahod1331-mass",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, Large mediastinal mass with rapid response on interim PET",
+        "text": "Although the percentage of patients with large mediastinal masses who had rapid-responding lesions according to the interim PET assessment was similar in the brentuximab vedotin group and the standard-care group (39.4% and 41.8%, respectively), the hazard of an event or death differed among patients who received the brentuximab vedotin–based regimen and among those who received standard care (hazard ratio, 0.34; 95% CI, 0.14 to 0.80)."
+      },
+      "context": {
+        "location": "Methods, post hoc comparisons",
+        "text": "Descriptive statistics were used to tabulate the incidence of toxic effects, the incidence of interim response that was categorized as being positive on the interim PET assessment if any slow-responding lesion was present, the percentage of patients with a metabolic response at the end of therapy, and the receipt of involved-site radiation therapy to a large mediastinal mass or slow-responding lesion (as an as-treated analysis). Post hoc comparisons of event-free survival between the two treatment groups according to demographic and disease characteristics of interest and for prespecified interim and end-of-chemotherapy response categories were included."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Large mediastinal mass with rapid response on interim PET",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Brentuximab vedotin plus chemotherapy",
+      "referenceGroup": "Standard chemotherapy with bleomycin",
+      "estimate": 0.34,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.14,
+        "upper": 0.8
+      }
+    },
+    {
+      "id": "p08-heme-ahod1331-incomplete-efs",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-ahod1331-incomplete",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, Incomplete metabolic response after chemotherapy",
+        "text": "Although the percentage of patients with an incomplete metabolic response did not differ between the two treatment groups, in a post hoc analysis, the 3-year event-free survival among these patients was 92.6% in the brentuximab vedotin group and 63.8% in the standard-care group (hazard ratio for event or death, 0.19; 95% CI, 0.04 to 0.85)."
+      },
+      "context": {
+        "location": "Methods, post hoc comparisons",
+        "text": "Descriptive statistics were used to tabulate the incidence of toxic effects, the incidence of interim response that was categorized as being positive on the interim PET assessment if any slow-responding lesion was present, the percentage of patients with a metabolic response at the end of therapy, and the receipt of involved-site radiation therapy to a large mediastinal mass or slow-responding lesion (as an as-treated analysis). Post hoc comparisons of event-free survival between the two treatment groups according to demographic and disease characteristics of interest and for prespecified interim and end-of-chemotherapy response categories were included."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Incomplete metabolic response after chemotherapy",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "percent": 92.6
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "percent": 63.8
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-incomplete-hr",
+      "kind": "relative-effect",
+      "cohort": "p08-heme-ahod1331-incomplete",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Event-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Results, Incomplete metabolic response after chemotherapy",
+        "text": "Although the percentage of patients with an incomplete metabolic response did not differ between the two treatment groups, in a post hoc analysis, the 3-year event-free survival among these patients was 92.6% in the brentuximab vedotin group and 63.8% in the standard-care group (hazard ratio for event or death, 0.19; 95% CI, 0.04 to 0.85)."
+      },
+      "context": {
+        "location": "Methods, post hoc comparisons",
+        "text": "Descriptive statistics were used to tabulate the incidence of toxic effects, the incidence of interim response that was categorized as being positive on the interim PET assessment if any slow-responding lesion was present, the percentage of patients with a metabolic response at the end of therapy, and the receipt of involved-site radiation therapy to a large mediastinal mass or slow-responding lesion (as an as-treated analysis). Post hoc comparisons of event-free survival between the two treatment groups according to demographic and disease characteristics of interest and for prespecified interim and end-of-chemotherapy response categories were included."
+      },
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Incomplete metabolic response after chemotherapy",
+        "basis": "observed-outcome",
+        "formedAt": "after-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      },
+      "measure": "hazard-ratio",
+      "timeOrigin": "randomization",
+      "group": "Brentuximab vedotin plus chemotherapy",
+      "referenceGroup": "Standard chemotherapy with bleomycin",
+      "estimate": 0.19,
+      "confidenceInterval": {
+        "levelPercent": 95,
+        "lower": 0.04,
+        "upper": 0.85
+      }
+    },
+    {
+      "id": "p08-heme-ahod1331-severe",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Any adverse event of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Table 2, Any adverse event",
+        "text": "Any adverse event of grade ≥3 | 219 (73.5) | 197 (68.2) | 416 (70.9)"
+      },
+      "context": {
+        "location": "Table 2, group sizes and grade threshold",
+        "text": "Event Brentuximab Vedotin+Chemotherapy N = 298) Standard Care (N = 289) Overall (N = 587) Any adverse event of grade ≥3 219 (73.5) 197 (68.2) 416 (70.9)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During trial treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "numerator": 219,
+          "denominator": 298,
+          "percent": 73.5
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "numerator": 197,
+          "denominator": 289,
+          "percent": 68.2
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-febrile",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Febrile neutropenia of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Table 2, Febrile neutropenia",
+        "text": "Febrile neutropenia | 92 (30.9) | 94 (32.5) | 186 (31.7)"
+      },
+      "context": {
+        "location": "Table 2, group sizes and grade threshold",
+        "text": "Event Brentuximab Vedotin+Chemotherapy N = 298) Standard Care (N = 289) Overall (N = 587) Any adverse event of grade ≥3 219 (73.5) 197 (68.2) 416 (70.9)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During trial treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "numerator": 92,
+          "denominator": 298,
+          "percent": 30.9
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "numerator": 94,
+          "denominator": 289,
+          "percent": 32.5
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-sepsis",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Sepsis of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Table 2, Sepsis",
+        "text": "Sepsis | 8 (2.7) | 12 (4.2) | 20 (3.4)"
+      },
+      "context": {
+        "location": "Table 2, group sizes and grade threshold",
+        "text": "Event Brentuximab Vedotin+Chemotherapy N = 298) Standard Care (N = 289) Overall (N = 587) Any adverse event of grade ≥3 219 (73.5) 197 (68.2) 416 (70.9)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During trial treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "numerator": 8,
+          "denominator": 298,
+          "percent": 2.7
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "numerator": 12,
+          "denominator": 289,
+          "percent": 4.2
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-oral",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Mucositis or oral adverse event of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Table 2, Mucositis or oral adverse event",
+        "text": "Mucositis or oral adverse event | 31 (10.4) | 21 (7.3) | 52 (8.9)"
+      },
+      "context": {
+        "location": "Table 2, group sizes and grade threshold",
+        "text": "Event Brentuximab Vedotin+Chemotherapy N = 298) Standard Care (N = 289) Overall (N = 587) Any adverse event of grade ≥3 219 (73.5) 197 (68.2) 416 (70.9)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During trial treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "numerator": 31,
+          "denominator": 298,
+          "percent": 10.4
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "numerator": 21,
+          "denominator": 289,
+          "percent": 7.3
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-ahod1331-neuropathy",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-ahod1331-itt",
+      "population": "Eligible children and young adults with newly diagnosed high-risk classical Hodgkin lymphoma",
+      "endpoint": "Peripheral neuropathy of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9945772/",
+        "location": "Table 2, Peripheral neuropathy",
+        "text": "Any peripheral neuropathy† Grade ≥2 56 (18.8) 56 (19.4) 112 (19.1) Grade ≥3 20 (6.7) 16 (5.5) 36 (6.1)"
+      },
+      "context": {
+        "location": "Table 2, group sizes and grade threshold",
+        "text": "Event Brentuximab Vedotin+Chemotherapy N = 298) Standard Care (N = 289) Overall (N = 587) Any adverse event of grade ≥3 219 (73.5) 197 (68.2) 416 (70.9)"
+      },
+      "analysisSet": "safety",
+      "assessment": "During trial treatment",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brentuximab vedotin plus chemotherapy",
+          "numerator": 20,
+          "denominator": 298,
+          "percent": 6.7
+        },
+        {
+          "group": "Standard chemotherapy with bleomycin",
+          "numerator": 16,
+          "denominator": 289,
+          "percent": 5.5
+        }
+      ]
+    }
+  ],
+  "39651791": [
+    {
+      "id": "p08-heme-aall1731-dfs",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-aall1731-itt",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Results, first interim efficacy analysis",
+        "text": "81/194 (41.8%) anticipated events occurred (data cutoff June 30, 2024). At this time, 1,440 eligible and evaluable patients had been randomized (63% planned accrual). Median follow up was 2.5 years (IQR=1.6–3.2). The 3-year post-randomization disease-free survival (± standard error) was 96.0±1.2% for patients randomized to blinatumomab arms vs 87.9±2.1% for those randomized to control arms (Figure 2). Adding blinatumomab significantly improved disease-free survival [RMST difference 72 days, 95% CI 36–108 days, 1-sided stratified log-rank p=0.00004], exceeding pre-specified stopping criteria of p<0.0044."
+      },
+      "context": {
+        "location": "Results, randomised groups",
+        "text": "Cumulatively, 1,440 SR-Avg/SR-High patients were randomized and included in the intent-to-treat efficacy analysis (Figure 1). Of randomized patients, 835 were SR-Avg (Arm A=418, Arm B=417) and 605 SR-High (Arm C=304, Arm D=301). The small subset of randomized patients not receiving any post-randomization protocol therapy are included in efficacy analyses, but not toxicity analyses."
+      },
+      "analysisSet": "intention-to-treat",
+      "analysis": "primary",
+      "endpointDefinition": "Time from randomisation to relapse, a second cancer or death",
+      "maturity": {
+        "final": false,
+        "eventsObserved": 81,
+        "eventsPlanned": 194
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 2.5,
+        "unit": "years",
+        "spread": {
+          "type": "iqr",
+          "lower": 1.6,
+          "upper": 3.2
+        }
+      },
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "percent": 96
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 87.9
+        }
+      ],
+      "nAnalysed": 1440,
+      "hypothesisTest": {
+        "pValue": 0.00004,
+        "relation": "equal",
+        "test": "Stratified log-rank",
+        "sidedness": "one-sided",
+        "prespecifiedAlpha": 0.0044
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-os",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-aall1731-itt",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Results, first interim efficacy analysis",
+        "text": "Three-year post-randomization overall survival estimates with and without blinatumomab were 98.4±0.9% vs 97.1±1.1%, respectively."
+      },
+      "context": {
+        "location": "Results, randomised groups",
+        "text": "Cumulatively, 1,440 SR-Avg/SR-High patients were randomized and included in the intent-to-treat efficacy analysis (Figure 1). Of randomized patients, 835 were SR-Avg (Arm A=418, Arm B=417) and 605 SR-High (Arm C=304, Arm D=301). The small subset of randomized patients not receiving any post-randomization protocol therapy are included in efficacy analyses, but not toxicity analyses."
+      },
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "percent": 98.4
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 97.1
+        }
+      ],
+      "analysis": "exploratory",
+      "maturity": {
+        "final": false
+      },
+      "nAnalysed": 1440
+    },
+    {
+      "id": "p08-heme-aall1731-avg-dfs",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-aall1731-avg",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Results, average relapse risk",
+        "text": "Among SR-Avg patients, 3-year disease-free survival for Arm B (blinatumomab) was 97.5±1.3% vs 90.2±2.3% for Arm A (control) (RMST difference 67 days, 95% CI 24–110 days). The 3-year overall survival was 100% for SR-Avg Arm B and 98.4±1.0% for Arm A. For Arm B the 3-year cumulative incidence of relapse was 2.5±0.9% versus 9.8±2.0% for Arm A. No deaths in remission were observed among SR-Avg patients."
+      },
+      "context": {
+        "location": "Results, randomised groups",
+        "text": "Cumulatively, 1,440 SR-Avg/SR-High patients were randomized and included in the intent-to-treat efficacy analysis (Figure 1). Of randomized patients, 835 were SR-Avg (Arm A=418, Arm B=417) and 605 SR-High (Arm C=304, Arm D=301). The small subset of randomized patients not receiving any post-randomization protocol therapy are included in efficacy analyses, but not toxicity analyses."
+      },
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "percent": 97.5,
+          "n": 417
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 90.2,
+          "n": 418
+        }
+      ],
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Standard risk with average relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-avg-os",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-aall1731-avg",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Results, average relapse risk",
+        "text": "Among SR-Avg patients, 3-year disease-free survival for Arm B (blinatumomab) was 97.5±1.3% vs 90.2±2.3% for Arm A (control) (RMST difference 67 days, 95% CI 24–110 days). The 3-year overall survival was 100% for SR-Avg Arm B and 98.4±1.0% for Arm A. For Arm B the 3-year cumulative incidence of relapse was 2.5±0.9% versus 9.8±2.0% for Arm A. No deaths in remission were observed among SR-Avg patients."
+      },
+      "context": {
+        "location": "Results, randomised groups",
+        "text": "Cumulatively, 1,440 SR-Avg/SR-High patients were randomized and included in the intent-to-treat efficacy analysis (Figure 1). Of randomized patients, 835 were SR-Avg (Arm A=418, Arm B=417) and 605 SR-High (Arm C=304, Arm D=301). The small subset of randomized patients not receiving any post-randomization protocol therapy are included in efficacy analyses, but not toxicity analyses."
+      },
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "percent": 100,
+          "n": 417
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 98.4,
+          "n": 418
+        }
+      ],
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Standard risk with average relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-avg-seizure",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-avg-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Seizure of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, average relapse risk",
+        "text": "Seizure | 7 (1.9%) | 4 (1.1%) | 0.55 | 7 (2.5%) | 10 (3.7%) | 0.47"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with average relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 4,
+          "denominator": 351,
+          "percent": 1.1
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 7,
+          "denominator": 376,
+          "percent": 1.9
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.55,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-avg-febrile",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-avg-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Febrile neutropenia of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, average relapse risk",
+        "text": "Febrile neutropenia | 149 (39.6%) | 165 (47.0%) | 0.05 | 140 (50.5%) | 156 (57.1%) | 0.12"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with average relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 165,
+          "denominator": 351,
+          "percent": 47
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 149,
+          "denominator": 376,
+          "percent": 39.6
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.05,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-avg-infection",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-avg-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Sepsis or catheter-related infection of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, average relapse risk",
+        "text": "Sepsis and catheter related infection# | 19 (5.1%) | 52 (14.8%) | <0.001 | 47 (17.0%) | 57 (20.9%) | 0.28"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with average relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 52,
+          "denominator": 351,
+          "percent": 14.8
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 19,
+          "denominator": 376,
+          "percent": 5.1
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.001,
+        "relation": "less-than",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-avg-allergy",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-avg-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Allergic reaction of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, average relapse risk",
+        "text": "Allergic reaction | 27 (7.2%) | 10 (2.8%) | 0.01 | 15 (5.4%) | 11 (4.0%) | 0.55"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with average relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 10,
+          "denominator": 351,
+          "percent": 2.8
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 27,
+          "denominator": 376,
+          "percent": 7.2
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.01,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-avg-crs",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-avg-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Cytokine release syndrome of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, average relapse risk",
+        "text": "CRS | 0 (0.0%) | 1 (0.3%) | 0.48 | 0 (0.0%) | 1 (0.4%) | 0.50"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with average relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 351,
+          "percent": 0.3
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 0,
+          "denominator": 376,
+          "percent": 0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.48,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-high-dfs",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-aall1731-high",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Disease-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Results, higher relapse risk",
+        "text": "For SR-High patients, 3-year disease-free survival was 94.1±2.5% for Arm D (blinatumomab) vs 84.8±3.8% for Arm C (control) (RMST difference 79 days, 95% CI 17–140 days). 3-year overall survival was 96.1±2.0% for Arm D versus 95.3±2.2% on Arm C. The 3-year cumulative incidence of relapse was 4.3±1.4% on Arm D compared to 14.4±2.7% on Arm C. Among randomized SR-High patients, there were 5 deaths in remission, 2 on Arm C and 3 on Arm D."
+      },
+      "context": {
+        "location": "Results, randomised groups",
+        "text": "Cumulatively, 1,440 SR-Avg/SR-High patients were randomized and included in the intent-to-treat efficacy analysis (Figure 1). Of randomized patients, 835 were SR-Avg (Arm A=418, Arm B=417) and 605 SR-High (Arm C=304, Arm D=301). The small subset of randomized patients not receiving any post-randomization protocol therapy are included in efficacy analyses, but not toxicity analyses."
+      },
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "percent": 94.1,
+          "n": 301
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 84.8,
+          "n": 304
+        }
+      ],
+      "analysis": "post-hoc",
+      "subgroup": {
+        "definition": "Standard risk with higher relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-high-os",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-aall1731-high",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Results, higher relapse risk",
+        "text": "For SR-High patients, 3-year disease-free survival was 94.1±2.5% for Arm D (blinatumomab) vs 84.8±3.8% for Arm C (control) (RMST difference 79 days, 95% CI 17–140 days). 3-year overall survival was 96.1±2.0% for Arm D versus 95.3±2.2% on Arm C. The 3-year cumulative incidence of relapse was 4.3±1.4% on Arm D compared to 14.4±2.7% on Arm C. Among randomized SR-High patients, there were 5 deaths in remission, 2 on Arm C and 3 on Arm D."
+      },
+      "context": {
+        "location": "Results, randomised groups",
+        "text": "Cumulatively, 1,440 SR-Avg/SR-High patients were randomized and included in the intent-to-treat efficacy analysis (Figure 1). Of randomized patients, 835 were SR-Avg (Arm A=418, Arm B=417) and 605 SR-High (Arm C=304, Arm D=301). The small subset of randomized patients not receiving any post-randomization protocol therapy are included in efficacy analyses, but not toxicity analyses."
+      },
+      "analysisSet": "intention-to-treat",
+      "timeOrigin": "randomization",
+      "landmark": {
+        "value": 3,
+        "unit": "years"
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "percent": 96.1,
+          "n": 301
+        },
+        {
+          "group": "Chemotherapy alone",
+          "percent": 95.3,
+          "n": 304
+        }
+      ],
+      "analysis": "exploratory",
+      "subgroup": {
+        "definition": "Standard risk with higher relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-high-seizure",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-high-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Seizure of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, higher relapse risk",
+        "text": "Seizure | 7 (1.9%) | 4 (1.1%) | 0.55 | 7 (2.5%) | 10 (3.7%) | 0.47"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with higher relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 10,
+          "denominator": 273,
+          "percent": 3.7
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 7,
+          "denominator": 277,
+          "percent": 2.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.47,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-high-febrile",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-high-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Febrile neutropenia of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, higher relapse risk",
+        "text": "Febrile neutropenia | 149 (39.6%) | 165 (47.0%) | 0.05 | 140 (50.5%) | 156 (57.1%) | 0.12"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with higher relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 156,
+          "denominator": 273,
+          "percent": 57.1
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 140,
+          "denominator": 277,
+          "percent": 50.5
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.12,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-high-infection",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-high-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Sepsis or catheter-related infection of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, higher relapse risk",
+        "text": "Sepsis and catheter related infection# | 19 (5.1%) | 52 (14.8%) | <0.001 | 47 (17.0%) | 57 (20.9%) | 0.28"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with higher relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 57,
+          "denominator": 273,
+          "percent": 20.9
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 47,
+          "denominator": 277,
+          "percent": 17
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.28,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-high-allergy",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-high-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Allergic reaction of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, higher relapse risk",
+        "text": "Allergic reaction | 27 (7.2%) | 10 (2.8%) | 0.01 | 15 (5.4%) | 11 (4.0%) | 0.55"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with higher relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 11,
+          "denominator": 273,
+          "percent": 4
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 15,
+          "denominator": 277,
+          "percent": 5.4
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.55,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    },
+    {
+      "id": "p08-heme-aall1731-high-crs",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-aall1731-high-safety",
+      "population": "Randomised children with standard-risk B-cell ALL and average or higher relapse risk",
+      "endpoint": "Cytokine release syndrome of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "assigned-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11864901/",
+        "location": "Table 2, higher relapse risk",
+        "text": "CRS | 0 (0.0%) | 1 (0.3%) | 0.48 | 0 (0.0%) | 1 (0.4%) | 0.50"
+      },
+      "context": {
+        "location": "Table 2, caption and arm order",
+        "text": "Proportion of patients with select Grade 3 or greater toxicities by randomized arm SR-Average SR-High Chemotherapy only (N=376) Blinatumomab and Chemotherapy (N=351) p-value Chemotherapy only (N=277) Blinatumomab and Chemotherapy (N=273) p-value"
+      },
+      "analysisSet": "safety",
+      "subgroup": {
+        "definition": "Standard risk with higher relapse risk",
+        "basis": "measured-characteristic",
+        "formedAt": "before-randomization"
+      },
+      "assessment": "Reported after consolidation during protocol therapy",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Blinatumomab plus chemotherapy",
+          "numerator": 1,
+          "denominator": 273,
+          "percent": 0.4
+        },
+        {
+          "group": "Chemotherapy alone",
+          "numerator": 0,
+          "denominator": 277,
+          "percent": 0
+        }
+      ],
+      "hypothesisTest": {
+        "pValue": 0.5,
+        "relation": "equal",
+        "sidedness": "two-sided",
+        "test": "Fisher’s exact test"
+      },
+      "multiplicity": {
+        "adjusted": false
+      }
+    }
+  ],
+  "42036693": [
+    {
+      "id": "p08-heme-zuma2-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, investigator assessment",
+        "text": "Median investigator-assessed PFS was 25.3 months (95% CI, 12.7–46.6; N = 68) in Cohort 1 and 29.5 months (95% CI, 3.3-NE; N = 14) in Cohort 2 (Fig. 1C)."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "median": 25.3,
+          "n": 68,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 12.7,
+            "upper": 46.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-pfs-rate",
+      "kind": "landmark-rate",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, investigator assessment",
+        "text": "The 54-month PFS rate was 32% (95% CI, 20.0–44.2.0.2) for Cohort 1 and 46% (95% CI, 17.3–70.5) for Cohort 2."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 54,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 32,
+          "n": 68
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-os",
+      "kind": "landmark-rate",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, the median OS was 46.5 months (95% CI, 24.9–60.2; Fig. 1D) and the 60-month OS rate was 38% (95% CI, 26.7–50.1)."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "secondary",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 38,
+          "n": 68,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 26.7,
+            "upper": 50.1
+          }
+        }
+      ],
+      "sourceConflict": {
+        "location": "Abstract, median overall survival",
+        "text": "Median OS was 46.5 months (95% CI, 24.5–60.2; N = 68)",
+        "note": "The abstract and body give different lower confidence limits for the median. This record uses the separate landmark estimate from the body."
+      }
+    },
+    {
+      "id": "p08-heme-zuma2-os-response",
+      "kind": "median-time-to-event",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "observed-outcome",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, independent review of response",
+        "text": "Median OS was 60.2 months (n = 46; 95% CI, 42.8-NE) in patients with CR, 16.3 months (95% CI, 3.8–46.6) in patients with PR (n = 16), and 8.5 months (95% CI, 2.3-NE) in patients with no response (n = 6; IRRC-assessed; Figure S5A)."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "analysisSet": "as-treated",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Complete response",
+          "median": 60.2,
+          "n": 46,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 42.8,
+            "upper": "not-estimable"
+          }
+        },
+        {
+          "group": "Partial response",
+          "median": 16.3,
+          "n": 16,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.8,
+            "upper": 46.6
+          }
+        },
+        {
+          "group": "No response",
+          "median": 8.5,
+          "n": 6,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 2.3,
+            "upper": "not-estimable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-os-len",
+      "kind": "landmark-rate",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, prior therapy",
+        "text": "In Cohort 1, OS rates at 60 months in key subgroups defined by ECOG performance status, morphologic subtype, Ki-67 expression, s-MIPI risk category, prior stem cell transplantation status, and tumor burden were generally within 10%−15% of that observed in the overall population (Fig. 2). Notable numerical differences were observed by prior lenalidomide status (yes, 16%; no, 47%), prior bendamustine status (yes, 28%; no, 48%), prior SCT status (yes, 52%, no, 29%), and prior bridging therapy status (yes, 20%; no, 49%, respectively; Fig. 2). This subgroup analysis was descriptive in nature, and no formal statistical testing was performed."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Prior lenalidomide",
+          "percent": 16
+        },
+        {
+          "group": "No prior lenalidomide",
+          "percent": 47
+        }
+      ],
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p08-heme-zuma2-os-benda",
+      "kind": "landmark-rate",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, prior therapy",
+        "text": "In Cohort 1, OS rates at 60 months in key subgroups defined by ECOG performance status, morphologic subtype, Ki-67 expression, s-MIPI risk category, prior stem cell transplantation status, and tumor burden were generally within 10%−15% of that observed in the overall population (Fig. 2). Notable numerical differences were observed by prior lenalidomide status (yes, 16%; no, 47%), prior bendamustine status (yes, 28%; no, 48%), prior SCT status (yes, 52%, no, 29%), and prior bridging therapy status (yes, 20%; no, 49%, respectively; Fig. 2). This subgroup analysis was descriptive in nature, and no formal statistical testing was performed."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Prior bendamustine",
+          "percent": 28
+        },
+        {
+          "group": "No prior bendamustine",
+          "percent": 48
+        }
+      ],
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p08-heme-zuma2-os-sct",
+      "kind": "landmark-rate",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, prior therapy",
+        "text": "In Cohort 1, OS rates at 60 months in key subgroups defined by ECOG performance status, morphologic subtype, Ki-67 expression, s-MIPI risk category, prior stem cell transplantation status, and tumor burden were generally within 10%−15% of that observed in the overall population (Fig. 2). Notable numerical differences were observed by prior lenalidomide status (yes, 16%; no, 47%), prior bendamustine status (yes, 28%; no, 48%), prior SCT status (yes, 52%, no, 29%), and prior bridging therapy status (yes, 20%; no, 49%, respectively; Fig. 2). This subgroup analysis was descriptive in nature, and no formal statistical testing was performed."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Prior stem cell transplant",
+          "percent": 52
+        },
+        {
+          "group": "No prior stem cell transplant",
+          "percent": 29
+        }
+      ],
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p08-heme-zuma2-os-bridge",
+      "kind": "landmark-rate",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "received-treatment",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, prior therapy",
+        "text": "In Cohort 1, OS rates at 60 months in key subgroups defined by ECOG performance status, morphologic subtype, Ki-67 expression, s-MIPI risk category, prior stem cell transplantation status, and tumor burden were generally within 10%−15% of that observed in the overall population (Fig. 2). Notable numerical differences were observed by prior lenalidomide status (yes, 16%; no, 47%), prior bendamustine status (yes, 28%; no, 48%), prior SCT status (yes, 52%, no, 29%), and prior bridging therapy status (yes, 20%; no, 49%, respectively; Fig. 2). This subgroup analysis was descriptive in nature, and no formal statistical testing was performed."
+      },
+      "context": {
+        "location": "Results, pivotal group",
+        "text": "In Cohort 1, 14 patients were enrolled to receive axi-cel from November 24, 2015, to October 19, 2016, with 10 patients treated; 74 patients were enrolled to receive brexu-cel from October 24, 2016, to April 16, 2019, with 68 patients treated (Figure S1 ). As of October 5, 2023, the median follow-up in axi-cel–treated patients was 85.5 months (range, 79.4–93.7) with 5 patients (50%) alive at data cutoff (Figure S2). As of April 1, 2024, the median follow-up in brexu-cel–treated patients was 67.8 months (range, 58.2–88.6) with 24 patients (35%) alive (2 withdrew consent and 1 was lost to follow-up) and 44 patients (65%) who had died by data cutoff (Figure S3)."
+      },
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Prior bridging therapy",
+          "percent": 20
+        },
+        {
+          "group": "No prior bridging therapy",
+          "percent": 49
+        }
+      ],
+      "analysisSet": "as-treated"
+    },
+    {
+      "id": "p08-heme-zuma2-product",
+      "kind": "comparison-test",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, product characteristics",
+        "text": "A post hoc exploratory analysis of correlations between product characteristics and PFS found that a higher percentage (> median) of naive/juvenile cells (CD3 + T cells expressing CCR7 and CD45RA) in the product prior to infusion trended toward an association with improved PFS in Cohort 1. However, this difference was not statistically significant (P=.096; Figure S6)."
+      },
+      "analysis": "post-hoc",
+      "groups": [
+        "Above median proportion of naive or juvenile cells",
+        "Remaining products"
+      ],
+      "hypothesisTest": {
+        "pValue": 0.096,
+        "relation": "equal"
+      }
+    },
+    {
+      "id": "p08-heme-zuma2-low-orr",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Objective response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 2, independent review in cohort 2",
+        "text": "Objective response | 13 (93) | 12 (86)"
+      },
+      "context": {
+        "location": "Results, response in cohort 2",
+        "text": "The primary analysis of Cohort 1 efficacy was previously reported. [2] The ORR in Cohort 2 was 93% (95% CI, 66.1–99.8, as assessed by IRRC; N = 14; data cutoff date, July 24, 2019) with a CR in 64% (95% CI, 35.1–87.2) of patients and a PR in 29% (95% CI, 8.4–58.1) of patients (Table 2). No patients had SD or PD, and 1 patient was not assessed at the time of the analysis. There was a high concordance with investigator-assessed BOR rates (Table 2)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "assessment": "Best response by independent review",
+      "groups": [
+        {
+          "group": "Lower-dose brexu-cel",
+          "numerator": 13,
+          "denominator": 14,
+          "percent": 93,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 66.1,
+            "upper": 99.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-cr",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Complete response",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 2, independent review in cohort 2",
+        "text": "Complete response | 9 (64) | 8 (57)"
+      },
+      "context": {
+        "location": "Results, response in cohort 2",
+        "text": "The primary analysis of Cohort 1 efficacy was previously reported. [2] The ORR in Cohort 2 was 93% (95% CI, 66.1–99.8, as assessed by IRRC; N = 14; data cutoff date, July 24, 2019) with a CR in 64% (95% CI, 35.1–87.2) of patients and a PR in 29% (95% CI, 8.4–58.1) of patients (Table 2). No patients had SD or PD, and 1 patient was not assessed at the time of the analysis. There was a high concordance with investigator-assessed BOR rates (Table 2)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "assessment": "Best response by independent review",
+      "groups": [
+        {
+          "group": "Lower-dose brexu-cel",
+          "numerator": 9,
+          "denominator": 14,
+          "percent": 64,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 35.1,
+            "upper": 87.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-pfs",
+      "kind": "median-time-to-event",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, investigator assessment",
+        "text": "Median investigator-assessed PFS was 25.3 months (95% CI, 12.7–46.6; N = 68) in Cohort 1 and 29.5 months (95% CI, 3.3-NE; N = 14) in Cohort 2 (Fig. 1C)."
+      },
+      "context": {
+        "location": "Results, lower dose",
+        "text": "In Cohort 2, 17 patients were enrolled from January 2, 2018, to May 15, 2018; 14 patients were treated, with a median follow-up of 72.3 months (range 70.1–74.3) at time of the 5-year analysis data cutoff date, April 1, 2024. Of the 14 patients treated in Cohort 2, 8 patients (57%) were still alive (2 withdrew consent and 1 was lost to follow-up) and 6 patients (43%) had died as of the 5-year data cutoff date (Figure S4)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "median": 29.5,
+          "n": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 3.3,
+            "upper": "not-estimable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-pfs-rate",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Progression-free survival",
+      "endpointType": "surrogate",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, investigator assessment",
+        "text": "The 54-month PFS rate was 32% (95% CI, 20.0–44.2.0.2) for Cohort 1 and 46% (95% CI, 17.3–70.5) for Cohort 2."
+      },
+      "context": {
+        "location": "Results, lower dose",
+        "text": "In Cohort 2, 17 patients were enrolled from January 2, 2018, to May 15, 2018; 14 patients were treated, with a median follow-up of 72.3 months (range 70.1–74.3) at time of the 5-year analysis data cutoff date, April 1, 2024. Of the 14 patients treated in Cohort 2, 8 patients (57%) were still alive (2 withdrew consent and 1 was lost to follow-up) and 6 patients (43%) had died as of the 5-year data cutoff date (Figure S4)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 54,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 46,
+          "n": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 17.3,
+            "upper": 70.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-os",
+      "kind": "median-time-to-event",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, cohort 2",
+        "text": "In Cohort 2, median OS was not reached (NR; 95% CI, 9.4-NE; N = 14) and the 60-month OS rate was 54% (95% CI, 23.8–76.2; Fig. 1D)."
+      },
+      "context": {
+        "location": "Results, lower dose",
+        "text": "In Cohort 2, 17 patients were enrolled from January 2, 2018, to May 15, 2018; 14 patients were treated, with a median follow-up of 72.3 months (range 70.1–74.3) at time of the 5-year analysis data cutoff date, April 1, 2024. Of the 14 patients treated in Cohort 2, 8 patients (57%) were still alive (2 withdrew consent and 1 was lost to follow-up) and 6 patients (43%) had died as of the 5-year data cutoff date (Figure S4)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "unit": "months",
+      "estimator": "kaplan-meier",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "median": "not-reached",
+          "n": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 9.4,
+            "upper": "not-estimable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-os-rate",
+      "kind": "landmark-rate",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Results, cohort 2",
+        "text": "In Cohort 2, median OS was not reached (NR; 95% CI, 9.4-NE; N = 14) and the 60-month OS rate was 54% (95% CI, 23.8–76.2; Fig. 1D)."
+      },
+      "context": {
+        "location": "Results, lower dose",
+        "text": "In Cohort 2, 17 patients were enrolled from January 2, 2018, to May 15, 2018; 14 patients were treated, with a median follow-up of 72.3 months (range 70.1–74.3) at time of the 5-year analysis data cutoff date, April 1, 2024. Of the 14 patients treated in Cohort 2, 8 patients (57%) were still alive (2 withdrew consent and 1 was lost to follow-up) and 6 patients (43%) had died as of the 5-year data cutoff date (Figure S4)."
+      },
+      "analysisSet": "as-treated",
+      "analysis": "exploratory",
+      "timeOrigin": "not-stated",
+      "landmark": {
+        "value": 60,
+        "unit": "months"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 54,
+          "n": 14,
+          "confidenceInterval": {
+            "levelPercent": 95,
+            "lower": 23.8,
+            "upper": 76.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-severe",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Treatment-emergent adverse events of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Pivotal brexu-cel",
+        "text": "Any TEAE, n (%) Worst Grade ≥ 3, n (%) | 10 (100) 10 (100) | 68 (100) 67 (99) | 14 (100) 13 (93)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Pivotal brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Pivotal brexu-cel",
+          "numerator": 67,
+          "denominator": 68,
+          "percent": 99
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-serious",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Pivotal brexu-cel",
+        "text": "Any SAE, n (%) CAR T cell-related SAE, n (%) | 9 (90) 7 (70) | 49 (72) 37 (54) | 9 (64) 7 (50)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Pivotal brexu-cel",
+      "groups": [
+        {
+          "group": "Pivotal brexu-cel",
+          "numerator": 49,
+          "denominator": 68,
+          "percent": 72
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-crs",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Cytokine release syndrome of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Pivotal brexu-cel",
+        "text": "Any CRSb, n (%) Worst Grade ≥ 3, n (%) | 10 (100) 2 (20) | 62 (91) 10 (15) | 13 (93) 2 (14)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Pivotal brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Pivotal brexu-cel",
+          "numerator": 10,
+          "denominator": 68,
+          "percent": 15
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-neuro",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Neurologic events of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Pivotal brexu-cel",
+        "text": "Any neurological eventsc, n (%) Worst Grade ≥ 3, n (%) | 8 (80) 5 (50) | 43 (63) 21 (31) | 13 (93) 6 (43)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Pivotal brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Pivotal brexu-cel",
+          "numerator": 21,
+          "denominator": 68,
+          "percent": 31
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-infection",
+      "kind": "reported-percentage",
+      "cohort": "iml-zuma2-treated",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, pivotal brexu-cel group",
+      "endpoint": "Infection of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Pivotal brexu-cel",
+        "text": "Any infectiond, n (%) Worst Grade ≥ 3, n (%) | 4 (40) 2 (20) | 37 (54) 26 (38) | 7 (50) 3 (21)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Pivotal brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Pivotal brexu-cel",
+          "numerator": 26,
+          "denominator": 68,
+          "percent": 38
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-severe",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Treatment-emergent adverse events of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Lower-dose brexu-cel",
+        "text": "Any TEAE, n (%) Worst Grade ≥ 3, n (%) | 10 (100) 10 (100) | 68 (100) 67 (99) | 14 (100) 13 (93)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Lower-dose brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lower-dose brexu-cel",
+          "numerator": 13,
+          "denominator": 14,
+          "percent": 93
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-serious",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Lower-dose brexu-cel",
+        "text": "Any SAE, n (%) CAR T cell-related SAE, n (%) | 9 (90) 7 (70) | 49 (72) 37 (54) | 9 (64) 7 (50)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Lower-dose brexu-cel",
+      "groups": [
+        {
+          "group": "Lower-dose brexu-cel",
+          "numerator": 9,
+          "denominator": 14,
+          "percent": 64
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-crs",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Cytokine release syndrome of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Lower-dose brexu-cel",
+        "text": "Any CRSb, n (%) Worst Grade ≥ 3, n (%) | 10 (100) 2 (20) | 62 (91) 10 (15) | 13 (93) 2 (14)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Lower-dose brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lower-dose brexu-cel",
+          "numerator": 2,
+          "denominator": 14,
+          "percent": 14
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-neuro",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Neurologic events of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Lower-dose brexu-cel",
+        "text": "Any neurological eventsc, n (%) Worst Grade ≥ 3, n (%) | 8 (80) 5 (50) | 43 (63) 21 (31) | 13 (93) 6 (43)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Lower-dose brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lower-dose brexu-cel",
+          "numerator": 6,
+          "denominator": 14,
+          "percent": 43
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-low-infection",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-low",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, lower-dose brexu-cel group",
+      "endpoint": "Infection of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Lower-dose brexu-cel",
+        "text": "Any infectiond, n (%) Worst Grade ≥ 3, n (%) | 4 (40) 2 (20) | 37 (54) 26 (38) | 7 (50) 3 (21)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Lower-dose brexu-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Lower-dose brexu-cel",
+          "numerator": 3,
+          "denominator": 14,
+          "percent": 21
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-axi-severe",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-axi",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, axi-cel group",
+      "endpoint": "Treatment-emergent adverse events of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Axi-cel",
+        "text": "Any TEAE, n (%) Worst Grade ≥ 3, n (%) | 10 (100) 10 (100) | 68 (100) 67 (99) | 14 (100) 13 (93)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Axi-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Axi-cel",
+          "numerator": 10,
+          "denominator": 10,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-axi-serious",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-axi",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, axi-cel group",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Axi-cel",
+        "text": "Any SAE, n (%) CAR T cell-related SAE, n (%) | 9 (90) 7 (70) | 49 (72) 37 (54) | 9 (64) 7 (50)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Axi-cel",
+      "groups": [
+        {
+          "group": "Axi-cel",
+          "numerator": 9,
+          "denominator": 10,
+          "percent": 90
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-axi-crs",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-axi",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, axi-cel group",
+      "endpoint": "Cytokine release syndrome of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Axi-cel",
+        "text": "Any CRSb, n (%) Worst Grade ≥ 3, n (%) | 10 (100) 2 (20) | 62 (91) 10 (15) | 13 (93) 2 (14)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Axi-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Axi-cel",
+          "numerator": 2,
+          "denominator": 10,
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-axi-neuro",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-axi",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, axi-cel group",
+      "endpoint": "Neurologic events of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Axi-cel",
+        "text": "Any neurological eventsc, n (%) Worst Grade ≥ 3, n (%) | 8 (80) 5 (50) | 43 (63) 21 (31) | 13 (93) 6 (43)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Axi-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Axi-cel",
+          "numerator": 5,
+          "denominator": 10,
+          "percent": 50
+        }
+      ]
+    },
+    {
+      "id": "p08-heme-zuma2-axi-infection",
+      "kind": "reported-percentage",
+      "cohort": "p08-heme-zuma2-axi",
+      "population": "Infused patients with relapsed or refractory mantle cell lymphoma after BTK inhibition, axi-cel group",
+      "endpoint": "Infection of grade 3 or higher",
+      "endpointType": "safety",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13242663/",
+        "location": "Table 3, Axi-cel",
+        "text": "Any infectiond, n (%) Worst Grade ≥ 3, n (%) | 4 (40) 2 (20) | 37 (54) 26 (38) | 7 (50) 3 (21)"
+      },
+      "context": {
+        "location": "Table 3, product and cohort sizes",
+        "text": "AE of special interest Cohort 1 axi-cela (N = 10) Cohort 1 brexu-cela (N = 68) Cohort 2 brexu-cela (N = 14)"
+      },
+      "analysisSet": "safety",
+      "assessment": "After infusion, Axi-cel",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Axi-cel",
+          "numerator": 2,
+          "denominator": 10,
+          "percent": 20
+        }
+      ]
+    }
+  ]
+}

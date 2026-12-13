@@ -233,22 +233,24 @@ export function projectRendering({ card, caveats, quoteCells }: Replay, cardIds:
       const { resultId, resultField, group, unit, timePoint } = matches[0];
       return { ...slot, resultId, resultField, group, unit, timePoint };
     });
-    // Only a bound HR can anchor the next interval. Match both limits to
-    // that same result and leave the intervening confidence level positional.
-    for (const [i, hr] of bindings.entries()) {
-      if (hr.unit !== "hazard-ratio" || hr.resultField !== "estimate") continue;
+    // Anchor both limits to a uniquely bound estimate. An arm rate owns
+    // only its own group's interval. The confidence level stays positional.
+    for (const [i, anchor] of bindings.entries()) {
+      const prefix = anchor.unit === "hazard-ratio" && anchor.resultField === "estimate" ? ""
+        : anchor.unit === "%" ? /^(groups\.\d+\.)(?:percent|estimatedPercent)$/.exec(anchor.resultField ?? "")?.[1] : undefined;
+      if (prefix === undefined) continue;
       const lower = tokens[i + 2], upper = tokens[i + 3];
       if (!lower || !upper || lower.role || upper.role || lower.slot.value.endsWith("%") || upper.slot.value.endsWith("%")) continue;
-      const label = text.slice(hr.offset + hr.value.length, lower.slot.offset);
+      const label = text.slice(anchor.offset + anchor.value.length, lower.slot.offset);
       const separator = text.slice(lower.slot.offset + lower.slot.value.length, upper.slot.offset);
       if (!/^\s*[;,(]\s*\d+(?:\.\d+)?%\s*(?:CI|confidence interval(?: \[CI\])?)\s*[:,]?\s*$/i.test(label) ||
           !/^\s*(?:to|[-–])\s*$/i.test(separator)) continue;
-      const limit = (resultField: string, value: number) => cells.filter(c => c.resultId === hr.resultId &&
-        c.group === hr.group && c.timePoint === hr.timePoint && c.unit === hr.unit && c.resultField === resultField && c.number === value);
+      const limit = (resultField: string, value: number) => cells.filter(c => c.resultId === anchor.resultId &&
+        c.group === anchor.group && c.timePoint === anchor.timePoint && c.unit === anchor.unit && c.resultField === prefix + resultField && c.number === value);
       const lo = limit("confidenceInterval.lower", lower.printed), hi = limit("confidenceInterval.upper", upper.printed);
       if (lo.length !== 1 || hi.length !== 1) continue;
-      bindings[i + 2] = { ...hr, ...lower.slot, resultField: lo[0].resultField };
-      bindings[i + 3] = { ...hr, ...upper.slot, resultField: hi[0].resultField };
+      bindings[i + 2] = { ...anchor, ...lower.slot, resultField: lo[0].resultField };
+      bindings[i + 3] = { ...anchor, ...upper.slot, resultField: hi[0].resultField };
     }
     return bindings;
   });

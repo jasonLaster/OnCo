@@ -209,6 +209,12 @@ export const REASONING_INDEX_URL = "/api/v1/ask-reasoning.json";
  * unrelated FDA decisions can share both a URL and an affectedClaims list.
  */
 export const ASK_INDICATIONS = {
+  "fda-opdivo-sclc-withdrawn-2020-12-29": {
+    drug: "nivolumab", cancer: "sclc",
+    decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2020-12-29",
+      url: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
+      summary: "The FDA lists the withdrawal of accelerated approval for nivolumab (Opdivo) for metastatic small cell lung cancer (SCLC) that progressed after platinum-based chemotherapy and at least one other line of treatment." },
+  },
   "fda-tecentriq-tnbc-withdrawn-2021-10-06": {
     drug: "atezolizumab", cancer: "tnbc-metastatic", partners: ["nab-paclitaxel"],
     decision: { authority: "FDA", status: "withdrawn", effectiveDate: "2021-10-06",

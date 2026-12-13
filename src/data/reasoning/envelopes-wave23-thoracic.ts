@@ -150,8 +150,8 @@ export const envelopesWave23Thoracic: Wave16Envelope[] = [
     ],
   },
   rechecked("keynote-407-itt", "NCT02775435"),
-  {
-    cohortId: "checkmate-227-positive", nctId: "NCT02477826",
+  ...["checkmate-227-positive", "checkmate-227-negative"].map((cohortId): Wave16Envelope => ({
+    cohortId, nctId: "NCT02477826",
     ageMin: 18, ecogMax: 1, cns: "treated-stable-only", enrolled: {},
     notes: { cns: "The exclusion names untreated disease. The registry gives no required period of stability after treatment." },
     sources: [
@@ -159,7 +159,7 @@ export const envelopesWave23Thoracic: Wave16Envelope[] = [
       registry("NCT02477826", "inclusion", ["ecogMax"], "Eastern Cooperative Oncology Group (ECOG) Performance Status of ≤ 1"),
       registry("NCT02477826", "exclusion", ["cns"], "Subjects with untreated Central nervous system (CNS) metastases are excluded"),
     ],
-  },
+  })),
   {
     cohortId: "siii-initial", nctId: "NCT03519971",
     ageMin: 18, ecogMax: 1, cns: "excluded", enrolled: {},

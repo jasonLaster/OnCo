@@ -73,7 +73,7 @@ export type RegulatoryRecordInput = z.input<typeof RegulatoryRecordSchema>;
 
 // The registry audits all quotations of this document together. Ask scopes each row separately.
 const FDA_WITHDRAWAL_TABLE_IMPACT = {
-  affectedClaims: ["iml-fda-ibrutinib-mzl-withdrawal", "iml-fda-ibrutinib-withdrawal-date", "mtnbc-reg-fda-atezolizumab-withdrawn", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"],
+  affectedClaims: ["iml-fda-ibrutinib-mzl-withdrawal", "iml-fda-ibrutinib-withdrawal-date", "mtnbc-reg-fda-atezolizumab-withdrawn", "sclc-reg-fda-nivolumab-withdrawn", "sclc-us-relapse-withdrawn", "tcl-reg-fda-romidepsin-ptcl-withdrawn"],
   affectedToolCards: ["sclc-treatment-decision#sclc-lurbinectedin-relapse-evidence", "t-cell-lymphoma-decision#tcl-romidepsin"],
 };
 
@@ -3060,6 +3060,10 @@ const RECORDS: RegulatoryRecordInput[] = [
     url: "https://www.fda.gov/drugs/cancer-approvals/fda-approves-lurbinectedin-combination-atezolizumab-or-atezolizumab-and-hyaluronidase-tqjs-extensive",
     summary: "The FDA approved lurbinectedin with atezolizumab (with or without hyaluronidase) for maintenance in adults with extensive-stage small cell lung cancer without progression after first-line atezolizumab, carboplatin and etoposide.",
     affectedClaims: ["sclc-reg-fda-lurbinectedin-maintenance"], affectedToolCards: [] },
+  { id: "fda-opdivo-sclc-withdrawn-2020-12-29", ...ASK_INDICATIONS["fda-opdivo-sclc-withdrawn-2020-12-29"].decision,
+    identifier: "Opdivo, withdrawal of the metastatic small cell lung cancer indication", checkedOn: "2026-12-12",
+    note: "The FDA table gives the earlier of the label update and the effective date in the Federal Register.",
+    ...FDA_WITHDRAWAL_TABLE_IMPACT },
   { id: "fda-tecentriq-tnbc-withdrawn-2021-10-06", ...ASK_INDICATIONS["fda-tecentriq-tnbc-withdrawn-2021-10-06"].decision,
     identifier: "Tecentriq with protein-bound paclitaxel, withdrawal of the triple-negative breast cancer indication", checkedOn: "2026-12-12",
     note: "The FDA table gives the earlier of the label update and the effective date in the Federal Register.",
@@ -8187,6 +8191,8 @@ export const REGULATORY_CLAIMS: Partial<Record<string, ClaimInput[]>> = {
       ]),
   ],
   "sclc-treatment": [
+    practice("fda-opdivo-sclc-withdrawn-2020-12-29", "sclc-reg-fda-nivolumab-withdrawn", { cancer: "sclc", phase: ["metastatic-later-line"], platinumResponse: ["progressed"], sclcPriorLines: ["two-or-more"] }, ["nivolumab"],
+      "Opdivo (nivolumab) Metastatic SCLC with progression after platinum-based chemotherapy and at least one other line of therapy 8/16/2018 12/29/2020"),
     practice("fda-lurbinectedin-maintenance-2025-10-02", "sclc-reg-fda-lurbinectedin-maintenance", { cancer: "extensive-stage-sclc", phase: ["metastatic-maintenance"], sclcTreatmentPoint: ["after-atezolizumab-induction"], platinumResponse: ["complete-or-partial", "no-evidence-of-disease", "stable"] }, ["lurbinectedin", "atezolizumab"],
       "On October 2, 2025, the Food and Drug Administration approved lurbinectedin (Zepzelca, Jazz Pharmaceuticals, Inc.) in combination with atezolizumab (Tecentriq, Genentech Inc.) or atezolizumab and hyaluronidase-tqjs (Tecentriq Hybreza, Genentech Inc.) for the maintenance treatment of adult patients with extensive-stage small cell lung cancer (ES-SCLC) whose disease has not progressed after first-line induction therapy with atezolizumab or atezolizumab and hyaluronidase-tqjs, carboplatin, and etoposide."),
     practice("fda-tarlatamab-2025-11-19", "sclc-reg-fda-tarlatamab", { cancer: "extensive-stage-sclc", phase: ["metastatic-later-line"], platinumResponse: ["progressed"] }, ["tarlatamab"],

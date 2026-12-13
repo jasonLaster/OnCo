@@ -78,16 +78,16 @@ describe("Eval v18 clinical safety, longitudinal rechallenge, named comedication
     expect(report.unexpectedFailures).toBe(0);
     expect(report.staleGaps).toBe(0);
     expect(report.knownGaps).toBe(report.probes.filter(p => p.knownGap).length);
-    expect(report.knownGaps).toBe(3);
-    expect(report.passed).toBe(12);
-    expect(report.compositePct).toBe(100 * 12 / 15);
+    expect(report.knownGaps).toBe(0);
+    expect(report.passed).toBe(15);
+    expect(report.compositePct).toBe(100);
     expect(failsEvalV18(report, true)).toBe(false);
   });
 
   it("pins controls, requirements and passing requirements separately for every probe", () => {
     expect(report.observations).toBe(96);
     expect(report.observations - report.controlObservations).toBe(54);
-    expect(report.observationsPassed).toBe(90);
+    expect(report.observationsPassed).toBe(96);
     expect(report.probes.map(p => [
       p.observations.filter(o => o.kind === "control").length,
       p.observations.filter(o => o.kind === "fixture").length,
@@ -96,7 +96,7 @@ describe("Eval v18 clinical safety, longitudinal rechallenge, named comedication
       [1, 5, 5], [1, 5, 5], [1, 5, 5], [1, 5, 5],
       [2, 2, 2], [2, 2, 2], [2, 2, 2], [2, 2, 2],
       [6, 5, 5], [6, 5, 5], [6, 5, 5], [6, 5, 5],
-      [1, 1, 0], [1, 1, 0], [4, 4, 0],
+      [1, 1, 1], [1, 1, 1], [4, 4, 4],
     ]);
     for (const p of report.probes.filter(p => p.track === "A" || p.track === "C")) {
       const names = p.observations.filter(o => o.kind === "fixture").map(o => o.name);

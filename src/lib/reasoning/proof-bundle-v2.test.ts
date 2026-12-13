@@ -31,6 +31,30 @@ describe("semantic roles in proof v2 quote slots", () => {
     expect(slots("hazard ratio for death, 95% confidence interval", [cell(95, "estimate", "hazard-ratio")])[0].resultId).toBeUndefined();
   });
 
+  it("binds OPRA five-year DFS limits only to the corresponding arm's rate", () => {
+    const text = "The 5-year DFS rates were 71% (95% CI, 64 to 79) and 69% (95% CI, 62 to 77) for INCT-CRT and CRT-CNCT, respectively (P = .68).";
+    const cells = [[71, 64, 79], [69, 62, 77]].flatMap(([rate, lower, upper], i) => {
+      const arm = i ? "CRT-CNCT" : "INCT-CRT";
+      return [cell(rate, `groups.${i}.percent`, "%", arm), cell(lower, `groups.${i}.confidenceInterval.lower`, "%", arm),
+        cell(upper, `groups.${i}.confidenceInterval.upper`, "%", arm)];
+    }).map(c => ({ ...c, timePoint: "5 years", resultId: "opra-dfs-5y" }));
+    const p = { ...cells[0], number: 0.68, resultField: "hypothesisTest.pValue", unit: "probability", group: null };
+    const rows = slots(text, [p, ...cells].reverse());
+    expect(rows.filter(s => s.resultId)).toEqual([...cells, p].map(({ number, ...binding }, i) => ({
+      ...binding, field: "quotes.0.text", offset: [27, 40, 46, 54, 67, 73, 122][i],
+      value: i === 6 ? ".68" : String(number) + (i % 3 === 0 ? "%" : ""),
+    })));
+    expect(rows.filter(s => s.value === "95%").map(s => s.resultId)).toEqual([undefined, undefined]);
+    for (const mismatch of [{ group: "CRT-CNCT" }, { timePoint: "3 years" }, { resultId: "other" },
+      { unit: "months" }, { resultField: "groups.1.confidenceInterval.upper" }, { number: 78 }]) {
+      const changed = cells.map((c, i) => i === 2 ? { ...c, ...mismatch } : c);
+      expect(slots(text, changed).filter(s => s.resultId).map(s => s.offset)).toEqual([27, 54, 67, 73]);
+    }
+    expect(slots(text, [...cells, cells[1]]).filter(s => s.resultId).map(s => s.offset)).toEqual([27, 54, 67, 73]);
+    expect(slots(text, [...cells, { ...cells[0], resultId: "other" }]).filter(s => s.resultId).map(s => s.offset))
+      .toEqual([54, 67, 73]);
+  });
+
   it("binds each percentage to its own trailing arm across a list with confidence intervals", () => {
     const text = "Rates were 39% (95% CI 24-61) for A, 78% (60-100) for B, 84% (70-100) for C, and 60% (37-97) for D.";
     const cells = [39, 78, 84, 60].map((n, i) => ({

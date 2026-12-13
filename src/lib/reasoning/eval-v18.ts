@@ -345,15 +345,12 @@ const DEFINITIONS: Definition[] = [
   { track: "D", priority: "P1", id: "v18-d01-nivolumab-sclc-withdrawal-ask", fixture: "nivolumab, metastatic SCLC",
     source: "https://www.fda.gov/drugs/cancer-approvals/withdrawn-cancer-accelerated-approvals",
     supportingSource: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394",
-    knownGap: "Ask omits the dated SCLC withdrawal.",
     run: approval },
   { track: "D", priority: "P1", id: "v18-d02-checkmate-227-negative-age", fixture: "opt-mnsclc-227-negative",
     source: "https://clinicaltrials.gov/api/v2/studies/NCT02477826",
-    knownGap: "The negative cohort lacks its minimum age.",
     run: enrolment },
   { track: "D", priority: "P1", id: "v18-d03-opra-dfs-5y-proof-v2-binding", fixture: "rectal-opra-induction",
     source: "https://europepmc.org/article/MED/37883738",
-    knownGap: "The four five-year DFS interval endpoints are unbound.",
     run: binding },
 ];
 

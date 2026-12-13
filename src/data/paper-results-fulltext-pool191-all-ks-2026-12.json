@@ -1,0 +1,1110 @@
+{
+  "34097852": [
+    {
+      "id": "p191-infused",
+      "cohort": "p191-enrolled",
+      "kind": "observed-proportion",
+      "endpoint": "Received the infusion",
+      "endpointType": "clinical",
+      "population": "All adults enrolled in phase two of ZUMA-3 for relapsed or refractory B-cell acute lymphoblastic leukaemia",
+      "groupBasis": "single-group",
+      "assessment": "From enrolment through infusion",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 55,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Patients",
+        "text": "KTE-X19 was successfully manufactured for 65 patients (92%) and administered to 55 (77%; Figure S1)."
+      },
+      "context": {
+        "location": "Results, Phase 2 primary analysis, Patients",
+        "text": "From October 1, 2018 to October 9, 2019, 71 patients were enrolled and underwent leukapheresis."
+      }
+    },
+    {
+      "id": "p191-pre-infusion-stop",
+      "cohort": "p191-enrolled",
+      "kind": "observed-proportion",
+      "endpoint": "Adverse events preventing infusion",
+      "endpointType": "safety",
+      "population": "All adults enrolled in phase two of ZUMA-3 for relapsed or refractory B-cell acute lymphoblastic leukaemia",
+      "groupBasis": "single-group",
+      "assessment": "Before infusion",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 8,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Patients",
+        "text": "Sixteen patients discontinued due to the following: adverse events (n=8), ineligibility (n=4), partial consent withdrawn (n=1), product unavailable (n=1), and other reasons (n=2; Figure S1)."
+      },
+      "context": {
+        "location": "Results, Phase 2 primary analysis, Patients",
+        "text": "From October 1, 2018 to October 9, 2019, 71 patients were enrolled and underwent leukapheresis."
+      }
+    },
+    {
+      "id": "p191-enrolled-cr",
+      "cohort": "p191-enrolled",
+      "kind": "observed-proportion",
+      "endpoint": "Central complete remission with or without full blood count recovery among all enrolled patients",
+      "endpointType": "surrogate",
+      "population": "All adults enrolled in phase two of ZUMA-3 for relapsed or refractory B-cell acute lymphoblastic leukaemia",
+      "groupBasis": "single-group",
+      "assessment": "Central review of all enrolled patients",
+      "analysisSet": "intention-to-treat",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 39,
+          "denominator": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "In all enrolled patients, 39 patients (54·9%) achieved CR/CRi by central assessment (Table S2)."
+      },
+      "context": {
+        "location": "Results, Phase 2 primary analysis, Patients",
+        "text": "From October 1, 2018 to October 9, 2019, 71 patients were enrolled and underwent leukapheresis."
+      }
+    },
+    {
+      "id": "p191-cr",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with full blood count recovery",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "Central review after infusion",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 31,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Table 2, central assessment",
+        "text": "CR | 31 (56.4)"
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-cri",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with incomplete blood count recovery",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "Central review after infusion",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 8,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Table 2, central assessment",
+        "text": "CRi | 8 (14.5)"
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-investigator-cr",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Investigator-assessed complete remission with or without full blood count recovery",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "Investigator review after infusion",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 40,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "Forty patients (72·7%) achieved CR/CRi based on investigator assessment, with 33 (60·0%) achieving CR (Table S1)."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-older",
+      "cohort": "p191-older",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with or without full blood count recovery by age 65 years or older",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3, age 65 years or older",
+      "groupBasis": "single-group",
+      "assessment": "Central review after infusion",
+      "subgroup": {
+        "definition": "age 65 years or older",
+        "basis": "measured-characteristic",
+        "containedIn": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 8,
+          "denominator": 8
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "CR/CRi rates were largely consistent among most subgroups, including patients ≥65 years (8 [100%] of 8 patients), those with one prior line of therapy (9 [90%] of 10 patients), or those who previously received blinatumomab (15 [60%] of 25 patients), inotuzumab ozogamicin (8 [67%] of 12 patients), or allo-SCT (16 [70%] of 23 patients; Figure 1)."
+      }
+    },
+    {
+      "id": "p191-one-line",
+      "cohort": "p191-one-line",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with or without full blood count recovery by one prior line of therapy",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3, one prior line of therapy",
+      "groupBasis": "single-group",
+      "assessment": "Central review after infusion",
+      "subgroup": {
+        "definition": "one prior line of therapy",
+        "basis": "measured-characteristic",
+        "containedIn": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 9,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "CR/CRi rates were largely consistent among most subgroups, including patients ≥65 years (8 [100%] of 8 patients), those with one prior line of therapy (9 [90%] of 10 patients), or those who previously received blinatumomab (15 [60%] of 25 patients), inotuzumab ozogamicin (8 [67%] of 12 patients), or allo-SCT (16 [70%] of 23 patients; Figure 1)."
+      }
+    },
+    {
+      "id": "p191-blina",
+      "cohort": "p191-blina",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with or without full blood count recovery by prior blinatumomab",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3, prior blinatumomab",
+      "groupBasis": "single-group",
+      "assessment": "Central review after infusion",
+      "subgroup": {
+        "definition": "prior blinatumomab",
+        "basis": "measured-characteristic",
+        "containedIn": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 15,
+          "denominator": 25
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "CR/CRi rates were largely consistent among most subgroups, including patients ≥65 years (8 [100%] of 8 patients), those with one prior line of therapy (9 [90%] of 10 patients), or those who previously received blinatumomab (15 [60%] of 25 patients), inotuzumab ozogamicin (8 [67%] of 12 patients), or allo-SCT (16 [70%] of 23 patients; Figure 1)."
+      }
+    },
+    {
+      "id": "p191-ino",
+      "cohort": "p191-ino",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with or without full blood count recovery by prior inotuzumab ozogamicin",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3, prior inotuzumab ozogamicin",
+      "groupBasis": "single-group",
+      "assessment": "Central review after infusion",
+      "subgroup": {
+        "definition": "prior inotuzumab ozogamicin",
+        "basis": "measured-characteristic",
+        "containedIn": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 8,
+          "denominator": 12
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "CR/CRi rates were largely consistent among most subgroups, including patients ≥65 years (8 [100%] of 8 patients), those with one prior line of therapy (9 [90%] of 10 patients), or those who previously received blinatumomab (15 [60%] of 25 patients), inotuzumab ozogamicin (8 [67%] of 12 patients), or allo-SCT (16 [70%] of 23 patients; Figure 1)."
+      }
+    },
+    {
+      "id": "p191-transplant",
+      "cohort": "p191-transplant",
+      "kind": "observed-proportion",
+      "endpoint": "Complete remission with or without full blood count recovery by prior allogeneic stem cell transplant",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3, prior allogeneic stem cell transplant",
+      "groupBasis": "single-group",
+      "assessment": "Central review after infusion",
+      "subgroup": {
+        "definition": "prior allogeneic stem cell transplant",
+        "basis": "measured-characteristic",
+        "containedIn": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3"
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 16,
+          "denominator": 23
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "CR/CRi rates were largely consistent among most subgroups, including patients ≥65 years (8 [100%] of 8 patients), those with one prior line of therapy (9 [90%] of 10 patients), or those who previously received blinatumomab (15 [60%] of 25 patients), inotuzumab ozogamicin (8 [67%] of 12 patients), or allo-SCT (16 [70%] of 23 patients; Figure 1)."
+      }
+    },
+    {
+      "id": "p191-mrd",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "No detectable minimal residual disease",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion",
+      "analysis": "secondary",
+      "hypothesisTest": {
+        "relation": "less-than",
+        "pValue": 0.0001
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 42,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "The secondary efficacy endpoint was met with 42 (76%) of all treated patients having achieved MRD negativity (p<0·0001); in responders, 38 (97%) achieved MRD negativity, with samples unavailable for one patient."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-mrd-remission",
+      "cohort": "p191-remission",
+      "kind": "observed-proportion",
+      "endpoint": "No detectable minimal residual disease in responders",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3 who achieved complete remission with or without full blood count recovery",
+      "groupBasis": "single-group",
+      "assessment": "After infusion",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 38,
+          "denominator": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "The secondary efficacy endpoint was met with 42 (76%) of all treated patients having achieved MRD negativity (p<0·0001); in responders, 38 (97%) achieved MRD negativity, with samples unavailable for one patient."
+      },
+      "context": {
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "Among 39 patients with CR/CRi, median time to first CR/CRi was 1·1 months (IQR, 0·95–1·94)."
+      }
+    },
+    {
+      "id": "p191-sct",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Subsequent allogeneic stem cell transplant",
+      "endpointType": "clinical",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 10,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "Ten patients (18%) received allo-SCT post–KTE-X19 infusion at the discretion of the treating physician (Supplementary Results)."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-ongoing",
+      "cohort": "p191-remission",
+      "kind": "observed-proportion",
+      "endpoint": "Ongoing remission at data cutoff",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3 who achieved complete remission with or without full blood count recovery",
+      "groupBasis": "single-group",
+      "assessment": "At the primary data cutoff",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 12,
+          "denominator": 39
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "At DCO, 12 of the 39 patients with CR/CRi (31%) were in ongoing remission; nine (23%) proceeded to subsequent allo-SCT and five (13%) to other anticancer therapies, 12 (31%) relapsed, and one (3%) died."
+      },
+      "context": {
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "Median DOR both with and without censoring patients at subsequent allo-SCT was 12·8 months (Figure 2A-B)."
+      }
+    },
+    {
+      "id": "p191-rfs",
+      "cohort": "all-zuma3",
+      "kind": "median-time-to-event",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "median": 11.6
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "Median RFS both with and without censoring patients at subsequent allo-SCT was 11·6 months in all treated patients and was 14·2 months in responders (Figure 2C, S2)."
+      },
+      "context": {
+        "location": "Methods, Endpoints and assessments",
+        "text": "RFS was defined as the time from KTE-X19 infusion to the date of disease relapse or death from any cause. Patients who did not achieve CR/CRi as of the data cutoff (DCO) date were evaluated as having an RFS event at day 0."
+      }
+    },
+    {
+      "id": "p191-rfs-6",
+      "cohort": "all-zuma3",
+      "kind": "landmark-rate",
+      "endpoint": "Relapse-free survival",
+      "endpointType": "clinical",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 6,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 57
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "The RFS rate at 6 months was 57% and the OS rate at 12 months was 71%."
+      },
+      "context": {
+        "location": "Methods, Endpoints and assessments",
+        "text": "RFS was defined as the time from KTE-X19 infusion to the date of disease relapse or death from any cause. Patients who did not achieve CR/CRi as of the data cutoff (DCO) date were evaluated as having an RFS event at day 0."
+      }
+    },
+    {
+      "id": "p191-os-12",
+      "cohort": "all-zuma3",
+      "kind": "landmark-rate",
+      "endpoint": "Overall survival",
+      "endpointType": "clinical",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "timeOrigin": "start-of-treatment",
+      "analysis": "secondary",
+      "landmark": {
+        "value": 12,
+        "unit": "months"
+      },
+      "estimand": "event-free",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "percent": 71
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Efficacy",
+        "text": "The RFS rate at 6 months was 57% and the OS rate at 12 months was 71%."
+      },
+      "context": {
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "Twenty treated patients (36%) have died as of the DCO, primarily from progressive disease (13 patients [24%])."
+      },
+      "maturity": {
+        "eventsObserved": 20
+      }
+    },
+    {
+      "id": "p191-pooled-cr",
+      "cohort": "all-zuma3-pooled",
+      "kind": "observed-proportion",
+      "endpoint": "Investigator-assessed complete remission with or without full blood count recovery",
+      "endpointType": "surrogate",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given the pivotal dose in either phase of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "Investigator review after infusion at the pivotal dose",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 58,
+          "denominator": 78
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 1 and phase 2 additional analyses",
+        "text": "In a combined phase 1 and 2 analysis at the pivotal 1×106 dose level (N=78), the investigator-assessed CR/CRi rate was 74·4% (58 patients; CR rate, 62·8% [49 patients]; Table S12)."
+      }
+    },
+    {
+      "id": "p191-anaemia",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher anaemia",
+      "endpointType": "safety",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion through the data cutoff",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 27,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "All treated patients had ≥1 adverse event; the most common grade ≥3 adverse events were anemia (27 patients [49%]) and pyrexia (20 patients [36%]; Table 3)."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-fever",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher fever",
+      "endpointType": "safety",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion through the data cutoff",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 20,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "All treated patients had ≥1 adverse event; the most common grade ≥3 adverse events were anemia (27 patients [49%]) and pyrexia (20 patients [36%]; Table 3)."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-cytopenia",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher cytopenias",
+      "endpointType": "safety",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion through the data cutoff",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 42,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "Grade ≥3 cytopenias occurred in 42 patients (76%) patients (Table S3) and were present on or after day 30 post–KTE-X19 infusion in 20 patients (36%; Table S4)."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-late-cytopenia",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher cytopenias on or after day 30",
+      "endpointType": "safety",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "On or after day 30 following infusion",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 20,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "Grade ≥3 cytopenias occurred in 42 patients (76%) patients (Table S3) and were present on or after day 30 post–KTE-X19 infusion in 20 patients (36%; Table S4)."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-serious",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Serious adverse events",
+      "endpointType": "safety",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion through the data cutoff",
+      "analysisSet": "safety",
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 41,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "Serious adverse events occurred in 41 (75%) patients."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-infections",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 or higher infections",
+      "endpointType": "safety",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion through the data cutoff",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 14,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "Fourteen patients (25%) had grade ≥3 infections."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    },
+    {
+      "id": "p191-fatal",
+      "cohort": "all-zuma3",
+      "kind": "observed-proportion",
+      "endpoint": "Fatal adverse events attributed to brexucabtagene autoleucel",
+      "endpointType": "safety",
+      "population": "Adults with relapsed or refractory B-cell acute lymphoblastic leukaemia given brexucabtagene autoleucel in phase two of ZUMA-3",
+      "groupBasis": "single-group",
+      "assessment": "After infusion through the data cutoff",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 5,
+        "maximum": 5
+      },
+      "groups": [
+        {
+          "group": "Brexucabtagene autoleucel",
+          "numerator": 2,
+          "denominator": 55
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11613962/",
+        "location": "Results, Phase 2 primary analysis, Safety",
+        "text": "Six patients (11%) died due to grade 5 adverse events other than ALL: two related to KTE-X19 (brain herniation [day 8] and septic shock [day 18]) and four unrelated to KTE-X19 treatment."
+      },
+      "context": {
+        "location": "Table 2, header",
+        "text": "Response, n (%) | All treated patients N=55"
+      }
+    }
+  ],
+  "34862247": [
+    {
+      "id": "p191-pom-complete",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Complete or clinical complete response",
+      "endpointType": "surrogate",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During the first course of pomalidomide",
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 4,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 2, first course, all participants",
+        "text": "All participants (N=28) | 20 (71) | 4* (14) (Includes 1 CCR) | 16~ (57) | 5 (18) | 3 (11) | 2.5 (1.1-4.2) | 9.2 (5.0,49.8)"
+      },
+      "context": {
+        "location": "Table 2, first course, column headings",
+        "text": "Group | Overallresponse(CR+PR) No (%) | CR/CCR, No. (%) | PR, No. (%) | SD, No. (%) | PD, No. (%) | Time to response**,Median (IQR), months | Median duration ofresponse***,months (95% CI)"
+      }
+    },
+    {
+      "id": "p191-pom-partial",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Partial response",
+      "endpointType": "surrogate",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During the first course of pomalidomide",
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 16,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 2, first course, all participants",
+        "text": "All participants (N=28) | 20 (71) | 4* (14) (Includes 1 CCR) | 16~ (57) | 5 (18) | 3 (11) | 2.5 (1.1-4.2) | 9.2 (5.0,49.8)"
+      },
+      "context": {
+        "location": "Table 2, first course, column headings",
+        "text": "Group | Overallresponse(CR+PR) No (%) | CR/CCR, No. (%) | PR, No. (%) | SD, No. (%) | PD, No. (%) | Time to response**,Median (IQR), months | Median duration ofresponse***,months (95% CI)"
+      }
+    },
+    {
+      "id": "p191-pom-stable",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Stable disease as best response",
+      "endpointType": "surrogate",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During the first course of pomalidomide",
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 5,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 2, first course, all participants",
+        "text": "All participants (N=28) | 20 (71) | 4* (14) (Includes 1 CCR) | 16~ (57) | 5 (18) | 3 (11) | 2.5 (1.1-4.2) | 9.2 (5.0,49.8)"
+      },
+      "context": {
+        "location": "Table 2, first course, column headings",
+        "text": "Group | Overallresponse(CR+PR) No (%) | CR/CCR, No. (%) | PR, No. (%) | SD, No. (%) | PD, No. (%) | Time to response**,Median (IQR), months | Median duration ofresponse***,months (95% CI)"
+      }
+    },
+    {
+      "id": "p191-pom-progressive",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Progressive disease as best response",
+      "endpointType": "surrogate",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During the first course of pomalidomide",
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 3,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 2, first course, all participants",
+        "text": "All participants (N=28) | 20 (71) | 4* (14) (Includes 1 CCR) | 16~ (57) | 5 (18) | 3 (11) | 2.5 (1.1-4.2) | 9.2 (5.0,49.8)"
+      },
+      "context": {
+        "location": "Table 2, first course, column headings",
+        "text": "Group | Overallresponse(CR+PR) No (%) | CR/CCR, No. (%) | PR, No. (%) | SD, No. (%) | PD, No. (%) | Time to response**,Median (IQR), months | Median duration ofresponse***,months (95% CI)"
+      }
+    },
+    {
+      "id": "p191-pom-hiv",
+      "cohort": "ks-pom-full-hiv",
+      "kind": "observed-proportion",
+      "endpoint": "Complete response with HIV",
+      "endpointType": "surrogate",
+      "population": "People with symptomatic Kaposi sarcoma and HIV receiving antiretroviral therapy and pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During the first course of pomalidomide",
+      "subgroup": {
+        "definition": "With HIV",
+        "basis": "measured-characteristic",
+        "containedIn": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide"
+      },
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 3,
+          "denominator": 18
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 2, first course, HIV positive",
+        "text": "HIV positive (N=18) | 12 (67) | 3* (17) | 9~ (50) | 3 (17) | 3 (17) | 2.2 (1.0-3.7) | 11.3 (3.9- not estimable)"
+      },
+      "context": {
+        "location": "Results, Treatment responses",
+        "text": "Three participants, all with HIV, had a CR, and one HIV-negative patient had a cCR."
+      }
+    },
+    {
+      "id": "p191-pom-hivneg",
+      "cohort": "ks-pom-full-hivneg",
+      "kind": "observed-proportion",
+      "endpoint": "Clinical complete response without HIV",
+      "endpointType": "surrogate",
+      "population": "People with symptomatic Kaposi sarcoma without HIV receiving pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During the first course of pomalidomide",
+      "subgroup": {
+        "definition": "Without HIV",
+        "basis": "measured-characteristic",
+        "containedIn": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide"
+      },
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 1,
+          "denominator": 10
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 2, first course, HIV negative",
+        "text": "HIV negative (N=10) | 8 (80) | 1 (CCR) (10) | 7 (70) | 2 (20) | 0 (0) | 2.6 (1.5,4.2) | 6.3 (3.9,21.4)"
+      },
+      "context": {
+        "location": "Results, Treatment responses",
+        "text": "Three participants, all with HIV, had a CR, and one HIV-negative patient had a cCR."
+      }
+    },
+    {
+      "id": "p191-pom-time",
+      "cohort": "p191-pom-responders",
+      "kind": "median-time-to-event",
+      "endpoint": "Time to response among responders",
+      "endpointType": "surrogate",
+      "population": "Participants with symptomatic Kaposi sarcoma who responded to the first course of pomalidomide",
+      "groupBasis": "single-group",
+      "unit": "months",
+      "timeOrigin": "registration",
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "median": 2.5
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 2, first course, time to response",
+        "text": "All participants (N=28) | 20 (71) | 4* (14) (Includes 1 CCR) | 16~ (57) | 5 (18) | 3 (11) | 2.5 (1.1-4.2) | 9.2 (5.0,49.8)"
+      },
+      "context": {
+        "location": "Table 2, time to response footnote",
+        "text": "Time to response was calculated from on-study date until date of response, among participants with a PR, CR or cCR."
+      }
+    },
+    {
+      "id": "p191-pom-neutropenia",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 4 neutropenia",
+      "endpointType": "safety",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "Patient counts across treatment courses and safety follow-up",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 4,
+        "maximum": 4
+      },
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 3,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 3, Neutropenia, Patients",
+        "text": "Patients | 24 | 86 | 26 | 93 | 14 | 50 | 3 | 11"
+      },
+      "context": {
+        "location": "Table 3, grade headings",
+        "text": "Toxicity among 28patients | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "p191-pom-febrile",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 febrile neutropenia",
+      "endpointType": "safety",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "Patient counts across treatment courses and safety follow-up",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 1,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 3, Febrile Neutropenia, Patients",
+        "text": "Patients |  |  |  |  | 1 | 4"
+      },
+      "context": {
+        "location": "Table 3, grade headings",
+        "text": "Toxicity among 28patients | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "p191-pom-leukopenia",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Grade 3 low white cell count",
+      "endpointType": "safety",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "Patient counts across treatment courses and safety follow-up",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 1,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Table 3, Low White Cell Count, Patients",
+        "text": "Patients | 21 | 75 | 10 | 36 | 1 | 4"
+      },
+      "context": {
+        "location": "Table 3, grade headings",
+        "text": "Toxicity among 28patients | Grade 1 | Grade 2 | Grade 3 | Grade 4"
+      }
+    },
+    {
+      "id": "p191-pom-vasculitis",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Stopping pomalidomide for vasculitis",
+      "endpointType": "safety",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During the sixth cycle",
+      "analysisSet": "safety",
+      "adverseEventGrade": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 1,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Results, Adverse events",
+        "text": "One participant with HIV-negative KS experienced a widespread petechial rash and thrombocytopenia during cycle 6 of treatment. A skin biopsy confirmed leukocytoclastic vasculitis and pomalidomide was discontinued. The participant received a tapering course of oral steroids for grade 3 vasculitis over three months, which led to resolution of these symptoms."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between 2012 and 2018, 28 participants (27 cisgender males and 1 transgender female) with symptomatic KS were enrolled (Table 1)."
+      }
+    },
+    {
+      "id": "p191-pom-chemo",
+      "cohort": "ks-pom-full",
+      "kind": "observed-proportion",
+      "endpoint": "Additional chemotherapy for progressive Kaposi sarcoma",
+      "endpointType": "clinical",
+      "population": "People with symptomatic Kaposi sarcoma with or without HIV treated with pomalidomide",
+      "groupBasis": "single-group",
+      "assessment": "During follow-up after study treatment",
+      "groups": [
+        {
+          "group": "Pomalidomide",
+          "numerator": 11,
+          "denominator": 28
+        }
+      ],
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8898289/",
+        "location": "Results, Long-term outcomes in follow up period",
+        "text": "In the follow-up period, among all participants, 11 participants (5 with HIV) were administered additional chemotherapy for progressive KS (Figure 1B)."
+      },
+      "context": {
+        "location": "Results, Patient characteristics",
+        "text": "Between 2012 and 2018, 28 participants (27 cisgender males and 1 transgender female) with symptomatic KS were enrolled (Table 1)."
+      }
+    }
+  ]
+}

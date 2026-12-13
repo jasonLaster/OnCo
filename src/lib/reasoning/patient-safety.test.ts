@@ -1688,3 +1688,17 @@ describe("Wave 22D: ibrutinib's hepatic dosing, the HEPZATO KIT, and a prophylac
     expect(gate.basis).not.toContain("VONJO");
   });
 });
+
+describe("a treatment history the protocol barred", () => {
+  it("prints KEYNOTE-A18's bar on prior definitive pelvic radiotherapy as a readable caveat", () => {
+    const m = decisionModels.find(x => x.options.some(o => o.id === "gyn-a18"))!;
+    const a18Patient = { cancer: "locally-advanced-cervical-cancer", cervicalFigo2014: ["iii-iva"], cnsMetastasisStatus: ["none"] } as Situation;
+    const caveatsOf = (atoms: EvaluationContext["atoms"]) =>
+      compareOptionsForBoard(g, m, a18Patient, { atoms }).options.find(o => o.id === "gyn-a18")?.caveats ?? [];
+    const outside = caveatsOf({ priorDefinitivePelvicRadiotherapy: "given" }).filter(c => c.kind === "prior-therapy-outside");
+    expect(outside).toHaveLength(1);
+    expect(outside[0].detail).toMatch(/^Definitive pelvic radiotherapy already given for the cervical cancer is outside the enrolment of the trial/);
+    expect(outside[0].detail).not.toMatch(/priorDefinitive|gyn-a18|undefined/);
+    expect(caveatsOf({ ageYears: 48 }).some(c => c.kind === "prior-therapy-outside")).toBe(false);
+  });
+});

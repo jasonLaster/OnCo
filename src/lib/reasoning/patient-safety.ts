@@ -4,7 +4,11 @@ import {
 export { CYTOTOXIC, REGIMEN_COMPONENTS, TOPICAL_OPTIONS, isIntensiveRegimen, topicalDrugs } from "./safety-fitness";
 import { organScreen } from "./patient-safety-organ";
 import type { OrganGate } from "@/components/ReasoningWorkbenchSafetyOrgan";
-import { DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
+import { CYP3A4_LABEL_TARGETS, DDI_EXPOSURES, statedCyp3a4Gates, type DdiGate } from "@/components/ReasoningWorkbenchSafetyDdi";
+import {
+  ANTHRACYCLINE_CUMULATIVE_BASIS, CARDIAC_LVEF_BASIS, CISPLATIN_CUMULATIVE_BASIS, CISPLATIN_CUMULATIVE_REVIEW_MG_M2, ILD_LABELLED_BASIS,
+  METHOTREXATE_RENAL_BASIS, PDL1_BASIS, PLASMA_BASIS, PREOPERATIVE_BASIS, UNRESECTABLE_LITE, anthracyclineCumulativeLite, methotrexateRenalLite,
+} from "@/components/ReasoningWorkbenchSafety";
 import { ddiAlertsFor } from "./patient-safety-ddi";
 import type { ArgumentGraph } from "./argument";
 import {
@@ -106,7 +110,17 @@ export const CHECKPOINT_INHIBITORS: readonly string[] = [...new Set([
   "tremelimumab", "relatlimab", ...OTHER_PD1_PDL1,
 ])];
 
-export const ANTHRACYCLINES: readonly string[] = ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin"];
+/**
+ * The anthracycline class as the labels count it for cardiac toxicity: the anthracyclines, their liposomal forms
+ * (pegylated liposomal doxorubicin, and the liposomal daunorubicin of Kaposi sarcoma) and the anthracenedione
+ * mitoxantrone. The liposomal doxorubicin label asks for the ejection fraction before the first dose and says "Include
+ * prior use of other anthracyclines or anthracenediones in calculations of cumulative dose"; the mitoxantrone label asks
+ * for a baseline ejection fraction in every patient (DailyMed, read 2026-12-12). Each drug of the list carries the
+ * reduced-ejection-fraction hold, the pretreatment ejection fraction screen and the cumulative-dose hold.
+ */
+export const ANTHRACYCLINES: readonly string[] = [
+  "doxorubicin", "epirubicin", "daunorubicin", "idarubicin", "pegylated-liposomal-doxorubicin", "liposomal-daunorubicin", "mitoxantrone",
+];
 /** HER2-directed drugs; each label asks for the ejection fraction before the first dose. Zanidatamab: Ziihera, section 5.3. */
 export const HER2_DIRECTED: readonly string[] = ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "zanidatamab"];
 /**
@@ -140,7 +154,14 @@ export const EGFR_TKIS: readonly string[] = [...new Set([...DRUG_CLASSES["egfr-t
  * "The most frequent presentation is pneumonitis occasionally progressing to pulmonary fibrosis."
  * The deruxtecan conjugates and checkpoint inhibitors have their own.
  */
-export const ILD_LABELLED: readonly string[] = [...new Set([...EGFR_TKIS, ...DRUG_CLASSES["cdk46-inhibitor"], "alpelisib", "gemcitabine", "bleomycin"])];
+/**
+ * Drugs whose US label warns of interstitial lung disease or pneumonitis. The everolimus (Afinitor, 5.1), methotrexate
+ * (5.10), carmustine (boxed warning) and busulfan (Busulfex, 5.6) labels were read on DailyMed on 2026-12-12; their words
+ * are in `ILD_LABELLED_BASIS`.
+ */
+export const ILD_LABELLED: readonly string[] = [...new Set([
+  ...EGFR_TKIS, ...DRUG_CLASSES["cdk46-inhibitor"], "alpelisib", "gemcitabine", "bleomycin", "everolimus", "methotrexate", "carmustine", "busulfan",
+])];
 export const PLATINUMS: readonly string[] = [...DRUG_CLASSES.platinum];
 /** Lutetium-177 vipivotide tetraxetan (Lu-PSMA-617), under the ids the corpus gives it. */
 export const LU_PSMA: readonly string[] = ["pluvicto", "lutetium-177-vipivotide-tetraxetan"];
@@ -253,8 +274,8 @@ export const HORMONAL: readonly string[] = [
  * Drugs a strong CYP3A4 inhibitor or inducer acts on, from the interaction table: every CYP3A4 substrate, and a drug
  * whose label gives guidance for that perpetrator alone (vandetanib and fruquintinib have inducer guidance only).
  */
-export const CYP3A4_INHIBITOR_TARGETS: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4InhibitorTargets, ...CYP3A4_OUTSIDE_TABLE])].sort();
-export const CYP3A4_INDUCER_TARGETS: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4InducerTargets, ...CYP3A4_OUTSIDE_TABLE])].sort();
+export const CYP3A4_INHIBITOR_TARGETS: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4InhibitorTargets, ...CYP3A4_OUTSIDE_TABLE, ...CYP3A4_LABEL_TARGETS])].sort();
+export const CYP3A4_INDUCER_TARGETS: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4InducerTargets, ...CYP3A4_OUTSIDE_TABLE, ...CYP3A4_LABEL_TARGETS])].sort();
 /** The CYP3A4 substrates of the interaction table. A drug not here is not thereby free of interactions. */
 export const CYP3A4_SUBSTRATES: readonly string[] = [...new Set([...INTERACTION_CLASSES.cyp3a4Substrates, ...CYP3A4_OUTSIDE_TABLE])].sort();
 
@@ -302,7 +323,9 @@ export type SafetyGateId =
   | "hepatic-perfusion-liver" | "hepatic-perfusion-varices" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding"
   | "hepatic-perfusion-cardiac" | "hepatic-perfusion-cns"
   // A platinum-free interval under six months, on the board as in the plan, the option's own platinum or a backbone's (Wave 26A).
-  | "platinum-free-interval";
+  | "platinum-free-interval"
+  // Methotrexate's renal label, and the cumulative anthracycline dose on the board as in the plan (December 2026).
+  | "methotrexate-renal" | "anthracycline-cumulative";
 
 /** Gates on measured atoms and treatment history (`EvaluationContext`), and the one caution on myeloma frailty. */
 export type ContextGateId =
@@ -320,7 +343,8 @@ export type SafetyAlert = {
   kind: "contraindication" | "unverified-fitness" | "assay-sensitivity";
   severity: SafetySeverity;
   /** A stated dimension or the measured cumulative exposure that set the gate off. */
-  dimension: Dimension | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin";
+  dimension: Dimension | "priorCisplatinMgM2" | "platinumFreeMonths" | "egfr" | "bilirubin"
+    | "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2";
   values: readonly string[];
   /** The option's drugs that trip the gate; empty for an assay gate. */
   drugs: string[];
@@ -432,7 +456,6 @@ export const HEPZATO_BASIS = "Melphalan given into the liver by percutaneous hep
 /** Prophylactic anticoagulation with a BTK inhibitor: the BTK inhibitor labels name anticoagulants without a dose. */
 export const BLEEDING_PROPHYLACTIC_BASIS = `The US labels of the BTK inhibitors warn of serious and fatal haemorrhage and say anticoagulant or antithrombotic agents add to the bleeding risk, without limiting that to a treatment dose (DailyMed, read 2026-12-12). ${BTK_BLEEDING_LABEL_QUOTES} With a prophylactic dose of an anticoagulant, the added bleeding risk is reviewed with the treating team before starting, and the patient is monitored for bleeding. A warning, not a hold.`;
 
-const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
 
 /**
  * A gate of reproductive-safety.ts, as a drug gate: the finding that module gives for these drugs and the stated values,
@@ -530,9 +553,25 @@ export const SAFETY_GATES: readonly DrugGate[] = [
     basis: PEMETREXED_BASIS,
   },
   {
+    // Methotrexate's own renal label (December 2026): below 90 mL/min its elimination is reduced, and it can cause
+    // irreversible acute renal failure. A measured clearance from 60 to 89 mL/min warns too (`LABEL_RENAL_RULES`).
+    id: "methotrexate-renal", kind: "contraindication", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: (drugs, setting) => {
+      const m = methotrexateRenalLite(drugs, setting?.values);
+      if (!m) return undefined;
+      return {
+        ...m,
+        note: m.severity === "hold"
+          ? "the label says methotrexate elimination is reduced below a clearance of 90 mL/min and that it can cause irreversible acute renal failure: not started until a renal and oncology review"
+          : "the label says methotrexate elimination is reduced below a clearance of 90 mL/min: review the dose, hydration and monitoring with the measured clearance before starting",
+      };
+    },
+    basis: METHOTREXATE_RENAL_BASIS,
+  },
+  {
     id: "cardiac-lvef", kind: "contraindication", dimension: "cardiacFunction", when: ["lvef-reduced"],
     match: hit([...ANTHRACYCLINES, ...HER2_DIRECTED], "hold"),
-    basis: "Anthracyclines and HER2-directed drugs can reduce the left ventricular ejection fraction. With the fraction already reduced, they are not started without a cardiac review.",
+    basis: CARDIAC_LVEF_BASIS,
   },
   {
     id: "cardiac-lvef-labelled", kind: "contraindication", dimension: "cardiacFunction", when: ["lvef-reduced"],
@@ -816,16 +855,13 @@ const REFLEX_SPECIMEN: { readonly [D in Dimension]?: string } = {
 
 export const PDL1_DIMENSIONS: readonly Dimension[] = ["pdl1TumourCells", "pdl1Cps", "javelinPdL1"];
 
-const PLASMA_BASIS = "A negative plasma ctDNA result does not exclude an actionable alteration: a tumour that sheds little DNA reads negative whatever it carries. A targeted treatment is not ruled out on it without a tissue test.";
-const PDL1_BASIS = "The PD-L1 assays (22C3, 28-8, SP142, SP263) and their scoring are not interchangeable at every cut-point, and this graph does not record which assay each trial validated. A result is read against a trial's cut-point only when it comes from that trial's assay or one shown concordant at it.";
 
 /** Every dimension a safety gate reads. */
 export const SAFETY_DIMENSIONS: readonly Dimension[] = [...new Set<Dimension>([...SAFETY_GATES.map(g => g.dimension), "anc", "platelets", ...DDI_EXPOSURES, "specimenSource", "pdl1Assay", "resectability"])];
 
 /** Resectability values that rule out an operation: locally advanced here means unresectable (situation.ts). */
-const UNRESECTABLE: readonly string[] = ["locally-advanced", "metastatic"];
+const UNRESECTABLE: readonly string[] = UNRESECTABLE_LITE;
 
-const PREOPERATIVE_BASIS = "Treatment given before surgery presupposes an operation. The trials behind an option written only for the preoperative (neoadjuvant) phase enrolled people whose disease was judged resectable, so their evidence does not cover a patient whose disease is stated locally advanced and unresectable, or metastatic. Whether disease is resectable is a judgement for the surgical team; this gate acts only on what was stated.";
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Facts in words
@@ -989,6 +1025,14 @@ export function contraindicationAlertsFor(
         alerts.push({
           option: o.id, gate: pfi.gate, kind: "contraindication", severity: pfi.severity, dimension: "platinumFreeMonths",
           values: [String(pfi.value)], drugs: pfi.drugs, deferredToModel: false, detail: pfi.detail, basis: pfi.basis,
+        });
+      }
+      // The cumulative anthracycline dose holds a further course on the board as in the plan (December 2026).
+      const cumulative = anthracyclineCumulative(optionDrugs(o), context.atoms);
+      if (cumulative) {
+        alerts.push({
+          option: o.id, gate: "anthracycline-cumulative", kind: "contraindication", severity: cumulative.severity, dimension: cumulative.atom,
+          values: [String(cumulative.value)], drugs: cumulative.drugs, deferredToModel: false, detail: cumulative.detail, basis: cumulative.basis,
         });
       }
     }
@@ -1343,6 +1387,25 @@ function platinumFreeIntervalFinding(
   };
 }
 
+/**
+ * The cumulative anthracycline dose already given, against a further course of any drug of the class (`ANTHRACYCLINES`):
+ * a hold at 400 mg/m² of doxorubicin, 900 mg/m² of epirubicin or 450 mg/m² of liposomal doxorubicin (the atoms and doses
+ * of ReasoningWorkbenchSafety.ts `ANTHRACYCLINE_CUMULATIVE_ATOMS`, which the browser reads too). Shared by the board and
+ * the plan; the dimension is the first atom crossed.
+ */
+function anthracyclineCumulative(drugs: readonly string[], atoms: AtomicValues | undefined):
+  (ContextFinding & { gate: "anthracycline-cumulative"; atom: "priorDoxorubicinMgM2" | "priorEpirubicinMgM2" | "priorLiposomalDoxorubicinMgM2"; value: number }) | undefined {
+  const found = drugs.filter(d => ANTHRACYCLINES.includes(d));
+  const crossed = anthracyclineCumulativeLite(atoms as Parameters<typeof anthracyclineCumulativeLite>[0]);
+  if (!found.length || !crossed.length) return undefined;
+  const given = crossed.map(c => `${c.value} mg/m² of ${c.drug}${c.drug === "doxorubicin" ? " (doxorubicin-equivalent)" : ""}`).join(" and ");
+  return {
+    gate: "anthracycline-cumulative", atom: crossed[0].atom as "priorDoxorubicinMgM2", value: crossed[0].value, severity: "hold", drugs: found,
+    detail: `cumulative anthracycline exposure of ${given} already given, and this option gives ${found.join(", ")}: a further course adds to a dose at which cardiomyopathy risk is high; cardiac review, and an anthracycline-free alternative considered`,
+    basis: ANTHRACYCLINE_CUMULATIVE_BASIS,
+  };
+}
+
 /** Shared by the board and the plan. These measurements affect safety, independently of trial eligibility. */
 function measuredDrugFindings(
   drugs: readonly string[], patient: Situation, atoms: AtomicValues | undefined, alternatives: readonly (readonly string[])[],
@@ -1386,11 +1449,11 @@ function measuredDrugFindings(
 
   // The review describes when sensory neuropathy often emerges. The label sets no lifetime dose ceiling.
   const prior = num(atoms, "priorCisplatinMgM2");
-  if (prior !== undefined && prior >= 300 && drugs.includes("cisplatin")) {
+  if (prior !== undefined && prior >= CISPLATIN_CUMULATIVE_REVIEW_MG_M2 && drugs.includes("cisplatin")) {
     out.push({
       gate: "cisplatin-cumulative", value: prior, severity: "warning", drugs: ["cisplatin"],
       detail: `The cumulative cisplatin dose already given is ${prior} mg/m². Review nerve symptoms, hearing and kidney function before further cisplatin.`,
-      basis: "Sensory neuropathy often becomes evident after at least 300 mg/m² of cisplatin and can occur earlier (Albers and colleagues, Cochrane review, https://pmc.ncbi.nlm.nih.gov/articles/PMC10891440/). This dose prompts review. The US label describes worsening nerve and kidney toxicity with repeated courses and cumulative hearing toxicity (sections 5.1, 5.2 and 5.6, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=508496cb-3441-46b3-a4fe-e0d440e6adc6).",
+      basis: CISPLATIN_CUMULATIVE_BASIS,
     });
   }
   return out;
@@ -1420,16 +1483,11 @@ export function contextSafetyFindings(
   if (lvef !== undefined && lvef < 50 && cardiotoxic.length) {
     out.push({ gate: "cardiac-lvef-measured", severity: "hold", drugs: cardiotoxic,
       detail: `left ventricular ejection fraction (LVEF) ${lvef}%, below 50%, and this option gives ${cardiotoxic.join(", ")}: not started without a cardiac review`,
-      basis: "Anthracyclines and HER2-directed drugs can reduce the left ventricular ejection fraction. With the fraction already reduced, they are not started without a cardiac review." });
+      basis: CARDIAC_LVEF_BASIS });
   }
 
-  const priorAnthracycline = num(atoms, "priorDoxorubicinMgM2");
-  const anthracyclines = of(ANTHRACYCLINES);
-  if (priorAnthracycline !== undefined && priorAnthracycline >= 400 && anthracyclines.length) {
-    out.push({ gate: "anthracycline-cumulative", severity: "hold", drugs: anthracyclines,
-      detail: `cumulative anthracycline exposure of ${priorAnthracycline} mg/m² doxorubicin-equivalent already given, and this option gives ${anthracyclines.join(", ")}: a further course adds to a dose at which cardiomyopathy risk is high; cardiac review, and an anthracycline-free alternative considered`,
-      basis: "Anthracycline cardiomyopathy rises with the lifetime cumulative dose. A further course is not started at a cumulative doxorubicin-equivalent dose of 400 mg/m² or more without a cardiac review." });
-  }
+  const cumulative = anthracyclineCumulative(drugs, atoms);
+  if (cumulative) out.push({ gate: cumulative.gate, severity: cumulative.severity, drugs: cumulative.drugs, detail: cumulative.detail, basis: cumulative.basis });
 
   // The measured atom and the stated dimension are one fact: a history measured here and stated as `priorIld` is
   // spoken for by the Situation gates (`ild-deruxtecan`, `ild-checkpoint`, `ild-labelled`), so it is not said twice.
@@ -1440,7 +1498,7 @@ export function contextSafetyFindings(
     const held = ild === "active" ? [...adcs, ...labelled, ...checkpoints] : adcs;
     const warned = ild === "active" ? [] : [...labelled, ...checkpoints];
     const what = ild === "active" ? "active interstitial lung disease (ILD)" : "a history of interstitial lung disease (ILD)";
-    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates, EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
+    const basis = "Interstitial lung disease or pneumonitis is a labelled, sometimes fatal toxicity of deruxtecan conjugates, EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine, bleomycin, everolimus, methotrexate, carmustine and busulfan, and an immune-related toxicity of checkpoint inhibitors. With ILD active, none is started without a pulmonary review.";
     if (held.length) out.push({ gate: "ild-measured", severity: "hold", drugs: held, basis, detail: `${what}, and this option gives ${held.join(", ")}, which can cause interstitial pneumonitis: not started without a pulmonary review` });
     if (warned.length) out.push({ gate: "ild-measured", severity: "warning", drugs: warned, basis, detail: `${what}, and this option gives ${warned.join(", ")}, which can cause interstitial pneumonitis: review before starting` });
   }

@@ -82,7 +82,7 @@ describe("pre-treatment screens", () => {
     const own: Record<string, RegExp> = {
       dpydStatus: /dpyd|\bdpd\b/i, hbvStatus: /hbv|hepatitis b/i, cardiacFunction: /cardiacFunction|lvef|ejection fraction/i, baselineQtc: /ecg|qtc/i,
       thiamineLevel: /thiamine/i, pemetrexedSupplementation: /folic acid|B12/i, tumourLysisRisk: /tumour lysis|\bTLS\b/i,
-      crsMonitoring: /cytokine release|\bCRS\b/i,
+      crsMonitoring: /cytokine release|\bCRS\b/i, renalFunction: /creatinine|renal|kidney/i,
     };
     for (const rule of PRETREATMENT_SCREENS) {
       expect(own[rule.dimension].test(rule.test + rule.basis), rule.dimension).toBe(true);

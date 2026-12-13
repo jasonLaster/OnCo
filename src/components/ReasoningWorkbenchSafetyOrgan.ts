@@ -61,6 +61,85 @@ export const organRulesLite: OrganRules = {
   },
 };
 
+/**
+ * Baseline neutrophil floors the cytotoxic labels state themselves (DailyMed, read 2026-12-12), for drugs whose corpus
+ * dosing record gives none. Each entry is the label's own threshold and words; the first entry of a drug whose `when`
+ * holds and whose floor is crossed speaks, and it takes the place of any compiled floor for that drug. A stated band
+ * proves a floor crossed only when its whole range lies under it, as for the compiled floors. `inclusive`: the label
+ * bars the floor itself (Jevtana, "≤1,500"). Labels read and found to give no baseline floor, only a count to recover
+ * before a later cycle or a reduction after a nadir, are not here: epirubicin, liposomal doxorubicin, irinotecan,
+ * oxaliplatin, etoposide, carboplatin, cisplatin, lomustine, melphalan, daunorubicin, busulfan, idarubicin, cytarabine,
+ * vincristine, dactinomycin, procarbazine, bleomycin, ifosfamide and methotrexate. Cyclophosphamide is not here either:
+ * its label bars neutrophils of 1,500 or fewer only together with platelets under 50,000.
+ */
+export type LabelCountFloor = {
+  drug: string; floor: number; inclusive?: boolean; hold: boolean; basis: string;
+  /** The patient facts under which this floor is the label's: AIDS-related Kaposi sarcoma has its own for paclitaxel. */
+  when?: (patient: Readonly<Record<string, unknown>>) => boolean;
+};
+const statedOnly = (key: string, value: string) => (patient: Readonly<Record<string, unknown>>) => {
+  const v = patient[key];
+  return Array.isArray(v) && v.length > 0 && v.every(x => x === value);
+};
+const hivKs = statedOnly("ksType", "hiv-associated");
+const PACLITAXEL_ANC = "The US paclitaxel label sets a baseline neutrophil floor, and below it paclitaxel is not started until the count has recovered (Paclitaxel Injection, USP; DailyMed, setid ea28753a-8631-460a-bfdc-b101eb8ac84a, read 2026-12-12). It says: \"Paclitaxel Injection, USP should not be used in patients with solid tumors who have baseline neutrophil counts of <1,500 cells/mm³ or in patients with AIDS-related Kaposi’s sarcoma with baseline neutrophil counts of <1,000 cells/mm³.\"";
+export const LABEL_ANC_FLOORS: readonly LabelCountFloor[] = [
+  { drug: "paclitaxel", floor: 1000, hold: true, when: hivKs, basis: PACLITAXEL_ANC },
+  { drug: "paclitaxel", floor: 1500, hold: true, when: p => !hivKs(p), basis: PACLITAXEL_ANC },
+  {
+    drug: "nab-paclitaxel", floor: 1500, hold: true,
+    basis: "The US label of paclitaxel protein-bound particles (Abraxane; DailyMed, setid 24d10449-2936-4cd3-b7db-a7683db721e4, read 2026-12-12) says: \"Do not administer ABRAXANE therapy to patients with baseline neutrophil counts of less than 1,500 cells/mm³\". Below that count it is not started until the count has recovered.",
+  },
+  {
+    drug: "docetaxel", floor: 1500, hold: true,
+    basis: "The US docetaxel label (DailyMed, setid dd0ca36d-1f54-4568-8d19-a7152addcd52, read 2026-12-12) says: \"Do not administer Docetaxel to patients with neutrophil counts of <1500 cells/mm³.\" Below that count it is not started until the count has recovered.",
+  },
+  {
+    drug: "cabazitaxel", floor: 1500, inclusive: true, hold: true,
+    basis: "The US cabazitaxel label (Jevtana; DailyMed, setid de3d9c26-572b-4ea4-9b2d-dd58a2b3e8fa, read 2026-12-12) says: \"JEVTANA is contraindicated in patients with neutrophil counts of ≤1,500 cells/mm³.\" At or below that count it is not started.",
+  },
+  {
+    drug: "topotecan", floor: 1500, hold: true,
+    basis: "The US topotecan injection label (Hycamtin; DailyMed, setid eeee060c-a9ec-423e-a374-8484009f8524, read 2026-12-12) says: \"Administer first cycle only to patients with baseline neutrophil counts of greater than or equal to 1,500/mm³ and platelet counts greater than or equal to 100,000/mm³.\" Below that count it is not started.",
+  },
+  {
+    drug: "capecitabine", floor: 1500, hold: true,
+    basis: "The US capecitabine label (Xeloda; DailyMed, setid e702d84d-7162-4751-bf37-d724cc7e45a5, read 2026-12-12) says: \"XELODA is not recommended in patients with baseline neutrophil counts <1.5 × 10⁹/L or platelet counts <100 × 10⁹/L.\" Below that count it is not started without a review.",
+  },
+  {
+    drug: "temozolomide", floor: 1500, hold: true,
+    basis: "The US temozolomide label (Temodar; DailyMed, setid 046a9011-3911-4d3f-a15f-fbb56d5aad56, read 2026-12-12) says: \"Prior to dosing, withhold TEMODAR until patients have an absolute neutrophil count (ANC) of 1.5 x 10⁹/L or greater and a platelet count of 100 x 10⁹/L or greater.\"",
+  },
+  {
+    drug: "pemetrexed", floor: 1500, hold: true,
+    basis: "The US pemetrexed label (Pemetrexed for Injection; DailyMed, setid 9483f06f-d725-0928-32a7-63aa12426740, read 2026-12-12) says: \"Obtain a complete blood count at the beginning of each cycle. Do not administer pemetrexed for injection until the ANC is at least 1500 cells/mm³ and platelet count is at least 100,000 cells/mm³.\"",
+  },
+  {
+    drug: "liposomal-irinotecan", floor: 1500, hold: true,
+    basis: "The US irinotecan liposome label (Onivyde; DailyMed, setid c8b58efa-1820-48a4-b70d-62918fc4abfc, read 2026-12-12) says: \"Withhold ONIVYDE for absolute neutrophil count below 1500/mm³ or neutropenic fever.\"",
+  },
+  {
+    drug: "mitoxantrone", floor: 1500, hold: false,
+    basis: "The US mitoxantrone label sets a baseline neutrophil floor outside acute leukaemia, where a low count may be the disease itself, so the team reviews the count rather than holding treatment (Mitoxantrone Injection, USP (concentrate); DailyMed, setid 1634528a-30c5-4309-acc8-4c0293ae14ae, read 2026-12-12). It says: \"Except for the treatment of acute nonlymphocytic leukemia, mitoxantrone injection (concentrate) therapy generally should not be given to patients with baseline neutrophil counts of less than 1,500 cells/mm³.\"",
+  },
+  {
+    drug: "gemcitabine", floor: 500, hold: true,
+    basis: "The US gemcitabine label sets the dose on the day of treatment by the neutrophil count, in its dose-modification table (Gemcitabine Injection; DailyMed, setid e18ed1cb-7dd0-4001-bfda-17d1f4587fb8, read 2026-12-12). For pancreatic and non-small cell lung cancer it gives the full dose at 1,000 per microlitre or more, 75% of it from 500 to 999, and none below 500. For breast cancer it holds the day 1 dose below 1,500.",
+  },
+  {
+    drug: "gemcitabine", floor: 1000, hold: false,
+    basis: "The US gemcitabine label sets the dose on the day of treatment by the neutrophil count, in its dose-modification table (Gemcitabine Injection; DailyMed, setid e18ed1cb-7dd0-4001-bfda-17d1f4587fb8, read 2026-12-12). For pancreatic and non-small cell lung cancer it gives the full dose at 1,000 per microlitre or more, 75% of it from 500 to 999, and none below 500. For breast cancer it holds the day 1 dose below 1,500.",
+  },
+];
+
+/**
+ * Renal thresholds a label states that the interaction table does not compile, read by `clearance` like the compiled
+ * ones: a measured creatinine clearance below the cut is mapped to its band. Methotrexate: "Methotrexate elimination is
+ * reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using
+ * Cockcroft-Gault]" (Methotrexate Injection, 8.6; DailyMed, read 2026-12-12).
+ */
+export const LABEL_RENAL_RULES: Readonly<Record<string, RenalRule>> = { methotrexate: { kind: "crcl", below: 90 } };
+
 export type OrganGate = `${string}-renal` | `${string}-hepatic` | `${string}-anc` | `${string}-platelets`;
 type Facts = Readonly<Record<string, unknown>>;
 type OrganAlert = {
@@ -121,6 +200,18 @@ function liverFinding(rule: LiverRule, bands: unknown, atoms: SafetyAtomsLite) {
   return { dimension: "bilirubin" as const, values: [String(n)], hold: rule.kind !== "umol", basis };
 }
 
+/**
+ * Whether a measured count, or failing it a stated band, is under a floor: a band proves it only when its whole range
+ * is (a band "below N" with N at or under the floor). An inclusive floor is crossed at the floor itself.
+ */
+function crossed(floor: number, n: number | undefined, bands: unknown, inclusive = false): boolean {
+  if (n !== undefined) return inclusive ? n <= floor : n < floor;
+  return Array.isArray(bands) && bands.length > 0 && bands.every(b => {
+    const cut = /^below-(\d+)$/.exec(String(b));
+    return !!cut && Number(cut[1]) <= floor;
+  });
+}
+
 export function makeOrganScreen(rules: OrganRules) {
   return {
     bandGates: renalBandGates(rules.renal),
@@ -134,7 +225,7 @@ export function makeOrganScreen(rules: OrganRules) {
     clearance(gate: string, value: SafetyAtomsLite[string]) {
       const n = measured(value);
       if (n === undefined || !gate.endsWith("-renal")) return;
-      const rule = rules.renal[gate.slice(0, -6)];
+      const rule = rules.renal[gate.slice(0, -6)] ?? LABEL_RENAL_RULES[gate.slice(0, -6)];
       if (!rule || rule.kind === "egfr") return;
       return { n, values: affected(rule, n) ? [n < 30 ? "crcl-under-30" : n < 60 ? "crcl-30-to-59" : "crcl-60-or-higher"] : [] };
     },
@@ -155,9 +246,18 @@ export function makeOrganScreen(rules: OrganRules) {
         const hit = liver && liverFinding(liver, patient.hepaticFunction, atoms);
         if (hit) add(`${id}-hepatic`, hit.dimension, hit.values, hit.hold, hit.basis);
         if (!blood) continue;
+        const labelled = LABEL_ANC_FLOORS.filter(f => f.drug === id);
+        if (labelled.length) {
+          const n = measured(atoms.anc), bands = patient.anc;
+          const floor = labelled.find(f => (f.when?.(patient) ?? true) && crossed(f.floor, n, bands, f.inclusive));
+          if (floor) {
+            add(`${id}-anc`, "anc", n === undefined ? bands as string[] : [String(n)], floor.hold,
+              `The absolute neutrophil count is ${floor.inclusive ? "at or below" : "below"} ${floor.floor.toLocaleString("en-US")} per microlitre. ${floor.basis}`);
+          }
+        }
         for (const dimension of ["anc", "platelets"] as const) {
           const rule = rules.counts[id]?.[dimension];
-          if (!rule) continue;
+          if (!rule || (dimension === "anc" && labelled.length)) continue;
           const n = measured(atoms[dimension]), bands = patient[dimension];
           // A broader band cannot prove that a narrower floor was crossed.
           const below = Array.isArray(bands) && bands.length && bands.every(b => {

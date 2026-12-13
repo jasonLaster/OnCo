@@ -1,4 +1,4 @@
-import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, topicalDrugs } from "@/lib/reasoning/safety-fitness";
+import { FITNESS_GATES, HEPATIC_FITNESS_GATES, REGIMEN_COMPONENTS as REGIMEN_COMPONENTS_LITE, systemic, topicalDrugs } from "@/lib/reasoning/safety-fitness";
 import { organScreenLite, type OrganGate } from "./ReasoningWorkbenchSafetyOrgan";
 import { ddiWarnings, STATED_CYP3A4_LITE, type DdiGate } from "./ReasoningWorkbenchSafetyDdi";
 import { evaluateEligibilityLite, unreadDimensionsLite, withoutIndeterminateLite } from "@/lib/reasoning/eligibility";
@@ -40,7 +40,11 @@ export type SafetyGateLiteId =
   | "hepatic-perfusion-cardiac" | "hepatic-perfusion-anticoagulation" | "hepatic-perfusion-bleeding" | "bleeding-anticoagulation-prophylactic"
   // Wave 26A.
   | "hepatic-perfusion-liver" | "hepatic-perfusion-varices" | "hepatic-perfusion-cns" | "varices-bleeding"
-  | "dpyd-deficiency" | "ugt1a1-homozygous" | "qt-prolongation" | "platinum-free-interval";
+  | "dpyd-deficiency" | "ugt1a1-homozygous" | "qt-prolongation" | "platinum-free-interval"
+  // Clinical-safety sweep (December 2026): methotrexate's renal label, hepatitis B and transplant or autoimmune history,
+  // a preoperative option for unresectable disease, the assay gates, and the cumulative-dose atoms.
+  | "methotrexate-renal" | "hbv-reactivation" | "transplant-autoimmune" | "preoperative-unresectable" | "pdl1-assay" | "plasma-ctdna-negative"
+  | "anthracycline-cumulative" | "cisplatin-cumulative";
 
 export { REGIMEN_COMPONENTS_LITE };
 
@@ -54,15 +58,50 @@ export const STRATEGY_COMPONENTS_LITE: { readonly [strategy: string]: readonly s
   "four-cycles-abvd": ["doxorubicin", "bleomycin", "vinblastine", "dacarbazine"],
 };
 
+/**
+ * The bases the engine and this mirror share, written once here and imported by patient-safety.ts so that they cannot
+ * drift (December 2026). Each quotation is the US label's, read on DailyMed on 2026-12-12.
+ */
+export const CARDIAC_LVEF_BASIS = "Anthracyclines and HER2-directed drugs can reduce the left ventricular ejection fraction. With the fraction already reduced, they are not started without a cardiac review. The liposomal anthracyclines and the anthracenedione mitoxantrone carry the same warning on their US labels (DailyMed, read 2026-12-12). The doxorubicin hydrochloride liposome injection label says: \"Assess left ventricular cardiac function prior to initiation of doxorubicin hydrochloride liposome injection and during and after treatment\" (boxed warning; setid cf25a018-e795-49e4-8533-a581f8366dd9). The mitoxantrone label says: \"All patients should have baseline quantitative evaluation of left ventricular ejection fraction (LVEF) using appropriate methodology (ex. Echocardiogram, multi-gated radionuclide angiography (MUGA), MRI, etc.).\" (setid 1634528a-30c5-4309-acc8-4c0293ae14ae). The label of Vyxeos, liposomal daunorubicin with cytarabine, says: \"VYXEOS treatment is not recommended in patients with LVEF that is less than normal.\" (5.3; setid 7ea701ce-e7d3-4349-a9c2-642a501d45c8). No current US label of DaunoXome, the liposomal daunorubicin given on its own for Kaposi sarcoma, was found on DailyMed; the Vyxeos label is read for its daunorubicin.";
+/** The labelled pneumonitis gate's basis: the drugs of `DRUG_LISTS_LITE.ildLabelled`. */
+export const ILD_LABELLED_BASIS = "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine, bleomycin, everolimus, methotrexate, carmustine and busulfan, sometimes fatal. Their US labels say so (DailyMed, read 2026-12-12). \"Non-infectious pneumonitis is a class effect of rapamycin derivatives.\" (Afinitor, everolimus, 5.1). \"Methotrexate-induced pulmonary toxicity including acute or chronic interstitial pneumonitis and irreversible or fatal cases can occur at all dose levels.\" (Methotrexate Injection, 5.10). \"Carmustine for Injection causes dose-related pulmonary toxicity.\" and \"Delayed pulmonary toxicity can occur years after treatment, and can result in death\" (Carmustine for Injection, boxed warning). \"Bronchopulmonary dysplasia with pulmonary fibrosis is a rare but serious complication following chronic busulfan therapy.\" (Busulfex, busulfan, 5.6). A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.";
+/** Methotrexate's renal gate: the label's clearance below 90 mL/min, and its warning of acute renal failure. */
+export const METHOTREXATE_RENAL_BASIS = "The US methotrexate injection label (DailyMed, setid a63364d5-4dfa-49d7-8a5e-c8959ae1d37a, read 2026-12-12) says: \"Methotrexate elimination is reduced in patients with renal impairment [creatinine clearance (CLcr) less than 90 mL/min, calculated using Cockcroft-Gault]\" (8.6). It says: \"Patients with renal impairment are at increased risk for methotrexate adverse reactions\" and \"Consider reducing the dose or discontinuing Methotrexate Injection in patients with renal impairment as appropriate.\" (8.6). It warns: \"Methotrexate can cause renal toxicity including irreversible acute renal failure.\" (5.6). Below 30 mL/min methotrexate is not started until a renal and oncology review. Below 90 mL/min the dose, hydration and monitoring are reviewed with the clearance before starting.";
+/** The cumulative anthracycline atoms and the dose at which each holds a further course of the class. */
+export const ANTHRACYCLINE_CUMULATIVE_ATOMS: readonly { atom: string; drug: string; holdAtMgM2: number }[] = [
+  { atom: "priorDoxorubicinMgM2", drug: "doxorubicin", holdAtMgM2: 400 },
+  { atom: "priorEpirubicinMgM2", drug: "epirubicin", holdAtMgM2: 900 },
+  { atom: "priorLiposomalDoxorubicinMgM2", drug: "liposomal doxorubicin", holdAtMgM2: 450 },
+];
+export const ANTHRACYCLINE_CUMULATIVE_BASIS = "Anthracycline cardiomyopathy rises with the lifetime cumulative dose. A further course is not started at a cumulative doxorubicin-equivalent dose of 400 mg/m² or more without a cardiac review. The labels count the whole class together (DailyMed, read 2026-12-12). \"The risk of cardiomyopathy was 11% when the cumulative anthracycline dose was between 450 mg/m² to 550 mg/m².\" (doxorubicin hydrochloride liposome injection, boxed warning). \"Include prior use of other anthracyclines or anthracenediones in calculations of cumulative dose.\" (the same label, 5.1). \"The risk of cardiomyopathy is proportional to the cumulative exposure with incidence rates from 0.9% at a cumulative dose of 550 mg/m², 1.6% at 700 mg/m², and 3.3% at 900 mg/m².\" (Ellence, epirubicin). So a further anthracycline, liposomal anthracycline or mitoxantrone is held for a cardiac review once 400 mg/m² of doxorubicin, 900 mg/m² of epirubicin or 450 mg/m² of liposomal doxorubicin has been given. The board converts no dose of one drug into another's.";
+/** patient-safety.ts `measuredDrugFindings`: the cumulative cisplatin dose that prompts a review, and its basis. */
+export const CISPLATIN_CUMULATIVE_REVIEW_MG_M2 = 300;
+export const CISPLATIN_CUMULATIVE_BASIS = "Sensory neuropathy often becomes evident after at least 300 mg/m² of cisplatin and can occur earlier (Albers and colleagues, Cochrane review, https://pmc.ncbi.nlm.nih.gov/articles/PMC10891440/). This dose prompts review. The US label describes worsening nerve and kidney toxicity with repeated courses and cumulative hearing toxicity (sections 5.1, 5.2 and 5.6, https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=508496cb-3441-46b3-a4fe-e0d440e6adc6).";
+
+/**
+ * The cumulative anthracycline atoms an option's class drugs cross (patient-safety.ts `anthracyclineCumulative`): each
+ * atom at or above its hold, with the dose given. Shared by the engine and this mirror.
+ */
+export function anthracyclineCumulativeLite(atoms: SafetyAtomsLite | undefined): { atom: string; drug: string; value: number; holdAtMgM2: number }[] {
+  return ANTHRACYCLINE_CUMULATIVE_ATOMS.flatMap((a) => {
+    const value = numLite(atoms, a.atom);
+    return value !== undefined && value >= a.holdAtMgM2 ? [{ ...a, value }] : [];
+  });
+}
+
 /** patient-safety.ts `CHECKPOINT_INHIBITORS`, `ANTHRACYCLINES`, `HER2_DIRECTED`, `LVEF_LABELLED`, `NEUROTOXIC`, `ILD_HIGH_RISK_ADCS`, `ILD_LABELLED`. */
 export const DRUG_LISTS_LITE = {
   checkpoint: ["pembrolizumab", "nivolumab", "atezolizumab", "durvalumab", "avelumab", "cemiplimab", "dostarlimab", "ipilimumab", "tremelimumab", "relatlimab", "tislelizumab", "sugemalimab", "retifanlimab", "camrelizumab", "toripalimab", "sintilimab"],
-  anthracyclines: ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin"],
+  /** The anthracyclines, their liposomal forms and the anthracenedione mitoxantrone, which the labels count together. */
+  anthracyclines: ["doxorubicin", "epirubicin", "daunorubicin", "idarubicin", "pegylated-liposomal-doxorubicin", "liposomal-daunorubicin", "mitoxantrone"],
   her2Directed: ["trastuzumab", "pertuzumab", "trastuzumab-emtansine", "trastuzumab-deruxtecan", "zanidatamab"],
   lvefLabelled: ["trametinib", "ripretinib", "ponatinib"],
   neurotoxic: ["oxaliplatin", "paclitaxel", "nab-paclitaxel", "docetaxel", "enfortumab-vedotin", "bortezomib", "cisplatin", "vincristine", "brentuximab-vedotin", "polatuzumab-vedotin"],
   ildAdcs: ["trastuzumab-deruxtecan", "datopotamab-deruxtecan"],
-  ildLabelled: ["osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine", "bleomycin"],
+  ildLabelled: [
+    "osimertinib", "gefitinib", "erlotinib", "afatinib", "lazertinib", "palbociclib", "ribociclib", "abemaciclib", "alpelisib", "gemcitabine", "bleomycin",
+    "everolimus", "methotrexate", "carmustine", "busulfan",
+  ],
   // Label ids only. The test checks the lists against reproductive-safety.ts without bundling label text.
   pregnancyContraindicated: [
     "bexarotene", "radioiodine",
@@ -139,6 +178,20 @@ const pelvicLite = (id: string, cancer?: string) =>
 const abdominalLite = (id: string): boolean => id === "pancreatic-radiotherapy" || id === "retroperitoneal-radiotherapy";
 const RADIOTHERAPY_PREGNANCY_BASIS_LITE = "Radiotherapy to the pelvis cannot be given in pregnancy without severe or lethal harm to the fetus (ICRP Publication 84). As a precaution this board also rules out pancreatic and retroperitoneal fields because safe distance from the fetus cannot be assumed. Other radiotherapy is not started until a medical physicist has estimated the fetal dose and the radiation oncology and obstetric teams have reviewed the plan.";
 
+/** Resectability values that rule out an operation, and the preoperative gate's basis (patient-safety.ts). */
+export const UNRESECTABLE_LITE: readonly string[] = ["locally-advanced", "metastatic"];
+export const PREOPERATIVE_BASIS = "Treatment given before surgery presupposes an operation. The trials behind an option written only for the preoperative (neoadjuvant) phase enrolled people whose disease was judged resectable, so their evidence does not cover a patient whose disease is stated locally advanced and unresectable, or metastatic. Whether disease is resectable is a judgement for the surgical team; this gate acts only on what was stated.";
+export const PLASMA_BASIS = "A negative plasma ctDNA result does not exclude an actionable alteration: a tumour that sheds little DNA reads negative whatever it carries. A targeted treatment is not ruled out on it without a tissue test.";
+export const PDL1_BASIS = "The PD-L1 assays (22C3, 28-8, SP142, SP263) and their scoring are not interchangeable at every cut-point, and this graph does not record which assay each trial validated. A result is read against a trial's cut-point only when it comes from that trial's assay or one shown concordant at it.";
+/** patient-safety.ts `PDL1_DIMENSIONS` and `ASSAY_NEGATIVE_VALUES`, for the assay gates. */
+export const ASSAY_LITE = {
+  pdl1Dimensions: ["pdl1TumourCells", "pdl1Cps", "javelinPdL1"],
+  negativeValues: {
+    driverAlteration: "no-egfr-alk", brafV600: "wild-type", esr1Mutation: "wild-type", pi3kAktPten: "unaltered", hrrAlteration: "none-detected",
+    tumourBrca: "wild-type", rasStatus: "wild-type", brafStatus: "wild-type", mismatchRepair: "proficient", flt3Status: "wild-type",
+  } as { readonly [dimension: string]: string },
+} as const;
+
 type GateLite = {
   id: SafetyGateLiteId;
   systemicOnly?: boolean;
@@ -158,6 +211,17 @@ const hit = (list: readonly string[], severity: SafetySeverityLite) => (drugs: r
   const found = drugs.filter((d) => list.includes(d));
   return found.length ? { drugs: found, severity } : undefined;
 };
+
+/**
+ * Methotrexate's renal gate, shared with patient-safety.ts: held below 30 mL/min, a warning from 30 to 59 and, with a
+ * measured clearance, from 60 to 89 mL/min, which the label still calls renal impairment. Without a stated value the
+ * gravest is assumed.
+ */
+export function methotrexateRenalLite(drugs: readonly string[], values?: readonly string[]): { drugs: string[]; severity: SafetySeverityLite } | undefined {
+  if (!drugs.includes("methotrexate")) return undefined;
+  const severe = !values || values.every((v) => v === "crcl-under-30");
+  return { drugs: ["methotrexate"], severity: severe ? "hold" : "warning" };
+}
 
 export const SAFETY_GATES_LITE: readonly GateLite[] = [
   ...organScreenLite.bandGates,
@@ -210,8 +274,13 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
     basis: "The US pemetrexed label says: \"Do not administer Pemetrexed Injection if the creatinine clearance is less than 45 mL/min\" (Cockcroft-Gault), and withholds it until clearance is 45 mL/min or more (DailyMed, setid 7ac04ab7-7f8c-46ce-ab56-a7a08cd02ab3, read 2026-12-12). The interaction table (src/data/interactions.ts) records the same floor: \"Not recommended for CrCl below 45.\"",
   },
   {
+    id: "methotrexate-renal", dimension: "renalFunction", when: ["crcl-30-to-59", "crcl-under-30"],
+    match: (drugs, values) => methotrexateRenalLite(drugs, values),
+    basis: METHOTREXATE_RENAL_BASIS,
+  },
+  {
     id: "cardiac-lvef", dimension: "cardiacFunction", when: ["lvef-reduced"], match: hit([...DRUG_LISTS_LITE.anthracyclines, ...DRUG_LISTS_LITE.her2Directed], "hold"),
-    basis: "Anthracyclines and HER2-directed drugs can reduce the left ventricular ejection fraction. With the fraction already reduced, they are not started without a cardiac review.",
+    basis: CARDIAC_LVEF_BASIS,
   },
   {
     id: "cardiac-lvef-labelled", dimension: "cardiacFunction", when: ["lvef-reduced"], match: hit(DRUG_LISTS_LITE.lvefLabelled, "warning"),
@@ -231,7 +300,7 @@ export const SAFETY_GATES_LITE: readonly GateLite[] = [
   },
   {
     id: "ild-labelled", dimension: "priorIld", when: ["history-of-ild"], match: hit(DRUG_LISTS_LITE.ildLabelled, "warning"),
-    basis: "Interstitial lung disease or pneumonitis is a labelled warning of EGFR tyrosine kinase inhibitors, the CDK4/6 inhibitors, alpelisib, gemcitabine and bleomycin, sometimes fatal. A history of ILD or pneumonitis needs a pulmonary review and a plan for monitoring before one is started.",
+    basis: ILD_LABELLED_BASIS,
   },
   {
     id: "hepatic-perfusion-cardiac", dimension: "cardiacFunction", when: ["lvef-reduced"],
@@ -262,6 +331,16 @@ export const SCREEN_LISTS_LITE = {
     "voriconazole",
   ],
   eitherOrStrategies: ["physician-choice-cabozantinib-or-vandetanib"],
+  /** patient-safety.ts `ANTI_CD20`, `HBV_LABELLED` and `HORMONAL`: the hepatitis B gates' drugs. */
+  antiCd20: ["rituximab", "obinutuzumab", "ofatumumab"],
+  hbvLabelled: [
+    "axicabtagene-ciloleucel", "lisocabtagene-maraleucel", "brexucabtagene-autoleucel", "tisagenlecleucel", "ciltacabtagene-autoleucel", "idecabtagene-vicleucel",
+    "ibrutinib", "acalabrutinib", "zanubrutinib", "daratumumab", "ruxolitinib", "momelotinib",
+  ],
+  hormonal: [
+    "tamoxifen", "letrozole", "anastrozole", "exemestane", "fulvestrant", "elacestrant", "abiraterone", "enzalutamide", "apalutamide", "darolutamide",
+    "goserelin", "leuprolide", "degarelix", "relugolix", "triptorelin", "octreotide", "lanreotide", "octreotide-lanreotide", "thyrotropin-alfa",
+  ],
 } as const;
 const QT_START_LITE: readonly string[] = Object.keys(SCREEN_LISTS_LITE.qtStartLimitMs);
 const QT_MONITORED_LITE: readonly string[] = SCREEN_LISTS_LITE.qtProlonging.filter((d) => !QT_START_LITE.includes(d));
@@ -372,6 +451,38 @@ export const SCREEN_GATES_LITE: readonly GateLite[] = [
     },
     basis: "These drugs prolong the QT interval: a warning on their US label, or a known or possible risk on the CredibleMeds list (the interaction table, src/data/interactions.ts). With a corrected QT already above 480 ms, electrolytes, other QT-prolonging medicines and ECG monitoring need review before starting. Nilotinib is held, not only warned: the Tasigna label carries a boxed warning for QT prolongation and sudden deaths, contraindicates it with hypokalaemia, hypomagnesaemia or long QT syndrome, and withholds it when the QTc is above 480 ms on treatment (DailyMed, read 2026-12-12); it sets no starting threshold of its own.",
   },
+  // Hepatitis B and a transplant or autoimmune history (December 2026), as the engine orders them.
+  {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["hbsag-positive", "resolved-anti-hbc-positive"],
+    match: hit(SCREEN_LISTS_LITE.antiCd20, "hold"),
+    basis: "Anti-CD20 antibodies carry a boxed warning for hepatitis B reactivation, which can cause fulminant hepatitis, in people with current or resolved infection. Antiviral prophylaxis is started before the antibody, and the liver monitored; without it, the antibody is not started.",
+  },
+  {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["hbsag-positive", "resolved-anti-hbc-positive"],
+    match: hit(SCREEN_LISTS_LITE.hbvLabelled, "warning"),
+    basis: "The US labels of the CAR T-cell products, acalabrutinib, zanubrutinib, ibrutinib and daratumumab name hepatitis B reactivation, which can cause fulminant hepatitis, hepatic failure and death; the CAR T-cell labels ask for HBV screening before cells are collected. The ruxolitinib and momelotinib labels report rising hepatitis B viral load in chronic infection on JAK inhibitors, and the ruxolitinib label asks about past hepatitis B before treatment. With current or past infection (surface antigen, or core antibody alone), a clinician experienced in hepatitis B plans antiviral prophylaxis or monitoring of HBV DNA and liver tests before treatment starts.",
+  },
+  {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["hbsag-positive"],
+    match: (drugs) => {
+      const found = systemic(drugs).filter((d) => !(SCREEN_LISTS_LITE.hormonal as readonly string[]).includes(d));
+      return found.length ? { drugs: found, severity: "warning" } : undefined;
+    },
+    basis: "With chronic hepatitis B (surface antigen positive), the ASCO provisional clinical opinion (Hwang and colleagues, J Clin Oncol 2020) advises antiviral prophylaxis for anyone receiving any systemic anticancer therapy other than hormonal therapy alone, through treatment and for at least 12 months after it, with care coordinated with a clinician experienced in hepatitis B.",
+  },
+  {
+    id: "hbv-reactivation", kind: "contraindication", dimension: "hbvStatus", systemicOnly: true, when: ["resolved-anti-hbc-positive"],
+    match: (drugs) => {
+      const found = systemic(drugs).filter((d) => !(SCREEN_LISTS_LITE.hormonal as readonly string[]).includes(d));
+      return found.length ? { drugs: found, severity: "warning" } : undefined;
+    },
+    basis: "With past hepatitis B (surface antigen negative, core antibody positive), the ASCO provisional clinical opinion (Hwang and colleagues, J Clin Oncol 2020) advises monitoring the surface antigen and alanine aminotransferase during systemic anticancer therapy not clearly associated with a high risk of reactivation, and starting antiviral therapy if HBV reactivates; anti-CD20 antibodies and stem-cell transplantation instead call for prophylaxis.",
+  },
+  {
+    id: "transplant-autoimmune", kind: "contraindication", dimension: "immuneHistory", when: ["solid-organ-transplant", "active-autoimmune-disease"],
+    match: hit(DRUG_LISTS_LITE.checkpoint, "hold"),
+    basis: "Checkpoint inhibitors can provoke rejection of a transplanted organ and flares of autoimmune disease, and their registration trials excluded people with a solid-organ transplant or active autoimmune disease needing systemic treatment. The evidence does not cover this patient; a checkpoint inhibitor is not started without a transplant or specialist review.",
+  },
 ];
 const SCREEN_GATE_SET = new Set<GateLite>(SCREEN_GATES_LITE);
 
@@ -416,6 +527,15 @@ export function measuredAlertsLite(o: SafetyOptionLite, patient: Patient, atoms:
   if (raw !== undefined && qtc === undefined) {
     const found = among(SCREEN_LISTS_LITE.qtProlonging, drugs);
     if (found.length) qt("warning", found);
+  }
+  const cisplatin = numLite(atoms, "priorCisplatinMgM2");
+  if (cisplatin !== undefined && cisplatin >= CISPLATIN_CUMULATIVE_REVIEW_MG_M2 && drugs.includes("cisplatin")) {
+    out.push({ option: o.id, gate: "cisplatin-cumulative", severity: "warning", dimension: "priorCisplatinMgM2", drugs: ["cisplatin"], deferredToModel: false, basis: CISPLATIN_CUMULATIVE_BASIS });
+  }
+  const anthracyclines = among(DRUG_LISTS_LITE.anthracyclines, drugs);
+  const crossed = anthracyclineCumulativeLite(atoms);
+  if (anthracyclines.length && crossed.length) {
+    out.push({ option: o.id, gate: "anthracycline-cumulative", severity: "hold", dimension: crossed[0].atom, drugs: anthracyclines, deferredToModel: false, basis: ANTHRACYCLINE_CUMULATIVE_BASIS });
   }
   const pfi = numLite(atoms, "platinumFreeMonths");
   if (pfi !== undefined && pfi < 6) {
@@ -584,6 +704,42 @@ function backboneMatchLite(o: SafetyOptionLite, match: GateLite["match"]): { dru
   return found.length ? { drugs: found, severity: "warning" } : undefined;
 }
 
+const allInLite = (values: unknown, set: readonly string[]): values is string[] =>
+  Array.isArray(values) && values.length > 0 && values.every((v) => set.includes(v));
+/** patient-safety.ts `preoperativeOnly`: every branch written only for the preoperative phase. No implication sets the phase. */
+const preoperativeOnlyLite = (branches: readonly Lite[]) =>
+  branches.length > 0 && branches.every((b) => allInLite(b.phase, ["neoadjuvant"]));
+
+/**
+ * patient-safety.ts `optionAlerts` for its assay gates: a negative plasma ctDNA result standing in for a tissue test on
+ * a dimension the option is written on, and a PD-L1 result read against a cut-point with its assay stated. `readsOwn`:
+ * the option's branches are written on the dimension; `readsModel`: the model's are.
+ */
+function assayAlertsLite(
+  o: SafetyOptionLite, branches: readonly Lite[], open: boolean, patient: Patient,
+  readsOwn: (d: string, value: unknown) => boolean, readsModel: (d: string, value: unknown) => boolean,
+): SafetyAlertLite[] {
+  const out: SafetyAlertLite[] = [];
+  const specimen = patient.specimenSource;
+  if (allInLite(specimen, ["plasma-ctdna-negative-tissue-untested"]) && !readsModel("specimenSource", specimen[0])) {
+    for (const [d, negative] of Object.entries(ASSAY_LITE.negativeValues)) {
+      if (!allInLite(patient[d], [negative]) || !readsOwn(d, negative)) continue;
+      const written = branches.map((b) => b[d]).filter((v): v is string[] => Array.isArray(v));
+      const restsOnNegative = open && written.some((vs) => vs.includes(negative));
+      const ruledOut = !open && written.length > 0 && written.every((vs) => !vs.includes(negative));
+      if (restsOnNegative || ruledOut) {
+        out.push({ option: o.id, gate: "plasma-ctdna-negative", severity: "warning", dimension: "specimenSource", drugs: [], deferredToModel: false, basis: PLASMA_BASIS });
+      }
+    }
+  }
+  const assay = patient.pdl1Assay;
+  if (Array.isArray(assay) && assay.length && !readsModel("pdl1Assay", assay[0])) {
+    const used = ASSAY_LITE.pdl1Dimensions.filter((d) => Array.isArray(patient[d]) && (patient[d] as unknown[]).length && readsOwn(d, (patient[d] as unknown[])[0]));
+    if (used.length) out.push({ option: o.id, gate: "pdl1-assay", severity: "warning", dimension: "pdl1Assay", drugs: [], deferredToModel: false, basis: PDL1_BASIS });
+  }
+  return out;
+}
+
 /** Whether these branches (and the model's situation, when given) are written on a dimension, implications included. */
 function readsDimension(branches: readonly (readonly Lite[])[], situation: Lite | undefined, dimension: string, cancer: string, parents: ReadonlyMap<string, string>, value: string): boolean {
   return unreadDimensionsLite(branches, situation, { cancer, [dimension]: [value] } as Lite, parents).length === 0;
@@ -638,14 +794,23 @@ export function safetyAlertsLite(
     return Array.isArray(values) && values.some(v => gate.when.includes(v)) && !values.some(v => gate.unless?.includes(v));
   });
   const pregnant = Array.isArray(patient.pregnancyStatus) && patient.pregnancyStatus.length > 0 && patient.pregnancyStatus.every(v => v === "pregnant");
+  const reads = (bs: readonly (readonly Lite[])[], s: Lite | undefined, d: string, value: unknown) => readsDimension(bs, s, d, patient.cancer, parents, String(value));
   for (const o of options) {
     const drugs = optionDrugsLite(o.intervention);
     const fields = radiotherapyItemsLite(o.intervention);
-    if (!drugs.length && !o.coAdministered?.length && !fields.length) continue;
     const branches = o.branches as unknown as Lite[];
     // As evaluateDecision does, an indeterminate assay is no result for an option written on a definite one: it leaves
     // the option open, so its safety screen still speaks (patient-safety.ts `assayResolvedPatient`).
-    if (evaluateEligibilityLite(branches, withoutIndeterminateLite(patient, branches), parents).eligibility === "ineligible") continue;
+    const open = evaluateEligibilityLite(branches, withoutIndeterminateLite(patient, branches), parents).eligibility !== "ineligible";
+    // The assay gates read the option's evidence, not its drugs, and speak for a closed option too (patient-safety.ts).
+    out.push(...assayAlertsLite(o, branches, open, patient, (d, v) => reads([branches], undefined, d, v), (d, v) => reads(allBranches, situation, d, v)));
+    if (!open) continue;
+    // A preoperative option for disease stated unresectable, where neither the option nor the model reads resectability.
+    const resectability = patient.resectability;
+    if (allInLite(resectability, UNRESECTABLE_LITE) && !reads(allBranches, situation, "resectability", resectability[0]) && preoperativeOnlyLite(branches)) {
+      out.push({ option: o.id, gate: "preoperative-unresectable", severity: "contraindicated", dimension: "resectability", drugs, deferredToModel: false, basis: PREOPERATIVE_BASIS });
+    }
+    if (!drugs.length && !o.coAdministered?.length && !fields.length) continue;
     const fitness = new Set<string>();
     const screened = new Set<string>();
     for (const gate of gates) {

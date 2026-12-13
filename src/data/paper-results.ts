@@ -110,6 +110,7 @@ import wave26ThoracicGynaeResults from "./paper-results-fulltext-wave26-thoracic
 import hemeLymphoidFullText from "./paper-results-fulltext-heme-lymphoid-2026-12.json";
 import pool02ThoracicGynaeResults from "./paper-results-fulltext-pool02-thoracic-gynae-2026-12.json";
 import pool12ThoracicGynaeResults from "./paper-results-fulltext-pool12-thoracic-gynae-2026-12.json";
+import pool16ThoracicGynaeResults from "./paper-results-fulltext-pool16-thoracic-gynae-2026-12.json";
 import pool03GiResults from "./paper-results-fulltext-pool03-gi-2026-12.json";
 import kaposiSarcoma from "./paper-results-kaposi-sarcoma-2026-12.json";
 import thymicTumours from "./paper-results-thymic-tumours-2026-12.json";
@@ -139,6 +140,7 @@ const batches: Record<string, unknown[]>[] = [dlbcl, reviewed, lung, metastaticN
   pool08HemeResults,
   pool11CnsRare,
   pool12ThoracicGynaeResults,
+  pool16ThoracicGynaeResults,
 ];
 const byPmid: Record<string, unknown[]> = {};
 for (const batch of batches) {

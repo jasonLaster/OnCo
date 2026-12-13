@@ -1,0 +1,2243 @@
+{
+  "31050774": [
+    {
+      "id": "p212-us-eligibility",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Estimated eligibility for a checkpoint inhibitor under US approvals",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Eligibility",
+        "text": "Eligibility | 1.54 (1.51-1.57) | 1.59 (1.56-1.62) | 1.63 (1.60-1.67) | 1.66 (1.62-1.69) | 26.86 (26.75-26.98) | 31.95 (31.84-32.07) | 39.54 (39.41-39.66) | 43.63 (43.51-43.75)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Share meeting the approved indications, regardless of treatment uptake",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2011",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.54,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.51,
+              "upper": 1.57
+            }
+          }
+        },
+        {
+          "group": "2012",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.59,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.56,
+              "upper": 1.62
+            }
+          }
+        },
+        {
+          "group": "2013",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.63,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.6,
+              "upper": 1.67
+            }
+          }
+        },
+        {
+          "group": "2014",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.66,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.62,
+              "upper": 1.69
+            }
+          }
+        },
+        {
+          "group": "2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 26.86,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 26.75,
+              "upper": 26.98
+            }
+          }
+        },
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 31.95,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 31.84,
+              "upper": 32.07
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 39.54,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 39.41,
+              "upper": 39.66
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 43.63,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 43.51,
+              "upper": 43.75
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "All cancers, % (95% CI)"
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p212-us-response",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Modelled share of the cancer population who could respond to a checkpoint inhibitor",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Benefit",
+        "text": "Benefit | 0.14 (0.13-0.15) | 0.15 (0.14-0.16) | 0.15 (0.14-0.16) | 0.53 (0.51-0.55) | 5.86 (5.80-5.92) | 8.36 (8.29-8.43) | 11.04 (10.96-11.12) | 12.46 (12.37-12.54)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2011",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.14,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.13,
+              "upper": 0.15
+            }
+          }
+        },
+        {
+          "group": "2012",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.15,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.14,
+              "upper": 0.16
+            }
+          }
+        },
+        {
+          "group": "2013",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.15,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.14,
+              "upper": 0.16
+            }
+          }
+        },
+        {
+          "group": "2014",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.53,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.51,
+              "upper": 0.55
+            }
+          }
+        },
+        {
+          "group": "2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 5.86,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 5.8,
+              "upper": 5.92
+            }
+          }
+        },
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 8.36,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 8.29,
+              "upper": 8.43
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 11.04,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 10.96,
+              "upper": 11.12
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 12.46,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 12.37,
+              "upper": 12.54
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "All cancers, % (95% CI)"
+      },
+      "analysis": "primary"
+    },
+    {
+      "id": "p212-us-melanoma",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Melanoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Melanoma",
+        "text": "Melanoma | 0.14 (0.13-0.15) | 0.15 (0.14-0.16) | 0.15 (0.14-0.16) | 0.53 (0.51-0.55) | 1.01 (0.99-1.03) | 1.02 (0.99-1.04) | 0.97 (0.95-1.00) | 0.92 (0.89-0.94)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2011",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.14,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.13,
+              "upper": 0.15
+            }
+          }
+        },
+        {
+          "group": "2012",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.15,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.14,
+              "upper": 0.16
+            }
+          }
+        },
+        {
+          "group": "2013",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.15,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.14,
+              "upper": 0.16
+            }
+          }
+        },
+        {
+          "group": "2014",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.53,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.51,
+              "upper": 0.55
+            }
+          }
+        },
+        {
+          "group": "2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.01,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.99,
+              "upper": 1.03
+            }
+          }
+        },
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.02,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.99,
+              "upper": 1.04
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.97,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.95,
+              "upper": 1.0
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.92,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.89,
+              "upper": 0.94
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-nsclc",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Non-small cell lung cancer contribution to the modelled share of responders across all cancers",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Non-small cell lung cancer",
+        "text": "Non-small cell lung cancer | NA | NA | NA | NA | 4.33 (4.28-4.38) |  |  |",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 4.33,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.28,
+              "upper": 4.38
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-nsclc-low",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Non-small cell lung cancer (PD-L1 0%-50%) contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Non-small cell lung cancer (PD-L1 0%-50%)",
+        "text": "Non-small cell lung cancer (PD-L1 0%-50%) | NA | NA | NA | NA | NA | 3.38 (3.34-3.43) | 4.30 (4.26-4.37) | 4.67 (4.62-4.73)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 3.38,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 3.34,
+              "upper": 3.43
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 4.3,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.26,
+              "upper": 4.37
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 4.67,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 4.62,
+              "upper": 4.73
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-nsclc-high",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Non-small cell lung cancer (PD-L1 >50%) contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Non-small cell lung cancer (PD-L1 >50%)",
+        "text": "Non-small cell lung cancer (PD-L1 >50%) | NA | NA | NA | NA | NA | 2.54 (2.50-2.58) | 2.48 (2.44-2.52) | 2.42 (2.38-2.45)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.54,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 2.5,
+              "upper": 2.58
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.48,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 2.44,
+              "upper": 2.52
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 2.42,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 2.38,
+              "upper": 2.45
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-renal",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Renal cell carcinoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Renal cell carcinoma",
+        "text": "Renal cell carcinoma | NA | NA | NA | NA | 0.51 (0.50-0.53) | 0.51 (0.50-0.53) | 0.52 (0.50-0.53) | 1.02 (1.00-1.05)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2015",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.51,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.5,
+              "upper": 0.53
+            }
+          }
+        },
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.51,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.5,
+              "upper": 0.53
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.52,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.5,
+              "upper": 0.53
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 1.02,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 1.0,
+              "upper": 1.05
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      },
+      "sourceConflict": {
+        "location": "Results, Responding to Immunotherapy",
+        "text": "Response for renal cell carcinoma was somewhat stable from 2015 to 2017 (0.51% for all years) but increased to 1.02% in 2018 with the approval of a different checkpoint inhibitor drug combination that reported a higher response rate.",
+        "note": "The table gives 0.52% for 2017. The text gives 0.51% for each year from 2015 through 2017. The annual estimates here follow the table."
+      }
+    },
+    {
+      "id": "p212-us-urothelial",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Urothelial carcinoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Urothelial carcinoma",
+        "text": "Urothelial carcinoma | NA | NA | NA | NA | NA | 0.43 (0.41-0.45) | 0.74 (0.71-0.77) | 0.75 (0.72-0.78)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.43,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.41,
+              "upper": 0.45
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.74,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.71,
+              "upper": 0.77
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.75,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.72,
+              "upper": 0.78
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-hodgkin",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Hodgkin lymphoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Hodgkin lymphoma",
+        "text": "Hodgkin lymphoma | NA | NA | NA | NA | NA | 0.12 (0.11-0.13) | 0.12 (0.11-0.13) | 0.12 (0.11-0.13)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.12,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.11,
+              "upper": 0.13
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.12,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.11,
+              "upper": 0.13
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.12,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.11,
+              "upper": 0.13
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-head-neck",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Head and neck squamous cell carcinoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Head and neck squamous cell carcinoma",
+        "text": "Head and neck squamous cell carcinoma | NA | NA | NA | NA | NA | 0.35 (0.34-0.37) | 0.36 (0.34-0.37) | 0.36 (0.34-0.38)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.35,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.34,
+              "upper": 0.37
+            }
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.36,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.34,
+              "upper": 0.37
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.36,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.34,
+              "upper": 0.38
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-merkel",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Merkel cell carcinoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Merkel cell carcinoma",
+        "text": "Merkel cell carcinoma | NA | NA | NA | NA | NA | NA | 0.05 (0.04-0.05) | 0.05 (0.04-0.05)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.05,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.04,
+              "upper": 0.05
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.05,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.04,
+              "upper": 0.05
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-msi-crc",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Microsatellite instability-high colorectal cancer contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Microsatellite instability-high colorectal cancer",
+        "text": "Microsatellite instability-high colorectal cancer | NA | NA | NA | NA | NA | NA | 0.12 (0.11-0.13) | 0.16 (0.15-0.17)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.12,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.11,
+              "upper": 0.13
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.16,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.15,
+              "upper": 0.17
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-liver",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Hepatocellular carcinoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Hepatocellular carcinoma",
+        "text": "Hepatocellular carcinoma | NA | NA | NA | NA | NA | NA | 0.69 (0.67-0.71) | 0.71 (0.69-0.73)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.69,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.67,
+              "upper": 0.71
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.71,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.69,
+              "upper": 0.73
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-msi-noncrc",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Microsatellite instability-high noncolorectal cancer contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Microsatellite instability-high noncolorectal cancer",
+        "text": "Microsatellite instability-high noncolorectal cancer | NA | NA | NA | NA | NA | NA | 0.46 (0.44-0.48) | 0.46 (0.44-0.48)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.46,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.44,
+              "upper": 0.48
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.46,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.44,
+              "upper": 0.48
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-gastric",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Gastric cancer contribution to the modelled share of responders across all cancers",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Gastric cancer",
+        "text": "Gastric | NA | NA | NA | NA | NA | NA | 0.24 (0.23-0.26) | 0.24 (0.22-0.25)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.24,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.23,
+              "upper": 0.26
+            }
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.24,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.22,
+              "upper": 0.25
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-pmbcl",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Primary mediastinal large B-cell lymphoma contribution to the modelled share of responders across all cancers",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Primary mediastinal large B-cell lymphoma",
+        "text": "Primary mediastinal large B-cell lymphoma | NA | NA | NA | NA | NA | NA | NA | 0.04 (0.03-0.04)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.04,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.03,
+              "upper": 0.04
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-cervical",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Cervical cancer contribution to the modelled share of responders across all cancers",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Cervical cancer",
+        "text": "Cervical cancer | NA | NA | NA | NA | NA | NA | NA | 0.10 (0.09-0.10)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.1,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.09,
+              "upper": 0.1
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-sclc",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Small cell lung cancer contribution to the modelled share of responders across all cancers",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Table, Small cell lung cancer",
+        "text": "Small cell lung cancer | NA | NA | NA | NA | NA | NA | NA | 0.45 (0.44-0.47)",
+        "tableHeader": "Eligibility or Benefit | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018"
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full population, assuming immediate access and the highest applicable label response rate",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.45,
+            "spread": {
+              "type": "confidence-interval",
+              "lower": 0.44,
+              "upper": 0.47
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table, section heading",
+        "text": "Cancer-specific benefit, % (95% CI)"
+      }
+    },
+    {
+      "id": "p212-us-eligible-nsclc",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Non-small cell lung cancer contribution to estimated checkpoint inhibitor eligibility across all cancers",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Results, Eligible for Immunotherapy",
+        "text": "As of 2018, the indications that contributed most to the eligibility estimate included NSCLC (21.48%), hepatocellular carcinoma (4.95%), and SCLC (3.79%) (Figure 2)."
+      },
+      "kind": "continuous-summary",
+      "measure": "Share of the full model population eligible for this indication",
+      "measureUnit": "percent",
+      "timepoint": "2018",
+      "groups": [
+        {
+          "group": "Non-small cell lung cancer",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 21.48
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "To determine the percentage of patients who could potentially be candidates for, and therefore benefit from, a checkpoint inhibitor drug, we used annual cancer deaths as a stand-in for annual incidence of advanced or metastatic disease."
+      }
+    },
+    {
+      "id": "p212-us-eligible-liver",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Hepatocellular carcinoma contribution to estimated checkpoint inhibitor eligibility across all cancers",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Results, Eligible for Immunotherapy",
+        "text": "As of 2018, the indications that contributed most to the eligibility estimate included NSCLC (21.48%), hepatocellular carcinoma (4.95%), and SCLC (3.79%) (Figure 2)."
+      },
+      "kind": "continuous-summary",
+      "measure": "Share of the full model population eligible for this indication",
+      "measureUnit": "percent",
+      "timepoint": "2018",
+      "groups": [
+        {
+          "group": "Hepatocellular carcinoma",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 4.95
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "To determine the percentage of patients who could potentially be candidates for, and therefore benefit from, a checkpoint inhibitor drug, we used annual cancer deaths as a stand-in for annual incidence of advanced or metastatic disease."
+      }
+    },
+    {
+      "id": "p212-us-eligible-sclc",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Small cell lung cancer contribution to estimated checkpoint inhibitor eligibility across all cancers",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Results, Eligible for Immunotherapy",
+        "text": "As of 2018, the indications that contributed most to the eligibility estimate included NSCLC (21.48%), hepatocellular carcinoma (4.95%), and SCLC (3.79%) (Figure 2)."
+      },
+      "kind": "continuous-summary",
+      "measure": "Share of the full model population eligible for this indication",
+      "measureUnit": "percent",
+      "timepoint": "2018",
+      "groups": [
+        {
+          "group": "Small cell lung cancer",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 3.79
+          }
+        }
+      ],
+      "context": {
+        "location": "Methods, Statistical Analysis",
+        "text": "To determine the percentage of patients who could potentially be candidates for, and therefore benefit from, a checkpoint inhibitor drug, we used annual cancer deaths as a stand-in for annual incidence of advanced or metastatic disease."
+      }
+    },
+    {
+      "id": "p212-us-response-nsclc",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Non-small cell lung cancer contribution to modelled responses across all cancers, combining expression groups",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Results, Responding to Immunotherapy",
+        "text": "Most of the benefit for checkpoint inhibitor drugs after 2015 was due to the responders with NSCLC: 5.92% in 2016, 6.78% in 2017, and 7.09% in 2018, although the benefit of checkpoint inhibitors for NSCLC was a lower proportion in later years than in earlier years, with the approval of multiple checkpoint inhibitors for more indications."
+      },
+      "kind": "continuous-summary",
+      "measure": "Potential responses as a share of the full model population",
+      "measureUnit": "percent",
+      "timepoint": "Calendar year of the estimate",
+      "groups": [
+        {
+          "group": "2016",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 5.92
+          }
+        },
+        {
+          "group": "2017",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 6.78
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 7.09
+          }
+        }
+      ]
+    },
+    {
+      "id": "p212-us-ratio",
+      "cohort": "p212-us-model",
+      "population": "US model of advanced or metastatic cancer across all cancer types, using annual cancer deaths as a proxy for new cases and FDA approvals through 17 August 2018",
+      "endpoint": "Ratio of the modelled response share to the estimated eligible share",
+      "groupBasis": "repeated-measurement",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6503493/",
+        "location": "Results, Responding to Immunotherapy",
+        "text": "The ratio of percentage benefit to percentage of cancers with FDA-approved checkpoint inhibitor drugs was 0.09 in 2011, peaked in 2014 at 0.32, and in 2018 was estimated to be 0.28 (eFigure 2 in the Supplement)."
+      },
+      "kind": "continuous-summary",
+      "measure": "Ratio of population estimates under assumed immediate access, without observed uptake",
+      "measureUnit": "ratio",
+      "timepoint": "Selected calendar years",
+      "groups": [
+        {
+          "group": "2011",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.09
+          }
+        },
+        {
+          "group": "2014",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.32
+          }
+        },
+        {
+          "group": "2018",
+          "summary": {
+            "statistic": "model-estimate",
+            "value": 0.28
+          }
+        }
+      ],
+      "context": {
+        "location": "Discussion, Limitations",
+        "text": "First, our study estimates but does not measure the uptake of these drugs."
+      }
+    }
+  ],
+  "28978555": [
+    {
+      "id": "p212-ema-randomised",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications supported by at least one randomised trial",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Characteristics of pivotal studies",
+        "text": "Of 68 drug indications, 60 (88%) were supported by at least one randomised controlled trial, while eight of 68 (12%) were approved solely on the basis of a single arm study (6/10 indications granted a conditional marketing authorisation and 2/58 granted a regular marketing authorisation) (table 2 and table B in appendix)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 60,
+          "denominator": 68
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-single-arm",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications supported only by a single-arm study",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Characteristics of pivotal studies",
+        "text": "Of 68 drug indications, 60 (88%) were supported by at least one randomised controlled trial, while eight of 68 (12%) were approved solely on the basis of a single arm study (6/10 indications granted a conditional marketing authorisation and 2/58 granted a regular marketing authorisation) (table 2 and table B in appendix)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 8,
+          "denominator": 68
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-conditional-single-arm",
+      "cohort": "p212-ema-conditional",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 with conditional authorisation",
+      "endpoint": "Indications supported only by a single-arm study",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Characteristics of pivotal studies",
+        "text": "Of 68 drug indications, 60 (88%) were supported by at least one randomised controlled trial, while eight of 68 (12%) were approved solely on the basis of a single arm study (6/10 indications granted a conditional marketing authorisation and 2/58 granted a regular marketing authorisation) (table 2 and table B in appendix)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 6,
+          "denominator": 10
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-regular-single-arm",
+      "cohort": "p212-ema-regular",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 with regular authorisation",
+      "endpoint": "Indications supported only by a single-arm study",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Characteristics of pivotal studies",
+        "text": "Of 68 drug indications, 60 (88%) were supported by at least one randomised controlled trial, while eight of 68 (12%) were approved solely on the basis of a single arm study (6/10 indications granted a conditional marketing authorisation and 2/58 granted a regular marketing authorisation) (table 2 and table B in appendix)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 2,
+          "denominator": 58
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-os-primary",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with a pivotal study powered for overall survival as its primary outcome",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Characteristics of pivotal studies",
+        "text": "Only 18 of the 68 (26%) were supported by a pivotal study powered to evaluate overall survival as the primary outcome (table 2 and table B in appendix)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 18,
+          "denominator": 68
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-qol-assessed",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with a pivotal trial assessing quality of life",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Characteristics of pivotal studies",
+        "text": "Just over half (37/68, 54%) of all drug indications had a supporting pivotal trial evaluating quality of life, but results were reported for only 35."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 37,
+          "denominator": 68
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-qol-reported",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with pivotal trial results reported for quality of life",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Characteristics of pivotal studies",
+        "text": "Just over half (37/68, 54%) of all drug indications had a supporting pivotal trial evaluating quality of life, but results were reported for only 35."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 35,
+          "denominator": 68
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-os-entry",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with evidence of significantly longer survival at approval",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence at time of market authorisation",
+        "text": "At time of market approval, according to the EPARs, there was significant prolongation of survival in just over a third (24/68, 35%) of all drug indications (including 3/17 drugs to treat haematological malignancies and 21/51 drugs to treat solid tumours)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 24,
+          "denominator": 68
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-solid-os-entry",
+      "cohort": "p212-ema-solid",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 for solid tumours",
+      "endpoint": "Indications with evidence of significantly longer survival at approval",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence at time of market authorisation",
+        "text": "At time of market approval, according to the EPARs, there was significant prolongation of survival in just over a third (24/68, 35%) of all drug indications (including 3/17 drugs to treat haematological malignancies and 21/51 drugs to treat solid tumours)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 21,
+          "denominator": 51
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-blood-os-entry",
+      "cohort": "p212-ema-blood",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 for haematological malignancies",
+      "endpoint": "Indications with evidence of significantly longer survival at approval",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence at time of market authorisation",
+        "text": "At time of market approval, according to the EPARs, there was significant prolongation of survival in just over a third (24/68, 35%) of all drug indications (including 3/17 drugs to treat haematological malignancies and 21/51 drugs to treat solid tumours)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 3,
+          "denominator": 17
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-magnitude",
+      "cohort": "p212-ema-reported-gains",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 with a reported, quantifiable survival gain at approval",
+      "endpoint": "Magnitude of reported overall survival gains across indications at approval",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence at time of market authorisation",
+        "text": "The magnitude of the overall survival benefit ranged from 1.0 to 5.8 months (median 2.7 months) (fig 1)."
+      },
+      "kind": "continuous-summary",
+      "measure": "Median gain across reported estimates for different indications",
+      "measureUnit": "months",
+      "timepoint": "At market authorisation",
+      "groups": [
+        {
+          "group": "Indications with a quantified gain",
+          "summary": {
+            "statistic": "median",
+            "value": 2.7,
+            "spread": {
+              "type": "range",
+              "lower": 1,
+              "upper": 5.8
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Results, Availability of evidence at time of market authorisation",
+        "text": "At time of market approval, according to the EPARs, there was significant prolongation of survival in just over a third (24/68, 35%) of all drug indications (including 3/17 drugs to treat haematological malignancies and 21/51 drugs to treat solid tumours)."
+      }
+    },
+    {
+      "id": "p212-ema-qol-entry",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with improvement on at least one quality of life measure at approval",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence at time of market authorisation",
+        "text": "There was a significant improvement in quality of life over the control arm in only seven of the 68 (10%) authorised drug indications."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 7,
+          "denominator": 68
+        }
+      ]
+    },
+    {
+      "id": "p212-ema-either-entry",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with evidence of longer survival or improvement on a quality of life measure at approval",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence at time of market authorisation",
+        "text": "Five of these were drug indications for which there was no survival gain at the time of market authorisation, giving a total of 29 of 68 (43%) that did show improvements in either quantity or quality of life at time of market entry."
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 29,
+          "denominator": 68
+        }
+      ],
+      "analysis": "primary",
+      "context": {
+        "location": "Methods, Data extraction, outcome variables, and data analysis",
+        "text": "We considered that a drug had shown a benefit on quality of life in its approved indication when a significant difference was reported for an item or subscale derived from a validated quality of life instrument, even in the absence of a significant benefit with respect to the global score."
+      }
+    },
+    {
+      "id": "p212-ema-os-new",
+      "cohort": "p212-ema-no-initial-gain",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 without evidence of longer survival at approval",
+      "endpoint": "Indications with subsequent evidence of longer survival",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence in postmarketing period",
+        "text": "Of the 44 drug indications that did not show a survival benefit at time of approval, and with a median of 5.4 years’ follow-up (minimum of 3.3 years and maximum of 8.1 years), three (7%) were subsequently shown to extend life after market entry and five (11%) were associated with some improvements in quality of life (fig 2)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 3,
+          "denominator": 44
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods, Data sources and search strategies",
+        "text": "Our latest search was on 31 March 2017, which allowed for at least 3.3 years for the completion and publication of clinical studies in the postmarketing period (median 5.4 years, maximum 8.1 years)."
+      }
+    },
+    {
+      "id": "p212-ema-qol-new",
+      "cohort": "p212-ema-no-initial-gain",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 without evidence of longer survival at approval",
+      "endpoint": "Indications with subsequent evidence of improvement on a quality of life measure",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence in postmarketing period",
+        "text": "Of the 44 drug indications that did not show a survival benefit at time of approval, and with a median of 5.4 years’ follow-up (minimum of 3.3 years and maximum of 8.1 years), three (7%) were subsequently shown to extend life after market entry and five (11%) were associated with some improvements in quality of life (fig 2)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 5,
+          "denominator": 44
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Methods, Data sources and search strategies",
+        "text": "Our latest search was on 31 March 2017, which allowed for at least 3.3 years for the completion and publication of clinical studies in the postmarketing period (median 5.4 years, maximum 8.1 years)."
+      }
+    },
+    {
+      "id": "p212-ema-os-lost",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications where longer follow-up failed to confirm an initial survival gain",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence in postmarketing period",
+        "text": "One of 68 authorised uses judged by the EMA to extend life at time of market authorisation failed to show such a benefit on longer follow-up according to the published report."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 1,
+          "denominator": 68
+        }
+      ],
+      "context": {
+        "location": "Methods, Data sources and search strategies",
+        "text": "Our latest search was on 31 March 2017, which allowed for at least 3.3 years for the completion and publication of clinical studies in the postmarketing period (median 5.4 years, maximum 8.1 years)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      }
+    },
+    {
+      "id": "p212-ema-os-final",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with evidence of longer survival by the end of follow-up",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence in postmarketing period",
+        "text": "Thus, with a minimum 3.3 years’ follow-up, in 26 of the 68 (38%) authorised drug indications there was a survival gain (including three of the seven drugs approved for use in a curative setting)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 26,
+          "denominator": 68
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Results summary",
+        "text": "Among 68 cancer drug indications approved by the EMA in the period 2009-13, and with a median of 5.4 years’ follow-up, only 35 (51%) were associated with a significant improvement in survival (26/35) or quality of life (9/35) over existing treatment options, placebo, or as add on treatment."
+      }
+    },
+    {
+      "id": "p212-ema-either-final",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with evidence of longer survival or improvement on a quality of life measure by the end of follow-up",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results summary",
+        "text": "Among 68 cancer drug indications approved by the EMA in the period 2009-13, and with a median of 5.4 years’ follow-up, only 35 (51%) were associated with a significant improvement in survival (26/35) or quality of life (9/35) over existing treatment options, placebo, or as add on treatment."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 35,
+          "denominator": 68
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "analysis": "primary",
+      "context": {
+        "location": "Methods, Data extraction, outcome variables, and data analysis",
+        "text": "We considered that a drug had shown a benefit on quality of life in its approved indication when a significant difference was reported for an item or subscale derived from a validated quality of life instrument, even in the absence of a significant benefit with respect to the global score."
+      }
+    },
+    {
+      "id": "p212-ema-uncertain",
+      "cohort": "p212-ema-uses",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013",
+      "endpoint": "Indications with benefit still uncertain for both survival and quality of life",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results summary",
+        "text": "Only two of the 26 drugs shown to extend life also showed benefits on quality of life, and 33 (49%) had not shown any improvement on survival or quality of life (fig 2)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 33,
+          "denominator": 68
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Results summary",
+        "text": "Among 68 cancer drug indications approved by the EMA in the period 2009-13, and with a median of 5.4 years’ follow-up, only 35 (51%) were associated with a significant improvement in survival (26/35) or quality of life (9/35) over existing treatment options, placebo, or as add on treatment."
+      }
+    },
+    {
+      "id": "p212-ema-both",
+      "cohort": "p212-ema-os-gain",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 with a survival gain at follow-up",
+      "endpoint": "Survival gains also accompanied by evidence of improvement on a quality of life measure",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results summary",
+        "text": "Only two of the 26 drugs shown to extend life also showed benefits on quality of life, and 33 (49%) had not shown any improvement on survival or quality of life (fig 2)."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 2,
+          "denominator": 26
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Results summary",
+        "text": "Among 68 cancer drug indications approved by the EMA in the period 2009-13, and with a median of 5.4 years’ follow-up, only 35 (51%) were associated with a significant improvement in survival (26/35) or quality of life (9/35) over existing treatment options, placebo, or as add on treatment."
+      }
+    },
+    {
+      "id": "p212-ema-esmo",
+      "cohort": "p212-ema-scored",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 for solid tumours with a survival gain scored on the ESMO scale",
+      "endpoint": "Indications meeting the ESMO threshold for a clinically meaningful survival gain",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Proportion meeting the ESMO threshold",
+        "text": "Of these 23 drugs, 11 (48%) reached the ESMO threshold for a meaningful survival benefit; eight out of 20 (40%) for use in the non-curative setting and all three treatments with curative intent."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 11,
+          "denominator": 23
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Results, Proportion meeting the ESMO threshold",
+        "text": "After a median of 5.4 years’ follow-up 26 drug indications were associated with a survival gain, but three of these were for haematological cancers, leaving a total of 23 to which the ESMO scale could be applied."
+      }
+    },
+    {
+      "id": "p212-ema-esmo-noncurative",
+      "cohort": "p212-ema-scored-noncurative",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 for solid tumours with a survival gain scored on the ESMO scale in the non-curative setting",
+      "endpoint": "Indications meeting the ESMO threshold for a clinically meaningful survival gain",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Proportion meeting the ESMO threshold",
+        "text": "Of these 23 drugs, 11 (48%) reached the ESMO threshold for a meaningful survival benefit; eight out of 20 (40%) for use in the non-curative setting and all three treatments with curative intent."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 8,
+          "denominator": 20
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Results, Proportion meeting the ESMO threshold",
+        "text": "After a median of 5.4 years’ follow-up 26 drug indications were associated with a survival gain, but three of these were for haematological cancers, leaving a total of 23 to which the ESMO scale could be applied."
+      }
+    },
+    {
+      "id": "p212-ema-esmo-curative",
+      "cohort": "p212-ema-scored-curative",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 for solid tumours with a survival gain scored on the ESMO scale with curative intent",
+      "endpoint": "Indications meeting the ESMO threshold for a clinically meaningful survival gain",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Proportion meeting the ESMO threshold",
+        "text": "Of these 23 drugs, 11 (48%) reached the ESMO threshold for a meaningful survival benefit; eight out of 20 (40%) for use in the non-curative setting and all three treatments with curative intent."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 3,
+          "denominator": 3
+        }
+      ],
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      },
+      "context": {
+        "location": "Results, Proportion meeting the ESMO threshold",
+        "text": "After a median of 5.4 years’ follow-up 26 drug indications were associated with a survival gain, but three of these were for haematological cancers, leaving a total of 23 to which the ESMO scale could be applied."
+      }
+    },
+    {
+      "id": "p212-ema-trials-randomised",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Randomised pivotal trials",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, Randomised trial",
+        "text": "Randomised trial | 52 (96) | 13 (72)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 52,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 13,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-uncontrolled",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Single-arm pivotal trials",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, Single arm trial",
+        "text": "Single arm trial | 2 (4) | 5 (28)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 2,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 5,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-active",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Pivotal trials with an active comparator",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, Active",
+        "text": "Active | 15 (28) | 9 (50)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 15,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 9,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-placebo",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Pivotal trials with a placebo comparator",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, Placebo",
+        "text": "Placebo | 25 (46) | 0 (0)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 25,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 0,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-add-on",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Pivotal trials with an add-on design",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, Add on",
+        "text": "Add on | 12 (22) | 4 (22)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 12,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 4,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-no-comparator",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Pivotal trials without a comparator",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, None",
+        "text": "None | 2 (4) | 5 (28)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 2,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 5,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-os-primary",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Pivotal trials with overall survival as a primary endpoint",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, OS as primary endpoint",
+        "text": "OS as primary endpoint | 18 (33) | 1 (6)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 18,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 1,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-secondary",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Pivotal trials with overall survival or quality of life as a secondary endpoint",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, OS or QoL as secondary endpoint",
+        "text": "OS or QoL as secondary endpoint | 47 (87) | 17 (94)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "numerator": 47,
+          "denominator": 54
+        },
+        {
+          "group": "Haematological tumours",
+          "numerator": 17,
+          "denominator": 18
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "observed-proportion",
+      "assessment": "At market authorisation"
+    },
+    {
+      "id": "p212-ema-trials-size",
+      "cohort": "p212-ema-trials",
+      "population": "Pivotal trials supporting European Medicines Agency cancer approvals for adults from 2009 to 2013, grouped by tumour type",
+      "endpoint": "Number of participants per pivotal trial",
+      "groupBasis": "measured-characteristic",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Table 2, Median (range) sample size",
+        "text": "Median (range) sample size | 696 (96-3222) | 484 (58-1018)"
+      },
+      "groups": [
+        {
+          "group": "Solid tumours",
+          "summary": {
+            "statistic": "median",
+            "value": 696,
+            "spread": {
+              "type": "range",
+              "lower": 96,
+              "upper": 3222
+            }
+          }
+        },
+        {
+          "group": "Haematological tumours",
+          "summary": {
+            "statistic": "median",
+            "value": 484,
+            "spread": {
+              "type": "range",
+              "lower": 58,
+              "upper": 1018
+            }
+          }
+        }
+      ],
+      "context": {
+        "location": "Table 2, column headings",
+        "text": "Characteristics | Solid tumours (n=54) | Haematological tumours (n=18)"
+      },
+      "kind": "continuous-summary",
+      "measure": "Trial sample size",
+      "measureUnit": "participants"
+    },
+    {
+      "id": "p212-ema-conditional-later",
+      "cohort": "p212-ema-conditional",
+      "population": "New cancer drug indications for adults approved by the European Medicines Agency from 2009 to 2013 with conditional authorisation",
+      "endpoint": "Conditional approvals with subsequent evidence of longer survival or better quality of life",
+      "groupBasis": "single-group",
+      "source": {
+        "section": "full-text",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5627352/",
+        "location": "Results, Availability of evidence in postmarketing period",
+        "text": "None of the 10 drugs granted conditional marketing authorisation were subsequently shown to improve quantity or quality of life."
+      },
+      "kind": "observed-proportion",
+      "assessment": "Evidence available through the search on 31 March 2017 after market entry",
+      "groups": [
+        {
+          "group": "Approved indications",
+          "numerator": 0,
+          "denominator": 10
+        }
+      ],
+      "context": {
+        "location": "Methods, Data sources and search strategies",
+        "text": "Our latest search was on 31 March 2017, which allowed for at least 3.3 years for the completion and publication of clinical studies in the postmarketing period (median 5.4 years, maximum 8.1 years)."
+      },
+      "followUp": {
+        "statistic": "median",
+        "value": 5.4,
+        "unit": "years"
+      }
+    }
+  ]
+}

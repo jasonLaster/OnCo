@@ -36,3 +36,4 @@ import { pool206 } from "./ingestion-backfill-pool206-access-prostate-2026-12"; 
 import { pool207 } from "./ingestion-backfill-pool207-reviews-2026-12"; ingestionPools.push(pool207);
 import { pool208 } from "./ingestion-backfill-pool208-breast-2026-12"; ingestionPools.push(pool208);
 import { pool209 } from "./ingestion-backfill-pool209-germline-2026-12"; ingestionPools.push(pool209);
+import { pool212 } from "./ingestion-backfill-pool212-oncology-approvals-2026-12"; ingestionPools.push(pool212);
